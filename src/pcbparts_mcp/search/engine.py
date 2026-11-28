@@ -14,8 +14,8 @@ from ..config import DEFAULT_MIN_STOCK
 from ..mosfet import rds_gate_min_json, rds_on_at_drive
 from ..alternatives import SPEC_PARSERS, DIMENSION_SPEC_FIELDS
 from ..parsers import (
-    RESISTANCE_MATCH_TOLERANCE, parse_dimensions_from_package, parse_esp32_module_memory, parse_numeric_range,
-    parse_resistance, parse_voltage, parse_impedance_at_freq,
+    RESISTANCE_MATCH_TOLERANCE, parse_dimensions_from_package, parse_esp32_module_memory, parse_frequency,
+    parse_numeric_range, parse_resistance, parse_voltage, parse_impedance_at_freq,
 )
 from ..subcategory_aliases import (
     CATEGORY_NOT_FOUND_HINT, SUBCATEGORY_NOT_FOUND_HINT,
@@ -231,9 +231,12 @@ def _signed(parser: Any, text: str) -> float | None:
 def _range_passes(value: str, parser: Any, operator: str, target: float, dual: bool | None = None) -> bool:
     """A range-valued spec ("2.7V~5.5V", "1.71V~1.89V、2.25V~5.5V", "3.3V") against a filter:
     = : the target is inside one range; >= / > : one range reaches it; <= / < : one goes down to it.
-    1% slack, as other "=" filters have. With `dual` set (output voltages), only items of that kind
-    count: a ±12V module doesn't meet "12V", nor a single 12V output "±12V"."""
-    slack = abs(target) * 0.01 if target else 1e-9
+    1% slack, as other "=" filters have; none on a frequency's bound (a 1.57-1.58GHz window leaves out
+    1.56GHz). A filter's centre frequency keeps 1% on "=", not a band-style Frequency's 5%: 433.92MHz isn't
+    428MHz. With `dual` set (output voltages), only items of that kind count: a ±12V module doesn't meet
+    "12V", nor a single 12V output "±12V"."""
+    share = 1e-9 if parser is parse_frequency and operator != "=" else 0.01
+    slack = abs(target) * share if target else 1e-9
     for item in re.split(r"[、;,]", value):
         if dual is not None and item.strip().startswith(_DUAL_RAIL_PREFIXES) != dual:
             continue

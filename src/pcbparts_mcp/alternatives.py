@@ -37,6 +37,7 @@ from pcbparts_mcp.parsers import (
     parse_length_mm,
     parse_temperature,
     parse_count,
+    parse_noise_vrms,
     impedance_at_freq_match,
 )
 
@@ -139,6 +140,11 @@ SPEC_PARSERS: dict[str, Callable[[str], float | None] | str | None] = {
     "Q @ Frequency": parse_q_factor,
     # Frequency
     "Frequency": parse_frequency,
+    # SAW, ceramic, crystal and RF filters, IR receivers ("38kHz"); some list several
+    # ("1.5611GHz、1.57542GHz、1.602GHz"), so filters compare each (RANGE_SPECS)
+    "Frequency - Center": parse_frequency,
+    # LDO output noise as listed: rms only, a bare "260nV" is a density (filters: SPEC_TO_COLUMN)
+    "Noise": parse_noise_vrms,
     # Physical dimensions (aluminum electrolytics, discrete caps, etc.)
     "Height - Seated (Max)": parse_length_mm,
     "Height": parse_length_mm,

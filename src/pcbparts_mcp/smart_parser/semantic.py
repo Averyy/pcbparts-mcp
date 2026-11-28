@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from typing import Literal
 
 from ..search.spec_filter import COLOR_ANY, COLOR_COMBO_SEPARATOR, COLOR_SHADES
+from ..subcategory_aliases import can_bus_query
 
 
 _GATE_CUE = re.compile(
@@ -167,12 +168,18 @@ SEMANTIC_DESCRIPTORS: dict[str, list[SemanticFilter]] = {
 # This ensures "ultra low power" matches before "low power"
 _SORTED_DESCRIPTORS = sorted(SEMANTIC_DESCRIPTORS.keys(), key=len, reverse=True)
 
+# A "shield can" or "shielded can" is the metal cover over an RF section, not the CAN bus, unless bus
+# words around it say so ("arduino shield CAN bus", "shield CAN MCU": can_bus_query)
+_SHIELD_CAN = re.compile(r"\bshield(?:s|ed|ing)?[\s-]+can\b", re.IGNORECASE)
 
-def extract_semantic_descriptors(query: str) -> tuple[list[SemanticFilter], str]:
+
+def extract_semantic_descriptors(query: str, *, can_bus: bool | None = None) -> tuple[list[SemanticFilter], str]:
     """Extract semantic descriptors from query.
 
     Args:
         query: The search query string
+        can_bus: The whole query's "can" is the CAN bus (the part type may have taken the bus words out);
+            judged on this text if None
 
     Returns:
         Tuple of (list of SemanticFilter, remaining_query)
@@ -182,6 +189,9 @@ def extract_semantic_descriptors(query: str) -> tuple[list[SemanticFilter], str]
     query_lower = query.lower()
 
     for descriptor in _SORTED_DESCRIPTORS:
+        if (descriptor == "can" and _SHIELD_CAN.search(query_lower)
+                and not (can_bus_query(query_lower) if can_bus is None else can_bus)):
+            continue
         # Use word boundary matching to avoid "blue" matching inside "bluetooth"
         pattern = re.compile(r'\b' + re.escape(descriptor) + r'\b', re.IGNORECASE)
         if pattern.search(query_lower):

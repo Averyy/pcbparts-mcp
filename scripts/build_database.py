@@ -32,6 +32,7 @@ from pcbparts_mcp.catalog_files import (
 )
 from pcbparts_mcp.mounting import english_package  # noqa: E402
 from pcbparts_mcp.parsers import (
+    output_noise_vrms,
     parse_capacitance,
     parse_capacitance_pf,
     parse_current,
@@ -42,6 +43,7 @@ from pcbparts_mcp.parsers import (
     parse_integer,
     parse_luminosity,
     parse_memory_size,
+    parse_noise_vrms,
     parse_numeric_range,
     parse_percentage,
     parse_power,
@@ -201,6 +203,9 @@ ATTRIBUTE_TO_COLUMN: dict[str, tuple[str, Any]] = {
 
     # Power / Efficiency
     "Efficiency": ("efficiency_pct", parse_percentage),
+
+    # LDO output noise in volts rms; a share of the output ("0.003%Vout") is converted below
+    "Noise": ("noise_v", parse_noise_vrms),
 }
 
 
@@ -288,6 +293,11 @@ def extract_numeric_columns(attributes: list) -> dict[str, Any]:
 
     result.update(extract_connector_columns(attributes))
     result["rds_gate_min_v"] = rds_gate_min(attributes)
+    # LDO output noise listed as a share of the output ("0.003%Vout") needs the part's output voltage
+    specs = {attr[0]: attr[1] for attr in attributes
+             if isinstance(attr, (list, tuple)) and len(attr) == 2 and isinstance(attr[1], str)}
+    if result.get("noise_v") is None and "Noise" in specs:
+        result["noise_v"] = output_noise_vrms(specs["Noise"], specs.get("Output Voltage"), specs.get("Output Type"))
     return result
 
 
@@ -374,6 +384,8 @@ NUMERIC_COLUMNS = [
     "ciss_pf REAL",
     # Power / Efficiency
     "efficiency_pct REAL",
+    # LDO output noise, volts rms
+    "noise_v REAL",
 ]
 
 # Column names only (for INSERT)

@@ -6,7 +6,9 @@ from typing import Any
 
 from ..search.spec_filter import BatterySizeFilter, ConnectorFilter, ScopedTextFilter, SpecFilter, switch_circuit
 from ..search.spec_sort import SpecSort, extract_sort_phrase
-from ..subcategory_aliases import BATTERY_HOLDER_SUBCATEGORIES, _BATTERY_HOLDER_WORDS, _POWER_MUX_WORDS, SUBCATEGORY_GROUPS
+from ..subcategory_aliases import (
+    BATTERY_HOLDER_SUBCATEGORIES, _BATTERY_HOLDER_WORDS, _POWER_MUX_WORDS, SUBCATEGORY_GROUPS, can_bus_query,
+)
 from .packages import extract_package, extract_package_choices
 from .values import ExtractedValue, extract_values, normalize_value_notation, value_digits
 from .models import extract_model_number
@@ -207,7 +209,8 @@ def parse_smart_query(query: str, *, strict: bool = False, subcategory_hint: str
         remaining = _ufl_as_ipex(re.sub(r"\s+", " ", _RF_CABLE_STRIP.sub(" ", remaining)).strip())
     else:
         subcategory, remaining, matched_keyword = extract_component_type(
-            remaining, memory_is_spec=memory_is_spec, model=model, subcategory_hint=subcategory_hint)
+            remaining, memory_is_spec=memory_is_spec, model=model, subcategory_hint=subcategory_hint,
+            can_bus=can_bus_query(query))
     if subcategory == _COAX and (subcategory_hint or "").lower() in _RF_SERIES_CONTEXT - {_COAX}:
         # In RF Cables or Antennas, "SMA"/"IPEX" is the connector the description names ("IPEX to SMA"),
         # not a coax connector search; as an RF Series filter it was dropped there and matched every part
@@ -498,7 +501,7 @@ def parse_smart_query(query: str, *, strict: bool = False, subcategory_hint: str
 
     # Step 5: Extract semantic descriptors
     before_semantic = remaining
-    semantic_filters, remaining = extract_semantic_descriptors(remaining)
+    semantic_filters, remaining = extract_semantic_descriptors(remaining, can_bus=can_bus_query(query))
     if semantic_filters:
         semantic = detected.setdefault("semantic", [])
         semantic.extend(source for source in dict.fromkeys(f.source for f in semantic_filters) if source not in semantic)
