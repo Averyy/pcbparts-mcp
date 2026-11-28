@@ -458,6 +458,56 @@ def parse_capacitance_pf(s: str) -> float | None:
     return value  # pF
 
 
+# Output noise in rms: "30uVrms", "40uV" (78xx datasheets give rms without saying so), "15μVRMS@f=10Hz
+# to100KHz, ...". Not peak-to-peak ("100uVpp"), a density ("260nV", per root hertz) or ripple ("50mV").
+_NOISE_RMS_PATTERN = re.compile(r"(\d+(?:\.\d+)?)\s*(?:([nm])V\s*rms|[uµμ]V(?:\s*rms)?)(?![a-z])", re.IGNORECASE)
+_NOISE_SHARE_PATTERN = re.compile(r"^\s*(\d+(?:\.\d+)?)\s*%\s*V\s*out\s*$", re.IGNORECASE)
+_NOISE_DIVISOR = {"n": 1e9, "m": 1e3, "": 1e6}
+# Noise figures are kept to 1 pV, so float rounding (0.003% x 1.8V = 5.4000000000000005e-05) can't move a
+# part across a filter's bound
+_NOISE_DIGITS = 12
+
+
+def parse_noise_vrms(s: str) -> float | None:
+    """Output noise in volts rms: '30uVrms' -> 3e-5, '40uV' -> 4e-5; a list gives its largest
+    ('30uVrms、20uVrms' -> 3e-5). Peak-to-peak, per-root-hertz and share-of-output figures give None."""
+    if not s:
+        return None
+    values = [float(number) / _NOISE_DIVISOR[prefix.lower()] for number, prefix in _NOISE_RMS_PATTERN.findall(s)]
+    return round(max(values), _NOISE_DIGITS) if values else None
+
+
+_NOISE_FILTER_PATTERN = re.compile(
+    r"^\s*((?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)\s*(?:([nuµμm]?)V\s*(?:rms)?)?\s*$", re.IGNORECASE)
+_VOLT_DIVISOR = {"n": 1e9, "u": 1e6, "µ": 1e6, "μ": 1e6, "m": 1e3, "": 1.0}
+
+
+def parse_noise_filter(s: str) -> float | None:
+    """A noise filter's value in volts rms, with or without "rms": '50uVrms', '0.05mV', '500nV' -> 5e-7,
+    and unitless in volts ('0.00005'). A catalog listing reads with parse_noise_vrms (its bare nV is a
+    density); peak-to-peak is None."""
+    match = _NOISE_FILTER_PATTERN.match(s or "")
+    if not match:
+        return None
+    return round(float(match.group(1)) / _VOLT_DIVISOR[(match.group(2) or "").lower()], _NOISE_DIGITS)
+
+
+def output_noise_vrms(noise: str | None, output_voltage: str | None = None,
+                      output_type: str | None = None) -> float | None:
+    """An LDO's listed noise in volts rms. A share of the output ("0.003%Vout", AMS1117's 10Hz~10kHz
+    figure) is converted at the part's own fixed output voltage (3.3V: 99uVrms); adjustable parts, ranges and
+    several outputs give None."""
+    share = _NOISE_SHARE_PATTERN.match(noise or "")
+    if not share:
+        return parse_noise_vrms(noise or "")
+    if (not output_voltage or "adjustable" in (output_type or "").lower()
+            or re.search(r"[~～、,;]", output_voltage)):
+        return None
+    volts = parse_voltage(output_voltage)
+    # Rounded like the other figures, so 0.003% of 1.8V is exactly the 54uV a filter asks for
+    return round(float(share.group(1)) / 100 * volts, _NOISE_DIGITS) if volts else None
+
+
 def parse_length_mm(s: str) -> float | None:
     """Parse length in mm: '2.54mm' -> 2.54"""
     if not s:

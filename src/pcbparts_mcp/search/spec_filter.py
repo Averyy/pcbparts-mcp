@@ -16,6 +16,7 @@ from ..parsers import (
     parse_frequency,
     parse_ppm,
     parse_memory_size,
+    parse_noise_filter,
 )
 
 
@@ -85,6 +86,9 @@ SPEC_TO_COLUMN: dict[str, tuple[str, Any]] = {
     "Quiescent Current": ("iq_ua", parse_current),
     "standby current": ("iq_ua", parse_current),
     "Supply Current (Iq)": ("iq_ua", parse_current),
+    # LDO output noise in volts rms ("30uVrms"; "0.003%Vout" converted at the part's own fixed output); a filter's
+    # value may be written in nV, uV or mV, with or without rms
+    "Noise": ("noise_v", parse_noise_filter),
 
     # ADC/DAC
     "Sampling Rate": ("sample_rate_hz", parse_frequency),
@@ -138,6 +142,7 @@ RANGE_SPECS: frozenset[str] = frozenset({
     "Output Power",  # audio amps list each load: "1.8W×1@8Ω、2.9W×1@4Ω"
     "Number of Cells",  # programmable chargers: "1~4"
     "Threshold Voltage",  # dual supervisors list two: "2.63V、2.93V"
+    "Frequency - Center",  # multi-band filters list each centre: "1.5611GHz、1.57542GHz、1.602GHz"
 })
 
 # Names of a part's rated operating temperature range, all parsed into temp_min_c/temp_max_c
@@ -447,6 +452,7 @@ ATTRIBUTE_ALIASES: dict[str, list[str]] = {
                           "Iq"],
     "Vout": ["Output Voltage"],
     "Iout": ["Output Current"],
+    "Output Noise": ["Noise"],
     # Power modules list "Output Current(Max)", isolated converter ICs "Iout" (all in iout_max_a)
     "Output Current": ["Output Current", "Output Current(Max)", "Iout"],
 

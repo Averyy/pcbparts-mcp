@@ -13,6 +13,18 @@ import difflib
 from typing import Any
 
 
+# Words that make a "can" beside a shield word the CAN bus ("arduino shield CAN bus", "shield CAN MCU"):
+# there the shield aliases (-> "fields", shield cans) and the shield-can reading of "can" stand aside.
+# Not "module": "shield can for 2.4GHz module" is a shield can.
+CAN_BUS_CONTEXT = re.compile(
+    r"\b(?:interfaces?|bus|canbus|transceivers?|controllers?|mcus?|arduino|fd)\b", re.IGNORECASE)
+_CAN_WORD = re.compile(r"\bcan\b", re.IGNORECASE)
+
+
+def can_bus_query(query: str) -> bool:
+    """Whether a query's "can" is the CAN bus by the words around it, judged on the whole query."""
+    return bool(_CAN_WORD.search(query) and CAN_BUS_CONTEXT.search(query))
+
 # Power module wording, shared by the aliases, the groups and the smart parser's value mapping
 _DCDC_MODULE_WORDS = (
     "dc-dc module", "dc-dc modules", "dc dc module", "dc/dc module", "dc-dc power module", "dc-dc power modules",
@@ -194,6 +206,12 @@ SUBCATEGORY_ALIASES: dict[str, str] = {
     "xtal": "crystals",
     "oscillator": "crystal oscillators",
     "tcxo": "temperature compensated crystal oscillators (tcxo)",
+    # ==========================================================================
+    # FILTERS (their parts list Frequency - Center; bare "SAW" is also a resonator or an oscillator)
+    # ==========================================================================
+    **dict.fromkeys(("saw filter", "saw filters"), "saw filters"),
+    **dict.fromkeys(("ceramic filter", "ceramic filters"), "ceramic filters"),
+    **dict.fromkeys(("crystal filter", "crystal filters"), "crystal filters"),
     # ==========================================================================
     # CONNECTORS
     # ==========================================================================
@@ -407,6 +425,9 @@ SUBCATEGORY_ALIASES: dict[str, str] = {
     "neopixel": "rgb leds(built-in ic)",
     "ir led": "infrared led emitters",
     "infrared led": "infrared led emitters",
+    # TSOP-style remote receivers list their carrier as Frequency - Center ("38kHz")
+    **dict.fromkeys(("ir receiver", "ir receivers", "infrared receiver", "infrared receivers", "ir remote receiver",
+                     "ir remote receivers"), "infrared remote receiver (irm)"),
     "uv led": "ultraviolet leds (uvled)",
     "led driver": "led drivers",
     "led drivers": "led drivers",
@@ -429,6 +450,14 @@ SUBCATEGORY_ALIASES: dict[str, str] = {
     # ==========================================================================
     **dict.fromkeys(("standoff", "standoffs", "spacer", "spacers", "pcb standoff"), "female-female hex standoff"),
     **dict.fromkeys(("smt nut", "smd nut", "smt standoff", "smd standoff"), "patch round nut"),
+    # Board-level shields: JLCPCB's "Fields" (Hardware Fasteners) holds the shield cans and frames
+    # (MY-PBZ-01, ZJLQ-PBZ-202032), most with no description; their clips are "Shielding clip"
+    **dict.fromkeys((
+        *(f"{word} {kind}" for word in ("shield", "shielding") for kind in (
+            "can", "cans", "cover", "covers", "case", "cases", "frame", "frames")),
+        "shielded can", "shielded cans", "rf shield", "rf shields", "emi shield", "emi shields", "board level shield",
+        "board-level shield",
+    ), "fields"),
     # ==========================================================================
     # SWITCHES
     # ==========================================================================
@@ -480,7 +509,8 @@ SUBCATEGORY_ALIASES: dict[str, str] = {
     "magnetic sensor": "magnetic angle sensors",
     "light sensor": "ambient light sensors",
     "ambient light": "ambient light sensors",
-    "photodiode": "photodiodes",
+    **dict.fromkeys(("photodiode", "photodiodes", "photo diode", "photo diodes", "photo-diode", "photo-diodes"),
+                    "photodiodes"),
     "photoresistor": "photoresistors",
     "ldr": "photoresistors",
     "pressure sensor": "pressure sensors",

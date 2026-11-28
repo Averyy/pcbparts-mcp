@@ -2565,6 +2565,7 @@ _PARSED_FILTER_FALLBACKS: dict[str, list[tuple[str, str]]] = {
     "Resistance": [("Resistance Value (Ohms)", "="), ("Impedance @ Frequency", "="), ("RDS(on)", "<="),
                    ("DC Resistance(DCR)", "<=")],
     "Pin Structure": [("Holes Structure", "=")],  # female headers: 1x8P
+    "Frequency": [("Frequency - Center", "=")],  # SAW/ceramic filters, IR receivers: "SAW filter 162MHz"
 }
 # Only for a value written with an ohm unit: in an inductor query "1m" may be 1mH and "1R0" 1.0uH
 _OHM_UNIT_FALLBACKS = {"RDS(on)", "DC Resistance(DCR)"}
@@ -2636,8 +2637,9 @@ def _fit_parsed_filters(
                         "reason": f"these connector parts record contact count as {name}",
                     })
             elif all("connector" not in db.get_subcategory_name(i).lower() for i in subcategory_ids):
-                # Headers/terminal blocks already had exact string filters before #23.
-                # Below the coverage gate, preserve that behavior instead of broadening.
+                # Headers/terminal blocks kept their count filters before #23, even below the coverage
+                # gate: keep the plain filter (read as an explicit count, "8" and "8P" alike) through the
+                # usual listed/fallback check instead of leaving the value out.
                 legacy_filters, legacy_adjusted = _fit_parsed_filters(
                     db, [SpecFilter(spec_filter.name, spec_filter.operator, spec_filter.value)], subcategory_ids,
                 )

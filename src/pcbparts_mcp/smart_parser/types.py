@@ -2,7 +2,9 @@
 
 import re
 
-from ..subcategory_aliases import BATTERY_HOLDER_SUBCATEGORIES, ISOLATED_SIBLINGS, SUBCATEGORY_ALIASES, UNAVAILABLE_SUBCATEGORY_ALIASES
+from ..subcategory_aliases import (
+    BATTERY_HOLDER_SUBCATEGORIES, ISOLATED_SIBLINGS, SUBCATEGORY_ALIASES, UNAVAILABLE_SUBCATEGORY_ALIASES, can_bus_query,
+)
 
 
 # Pre-sorted by length (longest first) for correct matching
@@ -33,6 +35,10 @@ _LOGIC_FAMILY = re.compile(r'^(?:[a-z]{0,4}74[a-z]{0,6}\d|(?:cd|hef|mc1)4\d{3})'
 _MEMORY_CONTEXT = re.compile(r'\b(?:flash|memory|eeprom|q?spi|qpi|\d+\s*[kmg](?:bit|b))\b', re.IGNORECASE)
 _PART_TOKEN = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*', re.IGNORECASE)
 _NOT_PART_NUMBER = re.compile(r'^(?:\d+(?:\.\d+)?[a-z]+|\d-inputs?)$', re.IGNORECASE)  # "100mA", "74HC", "2-input"
+# Words that name a board-level shield, beside a shield keyword (SUBCATEGORY_ALIASES -> "fields")
+_SHIELD_WORDS = re.compile(
+    r'\b(?:rf|emi|board[-\s]?level|shield(?:s|ed|ing)?|cans?|covers?|cases?|frames?)\b', re.IGNORECASE)
+_PHOTO_PART = re.compile(r'\bphoto[\s-]?(?:diodes?|transistors?)\b', re.IGNORECASE)
 
 
 def _logic_part_numbers_only(query: str, model: str | None) -> bool:
@@ -55,12 +61,14 @@ SCHMITT_KEYWORDS = {
 
 def extract_component_type(
     query: str, *, memory_is_spec: bool = False, model: str | None = None, subcategory_hint: str | None = None,
+    can_bus: bool | None = None,
 ) -> tuple[str | None, str, str | None]:
     """Extract component type from query.
 
     Args:
         query: The search query string
         model: Model number already taken out of the query, if any
+        can_bus: The whole query's "can" is the CAN bus (can_bus_query); judged on this text if None
 
     Returns:
         Tuple of (subcategory_name, remaining_query, matched_keyword)
@@ -109,6 +117,12 @@ def extract_component_type(
             continue
         if memory_is_spec and keyword in ("flash", "nor flash", "nand", "nand flash", "sram", "psram"):
             continue
+        # "photodiode IR receiver" is a photodiode, though "ir receiver" is the longer keyword
+        if SUBCATEGORY_ALIASES.get(keyword) == "infrared remote receiver (irm)" and _PHOTO_PART.search(query_lower):
+            continue
+        # "arduino shield CAN bus", "shield CAN interface MCU": the CAN bus, not a shield can
+        if SUBCATEGORY_ALIASES.get(keyword) == "fields" and (can_bus_query(query) if can_bus is None else can_bus):
+            continue
         pattern = _KEYWORD_PATTERNS[keyword]
         if pattern.search(query_lower):
             # "addressable RGB LED": the modifier can be separated from "led" by "RGB",
@@ -129,7 +143,11 @@ def extract_component_type(
                 return SUBCATEGORY_ALIASES[isolated_keyword], re.sub(r'\s+', ' ', remaining).strip(), isolated_keyword
             # Remove the keyword from query
             remaining = pattern.sub('', query).strip()
-            remaining = re.sub(r'\s+', ' ', remaining)
+            if target == "fields":
+                # "RF shield cover shielding can" names the part type several ways, and most shield
+                # cans have no description to match the other words
+                remaining = _SHIELD_WORDS.sub(' ', remaining)
+            remaining = re.sub(r'\s+', ' ', remaining).strip()
             return target, remaining, keyword
 
     # "schmitt trigger logic": Schmitt-input logic is filed under Inverters, Logic Gates and Buffers,

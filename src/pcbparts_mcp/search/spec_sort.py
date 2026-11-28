@@ -16,6 +16,7 @@ from typing import Any, Callable
 
 from ..mosfet import rds_on_at_drive
 from ..parsers import (
+    output_noise_vrms,
     parse_capacitance,
     parse_current,
     parse_decibels,
@@ -23,6 +24,7 @@ from ..parsers import (
     parse_inductance,
     parse_integer,
     parse_memory_size,
+    parse_noise_vrms,
     parse_numeric_range,
     parse_power,
     parse_ppm,
@@ -59,9 +61,23 @@ class SortableSpec:
     example_at: str | None = None
     # How its figures differ between listings, said with every sort on it
     caveat: str | None = None
+    # The figure a result shows, read from all its specs, when the build needed more than one
+    read: Callable[[dict[str, str]], str | None] | None = None
 
 
 _CURRENT_NAMES = ("Quiescent Current(Iq)", "Quiescent Current", "standby current", "Supply Current (Iq)")
+
+
+def _noise_text(specs: dict[str, str]) -> str | None:
+    """An LDO's Noise as listed, with a share of the output ("0.003%Vout") in uVrms at its output."""
+    text = specs.get("Noise")
+    volts = output_noise_vrms(text, specs.get("Output Voltage"), specs.get("Output Type"))
+    if not text or not volts or volts <= 0:
+        return None
+    if parse_noise_vrms(text) is None:
+        return f"{text} ({volts * 1e6:.3g}uVrms at {specs['Output Voltage']})"
+    return text
+
 
 SORTABLE_SPECS: tuple[SortableSpec, ...] = (
     SortableSpec("RDS(on)", "rds_on_ohms", ("RDS(on)",), parse_resistance,
@@ -160,6 +176,12 @@ SORTABLE_SPECS: tuple[SortableSpec, ...] = (
                         "figures omit the loading condition. Check per-diode limits and thermal conditions."),
     SortableSpec("Output Current", "iout_max_a", ("Output Current", "Output Current(Max)", "Iout"), parse_current,
                  phrases=("output current", "iout")),
+    SortableSpec("Noise", "noise_v", ("Noise",), parse_noise_vrms,
+                 words=("output noise", "noise voltage", "output noise voltage"), phrases=("output noise",),
+                 read=_noise_text,
+                 caveat="LDO noise in uVrms over the datasheets' bandwidths, which LCSC doesn't list (often "
+                        "10Hz~100kHz; a %Vout figure is 10Hz~10kHz, converted at the part's own fixed output). "
+                        "Peak-to-peak and per-root-hertz figures aren't compared."),
 )
 
 # Specs refused, with the reason and what to do instead
@@ -325,6 +347,8 @@ class SpecSort:
         if self.at is not None and spec.at == "current":
             found = vf_at_current(specs.get("Voltage - Forward(Vf@If)"), self.at)
             return found[1] if found else None
+        if spec.read is not None:
+            return spec.read(specs)
         for name in spec.names:
             if (text := specs.get(name)) is not None and _listed_value(spec, text) is not None:
                 return text

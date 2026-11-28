@@ -273,6 +273,42 @@ test("DigiKey API and ext traffic are shown apart, with their HTTP outcomes", ()
   assert.equal(dkRow(lost, "digikey_ext").children.at(-1).className, "hot");
 });
 
+test("a DigiKey lookup failure the API's error answers may explain isn't put on ext's", () => {
+  // the reported range: the API also got error answers, so the one failed lookup can't be put on ext
+  const status = { digikey: { "2xx": 900, "5xx": 4 }, digikey_ext: { "2xx": 1492, "4xx": 2 } };
+  const app = setup(payload({ edays: [day("2026-11-23", { complete: false, partial_end: true, ...digikeyLost,
+    distributors: { digikey: { sent: 1000, cached: 0, rate_limited: 0, ext_sent: 600 } },
+    upstream: { digikey: { sent: 904 }, digikey_ext: { sent: 1494 } }, upstream_status: status })] }));
+  app.render();
+  const ext = dkRow(app, "digikey_ext"), api = dkRow(app, "digikey");
+  assert.equal(ext.children.at(-1).textContent, "2 of 1,494: 4xx answer; lookup failures can't be split by path");
+  assert.equal(ext.children.at(-1).className, "zero");
+  assert.equal(api.children.at(-1).textContent, "4 of 904: 5xx answer; about 1 lookup failed");
+  assert.equal(api.children.at(-1).className, "hot");
+  assert.match(app.el("upstreams").textContent, /DigiKey's failed lookups aren't counted by path/);
+  const items = app.attentionItems(app.view(), app.scope(app.view()));
+  assert.ok(!items.some((it) => it.what.startsWith("DigiKey ext:")));
+});
+
+test("ext's own error answers keep the DigiKey lookup failures they can account for", () => {
+  // ext 100 of 1,500 answers were 5xx and 50 lookups failed, while the API had 1 error answer in 900
+  const status = { digikey: { "2xx": 899, "5xx": 1 }, digikey_ext: { "2xx": 1400, "5xx": 100 } };
+  const app = setup(payload({ edays: [day("2026-11-23", { complete: false, partial_end: true,
+    tools: { digikey_get_part: { calls: 60, ok: 10, failed: 50 } }, reasons: { digikey_get_part: { digikey_failed: 50 } },
+    distributors: { digikey: { sent: 1000, cached: 0, rate_limited: 0, ext_sent: 600 } },
+    upstream: { digikey: { sent: 900 }, digikey_ext: { sent: 1500 } }, upstream_status: status })] }));
+  app.render();
+  const ext = dkRow(app, "digikey_ext"), api = dkRow(app, "digikey");
+  assert.equal(ext.children.at(-1).textContent, "100 of 1,500: 5xx answer; about 50 lookups failed");
+  assert.equal(ext.children.at(-1).className, "hot");
+  assert.equal(api.children.at(-1).textContent, "1 of 900: 5xx answer; lookup failures can't be split by path");
+  assert.equal(api.children.at(-1).className, "zero");
+  const items = app.attentionItems(app.view(), app.scope(app.view()));
+  assert.ok(items.some((it) => it.what === "DigiKey ext: 100 of 1,500 requests got an error answer."
+    && /5xx answer 100; about 50 lookups failed\.$/.test(it.detail)));
+  assert.ok(!items.some((it) => it.what.startsWith("DigiKey API:")));
+});
+
 test("days before the split keep one DigiKey figure, with no invented split", () => {
   const old = { distributors: { digikey: { sent: 40, cached: 2 } }, upstream: { digikey: { sent: 40 } } };
   const split = { distributors: { digikey: { sent: 30, cached: 0, ext_sent: 12 } },

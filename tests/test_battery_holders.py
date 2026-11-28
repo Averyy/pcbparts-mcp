@@ -137,7 +137,15 @@ def test_size_filter_fitting_merging_and_unlisted_counts():
 async def test_aa_matches_model_or_no5_and_excludes_aaa(local_client, query, strict):
     result = await search(local_client, query, strict=strict)
     ids = await all_parts(local_client, query, strict=strict)
-    assert {"C7525429", "C49118398", "C5457110"} <= ids.keys()
+    # recorded AA holders (one sold out on 2026-11-28): those still stocked must be found
+    recorded = {"C7525429", "C49118398", "C5457110"}
+    with closing(sqlite3.connect(f"file:{Path('data/components.db').resolve()}?mode=ro", uri=True)) as conn, conn:
+        stocked = {row[0] for row in conn.execute(
+            f"SELECT lcsc FROM components WHERE stock >= 10 AND lcsc IN ({','.join('?' * len(recorded))})",
+            sorted(recorded))}
+    if not stocked:
+        pytest.skip("no recorded AA holder is stocked any more")
+    assert stocked <= ids.keys()
     assert "C964881" not in ids
     assert {"name": "Battery Size", "op": "=", "value": "AA"} in result["filters_applied"]["spec_filters"]
     assert not result["parsed"]["detected"].get("unsupported_constraints")

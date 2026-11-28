@@ -652,6 +652,16 @@ def _temperature_clause(spec_filter: SpecFilter) -> tuple[str, list[float]]:
     }[spec_filter.operator]
 
 
+def _connector_clause(f: SpecFilter, connector_columns: bool) -> tuple[str, list[Any]]:
+    """A whole count or pitch, compared as the build read it: "6", "6P" and "6Pin" alike."""
+    if connector_columns and f.name in CONNECTOR_FILTER_COLUMNS:
+        return f"AND {CONNECTOR_FILTER_COLUMNS[f.name]} = ?", [connector_value(f.name, f.value)]
+    return ("AND EXISTS (SELECT 1 FROM json_each(components.attributes) j "
+            "WHERE json_extract(j.value, '$[0]') = ? "
+            "AND connector_value(?, json_extract(j.value, '$[1]')) = ?)",
+            [f.name, f.name, connector_value(f.name, f.value)])
+
+
 def build_spec_filter_clauses(
     spec_filters: list[SpecFilter],
     *,
@@ -721,16 +731,9 @@ def build_spec_filter_clauses(
 
     for f in spec_filters:
         if isinstance(f, ConnectorFilter):
-            if connector_columns and f.name in CONNECTOR_FILTER_COLUMNS:
-                sql_clauses.append(f"AND {CONNECTOR_FILTER_COLUMNS[f.name]} = ?")
-                params.append(connector_value(f.name, f.value))
-            else:
-                sql_clauses.append(
-                    "AND EXISTS (SELECT 1 FROM json_each(components.attributes) j "
-                    "WHERE json_extract(j.value, '$[0]') = ? "
-                    "AND connector_value(?, json_extract(j.value, '$[1]')) = ?)"
-                )
-                params.extend([f.name, f.name, connector_value(f.name, f.value)])
+            clause, clause_params = _connector_clause(f, connector_columns)
+            sql_clauses.append(clause)
+            params.extend(clause_params)
 
     # Group multi-value "=" filters (like multiple Interface values) for OR logic
     grouped_filters = _group_multi_value_filters(
@@ -825,6 +828,15 @@ def build_spec_filter_clauses(
                 ignored.append({"filter": f"{spec_filter.name} {spec_filter.operator} {spec_filter.value}",
                                 "reason": "memory size could not be parsed"})
             continue
+        # An explicit count or pitch ("Number of Pins = 6P") reads listings as parsed ones do: "6" and
+        # "6P" alike; a composite ("2P (3P Missing 1P)") stays unmatched, a value it can't read is text
+        if (type(spec_filter) is SpecFilter and spec_filter.operator == "="
+                and spec_filter.name in CONNECTOR_FILTER_COLUMNS
+                and connector_value(spec_filter.name, spec_filter.value) is not None):
+            clause, clause_params = _connector_clause(spec_filter, connector_columns)
+            sql_clauses.append(clause)
+            params.extend(clause_params)
+            continue
         # Get all possible attribute names (including aliases)
         attr_names = get_attribute_names(spec_filter.name)
         if temperature_columns and set(attr_names) == set(TEMPERATURE_RANGE_ATTRIBUTES):
@@ -912,8 +924,9 @@ def build_spec_filter_clauses(
                         params.append(parsed_value)
                     continue
 
-        # Fall back to LIKE patterns for specs without pre-computed columns
-        parser = _numeric_parser(spec_filter.name, attr_names)
+        # Fall back to LIKE patterns for specs without pre-computed columns (or a value the column's
+        # parser can't read: "Noise <= 50uVpp" is reported as unreadable, not as a text spec)
+        parser = _numeric_parser(spec_filter.name, attr_names) or (column_info[1] if column_info else None)
         is_impedance_at_freq = spec_filter.name.lower() == "impedance @ frequency"
 
         parsed_value = None

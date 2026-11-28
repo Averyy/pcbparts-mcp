@@ -1072,10 +1072,11 @@ class TestConnectorRequirements:
             assert ("json_each" in " ".join(clauses)) is not connector_columns
             rows = conn.execute("SELECT attributes FROM components WHERE 1=1 " + " ".join(clauses), params)
             assert {json.loads(row[0])[0][1] for row in rows} == wanted
-            # Explicit values continue using their existing exact string comparison.
-            clauses, params, _, _ = build_spec_filter_clauses([SpecFilter(name, "=", "2")])
+            # Explicit values are read the same way since 0.10.14 ("2" and "2P" alike, composites left out)
+            clauses, params, _, _ = build_spec_filter_clauses(
+                [SpecFilter(name, "=", "2")], connector_columns=connector_columns)
             rows = conn.execute("SELECT attributes FROM components WHERE 1=1 " + " ".join(clauses), params)
-            assert [json.loads(row[0])[0][1] for row in rows] == ["2"]
+            assert {json.loads(row[0])[0][1] for row in rows} == wanted
 
     @pytest.mark.parametrize("subcategory,name,share,applied", [
         ("Wire To Board Connector", "Number of Pins", .899, False),

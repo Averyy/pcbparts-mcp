@@ -65,16 +65,23 @@ Short names:
 | MOSFETs | `Vgs(th)`, `Vds`, `Id`, `Rds(on)` |
 | Diodes | `Vr`, `If`, `Vf` |
 | BJTs | `Vceo`, `Ic` |
-| Regulators | `Vout`, `Iout`, `Quiescent Current` (`Iq`, `standby current`, `Supply Current (Iq)`) |
+| Regulators | `Vout`, `Iout`, `Quiescent Current` (`Iq`, `standby current`, `Supply Current (Iq)`), `Noise` (`Output Noise`) |
 | ICs | `Supply Voltage` (also a level shifter's VCCA/VCCB) |
 | Isolated parts | `Isolation Voltage` |
 | Passives | `Capacitance`, `Resistance`, `Inductance`, `Voltage`, `Tolerance`, `Power`, `DCR`, `Isat` |
 | Crystals, oscillators | `Frequency`, `Load Capacitance` |
+| Filters, IR receivers | `Frequency - Center` |
 | RF inductors | `Frequency - Self Resonant`, `Q @ Frequency` |
 | ESD/TVS | `Junction Capacitance`, `Reverse Stand-Off Voltage (Vrwm)` |
 | Any part | `Operating Temperature` (°C) |
 
 **Ranges.** Supply and output voltages are often listed as ranges ("2.7V~5.5V"): `=` matches a range that includes the value, `>=` one that reaches it, `<=` one that goes down to it. Operating temperature works the same way: `<= -40` means rated down to -40°C, `>= 85` up to 85°C, and `= "-40~85"` covers both ends. In a query, `-40°C` means rated down to it and `105C` up to it. A dual-rail output (`±12V`) matches only a `±12V` filter. Maximum ratings listed as a range use the top end (`4.5V~37V` is 37V); an asymmetric tolerance uses its largest deviation (`-20%~+80%` is 80%).
+
+**Several listed values.** A part listing several (a multi-band filter's `Frequency - Center` "1.5611GHz、1.57542GHz、1.602GHz") passes when one of them does; a `>=` and `<=` pair must hold for the same one. `=` allows 5% on `Frequency` (2.4GHz matches 2.45GHz) but 1% on `Frequency - Center` (433.92MHz isn't 428MHz); for a whole band use `>=` and `<=`.
+
+**Counts and pitch.** An explicit `=` on `Number of Pins`, `Number of Contacts`, `Number of Positions` or `Pitch` reads values as a query does: `6`, `6P`, `6p` and `6Pin` match alike, as do `2.54` and `2.54mm`; a composite listing such as "2P (3P Missing 1P)" doesn't match.
+
+**LDO noise.** `Noise` is in volts rms (`<= 50uVrms`); "0.003%Vout" is converted at the part's own fixed output voltage (3.3V: 99uVrms). Adjustable parts' share-of-output figures, peak-to-peak and nV/√Hz figures count as unlisted. LCSC doesn't give the noise bandwidth.
 
 **Several `=` filters on one spec.** They match any of the values (OR), and each value matches what it would alone, ranges included. Supply specs (`Supply Voltage`, `Vin`) are the exception: a part must cover all the values (AND).
 
@@ -95,12 +102,13 @@ Short names:
 | MOSFETs | `mosfet`, `n-channel mosfet`, `p-channel mosfet`, `nmos`, `pmos` |
 | Regulators | `ldo`, `buck`, `boost`, `buck-boost`, `dc-dc` |
 | Crystals | `crystal`, `oscillator`, `tcxo` |
+| Filters | `saw filter`, `ceramic filter`, `crystal filter` |
 | Connectors | `usb-c`, `pin header`, `jst`, `terminal block`, `qwiic`, `3.5mm jack` |
 | LEDs | `led`, `rgb led`, `ws2812`, `neopixel` |
 | Cellular modules | `4g module`, `lte modem`, `nb-iot module`, `cat-m module` |
 | Interface ICs | `level shifter`, `rs485 transceiver`, `can transceiver` |
 | Drivers | `gate driver`, `motor driver`, `h-bridge`, `stepper driver`, `bldc driver` |
-| Other | `mcu`, `relay`, `usb pd`, `efuse`, `fuel gauge`, `mems microphone`, `schmitt trigger` |
+| Other | `mcu`, `relay`, `usb pd`, `efuse`, `fuel gauge`, `mems microphone`, `schmitt trigger`, `ir receiver`, `shield can`, `rf shield` |
 
 `inductor`, `relay`, `diode` and `motor driver` each search several subcategories. Supercapacitors aren't in JLCPCB's catalog; that search points to Mouser and DigiKey.
 

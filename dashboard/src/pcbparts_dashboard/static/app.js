@@ -376,6 +376,21 @@ function lookupsFailed(a, src) {
   return n;
 }
 
+/**
+ * The failed lookups a service's error answers may have cost, and whether that's a share. DigiKey's
+ * aren't counted by path: while both its API and ext got error answers, they're shared in proportion
+ * to each path's error answers, so neither claims failures the other's answers account for.
+ */
+function lookupsLost(a, src) {
+  const lost = lookupsFailed(a, src);
+  if (!lost || (src !== "digikey" && src !== "digikey_ext")) return { lost, shared: false };
+  const errs = (s) => errorGroups(own(a?.upstream_status, s)).reduce((x, [, v]) => x + v, 0);
+  const api = errs("digikey"), ext = errs("digikey_ext");
+  if (!api || !ext) return { lost, shared: false };
+  const extShare = Math.round((lost * ext) / (api + ext));
+  return { lost: src === "digikey_ext" ? extShare : lost - extShare, shared: true };
+}
+
 /** A service's error answers by status class; Mouser's limit replies (429) have their own notices. */
 function errorGroups(st, { skipMouser429 = false, src = "" } = {}) {
   return ERROR_GROUPS.map((g) => [g.label, g.keys.reduce((x, k) => x + (skipMouser429 && src === "mouser" && k === "429" ? 0 : own(st, k) || 0), 0)]).filter(([, v]) => v > 0);
@@ -634,14 +649,14 @@ function attentionItems(view, sc) {
     const groups = errorGroups(st, { skipMouser429: true, src });
     const bad = groups.reduce((x, [, v]) => x + v, 0);
     const hard = HARD_ERRORS.reduce((x, k) => x + (own(st, k) || 0), 0);
-    // error answers that cost no lookup are shown, muted, in the services table only
-    const lost = lookupsFailed(a, src);
+    // error answers that cost no lookup, or can't be tied to one, are shown, muted, in the services table only
+    const { lost, shared } = lookupsLost(a, src);
     if (lost === 0 || !((bad >= 3 && tot && bad / tot >= 0.02) || hard >= 5)) continue;
     // Mouser's transient retries, and DigiKey's API ones from server 0.10.11, are among the requests
     const retries = src === "mouser" || src === "digikey" ? own(a.distributors, src)?.retries : 0;
     const retryText = retries > 0 ? `; ${full(retries)} ${retries === 1 ? "was a retry" : "were retries"}` : "";
     const label = src === "digikey" && dkUnsplit ? DISTRIBUTOR_LABEL.digikey : upstreamLabel(src);
-    const lostText = lost > 0 ? `; ${plural(lost, "lookup")} failed` : "";
+    const lostText = lost > 0 ? `; ${shared ? "about " : ""}${plural(lost, "lookup")} failed` : "";
     const pbad = errorGroups(own(p?.upstream_status, src), { skipMouser429: true, src }).reduce((x, [, v]) => x + v, 0);
     items.push({ key: `errors:${src}`, count: bad, level: "warning", what: `${label}: ${full(bad)} of ${full(tot)} requests got an error answer.`,
       detail: groups.map(([l, v]) => `${l} ${full(v)}`).join(", ") + lostText + retryText + ".", since: since(pbad) });
@@ -1561,7 +1576,7 @@ function renderUpstreams(view) {
     const errs = st ? errorGroups(st) : [];
     // our own resends: the HTTP client's (upstream retries) and, for Mouser and DigiKey's API, the lookup's
     const resent = (u.retries || 0) + (src === "mouser" || src === "digikey" ? own(a.distributors, src)?.retries || 0 : 0);
-    return { src, u, tot, errs, resent, nErr: errs.reduce((x, [, v]) => x + v, 0), lost: lookupsFailed(a, src), held: u.rate_limited || 0, served: (u.sent || 0) + (u.cached || 0) };
+    return { src, u, tot, errs, resent, nErr: errs.reduce((x, [, v]) => x + v, 0), ...lookupsLost(a, src), held: u.rate_limited || 0, served: (u.sent || 0) + (u.cached || 0) };
   }).filter((r) => r.src !== "digikey_ext" || sumObj(r.u) + r.tot + r.held > 0); // ext only has a row when it was used
   const sources = info.map((r) => r.src);
   // columns with nothing in them for this range stay out; a sentence under the table says so instead
@@ -1570,8 +1585,8 @@ function renderUpstreams(view) {
     if (!r.nErr) return h("td");
     const kinds = r.errs.map(([l, v]) => (r.errs.length > 1 ? `${l} ${full(v)}` : l)).join(", ");
     // error answers that cost no lookup (resent, or answered another way) are quiet
-    if (r.lost === 0) return h("td", { class: "zero", text: `${full(r.nErr)} of ${full(r.tot)}: ${kinds}; no lookup failed` });
-    return h("td", { class: "hot", text: `${full(r.nErr)} of ${full(r.tot)}: ${kinds}${r.lost ? `; ${plural(r.lost, "lookup")} failed` : ""}` });
+    if (r.lost === 0) return h("td", { class: "zero", text: `${full(r.nErr)} of ${full(r.tot)}: ${kinds}; ${r.shared ? "lookup failures can't be split by path" : "no lookup failed"}` });
+    return h("td", { class: "hot", text: `${full(r.nErr)} of ${full(r.tot)}: ${kinds}${r.lost ? `; ${r.shared ? "about " : ""}${plural(r.lost, "lookup")} failed` : ""}` });
   };
   const rows = info.map((r) => h("tr", {},
     h("td", { class: "name", text: label(r.src), title: r.src }),
@@ -1601,7 +1616,8 @@ function renderUpstreams(view) {
     const apart = apartFrom?.text || (apartFrom?.start ? `from ${dayLabel(apartFrom.start)}` : "");
     if (apart) notes.append(h("span", { text: `DigiKey's API and ext requests are counted apart ${apart}.` }));
     if (hasResent) notes.append(h("span", { class: "opt-sm", text: "Resent: further tries after a timeout, dropped connection, server error or redirect; included in requests sent." }));
-    if (info.some((r) => r.nErr && r.lost === 0)) notes.append(h("span", { text: "Error answers in grey cost no lookup: a resend or another path answered." }));
+    if (info.some((r) => r.nErr && r.lost === 0 && !r.shared)) notes.append(h("span", { text: "Error answers in grey cost no lookup: a resend or another path answered." }));
+    if (info.some((r) => r.nErr && r.shared)) notes.append(h("span", { text: "DigiKey's failed lookups aren't counted by path: while both paths got error answers, they're shared by each path's error answers." }));
     const none = [!hasErr && "no error answers", !hasHeld && "nothing turned away by our own limits"].filter(Boolean);
     if (none.length) notes.append(h("span", { text: `${cap1(none.join(" and "))} in this range.` }));
   }

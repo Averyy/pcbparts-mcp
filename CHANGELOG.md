@@ -4,6 +4,26 @@ Notable changes to PCB Parts MCP, newest first.
 
 Versions follow semver. While the project is in beta (0.x), a minor release such as 0.7.0 can change replies; its **Breaking** section lists what to check. Patch releases don't change tool names, arguments or reply fields, except where noted. Entries before 0.6.0 are brief; the commit history has the details. Each version is tagged `vX.Y.Z`; from 0.10.5 only minor and major versions are GitHub releases, with every entry since the last one as the notes (0.8.21 to 0.10.4: every version).
 
+## 0.10.14 (2026-11-28)
+
+### Added
+
+- **`jlc_search`**: LDO output noise sorts (`sort_spec="Noise"`, also "Output Noise") and filters numerically (`Noise <= 50uVrms`, in nV, uV or mV); "0.003%Vout" figures are converted at the part's own fixed output voltage.
+- **`jlc_search`**: query part types for SAW, ceramic and crystal filters, IR receivers, and board-level shields ("shield can", "RF shield", "shielding cover").
+
+### Changed
+
+- **`jlc_search`**: an explicit pin, contact or position count matches listings written with or without "P".
+- **`jlc_search`**: an explicit `Pitch` matches listings written with or without "mm".
+
+### Fixed
+
+- **`jlc_search`**: `Frequency - Center` (filters, IR receivers) is numeric: ranges work, a part listing several centres matches through any of them, and `=` allows 1%.
+- **`jlc_search`**: a query frequency goes to `Frequency - Center` when the part type lists no `Frequency` ("SAW filter 162MHz").
+- **`jlc_search`**: "can" after "shield", "shielded" or "shielding" is a shield can, not the CAN bus, unless the query names a bus, interface, transceiver, controller or MCU.
+- **`jlc_search`**: a numeric filter value that can't be read is reported as unreadable, not as a text-only spec.
+- **Usage dashboard**: DigiKey failed lookups are attributed more accurately.
+
 ## 0.10.13 (2026-11-27)
 
 ### Fixed
