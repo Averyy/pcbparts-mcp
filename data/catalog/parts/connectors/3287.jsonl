@@ -592,7 +592,6 @@
 {"l":"C5124606","m":"1-2066502-3","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C5137457","m":"SM3ZS067U410-NUT1-R1200","f":"JAE Electronics","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C5142147","m":"DF19G-20S-1SD-GND","f":"HRS(Hirose)","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
-{"l":"C5143493","m":"TFM-105-02-S-D-K-TR","f":"Samtec","p":"SMD-10P","t":"e","c":3287,"d":"SMD-10P Connector Accessories ROHS","a":[],"x":0}
 {"l":"C5143843","m":"1217125-1","f":"TE Connectivity","p":"Plugin","t":"e","c":3287,"d":"插件 Connector Accessories ROHS","a":[],"x":0}
 {"l":"C5143898","m":"144684-1","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C5143926","m":"1744544-4","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
@@ -710,6 +709,7 @@
 {"l":"C5171235","m":"2-829261-2","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[["Features","-"]],"x":0}
 {"l":"C5171398","m":"B-040-22-N","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories","a":[],"x":0}
 {"l":"C5171421","m":"2-644488-5","f":"TE Connectivity","p":"Plugin","t":"e","c":3287,"d":"Plugin Connector Accessories ROHS","a":[],"x":0}
+{"l":"C5171577","m":"2106135-2","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C5171745","m":"640551-5","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C5171777","m":"1924487-2","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C5172085","m":"2154828-1","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
@@ -1040,6 +1040,7 @@
 {"l":"C17407788","m":"09140023001","f":"Harting Tech","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17409065","m":"0349512021","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C17410018","m":"09332006116","f":"Harting Tech","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
+{"l":"C17416440","m":"2371721-2","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17418455","m":"1729530401","f":"MOLEX","p":"-","t":"e","c":3287,"d":"2 Holder Micro-Fit(MX 3.0) - Connector Accessories ROHS","a":[["Type","Holder"],["Reference Series","Micro-Fit(MX 3.0)"],["Number of Pins","2"]],"x":0}
 {"l":"C17418575","m":"R280751000","f":"Radiall","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17418662","m":"M22-0340000","f":"Harwin","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
@@ -1734,6 +1735,7 @@
 {"l":"C52097445","m":"1119000087","f":"STEIPU","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C53069248","m":"ZKC517084","f":"Zhongke Wireless","p":"-","t":"e","c":3287,"d":"8.5mm - Connector Accessories ROHS","a":[["Diameter (φD)","8.5mm"]],"x":0,"n":1}
 {"l":"C53069292","m":"ZKA1041006","f":"Zhongke Wireless","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
+{"l":"C53130318","m":"2446122-2","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C53278772","m":"WAFER-MX2.0B-2PJK-GWS","f":"XUNPU","p":"P=2mm","t":"e","c":3287,"d":"P=2mm Connector Accessories ROHS","a":[["Type","Holder"],["Number of Pins","2"]],"x":0,"n":1}
 {"l":"C53278773","m":"WAFER-MX2.0B-3PJK-GWS","f":"XUNPU","p":"P=2mm","t":"e","c":3287,"d":"P=2mm Connector Accessories ROHS","a":[["Type","Holder"],["Number of Pins","3"]],"x":0,"n":1}
 {"l":"C53278774","m":"WAFER-MX2.0B-4PJK-GWS","f":"XUNPU","p":"P=2mm","t":"e","c":3287,"d":"P=2mm Connector Accessories ROHS","a":[["Type","Holder"],["Number of Pins","4"]],"x":0,"n":1}
