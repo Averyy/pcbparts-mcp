@@ -167,4 +167,5 @@
 {"l":"C54973498","m":"FSV9510F","f":"Forsinve","p":"QFN-16(4x4)","t":"e","c":3243,"d":"QFN-16(4x4) RFID ICs ROHS","a":[],"x":0,"n":1}
 {"l":"C55497656","m":"NF663","f":"Nyfea","p":"HVQFN-32(5x5)","t":"e","c":3243,"d":"HVQFN-32(5x5) RFID ICs ROHS","a":[["Voltage - Supply","3V~5.5V"],["Frequency","13.56MHz"],["transmission rate","848Kbit/s"],["Interface","I2C,SPI,UART"]],"x":0}
 {"l":"C55565766","m":"WF4455TD AS6T LG1","f":"WF","p":"SOT-23-6","t":"e","c":3243,"d":"SOT-23-6 RFID ICs ROHS","a":[],"x":0,"n":1}
+{"l":"C56622783","m":"FSV8943","f":"Forsinve","p":"QFN-24(4x4)","t":"e","c":3243,"d":"QFN-24(4x4) RFID ICs ROHS","a":[],"x":0,"n":1}
 {"l":"C56622784","m":"FSV956303","f":"Forsinve","p":"QFN-32(5x5)","t":"e","c":3243,"d":"QFN-32(5x5) RFID ICs ROHS","a":[],"x":0,"n":1}

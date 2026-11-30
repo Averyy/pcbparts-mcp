@@ -184,6 +184,7 @@
 {"l":"C505363","m":"5051521200","f":"MOLEX","p":"-","t":"e","c":3287,"d":"12 DuraClik(MX 2.0) Holder - Connector Accessories ROHS","a":[["Type","Holder"],["Reference Series","DuraClik(MX 2.0)"],["Number of Pins","12"]],"x":0}
 {"l":"C531486","m":"1-1586362-6","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"Sealing plug - Connector Accessories ROHS","a":[["Type","Sealing plug"]],"x":0}
 {"l":"C531496","m":"1-172210-1","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
+{"l":"C531503","m":"1-174587-1","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C531523","m":"1-1969443-4","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C531580","m":"1376395-1","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C531611","m":"1473140-1","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
@@ -584,7 +585,6 @@
 {"l":"C5122290","m":"1731120069","f":"MOLEX","p":"Plugin","t":"e","c":3287,"d":"Plugin Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C5124551","m":"0411-204-1605","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C5124553","m":"0411-353-0805","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
-{"l":"C5124554","m":"0413-204-2005","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C5124556","m":"0421-203-04141","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C5124561","m":"0460-229-16141","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"Key - Connector Accessories ROHS","a":[["Type","Key"]],"x":0}
 {"l":"C5124568","m":"1010-038-0606","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
@@ -867,6 +867,7 @@
 {"l":"C17185083","m":"GT25-24DS-R","f":"HRS(Hirose)","p":"-","t":"e","c":3287,"d":"Holder - Connector Accessories ROHS","a":[["Type","Holder"]],"x":0}
 {"l":"C17185085","m":"AT06-4S-CAP","f":"Amphenol ICC","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17185560","m":"MS27488-12-1","f":"Amphenol ICC","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
+{"l":"C17185577","m":"ATBS-PS-1805","f":"Amphenol ICC","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17186311","m":"AT04-2P-RT02","f":"Amphenol ICC","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17188124","m":"09030009957","f":"Harting Tech","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17188374","m":"RDG-LNA(4-40)-W1(01)","f":"HRS(Hirose)","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
@@ -905,7 +906,6 @@
 {"l":"C17214241","m":"2321927-4","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17215960","m":"202101","f":"Amphenol ICC","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17216110","m":"1054150004","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
-{"l":"C17216431","m":"1731120200","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17216876","m":"AHDP-16-04978","f":"Amphenol ICC","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17218676","m":"09664080001","f":"Harting Tech","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17219107","m":"LF10WBR-C2","f":"HRS(Hirose)","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
@@ -929,7 +929,6 @@
 {"l":"C17248593","m":"09330006216","f":"Harting Tech","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17250366","m":"1727040083","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C17251376","m":"DF22B/C-2RS/P-7.92","f":"HRS(Hirose)","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
-{"l":"C17252913","m":"0364-0-15-01-13-27-10-0","f":"Mill-Max Mfg. Corp.","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17252998","m":"1394909-2","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17257270","m":"ATM06-3S-CAP","f":"Amphenol ICC","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17257783","m":"09030009953","f":"Harting Tech","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
@@ -1082,6 +1081,7 @@
 {"l":"C17462094","m":"CAP-WD1CSPA1","f":"Amphenol ICC","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17467007","m":"09060480503","f":"Harting Tech","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17467261","m":"09691817422","f":"Harting Tech","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
+{"l":"C17467860","m":"02440000002","f":"Harting Tech","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C17470174","m":"ATP06-4S-NC12","f":"Amphenol ICC","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17470180","m":"SR30-P","f":"HRS(Hirose)","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17471053","m":"GT25-12DS-R","f":"HRS(Hirose)","p":"-","t":"e","c":3287,"d":"12 Holder - Connector Accessories ROHS","a":[["Type","Holder"],["Number of Pins","12"]],"x":0}
@@ -1583,7 +1583,6 @@
 {"l":"C32911747","m":"09670029007","f":"Harting Tech","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C32948294","m":"HSB31-212105","f":"CUI","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C32964826","m":"7157-6367-70","f":"Yazaki (China) Investment","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
-{"l":"C33450830","m":"2448530-1","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C33518343","m":"09380873101","f":"Harting Tech","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C34508017","m":"7123-7760-40","f":"Yazaki (China) Investment","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C34784187","m":"2050723-4","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
