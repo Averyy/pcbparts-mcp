@@ -117,7 +117,7 @@ async def test_find_alternatives_footprint_filter_checks_at_most_15(monkeypatch)
     candidates = [{"lcsc": f"C{n}", "package": "0402", "library_type": "extended", "price": 0.1,
                    "stock": 1000 - n, "specs": {}} for n in range(1, 61)]
 
-    async def get_part(lcsc):
+    async def get_part(lcsc, answered=None):
         return dict(original)
 
     async def search(**kwargs):

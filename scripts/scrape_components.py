@@ -40,6 +40,9 @@ from pcbparts_mcp.catalog_files import (
     write_price_tiers, write_sold_out,
 )
 
+from pcbparts_mcp.datasheet_links import stored_maker_datasheet
+from pcbparts_mcp.text import without_surrogates
+
 # Configure logging for scraper output
 logging.basicConfig(
     level=logging.INFO,
@@ -233,6 +236,9 @@ def transform_part(item: dict[str, Any], subcategory_id: int) -> dict[str, Any]:
     # No datasheet of any kind on JLCPCB (about 3% of parts): only then, to keep the files small
     if not any(item.get(k) for k in ("dataManualUrl", "dataManualFileAccessIdUrl", "dataManualOfficialLink")):
         part["n"] = 1
+    # The maker's own datasheet where JLCPCB also has a copy (which can be an old revision)
+    if link := stored_maker_datasheet(item):
+        part["o"] = link
     # Every price break, for price_tiers.tsv.gz only: write_catalog keeps "$t" out of the part files
     if tiers := price_tiers(prices):
         part["$t"] = tiers
@@ -267,7 +273,7 @@ async def make_request(
     except WaferTimeout:
         raise ValueError("JLCPCB request timed out")
     response.raise_for_status()
-    data = response.json()
+    data = without_surrogates(response.json())
 
     if data.get("code") != 200:
         raise ValueError(f"API error: {data.get('message', 'Unknown')}")
@@ -736,10 +742,18 @@ def write_scrape_outputs(
     # what the last scrape that listed them had), until a scrape lists them again (catalog/sold_out/,
     # committed). Read from the previous catalog before write_catalog replaces it.
     sold_out: dict[str, dict[str, Any]] | None = None
+    previous_links: dict[str, str] = {}
+
+    def noting_links(parts: Iterable[tuple[str, dict[str, Any]]]) -> Iterable[tuple[str, dict[str, Any]]]:
+        for slug, part in parts:
+            if link := part.get("o"):
+                previous_links[part["l"]] = link
+            yield slug, part
+
     if results:
         try:
             today_codes = {part.get("l") for parts in results.values() for part in parts}
-            previous_parts = (read_catalog(catalog_dir, prices=(catalog_dir / "prices.tsv").exists())
+            previous_parts = (noting_links(read_catalog(catalog_dir, prices=(catalog_dir / "prices.tsv").exists()))
                               if (catalog_dir / "stock.tsv").exists() else ())
             sold_out, sold_out_changes = update_sold_out(previous_parts, today_codes, read_sold_out(catalog_dir),
                                                          now.date().isoformat())
@@ -779,6 +793,15 @@ def write_scrape_outputs(
             code = part["l"]
             stored = previous_prices.get(code)
             prices[code] = stored if stored is not None else part.get("$")
+    # Maker datasheet links follow the same rule, so a listing whose link comes and goes or changes
+    # form from day to day can't rewrite the part files every day: a stored one stays until the
+    # weekly refresh, a new one is kept at once.
+    if not refresh_prices:
+        for parts in unique_results.values():
+            for part in parts:
+                if (link := previous_links.get(part["l"])) and not part.get("n"):  # "n": no datasheet now
+                    part["o"] = link
+    logger.info(f"Maker datasheet links: {sum('o' in part for parts in unique_results.values() for part in parts):,} parts")
     progress.category_counts = write_catalog(catalog_dir, unique_results, prices)
     progress.total_parts = sum(progress.category_counts.values())
     if sold_out is not None:

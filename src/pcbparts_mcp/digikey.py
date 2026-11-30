@@ -31,6 +31,7 @@ from .extensions import AddressCapReached, ExtFailed, ExtUnavailable, Charge, Di
 from .distributor_store import DistributorStore
 from .lifecycle import Reading, digikey_status, last_buy_date, utc_text
 from .search.mpn import NOT_SENT_HINTS, distributor_match, not_sent_reason, same_jst_part
+from .text import without_surrogates
 
 logger = logging.getLogger(__name__)
 
@@ -876,7 +877,8 @@ class DigiKeyClient:
             self._store.put_answer("digikey", cache_key, {"not_found": True}, False, fetched_at)
             self._store.put_not_listed(product_number, "digikey", fetched_at)
             return Lookup({}, "not_found", fetched_at)
-        result = {"results": answer.results, "total": len(answer.results), "observed_at": utc_text(fetched_at)}
+        result = {"results": without_surrogates(answer.results), "total": len(answer.results),
+                  "observed_at": utc_text(fetched_at)}
         # Store the same result shape as an API answer
         self._store.put_answer("digikey", cache_key, result, True, fetched_at)
         self._store.put_readings(self._ext_readings(answer.statuses, fetched_at), also_as=product_number)
@@ -886,7 +888,7 @@ class DigiKeyClient:
     def _ext_readings(statuses: list[tuple[str, str, str | None, str | None]], fetched_at: float) -> list[Reading]:
         """Each part's lifecycle reading from status text and an optional last-buy date."""
         readings = []
-        for mpn, maker, status_text, buy_by in statuses:
+        for mpn, maker, status_text, buy_by in without_surrogates(statuses):
             if mpn:
                 status, raw = digikey_status(status_text)
                 readings.append(Reading(mpn, maker, "digikey", status, raw, fetched_at, last_buy_date=buy_by))
@@ -1074,7 +1076,7 @@ def _json_object(response: httpx.Response) -> dict[str, Any] | None:
     """The reply's JSON object; None when the body isn't one (empty, not JSON, or another JSON
     value). The body itself never goes into a message or the log."""
     try:
-        data = response.json()
+        data = without_surrogates(response.json())
     except ValueError:  # JSONDecodeError and undecodable bytes
         return None
     return data if isinstance(data, dict) else None

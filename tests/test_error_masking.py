@@ -21,7 +21,7 @@ class _RaisingClient:
     def __init__(self, exc: Exception):
         self._exc = exc
 
-    async def get_part(self, lcsc):
+    async def get_part(self, lcsc, answered=None):
         raise self._exc
 
     async def close(self):

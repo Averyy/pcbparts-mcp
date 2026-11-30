@@ -19,7 +19,7 @@ logger = logging.getLogger(__name__)
 MAX_FILE_BYTES = 95_000_000
 WARN_FILE_BYTES = 50_000_000
 # transform_part's order, excluding the independently stored stock and price.
-_PART_KEYS = ("l", "m", "f", "p", "t", "c", "d", "a", "x", "n")
+_PART_KEYS = ("l", "m", "f", "p", "t", "c", "d", "a", "x", "n", "o")
 # Stored outside the part files: stock and price in stock.tsv/prices.tsv, the price breaks ("$t")
 # in PRICE_TIERS_FILE, which is never committed.
 _STORED_APART = ("s", "$", "$t")

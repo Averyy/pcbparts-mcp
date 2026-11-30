@@ -154,6 +154,23 @@ def test_window_hourly_nulls_and_wait_maxima(store):
     assert result["distributor_limits"]["mouser"]["held_back_hours"] == [2, None, None]
 
 
+def test_jlcpcb_slot_waits_by_eastern_hour(store):
+    """Server 0.10.15's JLCPCB slot waits are split into Eastern days as the database's are."""
+    first = save_day(store, "2026-11-20", snapshots=(23,)) | {
+        "jlcpcb_slot_waits": {"jobs": 10, "waited": 3, "longest_ms": 30000,
+                              "waited_hours": [0] * 23 + [3], "longest_ms_hours": [0] * 23 + [30000]}}
+    second = save_day(store, "2026-11-21", snapshots=(2,)) | {
+        "jlcpcb_slot_waits": {"jobs": 4, "waited": 1, "longest_ms": 500,
+                              "waited_hours": [1] + [0] * 23, "longest_ms_hours": [500] + [0] * 23}}
+    store.merge_day(first, "2026-11-21T00:00:30Z")
+    store.merge_day(second, "2026-11-22T00:00:30Z")
+    result = EasternRecords(store, dt("2026-11-22T01:00:00Z")).window(
+        dt("2026-11-20T23:00:00Z"), dt("2026-11-21T02:00:00Z"))
+    waits = result["jlcpcb_slot_waits"]
+    assert waits["longest_ms_hours"] == [30000, 500, 0] and waits["longest_ms"] == 30000
+    assert waits["waited_hours"] == [3, 1, 0] and waits["waited"] == 4
+
+
 def test_missing_utc_day_marks_approx_and_preserves_known_fields(store):
     save_day(store, "2026-11-21", snapshots=(5,))
     records = EasternRecords(store, dt("2026-11-22T00:00:00Z"))

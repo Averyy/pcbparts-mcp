@@ -276,7 +276,7 @@ class TestFootprintPads:
             f"^^1~100~100~0~{n}~end~~~#0000FF" for n in (1, 3, 4, 5, 6, 7)]}, "verify": True}
         components = {"a" * 32: symbol, "b" * 32: _SWITCH_FOOTPRINT}
 
-        async def get_part(lcsc):
+        async def get_part(lcsc, answered=None):
             return {"lcsc": lcsc, "model": "SK13D07VG4", "has_easyeda_footprint": True,
                     "easyeda_symbol_uuid": "a" * 32, "easyeda_footprint_uuid": "b" * 32, "subcategory": "Slide Switches"}
 
@@ -287,6 +287,7 @@ class TestFootprintPads:
     async def test_pinout_footprint(self, pinout_client):
         result = await server.jlc_get_pinout(lcsc="C2681581", footprint=True)
         assert result["footprint"]["pad_count"] == 6 and "footprint=true" not in result["note"]
+        assert list(result["footprint"])[-2:] == ["non_plated_holes", "pads"] and result["footprint"]["non_plated_holes"] == []
 
     async def test_pinout_points_to_it(self, pinout_client):
         result = await server.jlc_get_pinout(lcsc="C2681581")

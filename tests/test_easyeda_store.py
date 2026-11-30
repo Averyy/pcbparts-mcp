@@ -686,7 +686,7 @@ class FakePinoutClient:
     def footprint_confirmed_recently(self, lcsc, symbol_uuid):
         return self.confirmed_recently
 
-    async def get_part(self, lcsc):
+    async def get_part(self, lcsc, answered=None):
         return {"lcsc": lcsc, "has_easyeda_footprint": True, "easyeda_symbol_uuid": SYM, "model": "M"}
 
     async def get_easyeda_component(self, uuid):

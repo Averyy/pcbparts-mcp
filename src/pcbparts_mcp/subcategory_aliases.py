@@ -8,6 +8,7 @@ IMPORTANT: All alias targets must match actual subcategory names in the database
 Run validation script before committing changes to ensure all mappings are valid.
 """
 
+from collections import Counter
 import re
 import difflib
 from typing import Any
@@ -85,6 +86,7 @@ SUBCATEGORY_ALIASES: dict[str, str] = {
     "mlcc": "multilayer ceramic capacitors mlcc - smd/smt",
     "smd capacitor": "multilayer ceramic capacitors mlcc - smd/smt",
     "ceramic capacitor": "multilayer ceramic capacitors mlcc - smd/smt",
+    "multilayer ceramic capacitor": "multilayer ceramic capacitors mlcc - smd/smt",
     "smd ceramic capacitor": "multilayer ceramic capacitors mlcc - smd/smt",
     "electrolytic": "aluminum electrolytic capacitors - smd",
     "electrolytic capacitor": "aluminum electrolytic capacitors - smd",
@@ -726,6 +728,21 @@ SUBCATEGORY_ALIASES: dict[str, str] = {
 }
 
 
+_LDO = "voltage regulators - linear, low drop out (ldo) regulators"
+_PLD = "programmable logic device (cplds/fpgas)"
+# Names for subcategory_name only, not query keywords as SUBCATEGORY_ALIASES' keys are (smart_parser):
+# as keywords "fpga" turned "fpga config prom" into an FPGA search (0.10.15 review)
+NAME_ONLY_ALIASES: dict[str, str] = {
+    "resistor chip": "chip resistor - surface mount",
+    "resistors chip": "chip resistor - surface mount",
+    **dict.fromkeys(("linear voltage regulator", "linear voltage regulator (ldo)", "linear voltage regulators (ldo)",
+                     "ldo regulator", "ldo voltage regulator", "low dropout regulator", "low drop out regulator"), _LDO),
+    "adcs": "analog to digital converters (adc)",  # "ADCs/DACs - Special Purpose" starts with "adcs"
+    # "CPLD/FPGA" is listed with no parts in stock
+    **dict.fromkeys(("fpga", "fpgas", "cpld", "cplds"), _PLD),
+}
+
+
 def resolve_subcategory_name(
     name: str,
     name_to_id: dict[str, int],
@@ -736,7 +753,10 @@ def resolve_subcategory_name(
     Matching priority:
     1. Common alias (e.g., "MLCC" -> "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
     2. Exact match (e.g., "crystals" -> "crystals")
-    3. Shortest containing match (e.g., "crystal" -> "crystals" not "crystal oscillators")
+    3. A plural's singular alias ("ceramic capacitors"), unless a name starts with the plural
+       ("Timers") or the singular names a family of subcategories ("motor drivers")
+    4. Shortest containing match (e.g., "crystal" -> "crystals" not "crystal oscillators")
+    5. The same words as exactly one name, in another order ("Connectors Wire To Board")
 
     Args:
         name: Subcategory name or alias to resolve
@@ -750,7 +770,7 @@ def resolve_subcategory_name(
         return None
 
     if aliases is None:
-        aliases = SUBCATEGORY_ALIASES
+        aliases = {**SUBCATEGORY_ALIASES, **NAME_ONLY_ALIASES}
 
     name_lower = name.lower()
 
@@ -764,12 +784,36 @@ def resolve_subcategory_name(
     if name_lower in name_to_id:
         return name_to_id[name_lower]
 
+    # A plural of an alias: "ceramic capacitors" is "ceramic capacitor" (SMD MLCCs), not the shortest name
+    # containing it ("through hole ceramic capacitors"). Not when a catalog name starts with the plural and
+    # the alias points elsewhere: the shortest containing name is taken, as before ("Timers" is "Timers /
+    # Counters", though "timer" means 555 timers); a plural that needs its singular's target gets its own
+    # alias ("adcs")
+    # A singular that names a family of subcategories ("motor driver": four) isn't followed either: its
+    # alias is one member, here the smallest (10 parts), where "Motor Drivers" found brushed DC ones
+    singular = name_lower[:-1]
+    if len(name_lower) > 3 and name_lower.endswith("s") and singular not in SUBCATEGORY_GROUPS:
+        alias_target = aliases.get(singular)
+        if alias_target in name_to_id and (alias_target.startswith(name_lower) or not any(
+                subcat.startswith(name_lower) for subcat in name_to_id)):
+            return name_to_id[alias_target]
+
     # Collect all partial matches (query contained in subcategory name)
     matches: list[tuple[str, int]] = []
     for subcat_name_lower, subcat_id in name_to_id.items():
         if name_lower in subcat_name_lower:
             matches.append((subcat_name_lower, subcat_id))
 
+    if not matches:
+        # The same words as exactly one subcategory's name, in another order ("Connectors Wire To Board"):
+        # not merely contained in one, where the shortest such name was often another part type ("MOSFET
+        # Transistors" was only silicon carbide FETs, "Board to Board Connectors" wire-to-board ones)
+        wanted = _any_order_words(name_lower)
+        if sum(wanted.values()) >= 2:
+            same = {subcat_id for subcat_name_lower, subcat_id in name_to_id.items()
+                    if _any_order_words(subcat_name_lower) == wanted}
+            if len(same) == 1:
+                return same.pop()
     if not matches:
         return None
 
@@ -778,6 +822,17 @@ def resolve_subcategory_name(
     # "crystals" (8 chars) is shorter, so it wins
     matches.sort(key=lambda x: len(x[0]))
     return matches[0][1]
+
+
+_NAME_WORD = re.compile(r"[a-z0-9]+")
+_NAME_FILLER = frozenset({"a", "and", "for", "of", "or", "the", "with"})
+
+
+def _any_order_words(name_lower: str) -> Counter:
+    """A lowercase name's words, counted, for the any-order match: no filler words, a plural's "s"
+    dropped ("regulators" = "regulator"; "bus" and "gas" stay)."""
+    return Counter(w[:-1] if len(w) > 3 and w.endswith("s") else w
+                   for w in _NAME_WORD.findall(name_lower) if w not in _NAME_FILLER)
 
 
 # The same hint on every unknown name, in jlc_search, jlc_stock_check and jlc_search_help

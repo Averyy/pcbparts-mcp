@@ -903,7 +903,7 @@ class TestAlternativeCandidates:
                   "stock": 100000 - i, "specs": {**N60, "Current - Continuous Drain(Id)": "300mA", "RDS(on)": "3Ω@10V"}}
                  for i in range(50)]
 
-        async def get_part(lcsc):
+        async def get_part(lcsc, answered=None):
             return json.loads(json.dumps(C2557))
 
         async def search(**kwargs):
@@ -1080,7 +1080,7 @@ async def real_alternative_records(monkeypatch):
             client.set_categories(database.get_categories_for_client())
             checked = []
 
-            async def get_part(lcsc):
+            async def get_part(lcsc, answered=None):
                 return original
 
             async def search(**kwargs):

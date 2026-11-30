@@ -23,7 +23,7 @@ MAX_COMPRESSED_BYTES = 16 * 1024 * 1024
 COUNT_MAPS = frozenset({
     "tools", "apps", "reasons", "why_empty", "upstream", "parts_asked",
     "per_ip_refusals", "lcsc_lookups", "distributor_apps", "distributor_limits",
-    "datasheet_links", "db_waits", "lifecycle_inputs", "bad_request_reasons",
+    "datasheet_links", "db_waits", "jlcpcb_slot_waits", "lifecycle_inputs", "bad_request_reasons",
     "tool_apps", "latency", "popular_terms", "distributors",
 })
 NESTED_COUNT_MAPS = frozenset({
@@ -49,7 +49,7 @@ def _validate_field(value, path: tuple) -> None:
     is_list = (
         path in (("hours",), ("failed_hours",), ("refused_hours",))
         or (root == "distributor_limits" and key == "held_back_hours")
-        or (root == "db_waits" and key in ("waited_hours", "longest_ms_hours"))
+        or (root in ("db_waits", "jlcpcb_slot_waits") and key in ("waited_hours", "longest_ms_hours"))
         or (root == "latency" and key == "counts")
     )
     valid = True

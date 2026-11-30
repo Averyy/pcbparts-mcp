@@ -37,13 +37,13 @@ async def _reply(tool, arguments):
 
 
 @pytest.mark.parametrize(("tool", "arguments"), [
-    ("jlc_search", {"query": "10k", "subcategory_name": "Chip Resistors"}),
-    ("jlc_stock_check", {"query": "10k", "subcategory_name": "Chip Resistors"}),
-    ("jlc_search_help", {"subcategory": "Chip Resistors"}),
+    ("jlc_search", {"query": "10k", "subcategory_name": "Chip Resistorz"}),
+    ("jlc_stock_check", {"query": "10k", "subcategory_name": "Chip Resistorz"}),
+    ("jlc_search_help", {"subcategory": "Chip Resistorz"}),
 ])
 async def test_every_tool_answers_an_unknown_subcategory_alike(tool, arguments):
     reply = await _reply(tool, arguments)
-    assert reply["error"] == "Subcategory not found: 'Chip Resistors'"
+    assert reply["error"] == "Subcategory not found: 'Chip Resistorz'"
     assert reply["hint"] == SUBCATEGORY_NOT_FOUND_HINT
     assert reply["similar_subcategories"][0]["name"] == "Chip Resistor - Surface Mount"
 

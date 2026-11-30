@@ -41,6 +41,7 @@ from pcbparts_mcp.easyeda_store import (  # noqa: E402
     PADS_SEED_FILE, PadsRow, format_checked, pack_pads, read_pads_csv, seed_checked_at, write_pads_csv,
 )
 from pcbparts_mcp.pinout import parse_easyeda_footprint  # noqa: E402
+from pcbparts_mcp.text import without_surrogates  # noqa: E402
 
 DATA_DIR = Path(__file__).parent.parent / "data"
 DEFAULT_CATEGORIES = ("Connectors",)
@@ -110,7 +111,7 @@ async def fetch_pads(session, uuid: str) -> str | None:
         return None
     if response.status_code in (403, 429):
         raise Blocked(f"HTTP {response.status_code} for {uuid}")
-    data = response.json() if response.status_code == 200 else None
+    data = without_surrogates(response.json()) if response.status_code == 200 else None
     if response.status_code == 404 or (isinstance(data, dict) and data.get("code") == 404):
         return "[]"
     if response.status_code != 200 or not isinstance(data, dict) or not data.get("success"):

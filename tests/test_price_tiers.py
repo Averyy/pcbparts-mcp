@@ -346,6 +346,58 @@ class TestDatabaseBuild:
             db.close()  # before the temporary directory goes (Windows)
 
 
+class TestRefreshedPrices:
+    """0.10.15: C57112 read price 0.004 (prices.tsv, 4 days old) beside a first break of 0.0103. price
+    is the first break when the breaks are newer, dated by prices_as_of; jlc_search sorts on it."""
+
+    def _rows(self, db_path):
+        with closing(sqlite3.connect(db_path)) as conn:
+            return (dict(conn.execute("SELECT lcsc, price FROM components")),
+                    dict(conn.execute("SELECT key, value FROM metadata")).get("prices_as_of"))
+
+    def _build(self, tmp_path, tiers_text=None, tiers=TIERS, **manifest):
+        data = _data_dir(tmp_path, tiers_text=tiers_text, tiers=tiers)
+        path = data / "manifest.json"
+        dates = {**json.loads(path.read_text(encoding="utf-8")), **manifest}
+        path.write_text(json.dumps({k: v for k, v in dates.items() if v is not None}), encoding="utf-8")
+        build_database(data, data / "c.db", verbose=False)
+        return self._rows(data / "c.db")
+
+    def test_newer_breaks_set_the_price_and_its_date(self, tmp_path):
+        prices, as_of = self._build(tmp_path)
+        assert prices == {"C25531": 0.027, "C2": 0.002, "C3": None}  # C2 and C3 have no breaks
+        assert as_of == SCRAPED
+
+    @pytest.mark.parametrize("updated", ["2026-11-19T22:00:00+00:00", SCRAPED, "2026-11-17T22:00:00"],
+                             ids=["older", "same", "naive"])
+    def test_breaks_not_newer_than_the_weekly_prices_change_nothing(self, tmp_path, updated):
+        prices, as_of = self._build(tmp_path, prices_updated_at=updated)
+        assert prices == {"C25531": 0.0271, "C2": 0.002, "C3": None} and as_of == updated
+
+    def test_without_a_weekly_date_the_scrape_date_decides(self, tmp_path):
+        # Data from before 0.9.0: prices scraped with the stock (2026-11-18), after these breaks
+        assert self._build(tmp_path, prices_updated_at=None)[0]["C25531"] == 0.0271
+
+    def test_without_the_file_the_weekly_prices_stay(self, tmp_path):
+        prices, as_of = self._build(tmp_path, tiers=None)
+        assert prices["C25531"] == 0.0271 and as_of == "2026-11-12T20:00:00+00:00"
+
+    def test_a_malformed_file_changes_no_price(self, tmp_path):
+        good = "".join(f"C{n}\t1\t0.5\n" for n in range(1, 30000))
+        prices, as_of = self._build(tmp_path, tiers_text=f"#scraped_at\t{SCRAPED}\n{good}C5\t1\t0.5\n")
+        assert prices == {"C25531": 0.0271, "C2": 0.002, "C3": None} and as_of == "2026-11-12T20:00:00+00:00"
+
+    def test_price_sort_uses_the_refreshed_price(self, tmp_path):
+        _data_dir(tmp_path, tiers={"C2": "1:0.9", "C25531": "1:0.027"})
+        build_database(tmp_path, tmp_path / "c.db", verbose=False)
+        db = ComponentDatabase(db_path=tmp_path / "c.db", data_dir=tmp_path)
+        try:
+            found = db.search(subcategory_id=2, min_stock=0, library_type="all", sort_by="price")
+            assert [(p["lcsc"], p["price"]) for p in found["results"]][:2] == [("C25531", 0.027), ("C2", 0.9)]
+        finally:
+            db.close()  # before the temporary directory goes (Windows)
+
+
 def load_price_tiers_ahead(conn, catalog_dir, header):
     """load_price_tiers four days before the header's time: refused as ahead of the build's clock."""
     moment = datetime.fromisoformat(header)
@@ -387,9 +439,9 @@ class TestReplies:
         reply = await server.jlc_get_parts(["C25531", "C2", "C3"])
         assert list(reply)[:4] == ["data_as_of", "prices_as_of", "price_tiers_as_of", "total"]
         assert (reply["data_as_of"], reply["prices_as_of"], reply["price_tiers_as_of"]) == (
-            "2026-11-18T22:00:00Z", "2026-11-12T20:00:00Z", "2026-11-17T22:00:00Z")
+            "2026-11-18T22:00:00Z", "2026-11-17T22:00:00Z", "2026-11-17T22:00:00Z")
         tiered, untiered, unpriced = reply["results"]
-        assert tiered["price"] == 0.0271  # the weekly 1-piece price keeps its meaning (prices_as_of)
+        assert tiered["price"] == LADDER[0]["price"] == 0.027  # today's break, not prices.tsv's 0.0271 of 11-12
         assert tiered["prices"] == LADDER  # 50200+ only repeated 50000+'s price
         assert list(tiered)[6:8] == ["price", "prices"]
         assert untiered["prices"] == [{"qty": "1+", "price": 0.002}]  # no breaks in that scrape
@@ -411,9 +463,9 @@ class TestReplies:
     async def test_get_part_by_mpn(self, use_db):
         use_db("tiers")
         reply = await server.jlc_get_part(mpn="0402WGF1001TCE")
-        assert reply["price_tiers_as_of"] == "2026-11-17T22:00:00Z" and reply["prices_as_of"] == "2026-11-12T20:00:00Z"
+        assert reply["price_tiers_as_of"] == "2026-11-17T22:00:00Z" and reply["prices_as_of"] == "2026-11-17T22:00:00Z"
         part = reply["results"][0]
-        assert part["prices"] == LADDER and part["price"] == 0.0271
+        assert part["prices"] == LADDER and part["price"] == 0.027
         assert list(part)[5:7] == ["price", "prices"] and part["data_source"]["kind"] == "snapshot"
         several = await server.jlc_get_part(mpn="RC0402")
         assert [p.get("prices") for p in several["results"]] == [[{"qty": "1+", "price": 0.002}], None]
@@ -423,6 +475,7 @@ class TestReplies:
         reply = await server.jlc_get_parts(["C25531"])
         assert reply["price_tiers_as_of"] is None and db.price_tiers_as_of() is None
         assert reply["results"][0]["prices"] == [{"qty": "1+", "price": 0.0271}]
+        assert reply["results"][0]["price"] == 0.0271 and reply["prices_as_of"] == "2026-11-12T20:00:00Z"
         mpn = await server.jlc_get_part(mpn="0402WGF1001TCE")
         assert mpn["price_tiers_as_of"] is None and mpn["results"][0]["prices"] == [{"qty": "1+", "price": 0.0271}]
 
@@ -431,6 +484,7 @@ class TestReplies:
         reply = await server.jlc_search(query="C25531")
         assert reply["results"] and all("prices" not in part for part in reply["results"])
         assert "price_tiers_as_of" not in reply
+        assert reply["results"][0]["price"] == 0.027 and reply["prices_as_of"] == "2026-11-17T22:00:00Z"
 
 
 @pytest.mark.parametrize("price,tiers,expected", [

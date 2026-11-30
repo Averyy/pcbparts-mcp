@@ -1,8 +1,11 @@
 """EasyEDA pinout parser for extracting pin information from component symbols."""
 
 import json
+import math
 import re
 from typing import Any
+
+from .text import without_surrogates
 
 # Pre-compiled regex patterns for extracting pin labels
 _START_LABEL_PATTERN = re.compile(r"~([^~]+)~start~~~")
@@ -72,7 +75,7 @@ def _parse_unit(data: dict[str, Any]) -> list[dict[str, Any]]:
     # Handle both string and dict dataStr
     if isinstance(data_str, str):
         try:
-            data_str = json.loads(data_str)
+            data_str = without_surrogates(json.loads(data_str))
         except (json.JSONDecodeError, TypeError):
             return []
 
@@ -142,7 +145,7 @@ _PAD_LAYERS = {"1": "top", "2": "bottom", "11": "through_hole"}
 
 
 def parse_easyeda_footprint(data: dict[str, Any]) -> dict[str, Any] | None:
-    """Footprint name, source link, pad summary and pads from an EasyEDA footprint (docType 4).
+    """Footprint name, source link, pad summary, pads and non-plated holes from an EasyEDA footprint (docType 4).
 
     A pad is PAD~{shape}~{x}~{y}~{width}~{height}~{layer}~{net}~{number}~{hole radius}~{points}~
     {rotation}~{id}~{slot length}~... in 10-mil units. Positions are mm from the footprint's
@@ -150,11 +153,15 @@ def parse_easyeda_footprint(data: dict[str, Any]) -> dict[str, Any] | None:
     From design-session reports: a slide switch's pins had numbers only, so its common and throws
     couldn't be told apart without pad positions; a U.FL footprint was another maker's; and a "72P"
     module footprint had 77 pads.
+
+    A non-plated hole (a connector's locating peg) is HOLE~{x}~{y}~{radius}~{id}~{locked}, listed in
+    non_plated_holes ([] when there are none): copper across one fails DRC, and C240840's and
+    C165948's pegs were missing. Holes drawn as regions aren't listed.
     """
     data_str = data.get("dataStr", {})
     if isinstance(data_str, str):
         try:
-            data_str = json.loads(data_str)
+            data_str = without_surrogates(json.loads(data_str))
         except (json.JSONDecodeError, TypeError):
             return None
     if not isinstance(data_str, dict):
@@ -163,6 +170,8 @@ def parse_easyeda_footprint(data: dict[str, Any]) -> dict[str, Any] | None:
     try:
         ox, oy = float(head.get("x") or 0), float(head.get("y") or 0)
     except (TypeError, ValueError):
+        ox = oy = 0.0
+    if not (math.isfinite(ox) and math.isfinite(oy)):  # "nan" and "inf" read as floats
         ox = oy = 0.0
     pads = []
     for element in data_str.get("shape") or []:
@@ -175,6 +184,8 @@ def parse_easyeda_footprint(data: dict[str, Any]) -> dict[str, Any] | None:
             rotation = float(f[11] or 0) if len(f) > 11 else 0.0
             slot = float(f[13] or 0) if len(f) > 13 else 0.0
         except (ValueError, IndexError):
+            continue
+        if not all(map(math.isfinite, (x, y, w, h, hole_r, rotation, slot))):  # "nan" is a float too
             continue
         if round(rotation) % 180 == 90:
             w, h = h, w
@@ -190,9 +201,22 @@ def parse_easyeda_footprint(data: dict[str, Any]) -> dict[str, Any] | None:
             pad["hole"] = _mm(2 * hole_r)
             if slot > 0:
                 pad["slot_length"] = _mm(slot)
+        if not all(map(math.isfinite, (pad["x"], pad["y"], *pad["size"], pad.get("hole", 0), pad.get("slot_length", 0)))):
+            continue  # past a float's range once in mm (1e308 doubled)
         pads.append(pad)
     if not pads:
         return None
+    holes = []
+    for element in data_str.get("shape") or []:
+        if not isinstance(element, str) or not element.startswith("HOLE~"):
+            continue
+        try:
+            x, y, radius = (float(v) for v in element.split("~")[1:4])
+        except ValueError:
+            continue
+        hole = {"x": _mm(x - ox), "y": _mm(y - oy), "diameter": _mm(2 * radius)}
+        if radius > 0 and all(map(math.isfinite, hole.values())):
+            holes.append(hole)
     pads.sort(key=lambda p: _sort_key(p["number"]))
     sizes: dict[str, int] = {}
     for pad in pads:
@@ -211,6 +235,7 @@ def parse_easyeda_footprint(data: dict[str, Any]) -> dict[str, Any] | None:
     result["pad_sizes"] = [{"size": k, "count": n} for k, n in sorted(sizes.items(), key=lambda kv: -kv[1])]
     if link := para.get("link"):
         result["source_link"] = link
+    result["non_plated_holes"] = sorted(holes, key=lambda h: (h["x"], h["y"]))
     result["pads"] = pads
     return result
 
@@ -225,7 +250,7 @@ def _common_pitch(pads: list[dict[str, Any]]) -> float | None:
         return None
     counts: dict[float, int] = {}
     for i, a in enumerate(pads):
-        nearest = min(((a["x"] - b["x"]) ** 2 + (a["y"] - b["y"]) ** 2) ** 0.5
+        nearest = min(math.hypot(a["x"] - b["x"], a["y"] - b["y"])  # "** 2" overflowed on huge positions
                       for j, b in enumerate(pads) if j != i)
         if nearest > 0:
             key = round(nearest, 2)

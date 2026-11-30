@@ -4,6 +4,33 @@ Notable changes to PCB Parts MCP, newest first.
 
 Versions follow semver. While the project is in beta (0.x), a minor release such as 0.7.0 can change replies; its **Breaking** section lists what to check. Patch releases don't change tool names, arguments or reply fields, except where noted. Entries before 0.6.0 are brief; the commit history has the details. Each version is tagged `vX.Y.Z`; from 0.10.5 only minor and major versions are GitHub releases, with every entry since the last one as the notes (0.8.21 to 0.10.4: every version).
 
+## 0.10.15 (2026-12-01)
+
+### Added
+
+- **`jlc_get_part`**: snapshot replies give `maker_datasheet` where JLCPCB also keeps its own, possibly older, copy.
+- **`jlc_get_pinout(footprint=true)`**: `non_plated_holes` (locating pegs).
+- **`subcategory_name`**: the same words in another order resolve, as do "Linear Voltage Regulators (LDO)" and "Resistors Chip".
+- **`/mcp/stats`**: `jlcpcb_slot_waits`; the usage dashboard warns at 10 s.
+
+### Changed
+
+- **`jlc_get_part`, `jlc_stock_check` (one LCSC code)**: after 10 s without JLCPCB, the snapshot row with `live_failed` and a "JLCPCB is slow" note.
+- **`cse_search`, `cse_get_kicad`**: reply at once while SamacSys is down; stored answers still work.
+- **`price`**: daily, equal to the first price tier (`prices_as_of` dates it); weekly without tiers.
+- **`datasheet_pdf` links**: 20 at once, then 60 a minute (was 20).
+- **`jlc_get_part`**: the snapshot `hint` warns that `datasheet_pdf` can be an old revision.
+- **`jlc_search`**: faster when every match fits on one page, and empty searches' `why_empty` checks about a quarter cheaper.
+- **Docker Compose**: the CPU limit and catalog threads are settings (`PCBPARTS_CPUS`, `DB_WORKERS`; default 3).
+
+### Fixed
+
+- **Datasheet links**: no trailing backslash on Molex links; `maker_datasheet` is never JLCPCB's own copy (it's `datasheet_pdf` when no maker link is listed).
+- **All tools and the scrapes**: a broken character (half an emoji) in upstream or stored data no longer fails a call or the day's data.
+- **`jlc_get_pinout(footprint=true)`**: unreadable pad numbers no longer fail the call.
+- **`jlc_search`**: `why_empty`'s suggested `next_call` is as strict as the search (a strict one could refuse words the search had skipped), and the empty-search hint no longer counts "-1 extended" parts.
+- **`subcategory_name`**: a plural goes where its singular does ("ceramic capacitors": SMD MLCCs; "male headers": pin headers).
+
 ## 0.10.14 (2026-11-28)
 
 ### Added

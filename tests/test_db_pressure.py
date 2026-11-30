@@ -153,7 +153,7 @@ async def test_live_network_waits_do_not_count(monkeypatch):
     pressure = DatabasePressure(Clock())
     entered, release = asyncio.Event(), asyncio.Event()
 
-    async def lookup(lcsc):
+    async def lookup(lcsc, answered=None):
         entered.set()
         await release.wait()
         return {"lcsc": lcsc}

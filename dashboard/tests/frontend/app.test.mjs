@@ -983,6 +983,20 @@ test("a dismissal the server refuses is undone on the page and said", async () =
   assert.equal(app.el("attention").querySelector("p.undo"), null);
 });
 
+test("a long JLCPCB slot wait is a notice and a row (server 0.10.15)", () => {
+  const longest = [0, 0, 12_500, ...Array(21).fill(0)];
+  const app = setup(payload({ edays: [day("2026-11-23", {
+    complete: false, partial_end: true, upstream: { jlcpcb: { sent: 40, waited: 6 } },
+    jlcpcb_slot_waits: { jobs: 40, waited: 6, longest_ms: 12_500, waited_hours: [0, 0, 6, ...Array(21).fill(0)], longest_ms_hours: longest },
+  })] }));
+  const items = app.attentionItems(app.view(), app.scope(app.view()));
+  const slot = items.find((it) => it.key === "jlcpcb_slot_waits:long");
+  assert.ok(slot, items.map((it) => it.key).join(", "));
+  assert.match(slot.what, /A JLCPCB request waited 12\.5 s for a free request slot/);
+  assert.match(slot.detail, /6 of 40 JLCPCB requests had to wait/);
+  assert.equal(app.context.eventCounts(app.view().agg, app.view().recs).get("jlcpcb_slot_waits:long"), slot.count);
+});
+
 test("every count-based notice has a stable key, and live state has none", () => {
   const app = setup(payload({ kept_across_restarts: false, last_fetch: { ok: true, at, health_error: "timed out" }, edays: [day("2026-11-23", {
     complete: false, partial_end: true, ...refusals(3),

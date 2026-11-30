@@ -1,6 +1,7 @@
 """JLCPCB API client for searching electronic components."""
 
 import asyncio
+import contextlib
 import contextvars
 import heapq
 import logging
@@ -22,6 +23,8 @@ from wafer import (
     WaferTimeout,
 )
 
+from .datasheet_links import is_jlcpcb_file, item_maker_datasheet, jlcpcb_file_link, listed_link
+from .text import without_surrogates
 from .config import (
     JLCPCB_SEARCH_URL,
     JLCPCB_DETAIL_URL,
@@ -158,12 +161,18 @@ def _normalize_package_for_matching(pkg: str) -> str:
     return pkg
 
 
+# Bound at import: some tests replace this module's time with a stand-in that has no monotonic
+_MONOTONIC = time.monotonic
+
 # A datasheet_pdf link closer than this to expiring isn't served: the caller needs time to fetch it
 PDF_LINK_MIN_REMAINING = 300
 PDF_LINK_SECONDS = 1800  # how long JLCPCB signs a datasheet link for (x-oss-expires)
-# /mcp/datasheet/<lcsc> signs links on request: at most this many JLCPCB lookups a minute for all
-# callers together (links already held are reused), so the short links can't drive JLCPCB traffic
-DATASHEET_SIGNINGS_PER_MINUTE = 20
+# /mcp/datasheet/<lcsc> signs links on request: DATASHEET_BURST at once when idle, then this many JLCPCB
+# lookups a minute for all callers together (links already held are reused), so the short links can't
+# drive JLCPCB traffic. 20 a minute turned away 38 and 52 visits a day (2026-11-29/30): a board's BOM
+# opens its links together.
+DATASHEET_SIGNINGS_PER_MINUTE = 60
+DATASHEET_BURST = 20
 DATASHEET_MAX_WAIT = 30
 DATASHEET_LINK_CACHE_MAX = 5000
 # A part without a datasheet PDF isn't looked up again for this long
@@ -223,41 +232,6 @@ def datasheet_pdf_link(url: str | None, now: float | None = None) -> tuple[str |
     if expires is None or expires - (time.time() if now is None else now) < PDF_LINK_MIN_REMAINING:
         return None, None
     return url, datetime.fromtimestamp(expires, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-
-
-_TI_DATASHEET = re.compile(
-    r"^https?://(?:www\.)?ti\.com(?:\.cn)?(?:/cn)?/lit/(?:gpn/([\w.-]+?)/?|ds/(?:symlink/)?([\w.-]+?)\.pdf)(?:[?#].*)?$",
-    re.IGNORECASE)
-
-
-def maker_datasheet_link(*urls: str | None) -> str | None:
-    """The maker's own datasheet from JLCPCB's listing (dataManualOfficialLink, or a maker link LCSC
-    gives as its datasheet). TI's come as ti.com.cn/cn/lit/ds/symlink/x.pdf?ts=.. or ti.com/cn/lit/gpn/x
-    and become the stable English ti.com/lit/ds/symlink/x.pdf or ti.com/lit/gpn/x (which redirects to
-    the PDF). A gpn isn't turned into a PDF name: LM73100's datasheet is lm7310.pdf. Other links are
-    kept as listed (some need their query, Infineon's ?fileId=); LCSC's own aren't maker links."""
-    for url in urls:
-        url = url.strip() if isinstance(url, str) else ""  # a listing can hold anything
-        if not url.startswith(("https://", "http://")):
-            continue
-        try:
-            host = urlparse(url).netloc.lower()
-        except ValueError:  # "Invalid IPv6 URL": not a link to give (it failed the whole part)
-            continue
-        if not host or "lcsc.com" in host:
-            continue
-        if ti := _TI_DATASHEET.match(url):
-            if ti.group(1):
-                return f"https://www.ti.com/lit/gpn/{ti.group(1).lower()}"
-            return f"https://www.ti.com/lit/ds/symlink/{ti.group(2).lower()}.pdf"
-        return url
-    return None
-
-
-def item_maker_datasheet(item: dict[str, Any]) -> str | None:
-    """A JLCPCB item's maker datasheet (a reply's maker_datasheet): maker_datasheet_link of its
-    official link, else of its datasheet link when that is the maker's."""
-    return maker_datasheet_link(item.get("dataManualOfficialLink"), item.get("dataManualUrl"))
 
 
 def lcsc_datasheet_pdf(product: dict[str, Any] | None) -> str | None:
@@ -321,12 +295,13 @@ def _lcsc_product_url(value: Any, code: str | None) -> str | None:
 
 def _cached_datasheet(part: dict[str, Any], now: float) -> str | None:
     """The /mcp/datasheet link a cached live part gives without a request: JLCPCB's signed PDF
-    unless about to expire (then None: it is signed again), else (JLCPCB had none) the maker's
-    datasheet or LCSC's copy, as datasheet_pdf_url would choose."""
+    unless about to expire (then None: it is signed again), else the maker's datasheet, JLCPCB's
+    unsigned copy or LCSC's copy, as datasheet_pdf_url would choose."""
     if part.get("datasheet_pdf_expires"):
         return None if _pdf_link_expiring(part, now) else part.get("datasheet_pdf")
     copy = part.get("datasheet_pdf")
-    return part.get("maker_datasheet") or (copy if copy and _on_lcsc(copy) else None)
+    own = copy if copy and jlcpcb_file_link({"dataManualUrl": copy}) else None
+    return part.get("maker_datasheet") or own or (copy if copy and _on_lcsc(copy) else None)
 
 
 def _pdf_link_expiring(result: dict[str, Any] | None, now: float) -> bool:
@@ -392,11 +367,12 @@ class JLCPCBClient:
         # Part details cache: lcsc -> (timestamp, result_dict | None)
         self._part_cache: dict[str, tuple[float, dict[str, Any] | None]] = {}
         # Signed datasheet links for /mcp/datasheet: lcsc -> (url or None, valid until), and the
-        # shared signing budget: a burst of 20, replenished one slot every 3 seconds.
+        # shared signing budget: a burst of DATASHEET_BURST, then one a second (DATASHEET_SIGNINGS_PER_MINUTE).
         self._datasheet_links: dict[str, tuple[str | None, float]] = {}
         self._datasheet_clock = clock or time.time
+        self._slot_clock = _MONOTONIC  # JLCPCB slot waits (tests replace it)
         self._datasheet_sleep = sleep or asyncio.sleep
-        self._datasheet_tokens = float(DATASHEET_SIGNINGS_PER_MINUTE)
+        self._datasheet_tokens = float(DATASHEET_BURST)
         self._datasheet_updated: float | None = None
         self._datasheet_inflight: dict[str, asyncio.Task[str | None]] = {}
         # Locks for thread-safe cache access during concurrent async operations
@@ -580,7 +556,7 @@ class JLCPCBClient:
         try:
             response = await _sent("lcsc", self._get_lcsc_session().get(LCSC_PRODUCT_URL, params={"productCode": lcsc}))
             response.raise_for_status()
-            data = response.json()
+            data = without_surrogates(response.json())
         except (WaferError, ValueError) as e:
             logger.warning(f"LCSC product data unavailable for {lcsc}: {type(e).__name__}")
             return None
@@ -747,7 +723,7 @@ class JLCPCBClient:
         IP-based blocking when the server handles many simultaneous requests.
         """
         # Limit concurrent requests to JLCPCB to prevent IP blocking at scale
-        async with self._get_jlcpcb_semaphore():
+        async with self._jlcpcb_slot():
             session = self._get_jlcpcb_session()
             # Sanitize logged values to prevent log injection (control chars can manipulate terminal/logs)
             raw_keyword = str(params.get('keyword', params))
@@ -794,7 +770,7 @@ class JLCPCBClient:
                 raise JLCPCBUnavailable(f"JLCPCB returned HTTP {e.status_code} — try again later")
             # A 200 that isn't a JSON object (an error page): our message, the decoder's stays in the log
             try:
-                data = response.json()
+                data = without_surrogates(response.json())
             except ValueError as e:
                 logger.warning(f"JLCPCB reply not JSON ({e}): {log_keyword}")
                 raise JLCPCBUnavailable("JLCPCB returned an unreadable response — try again later") from e
@@ -814,6 +790,22 @@ class JLCPCBClient:
         if self._easyeda_semaphore is None:
             self._easyeda_semaphore = asyncio.Semaphore(EASYEDA_CONCURRENT_LIMIT)
         return self._easyeda_semaphore
+
+    @contextlib.asynccontextmanager
+    async def _jlcpcb_slot(self):
+        """One of the shared JLCPCB request slots. How long getting it took goes to /mcp/stats
+        (jlcpcb_slot_waits): a slow JLCPCB fills them and everyone waits. A wait given up (a slow
+        lookup falling back to the snapshot cancels it) is counted too: those are the longest."""
+        semaphore = self._get_jlcpcb_semaphore()
+        waiting_since = self._slot_clock()
+        try:
+            await semaphore.acquire()
+        finally:
+            stats.count_jlcpcb_slot_wait(self._slot_clock() - waiting_since)
+        try:
+            yield
+        finally:
+            semaphore.release()
 
     def _get_jlcpcb_semaphore(self) -> asyncio.Semaphore:
         """Get or create semaphore for rate-limiting JLCPCB requests.
@@ -1084,7 +1076,7 @@ class JLCPCBClient:
                     return result, "checked"
 
                 response.raise_for_status()
-                data = response.json()
+                data = without_surrogates(response.json())
 
                 # Check response structure
                 if data.get("success") is True:
@@ -1199,7 +1191,7 @@ class JLCPCBClient:
                 url = EASYEDA_SYMBOL_URL.format(uuid=quote(uuid, safe=''))
 
                 response = await _sent("easyeda_components", session.get(url))
-                data = response.json() if response.status_code == 200 else None
+                data = without_surrogates(response.json()) if response.status_code == 200 else None
 
                 # EasyEDA answers a missing symbol with HTTP 200 and {"success": false, "code": 404}
                 if response.status_code == 404 or (isinstance(data, dict) and data.get("code") == 404):
@@ -1393,15 +1385,20 @@ class JLCPCBClient:
             result["reel_qty"] = item.get("encapsulationNumber")
             # LCSC's datasheet link is a viewer page, and some parts have none (empty or null);
             # JLCPCB's own copy is a direct PDF behind a link that expires (see datasheet_pdf_link)
-            result["datasheet"] = item.get("dataManualUrl") or None
+            result["datasheet"] = listed_link(item.get("dataManualUrl")) or None
             pdf_url, pdf_expires = datasheet_pdf_link(item.get("dataManualFileAccessIdUrl"))
+            # JLCPCB has no PDF for some parts (TPS61023DRLR C919459) but lists the maker's link
+            maker = item_maker_datasheet(item)
             if pdf_url:
                 result["datasheet_pdf"] = pdf_url
                 result["datasheet_pdf_expires"] = pdf_expires
-            # JLCPCB has no PDF for some parts (TPS61023DRLR C919459) but lists the maker's link
-            if maker := item_maker_datasheet(item):
+            elif not maker and (own := jlcpcb_file_link(item)):
+                # Its own unsigned copy (C5213), when no maker link is listed: it is on jlcpcb.com,
+                # which may refuse plain downloaders, so the maker's link comes first, as before 0.10.15
+                result["datasheet_pdf"] = own
+            if maker:
                 result["maker_datasheet"] = maker
-            if not pdf_url and not maker:
+            if not result.get("datasheet_pdf") and not maker:
                 result["datasheet_note"] = ("JLCPCB has no datasheet PDF for this part; find it on the "
                                             "manufacturer's site by its part number.")
             # Missing or malformed for some parts; the product-detail URL works from the code.
@@ -1546,7 +1543,7 @@ class JLCPCBClient:
             "has_more": has_more,
         }
 
-    async def get_part(self, lcsc: str) -> dict[str, Any] | None:
+    async def get_part(self, lcsc: str, answered: asyncio.Event | None = None) -> dict[str, Any] | None:
         """Get full details for a specific part, including EasyEDA footprint availability.
 
         Results are cached for 1 hour to reduce API calls. Stock/price changes
@@ -1569,6 +1566,8 @@ class JLCPCBClient:
                 cached = entry
         if cached is not None:
             _count_upstream("jlcpcb", "cached")
+            if answered is not None:  # JLCPCB's answer is in hand: an EasyEDA re-check below isn't JLCPCB's delay
+                answered.set()
             timestamp, cached_result = cached
             if cached_result is not None and cached_result.get("has_easyeda_footprint") is None:
                 # The footprint was unknown when this part was cached (EasyEDA error or rate limit).
@@ -1591,6 +1590,8 @@ class JLCPCBClient:
         }
 
         response = await self._request(JLCPCB_SEARCH_URL, params)
+        if answered is not None:  # JLCPCB has answered: a caller waiting on it stops counting (server._live_within)
+            answered.set()
         data = response.get("data", {})
         component_info = data.get("componentPageInfo") or {}
         items = component_info.get("list") or []
@@ -1616,13 +1617,13 @@ class JLCPCBClient:
     async def datasheet_pdf_url(self, lcsc: str) -> str | None:
         """The link the /mcp/datasheet/<lcsc> redirect gives, in the order a live reply prefers:
         JLCPCB's PDF, signed and valid for at least PDF_LINK_MIN_REMAINING; else the maker's
-        datasheet (maker_datasheet: item_maker_datasheet); else LCSC's PDF (apply_lcsc_fallback's,
-        only on an LCSC host). None if the part or all three aren't found. Never a link taken from
-        the request.
+        datasheet (maker_datasheet: item_maker_datasheet); else JLCPCB's own unsigned file
+        (jlcpcb_file_link); else LCSC's PDF (apply_lcsc_fallback's, only on an LCSC host). None if the
+        part or all four aren't found. Never a link taken from the request.
 
         Reuses a link from the part cache or an earlier redirect; otherwise makes one JLCPCB search
         request (never EasyEDA, unlike get_part), and one to LCSC when JLCPCB lists neither PDF nor
-        maker link. A burst beyond DATASHEET_SIGNINGS_PER_MINUTE waits for its slot, up to
+        maker link. Beyond DATASHEET_BURST at once a visit waits for its slot, up to
         DATASHEET_MAX_WAIT seconds (raises DatasheetLinkBusy beyond it). Simultaneous visits for
         a part share one request. JLCPCB errors raise ValueError (JLCPCBUnavailable), as elsewhere.
         """
@@ -1670,7 +1671,7 @@ class JLCPCBClient:
         now = self._datasheet_clock()
         spacing = 60 / DATASHEET_SIGNINGS_PER_MINUTE
         if self._datasheet_updated is not None:
-            self._datasheet_tokens = min(float(DATASHEET_SIGNINGS_PER_MINUTE),
+            self._datasheet_tokens = min(float(DATASHEET_BURST),
                                         self._datasheet_tokens + max(0, now - self._datasheet_updated) / spacing)
         self._datasheet_updated = now
         delay = max(0.0, (1 - self._datasheet_tokens) * spacing)
@@ -1688,7 +1689,7 @@ class JLCPCBClient:
             found, url = await self._held_datasheet(lcsc)
             if found:
                 # The reserved slot went unused (for example, get_part refreshed this link).
-                self._datasheet_tokens = min(float(DATASHEET_SIGNINGS_PER_MINUTE), self._datasheet_tokens + 1)
+                self._datasheet_tokens = min(float(DATASHEET_BURST), self._datasheet_tokens + 1)
                 return url
         stats.count_datasheet_link("signed")
         if delay:
@@ -1713,10 +1714,13 @@ class JLCPCBClient:
         return url
 
     async def _unsigned_datasheet(self, lcsc: str, item: dict[str, Any]) -> str | None:
-        """For a JLCPCB item without its own PDF, the link a live reply gives instead: the maker's
-        (maker_datasheet), else LCSC's PDF (asking LCSC, as get_part does), if it is on an LCSC host."""
+        """For a JLCPCB item without a signed PDF, the link a live reply gives instead: the maker's
+        (maker_datasheet), else JLCPCB's own unsigned copy (on jlcpcb.com, which may refuse plain
+        downloaders), else LCSC's PDF (asking LCSC, as get_part does), if it is on an LCSC host."""
         if maker := item_maker_datasheet(item):
             return maker
+        if own := jlcpcb_file_link(item):
+            return own
         pdf = lcsc_datasheet_pdf(await self.lcsc_product(lcsc))
         return pdf if pdf and _on_lcsc(pdf) else None
 
@@ -1780,7 +1784,7 @@ class JLCPCBClient:
                     logger.warning(f"EasyEDA footprint fetch for {uuid} got HTTP {response.status_code}; "
                                    f"pausing land checks for {pause:.0f}s")
                     return None, "blocked"
-                data = response.json() if response.status_code == 200 else None
+                data = without_surrogates(response.json()) if response.status_code == 200 else None
                 if response.status_code == 404 or (isinstance(data, dict) and data.get("code") == 404):
                     pads: list[dict[str, Any]] = []  # EasyEDA has no such footprint
                 else:

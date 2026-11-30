@@ -9,6 +9,8 @@ from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
 
+_SURROGATE = re.compile("[\ud800-\udfff]")
+
 import wafer
 
 logger = logging.getLogger(__name__)
@@ -674,5 +676,13 @@ def write_source_json(source: str, source_url: str, sensors: list[dict], stats: 
         "missed_scrapes": missed,
         "sensors": sensors + kept,
     }
-    path.write_text(json.dumps(output, indent=2, ensure_ascii=False), encoding="utf-8")
+    # Half an emoji ("\ud83d" in a page's JSON) can't be written as UTF-8: as U+FFFD instead. Written
+    # whole or not at all: a write that failed half way left an empty file that failed the sensor build.
+    text = _SURROGATE.sub("\ufffd", json.dumps(output, indent=2, ensure_ascii=False))
+    partial = path.with_name(path.name + ".partial")
+    try:
+        partial.write_text(text, encoding="utf-8")
+        partial.replace(path)
+    finally:
+        partial.unlink(missing_ok=True)
     logger.info(f"Wrote {len(sensors)} sensors to {path}" + (f" (+{len(kept)} kept)" if kept else ""))

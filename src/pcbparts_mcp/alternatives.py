@@ -1933,7 +1933,7 @@ def unit_price_at_quantity(
 def _price_at_quantity(price: float | None, tiers: list[tuple[int, float]], quantity: int) -> tuple[float | None, bool]:
     """(unit price at quantity, whether a price break above the first gave it). Below the second
     break the part's own qty-1 price is used, not its first break's: the snapshot's first break is
-    the daily scrape's, while price is the weekly one or a fresher live one, so at quantity 1 the
+    the daily scrape's, while price can be an older weekly one or a fresher live one, so at quantity 1 the
     order total would disagree with unit_price_diff."""
     eligible = [tier for tier in tiers if tier[0] <= quantity]
     if not eligible or max(eligible)[0] == min(tiers)[0]:

@@ -148,7 +148,7 @@ async def test_find_alternatives_checks_the_band(splitter_db, monkeypatch):
              "stock": 9000, "price": 1.0, "specs": {"Frequency Range": "5MHz~1GHz"}}]
     searched = []
 
-    async def get_part(lcsc):
+    async def get_part(lcsc, answered=None):
         return json.loads(json.dumps(original))
 
     async def search(**kwargs):

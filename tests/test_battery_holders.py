@@ -194,7 +194,8 @@ async def test_size_search_matches_catalog_fts_exactly(local_client, query, fts)
 
 async def test_holder_scope_retains_existing_18650_holders(local_client):
     holders = await all_parts(local_client, "battery holder")
-    assert holders and {p["subcategory"].lower() for p in holders.values()} == {*HOLDER_NAMES, "battery accessories"}
+    # Battery accessories only when the catalog stocks a holder there (none on 2026-11-30)
+    assert holders and {p["subcategory"].lower() for p in holders.values()} - {"battery accessories"} == HOLDER_NAMES
     cells = await all_parts(local_client, "18650 battery holder")
     assert {"C5290175", "C2988620"} <= cells.keys() <= holders.keys()
     control = get_db().search(query="18650 battery holder", min_stock=0, library_type="all", limit=100_000)

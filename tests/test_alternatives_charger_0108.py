@@ -125,7 +125,7 @@ async def test_candidate_lists_and_savings_enforce_required_setpoints(monkeypatc
     ]
     client = JLCPCBClient()
 
-    async def get_part(lcsc):
+    async def get_part(lcsc, answered=None):
         return original
 
     async def search(**kwargs):

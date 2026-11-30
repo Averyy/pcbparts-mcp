@@ -273,8 +273,8 @@ class TestSnapshotByDefault:
             "data_source": {"kind": "snapshot", "provider": "JLCPCB", "observed_at": SCRAPED_AT},
             "datasheet_pdf": "https://pcbparts.dev/mcp/datasheet/C7950",
             "has_easyeda_footprint": True, "easyeda_symbol_uuid": SYMBOL, "easyeda_footprint_uuid": FOOTPRINT,
-            "data_as_of": SCRAPED_AT, "prices_as_of": "2026-11-16T20:00:00Z",
-            "price_tiers_as_of": "2026-11-19T15:10:00Z", "hint": server._SNAPSHOT_HINT}
+            "data_as_of": SCRAPED_AT, "prices_as_of": "2026-11-19T15:10:00Z",
+            "price_tiers_as_of": "2026-11-19T15:10:00Z", "hint": server._SNAPSHOT_HINT + server._OLD_DATASHEET_HINT}
         assert not set(LIVE_ONLY) & set(reply)
         assert all(field in reply["hint"] for field in ("live=true", "min_order", "reel_qty", "lcsc_url"))
         assert outcome(reply) == "ok" and lookups() == counted(snapshot=1)
@@ -308,6 +308,7 @@ class TestSnapshotByDefault:
         the seed and store don't know has has_easyeda_footprint null, never an EasyEDA request."""
         reply = await server.jlc_get_part(lcsc="C5252902")
         assert "datasheet_pdf" not in reply and reply["no_datasheet"] is True
+        assert reply["hint"] == server._SNAPSHOT_HINT  # no link, so nothing about its revision
         assert "live=true" in reply["no_datasheet_note"]
         assert (reply["has_easyeda_footprint"], reply["easyeda_symbol_uuid"], reply["easyeda_footprint_uuid"]) == (
             None, None, None)
@@ -392,7 +393,7 @@ class TestFallback:
             "subcategory_id": 11, "mounting_type": "smd", "description": "Dual-core RP2040 microcontroller",
             "gone": True, "gone_since": "2026-11-16", "last_stock": 15,
             "data_source": {"kind": "snapshot", "provider": "JLCPCB", "observed_at": None},
-            "data_as_of": SCRAPED_AT, "prices_as_of": "2026-11-16T20:00:00Z",
+            "data_as_of": SCRAPED_AT, "prices_as_of": "2026-11-19T15:10:00Z",
             "price_tiers_as_of": "2026-11-19T15:10:00Z", "live_failed": True, "live_error": message,
             "note": reply["note"]}
         assert reply["note"].startswith("JLCPCB didn't answer, so this is what the daily snapshot of 2026-11-19 kept")

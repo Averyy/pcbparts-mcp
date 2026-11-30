@@ -3,7 +3,7 @@
 import pytest
 
 import pcbparts_mcp.server as server
-from pcbparts_mcp import call_log, stats
+from pcbparts_mcp import call_log, cse, stats
 from pcbparts_mcp.catalog_files import read_catalog, write_catalog
 
 
@@ -95,6 +95,8 @@ def _no_real_footprint_store(monkeypatch):
         monkeypatch.setattr(server, name, "")
     monkeypatch.setattr(server, "MOUSER_EXTRA_API_KEYS", [])
     monkeypatch.setattr(server, "MOUSER_KEY_WARNINGS", [])
+    monkeypatch.setattr(server, "CSE_LOGIN_WARNINGS", [])
+    monkeypatch.setattr(cse, "CSE_EXTRA_LOGINS", [])
     monkeypatch.setattr(stats, "usage", stats.UsageStats())
     monkeypatch.setattr(server, "_apps_by_address", server.AppsByAddress())
 

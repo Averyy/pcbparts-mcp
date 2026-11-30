@@ -664,13 +664,15 @@ async def test_cse_status_search_and_model(monkeypatch, error, label):
             await client.search("ZZQ9981XK")
         result = await client.get_kicad(part_id=1)
         assert result["error"].startswith("CSE model download failed")
+        paused = client._outage_since is not None
     finally:
         await client.close()
-    # A dropped connection or a 5xx is sent once more, a timeout isn't; after the search's two failures
-    # in a row the download isn't retried
+    # A dropped connection or a 5xx is sent once more, a timeout isn't. The download, a second call, is
+    # sent once (two failures in a row: no retry); its outage then pauses requests (0.10.15: outages on
+    # two calls), a timeout doesn't
     sent = 2 if label == "timeout" else 3
     assert day()["upstream_status"] == {"cse": {label: sent}}
-    assert day()["upstream"]["cse"]["sent"] == sent
+    assert day()["upstream"]["cse"]["sent"] == sent and paused is (label != "timeout")
 
 
 async def test_real_server_registers_parameters_and_bad_arguments():

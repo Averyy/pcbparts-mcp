@@ -318,7 +318,7 @@ def stub(client, monkeypatch, original=ORIGINAL, unknown=()):
                    **({} if code in unknown else {"easyeda_footprint_uuid": UUIDS[code]})}
                   for i, code in enumerate(CANDIDATES)]
 
-    async def get_part(lcsc):
+    async def get_part(lcsc, answered=None):
         return dict(original)
 
     async def search(**kwargs):

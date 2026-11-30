@@ -230,9 +230,11 @@ class TestDownload:
 
 
 class TestRetryGuard:
-    async def test_no_retries_during_a_run_of_failures_until_it_clears(self, fake, caplog):
-        # The rate rule alone (without the failures-in-a-row rule, tested below). Five searches
-        # failing twice each: 10 transient failures of 10 attempts turn retries off
+    async def test_no_retries_during_a_run_of_failures_until_it_clears(self, fake, caplog, monkeypatch):
+        # The rate rule alone (without the failures-in-a-row rule, tested below, and the pause after
+        # server errors on two calls, in test_cse_outage.py). Five searches failing twice each: 10
+        # transient failures of 10 attempts turn retries off
+        monkeypatch.setattr(cse_module, "CSE_OUTAGE_PAUSE_SECONDS", 0)
         f = fake(*(httpx.Response(503) for _ in range(10)))
         f.client._guard = RetryGuard("CSE", f.client._clock, cse_module.logger)
         with caplog.at_level(logging.INFO, logger="pcbparts_mcp.cse"):
@@ -305,7 +307,9 @@ class TestFailuresInARow:
         # Retry guard off for the rate rule: three calls are too few for it
         f = fake(httpx.ReadTimeout("slow"), (12.0, first()), httpx.Response(503))
         with caplog.at_level(logging.INFO, logger="pcbparts_mcp.cse"):
-            for _ in range(3):
+            for call in range(3):
+                if call == 2:  # the pause after two failures in a row is over: this call is its probe
+                    f.now += cse_module.CSE_OUTAGE_PAUSE_SECONDS
                 with pytest.raises(ValueError):
                     await f.client.search("P1")
         assert len(f.requests) == 3 and f.waits == [] and sent() == 3 and retries() == 0
@@ -316,6 +320,7 @@ class TestFailuresInARow:
         f = fake(httpx.Response(503), httpx.ConnectError("refused"), httpx.Response(502))
         with pytest.raises(ValueError, match="network/connection error"):
             await f.client.search("P1")
+        f.now += cse_module.CSE_OUTAGE_PAUSE_SECONDS  # the download is the probe after the pause
         assert (await f.client.get_kicad(part_id=7)) == {"error": "CSE model download failed (HTTP 502)"}
         assert len(f.requests) == 3 and f.waits == [3.0] and retries() == 1
 
@@ -326,6 +331,7 @@ class TestFailuresInARow:
                 with pytest.raises(ValueError):
                     await f.client.search("P1")
             assert f.client._guard.disabled()
+            f.now += cse_module.CSE_OUTAGE_PAUSE_SECONDS  # the probe after the pause
             assert (await f.client.search("P2"))["total"] == 1
             assert not f.client._guard.disabled()
             assert "CSE retries on again: a request was answered after 2 failures in a row" in caplog.text
@@ -335,6 +341,8 @@ class TestFailuresInARow:
     async def test_a_4xx_answer_clears_it_too(self, fake):
         f = fake(httpx.Response(503), httpx.Response(503), httpx.Response(404), httpx.Response(503), ok())
         for status in (503, 404):
+            if status == 404:  # the probe after the pause
+                f.now += cse_module.CSE_OUTAGE_PAUSE_SECONDS
             with pytest.raises(ValueError, match=f"HTTP {status}"):
                 await f.client.search("P1")
         assert (await f.client.search("P2"))["total"] == 1

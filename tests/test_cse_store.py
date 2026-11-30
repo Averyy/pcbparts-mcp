@@ -367,8 +367,9 @@ class TestDownloadRefusals:
 
     @pytest.mark.parametrize("body", [QUOTA_BODY, b"Error: denied", b"invalid archive"],
                              ids=["quota", "refused", "invalid"])
-    async def test_wanted_only_grows_for_search_known_parts(self, model_client, body):
+    async def test_wanted_only_grows_for_search_known_parts(self, model_client, body, monkeypatch):
         client, now, answers, downloads = model_client
+        monkeypatch.setattr(cse_module, "CSE_OUTAGE_PAUSE_SECONDS", 0)  # it would stop the invalid replies' sends
         row = cse_module._normalize_part(part(1))
         client._store.put_search("P1", 0, {"results": [row]})
         answers.extend([body] * 132)  # an invalid archive is downloaded twice (until the retry guard is on)
@@ -394,7 +395,7 @@ class TestDownloadRefusals:
         assert row["part_number"] == "P1" and row["manufacturer"] == "TI" and row["reason"] == "quota"
         assert row["times_asked"] == 1
         assert "HTTP 200; content type text/plain;charset=UTF-8; 41 bytes; 0.500 seconds" in caplog.text
-        assert "CSE daily download quota refused at 2026-11-01T15:17:00Z: 1 downloads stored in the last 24 h; next try at 2026-11-01T15:47:00Z" in caplog.text
+        assert "CSE daily download quota refused at 2026-11-01T15:17:00Z for login 1: 1 downloads stored in the last 24 h; next try at 2026-11-01T15:47:00Z" in caplog.text
         assert "CSE model wanted: part 1 (P1): quota" in caplog.text
         assert (await client.get_kicad(part_id=90))["kicad_symbol"] == "stored"
         assert (await client.get_kicad(query="P-1"))["error"] == expected  # searches still run
@@ -409,6 +410,8 @@ class TestDownloadRefusals:
         assert client._refused_since is None and client._store.wanted() == []
         assert downloads == ["1", "1", "1"]
         assert sum("CSE downloads accepted again at" in record.message for record in caplog.records) == 1
+        assert ("CSE downloads accepted again at 2026-11-01T16:17:01Z for login 1; refused since "
+                "2026-11-01T15:17:00Z, last refused 2026-11-01T15:47:01Z") in caplog.messages
         assert sum("CSE daily download quota refused at" in record.message for record in caplog.records) == 2
         assert sum("CSE model wanted:" in record.message for record in caplog.records) == 1
         upstream = stats.usage.summary()["totals"]["upstream"]["cse"]
@@ -458,10 +461,11 @@ class TestDownloadRefusals:
         assert (await client.get_kicad(part_id=1))["error"] == error
         assert client._store.wanted()[0]["reason"] == reason
         # A refusal is final; an invalid reply is downloaded once more: each logged, the retry, and
-        # retries off after those two failures in a row
+        # retries off after those two failures in a row (no pause: SamacSys answered, 0.10.15)
         retried = reason == "invalid_zip"
         assert len(downloads) == 1 + retried
         assert len([r for r in caplog.records if r.levelno == logging.WARNING]) == (4 if retried else 1)
+        assert client._outage_since is None
         assert "test-login" not in caplog.text and "s3cr3t" not in caplog.text and "other@example.org" not in caplog.text
         assert "<html>" not in caplog.text
 

@@ -349,7 +349,8 @@ def _new_day() -> dict[str, Any]:
             **{field: [0] * 24 for field in HOURLY_SINCE_0_10_1}, "lcsc_lookups": {}, "distributor_apps": {},
             "distributor_limits": {}, "datasheet_links": dict.fromkeys(DATASHEET_LINK_EVENTS, 0),
             "db_waits": _new_db_waits(), "lifecycle_inputs": dict.fromkeys(LIFECYCLE_INPUT_FORMS, 0),
-            **{field: {} for field in SINCE_0_10_5}, "starts": [], "addresses": _new_addresses()}
+            **{field: {} for field in SINCE_0_10_5}, "starts": [], "addresses": _new_addresses(),
+            "jlcpcb_slot_waits": _new_db_waits(components=False)}
 
 
 # The fields of a day this version writes; any other field in the file is a newer version's, kept as is
@@ -490,6 +491,7 @@ def _clean_day(day: dict) -> dict[str, Any]:
     clean["datasheet_links"] = ({event: _int(links.get(event)) for event in DATASHEET_LINK_EVENTS}
                                 if isinstance(links, dict) else None)
     clean["db_waits"] = _clean_db_waits(day.get("db_waits"))
+    clean["jlcpcb_slot_waits"] = _clean_db_waits(day.get("jlcpcb_slot_waits"), components=False)
     forms = day.get("lifecycle_inputs")
     clean["lifecycle_inputs"] = ({form: max(0, _int(forms.get(form))) for form in LIFECYCLE_INPUT_FORMS}
                                   if isinstance(forms, dict) else None)
@@ -730,6 +732,8 @@ class UsageStats:
             day["datasheet_links"] = dict.fromkeys(DATASHEET_LINK_EVENTS, 0)
         if day["db_waits"] is None:
             day["db_waits"] = _new_db_waits()
+        if day["jlcpcb_slot_waits"] is None:  # a day saved before 0.10.15: count from now on
+            day["jlcpcb_slot_waits"] = _new_db_waits(components=False)
         if day["lifecycle_inputs"] is None:
             day["lifecycle_inputs"] = dict.fromkeys(LIFECYCLE_INPUT_FORMS, 0)
         if day["starts"] is None:  # a day saved before 0.10.12: starts and addresses count from now on
@@ -991,6 +995,20 @@ class UsageStats:
                 target["waited"] += 1
                 target["waited_hours"][now.hour] += 1
 
+    def record_jlcpcb_slot_wait(self, seconds: float, started_at: datetime.datetime | None = None) -> None:
+        """One JLCPCB request given one of the client's slots (JLCPCB_CONCURRENT_LIMIT): how long it
+        waited for it, in db_waits' shape (jobs: the requests). Nothing identifying."""
+        now = started_at or self._now()
+        target = self._day(now)["jlcpcb_slot_waits"]
+        milliseconds = max(0, round(seconds * 1000))
+        target["jobs"] += 1
+        target["longest_ms"] = max(target["longest_ms"], milliseconds)
+        target["longest_ms_hours"][now.hour] = max(target["longest_ms_hours"][now.hour], milliseconds)
+        if seconds >= DB_WAIT_COUNTED_SECONDS:
+            target["waited"] += 1
+            target["waited_hours"][now.hour] += 1
+            self.record_upstream("jlcpcb", "waited")
+
     def record_why_empty(self, result: str) -> None:
         """How the checks behind a why_empty reply went: one of WHY_EMPTY_RESULTS."""
         if result in WHY_EMPTY_RESULTS:
@@ -1074,6 +1092,7 @@ class UsageStats:
         unsplit_limits: set[tuple[str, str]] = set()  # (distributor, path count) some listed day held or refused without
         total_datasheet_links = dict.fromkeys(DATASHEET_LINK_EVENTS, 0)
         total_db_waits = _new_db_waits()
+        total_slot_waits = _new_db_waits(components=False)
         total_lifecycle_inputs = dict.fromkeys(LIFECYCLE_INPUT_FORMS, 0)
         total_hours = [0] * 24
         new_totals: dict[str, Any] = dict.fromkeys(SINCE_0_10_5)
@@ -1088,6 +1107,8 @@ class UsageStats:
                 total_lifecycle_inputs[form] += count
             if day["db_waits"] is not None:
                 _add_db_waits(total_db_waits, day["db_waits"])
+            if day["jlcpcb_slot_waits"] is not None:
+                _add_db_waits(total_slot_waits, day["jlcpcb_slot_waits"])
             for event, count in (day["datasheet_links"] or {}).items():
                 total_datasheet_links[event] += count
             for name, counts in (day["distributor_limits"] or {}).items():
@@ -1166,6 +1187,7 @@ class UsageStats:
                 "distributor_limits": day["distributor_limits"],
                 "datasheet_links": day["datasheet_links"],
                 "db_waits": day["db_waits"],
+                "jlcpcb_slot_waits": day["jlcpcb_slot_waits"],
                 "lifecycle_inputs": day["lifecycle_inputs"],
                 **{field: _recent_view(field, day[field])
                    for field in SINCE_0_10_5},
@@ -1264,7 +1286,7 @@ class UsageStats:
                       "on the day 0.10.12 or later first started, from then on; not in totals. lcsc_lookups (from 0.10.2; null before): how jlc_get_part's LCSC-code "
                       "lookups and jlc_stock_check's one-code queries were answered, one each: snapshot (the "
                       "daily snapshot, no request), live (answered from a live lookup, including its 1-hour "
-                      "cache), fallback (JLCPCB didn't answer and the snapshot did: live_failed in the reply) "
+                      "cache), fallback (JLCPCB didn't answer, or not within 10 s from 0.10.15, and the snapshot did: live_failed in the reply) "
                       "and live_failed (the live lookup failed and nothing answered instead: the error). "
                       "distributor_apps (from 0.10.2; null before): calls to mouser_get_part, digikey_get_part "
                       "and part_lifecycle by app, and how many were rate_limited; a call counts under the app "
@@ -1290,6 +1312,10 @@ class UsageStats:
                       f"{DB_WAIT_COUNTED_SECONDS:g} s for a worker (waited), the longest wait (longest_ms), and "
                       "waited_hours and longest_ms_hours by UTC hour; components: the same for the component "
                       "catalog alone. In totals the longest is the maximum. "
+                      "jlcpcb_slot_waits (from 0.10.15; null before): the same for JLCPCB requests and the "
+                      "client's shared request slots: requests (jobs, waits given up included), those that waited at least "
+                      f"{DB_WAIT_COUNTED_SECONDS:g} s for a slot (waited, also upstream.jlcpcb.waited), the longest "
+                      "wait (longest_ms), and waited_hours and longest_ms_hours by UTC hour. "
                       "lifecycle_inputs (from 0.10.4; null before): part_lifecycle entries by input form, "
                       "before catalog resolution: bare_number, with_manufacturer or lcsc_code; invalid inputs "
                       "aren't counted. Counts only, no part numbers or maker names. "
@@ -1345,6 +1371,7 @@ class UsageStats:
                 "distributor_limits": total_distributor_limits,
                 "datasheet_links": total_datasheet_links,
                 "db_waits": total_db_waits,
+                "jlcpcb_slot_waits": total_slot_waits,
                 "lifecycle_inputs": total_lifecycle_inputs,
                 **{field: _recent_view(field, value)
                    for field, value in new_totals.items()},
@@ -1463,6 +1490,13 @@ usage = UsageStats()
 
 
 # Counting never breaks a lookup: the clients call these instead of usage's methods
+def count_jlcpcb_slot_wait(seconds: float) -> None:
+    try:
+        usage.record_jlcpcb_slot_wait(seconds)
+    except Exception:
+        logger.exception("Usage stats: couldn't count a JLCPCB slot wait")
+
+
 def count_db_wait(seconds: float, components: bool, started_at: datetime.datetime) -> None:
     try:
         usage.record_db_wait(seconds, components, started_at)
