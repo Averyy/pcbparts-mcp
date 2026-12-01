@@ -373,6 +373,8 @@ class SearchEngine:
         """
         register_search_functions(conn)
         self._connection = connection if connection is not None else (lambda: conn)
+        # Counts only (why_empty's checks): no page of parts is fetched, so results stay empty
+        self.count_only = False
         self._package_names: dict[str, list[str]] | None = None
         self._fuse_package_types: dict[str, frozenset[int]] = {}
         columns = {
@@ -437,9 +439,8 @@ class SearchEngine:
         """Resolve subcategory name to ID. Case-insensitive, supports partial match.
 
         Matching priority:
-        1. Common alias (e.g., "MLCC" -> "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
-        2. Exact match (e.g., "crystals" -> "crystals")
-        3. Shortest containing match (e.g., "crystal" -> "crystals" not "crystal oscillators")
+        Same order as subcategory_aliases.resolve_subcategory_name: alias, exact name, a plural's
+        singular alias, shortest containing name, then the same words in another order.
 
         Returns:
             Subcategory ID if found, None otherwise.
@@ -701,8 +702,13 @@ class SearchEngine:
         # SQLite's limits, but if a statement is still rejected (e.g. too many bound
         # variables), return a clean error dict rather than leak an unhandled exception.
         try:
-            rows = [] if post_filter_metadata else self._conn.execute(sql, params).fetchall()
-            lib_rows = self._conn.execute(lib_count_sql, count_params).fetchall()
+            rows = [] if post_filter_metadata or self.count_only else self._conn.execute(sql, params).fetchall()
+            if not post_filter_metadata and not self.count_only and offset == 0 and len(rows) < limit:
+                # Every match is on this page: count it here, not with a second pass over the same match
+                # (63 searches at once held prod's database for 30 s on 2026-11-30)
+                lib_rows = self._page_counts(rows, part_number)
+            else:
+                lib_rows = self._conn.execute(lib_count_sql, count_params).fetchall()
         except sqlite3.OperationalError as exc:
             # A why_empty diagnostic search runs under a step/time budget; running out is expected,
             # and diagnostics reports it as budget_exhausted_or_busy. Logged as an error with a
@@ -782,6 +788,17 @@ class SearchEngine:
             if unlisted:
                 result["unlisted"] = unlisted
         return result
+
+    @staticmethod
+    def _page_counts(rows: list[sqlite3.Row], part_number: str | None) -> list[tuple]:
+        """The count query's rows ((library type, count), or (library type, count, MPN match rank)
+        with a part number) for a page that holds every match."""
+        counts: dict[tuple, int] = {}
+        for row in rows:
+            key = (row["library_type"],) if not part_number else (
+                row["library_type"], mpn_match_rank(row["mpn"], part_number, row["manufacturer"]))
+            counts[key] = counts.get(key, 0) + 1
+        return [(key[0], count, *key[1:]) for key, count in counts.items()]
 
     def _sort_unlisted_note(self, spec_sort: SpecSort, total: int, category: str | None) -> str:
         """Why a spec sort changed nothing: no match lists the spec (at its condition), and the part

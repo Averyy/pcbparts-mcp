@@ -8,7 +8,8 @@ import pytest
 
 import pcbparts_mcp.server as server
 from pcbparts_mcp.alternatives import likely_drop_in
-from pcbparts_mcp.client import JLCPCBClient, maker_datasheet_link
+from pcbparts_mcp.client import JLCPCBClient
+from pcbparts_mcp.datasheet_links import maker_datasheet_link
 from pcbparts_mcp.design_rules import get_design_rules
 from pcbparts_mcp.mouser import _not_found
 from pcbparts_mcp.search.spec_filter import switch_circuit

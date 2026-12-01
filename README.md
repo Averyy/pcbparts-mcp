@@ -121,7 +121,7 @@ A typical session goes `get_design_rules` or `board_search` → `jlc_search` →
 
 ## Good to know
 
-- `jlc_search`, `jlc_get_parts` and `jlc_get_part` read a daily snapshot of parts with at least 10 in stock (1-piece prices weekly). `jlc_stock_check` and `jlc_get_part(lcsc=..., live=true)` are live (as is `jlc_get_part` for a code the snapshot doesn't list, or on a server without price tiers), and `jlc_stock_check` reaches JLCPCB's whole 7M+ part catalog; [llms.txt](https://pcbparts.dev/llms.txt) has the details.
+- `jlc_search`, `jlc_get_parts` and `jlc_get_part` read a daily snapshot of parts with at least 10 in stock (1-piece prices daily; weekly on a server without price tiers). `jlc_stock_check` and `jlc_get_part(lcsc=..., live=true)` are live (as is `jlc_get_part` for a code the snapshot doesn't list, or on a server without price tiers), and `jlc_stock_check` reaches JLCPCB's whole 7M+ part catalog; [llms.txt](https://pcbparts.dev/llms.txt) has the details.
 - For Economic assembly, **basic** and **preferred** parts avoid the extended-type loading fee. Alternatives savings use a rounded legacy **$3 estimate** per extended type, not a current quote; Standard assembly fees differ. `jlc_search` ranks basic and preferred parts first, and `library_type="no_fee"` keeps only those.
 - Spec figures are JLCPCB's listings, and alternatives are checked against the catalog. Check the datasheet and pinout before you order.
 - The Mouser and DigiKey daily limits are shared by everyone on pcbparts.dev. Each address gets 300 Mouser and DigiKey lookups combined a day; retries don't count and stored answers are free. Self-host with your own keys to get your own limits.
@@ -174,6 +174,9 @@ A Mouser API key is free from Mouser's API hub, and DigiKey client credentials f
 | `DATASHEET_LINK_BASE` | unset | Public http(s) base URL for `/mcp/datasheet/<lcsc>` links; unset uses a valid request host. `direct` omits snapshot `datasheet_pdf`; live replies keep provider links (signed links expire at `datasheet_pdf_expires`). Invalid settings warn at startup and act as unset. |
 | `RATE_LIMIT_REQUESTS` | `300` | Requests per minute per IP or IPv6 /64 |
 | `PLATFORM_RATE_LIMIT` | `1000` | Per-IP limit for the AI platforms' published ranges (at least `RATE_LIMIT_REQUESTS`) |
+| `DB_WORKERS` | `3` | Threads reading the parts catalog at once (one CPU each; at most `PCBPARTS_CPUS`, one less leaves a CPU for replies) |
+| `PCBPARTS_CPUS` | `3.0` | `docker-compose.yml`'s CPU limit for the server (at most the host's CPUs) |
+| `LIVE_FALLBACK_SECONDS` | `10` | How long a live lookup of one part waits for JLCPCB before answering from the daily snapshot |
 | `DB_STUCK_WAIT_SECONDS` | `60` | A database queue that starts no call for this many seconds makes `/health` 503, then the server exits for Docker to restart |
 | `ANTHROPIC_IP_RANGES` | `160.79.104.0/21,153.61.208.0/20` | Anthropic's outbound ranges (empty: normal limit) |
 | `OPENAI_IP_RANGES_FILE` | `data/platform_ranges/openai-chatgpt-connectors.json` | OpenAI's [ChatGPT connectors list](https://openai.com/chatgpt-connectors.json), refreshed at image build (empty: normal limit) |

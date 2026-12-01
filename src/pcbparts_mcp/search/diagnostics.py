@@ -14,7 +14,7 @@ DIAGNOSTIC_VM_STEPS = 2_000_000
 DIAGNOSTIC_POST_ROWS = 5_000
 
 
-def next_search(query: str | None, plan: dict) -> dict | None:
+def next_search(query: str | None, plan: dict, strict: bool = True) -> dict | None:
     # Multi-subcategory groups have no public subcategory_ids argument. Don't emit
     # a next call that loses that requirement or invent an unsupported argument.
     if plan.get('subcategory_ids'):
@@ -27,12 +27,18 @@ def next_search(query: str | None, plan: dict) -> dict | None:
     args['query'] = words or None
     args['library_type'] = plan.get('library_type') or 'all'
     args['spec_filters'] = [f.to_dict() for f in plan.get('spec_filters') or []]
-    args['strict'] = True
+    # As strict as the caller's search: a strict one refuses query words it can't apply ("2BLY"), which a
+    # non-strict search leaves out, as its counterfactuals here did (2 TVS diodes, then an error)
+    args['strict'] = strict
     args['limit'] = 20
     return {'tool':'jlc_search','arguments':args}
 
 
-def diagnose_empty(db: Any, query: str | None, plan: dict) -> dict:
+def diagnose_empty(db: Any, query: str | None, plan: dict, strict: bool = True,
+                   known: dict[str, dict] | None = None) -> dict:
+    """known: a check's search result the caller already has, by check name ("library_type": jlc_search's
+    hint searches without the library limit), used instead of searching again. The checks only count
+    (SearchEngine.count_only): they read total, counts_complete, error and ignored_filters, never parts."""
     started = time.monotonic()
     deadline = started + DIAGNOSTIC_SECONDS
     variants = []
@@ -67,13 +73,14 @@ def diagnose_empty(db: Any, query: str | None, plan: dict) -> dict:
         engine = SearchEngine(conn, db._subcategories, db._categories, db._subcategory_name_to_id,
                               db._category_name_to_id, db._category_to_subcategories)
         engine.diagnostic_deadline = deadline
+        engine.count_only = True
         engine.diagnostic_rows_remaining = DIAGNOSTIC_POST_ROWS
         for name, changes in variants[:MAX_DIAGNOSTIC_QUERIES]:
             if time.monotonic() >= deadline:
                 raise sqlite3.OperationalError('interrupted')
             variant = {**plan, **changes, 'limit':1, 'offset':0, 'count_unlisted':False, 'spec_sort':None}
             out['extra_queries'] += 1
-            result = engine.search(query=query, **variant)
+            result = (known or {}).get(name) or engine.search(query=query, **variant)
             if result.get('error') or result.get('ignored_filters'):
                 out['diagnostics_complete'] = False
                 continue
@@ -88,7 +95,7 @@ def diagnose_empty(db: Any, query: str | None, plan: dict) -> dict:
                             and key not in {'spec_sort','preferred_specs','limit','offset','count_unlisted'}}
                 retained['query'] = query
                 suggestion = {**out['tested'][-1], 'changed_constraints':changes, 'retained_constraints':retained,
-                              'next_call':next_search(query,variant)}
+                              'next_call':next_search(query,variant,strict)}
                 if suggestion['next_call'] is None:
                     suggestion['next_call_note'] = 'Keep the subcategory group shown in filters_applied; no equivalent single public call was generated.'
                 out['blocking'].append(suggestion)

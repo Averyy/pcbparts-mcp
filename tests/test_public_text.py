@@ -18,7 +18,10 @@ FORBIDDEN = re.compile(
     r"DIGIKEY_(?:CLIENT_ID|CLIENT_SECRET)_\d+|\bsecond\s+DigiKey\s+app\b|"
     r"\bDigiKey(?:['’]s)?\s+(?:second|extra|another)\s+app\b|"
     r"\b(?:keyless|credential[- ]free)\s+DigiKey\b|"
-    r"\bDigiKey(?:['’]s)?\s+(?:without\s+(?:credentials|an?\s+(?:API\s+)?key)|keyless|credential[- ]free)\b",
+    r"\bDigiKey(?:['’]s)?\s+(?:without\s+(?:credentials|an?\s+(?:API\s+)?key)|keyless|credential[- ]free)\b|"
+    r"CSEARCH_(?:USER|PASS)_\d+|CSE_EXTRA_LOGINS|\bSamacSys(?:['’]s)?\s+logins\b|\blogin\s*#?\s*\d+\b|"
+    r"\b(?:multiple|several|extra|second|another|next|each|other|active|remaining|spare|refused|both|every|all|per)"
+    r"\s+(?:SamacSys\s+|CSE\s+|download\s+)?logins?\b",
     re.IGNORECASE,
 )
 ALLOWED = re.compile(
@@ -155,6 +158,8 @@ def test_source_guard_allowlist_is_specific_to_the_samacsys_test():
       for kind in ("", "Mouser ", "API ") for plural in ("", "s")],
     "second DigiKey app", "DigiKey's second app", "keyless DigiKey", "DigiKey without credentials",
     "credential-free DigiKey", "DigiKey's credential-free path", "rejections stay quarantined",
+    "CSEARCH_USER_2", "CSEARCH_PASS_3", "SamacSys logins", "login 2", "login #2", "extra SamacSys logins",
+    "each login", "the next login", "another CSE login", "every download login",
 ])
 def test_public_text_guard_detects_credential_disclosures(text):
     assert leaks_in(text)
@@ -163,7 +168,9 @@ def test_public_text_guard_detects_credential_disclosures(text):
 @pytest.mark.parametrize("text", ["your own key", "your own keys", "No API key required",
                                 "Mouser lookups", "DigiKey API", "JSON object keys",
                                 "every key against `data/subcategories.json`",
-                                "each key's last request", "each key of the stored record"])
+                                "each key's last request", "each key of the stored record",
+                                "SamacSys login for `cse_get_kicad`", "Needs the server's SamacSys login",
+                                "No API key or login needed", "needs `gh auth login`"])
 def test_public_text_guard_allows_unrelated_wording(text):
     assert not leaks_in(text)
 

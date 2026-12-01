@@ -28,7 +28,7 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
 from pcbparts_mcp.catalog_files import (
-    PRICE_TIERS_FILE, pack_tiers, price_tiers_scraped_at, read_catalog, read_price_tiers, read_sold_out,
+    PRICE_TIERS_FILE, pack_tiers, price_tiers_scraped_at, read_catalog, read_price_tiers, read_sold_out, unpack_tiers,
 )
 from pcbparts_mcp.mounting import english_package  # noqa: E402
 from pcbparts_mcp.parsers import (
@@ -582,6 +582,25 @@ def load_price_tiers(conn: sqlite3.Connection, catalog_dir: Path,
     return (count, scraped_at, None) if count else (0, None, f"{PRICE_TIERS_FILE} lists no catalog part")
 
 
+def refresh_prices(conn: sqlite3.Connection, tiers_scraped_at: str, prices_as_of: str | None) -> int:
+    """Set each part's 1-piece price to its first price break when the breaks (load_price_tiers,
+    daily) were scraped after prices.tsv (weekly, to keep git small), so a reply's price agrees with
+    its prices and price sorts use today's price. Breaks older than prices.tsv (an older artifact)
+    change nothing. A part without breaks keeps its weekly price. Runs before idx_price is created.
+    Returns the parts priced from breaks (0: prices.tsv stays, with its date)."""
+    try:
+        weekly = datetime.fromisoformat(prices_as_of) if prices_as_of else None
+    except ValueError:
+        weekly = None
+    if weekly is not None and weekly.tzinfo is None:
+        weekly = weekly.replace(tzinfo=timezone.utc)
+    if weekly is not None and datetime.fromisoformat(tiers_scraped_at) <= weekly:
+        return 0
+    # In Python, not a CAST in SQL: the float is the one json wrote, as in prices
+    first = ((unpack_tiers(tiers)[0][1], code) for code, tiers in conn.execute("SELECT lcsc, tiers FROM price_tiers"))
+    return conn.executemany("UPDATE components SET price = ? WHERE lcsc = ?", first).rowcount
+
+
 def load_sold_out(conn: sqlite3.Connection, catalog_dir: Path) -> int:
     """Load the parts kept after they sold out (catalog/sold_out/, committed; none without it) into
     sold_out: a slim table apart from components, so search, its counts and full-text search never
@@ -711,6 +730,10 @@ def _fill_tmp_and_swap(conn: sqlite3.Connection, data_dir: Path, db_path: Path, 
 
     conn.execute("CREATE TABLE metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
 
+    # The maker's datasheet link where the scrape kept one ("o", a few percent of parts): apart from
+    # components, so rows that don't list it never read it (ComponentDatabase.get_maker_datasheet)
+    conn.execute("CREATE TABLE maker_datasheets (lcsc TEXT PRIMARY KEY, url TEXT NOT NULL) WITHOUT ROWID")
+
     # Create categories table (derived from subcategories)
     conn.execute("""
         CREATE TABLE categories (
@@ -782,6 +805,7 @@ def _fill_tmp_and_swap(conn: sqlite3.Connection, data_dir: Path, db_path: Path, 
         # otherwise raise IntegrityError on the lcsc PRIMARY KEY and abort the whole build.
         # First-inserted wins (deterministic under sorted catalog categories); count-check below logs any.
         insert_sql = f"INSERT OR IGNORE INTO components ({', '.join(all_cols)}) VALUES ({placeholders})"
+        links = []
 
         for _, part in parts:
             attrs = part.get("a", [])
@@ -813,6 +837,8 @@ def _fill_tmp_and_swap(conn: sqlite3.Connection, data_dir: Path, db_path: Path, 
 
             batch.append(tuple(row))
             count += 1
+            if isinstance(link := part.get("o"), str) and link:
+                links.append((part["l"], link))
 
             # Insert batch when full
             if len(batch) >= BATCH_SIZE:
@@ -822,6 +848,7 @@ def _fill_tmp_and_swap(conn: sqlite3.Connection, data_dir: Path, db_path: Path, 
         # Insert remaining parts
         if batch:
             conn.executemany(insert_sql, batch)
+        conn.executemany("INSERT OR IGNORE INTO maker_datasheets VALUES (?, ?)", links)
 
         category_counts[cat_slug] = count
         total_parts += count
@@ -833,6 +860,21 @@ def _fill_tmp_and_swap(conn: sqlite3.Connection, data_dir: Path, db_path: Path, 
     conn.execute("CREATE TABLE package_spellings (package TEXT NOT NULL, upstream TEXT NOT NULL, "
                  "PRIMARY KEY (package, upstream))")
     conn.executemany("INSERT INTO package_spellings VALUES (?, ?)", sorted(package_spellings))
+
+    # Whether replies have every price break, and from which scrape (they may be older or newer
+    # than the catalog's stock): ComponentDatabase.price_tiers_as_of()
+    tier_parts, tiers_scraped_at, tiers_missing = load_price_tiers(conn, catalog_dir)
+    conn.executemany("INSERT OR REPLACE INTO metadata VALUES (?, ?)", [
+        ("price_tiers_loaded", "1" if tier_parts else "0"), ("price_tiers_parts", str(tier_parts))])
+    if tiers_scraped_at:
+        conn.execute("INSERT OR REPLACE INTO metadata VALUES ('price_tiers_scraped_at', ?)", (tiers_scraped_at,))
+        # price from today's breaks too, not only prices: prices_as_of is then their date
+        priced = dict(conn.execute("SELECT key, value FROM metadata WHERE key IN ('scraped_at', 'prices_as_of')"))
+        if refresh_prices(conn, tiers_scraped_at, priced.get("prices_as_of") or priced.get("scraped_at")):
+            conn.execute("INSERT OR REPLACE INTO metadata VALUES ('prices_as_of', ?)", (tiers_scraped_at,))
+    if tiers_missing and (verbose or (catalog_dir / PRICE_TIERS_FILE).exists()):
+        # A file that didn't load always shows; a self-hoster's build has none, which is normal
+        print(f"WARNING: {tiers_missing}; replies list the 1-piece price only")
 
     if verbose:
         print(f"Total parts loaded: {total_parts:,}")
@@ -915,20 +957,12 @@ def _fill_tmp_and_swap(conn: sqlite3.Connection, data_dir: Path, db_path: Path, 
     pads_rows = load_easyeda_pads(conn, pads)
     sold_out_rows = index_sold_out(conn)
     conn.execute("INSERT OR REPLACE INTO metadata VALUES ('sold_out_parts', ?)", (str(sold_out_rows),))
-    # Whether replies have every price break, and from which scrape (they may be older or newer
-    # than the catalog's stock): ComponentDatabase.price_tiers_as_of()
-    tier_parts, tiers_scraped_at, tiers_missing = load_price_tiers(conn, catalog_dir)
-    conn.executemany("INSERT OR REPLACE INTO metadata VALUES (?, ?)", [
-        ("price_tiers_loaded", "1" if tier_parts else "0"), ("price_tiers_parts", str(tier_parts))])
-    if tiers_scraped_at:
-        conn.execute("INSERT OR REPLACE INTO metadata VALUES ('price_tiers_scraped_at', ?)", (tiers_scraped_at,))
-    if tiers_missing and (verbose or (catalog_dir / PRICE_TIERS_FILE).exists()):
-        # A file that didn't load always shows; a self-hoster's build has none, which is normal
-        print(f"WARNING: {tiers_missing}; replies list the 1-piece price only")
+    maker_links = conn.execute("SELECT COUNT(*) FROM maker_datasheets").fetchone()[0]
     if verbose:
         print(f"EasyEDA footprint seed: {seed_rows:,} rows; footprint pads: {pads_rows:,}")
         print(f"Sold-out parts: {sold_out_rows:,}" + (f" ({sold_out_read - sold_out_rows:,} dropped: "
               "the catalog lists them)" if sold_out_read > sold_out_rows else ""))
+        print(f"Maker datasheet links: {maker_links:,}")
         if tier_parts:
             print(f"Price breaks: {tier_parts:,} parts, scraped {tiers_scraped_at}")
         print("Optimizing database...")
@@ -981,6 +1015,7 @@ def _fill_tmp_and_swap(conn: sqlite3.Connection, data_dir: Path, db_path: Path, 
         "easyeda_pads_rows": pads_rows,
         "price_tier_parts": tier_parts,
         "price_tiers_scraped_at": tiers_scraped_at,
+        "maker_datasheets": maker_links,
         "sold_out_parts": sold_out_rows,
         "categories": len(category_counts),
         "category_counts": category_counts,

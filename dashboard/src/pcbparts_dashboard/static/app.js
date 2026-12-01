@@ -667,12 +667,17 @@ function attentionItems(view, sc) {
   for (const [t, o] of Object.entries(a.lcsc_lookups || {})) {
     const po = own(p?.lcsc_lookups, t);
     if (o?.live_failed) items.push({ key: `lcsc:${t}:live_failed`, count: o.live_failed, level: "warning", what: `${plural(o.live_failed, "live stock lookup")} in ${t} failed with nothing to fall back on.`, since: since(po?.live_failed) });
-    if (o?.fallback) items.push({ key: `lcsc:${t}:fallback`, count: o.fallback, level: "info", what: `${plural(o.fallback, "live stock lookup")} in ${t} answered from the daily snapshot instead.`, detail: "JLCPCB didn't answer: the reply was older data, not an error.", since: since(po?.fallback) });
+    if (o?.fallback) items.push({ key: `lcsc:${t}:fallback`, count: o.fallback, level: "info", what: `${plural(o.fallback, "live stock lookup")} in ${t} answered from the daily snapshot instead.`, detail: "JLCPCB didn't answer, or not within 10 s: the reply was older data, not an error.", since: since(po?.fallback) });
   }
   if (a.db_waits?.longest_ms >= 10_000) {
     // its count: the hours with a wait that long, so a later one brings the notice back
     const longHours = view.recs.reduce((n, r) => n + (r.db_waits?.longest_ms_hours || []).filter((v) => v >= 10_000).length, 0);
     items.push({ key: "db_waits:long", count: longHours || 1, level: "warning", what: `A request waited ${ms(a.db_waits.longest_ms)} for the database.`, detail: `${full(a.db_waits.waited)} of ${full(a.db_waits.jobs)} database jobs had to wait.` });
+  }
+  const sw = a.jlcpcb_slot_waits;  // from server 0.10.15
+  if (sw?.longest_ms >= 10_000) {
+    const longHours = view.recs.reduce((n, r) => n + (r.jlcpcb_slot_waits?.longest_ms_hours || []).filter((v) => v >= 10_000).length, 0);
+    items.push({ key: "jlcpcb_slot_waits:long", count: longHours || 1, level: "warning", what: `A JLCPCB request waited ${ms(sw.longest_ms)} for a free request slot.`, detail: `${full(sw.waited)} of ${full(sw.jobs)} JLCPCB requests had to wait: JLCPCB was slow, or a burst of live lookups filled the slots.` });
   }
   // most serious first; within a level, the order above
   return items.map((it, i) => [it, i]).sort((x, y) => LEVELS[x[0].level] - LEVELS[y[0].level] || x[1] - y[1]).map(([it]) => it);
@@ -706,6 +711,7 @@ function eventCounts(a, recs) {
   add("datasheet:failed", a.datasheet_links?.failed || 0);
   for (const [t, o] of Object.entries(a.lcsc_lookups || {})) { add(`lcsc:${t}:live_failed`, o?.live_failed || 0); add(`lcsc:${t}:fallback`, o?.fallback || 0); }
   add("db_waits:long", (recs || []).reduce((n, r) => n + (r.db_waits?.longest_ms_hours || []).filter((v) => v >= 10_000).length, 0));
+  add("jlcpcb_slot_waits:long", (recs || []).reduce((n, r) => n + (r.jlcpcb_slot_waits?.longest_ms_hours || []).filter((v) => v >= 10_000).length, 0));
   return out;
 }
 const dayCountCache = new WeakMap();
@@ -1737,11 +1743,12 @@ function renderCapacity(view) {
   const a = view.agg, hl = payload.health;
   sec.replaceChildren(cardHead(sec, "Limits and queues", "How close the server came to its own limits."));
   const pr = a.per_ip_refusals;
-  const dw = a.db_waits, dl = a.datasheet_links;
+  const dw = a.db_waits, dl = a.datasheet_links, sw = a.jlcpcb_slot_waits;
   // a counter the server began keeping after the range's first day says from when
   const from = (amount) => { const c = countedFrom(view, amount); return c.text ? ` (${c.text})` : ""; };
   const capped = heldBackOf(a, "address_daily"), blocked = heldBackOf(a, "address_blocked");
-  const waited = Object.entries(a.upstream || {}).filter(([, u]) => u?.waited > 0).sort((x, y) => y[1].waited - x[1].waited);
+  // JLCPCB's from server 0.10.15 have a row of their own, with the longest wait
+  const waited = Object.entries(a.upstream || {}).filter(([src, u]) => u?.waited > 0 && !(src === "jlcpcb" && sw?.jobs)).sort((x, y) => y[1].waited - x[1].waited);
   const restarts = restartCount(view);
   const pl = hl?.platform_ranges;
   // the list's own time has no zone: it is UTC
@@ -1754,6 +1761,7 @@ function renderCapacity(view) {
     capped ? ["Lookups turned away by an address's daily allowance", `${full(capped)}${fromAddresses(addressBound(view.recs, "cap_reached"), capped)}`] : [null],
     blocked ? ["Lookups from the blocked address", `${full(blocked)}, none sent`] : [null],
     dw?.jobs ? [`Database jobs that had to wait${from(AMOUNT.dbJobs)}`, `${full(dw.waited)} of ${full(dw.jobs)} (${percent(dw.waited / dw.jobs)})${dw.longest_ms == null ? "" : `, longest wait ${ms(dw.longest_ms)}`}`] : [null],
+    sw?.jobs ? ["JLCPCB requests that waited for a free request slot", `${full(sw.waited)} of ${full(sw.jobs)} (${percent(sw.waited / sw.jobs)})${sw.longest_ms == null ? "" : `, longest wait ${ms(sw.longest_ms)}`}`] : [null],
     waited.length ? ["Requests that waited for a free request slot", waited.map(([src, u]) => `${upstreamLabel(src)} ${full(u.waited)}`).join(", ")] : [null],
     dl ? [`Datasheet links opened${from(AMOUNT.datasheets)}`, `${full(dl.visits)}${dl.not_found ? `; ${full(dl.not_found)} not found` : ""}`] : [null],
     dl ? ["Datasheet links turned away or failed", `${full(dl.refused || 0)} turned away, ${full(dl.failed || 0)} failed`] : [null],

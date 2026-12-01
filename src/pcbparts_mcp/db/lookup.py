@@ -212,8 +212,8 @@ MAX_BATCH_SIZE = 1000  # Prevent memory/performance issues with huge batches
 def snapshot_prices(price: float | None, tiers: str | None) -> list[dict[str, Any]] | None:
     """A snapshot part's prices in jlc_get_part's shape ([{"qty": "100+", "price": ...}]): the daily
     scrape's price breaks (price_tiers, pack_tiers text), less trailing breaks that only repeat the
-    price before them; without breaks, the 1-piece price as the one tier, "1+" (the weekly price,
-    as of prices_as_of); None when the part has no price at all."""
+    price before them; without breaks, the 1-piece price as the one tier, "1+" (the last
+    weekly price, which can be older than prices_as_of); None when the part has no price at all."""
     if tiers:
         breaks = unpack_tiers(tiers)
         while len(breaks) > 1 and breaks[-1][1] == breaks[-2][1]:

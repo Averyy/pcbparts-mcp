@@ -38,6 +38,7 @@ from .config import (
 )
 from .lifecycle import Reading, maker_key, not_listed_key
 from .search.mpn import mpn_key
+from .text import without_surrogates
 
 logger = logging.getLogger(__name__)
 
@@ -175,7 +176,7 @@ class DistributorStore:
         if self._clock() - fetched_at >= (found_ttl if found else not_found_ttl):
             return None
         try:
-            return json.loads(answer), fetched_at
+            return without_surrogates(json.loads(answer)), fetched_at  # stored before 0.10.15 cleaned replies
         except (json.JSONDecodeError, TypeError):
             return None
 

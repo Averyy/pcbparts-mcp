@@ -21,7 +21,7 @@ import unicodedata
 from contextlib import asynccontextmanager
 from difflib import get_close_matches
 from pathlib import Path
-from typing import Annotated, Any, Callable, Literal, NamedTuple
+from typing import Annotated, Any, Awaitable, Callable, Literal, NamedTuple
 
 from fastmcp import FastMCP
 from fastmcp.exceptions import NotFoundError, ValidationError
@@ -47,10 +47,10 @@ from .cache import (SELF_HOSTING_URL, AddressDailyQuota, CallerTally, DailyQuota
                     QuotaPool, QuotaStore, _next_utc_midnight, _utc_text)
 from .config import (
     RATE_LIMIT_REQUESTS, PLATFORM_RATE_LIMIT, ANTHROPIC_IP_RANGES, OPENAI_IP_RANGES_FILE,
-    DB_STUCK_WAIT_SECONDS, CONFIG_WARNINGS,
+    DB_STUCK_WAIT_SECONDS, CONFIG_WARNINGS, LIVE_FALLBACK_SECONDS,
     HTTP_HOST, HTTP_PORT, DATASHEET_LINK_BASE, LOG_PATH, LOG_KEEP_DAYS, DEFAULT_MIN_STOCK, MAX_PAGE_SIZE, MAX_SEARCH_OFFSET,
     MOUSER_API_KEY, MOUSER_DAY_START_HOUR, DIGIKEY_CLIENT_ID, DIGIKEY_CLIENT_SECRET,
-    DIGIKEY_CLIENT_ID_2, DIGIKEY_CLIENT_SECRET_2, MOUSER_EXTRA_API_KEYS, MOUSER_KEY_WARNINGS,
+    DIGIKEY_CLIENT_ID_2, DIGIKEY_CLIENT_SECRET_2, MOUSER_EXTRA_API_KEYS, MOUSER_KEY_WARNINGS, CSE_LOGIN_WARNINGS,
     DISTRIBUTOR_DAILY_LIMIT, DISTRIBUTOR_DAILY_PER_ADDRESS, DISTRIBUTOR_BLOCKED_ADDRESSES, DIGIKEY_PER_MINUTE,
     MOUSER_PER_MINUTE, MAX_ALTERNATIVES,
     clamp_limit, MAX_LIST_PARAM_ITEMS, MAX_MEASURE_ITEMS, MAX_REQUEST_BODY_BYTES,
@@ -65,7 +65,7 @@ from .extensions import ExtensionContext, extension_failed, load_digikey_ext
 from .digikey import DigiKeyClient, DigiKeyError
 from .distributor_store import DistributorStore
 from .lifecycle import Entry, LifecycleLookup, Reading, STATUSES, makers_match, utc_text
-from .cse import CSEClient
+from .cse import CSEClient, CSEUnavailable
 from .mounting import english_package
 from .db_worker import BOARD_POOL, COMPONENT_POOL, RULES_POOL, SENSOR_POOL, database_pressure, offload, run_db
 from .db import get_db, close_db
@@ -87,6 +87,7 @@ from .alternatives import SPEC_PARSERS
 from .search.spec_filter import ATTRIBUTE_ALIASES, SPEC_TO_COLUMN, BatterySizeFilter, ConnectorFilter, FuseFilter, ScopedTextFilter
 from .parsers import parse_resistance
 from .pinout import parse_easyeda_footprint, parse_easyeda_pins
+from .text import without_surrogates
 from .design_rules import get_design_rules as _get_design_rules, _RULES_DIR, _build_index
 
 logger = logging.getLogger(__name__)
@@ -320,12 +321,15 @@ async def lifespan(app):
     logger.info(f"Usage stats: {f'kept in {USAGE_STATS_PATH}' if USAGE_STATS_PATH else 'memory only'}")
     minute_task = asyncio.create_task(_every_minute())
 
-    # CSE client always available (no API key needed)
+    # CSE client always available (no API key needed); model downloads need a SamacSys login.
+    # The warnings name ignored login variables, never a user or password.
+    for warning in CSE_LOGIN_WARNINGS:
+        logger.warning(warning)
     _cse_client = CSEClient(store_path=CSE_STORE_PATH or None)
     cse_counts = await asyncio.to_thread(_cse_client.store_counts)
     logger.info("CSE client initialized: " + (
         f"{cse_counts['searches']:,} searches and {cse_counts['kicad']:,} KiCad parts stored in {CSE_STORE_PATH}"
-        if cse_counts is not None else "no store (memory only)"))
+        if cse_counts is not None else "no store (memory only)") + f"; {_cse_client.login_count()} download login(s)")
 
     yield
 
@@ -929,25 +933,10 @@ def _unknown_argument_error(tool: str, arguments: Any, error: ValidationError, p
     return ValidationError("\n".join(lines))
 
 
-_SURROGATE = re.compile("[\ud800-\udfff]")
-
-
-def _without_surrogates(value: Any, depth: int = 0) -> Any:
-    """value with any unpaired surrogate (invalid text a JSON escape can carry) as U+FFFD: SQLite
-    can't encode one, so any text argument holding one failed the call with an internal error.
-    The same object when nothing changed."""
-    if isinstance(value, str):
-        return _SURROGATE.sub("\ufffd", value) if _SURROGATE.search(value) else value
-    if depth >= 4:
-        return value
-    if isinstance(value, list):
-        items = [_without_surrogates(item, depth + 1) for item in value]
-        return items if any(new is not old for new, old in zip(items, value)) else value
-    if isinstance(value, dict):
-        pairs = [(_without_surrogates(key, depth + 1), _without_surrogates(item, depth + 1)) for key, item in value.items()]
-        changed = any(k is not key or v is not item for (k, v), (key, item) in zip(pairs, value.items()))
-        return dict(pairs) if changed else value
-    return value
+def _without_surrogates(value: Any) -> Any:
+    """A call's arguments without unpaired surrogates (text.without_surrogates), 4 levels deep: SQLite
+    can't encode one, so any text argument holding one failed the call with an internal error."""
+    return without_surrogates(value, max_depth=4)
 
 
 class ArgumentAliasMiddleware(FastMCPMiddleware):
@@ -1571,9 +1560,13 @@ async def jlc_stock_check(
     lcsc_code = (query or "").strip().upper()
     if not LCSC_CODE.fullmatch(lcsc_code):
         lcsc_code = None
+    # A snapshot row has stock >= 10 (a gone one's is unknown, as its note says): only a higher
+    # min_stock could have left it out
+    filtered = bool(library_type not in (None, "all") or package or parsed_packages or manufacturer or parsed_manufacturers
+                    or resolved_category_id or resolved_subcategory_id or effective_min_stock > DEFAULT_MIN_STOCK)
 
     try:
-        result = await _client.search(
+        search = _client.search(
             query=query,
             category_id=resolved_category_id,
             subcategory_id=resolved_subcategory_id,
@@ -1592,15 +1585,24 @@ async def jlc_stock_check(
             # A BOM line's stock and its price at the order quantity, from one reply
             with_prices=bool(lcsc_code),
         )
+        if not lcsc_code:
+            result = await search
+        else:
+            task = asyncio.ensure_future(search)
+            try:
+                if reply := await _slow_fallback(task, lambda: _stock_check_from_database(
+                        lcsc_code, LIVE_SLOW_ERROR, effective_page, effective_limit, filtered, gone=False)):
+                    stats.count_lcsc_lookup("jlc_stock_check", "fallback")
+                    return reply
+                result = await task
+            except asyncio.CancelledError:  # the caller left: so does its live search and its JLCPCB slot
+                task.cancel()
+                raise
     except JLCPCBUnavailable as e:
         # JLCPCB didn't answer (rate limited / WAF / timeout ...): its message, as a dict so it survives
         # mask_error_details=True. One LCSC code: the database's row for it, if it has one, marked live_failed.
         if not lcsc_code:
             return {"error": str(e), "hint": _LIVE_SEARCH_DOWN_HINT}
-        # A snapshot row has stock >= 10 (a gone one's is unknown, as its note says): only a higher
-        # min_stock could have left it out
-        filtered = bool(library_type not in (None, "all") or package or parsed_packages or manufacturer or parsed_manufacturers
-                        or resolved_category_id or resolved_subcategory_id or effective_min_stock > DEFAULT_MIN_STOCK)
         if (reply := await _stock_check_from_database(lcsc_code, str(e), effective_page, effective_limit,
                                                       filtered)) is not None:
             stats.count_lcsc_lookup("jlc_stock_check", "fallback")
@@ -1658,7 +1660,7 @@ _LIVE_SEARCH_DOWN_HINT = ("JLCPCB's live search didn't answer: meanwhile jlc_sea
 
 
 async def _stock_check_from_database(code: str, live_error: str, page: int, per_page: int,
-                                     filtered: bool) -> dict[str, Any] | None:
+                                     filtered: bool, gone: bool = True) -> dict[str, Any] | None:
     """jlc_stock_check(query=code)'s reply when its live search failed: the part's row from the
     snapshot (or, gone, the one kept after it left) in the live reply's shape, marked live_failed,
     with the error and a note. filtered: the call gave filters or a min_stock, which aren't applied
@@ -1666,7 +1668,7 @@ async def _stock_check_from_database(code: str, live_error: str, page: int, per_
     db = get_db()
 
     def read() -> tuple[Any, ...]:
-        return db.get_part_snapshot(code, gone=True), db.scraped_at(), db.prices_as_of(), db.price_tiers_as_of()
+        return db.get_part_snapshot(code, gone=gone), db.scraped_at(), db.prices_as_of(), db.price_tiers_as_of()
 
     try:
         part, data_as_of, prices_as_of, tiers_as_of = await run_db(COMPONENT_POOL, read)
@@ -1675,7 +1677,7 @@ async def _stock_check_from_database(code: str, live_error: str, page: int, per_
         return None
     if part is None:
         return None
-    note = _live_failed_note(part, data_as_of)
+    note = _live_failed_note(part, data_as_of, slow=live_error == LIVE_SLOW_ERROR)
     if filtered:
         note += " The filters and min_stock given weren't applied to it."
     return {"results": [part] if page == 1 else [], "page": page, "per_page": per_page, "total": 1, "total_pages": 1,
@@ -1851,7 +1853,7 @@ def jlc_search(
     facets: bool = False,
 ) -> dict:
     """Fast parametric search of in-stock JLCPCB parts: daily catalog snapshot (stock >= 10),
-    1-piece prices refreshed weekly. jlc_stock_check and jlc_get_part(live=true) are live.
+    1-piece prices as of prices_as_of. jlc_stock_check and jlc_get_part(live=true) are live.
     Use jlc_search_help for spec names/types and sortable specs. Check datasheets before choosing.
 
     Args:
@@ -2442,6 +2444,7 @@ def jlc_search(
     if search_args["offset"] and result.get("total") and not result.get("results") and not result.get("error"):
         result["hint"] = (f"offset {search_args['offset']} is past the last of {result['total']} "
                           f"match{'es' if result['total'] != 1 else ''}; use a smaller offset.")
+    library_check: dict[str, Any] | None = None  # the hint's search without the library limit
     if result.get("total") == 0 and not result.get("error") and "hint" not in result:
         hints = []
         for item in result.get("unlisted") or []:
@@ -2463,8 +2466,10 @@ def jlc_search(
             hints.append("Try without " + ", ".join(explicit) + ".")
         other_tier_total = 0
         if library_type in ("basic", "preferred", "no_fee") and not query_library:
-            other_tier_total = db.search(query=effective_query, **{
-                **search_args, "library_type": None, "limit": 1, "count_unlisted": False}).get("total") or 0
+            # why_empty's library check is this same search: it takes this result instead of searching again
+            library_check = db.search(query=effective_query, **{
+                **search_args, "library_type": None, "limit": 1, "count_unlisted": False})
+            other_tier_total = library_check.get("total") or 0
             if other_tier_total:
                 matched = f" {part_number_text}" if part_number_text else ""
                 # "No basic part matches; 16 parts do in other tiers (extended ... fee)" read as if all 16
@@ -2473,13 +2478,16 @@ def jlc_search(
                 free = db.search(query=effective_query, **{
                     **search_args, "library_type": free_tier, "limit": 1, "count_unlisted": False}).get("total") or 0 \
                     if free_tier else 0
-                plural = other_tier_total != 1
+                # its part-number retry can find parts the all-tier count doesn't ("MMSZ5250B-T": 2
+                # preferred of 1): the headline counts at least those
+                shown = max(other_tier_total, free)
+                plural = shown != 1
                 if free:
                     tiers = [f"{free} {free_tier} (no assembly fee; library_type=\"no_fee\" searches basic and "
                              "preferred)"]
-                    if other_tier_total - free:
+                    if other_tier_total > free:  # never "-1 extended"
                         tiers.append(f"{other_tier_total - free} extended (an assembly fee per unique part)")
-                    found = (f"{other_tier_total} part{'s' if plural else ''} do{'' if plural else 'es'} in other "
+                    found = (f"{shown} part{'s' if plural else ''} do{'' if plural else 'es'} in other "
                              f"library tiers: {' and '.join(tiers)}")
                 else:
                     found = (f"{other_tier_total} extended part{'s' if plural else ''} do{'' if plural else 'es'} "
@@ -2540,15 +2548,16 @@ def jlc_search(
         from .search.diagnostics import diagnose_empty
         # capture_plan is an execution flag for facets, not a constraint to report
         result["why_empty"] = diagnose_empty(
-            db, effective_query, {k: v for k, v in search_args.items() if k != "capture_plan"})
+            db, effective_query, {k: v for k, v in search_args.items() if k != "capture_plan"}, strict=strict,
+            known={"library_type": library_check} if library_check is not None else None)
 
     if facets:
         from .search.facets import collect_facets
         plan = result.pop("_facet_plan", None)
         result["facets"] = collect_facets(db, None if result.get("error") else plan)
 
-    # Stock is the daily snapshot's and price the weekly one's: C14663 read 38,555,997 at $0.0083 here
-    # and 37,538,619 at $0.0072 in jlc_get_part, a day later
+    # Stock and price are the snapshot's, each with its own date: C14663 read 38,555,997 at $0.0083
+    # here and 37,538,619 at $0.0072 in jlc_get_part, a day later
     if as_of := db.scraped_at():
         result["data_as_of"] = as_of
         result["prices_as_of"] = db.prices_as_of()
@@ -2969,8 +2978,18 @@ async def jlc_get_part(lcsc: str | None = None, mpn: str | None = None, live: bo
         stats.count_lcsc_lookup("jlc_get_part", "snapshot")
         return _with_stored_lifecycle([reply])[0]
 
+    answered = asyncio.Event()
+    task = asyncio.ensure_future(_client.get_part(lcsc, answered=answered))
     try:
-        result = await _client.get_part(lcsc)
+        # A part that left the snapshot (gone) waits for JLCPCB: live is the only source of its stock
+        if reply := await _slow_fallback(
+                task, lambda: _part_from_database(code, live_error=LIVE_SLOW_ERROR, gone=False), answered):
+            stats.count_lcsc_lookup("jlc_get_part", "fallback")
+            return _with_stored_lifecycle([reply])[0]
+        result = await task
+    except asyncio.CancelledError:  # the caller left: so does its live lookup and its JLCPCB slot
+        task.cancel()
+        raise
     except JLCPCBUnavailable as e:  # JLCPCB didn't answer (rate limited / WAF / timeout ...): its message
         if (reply := await _part_from_database(code, live_error=str(e))) is not None:
             stats.count_lcsc_lookup("jlc_get_part", "fallback")
@@ -3022,6 +3041,9 @@ def _with_stored_lifecycle(parts: list[dict[str, Any]]) -> list[dict[str, Any]]:
 _SNAPSHOT_HINT = ("From the daily snapshot (stock >= 10) of data_as_of. live=true gives live stock, plus min_order, "
                   "reel_qty, the datasheet page, maker_datasheet and lcsc_url, and checks an unknown (null) "
                   "EasyEDA footprint.")
+# Added to it when the reply has a datasheet_pdf: TPS54331 C9865's is TI's 2008 revision (EN max 5 V, now 6 V)
+_OLD_DATASHEET_HINT = (" datasheet_pdf is usually JLCPCB's copy, which can be an old revision: check limits against "
+                       "the maker's current one (maker_datasheet, or its site).")
 _NO_SPECS_IN_SNAPSHOT = ("JLCPCB lists no specs for this part, so searches with spec filters leave it out; "
                          "live=true adds LCSC's where it has them.")
 
@@ -3031,22 +3053,68 @@ def _snapshot_date(data_as_of: str | None) -> str:
     return data_as_of[:10] if data_as_of else "unknown date"
 
 
-def _live_failed_note(part: dict[str, Any], data_as_of: str | None) -> str:
-    """What a reply the database gave in place of a failed live lookup is (live_failed)."""
+LIVE_SLOW_ERROR = (f"JLCPCB is slow right now: no live answer within {LIVE_FALLBACK_SECONDS:g} s; "
+                   "try again in a minute or two")
+
+
+async def _live_within(task: asyncio.Future, answered: asyncio.Event | None = None) -> bool:
+    """Wait up to LIVE_FALLBACK_SECONDS for a live lookup that the snapshot could answer instead; True
+    once it has finished (its answer or error is the task's) or JLCPCB has answered (answered: what's
+    left, LCSC's specs or EasyEDA's footprint, is waited for as before)."""
+    waiter = asyncio.ensure_future(answered.wait()) if answered is not None else None
+    try:
+        await asyncio.wait([task] + ([waiter] if waiter else []), timeout=LIVE_FALLBACK_SECONDS,
+                           return_when=asyncio.FIRST_COMPLETED)
+    finally:
+        if waiter is not None:
+            waiter.cancel()
+    return task.done() or (answered is not None and answered.is_set())
+
+
+async def _slow_fallback(task: asyncio.Future, read: Callable[[], Awaitable[Any]],
+                         answered: asyncio.Event | None = None) -> Any:
+    """The snapshot's reply in place of a live lookup that hasn't answered within LIVE_FALLBACK_SECONDS
+    (read gives it, or None), the live task then given up; None when the live answer is to be awaited:
+    it came in time (or while the snapshot was read), the snapshot has no row, or reading it failed
+    (logged: a database error isn't JLCPCB's, and the live lookup goes on)."""
+    if await _live_within(task, answered):
+        return None
+    try:
+        reply = await read()
+    except Exception:
+        logger.exception("Snapshot read for a slow live lookup failed; waiting for JLCPCB")
+        return None
+    if reply is None or task.done() or (answered is not None and answered.is_set()):
+        return None
+    _drop_live(task)
+    return reply
+
+
+def _drop_live(task: asyncio.Future) -> None:
+    """Give up on a slow live lookup: it frees its JLCPCB slot, or its place in the line for one."""
+    task.cancel()
+    task.add_done_callback(lambda done: done.cancelled() or done.exception())
+
+
+def _live_failed_note(part: dict[str, Any], data_as_of: str | None, slow: bool = False) -> str:
+    """What a reply the database gave in place of a failed live lookup is (live_failed). slow: JLCPCB
+    hadn't answered within LIVE_FALLBACK_SECONDS (it may yet), so the note says when to try again."""
+    lead = "JLCPCB is slow right now" if slow else "JLCPCB didn't answer"
+    again = "Try live again in a minute or two." if slow else "Try live again later."
     if part.get("gone"):
-        return (f"JLCPCB didn't answer, so this is what the daily snapshot of {_snapshot_date(data_as_of)} kept: "
+        return (f"{lead}, so this is what the daily snapshot of {_snapshot_date(data_as_of)} kept: "
                 f"the part left it on {part.get('gone_since')} (stock under 10, or no longer listed), so stock is "
-                "null (unknown) and last_stock is from the last scrape that listed it. Try live again later.")
-    return (f"JLCPCB didn't answer, so this is the daily snapshot of {_snapshot_date(data_as_of)} (stock >= 10 "
-            "then). Try live again later.")
+                f"null (unknown) and last_stock is from the last scrape that listed it. {again}")
+    return f"{lead}, so this is the daily snapshot of {_snapshot_date(data_as_of)} (stock >= 10 then). {again}"
 
 
-async def _part_from_database(code: str, live_error: str | None = None) -> dict[str, Any] | None:
+async def _part_from_database(code: str, live_error: str | None = None,
+                              gone: bool | None = None) -> dict[str, Any] | None:
     """jlc_get_part(lcsc=code)'s reply from the database alone, with no request of any kind: the
     snapshot's part with the live reply's field names for what the snapshot has (every price
     break in prices when loaded, this server's datasheet_pdf link unless JLCPCB lists no
-    datasheet, the footprint where it's already known: ComponentDatabase.get_part_snapshot,
-    JLCPCBClient.known_footprint), data_as_of, prices_as_of, price_tiers_as_of and _SNAPSHOT_HINT.
+    datasheet, the maker's datasheet link where the scrape kept one, the footprint where it's
+    already known: ComponentDatabase.get_part_snapshot, JLCPCBClient.known_footprint), data_as_of, prices_as_of, price_tiers_as_of and _SNAPSHOT_HINT.
     With live_error (the live lookup failed): marked live_failed, with that error and a note
     instead of the hint, and a part kept after it left the snapshot (gone) answers too. None when
     the database has neither, or can't be read; without live_error also when the database has no
@@ -3055,13 +3123,15 @@ async def _part_from_database(code: str, live_error: str | None = None) -> dict[
 
     def read() -> tuple[Any, ...]:
         if live_error is None and db.price_tiers_as_of() is None:
-            return None, None, None, None, None
-        part = db.get_part_snapshot(code, gone=live_error is not None)
-        seed = client.footprint_seed(code) if part is not None and not part.get("gone") else None
-        return part, seed, db.scraped_at(), db.prices_as_of(), db.price_tiers_as_of()
+            return None, None, None, None, None, None
+        part = db.get_part_snapshot(code, gone=live_error is not None if gone is None else gone)
+        listed = part is not None and not part.get("gone")
+        seed = client.footprint_seed(code) if listed else None
+        maker = db.get_maker_datasheet(code) if listed else None
+        return part, seed, maker, db.scraped_at(), db.prices_as_of(), db.price_tiers_as_of()
 
     try:
-        part, seed, data_as_of, prices_as_of, tiers_as_of = await run_db(COMPONENT_POOL, read)
+        part, seed, maker, data_as_of, prices_as_of, tiers_as_of = await run_db(COMPONENT_POOL, read)
     except (OSError, sqlite3.Error):
         logger.exception("jlc_get_part: snapshot lookup failed")
         return None
@@ -3075,14 +3145,16 @@ async def _part_from_database(code: str, live_error: str | None = None) -> dict[
         # JLCPCB lists no datasheet for (no_datasheet), where the link would find nothing
         if not reply.get("no_datasheet") and (base := _datasheet_link_base()):
             reply["datasheet_pdf"] = f"{base}/mcp/datasheet/{code}"
+        if maker:
+            reply["maker_datasheet"] = maker
         reply.update(await client.known_footprint(code, seed))
     reply.update(data_as_of=data_as_of, prices_as_of=prices_as_of, price_tiers_as_of=tiers_as_of)
     notes = [_subcategory_note([reply])]
     if live_error is None:
-        reply["hint"] = _SNAPSHOT_HINT
+        reply["hint"] = _SNAPSHOT_HINT + (_OLD_DATASHEET_HINT if reply.get("datasheet_pdf") else "")
     else:
         reply.update(live_failed=True, live_error=live_error)
-        notes.append(_live_failed_note(reply, data_as_of))
+        notes.append(_live_failed_note(reply, data_as_of, slow=live_error == LIVE_SLOW_ERROR))
     if note := " ".join(filter(None, notes)):
         reply["note"] = note
     return reply
@@ -3555,7 +3627,7 @@ async def jlc_get_pinout(lcsc: str | None = None, uuid: str | None = None, footp
     Args:
         lcsc: LCSC code, e.g. "C8304"; wins over uuid.
         uuid: EasyEDA symbol UUID instead of lcsc.
-        footprint: Also return footprint and pads (mm from origin, y down); needs lcsc; default false.
+        footprint: Also return footprint pads and non-plated holes (mm from origin, y down); needs lcsc; default false.
     """
     if not _client:
         raise RuntimeError("Client not initialized")
@@ -3957,6 +4029,9 @@ async def cse_search(
             "results": result["results"][:limit],
             "total": result["total"],
         }
+    except CSEUnavailable as e:  # paused after failures in a row: logged once by the client, not per call
+        return {"error": "CSE search failed: SamacSys isn't answering, so this server has paused its requests "
+                         f"to it. Try again in {e.wait}."}
     except Exception as e:
         logger.error(f"CSE search failed: {type(e).__name__}: {e}")
         return {"error": "CSE search failed. Check server logs for details."}

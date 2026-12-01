@@ -182,7 +182,7 @@ def test_capture_plan_is_not_reported_as_a_constraint(monkeypatch):
     from pcbparts_mcp import server
     seen = {}
 
-    def fake_diagnose(db, query, args):
+    def fake_diagnose(db, query, args, strict=True, known=None):
         seen.update(args)
         return {}
     import pcbparts_mcp.search.diagnostics as diagnostics

@@ -44,12 +44,15 @@ async def pricing(pricing_db, monkeypatch):
     original = {"lcsc": "C1", "price": 0.2, "prices": ORIGINAL_TIERS,
                 "library_type": "extended", "package": "0402", "manufacturer": "Maker",
                 "subcategory": "Chip Resistor - Surface Mount", "specs": {"Resistance": "10kΩ"}}
-    parts = list(pricing_db.get_by_lcsc_batch(["C2", "C3"]).values())
+    # Candidates with a fresher live price than the day's first break (C2: 0.1, its break 0.11); since
+    # 0.10.15 the snapshot's own price is that break
+    parts = [{**part, "price": {"C2": 0.1, "C3": 0.13}[part["lcsc"]]}
+             for part in pricing_db.get_by_lcsc_batch(["C2", "C3"]).values()]
     client = JLCPCBClient()
     client.set_categories(pricing_db.get_categories_for_client())
     client.set_alternative_price_tiers(pricing_db.get_price_tiers, pricing_db.price_tiers_as_of())
 
-    async def get_part(lcsc):
+    async def get_part(lcsc, answered=None):
         return original
 
     async def search(**kwargs):
@@ -81,7 +84,7 @@ async def test_order_quantity_tiers(pricing, boards, original_price, replacement
     below = boards * 4 < 100
     assert savings["price_basis"] == ("qty 1" if below else "price breaks at component_quantity")
     assert savings["price_tiers_as_of"] == (None if below else AS_OF)
-    assert savings["unit_price_diff"] == 0.1  # weekly qty-1 price stays separate from daily tiers
+    assert savings["unit_price_diff"] == 0.1  # the part's own qty-1 price stays separate from its tiers
     assert [part["lcsc"] for part in result["alternatives"]] == ["C2", "C3"]
     assert [part["score_breakdown"]["price"] for part in result["alternatives"]] == [10, 7]
     assert result["original"] == original
@@ -252,7 +255,7 @@ async def test_the_server_wires_the_snapshot_tiers(pricing_db, monkeypatch):
                 "manufacturer": "Maker", "subcategory": "Chip Resistor - Surface Mount", "specs": {"Resistance": "10kΩ"}}
     parts = list(pricing_db.get_by_lcsc_batch(["C2", "C3"]).values())
 
-    async def get_part(self, lcsc):
+    async def get_part(self, lcsc, answered=None):
         return dict(original)
 
     async def search(self, **kwargs):

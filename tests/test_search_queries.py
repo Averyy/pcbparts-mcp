@@ -837,9 +837,13 @@ class TestPackageConstraints:
         assert expected["total"] > 0
         normal = await search(subcategory_name="MOSFETs", package=package)
         strict = await search(subcategory_name="MOSFETs", package=package, strict=True)
-        # Diagnostic timing is request-specific; query semantics must stay identical.
-        for response in (normal, strict):
+        # Diagnostic timing is request-specific; query semantics must stay identical. The suggested call
+        # is as strict as the search (0.10.15).
+        for response, wanted in ((normal, False), (strict, True)):
             response.get("why_empty", {}).pop("elapsed_ms", None)
+            for entry in response.get("why_empty", {}).get("blocking", []):
+                if entry.get("next_call"):
+                    assert entry["next_call"]["arguments"].pop("strict") is wanted
         assert normal == strict
         assert not normal.get("parsed", {}).get("adjusted_filters")
 
@@ -2625,7 +2629,7 @@ class TestAudioJacks:
 
     async def test_pinout_note_warns_about_pad_numbering(self, monkeypatch):
         class Fake:
-            async def get_part(self, lcsc):
+            async def get_part(self, lcsc, answered=None):
                 return {"lcsc": lcsc, "subcategory": "Audio Connectors", "has_easyeda_footprint": True,
                         "easyeda_symbol_uuid": "u"}
 

@@ -422,7 +422,7 @@ def stub_alternatives(client, monkeypatch, n_candidates: int, supported: bool = 
     candidates = [{"lcsc": f"C{n}", "package": "0402", "library_type": "extended", "price": 0.1,
                    "stock": 10_000 - n, "specs": {}} for n in range(1, n_candidates + 1)]
 
-    async def get_part(lcsc):
+    async def get_part(lcsc, answered=None):
         return dict(ORIGINAL)
 
     async def search(**kwargs):
@@ -580,7 +580,7 @@ class TestPinoutUnknownSymbol:
     @staticmethod
     def fake_client(has_footprint):
         class Fake:
-            async def get_part(self, lcsc):
+            async def get_part(self, lcsc, answered=None):
                 return {"lcsc": lcsc, "has_easyeda_footprint": has_footprint, "easyeda_symbol_uuid": None}
         return Fake()
 

@@ -70,12 +70,16 @@ def _number(value) -> bool:
     return type(value) in (int, float)
 
 
+# Queue waits by hour (jobs, waited, longest_ms, waited_hours, longest_ms_hours): the server's database
+# pools, and from server 0.10.15 the JLCPCB request slots
+WAIT_PATHS = (("db_waits",), ("db_waits", "components"), ("jlcpcb_slot_waits",))
+
+
 def _hourly(path: tuple) -> bool:
     return (
         path in (("hours",), ("failed_hours",), ("refused_hours",))
         or (len(path) == 3 and path[0] == "distributor_limits" and path[-1] == "held_back_hours")
-        or (path[:-1] in (("db_waits",), ("db_waits", "components"))
-            and path[-1] in ("waited_hours", "longest_ms_hours"))
+        or (path[:-1] in WAIT_PATHS and path[-1] in ("waited_hours", "longest_ms_hours"))
     )
 
 
@@ -90,7 +94,7 @@ def _sibling(path):
         len(path) == 3 and path[0] == "distributors" and path[-1] == "rate_limited"
     ):
         return ("distributor_limits", path[1], "held_back_hours")
-    if path in (("db_waits", "waited"), ("db_waits", "components", "waited")):
+    if path[:-1] in WAIT_PATHS and path[-1] == "waited":
         return path[:-1] + ("waited_hours",)
     return ("hours",)
 
@@ -250,7 +254,7 @@ def _counters(record, path=()):
         return None
     if len(path) == 3 and path[0] == "parts_asked" and path[-1] == "distinct":
         return None
-    if path in (("db_waits", "longest_ms"), ("db_waits", "components", "longest_ms")):
+    if path[:-1] in WAIT_PATHS and path[-1] == "longest_ms":
         return None
     if not isinstance(record, dict):
         return deepcopy(record)
@@ -307,7 +311,7 @@ def _family_groups(record):
         yield series, [("distributors", name, "rate_limited")]
         held = _get(record, ("distributor_limits", name, "held_back")) or {}
         yield series, [("distributor_limits", name, "held_back", key) for key in held]
-    for path in (("db_waits",), ("db_waits", "components")):
+    for path in WAIT_PATHS:
         yield path + ("waited_hours",), [path + ("waited",)]
 
 
@@ -753,7 +757,7 @@ class EasternRecords:
                 values.append(value)
             count = len(values)
             _put(result, path, values if any(v is not None for v in values) else None)
-        for path in (("db_waits",), ("db_waits", "components")):
+        for path in WAIT_PATHS:
             waits = _get(result, path)
             if isinstance(waits, dict):
                 values = waits.get("longest_ms_hours") or []

@@ -81,7 +81,9 @@ def file_hash(path):
 @contextmanager
 def local_alternatives(client, database):
     """Exercise the real alternatives pipeline with frozen DB details/search, never live APIs."""
-    async def get_part(lcsc):
+    async def get_part(lcsc, answered=None):  # answered: jlc_get_part's live deadline (0.10.15)
+        if answered is not None:
+            answered.set()
         return database.get_by_lcsc(lcsc)
 
     async def search(**kwargs):

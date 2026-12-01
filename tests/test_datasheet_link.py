@@ -12,8 +12,11 @@ import pytest
 
 import pcbparts_mcp.client as client_module
 import pcbparts_mcp.server as server
-from pcbparts_mcp.client import DATASHEET_SIGNINGS_PER_MINUTE, DatasheetLinkBusy, JLCPCBClient
+from pcbparts_mcp.client import DATASHEET_BURST, DATASHEET_SIGNINGS_PER_MINUTE, DatasheetLinkBusy, JLCPCBClient
+
+SPACING = 60 / DATASHEET_SIGNINGS_PER_MINUTE  # 1 s: then one a second
 from pcbparts_mcp import stats
+from pcbparts_mcp.datasheet_links import maker_datasheet_link
 
 ISSUED = 1793546220.0  # 2026-11-01T15:17:00Z
 
@@ -86,15 +89,15 @@ class TestSigning:
 
     async def test_budget_for_all_callers(self, live, clock):
         client, calls = live
-        for n in range(DATASHEET_SIGNINGS_PER_MINUTE):
+        for n in range(DATASHEET_BURST):
             await client.datasheet_pdf_url(f"C{100 + n}")
         assert await client.datasheet_pdf_url("C100") == signed(ISSUED, "C100")  # held links still work
-        assert await client.datasheet_pdf_url("C999") == signed(ISSUED + 3, "C999")
-        assert clock[0] == ISSUED + 3
+        assert await client.datasheet_pdf_url("C999") == signed(ISSUED + SPACING, "C999")
+        assert clock[0] == ISSUED + SPACING
         clock[0] += 60  # idle restores the full burst
-        for n in range(DATASHEET_SIGNINGS_PER_MINUTE):
+        for n in range(DATASHEET_BURST):
             await client.datasheet_pdf_url(f"C{200 + n}")
-        assert clock[0] == ISSUED + 63
+        assert clock[0] == ISSUED + SPACING + 60
 
 
 class TestRoute:
@@ -102,7 +105,7 @@ class TestRoute:
     def http(self, monkeypatch):
         async def datasheet_pdf_url(lcsc):
             if lcsc == "C429":
-                raise DatasheetLinkBusy("This server signs at most 20 new datasheet links a minute", retry_after=17)
+                raise DatasheetLinkBusy("This server signs at most 60 new datasheet links a minute", retry_after=17)
             if lcsc == "C502":
                 raise ValueError("JLCPCB rate limited — try again later")
             return None if lcsc == "C404" else signed(ISSUED, lcsc)
@@ -132,9 +135,9 @@ class TestRoute:
         body = reply.json()
         assert body["reason"] == "datasheet_rate_limit" and body["reason"] in server.RATE_LIMIT_REASONS
         assert re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", body["resets_at"])
-        assert body["tell_user"] == ("pcbparts makes at most 20 new datasheet links a minute for all its users; "
+        assert body["tell_user"] == ("pcbparts makes at most 60 new datasheet links a minute for all its users; "
                                      "try again in 17 seconds.")
-        assert body["error"].startswith("This server signs at most 20")
+        assert body["error"].startswith("This server signs at most 60")
 
     def test_route_is_served(self):
         assert any(getattr(r, "path", None) == "/mcp/datasheet/{lcsc}" for r in server.app.routes)
@@ -160,7 +163,7 @@ class TestReplies:
         monkeypatch.setattr(server, "_datasheet_link_base", lambda: "https://pcbparts.dev")
 
         class Fake:
-            async def get_part(self, lcsc):
+            async def get_part(self, lcsc, answered=None):
                 return dict(TestReplies.PART, subcategory="MOSFETs")
 
             async def find_alternatives(self, **kwargs):
@@ -280,15 +283,15 @@ class TestUnsignedFallback:
             clock[0] += seconds
 
         monkeypatch.setattr(listed, "_datasheet_sleep", sleep)
-        for n in range(DATASHEET_SIGNINGS_PER_MINUTE):
+        for n in range(DATASHEET_BURST):
             LISTINGS.setdefault(f"C{900 + n}", {"dataManualOfficialLink": TI_LISTED})
         try:
-            for n in range(DATASHEET_SIGNINGS_PER_MINUTE):
+            for n in range(DATASHEET_BURST):
                 assert await listed.datasheet_pdf_url(f"C{900 + n}")
             assert await listed.datasheet_pdf_url("C919459")
-            assert sleeps == [3]
+            assert sleeps == [SPACING]
         finally:
-            for n in range(DATASHEET_SIGNINGS_PER_MINUTE):
+            for n in range(DATASHEET_BURST):
                 LISTINGS.pop(f"C{900 + n}", None)
 
     async def test_route_redirects_there_and_ignores_the_query(self, listed, monkeypatch):
@@ -305,7 +308,7 @@ class TestUnsignedFallback:
 
 def test_a_link_that_is_not_text_is_no_link():
     """LCSC's pdfUrl or a listing's link as a list or a number raised inside the redirect (a 500)."""
-    from pcbparts_mcp.client import _on_lcsc, lcsc_datasheet_pdf, maker_datasheet_link
+    from pcbparts_mcp.client import _on_lcsc, lcsc_datasheet_pdf
     assert lcsc_datasheet_pdf({"pdfUrl": ["https://datasheet.lcsc.com/x.pdf"]}) is None
     assert lcsc_datasheet_pdf({"pdfUrl": 7}) is None and lcsc_datasheet_pdf({"pdfUrl": ""}) is None
     assert lcsc_datasheet_pdf({"pdfUrl": "https://datasheet.lcsc.com/x.pdf"}) == "https://datasheet.lcsc.com/x.pdf"
@@ -313,10 +316,46 @@ def test_a_link_that_is_not_text_is_no_link():
     assert maker_datasheet_link(12345, ["x"], None, "https://www.onsemi.com/pdf/a.pdf") == "https://www.onsemi.com/pdf/a.pdf"
 
 
+MOLEX = "https://www.molex.com/content/dam/molex/en-us/salesdrawingpdf/470/47053/470531000_sd.pdf?inline"
+
+
+class TestListedLinks:
+    """0.10.15: JLCPCB lists Molex's drawings as "..._sd.pdf?inline\\" (C240840, 43 of 87 sampled maker
+    links), and the redirect's Location ended in %5C."""
+
+    @pytest.mark.parametrize("listed", [MOLEX + "\\", MOLEX + "%5C", MOLEX + "%5c\\", f" {MOLEX}\\ ", MOLEX],
+                             ids=["backslash", "encoded", "both", "spaces", "clean"])
+    def test_trailing_backslash_removed(self, listed):
+        assert maker_datasheet_link(listed) == MOLEX
+        part = JLCPCBClient()._transform_part(
+            {"componentCode": "C240840", "dataManualOfficialLink": listed, "dataManualUrl": listed}, slim=False)
+        assert (part["maker_datasheet"], part["datasheet"]) == (MOLEX, MOLEX)
+
+    @pytest.mark.parametrize("url", ["https://www.infineon.com/dgdl/x.pdf?fileId=5546d462", "https://a.example/b%5Cc.pdf",
+                                     "https://a.example/b.pdf?x=%20"], ids=["query", "inner", "space"])
+    def test_the_rest_of_a_link_is_kept(self, url):
+        assert maker_datasheet_link(url) == url
+
+    @pytest.mark.parametrize("value", [None, "", "\\", 12345, ["x"]], ids=["null", "empty", "only", "number", "list"])
+    def test_not_a_link(self, value):
+        part = JLCPCBClient()._transform_part({"componentCode": "C1", "dataManualUrl": value}, slim=False)
+        assert part["datasheet"] is None and "maker_datasheet" not in part
+
+    async def test_redirect_target(self, live, monkeypatch):
+        client, _ = live
+
+        async def request(url, params):
+            return {"data": {"componentPageInfo": {"list": [
+                {"componentCode": "C240840", "dataManualOfficialLink": MOLEX + "\\"}]}}}
+
+        monkeypatch.setattr(client, "_request", request)
+        assert await client.datasheet_pdf_url("C240840") == MOLEX
+
+
 class TestQueue:
     async def test_slots_up_to_30_seconds_then_429_and_retry(self, live, clock, monkeypatch):
         client, calls = live
-        for n in range(20):
+        for n in range(DATASHEET_BURST):
             await client.datasheet_pdf_url(f"C{100 + n}")
         sleepers = []
         ready = asyncio.Event()
@@ -324,18 +363,19 @@ class TestQueue:
         async def sleep(seconds):
             released = asyncio.Event()
             sleepers.append((seconds, released))
-            if len(sleepers) == 10:
+            if len(sleepers) == 30:
                 ready.set()
             await released.wait()
 
         monkeypatch.setattr(client, "_datasheet_sleep", sleep)
-        pending = [asyncio.create_task(client.datasheet_pdf_url(f"C{200 + n}")) for n in range(10)]
+        # 0.10.15: one a second after the first 20 (was one every 3 s), so 30 wait before any 429
+        pending = [asyncio.create_task(client.datasheet_pdf_url(f"C{200 + n}")) for n in range(30)]
         await ready.wait()
-        assert [seconds for seconds, _ in sleepers] == list(range(3, 31, 3))
+        assert [seconds for seconds, _ in sleepers] == [n * SPACING for n in range(1, 31)]
         assert len(calls) == 20
         with pytest.raises(DatasheetLinkBusy) as busy:
             await client.datasheet_pdf_url("C999")
-        assert busy.value.retry_after == 3 and "try again in 3s" in str(busy.value)
+        assert busy.value.retry_after == 1 and "try again in 1s" in str(busy.value)
         assert "25 minutes" in str(busy.value)
         # Held links don't need a slot, even with a full queue.
         assert await client.datasheet_pdf_url("C100") == signed(ISSUED, "C100")
@@ -343,9 +383,9 @@ class TestQueue:
             clock[0] = ISSUED + delay
             released.set()
             assert await task
-        assert len(calls) == 30
+        assert len(calls) == 50
         counts = stats.usage.summary()["totals"]["datasheet_links"]
-        assert counts["signed"] == 30 and counts["waited"] == 10 and counts["reused"] == 1
+        assert counts["signed"] == 50 and counts["waited"] == 30 and counts["reused"] == 1
         assert stats.usage.summary()["totals"]["upstream"]["jlcpcb"]["rate_limited"] == 1
 
     async def test_simultaneous_visits_share_one_request(self, live, clock, monkeypatch):
@@ -380,13 +420,13 @@ class TestQueue:
                 "datasheet_pdf": signed(clock[0]), "datasheet_pdf_expires": "2026-11-01T16:00:00Z"})
 
         monkeypatch.setattr(client, "_datasheet_sleep", sleep)
-        assert await client.datasheet_pdf_url("C15127") == signed(ISSUED + 3)
+        assert await client.datasheet_pdf_url("C15127") == signed(ISSUED + SPACING)
         assert len(calls) == 20
         counts = stats.usage.summary()["totals"]["datasheet_links"]
         assert counts["signed"] == 20 and counts["waited"] == 0 and counts["reused"] == 1
         # Reusing the refreshed link returns the unused slot to the budget.
-        assert await client.datasheet_pdf_url("C999") == signed(ISSUED + 3, "C999")
-        assert clock[0] == ISSUED + 3 and len(calls) == 21
+        assert await client.datasheet_pdf_url("C999") == signed(ISSUED + SPACING, "C999")
+        assert clock[0] == ISSUED + SPACING and len(calls) == 21
 
     async def test_failed_shared_request_is_not_kept(self, live, monkeypatch):
         client, calls = live
@@ -450,7 +490,7 @@ class TestDatasheetStats:
 
             monkeypatch.setattr(client, "_request", failed)
             assert (await http.get("/mcp/datasheet/C502")).status_code == 502
-            client._datasheet_tokens = -20
+            client._datasheet_tokens = -client_module.DATASHEET_MAX_WAIT / SPACING  # a full 30 s queue
             assert (await http.get("/mcp/datasheet/C429")).status_code == 429
             body = (await http.get("/mcp/stats", headers=stats_headers)).json()
         expected = dict(visits=6, reused=2, signed=3, waited=0, refused=1, failed=1, not_found=2)

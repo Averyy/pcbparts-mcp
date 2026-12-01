@@ -90,7 +90,7 @@ class ComponentDatabase:
     """SQLite database for parametric component search.
 
     Thread safety: operations (@_reads) run concurrently, each thread on its own read connection,
-    opened on its first use (COMPONENT_POOL's 3 workers, or any other caller's thread) with the
+    opened on its first use (COMPONENT_POOL's DB_WORKERS workers, or any other caller's thread) with the
     same settings, and no lock is held while a query runs. One short lock (the _state condition)
     guards the instance's state: initialization, after the optional build of a missing database,
     happens once, before any connection is used; close() stops new operations, waits for running
@@ -237,7 +237,7 @@ class ComponentDatabase:
         self._english_packages = english_packages
         self._has_sold_out = has_sold_out
         self._scraped_at = _iso_utc(meta["scraped_at"]) if "scraped_at" in meta else None
-        # Since 0.9.0 prices are refreshed weekly (stock daily); earlier data scraped both together
+        # Weekly since 0.9.0, or the price breaks' time since 0.10.15; earlier data scraped both together
         self._prices_as_of = _iso_utc(meta["prices_as_of"]) if "prices_as_of" in meta else self._scraped_at
         # Since 0.10.0 every price break from the daily scrape, when the build had the file
         self._price_tiers_as_of = (_iso_utc(meta.get("price_tiers_scraped_at"))
@@ -342,8 +342,9 @@ class ComponentDatabase:
         return self._scraped_at
 
     def prices_as_of(self) -> str | None:
-        """When the catalog's 1-piece prices were last all refreshed: weekly since 0.9.0, a part new
-        since then has the price it was first scraped with. scraped_at for older data."""
+        """When the catalog's 1-piece prices were scraped: with the price breaks, daily, when the build
+        had newer ones (since 0.10.15: build_database.refresh_prices), else the last weekly refresh (a
+        part new since then has the price it was first scraped with). scraped_at for older data."""
         self._ensure_db()
         return self._prices_as_of
 
@@ -708,6 +709,19 @@ class ComponentDatabase:
         kept = add_snapshot_prices(self._conn, [sold_out_part(row, self._subcategories)], False)[0]
         kept["data_source"] = {"kind": "snapshot", "provider": "JLCPCB", "observed_at": None}
         return kept
+
+    @_reads
+    def get_maker_datasheet(self, lcsc: str) -> str | None:
+        """The maker's own datasheet link, where JLCPCB lists one besides its copy (which can be an old
+        revision): refreshed weekly by the scrape. None for other parts and for an older database."""
+        self._ensure_db()
+        if not self._conn:
+            return None
+        try:
+            row = self._conn.execute("SELECT url FROM maker_datasheets WHERE lcsc = ?", (lcsc.upper(),)).fetchone()
+        except sqlite3.OperationalError:  # a DB built before 0.10.15 has no such table
+            return None
+        return row["url"] if row else None
 
     @_reads
     def get_easyeda_seed(self, lcsc: str) -> FootprintAnswer | None:

@@ -115,7 +115,7 @@ class TestMultiUnitPinout:
         test = self
 
         class Fake:
-            async def get_part(self, lcsc):
+            async def get_part(self, lcsc, answered=None):
                 return {"lcsc": lcsc, "model": "MIMXRT1052CVL5B", "subcategory": "Microcontrollers (MCU/MPU/SOC)",
                         "has_easyeda_footprint": True, "easyeda_symbol_uuid": "u"}
 

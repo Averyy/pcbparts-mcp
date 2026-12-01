@@ -34,7 +34,10 @@ services:
       resources:
         limits:
           memory: 4096M  # components.db is ~800 MB and must stay in the page cache (searches read most of it), plus history.db and Python
-          cpus: '3.0'  # the event loop and the database workers run at the same time (SQLite releases the GIL)
+          # The event loop and DB_WORKERS database threads run at the same time (SQLite releases the GIL).
+          # Docker refuses a limit above the host's CPUs, so a bigger host sets PCBPARTS_CPUS (and
+          # DB_WORKERS, one less) in .env: pcbparts.dev runs PCBPARTS_CPUS=5 and DB_WORKERS=4
+          cpus: '${PCBPARTS_CPUS:-3.0}'
     logging:
       driver: "json-file"
       options:

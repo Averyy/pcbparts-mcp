@@ -11,9 +11,11 @@ import asyncio
 import html
 import io
 import logging
+import math
 import re
 import time
 import zipfile
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Any, Awaitable, Callable
 
@@ -26,6 +28,7 @@ from .cse_archive import MAX_ZIP_SIZE as _MAX_ZIP_SIZE, extract_kicad
 from .cse_store import CSEStore, query_key
 from .lifecycle import makers_match
 from .search.mpn import mpn_key
+from .text import without_surrogates
 from .config import (
     CSE_CONCURRENT_LIMIT,
     CSE_RATE_LIMIT,
@@ -37,6 +40,7 @@ from .config import (
     CSE_KICAD_CACHE_MAX_SIZE,
     CSE_USER,
     CSE_PASS,
+    CSE_EXTRA_LOGINS,
 )
 
 logger = logging.getLogger(__name__)
@@ -60,6 +64,43 @@ CSE_SLOW_ERROR_SECONDS = 10.0
 # Retries stay off after this many failed attempts in a row (timeouts included), until one is answered
 CSE_FAILURES_IN_A_ROW = 2
 
+# After server errors (HTTP 5xx) or dropped connections on CSE_FAILURES_IN_A_ROW different calls within
+# CSE_OUTAGE_WINDOW_SECONDS, nothing is sent for this long (calls fail at once), then one request goes
+# out as a probe: failed, the pause starts again; answered, requests go out as usual. SamacSys's
+# backend hung from 2026-11-27, each call waiting 20-30 s to fail. Not a call's own retry, a timeout
+# (healthy calls take up to a minute), an unreadable reply or a bad archive: one call for one odd part
+# paused everyone's for 5 minutes. 0 turns the pause off.
+CSE_OUTAGE_PAUSE_SECONDS = 300
+CSE_OUTAGE_WINDOW_SECONDS = 300
+
+
+def wait_text(seconds: float) -> str:
+    """A wait in whole seconds under a minute, else whole minutes, rounded up."""
+    seconds = max(1, math.ceil(seconds))
+    return f"{math.ceil(seconds / 60)} min" if seconds >= 60 else f"{seconds} s"
+
+
+class CSEUnavailable(ValueError):
+    """No request was sent: SamacSys stopped answering and this server's requests are paused
+    (CSE_OUTAGE_PAUSE_SECONDS), or the one probe after the pause is still out. retry_in: seconds
+    until this server asks again (at most a request's timeout while the probe is out)."""
+
+    def __init__(self, retry_in: float):
+        self.retry_in = retry_in
+        super().__init__(f"CSE requests paused: SamacSys isn't answering; next try in {wait_text(retry_in)}")
+
+    @property
+    def wait(self) -> str:
+        return wait_text(self.retry_in)
+
+
+def _outcome(exc: httpx.HTTPError) -> str:
+    """For the pause (CSEClient._record): a dropped or refused connection is an outage, a timeout
+    proves nothing, any other error is SamacSys answering."""
+    if _transient_error(exc):
+        return "outage"
+    return "silent" if isinstance(exc, httpx.TimeoutException) else "answered"
+
 
 def _failed(exc: httpx.HTTPError) -> bool:
     """A failure for the failures-in-a-row rule: a transient error, or a timeout."""
@@ -75,7 +116,7 @@ def _transient_error(exc: httpx.HTTPError) -> bool:
 def _json_object(response: httpx.Response) -> dict[str, Any] | None:
     """The reply's JSON object; None when the body isn't one (empty, not JSON, or another JSON value)."""
     try:
-        data = response.json()
+        data = without_surrogates(response.json())
     except (ValueError, RecursionError):  # JSONDecodeError, undecodable bytes, absurd nesting
         return None
     return data if isinstance(data, dict) else None
@@ -89,10 +130,33 @@ def _body_text(content: bytes) -> str:
     return " ".join(re.sub(r"<[^>]*>", " ", html.unescape(content.decode("utf-8", errors="replace"))).split())
 
 
+def _logins() -> list[tuple[str, str]]:
+    """The SamacSys logins in the order downloads use them: CSEARCH_USER/CSEARCH_PASS, then any
+    extra ones (config.cse_extra_logins); none without the first. Read at each use."""
+    if not CSE_USER or not CSE_PASS:
+        return []
+    return [(CSE_USER, CSE_PASS), *CSE_EXTRA_LOGINS]
+
+
+@dataclass
+class _Login:
+    """A login's download state, in memory only. Logs name a login by its number, never its user."""
+    paused_until: float = 0.0  # its next try after a quota refusal
+    refused_since: float | None = None  # the first quota refusal since it last downloaded
+    refused_at: float = float("-inf")  # the latest: a reply to an earlier send doesn't end the pause
+    auth_failed: bool = False  # a 401: skipped while a login that hasn't had one is left
+    auth_failed_at: float = float("-inf")  # the latest 401: a reply to an earlier send doesn't undo it
+
+    def refusal_stands(self) -> bool:
+        """Whether a quota refusal or 401 still holds (only a download sent after it ends one)."""
+        return self.refused_since is not None or self.auth_failed
+
+
 def _clean_body(content: bytes) -> str:
-    """One safe log/reply line, with neither the Basic-auth login nor email addresses."""
+    """One safe log/reply line, with neither a Basic-auth login nor email addresses."""
     text = re.sub(r"[\w.!#$%&'*+/=?^`{|}~-]+@[\w.-]+\.[A-Za-z]{2,}", "***", _body_text(content))
-    for secret in sorted((CSE_USER, CSE_PASS), key=len, reverse=True):
+    secrets = {CSE_USER, CSE_PASS, *(part for login in CSE_EXTRA_LOGINS for part in login)}
+    for secret in sorted(secrets, key=lambda secret: (len(secret), secret), reverse=True):
         if secret:
             for form in (secret, _body_text(secret.encode("utf-8"))):
                 if form:
@@ -207,8 +271,16 @@ class CSEClient:
         # No retries during an outage, as Mouser and DigiKey (every sent request's outcome counts),
         # nor after CSE_FAILURES_IN_A_ROW failed attempts: SamacSys gets too few calls for the rate rule
         self._guard = RetryGuard("CSE", self._clock, logger, consecutive=CSE_FAILURES_IN_A_ROW)
-        self._quota_until = 0.0
-        self._refused_since: float | None = None
+        # Requests paused after failures in a row (_record, _outage_gate): since when, until when,
+        # and the call whose request is the probe after the pause
+        self._outage_since: float | None = None
+        self._outage_until = 0.0
+        self._outages: list[tuple[float, object]] = []  # (when, call) of recent outage failures
+        self._probe: object | None = None
+        # Downloads stay on one login until SamacSys refuses it, then move to the next one that
+        # isn't paused (_login_to_use). The state is per login, in _logins() order.
+        self._login_states: list[_Login] = []
+        self._current = 0
         self._quota_probe: asyncio.Lock | None = None
         self._cache = TTLCache(ttl=CSE_CACHE_TTL)
         self._kicad_cache = TTLCache(ttl=CSE_KICAD_CACHE_TTL, max_size=CSE_KICAD_CACHE_MAX_SIZE)
@@ -251,6 +323,9 @@ class CSEClient:
 
         Returns:
             Dict with results list and total count
+
+        Raises ValueError when SamacSys gives no usable answer, and CSEUnavailable (a ValueError) at
+        once, sending nothing, while requests are paused (_outage_gate).
         """
         cached = await self._cached_search(query, offset)
         if cached is not None:
@@ -263,60 +338,11 @@ class CSEClient:
         if offset > 0:
             params["offset"] = str(offset)
 
-        # A first request for a query can come back with another status (F0R0, R0F0), holding real
-        # parts or unrelated ones ("blorptastic9": 10 random parts); asking again gave "Success" in
-        # all 8 checks, 2026-11-09. Reporting that first answer as empty made parts look missing.
-        # A 5xx, a dropped connection or an unreadable reply is also asked once more, unless the
-        # retry guard is on (_retry_wait). Either way a search sends at most two requests.
-        statuses = 0  # answers with a status other than Success
-        retrying = False  # this send repeats a transient failure: upstream.cse.retries
-        for attempt in range(2):
-            last = attempt == 1
-            try:
-                async with self._get_semaphore():
-                    if retrying:
-                        stats.count_upstream("cse", "retries")
-                        retrying = False
-                    started = self._monotonic()
-                    response = await _sent("cse", self._get_http().get(_CSE_API_URL, params=params))
-                    elapsed = self._monotonic() - started
-                    await asyncio.sleep(CSE_RATE_LIMIT)
-            except httpx.HTTPError as exc:
-                transient = _transient_error(exc)
-                self._guard.record(transient=transient, failed=_failed(exc))
-                failure = "CSE API request failed (network/connection error)"
-                if transient and not last and await self._retry_wait(f"search: {type(exc).__name__}", None):
-                    retrying = True
-                    continue
-                raise ValueError(failure) from None
-
-            if response.status_code >= 400:
-                transient = response.status_code >= 500
-                self._guard.record(transient=transient)
-                failure = f"CSE API returned HTTP {response.status_code}"
-                if transient and not last and await self._retry_wait(
-                        f"search: HTTP {response.status_code}", response, elapsed):
-                    retrying = True
-                    continue
-                raise ValueError(failure)
-            data = _json_object(response)
-            if data is None:  # not JSON, or not an object: a redirect page, a cut-off body
-                self._guard.record(transient=True)
-                failure = f"CSE API returned an unreadable reply (HTTP {response.status_code})"
-                if not last and await self._retry_wait(f"search: unreadable reply, HTTP {response.status_code}", None):
-                    retrying = True
-                    continue
-                raise ValueError(failure)
-            self._guard.record(transient=False)
-            if data.get("status") == "Success":
-                break
-            logger.warning(f"CSE API returned non-success status: {data.get('status')}")
-            statuses += 1
-            if not last:  # SamacSys answered: asked again whatever the retry guard says, as before
-                await self._sleep(CSE_STATUS_RETRY_DELAY)
-        else:
-            raise ValueError("CSE API gave no usable answer (status other than Success, twice)" if statuses == 2
-                             else "CSE API gave no usable answer (status other than Success)")
+        call = object()  # this call, in case its request is the probe after a pause
+        try:
+            data = await self._search_data(params, call)
+        finally:
+            self._end_probe(call)
 
         raw_parts = data.get("parts", [])
 
@@ -345,6 +371,66 @@ class CSEClient:
             await asyncio.to_thread(self._store.put_search, query, offset, result)
         return result
 
+    async def _search_data(self, params: dict[str, str], call: object) -> dict[str, Any]:
+        """The search reply's JSON object, from at most two requests (search())."""
+        # A first request for a query can come back with another status (F0R0, R0F0), holding real
+        # parts or unrelated ones ("blorptastic9": 10 random parts); asking again gave "Success" in
+        # all 8 checks, 2026-11-09. Reporting that first answer as empty made parts look missing.
+        # A 5xx, a dropped connection or an unreadable reply is also asked once more, unless the
+        # retry guard is on (_retry_wait). Either way a search sends at most two requests.
+        statuses = 0  # answers with a status other than Success
+        retrying = False  # this send repeats a transient failure: upstream.cse.retries
+        for attempt in range(2):
+            last = attempt == 1
+            try:
+                self._outage_gate()  # before waiting for the semaphore
+                async with self._get_semaphore():
+                    self._outage_gate(call)
+                    if retrying:
+                        stats.count_upstream("cse", "retries")
+                        retrying = False
+                    started = self._monotonic()
+                    response = await _sent("cse", self._get_http().get(_CSE_API_URL, params=params))
+                    elapsed = self._monotonic() - started
+                    await asyncio.sleep(CSE_RATE_LIMIT)
+            except httpx.HTTPError as exc:
+                transient = _transient_error(exc)
+                self._record(transient=transient, failed=_failed(exc), outcome=_outcome(exc), call=call)
+                failure = "CSE API request failed (network/connection error)"
+                if transient and not last and await self._retry_wait(f"search: {type(exc).__name__}", None):
+                    retrying = True
+                    continue
+                raise ValueError(failure) from None
+
+            if response.status_code >= 400:
+                transient = response.status_code >= 500
+                self._record(transient=transient, outcome="outage" if transient else "answered", call=call)
+                failure = f"CSE API returned HTTP {response.status_code}"
+                if transient and not last and await self._retry_wait(
+                        f"search: HTTP {response.status_code}", response, elapsed):
+                    retrying = True
+                    continue
+                raise ValueError(failure)
+            data = _json_object(response)
+            if data is None:  # not JSON, or not an object: a redirect page, a cut-off body
+                self._record(transient=True, call=call)
+                failure = f"CSE API returned an unreadable reply (HTTP {response.status_code})"
+                if not last and await self._retry_wait(f"search: unreadable reply, HTTP {response.status_code}", None):
+                    retrying = True
+                    continue
+                raise ValueError(failure)
+            self._record(transient=False, call=call)
+            if data.get("status") == "Success":
+                break
+            logger.warning(f"CSE API returned non-success status: {data.get('status')}")
+            statuses += 1
+            if not last:  # SamacSys answered: asked again whatever the retry guard says, as before
+                await self._sleep(CSE_STATUS_RETRY_DELAY)
+        else:
+            raise ValueError("CSE API gave no usable answer (status other than Success, twice)" if statuses == 2
+                             else "CSE API gave no usable answer (status other than Success)")
+        return data
+
     async def get_kicad(self, query: str | None = None, part_id: int | None = None,
                         manufacturer: str | None = None) -> dict[str, Any]:
         """Download and extract KiCad symbol + footprint for a part.
@@ -368,7 +454,10 @@ class CSEClient:
             if not query:
                 return {"error": "Must provide either query or part_id"}
 
-            search_result = await self.search(query)
+            try:
+                search_result = await self.search(query)
+            except CSEUnavailable as exc:
+                return self._unavailable(exc)
             results = search_result.get("results", [])
             manufacturer = (manufacturer or "").strip() or None
             if not results:
@@ -423,6 +512,63 @@ class CSEClient:
                 return await self._download_kicad(resolved_part_id, part_info)
         return await self._download_kicad(resolved_part_id, part_info)
 
+    def login_count(self) -> int:
+        """The SamacSys logins configured for model downloads."""
+        return len(_logins())
+
+    def _states(self) -> list[_Login]:
+        count = len(_logins())
+        self._login_states.extend(_Login() for _ in range(count - len(self._login_states)))
+        return self._login_states[:count]
+
+    def _usable(self) -> list[int]:
+        """The logins downloads may use: those without a 401, or each one when every one has had
+        one (a call then tries one of them, as with a single login)."""
+        states = self._states()
+        return [i for i, state in enumerate(states) if not state.auth_failed] or list(range(len(states)))
+
+    @property
+    def _quota_until(self) -> float:
+        """When downloads may go out again: the earliest next try of the usable logins, in the
+        past while one of them isn't paused. Setting it sets every login's."""
+        states = self._states()
+        return min((states[i].paused_until for i in self._usable()), default=0.0)
+
+    @_quota_until.setter
+    def _quota_until(self, until: float) -> None:
+        for state in self._states():
+            state.paused_until = until
+
+    @property
+    def _refused_since(self) -> float | None:
+        """When quota refusals began, once every usable login has one; else None. Setting it sets
+        every login's."""
+        states = self._states()
+        since = [states[i].refused_since for i in self._usable()]
+        return None if not since or None in since else min(since)
+
+    @_refused_since.setter
+    def _refused_since(self, since: float | None) -> None:
+        for state in self._states():
+            state.refused_since = since
+
+    def _login_to_use(self, refused: set[int]) -> int | None:
+        """The login the next download goes out with: the current one, else the next usable one
+        in order that isn't paused, nor refused in this call with that refusal still standing (it
+        becomes the current one). None when there's none."""
+        states, usable, now = self._states(), self._usable(), self._clock()
+        if self._current >= len(states):
+            self._current = 0
+        for offset in range(len(states)):
+            index = (self._current + offset) % len(states)
+            if (index in usable and now >= states[index].paused_until
+                    and not (index in refused and states[index].refusal_stands())):
+                if index != self._current:
+                    logger.info("CSE downloads moved to login %d", index + 1)
+                    self._current = index
+                return index
+        return None
+
     def _downloads_paused(self) -> bool:
         return (self._clock() < self._quota_until
                 or self._quota_probe is not None and self._quota_probe.locked())
@@ -446,6 +592,58 @@ class CSEClient:
                 "error": "SamacSys's daily model download limit for this shared server is used up; "
                          f"the KiCad model couldn't be downloaded. {retry} "
                          "KiCad files pcbparts already has stored still work."}
+
+    def _record(self, *, transient: bool, failed: bool | None = None, outcome: str = "answered",
+                call: object | None = None) -> None:
+        """Record a sent request's outcome on the retry guard (RetryGuard.record), and for the pause:
+        outcome "outage" (an HTTP 5xx or a dropped connection), "silent" (a timeout: proves nothing) or
+        "answered" (anything SamacSys sent back). Outages on CSE_FAILURES_IN_A_ROW different calls (call:
+        the tool call it was sent for) within CSE_OUTAGE_WINDOW_SECONDS, or one on the probe after a
+        pause, pause requests for CSE_OUTAGE_PAUSE_SECONDS from now; an answer ends a pause."""
+        self._guard.record(transient=transient, failed=failed)
+        now = self._clock()
+        if outcome == "silent":
+            return
+        if outcome == "outage":
+            self._outages = [(at, by) for at, by in self._outages if now - at < CSE_OUTAGE_WINDOW_SECONDS]
+            self._outages.append((now, call if call is not None else object()))
+            calls = len({id(by) for _, by in self._outages})
+            if CSE_OUTAGE_PAUSE_SECONDS > 0 and (self._outage_since is not None or calls >= CSE_FAILURES_IN_A_ROW):
+                self._outage_until = now + CSE_OUTAGE_PAUSE_SECONDS
+                if self._outage_since is None:
+                    self._outage_since = now
+                    logger.warning("CSE requests paused for %d s after server errors on %d calls in a row; calls "
+                                   "fail at once until SamacSys answers a probe", CSE_OUTAGE_PAUSE_SECONDS, calls)
+            return
+        self._outages = []
+        if self._outage_since is not None:
+            logger.info("CSE requests resumed at %s: SamacSys answered; paused since %s",
+                        _utc_iso(now), _utc_iso(self._outage_since))
+            self._outage_since, self._outage_until = None, 0.0
+
+    def _outage_gate(self, call: object | None = None) -> None:
+        """Raise CSEUnavailable instead of a send while requests are paused, or while the probe after
+        the pause is out. Given the call (right before its send), the first send after the pause
+        becomes the probe."""
+        if self._outage_since is None:
+            return
+        now = self._clock()
+        if now < self._outage_until:
+            raise CSEUnavailable(self._outage_until - now)
+        if self._probe is not None and self._probe is not call:
+            raise CSEUnavailable(CSE_REQUEST_TIMEOUT)
+        if call is not None:
+            self._probe = call
+
+    def _end_probe(self, call: object) -> None:
+        """A call is over: its probe, if it sent one, is no longer out (its outcome is recorded)."""
+        if self._probe is call:
+            self._probe = None
+
+    @staticmethod
+    def _unavailable(exc: CSEUnavailable) -> dict[str, Any]:
+        return {"error": "CSE get_kicad failed: SamacSys isn't answering, so this server has paused its requests "
+                         f"to it. Try again in {exc.wait}."}
 
     def _retry_delay(self, what: str, response: httpx.Response | None, elapsed: float | None) -> float | None:
         """Seconds to wait before a failed request goes out again; None for no retry: the retry
@@ -473,36 +671,92 @@ class CSEClient:
         await self._sleep(delay)
         return not self._guard.disabled()
 
+    async def _quota_refused(self, index: int) -> None:
+        """Pause a login SamacSys refused for its daily quota until its next try."""
+        state, now = self._states()[index], self._clock()
+        state.paused_until, state.refused_at = now + CSE_QUOTA_RETRY_SECONDS, now
+        if state.refused_since is None:
+            state.refused_since = now
+        recent = await asyncio.to_thread(self._store.kicad_last_24h, now) if self._store else 0
+        logger.warning("CSE daily download quota refused at %s for login %d: %s downloads stored in the last 24 h%s; "
+                       "next try at %s", _utc_iso(now), index + 1, recent,
+                       " (all logins together)" if len(self._states()) > 1 else "", _utc_iso(state.paused_until))
+
+    def _auth_refused(self, index: int) -> bool:
+        """Set aside a login SamacSys answered 401 for; whether a login without a 401 is left."""
+        states = self._states()
+        states[index].auth_failed_at = self._clock()
+        if not states[index].auth_failed:
+            states[index].auth_failed = True
+            logger.error("CSE login %d failed authentication (HTTP 401): check its user and password", index + 1)
+        if all(state.auth_failed for state in states):
+            if self._current == index:  # the next call tries the next one
+                self._current = (index + 1) % len(states)
+            return False
+        return True
+
+    def _downloaded(self, index: int, sent_at: float) -> None:
+        """A login's download worked: it's no longer refused nor failing authentication, unless that
+        refusal or 401 came after the download was sent. The quota reset fell between the last
+        refusal and this acceptance."""
+        state = self._states()[index]
+        if state.auth_failed and sent_at >= state.auth_failed_at:
+            state.auth_failed = False
+            logger.info("CSE login %d authenticated again", index + 1)
+        if state.refused_since is not None and sent_at >= state.refused_at:
+            logger.info("CSE downloads accepted again at %s for login %d; refused since %s, last refused %s",
+                        _utc_iso(self._clock()), index + 1, _utc_iso(state.refused_since),
+                        _utc_iso(state.refused_at))
+            state.refused_since = None
+            state.paused_until = 0.0
+
     async def _download_kicad(self, resolved_part_id: int | str, part_info: dict[str, Any]) -> dict[str, Any]:
+        call = object()  # this call, in case its request is the probe after a pause
+        try:
+            return await self._download(resolved_part_id, part_info, call)
+        finally:
+            self._end_probe(call)
+
+    async def _download(self, resolved_part_id: int | str, part_info: dict[str, Any], call: object) -> dict[str, Any]:
         # A 5xx (not one about the quota), a dropped connection or a reply that is neither a ZIP nor
-        # SamacSys's own "Error: ..." text is sent once more (_retry_wait): at most two requests.
+        # SamacSys's own "Error: ..." text is sent once more (_retry_wait): at most two such requests.
+        # A login refused for its daily quota or with a 401 is set aside and the same download goes
+        # out at once with the next login, if there is one: that isn't a retry.
         retrying = False  # this send repeats a transient failure: upstream.cse.retries
-        for attempt in range(2):
-            last = attempt == 1
-            # Check again inside the semaphore: a download ahead of this one may have refused quota.
+        retried = False  # that one retry is spent
+        refused: set[int] = set()  # logins refused in this call
+        while True:
+            last = retried
+            # Check again inside the semaphore: a download ahead of this one may have refused quota, or
+            # failed and paused requests.
             try:
+                self._outage_gate()  # before waiting for the semaphore
                 async with self._get_semaphore():
-                    if self._clock() < self._quota_until:
+                    index = self._login_to_use(refused)
+                    if index is None:
                         return await self._quota_error(resolved_part_id, part_info)
+                    self._outage_gate(call)
                     if retrying:
                         stats.count_upstream("cse", "retries")
                         retrying = False
-                    started = self._monotonic()
+                    sent_at, started = self._clock(), self._monotonic()
                     response = await _sent("cse", self._get_http().get(
                         _CSE_MODEL_URL,
                         params={"partID": str(resolved_part_id)},
-                        auth=(CSE_USER, CSE_PASS),
+                        auth=_logins()[index],
                         timeout=30,
                     ))
                     elapsed = self._monotonic() - started
                     await asyncio.sleep(CSE_RATE_LIMIT)
             except httpx.HTTPError as exc:
                 transient = _transient_error(exc)
-                self._guard.record(transient=transient, failed=_failed(exc))
+                self._record(transient=transient, failed=_failed(exc), outcome=_outcome(exc), call=call)
                 if transient and not last and await self._retry_wait(f"model download: {type(exc).__name__}", None):
-                    retrying = True
+                    retried = retrying = True
                     continue
                 return {"error": "CSE model download failed (network/connection error)"}
+            except CSEUnavailable as exc:
+                return self._unavailable(exc)
 
             # Log non-ZIP HTTP errors too, while retaining their existing authentication/HTTP replies.
             nonzip_logged = False
@@ -510,23 +764,28 @@ class CSEClient:
                 _warn_nonzip(response, resolved_part_id, elapsed)
                 nonzip_logged = True
             if response.status_code == 401:
-                self._guard.record(transient=False)
-                return {"error": "CSE authentication failed. Check CSEARCH_USER and CSEARCH_PASS."}
+                self._record(transient=False, call=call)
+                refused.add(index)
+                if not self._auth_refused(index):
+                    return {"error": "CSE authentication failed. Check CSEARCH_USER and CSEARCH_PASS."}
+                if self._login_to_use(refused) is None:
+                    return await self._quota_error(resolved_part_id, part_info)
+                continue
             if response.status_code != 200:
                 # A quota refusal is never sent again, whatever its status
                 transient = (response.status_code >= 500 and not (
                     isinstance(response.content, bytes) and "quota" in _body_text(response.content).lower()))
-                self._guard.record(transient=transient)
+                self._record(transient=transient, outcome="outage" if transient else "answered", call=call)
                 if transient and not last and await self._retry_wait(
                         f"model download: HTTP {response.status_code}", response, elapsed):
-                    retrying = True
+                    retried = retrying = True
                     continue
                 return {"error": f"CSE model download failed (HTTP {response.status_code})"}
 
             # Check response size to prevent zip bombs
             content_length = len(response.content)
             if content_length > _MAX_ZIP_SIZE:
-                self._guard.record(transient=False)
+                self._record(transient=False, call=call)
                 return {"error": f"CSE model download too large ({content_length} bytes, max {_MAX_ZIP_SIZE})"}
 
             try:
@@ -536,35 +795,28 @@ class CSEClient:
                 cleaned = (_clean_body(response.content) if nonzip_logged else
                            _warn_nonzip(response, resolved_part_id, elapsed))
                 if "quota" in text.lower():
-                    self._guard.record(transient=False)
-                    now = self._clock()
-                    self._quota_until = now + CSE_QUOTA_RETRY_SECONDS
-                    if self._refused_since is None:
-                        self._refused_since = now
-                    recent = await asyncio.to_thread(self._store.kicad_last_24h, now) if self._store else 0
-                    logger.warning("CSE daily download quota refused at %s: %s downloads stored in the last 24 h; next try at %s",
-                                   _utc_iso(now), recent, _utc_iso(self._quota_until))
-                    return await self._quota_error(resolved_part_id, part_info)
+                    self._record(transient=False, call=call)
+                    refused.add(index)
+                    await self._quota_refused(index)
+                    if self._login_to_use(refused) is None:
+                        return await self._quota_error(resolved_part_id, part_info)
+                    continue
                 if text.lower().startswith("error:"):
-                    self._guard.record(transient=False)
+                    self._record(transient=False, call=call)
                     if re.search(r"no\s+part\s+data\s+(?:is\s+)?available", text, re.I):
                         return {"error": f"No ECAD model available for part {resolved_part_id}"}
                     await self._wanted(resolved_part_id, "refused", part_info)
                     return {"error": f"CSE refused the model download for part {resolved_part_id}: {cleaned[:150]}"}
-                self._guard.record(transient=True)  # an HTML page or a cut-off archive
+                self._record(transient=True, call=call)  # an HTML page or a cut-off archive: SamacSys answered
                 if not last and await self._retry_wait("model download: not a ZIP file", None):
-                    retrying = True
+                    retried = retrying = True
                     continue
                 await self._wanted(resolved_part_id, "invalid_zip", part_info)
                 return {"error": "CSE returned invalid zip file"}
-            self._guard.record(transient=False)
+            self._record(transient=False, call=call)
             break
 
-        if self._refused_since is not None:
-            logger.info("CSE downloads accepted again at %s; refused since %s",
-                        _utc_iso(self._clock()), _utc_iso(self._refused_since))
-            self._refused_since = None
-            self._quota_until = 0.0
+        self._downloaded(index, sent_at)
         if not kicad_files:
             return {"error": f"No KiCad files found in model archive for part {resolved_part_id}"}
 

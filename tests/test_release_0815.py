@@ -147,7 +147,7 @@ class TestDataAsOf:
 
     def test_descriptions(self):
         search = _sent(server.jlc_search)
-        assert "daily catalog snapshot" in search and "stock >= 10" in search and "1-piece prices refreshed weekly" in search
+        assert "daily catalog snapshot" in search and "stock >= 10" in search and "1-piece prices as of prices_as_of" in search
         assert "jlc_stock_check and jlc_get_part(live=true) are live" in search  # 0.10.2: the snapshot by default
         assert "live (cached up to an hour)" in _sent(server.jlc_get_part)
         reference = (Path(__file__).parents[1] / "landing" / "llms.txt").read_text(encoding="utf-8")

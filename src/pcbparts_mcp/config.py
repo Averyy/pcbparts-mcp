@@ -230,6 +230,16 @@ JLCPCB_ATTEMPT_TIMEOUT = 5.0
 MAX_RETRIES = 3
 
 JLCPCB_CONCURRENT_LIMIT = 10  # Max concurrent requests to JLCPCB API (prevents IP blocking)
+# Threads for component catalog reads (db_worker.COMPONENT_POOL), each with its own read connection:
+# searches run in SQLite with the GIL released, so they use one CPU each (60 heavy searches at once
+# took 9.4 s on 3 threads, 8.0 on 4, 7.3 on 5, 2026-11-30). At most the container's CPUs; one less leaves
+# a CPU for the event loop.
+DB_WORKERS = number_setting("DB_WORKERS", 3, 1, maximum=16)
+# A live lookup of one LCSC code (jlc_get_part, jlc_stock_check) that the daily snapshot can answer waits
+# this long for JLCPCB, its wait for one of the slots above included, then gives the snapshot's row with a
+# "JLCPCB is slow" note. Without a row it waits for JLCPCB as before. A slow spell on 2026-11-30 held such
+# lookups for 30 s each, and behind them everyone else's.
+LIVE_FALLBACK_SECONDS = number_setting("LIVE_FALLBACK_SECONDS", 10.0, 1.0)
 DEFAULT_PAGE_SIZE = 20
 MAX_PAGE_SIZE = 100
 MAX_SEARCH_OFFSET = 10_000  # jlc_search offset: 100 pages of 100
@@ -406,3 +416,49 @@ CSE_NOT_FOUND_TTL = 7 * 86400
 CSE_KICAD_CACHE_MAX_SIZE = 2000  # Max cached parts (each is a few KB of text)
 CSE_USER = os.getenv("CSEARCH_USER", "")
 CSE_PASS = os.getenv("CSEARCH_PASS", "")
+
+
+def cse_extra_logins(environ: Mapping[str, str], first: tuple[str, str] = ("", "")
+                     ) -> tuple[list[tuple[str, str]], list[str]]:
+    """Optional extra SamacSys logins for model downloads, each used once SamacSys refuses the
+    previous one's daily quota (CSEClient): CSEARCH_USER_2 with CSEARCH_PASS_2, then _3, ... read in
+    order until a pair is unset or blank. Returns the (user, password) pairs and a warning for each
+    variable that's set but not used: half a pair (which also ends the list), one after the end, or
+    an earlier login's user again; also when there are extras but no first login. The warnings
+    name variables only, never a user or password."""
+    logins: list[tuple[str, str]] = []
+    seen = {first[0].strip().lower()} if first[0].strip() else set()
+    warnings: list[str] = []
+    used: set[str] = set()
+    number = 2
+    while True:
+        user_name, pass_name = f"CSEARCH_USER_{number}", f"CSEARCH_PASS_{number}"
+        user = (environ.get(user_name) or "").strip()
+        password = environ.get(pass_name) or ""
+        if not user or not password.strip():
+            stop = user_name
+            if user or password.strip():
+                given, stop = (user_name, pass_name) if user else (pass_name, user_name)
+                used.add(given)
+                warnings.append(f"{given} is ignored: {stop} is missing")
+            break
+        used.update((user_name, pass_name))
+        if user.lower() in seen:
+            warnings.append(f"{user_name} is ignored: it's the same user as an earlier SamacSys login")
+        else:
+            seen.add(user.lower())
+            logins.append((user, password))
+        number += 1
+    pattern = re.compile(r"CSEARCH_(?:USER|PASS)_(\d+)")
+    for name in sorted((n for n, value in environ.items()
+                        if pattern.fullmatch(n) and n not in used and (value or "").strip()),
+                       key=lambda n: (int(n.rsplit("_", 1)[1]), n)):
+        warnings.append(f"{name} is ignored: extra SamacSys logins are read from CSEARCH_USER_2 and CSEARCH_PASS_2 "
+                        f"up, in order, until one is missing ({stop} is)")
+    if logins and not (first[0] and first[1]):
+        warnings.append("Extra SamacSys logins are set without CSEARCH_USER and CSEARCH_PASS: "
+                        "KiCad model downloads are off")
+    return logins, warnings
+
+
+CSE_EXTRA_LOGINS, CSE_LOGIN_WARNINGS = cse_extra_logins(os.environ, (CSE_USER, CSE_PASS))

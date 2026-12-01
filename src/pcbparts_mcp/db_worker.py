@@ -1,6 +1,6 @@
 """Bounded offloading for the runtime catalogs, and how long their jobs wait and run.
 
-Component reads (ComponentDatabase) run up to COMPONENT_POOL's 3 at once, each worker thread on
+Component reads (ComponentDatabase) run up to COMPONENT_POOL's DB_WORKERS (3) at once, each worker thread on
 its own read connection, with no lock held while a query runs. The other catalogs (stock history,
 sensors, boards) keep one connection each: every operation (including close) holds its instance's
 reentrant lock (@serialized), and nested board consensus and lazy initialization use the same lock.
@@ -17,11 +17,12 @@ from functools import partial, wraps
 from typing import Any, Callable, NamedTuple, ParamSpec, TypeVar
 
 from . import stats
+from .config import DB_WORKERS
 
 P = ParamSpec("P")
 T = TypeVar("T")
 
-COMPONENT_POOL = ThreadPoolExecutor(max_workers=3, thread_name_prefix="pcbparts-components")
+COMPONENT_POOL = ThreadPoolExecutor(max_workers=DB_WORKERS, thread_name_prefix="pcbparts-components")
 BOARD_POOL = ThreadPoolExecutor(max_workers=1, thread_name_prefix="pcbparts-boards")
 SENSOR_POOL = ThreadPoolExecutor(max_workers=1, thread_name_prefix="pcbparts-sensors")
 RULES_POOL = ThreadPoolExecutor(max_workers=1, thread_name_prefix="pcbparts-rules")

@@ -47,6 +47,7 @@ from .config import (
 from .distributor_store import DistributorStore
 from .lifecycle import MOUSER_NOT_STATED, Reading, maker_key, mouser_status, utc_text
 from .search.mpn import distributor_match, mpn_key, not_sent_reason, same_jst_part
+from .text import without_surrogates
 
 logger = logging.getLogger(__name__)
 
@@ -445,7 +446,7 @@ class MouserClient:
             raise
         json_parsed = True
         try:
-            data = response.json()
+            data = without_surrogates(response.json())
         except (ValueError, RecursionError):  # RecursionError: absurdly nested JSON
             data = None
             json_parsed = False

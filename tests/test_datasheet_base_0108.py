@@ -121,7 +121,7 @@ async def test_live_part_and_alternatives(base, invalid_host, private_request, m
         private_request.headers["host"] = "pcbparts.dev:80@attacker.example"
 
     class Client:
-        async def get_part(self, lcsc):
+        async def get_part(self, lcsc, answered=None):
             return dict(SIGNED_PART)
 
         async def find_alternatives(self, **kwargs):
@@ -149,6 +149,7 @@ async def test_snapshot_keeps_viewer_and_only_adds_short_link(base, invalid_host
     snapshot = {"lcsc": "C15127", "datasheet": SIGNED_PART["datasheet"], "specs": {"size": "0402"}}
     monkeypatch.setattr(server, "get_db", lambda: SimpleNamespace(
         price_tiers_as_of=lambda: "2026-11-22", get_part_snapshot=lambda *a, **k: dict(snapshot),
+        get_maker_datasheet=lambda code: None,
         scraped_at=lambda: "2026-11-22", prices_as_of=lambda: "2026-11-22"))
 
     async def known_footprint(*args):

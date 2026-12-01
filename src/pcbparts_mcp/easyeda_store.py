@@ -19,6 +19,7 @@ import sqlite3
 import time
 from pathlib import Path
 from typing import Iterable, NamedTuple
+from .text import without_surrogates
 
 logger = logging.getLogger(__name__)
 
@@ -157,7 +158,7 @@ def pack_pads(pads: list[dict]) -> str:
 def unpack_pads(text: str) -> list[dict] | None:
     """Pads from pack_pads() text, or None if the text isn't valid."""
     try:
-        rows = json.loads(text)
+        rows = without_surrogates(json.loads(text))
         pads = []
         for number, x, y, hole in rows:
             pad = {"number": str(number), "x": float(x), "y": float(y)}

@@ -74,7 +74,7 @@ class TestClientErrorsSurviveMasking:
 
     async def test_get_part_returns_actionable_error(self, monkeypatch):
         class Fake:
-            async def get_part(self, lcsc):
+            async def get_part(self, lcsc, answered=None):
                 raise ValueError("JLCPCB request timed out — try again later")
         monkeypatch.setattr(server, "_client", Fake())
         result = await server.jlc_get_part(lcsc="C123")
@@ -90,7 +90,7 @@ class TestClientErrorsSurviveMasking:
 
     async def test_get_pinout_returns_actionable_error(self, monkeypatch):
         class Fake:
-            async def get_part(self, lcsc):
+            async def get_part(self, lcsc, answered=None):
                 raise ValueError("JLCPCB rate limited — try again later")
         monkeypatch.setattr(server, "_client", Fake())
         result = await server.jlc_get_pinout(lcsc="C123")

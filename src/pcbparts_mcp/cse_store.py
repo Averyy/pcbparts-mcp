@@ -25,6 +25,7 @@ from pathlib import Path
 from typing import Any
 
 from .config import CSE_FOUND_TTL, CSE_NOT_FOUND_TTL
+from .text import without_surrogates
 
 logger = logging.getLogger(__name__)
 
@@ -123,7 +124,7 @@ class CSEStore:
         if (time.time() if now is None else now) - fetched_at >= ttl:
             return None
         try:
-            return json.loads(result)
+            return without_surrogates(json.loads(result))
         except (json.JSONDecodeError, TypeError):
             return None
 
@@ -158,7 +159,7 @@ class CSEStore:
         if row is None:
             return None
         try:
-            return json.loads(row[0])
+            return without_surrogates(json.loads(row[0]))
         except (json.JSONDecodeError, TypeError):
             return None
 
@@ -191,7 +192,7 @@ class CSEStore:
             )
             for (raw,) in rows:
                 try:
-                    for part in json.loads(raw).get("results", []):
+                    for part in without_surrogates(json.loads(raw)).get("results", []):
                         if str(part.get("cse_part_id")) == str(part_id):
                             return part
                 except (ValueError, TypeError, AttributeError):
