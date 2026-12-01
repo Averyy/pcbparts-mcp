@@ -811,12 +811,27 @@ function budgetList(pool, now, q) {
     const pause = budgetPause(b, q, now);
     const spent = used >= b.limit;
     const status = [b.in_use ? "in use" : "", pause ? `paused until ${quotaTime(pause)}` : spent ? "spent" : ""].filter(Boolean).join(", ");
-    return h("li", { "data-state": b.in_use ? "in-use" : pause ? "paused" : spent ? "spent" : "idle" },
+    // highlighted only while it can answer: a spent or paused budget goes grey even when it's the one in use
+    return h("li", { "data-state": pause ? "paused" : spent ? "spent" : b.in_use ? "in-use" : "idle" },
       h("span", { class: "b-name", text: `budget ${i + 1} of ${n}` }),
       h("span", { class: "b-bar", "aria-hidden": "true" }, h("i", { style: { width: `${Math.min(100, (used / Math.max(1, b.limit)) * 100)}%` } })),
       h("span", { class: "b-num", text: `${full(used)} of ${full(b.limit)}` }),
       h("span", { class: "b-state", text: status }));
   }));
+}
+
+/**
+ * DigiKey's ext under its budgets: today's lookups through it, with a full bar; highlighted while ext
+ * answers, dim like an idle budget otherwise.
+ */
+function extBudgetRow(lookups, ext, now) {
+  const paused = pausedNow(ext.paused_until, now);
+  const on = ext.active === true && !paused;
+  return h("li", { class: "b-ext", "data-state": on ? "in-use" : paused ? "paused" : "idle" },
+    h("span", { class: "b-name", text: "ext" }),
+    h("span", { class: "b-bar", "aria-hidden": "true" }, h("i", { style: { width: "100%" } })),
+    h("span", { class: "b-num", "aria-label": `${full(lookups)} ext lookups today` }, `${full(lookups)} of `, h("span", { class: "b-inf", text: "∞" })),
+    h("span", { class: "b-state", text: on ? "in use" : paused ? `paused until ${quotaTime(ext.paused_until)}` : "" }));
 }
 
 /** Today's Mouser budget: the one in use, then each budget in the list; otherwise the range's Mouser requests. */
@@ -878,7 +893,13 @@ function digikeyTile(view, now) {
     const extText = !extKnown ? "" : pausedNow(ext.paused_until, now) ? `; ext paused until ${quotaTime(ext.paused_until)}` : "; ext not in use";
     note = `Until ${quotaTime(q.paused_until)}${daySpent ? `, when the day resets` : ""}${extText}`;
   }
-  return { label: "DigiKey now", value, nameValue: true, note: `${note}. ${sample.retained ? "Retained value" : "Checked"} ${sample.label}`, more: [budgetList(pool, now, q), splitLine] };
+  // ext's lookups today sit under the budgets, so how far it has carried the day shows without scrolling
+  let budgets = budgetList(pool, now, q);
+  if (extKnown) {
+    budgets ||= h("ol", { class: "budgets", "aria-label": "Daily budgets" });
+    budgets.append(extBudgetRow(paths.ext, ext, now));
+  }
+  return { label: "DigiKey now", value, nameValue: true, note: `${note}. ${sample.retained ? "Retained value" : "Checked"} ${sample.label}`, more: [budgets, splitLine] };
 }
 
 function renderKpis(view) {

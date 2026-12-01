@@ -76,6 +76,7 @@ _FAILED_REASONS = [(reason, re.compile(pattern, re.S)) for reason, pattern in (
     ("mouser_failed", r"Mouser part lookup failed"),
     ("digikey_failed", r"DigiKey part lookup failed"),
     ("cse_auth_failed", r"CSE authentication failed"),
+    ("cse_down", r"CSE is down"),
     ("cse_lookup_failed", r"CSE (search|get_kicad) failed"),
     ("cse_download_http_4xx", r"CSE model download failed \(HTTP 4"),
     ("cse_download_http_5xx", r"CSE model download failed \(HTTP 5"),

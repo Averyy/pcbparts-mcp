@@ -371,6 +371,7 @@ class TestGetParts:
         assert unpriced["price"] is None and "prices" not in unpriced and unpriced["package"] == "Plugin,P=2.54mm"
         assert reply["counts"] == {"found": 1, "gone": 2, "not_found": 1, "error": 0}
         assert sum(reply["counts"].values()) == reply["total"] == 4
+        assert reply["pcba"] == {"type": "unknown", "counts": {"economic": 1, "standard_only": 0, "unknown": 3}, "unknown": [0, 2, 3]}  # gone parts carry no PCBA type
         assert reply["hint"].startswith("gone parts left the daily snapshot") and "not_found" in reply["hint"]
         assert reply["hint"].count("gone parts") == 1 and "jlc_get_part(lcsc=...)" in reply["hint"]  # once a reply
         assert outcome(reply) == "ok"

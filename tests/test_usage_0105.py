@@ -663,7 +663,8 @@ async def test_cse_status_search_and_model(monkeypatch, error, label):
         with pytest.raises(ValueError):
             await client.search("ZZQ9981XK")
         result = await client.get_kicad(part_id=1)
-        assert result["error"].startswith("CSE model download failed")
+        # 0.10.16: a dropped connection or a 5xx says SamacSys is down; a timeout proves nothing
+        assert result["error"].startswith("CSE model download failed" if label == "timeout" else "CSE is down, sorry: ")
         paused = client._outage_since is not None
     finally:
         await client.close()

@@ -56,6 +56,7 @@ const FAILED = table({
   digikey_failed: "DigiKey request failed",
   cse_auth_failed: "SamacSys sign-in failed",
   cse_lookup_failed: "SamacSys search failed",
+  cse_down: "SamacSys down",
   cse_download_http_4xx: "SamacSys download rejected",
   cse_download_http_5xx: "SamacSys download hit a server error",
   cse_download_http: "SamacSys download failed",

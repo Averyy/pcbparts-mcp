@@ -47,6 +47,8 @@ AMPLIFIERS = [
     # one part number from twelve makers: more than a row lists
     *[part(f"C{100 + i}", "LM324", f"Maker{i:02d}", "SOP-14", 5000 - i) for i in range(12)],
     part("C300", "NOPRICE1", "Vendor", "SOIC-8", 100, price=None),
+    # twelve makers again, the least stocked (past the ten a row lists) Standard-only
+    *[part(f"C{200 + i}", "TL431", f"Maker{i:02d}", "SOT-23", 4000 - i, x=2 if i == 11 else 0) for i in range(12)],
 ]
 TRANSISTORS = [
     part("C20917", "AO3400A", "Alpha & Omega Semicon", "SOT-23", 1_000_000, "p", sub=12, price=0.03),
@@ -60,6 +62,8 @@ CAPACITORS = [
          description="100nF 50V X7R 0805", attrs=[("Capacitance", "100nF")]),
     part("C1525", "CL05B104KO5NNNC", "Samsung Electro-Mechanics", "0402", 37_286_642, "b", sub=13, price=0.0029,
          description="100nF 16V X7R 0402", attrs=[("Capacitance", "100nF")]),
+    # a 0201 part JLCPCB flags Economic (its part page says "Economic and Standard")
+    part("C54349913", "MH0201A105M6R3N3RA", "Sunway", "0201", 704_226, sub=13, description="1uF 0201"),
 ]
 
 
@@ -130,7 +134,7 @@ def outcome(reply):
 class TestCodeRows:
     async def test_fields_and_price_shape(self, db):
         reply = await get_parts(["c7950", " C1525 ", "C99999999"])
-        assert list(reply) == ["data_as_of", "prices_as_of", "price_tiers_as_of", "total", "counts", "results", "hint"]
+        assert list(reply) == ["data_as_of", "prices_as_of", "price_tiers_as_of", "total", "counts", "results", "pcba", "hint"]
         assert (reply["data_as_of"], reply["prices_as_of"]) == ("2026-11-17T22:00:00Z", "2026-11-12T20:00:00Z")
         assert reply["price_tiers_as_of"] is None  # built without price_tiers.tsv.gz (test_price_tiers.py has them)
         amp, cap, missing = reply["results"]
@@ -282,7 +286,7 @@ class TestReviewFixes:
         code_row, mpn_row = (await get_parts(["C7950", "LM358DR2G"]))["results"]
         match = mpn_row["results"][0]
         assert list(match) == ["lcsc", "model", "manufacturer", "package", "stock", "price", "prices",
-                               "library_type", "preferred"]
+                               "library_type", "preferred", "pcba_type"]
         assert {key: code_row[key] for key in match} == match
         assert {"description", "category", "subcategory", "pcba_type"} <= set(code_row)  # code rows stay whole
 
@@ -535,10 +539,73 @@ class TestUsageCounts:
             assert tool.annotations.readOnlyHint is True and tool.annotations.openWorldHint is False
             for value in ("C7950", ["C7950", {"mpn": "LM358", "manufacturer": "TI"}], '["C7950"]'):
                 validate({"parts": value}, tool.inputSchema)
-            assert "BOM refreshes" in tool.description and "use jlc_get_part" in tool.description
+            assert "BOM checks" in tool.description and "Economic" in tool.description and "use jlc_get_part" in tool.description
             for value in (["C7950", "ZZQ9981XK"], ["ZZQ9981XK"], ["DNP"]):
                 await client.call_tool("jlc_get_parts", {"parts": value})
         day = stats.usage.summary()["days"][0]
         assert {k: day["tools"]["jlc_get_parts"][k] for k in ("ok", "not_found", "bad_request")} == {
             "ok": 1, "not_found": 1, "bad_request": 1}
         assert day["reasons"]["jlc_get_parts"] == {"mpn_not_in_snapshot": 1}
+
+
+class TestPcba:
+    """0.10.16: pcba says whether a BOM's parts allow Economic assembly (one standard_only part moves
+    the whole order to Standard); MPN rows' results list each match's pcba_type."""
+
+    async def test_economic(self, db):
+        # LM324: twelve makers, more than a row lists, all Economic
+        assert (await get_parts(["C7950", "C20917", "LM324"]))["pcba"] == {"type": "economic", "counts": {"economic": 3, "standard_only": 0, "unknown": 0}}
+
+    async def test_standard_wins(self, db):
+        reply = await get_parts(["C7950", "C5296727", "C99999999"])
+        assert reply["pcba"] == {"type": "standard_only", "counts": {"economic": 1, "standard_only": 1, "unknown": 1}, "standard_only": [1], "unknown": [2]}
+
+    async def test_unknown(self, db):
+        # not listed; LM358 means an Economic part or a Standard-only one
+        reply = await get_parts(["C7950", "C99999999", "LM358"])
+        assert reply["pcba"] == {"type": "unknown", "counts": {"economic": 1, "standard_only": 0, "unknown": 2}, "unknown": [1, 2]}
+        assert {r["lcsc"]: r["pcba_type"] for r in reply["results"][2]["results"]} == {
+            "C5252902": "economic", "C5296727": "standard_only"}
+
+    async def test_maker_narrows(self, db):
+        reply = await get_parts([{"mpn": "LM358", "manufacturer": "JSMSEMI"}, "LM358DR2G"])
+        assert reply["pcba"] == {"type": "standard_only", "counts": {"economic": 1, "standard_only": 1, "unknown": 0}, "standard_only": [0]}
+
+    async def test_placeholder(self, db):
+        reply = await get_parts(["C7950", "DNP"])
+        assert reply["counts"]["error"] == 1
+        assert reply["pcba"] == {"type": "economic", "counts": {"economic": 1, "standard_only": 0, "unknown": 0}}
+
+    async def test_flag_decides(self, db):
+        # JLCPCB's own per-part flag decides, even for a 0201 part (its part page says Economic)
+        reply = await get_parts(["C54349913", "MH0201A105M6R3N3RA"])
+        assert reply["results"][0]["pcba_type"] == "economic"
+        assert reply["pcba"] == {"type": "economic", "counts": {"economic": 2, "standard_only": 0, "unknown": 0}}
+
+    async def test_all_matches(self, db):
+        # judged on every in-stock match, not only the ten the row lists
+        reply = await get_parts(["TL431"])
+        assert len(reply["results"][0]["results"]) == 10 and reply["results"][0]["total"] == 12
+        assert reply["pcba"] == {"type": "unknown", "counts": {"economic": 0, "standard_only": 0, "unknown": 1}, "unknown": [0]}
+
+    async def test_rows(self, db):
+        # a code-shaped MPN judged on its matches; a mismatch row by its code; duplicates each listed;
+        # errors other than placeholders unknown
+        reply = await get_parts(["C945", {"lcsc": "C5296727", "mpn": "LM358DR2G"}, "C5296727", "", 123])
+        assert reply["results"][1]["mismatch"] == {"mpn": "LM358DR2G"}
+        assert reply["pcba"] == {"type": "standard_only", "counts": {"economic": 1, "standard_only": 2, "unknown": 2}, "standard_only": [1, 2], "unknown": [3, 4]}
+
+    async def test_db_failure(self, db, monkeypatch):
+        def broken(*args, **kwargs):
+            raise sqlite3.OperationalError("disk I/O error")
+        monkeypatch.setattr(db, "get_by_mpn", broken)
+        reply = await get_parts(["C7950", "LM358DR2G"])
+        assert reply["results"][1]["error"] == "Database not available"
+        assert reply["pcba"] == {"type": "unknown", "counts": {"economic": 1, "standard_only": 0, "unknown": 1}, "unknown": [1]}
+
+    async def test_only_placeholders(self, db):
+        assert "pcba" not in await get_parts(["DNP", "NC"])
+
+    async def test_no_types(self, db, monkeypatch):
+        monkeypatch.setattr(db, "pcba_type_loaded", lambda: False)
+        assert "pcba" not in await get_parts(["C7950"])

@@ -161,10 +161,12 @@ def test_empty_reasons(content, reason):
     ("CSE model download failed (HTTP 302)", "cse_download_http"),
     ("CSE model download failed (network/connection error)", "cse_download_network"),
     ("CSE get_kicad failed. Check server logs for details.", "cse_lookup_failed"),
-    pytest.param("CSE search failed: SamacSys isn't answering, so this server has paused its requests to it. "
-                 "Try again in 5 min.", "cse_lookup_failed", id="cse_paused_search"),
-    pytest.param("CSE get_kicad failed: SamacSys isn't answering, so this server has paused its requests to it. "
-                 "Try again in 45 s.", "cse_lookup_failed", id="cse_paused_kicad"),
+    pytest.param("CSE is down, sorry: SamacSys isn't answering, so this server has paused its requests to it. "
+                 "Try again in 30 min.", "cse_down", id="cse_paused"),
+    pytest.param("CSE is down, sorry: SamacSys's search returned HTTP 503. Try again in a few minutes.", "cse_down",
+                 id="cse_search_5xx"),
+    pytest.param("CSE is down, sorry: SamacSys's model download couldn't be reached (connection failed). "
+                 "Try again in a few minutes.", "cse_down", id="cse_download_conn"),
     ("CSE refused the model download for part 7: Error: access denied", "cse_download_refused"),
     ("JLCPCB blocked request with WAF challenge — try again later", "jlcpcb_waf"),
     ("JLCPCB returned an unreadable response — try again later", "jlcpcb_unavailable"),

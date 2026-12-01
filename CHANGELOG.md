@@ -4,6 +4,22 @@ Notable changes to PCB Parts MCP, newest first.
 
 Versions follow semver. While the project is in beta (0.x), a minor release such as 0.7.0 can change replies; its **Breaking** section lists what to check. Patch releases don't change tool names, arguments or reply fields, except where noted. Entries before 0.6.0 are brief; the commit history has the details. Each version is tagged `vX.Y.Z`; from 0.10.5 only minor and major versions are GitHub releases, with every entry since the last one as the notes (0.8.21 to 0.10.4: every version).
 
+## 0.10.16 (2026-12-01)
+
+### Added
+
+- **`jlc_get_parts`**: `pcba` says whether the BOM's parts allow Economic assembly: lines counted by type, and the Standard-only and unknown ones listed.
+- **`jlc_get_parts`**: MPN rows' matches list `pcba_type`.
+- **`mouser_get_part`**: `suggested_replacement`, Mouser's replacement for an NRND or obsolete part, when it names one.
+- **Usage dashboard**: DigiKey's counts shown in more detail.
+
+### Changed
+
+- **`cse_search`, `cse_get_kicad`**: when SamacSys is down, replies say "CSE is down, sorry: ..." (were "CSE search failed: ..." and the like), counted under the new reason `cse_down`.
+- **`cse_search`, `cse_get_kicad`**: while SamacSys stays down, this server asks it again after 5 minutes, then 30, then hourly (was every 5 minutes).
+- **Usage dashboard**: a spent or paused daily budget is grey.
+- **Design rules** (`guides/dfm`): Economic PCBA's smallest package goes by each part's own PCBA type.
+
 ## 0.10.15 (2026-12-01)
 
 ### Added

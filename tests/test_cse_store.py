@@ -596,7 +596,8 @@ class TestDownloadRefusals:
         client, now, answers, downloads = model_client
         monkeypatch.setattr(client._http, "get", AsyncMock(return_value=httpx.Response(
             503, content=b"<p>Unavailable test-login@example.com</p>", headers={"content-type": "text/html"})))
-        assert (await client.get_kicad(part_id=1))["error"] == "CSE model download failed (HTTP 503)"
+        assert (await client.get_kicad(part_id=1))["error"] == (
+            "CSE is down, sorry: SamacSys's model download returned HTTP 503. Try again in a few minutes.")
         assert "HTTP 503; content type text/html" in caplog.text
         assert "Unavailable ***" in caplog.text and "test-login" not in caplog.text
         assert client._store.wanted() == []
