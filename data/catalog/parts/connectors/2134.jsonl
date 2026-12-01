@@ -2159,6 +2159,7 @@
 {"l":"C6292606","m":"M36P08K4Q3","f":"JAE Electronics","p":"-","t":"e","c":2134,"d":"Gold Male - Housing Contact ROHS","a":[["Contact Plating","Gold"],["Gender","Male"]],"x":0}
 {"l":"C6301233","m":"MINI-SSHL-002T-P0.2","f":"JST","p":"-","t":"e","c":2134,"d":"0.05~0.13 0.76mm~1mm 26~30 50V Tin - Housing Contact ROHS","a":[["Rated Voltage (Max)","50V"],["Contact Plating","Tin"],["Wire Gauge - mm2","0.05~0.13"],["Wire Gauge - AWG","26~30"],["Insulation OD","0.76mm~1mm"]],"x":0}
 {"l":"C6306061","m":"MP24M23F","f":"Amphenol ICC","p":"-","t":"e","c":2134,"d":"Gold - Housing Contact ROHS","a":[["Contact Plating","Gold"]],"x":0}
+{"l":"C6327728","m":"T1M74-R-01-L","f":"Samtec","p":"-","t":"e","c":2134,"d":"26~30 Gold - Housing Contact ROHS","a":[["Contact Plating","Gold"],["Wire Gauge - AWG","26~30"]],"x":0}
 {"l":"C6327730","m":"T1M74-R-02-F","f":"Samtec","p":"-","t":"e","c":2134,"d":"20~24 Gold - Housing Contact ROHS","a":[["Contact Plating","Gold"],["Wire Gauge - AWG","20~24"]],"x":0}
 {"l":"C6330294","m":"MX74S41H9F1","f":"JAE Electronics","p":"-","t":"e","c":2134,"d":"26 3.2mm 30V 3A - Housing Contact ROHS","a":[["Rated Voltage (Max)","30V"],["Current Rating (Max)","3A"],["Wire Gauge - AWG","26"],["Insulation OD","3.2mm"]],"x":0}
 {"l":"C6352646","m":"0008520125","f":"MOLEX","p":"-","t":"e","c":2134,"d":"Tin - Housing Contact ROHS","a":[["Contact Plating","Tin"]],"x":0}

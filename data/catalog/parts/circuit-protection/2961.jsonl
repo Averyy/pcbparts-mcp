@@ -91,6 +91,7 @@
 {"l":"C2935871","m":"BX503-35","f":"DEALON","p":"Plugin","t":"e","c":2961,"d":"15A 250V 插件 Fuseholders ROHS","a":[["Voltage Rating","250V"],["Current Rating","15A"]],"x":0}
 {"l":"C2971880","m":"FH201-9","f":"HONGJU","p":"-","t":"e","c":2961,"d":"1 15A 250V 30mm 6mm Cylindrical - Fuseholders ROHS","a":[["Fuse Diameter (φD)","6mm"],["Voltage Rating","250V"],["Current Rating","15A"],["Fuse Type","Cylindrical"],["Number of Circuits","1"],["Fuse Length","30mm"]],"x":0}
 {"l":"C2997879","m":"01110005MR","f":"Littelfuse","p":"Plugin,P=5mm","t":"e","c":2961,"d":"10A 20mm 250V 5mm Clip Cylindrical 插件,P=5mm Fuseholders ROHS","a":[["Fuse Diameter (φD)","5mm"],["Fuseholder Type","Clip"],["Voltage Rating","250V"],["Current Rating","10A"],["Fuse Type","Cylindrical"],["Fuse Length","20mm"]],"x":0}
+{"l":"C3029542","m":"4527","f":"Keystone","p":"插件,P=21.84mm","t":"e","c":2961,"d":"1 5mm Bracket type Cylindrical 插件,P=21.84mm Fuseholders ROHS","a":[["Fuse Diameter (φD)","5mm"],["Fuseholder Type","Bracket type"],["Fuse Type","Cylindrical"],["Number of Circuits","1"]],"x":0}
 {"l":"C3203750","m":"03455LF2H","f":"Littelfuse","p":"-","t":"e","c":2961,"d":"- Fuseholders ROHS","a":[],"x":0}
 {"l":"C3203781","m":"3500","f":"Keystone","p":"-","t":"e","c":2961,"d":"- Fuseholders ROHS","a":[],"x":0}
 {"l":"C3203835","m":"0031.7601","f":"SCHURTER","p":"Plugin,P=5.08mm","t":"e","c":2961,"d":"1 250V 6.3A 插件,P=5.08mm Fuseholders ROHS","a":[["Voltage Rating","250V"],["Current Rating","6.3A"],["Number of Circuits","1"]],"x":0}

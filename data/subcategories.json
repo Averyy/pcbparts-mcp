@@ -1554,6 +1554,16 @@
     "category_id": 62,
     "category_name": "Building materials / Building hardware"
   },
+  "3561": {
+    "name": "electric hair dryer",
+    "category_id": 53,
+    "category_name": "Cleaning/daily necessities"
+  },
+  "568": {
+    "name": "Razor",
+    "category_id": 53,
+    "category_name": "Cleaning/daily necessities"
+  },
   "2101": {
     "name": "555 Timers / Counters",
     "category_id": 20,
@@ -3619,6 +3629,31 @@
     "category_id": 69,
     "category_name": "Motor Driver ICs"
   },
+  "3528": {
+    "name": "Air Fryer",
+    "category_id": 49,
+    "category_name": "Office Daily Use"
+  },
+  "3527": {
+    "name": "Health Pot",
+    "category_id": 49,
+    "category_name": "Office Daily Use"
+  },
+  "3530": {
+    "name": "High-Speed Blender",
+    "category_id": 49,
+    "category_name": "Office Daily Use"
+  },
+  "3655": {
+    "name": "massager",
+    "category_id": 49,
+    "category_name": "Office Daily Use"
+  },
+  "3513": {
+    "name": "Mite Remover",
+    "category_id": 49,
+    "category_name": "Office Daily Use"
+  },
   "1107": {
     "name": "Panel Switch/Panel Socket",
     "category_id": 49,
@@ -3634,6 +3669,11 @@
     "category_id": 49,
     "category_name": "Office Daily Use"
   },
+  "3503": {
+    "name": "Pressure Cooker",
+    "category_id": 49,
+    "category_name": "Office Daily Use"
+  },
   "1207": {
     "name": "Reel",
     "category_id": 49,
@@ -3641,6 +3681,11 @@
   },
   "3719": {
     "name": "RF Antennas",
+    "category_id": 49,
+    "category_name": "Office Daily Use"
+  },
+  "3517": {
+    "name": "Rice Cooker",
     "category_id": 49,
     "category_name": "Office Daily Use"
   },
@@ -3934,6 +3979,11 @@
     "category_id": 68,
     "category_name": "Power Modules"
   },
+  "500": {
+    "name": "Safety warning labels",
+    "category_id": 56,
+    "category_name": "Safety/fire protection"
+  },
   "2029": {
     "name": "SiC Diodes",
     "category_id": 66,
@@ -4149,6 +4199,11 @@
     "category_id": 50,
     "category_name": "Tool Equipment"
   },
+  "156": {
+    "name": "Flat head screwdriver",
+    "category_id": 50,
+    "category_name": "Tool Equipment"
+  },
   "882": {
     "name": "Grease gun",
     "category_id": 50,
@@ -4156,6 +4211,21 @@
   },
   "1754": {
     "name": "Hex driver sleeve",
+    "category_id": 50,
+    "category_name": "Tool Equipment"
+  },
+  "1758": {
+    "name": "Hex screwdriver",
+    "category_id": 50,
+    "category_name": "Tool Equipment"
+  },
+  "1757": {
+    "name": "Palm screwdriver",
+    "category_id": 50,
+    "category_name": "Tool Equipment"
+  },
+  "157": {
+    "name": "Phillips screwdriver",
     "category_id": 50,
     "category_name": "Tool Equipment"
   },
@@ -4181,6 +4251,11 @@
   },
   "2362": {
     "name": "Tile drill bits",
+    "category_id": 50,
+    "category_name": "Tool Equipment"
+  },
+  "3660": {
+    "name": "torque screwdriver",
     "category_id": 50,
     "category_name": "Tool Equipment"
   },
