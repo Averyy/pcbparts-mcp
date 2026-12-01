@@ -377,7 +377,6 @@
 {"l":"C7127848","m":"TSA5NA6L5G55NS003T","f":"Taiyo Yuden","p":"-","t":"e","c":3182,"d":"1mm 4.9GHz 5.55GHz 6mm 8mm Patch Antenna - Antennas ROHS","a":[["VSWR","1.2、1.5、1.7、1.8、2.5、3、11"],["Antenna Type","Patch Antenna"],["Operating Temperature","-"],["Peak Gain","-"],["Length","8mm"],["Diameter (φD)","-"],["Bandwidth","4.9GHz"],["Connector Type","-"],["Height","1mm"],["Frequency(Center/Band)","5.55GHz"],["Impedance","-"],["Width","6mm"],["Power","-"]],"x":0}
 {"l":"C7150165","m":"W3136","f":"Pulse Elec","p":"-","t":"e","c":3182,"d":"-40℃~+85℃ 2.5 29.5mm 2W 2dBi 50Ω 70MHz 868MHz、915MHz - Antennas ROHS","a":[["VSWR","2.5"],["Antenna Type","Patch Antenna"],["Peak Gain","2dBi"],["Operating Temperature","-40℃~+85℃"],["Length","29.5mm"],["Diameter (φD)","-"],["Bandwidth","70MHz"],["Connector Type","-"],["Height","-"],["Frequency(Center/Band)","868MHz、915MHz"],["Impedance","50Ω"],["Width","-"],["Power","2W"]],"x":0}
 {"l":"C7191322","m":"3D0404BK02-003","f":"HJ Tech","p":"-","t":"e","c":3182,"d":"3dBi - ROHS","a":[["Peak Gain","3dBi"],["Antenna Type","-"]],"x":0,"n":1}
-{"l":"C7191325","m":"3D0705BK07-002","f":"HJ Tech","p":"-","t":"e","c":3182,"d":"5dBi - ROHS","a":[["Peak Gain","5dBi"],["Antenna Type","-"]],"x":0,"n":1}
 {"l":"C7191326","m":"3D0705BK07-004","f":"HJ Tech","p":"-","t":"e","c":3182,"d":"- ROHS","a":[],"x":0,"n":1}
 {"l":"C7191327","m":"3D0705WT07-001","f":"HJ Tech","p":"-","t":"e","c":3182,"d":"5dBi - ROHS","a":[["Peak Gain","5dBi"],["Antenna Type","-"]],"x":0,"n":1}
 {"l":"C7191329","m":"3D1402BK00-006","f":"HJ Tech","p":"-","t":"e","c":3182,"d":"- ROHS","a":[["Antenna Type","-"]],"x":0,"n":1}
@@ -821,6 +820,7 @@
 {"l":"C56270986","m":"ZK-WC322012K2451SH02","f":"Zhongke Wireless","p":"-","t":"e","c":3182,"d":"- Antennas ROHS","a":[],"x":0,"n":1}
 {"l":"C56270987","m":"ZK-YC1608F245DJ01","f":"Zhongke Wireless","p":"-","t":"e","c":3182,"d":"- Antennas ROHS","a":[],"x":0,"n":1}
 {"l":"C56270989","m":"ZK-YC3216F245X02","f":"Zhongke Wireless","p":"-","t":"e","c":3182,"d":"- Antennas ROHS","a":[],"x":0,"n":1}
+{"l":"C56270990","m":"ZK-YC5221F245M02","f":"Zhongke Wireless","p":"-","t":"e","c":3182,"d":"- Antennas ROHS","a":[],"x":0,"n":1}
 {"l":"C56359781","m":"KH-GPS252504-WY-KR","f":"Shenzhen Kinghelm Elec","p":"SMD","t":"e","c":3182,"d":"SMD Antennas ROHS","a":[],"x":0,"n":1}
 {"l":"C56359782","m":"KH-GPS353504-WY-KR","f":"Shenzhen Kinghelm Elec","p":"SMD","t":"e","c":3182,"d":"SMD Antennas ROHS","a":[],"x":0,"n":1}
 {"l":"C56359783","m":"KH-GPS160602-S-WY-KR","f":"Shenzhen Kinghelm Elec","p":"SMD","t":"e","c":3182,"d":"SMD Antennas ROHS","a":[],"x":0,"n":1}

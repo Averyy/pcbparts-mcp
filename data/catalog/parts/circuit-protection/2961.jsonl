@@ -95,6 +95,7 @@
 {"l":"C3203750","m":"03455LF2H","f":"Littelfuse","p":"-","t":"e","c":2961,"d":"- Fuseholders ROHS","a":[],"x":0}
 {"l":"C3203781","m":"3500","f":"Keystone","p":"-","t":"e","c":2961,"d":"- Fuseholders ROHS","a":[],"x":0}
 {"l":"C3203835","m":"0031.7601","f":"SCHURTER","p":"Plugin,P=5.08mm","t":"e","c":2961,"d":"1 250V 6.3A 插件,P=5.08mm Fuseholders ROHS","a":[["Voltage Rating","250V"],["Current Rating","6.3A"],["Number of Circuits","1"]],"x":0}
+{"l":"C3203852","m":"0031.2500","f":"SCHURTER","p":"-","t":"e","c":2961,"d":"- Fuseholders ROHS","a":[],"x":0}
 {"l":"C3203912","m":"3519","f":"Keystone","p":"Plugin,P=5.1mm","t":"e","c":2961,"d":"30A 5mm Clip Cylindrical Plugin,P=5.1mm Fuseholders ROHS","a":[["Fuse Diameter (φD)","5mm"],["Fuseholder Type","Clip"],["Current Rating","30A"],["Fuse Type","Cylindrical"]],"x":0}
 {"l":"C3203917","m":"01240041H","f":"Littelfuse","p":"-","t":"e","c":2961,"d":"- Fuseholders ROHS","a":[],"x":0}
 {"l":"C3203963","m":"01240061H","f":"Littelfuse","p":"-","t":"e","c":2961,"d":"- Fuseholders ROHS","a":[],"x":0,"n":1}
