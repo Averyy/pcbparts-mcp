@@ -140,6 +140,7 @@
 {"l":"C53514856","m":"NT26KCNB00NNC","f":"LSD","p":"SMD,17.7x15.8mm","t":"e","c":2279,"d":"SMD,17.7x15.8mm 2G/3G/4G/5G Modules ROHS","a":[["Communication Frequency","B3、B5、B8、B1、B34"],["Operating Temperature","-35℃~+75℃"],["Voltage - Supply","3.3V~4.5V"],["Features","DFOTA function、Audio playback and recording function、SIM Card Detection"],["Current Consumption","740nA"],["Communication System","FDD-LTE、TDD-LTE、Cat.1"],["Interface","I2C、UART、GPIO、SIM card、USB2.0"]],"x":0}
 {"l":"C54886947","m":"EG800AKCN91LC-4I-SNNSA","f":"Quectel","p":"SMD,17.7x15.8mm","t":"e","c":2279,"d":"SMD,17.7x15.8mm 2G/3G/4G/5G Modules ROHS","a":[],"x":0,"n":1}
 {"l":"C54886948","m":"EG800ZEU01LA-4I4-SNNSA","f":"Quectel","p":"SMD","t":"e","c":2279,"d":"SMD 2G/3G/4G/5G Modules ROHS","a":[],"x":0,"n":1}
+{"l":"C55152295","m":"RG255AACN00AA-16N-SNASA","f":"Quectel","p":"SMD,32x29mm","t":"e","c":2279,"d":"SMD,32x29mm 2G/3G/4G/5G Modules ROHS","a":[],"x":0,"n":1}
 {"l":"C55587130","m":"BC260ECNAA-2I-SNASA","f":"Quectel","p":"SMD,17.7x15.8mm","t":"e","c":2279,"d":"SMD,17.7x15.8mm 2G/3G/4G/5G Modules ROHS","a":[],"x":0,"n":1}
 {"l":"C55590811","m":"NT26F6D0-GL","f":"LSD","p":"SMD,17.7x15.8mm","t":"e","c":2279,"d":"SMD,17.7x15.8mm 2G/3G/4G/5G Modules ROHS","a":[],"x":0,"n":1}
 {"l":"C55590812","m":"NT26F6D0_0950Q01","f":"LSD","p":"SMD,17.7x15.8mm","t":"e","c":2279,"d":"SMD,17.7x15.8mm 2G/3G/4G/5G Modules ROHS","a":[],"x":0,"n":1}

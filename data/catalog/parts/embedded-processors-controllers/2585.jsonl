@@ -360,8 +360,10 @@
 {"l":"C41397169","m":"AGRV2KL64","f":"AGM Microelectronics","p":"LQFP-64(10x10)","t":"e","c":2585,"d":"LQFP-64(10x10) Programmable Logic Device (CPLDs/FPGAs) ROHS","a":[["Features","-"]],"x":0}
 {"l":"C41397170","m":"AG16KL144A","f":"AGM Microelectronics","p":"LQFP-144","t":"e","c":2585,"d":"Supports multi-version bitstream rollback LQFP-144 Programmable Logic Device (CPLDs/FPGAs) ROHS","a":[["Features","Supports multi-version bitstream rollback"]],"x":0}
 {"l":"C42886432","m":"PGL22G-6IFBG256","f":"Pangomicro","p":"FBG-256(17x17)","t":"e","c":2585,"d":"FBG-256(17x17) Programmable Logic Device (CPLDs/FPGAs) ROHS","a":[],"x":0,"n":1}
+{"l":"C43493759","m":"PGL50G-6IFBG484","f":"Pangomicro","p":"BGA-484(23x23)","t":"e","c":2585,"d":"BGA-484(23x23) Programmable Logic Device (CPLDs/FPGAs) ROHS","a":[],"x":2,"n":1}
 {"l":"C44407745","m":"PG2L100H-6IFBG484","f":"Pangomicro","p":"FBG-484(23x23)","t":"e","c":2585,"d":"FBG-484(23x23) Programmable Logic Device (CPLDs/FPGAs) ROHS","a":[],"x":0,"n":1}
 {"l":"C44407787","m":"PGC1KG-6ILPG144","f":"Pangomicro","p":"LPG-144(20x20)","t":"e","c":2585,"d":"LPG-144(20x20) Programmable Logic Device (CPLDs/FPGAs) ROHS","a":[],"x":0,"n":1}
+{"l":"C44408211","m":"PGL12G-6ILPG144","f":"Pangomicro","p":"LPG-144(22x22)","t":"e","c":2585,"d":"LPG-144(22x22) Programmable Logic Device (CPLDs/FPGAs) ROHS","a":[],"x":0,"n":1}
 {"l":"C44408212","m":"PGL25G-6IFBG256","f":"Pangomicro","p":"FBG-256(17x17)","t":"e","c":2585,"d":"FBG-256(17x17) Programmable Logic Device (CPLDs/FPGAs) ROHS","a":[],"x":0,"n":1}
 {"l":"C45308009","m":"PGC4KD-6IFBG256","f":"Pangomicro","p":"BGA-256(17x17)","t":"e","c":2585,"d":"BGA-256(17x17) Programmable Logic Device (CPLDs/FPGAs) ROHS","a":[],"x":0,"n":1}
 {"l":"C45617374","m":"GW5A-LV25MG121NC1/I0","f":"GOWIN","p":"-","t":"e","c":2585,"d":"- Programmable Logic Device (CPLDs/FPGAs) ROHS","a":[],"x":0,"n":1}
