@@ -8,9 +8,17 @@ to 10 hours late and one day (2026-11-17) didn't run at all. So the scrape is st
 
 - **Primary:** a cron job on the server starts the workflow through GitHub's `workflow_dispatch` API
   at a fixed time.
-- **Backup:** the workflow's own `schedule` (12:21 UTC) still fires. Its `check` job skips the scrape
-  when `data/manifest.json` on `main` already has that UTC day's `scraped_at`, so a late backup run
-  never scrapes twice.
+- **Backup:** the workflow's own `schedule` (12:21 UTC) still fires. Its `check` job scrapes only when
+  `scraped_at` in `data/manifest.json` on `main` is older than the server's last 11:30 UTC trigger,
+  counted from 30 minutes after it, as when the trigger missed, and then marks the run with a "Backup
+  scrape" warning. A run that starts while the trigger's scrape is still going waits for it (the
+  workflow's concurrency group) and then reads `main`. So however late GitHub starts it, a backup run
+  scrapes after a missed trigger and never a second time after one that worked. The check's
+  `TRIGGER_HOUR`/`TRIGGER_MINUTE` must match the server's crontab. (Until 0.10.17 it compared UTC
+  dates: GitHub started its runs 12 to 23 hours late by December 2026, and one that started after
+  midnight UTC, before the trigger, scraped too, on 2026-11-24, 12-01 and 12-02. An age limit can't
+  replace the trigger time: an on-time run after a miss sees a scrape about 24.5 hours old, and a late
+  run after a trigger that worked one up to 24 hours old.)
 
 `/health` shows the snapshot's age (`snapshot.age_hours`) and `snapshot.stale: true` once it is over
 30 hours old: check it if answers look out of date.

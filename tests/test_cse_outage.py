@@ -5,6 +5,7 @@ import asyncio
 import base64
 import io
 import logging
+import sqlite3
 import zipfile
 from contextlib import asynccontextmanager
 
@@ -15,6 +16,7 @@ from fastmcp import Client
 import pcbparts_mcp.server as server
 from pcbparts_mcp import cse as cse_module, stats
 from pcbparts_mcp.cse import CSEClient, CSEUnavailable, wait_text
+from pcbparts_mcp.cse_store import CSEStore
 
 NOW = 1_793_546_220.0  # 2026-11-01T15:17:00Z
 SUCCESS = {"status": "Success", "partCount": 1,
@@ -309,9 +311,10 @@ async def test_tool_replies(make, monkeypatch, caplog):
     (lambda: httpx.Response(503), "SamacSys's search returned HTTP 503."),
     (lambda: httpx.ConnectError("refused"), "SamacSys's search couldn't be reached (connection failed)."),
 ])
-async def test_tool_replies_down(make, monkeypatch, failure, cause):
+async def test_tool_replies_down(make, monkeypatch, caplog, failure, cause):
     """A search SamacSys didn't answer (before any pause) says CSE is down, counted as cse_down; a
-    timeout or another unexpected failure keeps the old reply and reason."""
+    timeout or another unexpected failure keeps the old reply and reason. 0.10.17: SamacSys's outage
+    is logged at WARNING (each was an ERROR line), this server's own failures at ERROR."""
     f = make(httpx.ReadTimeout("slow"), failure(), failure())
 
     @asynccontextmanager
@@ -320,11 +323,15 @@ async def test_tool_replies_down(make, monkeypatch, failure, cause):
 
     monkeypatch.setattr(server.mcp, "_lifespan", lifespan)
     monkeypatch.setattr(server, "_cse_client", f.client)
-    async with Client(server.mcp) as mcp:
-        slow = await mcp.call_tool("cse_search", {"query": "P4"})  # then retries are off: one request each
-        search = await mcp.call_tool("cse_search", {"query": "P2"})
-        kicad = await mcp.call_tool("cse_get_kicad", {"query": "P3"})
+    with caplog.at_level(logging.INFO, logger="pcbparts_mcp.server"):
+        async with Client(server.mcp) as mcp:
+            slow = await mcp.call_tool("cse_search", {"query": "P4"})  # then retries are off: one request each
+            search = await mcp.call_tool("cse_search", {"query": "P2"})
+            kicad = await mcp.call_tool("cse_get_kicad", {"query": "P3"})
     assert len(f.requests) == 3
+    failed = [(r.levelno, r.getMessage().split(":")[0]) for r in caplog.records if " failed: " in r.getMessage()]
+    assert failed == [(logging.ERROR, "CSE search failed"), (logging.WARNING, "CSE search failed"),
+                      (logging.WARNING, "CSE get_kicad failed")]
     # the second call's failure starts the pause: its reply gives the pause's wait
     assert search.structured_content == {"error": f"CSE is down, sorry: {cause} Try again in a few minutes."}
     assert kicad.structured_content == {"error": f"CSE is down, sorry: {cause} Try again in 5 min."}
@@ -382,3 +389,103 @@ async def test_server_errors_hours_apart_dont_pause(make):
         await f.client.search("B")
     assert f.client._outage_since is None  # the first is outside the 5-minute window
     assert (await f.client.search("C"))["total"] == 1
+
+
+async def restarted(make, f, *replies):
+    """The same store opened by a new client at f's time: a restart (close() writes the pause)."""
+    store_path = str(f.client._store.path)
+    await f.client.close()
+    again = make(*replies, store_path=store_path)
+    again.now = f.now
+    return again
+
+
+async def test_pause_survives_a_restart(make, tmp_path, caplog):
+    """0.10.17: the daily data deploy restarted the server mid-outage, and its first calls waited on
+    SamacSys to fail again before pausing."""
+    caplog.set_level(logging.INFO, logger="pcbparts_mcp.cse")
+    f = make(store_path=str(tmp_path / "cse.db"))
+    started = await f.trip()
+    f.now += 60
+    g = await restarted(make, f)
+    with pytest.raises(CSEUnavailable) as raised:
+        await g.client.search("P1")
+    assert raised.value.retry_in == 240 and g.requests == []
+    assert ("CSE requests still paused after a restart: SamacSys stopped answering at 2026-11-01T15:17:03Z; "
+            "next try at 2026-11-01T15:22:03Z") in caplog.messages
+    g.now = started + 300  # over: the next call is the probe, and a failed probe gets the longer pause
+    g.replies.append(httpx.Response(503))
+    with pytest.raises(ValueError, match="HTTP 503"):
+        await g.client.search("P1")
+    h = await restarted(make, g, ok())
+    with pytest.raises(CSEUnavailable) as raised:
+        await h.client.search("P1")
+    assert raised.value.retry_in == 1800 and h.requests == []
+    h.now += 1800
+    assert (await h.client.search("P1"))["total"] == 1  # answered: the pause ends, in the store too
+    await h.client.close()
+    assert h.client._outage_since is None
+    store = CSEStore(h.client._store.path)
+    try:
+        assert store.get_outage() is None
+    finally:
+        store.close()
+
+
+async def test_a_pause_over_before_the_restart_is_probed(make, tmp_path):
+    f = make(store_path=str(tmp_path / "cse.db"))
+    await f.trip()
+    f.now += 3 * 3600  # down for hours: the first call is the probe, the others wait on it
+    held = Hold(ok())
+    g = await restarted(make, f, held)
+    probe = asyncio.create_task(g.client.search("P1"))
+    for _ in range(1000):  # the probe's request goes out within a few loop turns
+        if g.requests:
+            break
+        await asyncio.sleep(0)
+    assert g.requests
+    with pytest.raises(CSEUnavailable):
+        await g.client.search("P2")
+    held.event.set()
+    assert (await probe)["total"] == 1
+    assert g.client._outage_since is None and len(g.requests) == 1
+
+
+async def test_no_pause_restored_when_pauses_are_off(make, tmp_path, monkeypatch):
+    f = make(store_path=str(tmp_path / "cse.db"))
+    await f.trip()
+    monkeypatch.setattr(cse_module, "CSE_OUTAGE_PAUSE_SECONDS", 0)
+    g = await restarted(make, f, ok())
+    assert g.client._outage_since is None and (await g.client.search("P1"))["total"] == 1
+
+
+def test_outage_table_added_to_an_older_store(tmp_path):
+    """A store written before 0.10.17 has no outage table: opening it adds one."""
+    path = tmp_path / "old.db"
+    conn = sqlite3.connect(path)
+    conn.execute("CREATE TABLE kicad (part_id TEXT PRIMARY KEY, files TEXT NOT NULL, fetched_at REAL NOT NULL)")
+    conn.commit()
+    conn.close()
+    store = CSEStore(path)
+    try:
+        assert store.get_outage() is None
+        assert store.put_outage((1.0, 2.0, 1)) and store.get_outage() == (1.0, 2.0, 1)
+        assert store.put_outage((1.0, 3.0, 2)) and store.get_outage() == (1.0, 3.0, 2)  # one row
+        assert store.put_outage(None) and store.get_outage() is None
+    finally:
+        store.close()
+
+
+async def test_a_failed_pause_write_doesnt_stop_close(make, tmp_path, monkeypatch, caplog):
+    """The store logs SQLite errors itself; anything else in the write is logged, not raised from
+    close(), which the server's shutdown awaits before closing its other stores."""
+    f = make(store_path=str(tmp_path / "cse.db"))
+
+    def broken(state):
+        raise OSError("disk gone")
+
+    monkeypatch.setattr(f.client._store, "put_outage", broken)
+    with caplog.at_level(logging.WARNING, logger="pcbparts_mcp.cse"):
+        await f.trip()
+        await f.client.close()
+    assert "CSE outage pause not stored: disk gone" in caplog.messages

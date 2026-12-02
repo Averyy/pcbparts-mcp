@@ -13,10 +13,12 @@ logger = logging.getLogger(__name__)
 BASE_URL = "https://en.benewake.com"
 
 # Regex for extracting model name from page text.
-# Matches Benewake model patterns: TF-Luna, TF02-Pro-W, TFA1200-L, Horn-RT, VLS-H5
+# Matches Benewake model patterns: TF-Luna, TF02-Pro-W, TFA1200-L, Horn-RT, VLS-H5, NOVA20
 # Allows multiple hyphen+short-alphanum groups to handle "TF02-Pro-W".
 # Each hyphen group is max 5 chars to avoid matching slugs like "tfa1200-kilometer-..."
-MODEL_RE = re.compile(r'\b((?:TF|Horn|VL)[A-Za-z0-9]*(?:-[A-Za-z0-9]{1,5})*)\b', re.IGNORECASE)
+# NOVA needs its digits: TF-NOVA is a TF model, and a bare "Nova" is a product-line word.
+# SR-series robot LiDARs are left out: SR18's page offers only a pre-order (2026-12).
+MODEL_RE = re.compile(r'\b((?:TF|Horn|VL)[A-Za-z0-9]*(?:-[A-Za-z0-9]{1,5})*|NOVA\d+)\b', re.IGNORECASE)
 
 # Some product titles use "TFMini Plus" (space-separated) — regex won't capture "Plus".
 # Map known space-separated model names to their canonical forms.
@@ -29,6 +31,26 @@ TITLE_FIXUPS = {
 
 # Non-product slugs to skip
 SKIP_SLUGS = {"IndustrialProduct", "about", "contact", "news", "support", "download"}
+# Product pages left out on purpose: the SR-series robot LiDARs (SR18's page offers only a
+# pre-order, 2026-12). Not fetched, so they aren't counted as pages the scrape failed to read.
+LEFT_OUT_SLUG_RE = re.compile(r"SR\d+", re.IGNORECASE)
+
+# A version sold under its own model name, with its own datasheet and manual, that the site lists
+# only as documents on the parent's download page: the parent's product page and menu row name both
+# versions' interfaces. The version gets its own record, and the parent loses its interfaces.
+# TF02-Pro-W-485 (download page /DataDownload/index_pid_20_lcid_75.html): RS-485/Modbus only,
+# DC 7-30 V; TF02-Pro-W itself is UART/I²C at 4.8-5.5 V. Not TF03/TF350: one manual covers
+# their UART, RS-485 and CAN versions alike.
+VARIANTS = {
+    "tf02prow": [{
+        "name": "TF02-Pro-W-485",
+        "protocols": ["rs485"],
+        "url": BASE_URL + "/uploadfiles/2025/04/20250430175656702.pdf",  # TF02-Pro-W-485 User Manual
+        "description": ("TF02-Pro-W-485 is the RS-485 (Modbus) version of the TF02-Pro-W self-cleaning "
+                        "LiDAR for bulk material level detection, with a wider input voltage and reverse "
+                        "voltage protection."),
+    }],
+}
 
 
 def _make_sensor_id(model_name: str) -> str:
@@ -78,7 +100,7 @@ def _discover_product_urls() -> tuple[list[str], dict[str, list[str]]]:
 
     # Pattern 1: /Slug/index.html (most products)
     for slug in re.findall(r'href="/([^/"]+)/index\.html"', html):
-        if slug not in SKIP_SLUGS:
+        if slug not in SKIP_SLUGS and not LEFT_OUT_SLUG_RE.fullmatch(slug):
             urls.add(f"/{slug}/index.html")
 
     # Pattern 2: /tf-something or /tfXXX-something (alternate product pages)
@@ -173,6 +195,9 @@ def scrape_benewake(output_dir: Path) -> None:
             # for a product the menu doesn't list
             protocols = (interfaces[path] if path in interfaces
                          else product_interfaces(html).get(path, _extract_protocols_from_meta(description)))
+            variants = VARIANTS.get(sensor_id, [])
+            for variant in variants:
+                protocols = [p for p in protocols if p not in variant["protocols"]]
 
             sensors.append(make_sensor_entry(
                 sensor_id=sensor_id,
@@ -185,6 +210,18 @@ def scrape_benewake(output_dir: Path) -> None:
                 sensor_type="tof",
                 protocol=protocols or None,
             ))
+            for variant in variants:
+                sensors.append(make_sensor_entry(
+                    sensor_id=_make_sensor_id(variant["name"]),
+                    name=variant["name"],
+                    measures=["distance", "lidar"],
+                    platforms=[],
+                    urls=[variant["url"], url],
+                    description=variant["description"],
+                    manufacturer="Benewake",
+                    sensor_type="tof",
+                    protocol=variant["protocols"],
+                ))
 
         except Exception as e:
             logger.warning(f"Benewake {path}: {e}")

@@ -2,17 +2,17 @@
   "source": "arduino",
   "source_url": "https://downloads.arduino.cc/libraries/library_index.json",
   "scraper_version": "1.0.0",
-  "scraped_at": "2026-12-02T01:44:58.110820+00:00",
+  "scraped_at": "2026-12-02T16:06:09.644163+00:00",
   "stats": {
-    "sensor_count": 748,
-    "total_libs_checked": 2090,
-    "skipped_no_ic": 483,
+    "sensor_count": 765,
+    "total_libs_checked": 2114,
+    "skipped_no_ic": 477,
     "skipped_nonsensor": 152,
-    "skipped_no_measures": 115,
-    "kept_missing": 2
+    "skipped_no_measures": 113,
+    "kept_missing": 1,
+    "previous_sensor_count": null
   },
   "missed_scrapes": {
-    "spd1200": 1,
     "pm1": 2
   },
   "sensors": [
@@ -597,7 +597,8 @@
         "https://github.com/Seeed-Studio/Accelerometer_ADXL345.git",
         "https://github.com/wollewald/ADXL345_WE.git"
       ],
-      "description": "An Arduino library for interfacing with the SparkFun Triple Axis Accelerometer Breakout - ADXL345"
+      "description": "ADXL345 and ADXL343 accelerometer",
+      "description_is_library_title": true
     },
     {
       "id": "adxl355",
@@ -840,7 +841,8 @@
         "https://github.com/Alash-electronics/AlashAHT.git",
         "https://github.com/bonezegei/Bonezegei_AHT10.git"
       ],
-      "description": "Easy AHT10 / AHT20 / AHT21 / AHT30 temperature and humidity library: one begin(), checked data, dew point, clear messages. No dependencies."
+      "description": "AHT10 temperature and humidity sensor over I2C.",
+      "description_is_library_title": true
     },
     {
       "id": "aht20",
@@ -861,7 +863,8 @@
         "https://github.com/PTSolns/I2Connect_AHT20.git",
         "https://github.com/bonezegei/Bonezegei_AHT20.git"
       ],
-      "description": "library to drive AHT20 temperature and humidity IC. Forked from https://github.com/sparkfun/SparkFun_Qwiic_Humidity_AHT20_Arduino_Library"
+      "description": "AHT20 temperature and humidity sensor over I2C.",
+      "description_is_library_title": true
     },
     {
       "id": "aht30",
@@ -877,7 +880,8 @@
       "urls": [
         "https://github.com/bonezegei/Bonezegei_AHT30.git"
       ],
-      "description": "Simple library for AHT30 temperature and humidity sensor over I2C."
+      "description": "AHT30 temperature and humidity sensor over I2C.",
+      "description_is_library_title": true
     },
     {
       "id": "ak09918",
@@ -2527,7 +2531,7 @@
         "https://github.com/Seeed-Studio/Grove_Barometer_Sensor.git",
         "https://bitbucket.org/christandlg/bmp180mi.git"
       ],
-      "description": "BMP085/BMP180 Barometric Pressure + Temp sensor",
+      "description": "Bosch Sensortec BMP085 / BMP180 Digital Pressure Sensors.",
       "manufacturer": "Bosch",
       "description_is_library_title": true
     },
@@ -2546,7 +2550,8 @@
         "https://github.com/centaq/arduino-async-bmp180wrapper.git",
         "https://github.com/styropyr0/BMP180.git"
       ],
-      "description": "A library for interfacing with the BMP180 Temperature and Barometric Pressure sensor."
+      "description": "interfacing with the BMP180 Temperature and Barometric Pressure sensor.",
+      "description_is_library_title": true
     },
     {
       "id": "bmp280",
@@ -2625,8 +2630,9 @@
         "https://github.com/faisalill/BMP390.git",
         "https://github.com/gavinlyonsrepo/BMP390_LTSM.git"
       ],
-      "description": "A library for the Bosch BMP390 (Waveshare) barometric pressure and temperature sensor.",
-      "manufacturer": "Bosch"
+      "description": "Bosch BMP390 (Waveshare) barometric pressure and temperature sensor.",
+      "manufacturer": "Bosch",
+      "description_is_library_title": true
     },
     {
       "id": "bmp3xx",
@@ -3115,14 +3121,12 @@
       "id": "co2",
       "name": "CO2",
       "measures": [
-        "co2",
-        "humidity",
-        "temperature"
+        "co2"
       ],
       "platforms": [
         "arduino"
       ],
-      "popularity": 17,
+      "popularity": 11,
       "urls": [
         "https://github.com/tobiasschuerg/MH-Z-CO2-Sensors.git",
         "https://github.com/mhorimoto/ELT_S300_HOLLY.git",
@@ -3130,13 +3134,13 @@
         "https://github.com/drug123/T67XX.git",
         "https://github.com/mjackdk/AmbientCO2.git",
         "https://github.com/Jan-NiklasB/MH-Z14A-Library.git",
-        "https://github.com/sparkfun/SparkFun_SCD4x_Arduino_Library.git",
-        "https://github.com/sparkfun/SparkFun_STC3x_Arduino_Library.git",
         "https://github.com/jcomas/S8_UART.git",
-        "https://github.com/Infineon/arduino-pas-co2-sensor.git"
+        "https://github.com/Infineon/arduino-pas-co2-sensor.git",
+        "https://github.com/RobTillaart/MHZCO2.git",
+        "https://github.com/specledcomua-creator/SenseAir_S88.git"
       ],
-      "description": "Упрощенная библиотека для работы с датчиками CO2 SCD40 и SCD41.",
-      "manufacturer": "Sensirion"
+      "description": "Ready-to-use implementation for CO2 sensors of the MHZ series (Intelligent Infrared CO2 Module), supporting MH-Z14A, MH-Z14B, MH-Z19A, MH-Z19B, and MH-Z19C.",
+      "manufacturer": "Infineon"
     },
     {
       "id": "co2th",
@@ -3181,7 +3185,8 @@
       "urls": [
         "https://github.com/emakefun-arduino-library/cq01.git"
       ],
-      "description": "Lightweight Arduino library for the CQ01 CO2 sensor."
+      "description": "CQ01 CO2 sensor.",
+      "description_is_library_title": true
     },
     {
       "id": "cs1237",
@@ -3541,8 +3546,9 @@
       "platforms": [
         "arduino"
       ],
-      "popularity": 19,
+      "popularity": 20,
       "urls": [
+        "https://github.com/milesburton/Arduino-Temperature-Control-Library.git",
         "https://github.com/IharYakimush/arduino-temperature-control-events.git",
         "https://github.com/matmunk/DS18B20.git",
         "https://github.com/RobTillaart/DS18B20.git",
@@ -3551,8 +3557,7 @@
         "https://github.com/Gbertaz/NonBlockingDallas.git",
         "https://github.com/koendv/CheckDS18B20.git",
         "https://github.com/junkfix/esp32-ds18b20.git",
-        "https://github.com/makerlabvn/MKL_DS18B20.git",
-        "https://github.com/MouseZver/AsyncTempSensor.git"
+        "https://github.com/makerlabvn/MKL_DS18B20.git"
       ],
       "description": "Monitored DS18B20 temperature channels on one 1-Wire bus: address-bound slots, persistence, non-blocking cycle, state-change events.",
       "manufacturer": "Maxim"
@@ -3592,7 +3597,8 @@
       "id": "dts6012m",
       "name": "DTS6012M",
       "measures": [
-        "distance"
+        "distance",
+        "tof"
       ],
       "platforms": [
         "arduino"
@@ -3644,12 +3650,15 @@
       "platforms": [
         "arduino"
       ],
-      "popularity": 2,
+      "popularity": 3,
       "urls": [
         "https://github.com/DFRobot/DFRobot_ENS160.git",
-        "https://github.com/sparkfun/SparkFun_Indoor_Air_Quality_Sensor-ENS160_Arduino_Library.git"
+        "https://github.com/sparkfun/SparkFun_Indoor_Air_Quality_Sensor-ENS160_Arduino_Library.git",
+        "https://github.com/adafruit/ENS160_driver.git"
       ],
-      "description": "This is a Library for ENS160, ENS160 is a Digital Metal-Oxide Multi-Gas Sensor(SKU: SEN0514/SEN0515)."
+      "description": "ENS160 digital four channel MOX gas sensor with I2C interface from ScioSense",
+      "manufacturer": "ScioSense",
+      "description_is_library_title": true
     },
     {
       "id": "ens190",
@@ -3678,11 +3687,14 @@
       "platforms": [
         "arduino"
       ],
-      "popularity": 1,
+      "popularity": 2,
       "urls": [
+        "https://github.com/maarten-pennings/ENS210.git",
         "https://github.com/7semi-solutions/7Semi-ENS210.git"
       ],
-      "description": "ENS210 temperature and humidity sensor library for Arduino."
+      "description": "ENS210 relative humidity and temperature sensor with I2C interface from ams",
+      "manufacturer": "ams-OSRAM",
+      "description_is_library_title": true
     },
     {
       "id": "ens220",
@@ -3745,7 +3757,8 @@
       "urls": [
         "https://github.com/cakraawijaya/ESP_FC28.git"
       ],
-      "description": "Simple library for the FC-28 sensor."
+      "description": "FC-28 sensor.",
+      "description_is_library_title": true
     },
     {
       "id": "fc37",
@@ -3812,7 +3825,8 @@
       "urls": [
         "https://github.com/Bina-Lee/FSR16x16_BNL.git"
       ],
-      "description": "A library for 16x16 FSR array sensor"
+      "description": "16x16 FSR array sensor",
+      "description_is_library_title": true
     },
     {
       "id": "fsr40x",
@@ -3967,7 +3981,8 @@
       "urls": [
         "https://github.com/volty98/GP2Y0A21YK_lib.git"
       ],
-      "description": "A simple library for GP2Y0A21YK sensor."
+      "description": "GP2Y0A21YK sensor.",
+      "description_is_library_title": true
     },
     {
       "id": "gp2y0a21yk0f",
@@ -4044,7 +4059,8 @@
       "urls": [
         "https://github.com/You-010/GY33_Arduino.git"
       ],
-      "description": "A library for the GY-33 (TCS34725) colour sensor module (I2C and UART)."
+      "description": "GY-33 (TCS34725) colour sensor module (I2C and UART).",
+      "description_is_library_title": true
     },
     {
       "id": "gy512",
@@ -4412,8 +4428,9 @@
       "urls": [
         "https://github.com/jedp/PMSensor-HPMA115.git"
       ],
-      "description": "A library for interacting with the Honeywell HPMA115 particulate matter sensors.",
-      "manufacturer": "Honeywell"
+      "description": "interacting with the Honeywell HPMA115 particulate matter sensors.",
+      "manufacturer": "Honeywell",
+      "description_is_library_title": true
     },
     {
       "id": "hs300x",
@@ -4446,7 +4463,8 @@
       "urls": [
         "https://github.com/bobveringa/HSCDTD008A-Library.git"
       ],
-      "description": "A library for the HSCDTD008A geomagnetic sensor."
+      "description": "HSCDTD008A geomagnetic sensor.",
+      "description_is_library_title": true
     },
     {
       "id": "hts221",
@@ -4484,7 +4502,8 @@
       "urls": [
         "https://github.com/bonezegei/Bonezegei_HTU21.git"
       ],
-      "description": "Simple library for HTU21 temperature and humidity sensor over I2C."
+      "description": "HTU21 temperature and humidity sensor over I2C.",
+      "description_is_library_title": true
     },
     {
       "id": "htu21d",
@@ -5689,7 +5708,8 @@
       "urls": [
         "https://github.com/wedsamuel1230/LD2402.git"
       ],
-      "description": "A library for the HLK-LD2402 presence sensor."
+      "description": "HLK-LD2402 presence sensor.",
+      "description_is_library_title": true
     },
     {
       "id": "ld2410",
@@ -5724,7 +5744,8 @@
       "urls": [
         "https://github.com/tobiastl/LD2412.git"
       ],
-      "description": "A library for the HLK-LD2412 human presence sensor."
+      "description": "HLK-LD2412 human presence sensor.",
+      "description_is_library_title": true
     },
     {
       "id": "ld2420",
@@ -5757,7 +5778,8 @@
         "https://github.com/RBEGamer/HLK-LD2450.git",
         "https://github.com/Fiooodooor/HLK-LD245X.git"
       ],
-      "description": "A library for the HLK-LD2450 LD2450 24Ghz Human body Motion Inductive Radar Sensor"
+      "description": "HLK-LD2450 LD2450 24Ghz Human body Motion Inductive Radar Sensor",
+      "description_is_library_title": true
     },
     {
       "id": "ld6004",
@@ -7789,7 +7811,8 @@
       "urls": [
         "https://github.com/levkovigor/MMC34160PJ.git"
       ],
-      "description": "A library for the Memsic's MMC34160PJ magnetometer"
+      "description": "Memsic's MMC34160PJ magnetometer",
+      "description_is_library_title": true
     },
     {
       "id": "mmc5603",
@@ -7901,7 +7924,8 @@
       "urls": [
         "https://github.com/styropyr0/MPM10.git"
       ],
-      "description": "A library for interfacing with the MPM10 particulate matter sensor."
+      "description": "interfacing with the MPM10 particulate matter sensor.",
+      "description_is_library_title": true
     },
     {
       "id": "mpr121",
@@ -7917,6 +7941,24 @@
         "https://github.com/adafruit/Adafruit_MPR121_Library.git"
       ],
       "description": "Arduino library for the MPR121-based capacitive sensors in the Adafruit shop."
+    },
+    {
+      "id": "mprls",
+      "name": "MPRLS",
+      "measures": [
+        "pressure"
+      ],
+      "platforms": [
+        "arduino"
+      ],
+      "popularity": 2,
+      "urls": [
+        "https://github.com/adafruit/Adafruit_MPRLS.git",
+        "https://github.com/uutzinger/Arduino_MPR.git"
+      ],
+      "description": "MPRLS series pressure sensors",
+      "manufacturer": "Honeywell",
+      "description_is_library_title": true
     },
     {
       "id": "mpu6000",
@@ -8727,6 +8769,22 @@
       "description": "PID line follower library for multi-sensor arc configurations with dynamic Y-correction."
     },
     {
+      "id": "pm1",
+      "name": "SparkFun BMV080 Arduino Library",
+      "measures": [
+        "particulate"
+      ],
+      "platforms": [
+        "arduino"
+      ],
+      "popularity": 1,
+      "urls": [
+        "https://github.com/sparkfun/SparkFun_BMV080_Arduino_Library.git"
+      ],
+      "description": "The SparkFun Air Quality PM1/PM2.5/PM10 Sensor - BMV080 (Qwiic)is an ultra-small, fan-less air quality sensor for sensing particulate matter!",
+      "manufacturer": "Bosch"
+    },
+    {
       "id": "pm1006k",
       "name": "PM1006K",
       "measures": [
@@ -8756,6 +8814,21 @@
         "https://github.com/adafruit/Adafruit_PM25AQI.git"
       ],
       "description": "This is an Arduino library for the Adafruit PM2.5 Air Quality Sensor"
+    },
+    {
+      "id": "pm2005",
+      "name": "PM2005",
+      "measures": [
+        "particulate"
+      ],
+      "platforms": [
+        "arduino"
+      ],
+      "popularity": 1,
+      "urls": [
+        "https://github.com/jwagnerhki/arduino_pm2005lib.git"
+      ],
+      "description": "Controls and reads out data from a PM2005 laser particle sensor module."
     },
     {
       "id": "pms5003",
@@ -9108,6 +9181,22 @@
       "description": "RCWL0516 provides a class to control an RCWL-0516 motion detection radar sensor."
     },
     {
+      "id": "rcwl1605",
+      "name": "RCWL1605",
+      "measures": [
+        "distance",
+        "ultrasonic"
+      ],
+      "platforms": [
+        "arduino"
+      ],
+      "popularity": 1,
+      "urls": [
+        "https://github.com/ftjuh/RCWL_1X05.git"
+      ],
+      "description": "A library for the I2C mode of ultrasonic distance sensors RCWL-1605, RCWL-1005, and probably HC-SR04P"
+    },
+    {
       "id": "rcwl9610",
       "name": "RCWL9610",
       "measures": [
@@ -9121,7 +9210,8 @@
       "urls": [
         "https://github.com/Alash-electronics/AlashUltrasonic.git"
       ],
-      "description": "A library for interfacing with the RCWL-9610 ultrasonic distance sensor."
+      "description": "interfacing with the RCWL-9610 ultrasonic distance sensor.",
+      "description_is_library_title": true
     },
     {
       "id": "rd03",
@@ -9389,11 +9479,12 @@
       "platforms": [
         "arduino"
       ],
-      "popularity": 1,
+      "popularity": 2,
       "urls": [
-        "https://github.com/7semi-solutions/7Semi-SCD4x-Arduino-Library.git"
+        "https://github.com/7semi-solutions/7Semi-SCD4x-Arduino-Library.git",
+        "https://github.com/BOTCLibs/BrgOfTheCyber_SCD4x.git"
       ],
-      "description": "Arduino library for SCD40/SCD41 CO₂ sensors with I2C interface.",
+      "description": "Упрощенная библиотека для работы с датчиками CO2 SCD40 и SCD41.",
       "manufacturer": "Sensirion"
     },
     {
@@ -9418,15 +9509,20 @@
       "id": "scd4x",
       "name": "SCD4X",
       "measures": [
-        "gas"
+        "co2",
+        "humidity",
+        "temperature"
       ],
       "platforms": [
         "arduino"
       ],
-      "popularity": 2,
+      "popularity": 5,
       "urls": [
         "https://github.com/Sensirion/arduino-i2c-scd4x.git",
-        "https://github.com/DFRobot/DFRobot_SCD4X.git"
+        "https://github.com/sparkfun/SparkFun_SCD4x_Arduino_Library.git",
+        "https://github.com/DFRobot/DFRobot_SCD4X.git",
+        "https://github.com/bitbank2/bb_scd41.git",
+        "https://github.com/UNIT-Electronics-MX/unit_fork_devlab_scd4x_library.git"
       ],
       "description": "SCD4X sensor family by Sensirion",
       "manufacturer": "Sensirion",
@@ -9514,8 +9610,9 @@
       "urls": [
         "https://github.com/DavidArmstrong/SCL3300.git"
       ],
-      "description": "A library for SPI communication with the Murata SCL3300 Inclinometer sensor.",
-      "manufacturer": "Murata"
+      "description": "SPI communication with the Murata SCL3300 Inclinometer sensor.",
+      "manufacturer": "Murata",
+      "description_is_library_title": true
     },
     {
       "id": "scl3400",
@@ -9530,8 +9627,9 @@
       "urls": [
         "https://github.com/vasutornjays/SCL3400.git"
       ],
-      "description": "A library for SPI communication with the Murata SCL3400 Inclinometer sensor.",
-      "manufacturer": "Murata"
+      "description": "SPI communication with the Murata SCL3400 Inclinometer sensor.",
+      "manufacturer": "Murata",
+      "description_is_library_title": true
     },
     {
       "id": "sct013",
@@ -9615,7 +9713,8 @@
         "https://github.com/Silvan85/Nova_SDS011.git",
         "https://github.com/boeserfrosch/GuL_NovaFitness.git"
       ],
-      "description": "This is an (not-just) Arduino-Framework library to work with nova fitness particulate matter sensors. Due to the used communication interface it should be possible to use this library on other plat..."
+      "description": "NovaFitness SDS011 Particle Matter Sensor",
+      "description_is_library_title": true
     },
     {
       "id": "sen0032",
@@ -10589,6 +10688,21 @@
       "description_is_library_title": true
     },
     {
+      "id": "spd1200",
+      "name": "SPD1200",
+      "measures": [
+        "distance"
+      ],
+      "platforms": [
+        "arduino"
+      ],
+      "popularity": 1,
+      "urls": [
+        "https://github.com/ErdiTech/ErdiLRF.git"
+      ],
+      "description": "Driver for ERDI 905 nm laser rangefinder modules over UART."
+    },
+    {
       "id": "spl06",
       "name": "SPL06",
       "measures": [
@@ -10632,7 +10746,7 @@
       "platforms": [
         "arduino"
       ],
-      "popularity": 26,
+      "popularity": 27,
       "urls": [
         "https://github.com/Martinsos/arduino-lib-hc-sr04.git",
         "https://github.com/Spaguetron/ST_HW_HC_SR04.git",
@@ -10680,6 +10794,21 @@
       "description": "A library that provides a simple to use object for using JSN-SR-04T ultrasonic measure board."
     },
     {
+      "id": "sro4",
+      "name": "SRO4",
+      "measures": [
+        "distance"
+      ],
+      "platforms": [
+        "arduino"
+      ],
+      "popularity": 1,
+      "urls": [
+        "https://github.com/joshua-8/HCSRO4_attachInterrupt.git"
+      ],
+      "description": "Use interrupts to read HC-SRO4 distance sensors"
+    },
+    {
       "id": "st1vafe3bx",
       "name": "ST1VAFE3BX",
       "measures": [
@@ -10693,6 +10822,43 @@
         "https://github.com/Protocentral/protocentral_st1vafe3bx_arduino.git"
       ],
       "description": "ST1VAFE3BX biosensor with vAFE and accelerometer",
+      "description_is_library_title": true
+    },
+    {
+      "id": "stc3x",
+      "name": "STC3X",
+      "measures": [
+        "co2"
+      ],
+      "platforms": [
+        "arduino"
+      ],
+      "popularity": 2,
+      "urls": [
+        "https://github.com/Sensirion/arduino-i2c-stc3x.git",
+        "https://github.com/sparkfun/SparkFun_STC3x_Arduino_Library.git"
+      ],
+      "description": "STC3X sensor family by Sensirion",
+      "manufacturer": "Sensirion",
+      "description_is_library_title": true
+    },
+    {
+      "id": "stcc4",
+      "name": "STCC4",
+      "measures": [
+        "co2"
+      ],
+      "platforms": [
+        "arduino"
+      ],
+      "popularity": 3,
+      "urls": [
+        "https://github.com/Sensirion/arduino-i2c-stcc4.git",
+        "https://github.com/adafruit/Adafruit_STCC4.git",
+        "https://github.com/sparkfun/SparkFun_STCC4_Arduino_Library.git"
+      ],
+      "description": "SparkFun Qwiic CO2 Sensor (STCC4)",
+      "manufacturer": "Sensirion",
       "description_is_library_title": true
     },
     {
@@ -10860,7 +11026,8 @@
       "urls": [
         "https://github.com/jspark311/Arduino-SX8634.git"
       ],
-      "description": "A library for Semtech's SX8634 capacitive touch sensor."
+      "description": "Semtech's SX8634 capacitive touch sensor.",
+      "description_is_library_title": true
     },
     {
       "id": "t5403barometric",
@@ -11054,9 +11221,11 @@
       "platforms": [
         "arduino"
       ],
-      "popularity": 4,
+      "popularity": 6,
       "urls": [
         "https://github.com/adafruit/Adafruit_TCS34725.git",
+        "https://github.com/hideakitai/TCS34725.git",
+        "https://github.com/kevinstadler/TCS34725AutoGain.git",
         "https://github.com/ysard/TCS34725.git",
         "https://github.com/DFRobot/DFRobot_TCS34725.git",
         "https://github.com/maker-wesley/SensorRoxoOBR.git"
@@ -11295,7 +11464,8 @@
       "id": "tmf8806",
       "name": "TMF8806",
       "measures": [
-        "distance"
+        "distance",
+        "tof"
       ],
       "platforms": [
         "arduino"
@@ -11312,7 +11482,8 @@
       "id": "tmf8829",
       "name": "TMF8829",
       "measures": [
-        "distance"
+        "distance",
+        "tof"
       ],
       "platforms": [
         "arduino"
@@ -11957,6 +12128,22 @@
       "manufacturer": "Vishay"
     },
     {
+      "id": "vcnl4020",
+      "name": "VCNL4020",
+      "measures": [
+        "proximity"
+      ],
+      "platforms": [
+        "arduino"
+      ],
+      "popularity": 1,
+      "urls": [
+        "https://github.com/adafruit/Adafruit_VCNL4020.git"
+      ],
+      "description": "VCNL4020 light and proximity sensor",
+      "description_is_library_title": true
+    },
+    {
       "id": "vcnl4030x01",
       "name": "VCNL4030X01",
       "measures": [
@@ -12000,8 +12187,9 @@
       "platforms": [
         "arduino"
       ],
-      "popularity": 2,
+      "popularity": 3,
       "urls": [
+        "https://github.com/ChicagoRobotics/CRC_VCNL4200.git",
         "https://github.com/ktsai69/Vishay_VCNL4200.git",
         "https://github.com/adafruit/Adafruit_VCNL4200.git"
       ],
@@ -12054,8 +12242,9 @@
         "https://github.com/thewknd/VEML6040.git",
         "https://github.com/crozone-technology/crozone-veml6040.git"
       ],
-      "description": "It is a library for use with the CROZONE VEML6040 module of Crozone Technology Company Limited.",
-      "manufacturer": "Vishay"
+      "description": "Vishay's VEML6040 RGBW Color Sensor",
+      "manufacturer": "Vishay",
+      "description_is_library_title": true
     },
     {
       "id": "veml6046",
@@ -12088,7 +12277,8 @@
         "https://github.com/Seeed-Studio/Seeed_VEML6070.git",
         "https://github.com/Foxdogface/arduino-VEML6070.git"
       ],
-      "description": "Arduino library to control Grove UV sensor VEML6070."
+      "description": "communication with VEML6070 UV sensor.",
+      "description_is_library_title": true
     },
     {
       "id": "veml6075",
@@ -12141,21 +12331,37 @@
       "platforms": [
         "arduino"
       ],
-      "popularity": 11,
+      "popularity": 12,
       "urls": [
         "https://github.com/pololu/vl53l0x-arduino.git",
         "https://github.com/adafruit/Adafruit_VL53L0X.git",
+        "https://github.com/stm32duino/VL53L0X.git",
         "https://github.com/harnettlab/vl53l0x-arduino.git",
         "https://github.com/Seeed-Studio/Grove-Ranging-sensor-VL53L0X.git",
         "https://github.com/deneyapkart/deneyap-derinlik-olcer-arduino-library.git",
         "https://github.com/schnoog/vl53l0x-arduino-mod.git",
         "https://github.com/joaoaugustocz/LidarArray.git",
         "https://github.com/Herobrine-pixel/LaserToMap360.git",
-        "https://github.com/Mataas08/ToFFilter.git",
-        "https://github.com/chipnorm/VL53L0X.git"
+        "https://github.com/Mataas08/ToFFilter.git"
       ],
       "description": "Adaptive and configurable filter for ToF sensors (VL53L0X, VL53L1X, etc.)",
       "manufacturer": "STMicroelectronics"
+    },
+    {
+      "id": "vl53l1",
+      "name": "VL53L1",
+      "measures": [
+        "distance",
+        "tof"
+      ],
+      "platforms": [
+        "arduino"
+      ],
+      "popularity": 1,
+      "urls": [
+        "https://github.com/stm32duino/VL53L1.git"
+      ],
+      "description": "VL53L1 Time-of-Flight"
     },
     {
       "id": "vl53l1x",
@@ -12167,10 +12373,11 @@
       "platforms": [
         "arduino"
       ],
-      "popularity": 6,
+      "popularity": 7,
       "urls": [
         "https://github.com/sparkfun/SparkFun_VL53L1X_Arduino_Library.git",
         "https://github.com/pololu/vl53l1x-arduino.git",
+        "https://github.com/stm32duino/VL53L1X.git",
         "https://github.com/melopero/Melopero_VL53L1X_Arduino_Library.git",
         "https://github.com/rneurink/VL53L1X_ULD.git",
         "https://github.com/adafruit/Adafruit_VL53L1X.git",
@@ -12179,6 +12386,22 @@
       "description": "VL53L1X time-of-flight distance sensor (ToF).",
       "manufacturer": "STMicroelectronics",
       "description_is_library_title": true
+    },
+    {
+      "id": "vl53l3cx",
+      "name": "VL53L3CX",
+      "measures": [
+        "distance",
+        "tof"
+      ],
+      "platforms": [
+        "arduino"
+      ],
+      "popularity": 1,
+      "urls": [
+        "https://github.com/stm32duino/VL53L3CX.git"
+      ],
+      "description": "VL53L3CX Time-of-Flight ranging sensor with multi target detection"
     },
     {
       "id": "vl53l4cd",
@@ -12190,12 +12413,45 @@
       "platforms": [
         "arduino"
       ],
-      "popularity": 1,
+      "popularity": 2,
       "urls": [
+        "https://github.com/stm32duino/VL53L4CD.git",
         "https://github.com/pololu/vl53l4cd-arduino.git"
       ],
-      "description": "VL53L4CD distance sensor library",
+      "description": "VL53L4CD Time-of-Flight",
       "manufacturer": "STMicroelectronics"
+    },
+    {
+      "id": "vl53l4cx",
+      "name": "VL53L4CX",
+      "measures": [
+        "distance",
+        "tof"
+      ],
+      "platforms": [
+        "arduino"
+      ],
+      "popularity": 1,
+      "urls": [
+        "https://github.com/stm32duino/VL53L4CX.git"
+      ],
+      "description": "VL53L4CX Time-of-Flight ranging sensor with multi target detection"
+    },
+    {
+      "id": "vl53l4ed",
+      "name": "VL53L4ED",
+      "measures": [
+        "distance",
+        "tof"
+      ],
+      "platforms": [
+        "arduino"
+      ],
+      "popularity": 1,
+      "urls": [
+        "https://github.com/stm32duino/VL53L4ED.git"
+      ],
+      "description": "VL53L4ED Time-of-Flight"
     },
     {
       "id": "vl53l5cx",
@@ -12207,14 +12463,82 @@
       "platforms": [
         "arduino"
       ],
-      "popularity": 3,
+      "popularity": 4,
       "urls": [
         "https://github.com/sparkfun/SparkFun_VL53L5CX_Arduino_Library.git",
+        "https://github.com/stm32duino/VL53L5CX.git",
         "https://github.com/adafruit/Adafruit_VL53L5.git",
         "https://github.com/amitxgit/VL53L5CX-Arduino.git"
       ],
       "description": "Distance sensing (VL53L5CX) with 64 pixels up to 4 meters at 15Hz.",
       "manufacturer": "STMicroelectronics"
+    },
+    {
+      "id": "vl53l7ch",
+      "name": "VL53L7CH",
+      "measures": [
+        "distance",
+        "tof"
+      ],
+      "platforms": [
+        "arduino"
+      ],
+      "popularity": 1,
+      "urls": [
+        "https://github.com/stm32duino/VL53L7CH.git"
+      ],
+      "description": "VL53L7CH Time-of-Flight 8x8 multizone ranging sensor with wide field view"
+    },
+    {
+      "id": "vl53l7cx",
+      "name": "VL53L7CX",
+      "measures": [
+        "distance",
+        "tof"
+      ],
+      "platforms": [
+        "arduino"
+      ],
+      "popularity": 2,
+      "urls": [
+        "https://github.com/stm32duino/VL53L7CX.git",
+        "https://github.com/adafruit/Adafruit_VL53L7.git"
+      ],
+      "description": "ST VL53L7CX 8x8 Time-of-Flight sensor",
+      "manufacturer": "STMicroelectronics",
+      "description_is_library_title": true
+    },
+    {
+      "id": "vl53l8ch",
+      "name": "VL53L8CH",
+      "measures": [
+        "distance",
+        "tof"
+      ],
+      "platforms": [
+        "arduino"
+      ],
+      "popularity": 1,
+      "urls": [
+        "https://github.com/stm32duino/VL53L8CH.git"
+      ],
+      "description": "VL53L8CH Time-of-Flight 8x8 multizone ranging sensor with wide field view"
+    },
+    {
+      "id": "vl53l8cx",
+      "name": "VL53L8CX",
+      "measures": [
+        "distance",
+        "tof"
+      ],
+      "platforms": [
+        "arduino"
+      ],
+      "popularity": 1,
+      "urls": [
+        "https://github.com/stm32duino/VL53L8CX.git"
+      ],
+      "description": "VL53L8CX Time-of-Flight 8x8 multizone ranging sensor with wide field view"
     },
     {
       "id": "vl6180",
@@ -12226,9 +12550,10 @@
       "platforms": [
         "arduino"
       ],
-      "popularity": 1,
+      "popularity": 2,
       "urls": [
-        "https://github.com/sparkfun/SparkFun_ToF_Range_Finder-VL6180_Arduino_Library.git"
+        "https://github.com/sparkfun/SparkFun_ToF_Range_Finder-VL6180_Arduino_Library.git",
+        "https://github.com/stm32duino/VL6180.git"
       ],
       "description": "The VL6180 combines an IR emitter, a range sensor, and an ambient light sensor together for you to easily use and communicate with via an I2C interface."
     },
@@ -12242,17 +12567,19 @@
       "platforms": [
         "arduino"
       ],
-      "popularity": 6,
+      "popularity": 7,
       "urls": [
         "https://github.com/ameltech/sme-vl6180x-library.git",
         "https://github.com/pololu/vl6180x-arduino.git",
         "https://github.com/adafruit/Adafruit_VL6180X.git",
+        "https://github.com/stm32duino/VL6180X.git",
         "https://github.com/wollewald/VL6180X_WE.git",
         "https://github.com/DFRobot/DFRobot_VL6180X.git",
         "https://github.com/7semi-solutions/7Semi-VL6180X.git"
       ],
-      "description": "Lightweight and efficient VL6180X Time-of-Flight distance and ambient light sensor library.",
-      "manufacturer": "STMicroelectronics"
+      "description": "VL6180X range and ambient light sensor.",
+      "manufacturer": "STMicroelectronics",
+      "description_is_library_title": true
     },
     {
       "id": "vncl4020c",
@@ -12318,6 +12645,21 @@
       "description": "Velleman WPI430-VMA430 GPS module library"
     },
     {
+      "id": "wsenpads",
+      "name": "WSENPADS",
+      "measures": [
+        "pressure"
+      ],
+      "platforms": [
+        "arduino"
+      ],
+      "popularity": 1,
+      "urls": [
+        "https://github.com/ehajo/WSEN-PADS.git"
+      ],
+      "description": "Support for I²C absolute pressure board with WSEN-PADS chip."
+    },
+    {
       "id": "xgzp6897d",
       "name": "XGZP6897D",
       "measures": [
@@ -12330,7 +12672,8 @@
       "urls": [
         "https://github.com/fanfanlatulipe26/XGZP6897D.git"
       ],
-      "description": "A library for XGZP6897D I2C differential pressure sensor and others from CFSensor."
+      "description": "XGZP6897D I2C differential pressure sensor and others from CFSensor.",
+      "description_is_library_title": true
     },
     {
       "id": "ximu3",
@@ -12476,37 +12819,6 @@
       "description": "controlling Murata ZPA4756-0311A-R barometric pressure sensor.",
       "manufacturer": "Murata",
       "description_is_library_title": true
-    },
-    {
-      "id": "spd1200",
-      "name": "SPD1200",
-      "measures": [
-        "distance"
-      ],
-      "platforms": [
-        "arduino"
-      ],
-      "popularity": 1,
-      "urls": [
-        "https://github.com/yu911517778-a11y/ErdiLRF.git"
-      ],
-      "description": "Driver for ERDI 905 nm laser rangefinder modules (LR/LRF-A1/SPD1200/LRF-H/LRF-VB series) over UART."
-    },
-    {
-      "id": "pm1",
-      "name": "SparkFun BMV080 Arduino Library",
-      "measures": [
-        "particulate"
-      ],
-      "platforms": [
-        "arduino"
-      ],
-      "popularity": 1,
-      "urls": [
-        "https://github.com/sparkfun/SparkFun_BMV080_Arduino_Library.git"
-      ],
-      "description": "The SparkFun Air Quality PM1/PM2.5/PM10 Sensor - BMV080 (Qwiic)is an ultra-small, fan-less air quality sensor for sensing particulate matter!",
-      "manufacturer": "Bosch"
     }
   ]
 }

@@ -54,7 +54,11 @@ async def test_negation_not_positive_identity(local_client):
     assert (await call(local_client, query='10k resistor no fee'))['results']
 
 
-async def test_bounded_empty_diagnostics(local_client):
+async def test_bounded_empty_diagnostics(local_client, monkeypatch):
+    # The checks' 0.2 s budget is wall-clock time: a busy machine (parallel test runs) spent it and the
+    # checks came back incomplete. The budget has its own test below; this one checks the answers.
+    from pcbparts_mcp.search import diagnostics
+    monkeypatch.setattr(diagnostics, 'DIAGNOSTIC_SECONDS', 60)
     r = await call(local_client, query='usb-c', library_type='no_fee')
     assert r['results'] == []
     why = r['why_empty']

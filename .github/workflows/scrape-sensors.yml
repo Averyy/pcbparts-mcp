@@ -6,6 +6,12 @@ on:
     - cron: '0 6 1 * *'
   workflow_dispatch:
     # Manual trigger
+    inputs:
+      allow_source_drop:
+        description: 'Accept a source finding over 15% fewer sensors than last time (a real drop you have checked)'
+        required: false
+        default: false
+        type: boolean
 
 # Prevent multiple scrape runs from overlapping
 concurrency:
@@ -59,8 +65,12 @@ jobs:
       # Validate curated IDs before publishing any source changes. Fresh data
       # from good sources can still land when a different source is stale,
       # provided the complete catalog builds; freshness below gates deployment.
+      # A source that silently lost over 15% of its sensors gets its committed file back here, so
+      # its data isn't committed (the daily catalog deploy ships main whatever the gate below says)
       - name: Build sensor catalog (gate commit)
-        run: python scripts/check_scrape_status.py --build-only
+        env:
+          ALLOW_DROP: ${{ github.event.inputs.allow_source_drop == 'true' && '--allow-drop' || '' }}
+        run: python scripts/check_scrape_status.py --build-only --hold-drops $ALLOW_DROP
 
       - name: Commit and push data files
         id: commit
@@ -98,8 +108,10 @@ jobs:
       # Runs after the commit so fresh data from good sources still lands,
       # but before the deploy — a failed/stale/empty source blocks the deploy.
       - name: Check scrape status (gate deploy)
+        env:
+          ALLOW_DROP: ${{ github.event.inputs.allow_source_drop == 'true' && '--allow-drop' || '' }}
         run: |
-          python scripts/check_scrape_status.py
+          python scripts/check_scrape_status.py $ALLOW_DROP
 
       - name: Trigger deploy
         if: steps.commit.outputs.has_changes == 'true'

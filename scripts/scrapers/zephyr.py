@@ -352,7 +352,9 @@ def _extract_protocol(includes: list[str]) -> list[str]:
             protocols.append("spi")
         elif "uart-device" in inc:
             protocols.append("uart")
-        elif "one-wire" in inc or "1wire" in inc or "w1-slave" in inc:
+        # Zephyr renamed w1-slave.yaml to w1-peripheral.yaml on 2026-11-18 (a517be133700), which
+        # left MAX31826, DS18B20 and DS18S20 without a protocol
+        elif "one-wire" in inc or "1wire" in inc or "w1-slave" in inc or "w1-peripheral" in inc:
             protocols.append("one_wire")
     return sorted(set(protocols))
 

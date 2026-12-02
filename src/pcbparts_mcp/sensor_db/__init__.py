@@ -5,13 +5,17 @@ Provides search across ~1,500 sensor ICs and modules with:
 - Parametric filters (measure, type, protocol, platform)
 - Ranked by platform support count
 
-The database is built from scraped JSON data on first use.
+The database is built from scraped JSON data on first use, and again when an existing file
+lacks columns the search reads (one built by an older version).
 """
 
 import logging
 import os
 import sqlite3
 import threading
+import time
+from collections.abc import Callable
+from contextlib import closing
 from pathlib import Path
 from typing import Any
 
@@ -33,6 +37,28 @@ DEFAULT_DATA_DIR = Path(os.environ.get("SENSOR_DATA_DIR", str(_PACKAGE_DATA_DIR)
 DEFAULT_DB_PATH = Path(os.environ.get("SENSOR_DB_PATH", str(DEFAULT_DATA_DIR / "sensor.db")))
 
 
+# Columns the search reads that older builds lack (0.10.17: lifecycle_status, successor). The image
+# builds its database fresh; a checkout run from source keeps data/sensor.db between versions.
+REQUIRED_COLUMNS = frozenset({"lifecycle_status", "successor"})
+
+# After a failed build (on Windows another process holding sensor.db stops the swap) calls fail at
+# once for this long instead of each rebuilding for a second or two and failing the same way
+BUILD_RETRY_SECONDS = 300
+
+
+def _has_required_columns(db_path: Path) -> bool:
+    """Whether the file's sensors table has REQUIRED_COLUMNS: False for an older build or a file that
+    isn't a sensor database; True while another process holds it locked (rebuilding wouldn't help)."""
+    try:
+        with closing(sqlite3.connect(db_path)) as conn:
+            columns = {row[1] for row in conn.execute("PRAGMA table_info(sensors)")}
+    except sqlite3.OperationalError as e:
+        return "locked" in str(e)
+    except sqlite3.Error:
+        return False
+    return REQUIRED_COLUMNS <= columns
+
+
 class SensorDatabase:
     """SQLite database for sensor IC/module recommendation.
 
@@ -41,15 +67,19 @@ class SensorDatabase:
     configured at initialization, after the optional build of a missing database.
     """
 
-    def __init__(self, db_path: Path | None = None, data_dir: Path | None = None):
+    def __init__(self, db_path: Path | None = None, data_dir: Path | None = None,
+                 clock: Callable[[], float] = time.monotonic):
+        """clock: times BUILD_RETRY_SECONDS after a failed build; tests pass a fake."""
         self.db_path = db_path or DEFAULT_DB_PATH
         self.data_dir = data_dir or DEFAULT_DATA_DIR
         self._conn: sqlite3.Connection | None = None
         self._conn_lock = threading.RLock()
+        self._clock = clock
+        self._build_failed: tuple[float, Exception] | None = None
 
     @serialized
     def _ensure_db(self) -> None:
-        """Ensure database exists, build if missing. Thread-safe."""
+        """Ensure database exists, build if missing or outdated. Thread-safe."""
         if self._conn is not None:
             return
 
@@ -61,11 +91,29 @@ class SensorDatabase:
             if not self.db_path.exists():
                 self.db_path.parent.mkdir(parents=True, exist_ok=True)
                 logger.info(f"Sensor database not found at {self.db_path}, building...")
-                build_sensor_database(self.data_dir, self.db_path)
+                self._build()
+            elif not _has_required_columns(self.db_path):
+                # build() writes a temp file and swaps it in: the old one is replaced whole
+                logger.warning(f"Sensor database at {self.db_path} was built by an older version, rebuilding...")
+                self._build()
 
             self._conn = sqlite3.connect(self.db_path, check_same_thread=False)
             self._conn.execute("PRAGMA journal_mode=WAL")
             self._conn.execute("PRAGMA query_only=ON")
+
+    def _build(self) -> None:
+        """Build the database; within BUILD_RETRY_SECONDS of a failed build, fail at once."""
+        if self._build_failed is not None:
+            failed_at, error = self._build_failed
+            wait = BUILD_RETRY_SECONDS - (self._clock() - failed_at)
+            if wait > 0:
+                raise RuntimeError(f"Sensor database build failed; next try in {wait:.0f} s: {error}") from error
+        try:
+            build_sensor_database(self.data_dir, self.db_path)
+        except Exception as error:
+            self._build_failed = (self._clock(), error)
+            raise
+        self._build_failed = None
 
     @serialized
     def close(self) -> None:

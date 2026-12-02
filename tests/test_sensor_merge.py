@@ -259,6 +259,21 @@ class TestCleanDescription:
      "XYZ123 sensor. This sensor requires a 3.3 V supply."),
     ("XYZ123 sensor. See https://example.com/datasheet.pdf. It supports SPI. When setting the odr, include xyz.h.",
      "XYZ123 sensor. See https://example.com/datasheet.pdf. It supports SPI."),
+    # A binding's bus and reference link are not the part's description (BMA400 has I2C and SPI, 2026-12)
+    ("Bosch BMA400 3-axis acceleration sensors in SPI mode.  See more info at: https://www.bosch-sensortec.com/x/",
+     "Bosch BMA400 3-axis acceleration sensors."),
+    ("ADXL373 3-axis high-g accelerometer, accessed through I2C bus.", "ADXL373 3-axis high-g accelerometer."),
+    ("Bosch BMM350 Geomagnetic sensor on I3C.  See more info at: https://example.com/bmm350/",
+     "Bosch BMM350 Geomagnetic sensor."),
+    ("STMicroelectronics HTS221 humidity and temperature sensor on I2C bus",
+     "STMicroelectronics HTS221 humidity and temperature sensor"),
+    ("ams OSRAM TSL2522 ambient light sensing and light flicker detection sensor. See datasheet at https://look.ams-osram.com/m/...",
+     "ams OSRAM TSL2522 ambient light sensing and light flicker detection sensor."),
+    # Bus wording that describes the part, not the binding, stays
+    ("Aosong AHT20 The Aosong AHT20 sensor provides temperature and humidity measurements through an I2C bus.",
+     "Aosong AHT20 The Aosong AHT20 sensor provides temperature and humidity measurements through an I2C bus."),
+    ("PNI RM3100 3-axis Magnetometer. The RM3100 can use either I2C or SPI as a communication bus.",
+     "PNI RM3100 3-axis Magnetometer. The RM3100 can use either I2C or SPI as a communication bus."),
 ])
 def test_zephyr_instruction_boundaries(description, expected):
     from build_sensor_db import trim_zephyr_description
@@ -283,6 +298,21 @@ def test_merge_prefers_hardware_without_promoting_breakout_marketing(curated_dat
             {"id": "xyz123", "description": description},
         ]}))
     assert merge_sensors(curated_data, {}, quiet=True)["xyz123"]["description"] == expected
+
+
+@pytest.mark.parametrize("maker,platform,expected", [
+    (["analog"], [], {"analog"}),  # SparkFun's Qwiic GM-602B board: its I2C ADC isn't the part's
+    ([], [], {"i2c"}),  # the maker's page names no output: the board's still counts
+    (None, ["uart"], {"uart", "i2c"}),  # no maker page: a platform's protocol doesn't block the board's
+], ids=["maker", "none", "platform"])
+def test_breakout_protocols_only_fill_a_maker_gap(curated_data, maker, platform, expected):
+    sensors = curated_data / "sensors"
+    if maker is not None:
+        (sensors / "winsen.json").write_text(json.dumps({"sensors": [{"id": "xyz123", "protocol": maker}]}))
+    if platform:
+        (sensors / "tasmota.json").write_text(json.dumps({"sensors": [{"id": "xyz123", "protocol": platform}]}))
+    (sensors / "sparkfun.json").write_text(json.dumps({"sensors": [{"id": "xyz123", "protocol": ["i2c"]}]}))
+    assert merge_sensors(curated_data, {}, quiet=True)["xyz123"]["protocols"] == expected
 
 
 def test_rescraped_prefix_cleanup_preserves_selection(curated_data):
@@ -1222,6 +1252,66 @@ def test_esphome_altitude_and_rainfall_are_not_distance():
     assert _extract_esphome_measures(tof) == {"distance"}
 
 
+_ESPHOME_PRESETS = '''
+class SensorKind:
+    def __init__(self, unit=None, device_class=None, icon=None, accuracy_decimals=None): ...
+TEMPERATURE = SensorKind(UNIT_CELSIUS, DEVICE_CLASS_TEMPERATURE, accuracy_decimals=1)
+VOLTAGE = SensorKind(UNIT_VOLT, DEVICE_CLASS_VOLTAGE)
+CURRENT = SensorKind(UNIT_AMPERE, DEVICE_CLASS_CURRENT)
+def _particulate(device_class: str) -> SensorKind:
+    return SensorKind(UNIT_MICROGRAMS_PER_CUBIC_METER, device_class, icon=ICON_CHEMICAL_WEAPON)
+PM25 = _particulate(DEVICE_CLASS_PM25)
+MAGNETIC_FIELD = SensorKind(UNIT_MICROTESLA, icon=ICON_MAGNET)
+'''
+
+
+def test_esphome_sensor_presets_are_read(tmp_path):
+    """From 2026-11 ESPHome components pass sensor_schema(kind=sensor.VOLTAGE) presets instead of
+    naming UNIT_/DEVICE_CLASS_ constants; reading only the constants lost INA2xx's current, BL0906's
+    current and voltage, and every measure of 68 sensors (2026-12-02 scrape)."""
+    from scrapers.esphome import _extract_esphome_measures, esphome_sensor_kinds, scan_esphome_components
+
+    kinds = esphome_sensor_kinds(_ESPHOME_PRESETS)
+    assert kinds == {"TEMPERATURE": "UNIT_CELSIUS DEVICE_CLASS_TEMPERATURE", "VOLTAGE": "UNIT_VOLT DEVICE_CLASS_VOLTAGE",
+                     "CURRENT": "UNIT_AMPERE DEVICE_CLASS_CURRENT", "PM25": "DEVICE_CLASS_PM25",
+                     "MAGNETIC_FIELD": "UNIT_MICROTESLA"}
+    ina = ("cv.Optional(CONF_BUS_VOLTAGE): sensor.sensor_schema(kind=sensor.VOLTAGE, accuracy_decimals=5),\n"
+           "cv.Optional(CONF_CURRENT): sensor.sensor_schema(kind=sensor.CURRENT),\n"
+           "cv.Optional(CONF_TEMPERATURE): sensor.sensor_schema(kind = sensor.TEMPERATURE),")
+    assert _extract_esphome_measures(ina, kinds) == {"current", "temperature", "voltage"}
+    assert _extract_esphome_measures(ina) == {"temperature"}  # CONF_TEMPERATURE alone, as the scrape saw it
+    # A preset's icon isn't the component's: the PM presets' chemical-weapon icon gave dust sensors "gas"
+    assert _extract_esphome_measures("sensor.sensor_schema(kind=sensor.PM25)", kinds) == {"particulate"}
+    # The IMU platform's temperature helper, imported or called through motion (esphome #22107)
+    for call in ("CONFIG_SCHEMA = temperature_sensor_schema(LIS3DH)", "motion.temperature_sensor_schema(X)"):
+        assert _extract_esphome_measures(call, kinds) == {"temperature"}
+    assert _extract_esphome_measures("def temperature_sensor_schema(x):", kinds) == set()
+
+    # The scan reads the checkout's own presets
+    components = tmp_path / "esphome" / "components"
+    (components / "sensor").mkdir(parents=True)
+    (components / "sensor" / "__init__.py").write_text(_ESPHOME_PRESETS, encoding="utf-8")
+    for name, body in (("bl0906", "UART = uart.UARTDevice\n"
+                                  "V = sensor.sensor_schema(kind=sensor.VOLTAGE)\nI = sensor.sensor_schema(kind=sensor.CURRENT)"),
+                       ("npm1300", "DEPENDENCIES = [\"i2c\"]\nV = sensor.sensor_schema(kind=sensor.VOLTAGE)")):
+        (components / name).mkdir()
+        (components / name / "sensor.py").write_text(body, encoding="utf-8")
+    found, skipped, checked = scan_esphome_components(components)
+    assert found["bl0906"]["measures"] == {"current", "voltage"} and found["bl0906"]["protocols"] == {"uart"}
+    assert "npm1300" not in found and skipped == 1 and checked == 2  # a PMIC's own rails aren't a sensor
+
+
+def test_esphome_speed_and_ppb_units():
+    """LD2451's vehicle speed in km/h made the radar a wind sensor; ppb is a gas concentration
+    (SEN0321's ozone, whose only other signal was the chemical-weapon icon)."""
+    from scrapers.esphome import _extract_esphome_measures
+
+    assert _extract_esphome_measures("sensor.sensor_schema(unit_of_measurement=UNIT_KILOMETER_PER_HOUR)") == set()
+    assert _extract_esphome_measures("cv.Optional(CONF_WIND_SPEED): x(UNIT_KILOMETER_PER_HOUR)") == {"wind"}
+    assert _extract_esphome_measures("x(unit_of_measurement=UNIT_PARTS_PER_BILLION, icon=ICON_CHEMICAL_WEAPON)") == {"gas"}
+    assert _extract_esphome_measures("x(UNIT_MICROGRAMS_PER_CUBIC_METER, icon=ICON_CHEMICAL_WEAPON)") == {"particulate"}
+
+
 def test_esphome_links_point_at_pages_that_exist():
     """44 of 224 guessed esphome.io/components/sensor/<name>.html links were 404 (2026-11-10):
     dev-only components, pages outside components/sensor/, bus-suffixed page names."""
@@ -1628,6 +1718,32 @@ def real_audit_catalog(tmp_path_factory):
     ("gy39", "manufacturer", "GY Electronics"),
     ("uft6336u", "name", "FT6336U"),
     ("xiaomilywsd02mmc", "name", "LYWSD02MMC"),
+    # 2026-12-02 gap review: ADI, ams OSRAM, ST and Hi-Link datasheets (curated.json, IC_PROTOCOLS)
+    ("ltc2984", "voltage", "2.85-5.25"),
+    ("adxl373", "voltage", "1.6-3.5"),
+    ("adxl373", "type", "mems"),
+    ("tsl2522", "voltage", "1.7-1.98"),
+    ("tsl2522", "type", "photodiode"),
+    ("vl53l7cx", "protocols", ["i2c"]),
+    ("ld2410d", "protocols", ["gpio", "uart"]),
+    # The VL6180 (proximity only) and the VL6180X (proximity and ALS) are separate ST parts
+    ("vl6180", "measures", ["distance", "tof"]),
+    ("vl6180x", "measures", ["distance", "light", "tof"]),
+    ("bmi270", "measures", ["acceleration", "gyroscope", "temperature"]),
+    # Records the 2026-12-02 re-scrape added: maker datasheets in curated.json
+    ("rcwl1605", "voltage", "2.8-5.0"),
+    ("rcwl1605", "protocols", ["gpio", "i2c", "uart"]),
+    ("tf02prow485", "voltage", "7.0-30.0"),
+    ("tf02prow485", "protocols", ["rs485"]),
+    ("tf02prow", "protocols", ["i2c", "uart"]),
+    ("nova20", "voltage", "4.75-5.25"),
+    ("wsm1300", "measures", ["co", "co2", "formaldehyde", "gas", "humidity", "particulate", "temperature", "voc"]),
+    # Vishay's termination notices; both supplies Hi-Link states; a successor that is discontinued too
+    ("veml6070", "lifecycle_status", "obsolete"),
+    ("veml6075", "lifecycle_status", "obsolete"),
+    ("ld2410d", "voltage", "3.0-3.6 or 4.5-5.5"),
+    ("zp211", "successor", None),
+    ("mhz14a", "successor", "MH-Z16"),
 ])
 def test_audited_records_match_maker_sources(real_audit_catalog, sid, field, expected):
     """Real catalog build: each audited field (maker evidence in curated.json or a scraper/build fix)."""
@@ -1644,10 +1760,23 @@ def test_audited_records_match_maker_sources(real_audit_catalog, sid, field, exp
     ("tmp007", "infrared thermopile"), ("bl0940", "UART or SPI"), ("dfr0300", "K=1"),
     ("icp10100", "barometric pressure"), ("cap1203", "3-channel capacitive touch"),
     ("dht", "bidirectional serial digital signal."),
+    ("vl6180x", "ambient light sensor (ALS)"), ("bma400", "Bosch BMA400 3-axis acceleration"),
+    ("rcwl1605", "Wuxi Richen RCWL-1605"),
+    ("hpma115", "Honeywell HPMA115 particulate"), ("rcwl9610", "RCWL-9610 ultrasonic"),
 ])
 def test_audited_descriptions_name_the_part(real_audit_catalog, sid, needle):
     description = real_audit_catalog.execute("SELECT description FROM sensors WHERE id=?", (sid,)).fetchone()[0]
     assert needle in description
+
+
+def test_no_description_keeps_a_zephyr_bindings_bus_or_link(real_audit_catalog):
+    """BMA400's description said "in SPI mode" (its SPI binding's title; the part has I2C too) and
+    ended in a link, like 70 other Zephyr titles (2026-12)."""
+    import re
+    leftovers = [sid for sid, description in real_audit_catalog.execute("SELECT id, description FROM sensors")
+                 if description and re.search(r"\bin (?:I2C|SPI) mode\b|accessed through (?:I2C|SPI) bus|"
+                                              r"See (?:more info|datasheet) at", description)]
+    assert leftovers == []
 
 
 def test_winsen_features_list_outputs_join_the_table_outputs():
@@ -1676,3 +1805,99 @@ def test_winsen_thermopile_gas_detector_is_not_ir_temperature():
     measures, _ = _classify_sensor("ZHMT101- Life Presence Sensor",
                                    {"detection_principle": "Infrared thermopile NDIR", "target_gas": "Life form"})
     assert "ir_temperature" in measures
+
+
+@pytest.mark.parametrize("include", ["w1-peripheral.yaml", "w1-slave.yaml"], ids=["new", "old"])
+def test_zephyr_one_wire_binding(include):
+    """Zephyr renamed w1-slave.yaml to w1-peripheral.yaml (2026-11-18), and MAX31826 lost its only
+    protocol."""
+    from scrapers.zephyr import _extract_protocol
+
+    assert _extract_protocol(["sensor-device.yaml", include]) == ["one_wire"]
+
+
+
+def test_esphome_imu_motion_flags(tmp_path):
+    """An IMU's acceleration and gyroscope are the motion platform's, switched on by the driver's
+    own motion.py; LIS3DH is an accelerometer only."""
+    from scrapers.esphome import scan_esphome_components
+
+    components = tmp_path / "components"
+    (components / "sensor").mkdir(parents=True)
+    (components / "sensor" / "__init__.py").write_text(_ESPHOME_PRESETS, encoding="utf-8")
+    for name, accel, gyro in (("lis3dh", True, False), ("qmi8658", True, True)):
+        (components / name).mkdir()
+        (components / name / "sensor.py").write_text(
+            "from esphome.components.motion import temperature_sensor_schema\n"
+            "CONFIG_SCHEMA = temperature_sensor_schema(X)", encoding="utf-8")
+        (components / name / "motion.py").write_text(
+            f"CONFIG_SCHEMA = motion_schema(X, has_accel={accel}, has_gyro={gyro})", encoding="utf-8")
+    found, _, _ = scan_esphome_components(components)
+    assert found["lis3dh"]["measures"] == {"acceleration", "temperature"}
+    assert found["qmi8658"]["measures"] == {"acceleration", "gyroscope", "temperature"}
+
+
+def test_esphome_aux_magnetometer_is_not_the_host_imus(tmp_path):
+    """ESPHome's bmi270 publishes magnetic_field_x/y/z read from a BMM150 on its aux interface
+    (aux_device: BMM150); the BMI270 itself is a 6-axis IMU with no magnetometer (2026-12)."""
+    from scrapers.esphome import esphome_aux_devices, scan_esphome_components
+
+    components = tmp_path / "components"
+    (components / "sensor").mkdir(parents=True)
+    (components / "sensor" / "__init__.py").write_text(_ESPHOME_PRESETS, encoding="utf-8")
+    (components / "bmi270").mkdir()
+    (components / "bmi270" / "sensor.py").write_text(
+        "from esphome.components.motion import temperature_sensor_schema\n"
+        "from .motion import CONF_AUX_DEVICE\n"
+        "def _magnetic_field_sensor_schema():\n"
+        "    return sensor.sensor_schema(kind=sensor.MAGNETIC_FIELD, accuracy_decimals=2)\n"
+        "CONFIG_SCHEMA = cv.typed_schema({CONF_TEMPERATURE: temperature_sensor_schema(X),\n"
+        "    **{x: _magnetic_field_sensor_schema() for x in _MAGNETIC_FIELDS}})\n", encoding="utf-8")
+    motion = ('CONF_AUX_DEVICE = "aux_device"\n'
+              "CONFIG_SCHEMA = (motion_schema(BMI270Component, has_accel=True, has_gyro=True).extend({\n"
+              '    cv.Optional(CONF_AUX_DEVICE, default="NONE"): cv.one_of(\n'
+              '        "NONE", "BMM150", upper=True\n'
+              "    ),\n"
+              "}))\n")
+    (components / "bmi270" / "motion.py").write_text(motion, encoding="utf-8")
+    # A magnetometer of its own (no aux option) keeps its reading
+    (components / "mmc5603").mkdir()
+    (components / "mmc5603" / "sensor.py").write_text(
+        "CONFIG_SCHEMA = {cv.Optional(CONF_FIELD_STRENGTH_X): sensor.sensor_schema(unit_of_measurement=UNIT_MICROTESLA)}",
+        encoding="utf-8")
+    assert esphome_aux_devices(motion) == {"bmm150"}
+    found, _, _ = scan_esphome_components(components)
+    assert found["bmi270"]["measures"] == {"acceleration", "gyroscope", "temperature"}
+    assert found["mmc5603"]["measures"] == {"magnetic_field"}
+
+
+def test_arduino_gas_formula_is_not_the_model():
+    """'Library for the Sensirion SCD4x CO2 sensor' filed DevLab_SCD4x and SparkFun's SCD4x and
+    STC3x libraries under co2 (2026-12): the gas is skipped, and the family's x kept."""
+    import re
+    from scrapers import arduino
+
+    source = Path(arduino.__file__).read_text(encoding="utf-8")
+    assert {"co2", "no2", "ch4", "nh3"} <= arduino.GAS_FORMULAS
+    ic_regex_x = re.compile(re.search(r"ic_regex_x = re\.compile\(r'(.+?)'\)", source).group(1))
+    assert [m.group(1) for m in ic_regex_x.finditer("Library for the Sensirion SCD4x CO2 sensor")] == ["SCD4x", "CO2"]
+
+
+def test_hyphenated_time_of_flight_is_tof():
+    from scrapers.common import infer_measures
+
+    assert {"tof", "distance"} <= set(infer_measures("ST VL53L7CX Time-of-Flight multizone sensor"))
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("A library for interacting with the Honeywell HPMA115 particulate matter sensors.",
+     "Honeywell HPMA115 particulate matter sensors."),
+    ("A library for interfacing with the MPM10 particulate matter sensor.", "MPM10 particulate matter sensor."),
+    ("Simple library for AHT30 temperature and humidity sensor", "AHT30 temperature and humidity sensor"),
+])
+def test_a_library_preamble_and_its_verb_are_stripped(text, expected):
+    """0.10.17's "A library for" prefix left "interacting with the …" (HPMA115, MPM10, RCWL-9610)."""
+    from build_sensor_db import clean_description, strip_software_prefix
+    assert strip_software_prefix(text) == expected
+    # what the scraper stored before the fix: the build's cleaner finishes it (without the full stop)
+    assert clean_description(text.removeprefix("A library for ")) == expected.rstrip(".")

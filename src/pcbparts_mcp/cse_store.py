@@ -9,6 +9,9 @@ including each daily data deploy. The store sits behind them:
 - KiCad files: one part's symbol and footprint, kept for good. SamacSys limits an account's model
   downloads a day, so a file is never downloaded twice; a model SamacSys revises later doesn't
   come through (delete its row to fetch it again).
+- The outage pause: while requests to SamacSys are paused (cse.py CSEClient._record), when it began,
+  when the next try is due and the failed probes so far. A deploy restarts the server daily, and
+  SamacSys's outages have lasted days.
 
 Rows keep when they were fetched; a search's lifetime is applied when it's read, so changing a TTL
 applies to rows already stored.
@@ -51,6 +54,12 @@ _SCHEMA = (
         first_asked REAL NOT NULL,
         last_asked REAL NOT NULL,
         times_asked INTEGER NOT NULL
+    )""",
+    """CREATE TABLE IF NOT EXISTS outage (
+        id INTEGER PRIMARY KEY CHECK (id = 1),
+        since REAL NOT NULL,
+        until REAL NOT NULL,
+        pauses INTEGER NOT NULL
     )""",
 )
 
@@ -244,6 +253,34 @@ class CSEStore:
         except sqlite3.Error as e:
             logger.warning("CSE store wanted read failed: %s", e)
             return []
+
+    @_serialized
+    def get_outage(self) -> tuple[float, float, int] | None:
+        """The stored outage pause (since, until, failed probes), or None."""
+        if self._conn is None:
+            return None
+        try:
+            row = self._conn.execute("SELECT since, until, pauses FROM outage WHERE id = 1").fetchone()
+        except sqlite3.Error as e:
+            logger.warning("CSE store outage read failed: %s", e)
+            return None
+        return (float(row[0]), float(row[1]), int(row[2])) if row else None
+
+    @_serialized
+    def put_outage(self, outage: tuple[float, float, int] | None) -> bool:
+        """Store the outage pause (since, until, failed probes), or clear it (None)."""
+        if self._conn is None:
+            return False
+        try:
+            if outage is None:
+                self._conn.execute("DELETE FROM outage")
+            else:
+                self._conn.execute("INSERT OR REPLACE INTO outage VALUES (1, ?, ?, ?)", outage)
+            self._conn.commit()
+            return True
+        except sqlite3.Error as e:
+            logger.warning("CSE store outage write failed: %s", e)
+            return False
 
     @_serialized
     def kicad_last_24h(self, now: float | None = None) -> int:

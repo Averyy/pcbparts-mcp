@@ -93,7 +93,10 @@ def scrape_maxbotix(output_dir: Path) -> None:
         handle = product.get("handle", "")
         product_type = product.get("product_type", "")
 
-        # Skip retired products
+        # Retired products stay out, unlike Winsen's discontinued ones: MaxBotix replaces a retired
+        # product's listing with its part numbers ("This lists retired Products by Base Model MB7760
+        # ..."), no description, output or supply, so a record would hold only a name. The two in
+        # 2026-12 (4-20HR/4-20SC-MaxSonar-WR) name a 4-20 mA converter, MB7900, as their replacement.
         if "RETIRED" in title.upper():
             skipped_retired += 1
             continue

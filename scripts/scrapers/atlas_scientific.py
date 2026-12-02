@@ -208,7 +208,9 @@ def scrape_atlas_scientific(output_dir: Path) -> None:
             name=data["name"],
             measures=data["measures"],
             platforms=[],
-            urls=data["urls"][:5],
+            # Up to the build's own 10: a probe family has six products (PT-1000, 2026-12), and at 5
+            # the new surface-mount probe pushed the still-sold standard one out
+            urls=data["urls"][:10],
             description=desc,
             manufacturer="Atlas Scientific",
             protocol=protocols or None,

@@ -14,7 +14,7 @@ venv
 data/*.db
 data/*.db-wal
 data/*.db-shm
-data/*.db.tmp
+data/*.db.tmp*
 data/wafer
 data/sensors/_scrape_status.json
 data/easyeda/seed_state.json

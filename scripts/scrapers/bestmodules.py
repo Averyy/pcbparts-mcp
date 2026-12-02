@@ -120,6 +120,13 @@ TEMPERATURE_OUTPUT_IDS = frozenset({
 # Documents-tab file link: <a href="..." class="am-filelink">Datasheet V1.00</a>
 _FILE_LINK_RE = re.compile(r'<a\b([^>]*\bclass="am-filelink"[^>]*)>(.*?)</a>', re.DOTALL)
 
+# Commented-out markup, which visitors don't see, was read as features: a line taken off
+# the page ("<!-- <li>Net weight: 7.8g</li> -->", BM22S4421) or a hidden "RESOURCES" list
+# (BM22S2021's MCU lines; BM42P782-N1's names an RF receiver from another product).
+# Ends as browsers end it: "--!>" closes one too (HT7M2127/HT7M2136's hidden links end so,
+# right before their Documents tab), and "<!-->" is an empty one.
+_HTML_COMMENT_RE = re.compile(r"<!--(?:-?>|.*?--!?>)", re.DOTALL)
+
 
 def _clean_html(text: str) -> str:
     """Remove HTML tags and decode entities."""
@@ -254,10 +261,20 @@ def _extract_product_id(html: str, url: str) -> str | None:
 def _extract_voltage(features: list[str]) -> str | None:
     """Extract operating voltage from features list."""
     for feat in features:
+        # A sub-point naming another spec ("4.0V~12.0V<br>- UART voltage level: 3.3V", BM22S4421 from
+        # 2026-12) isn't part of the supply range; " - " before a digit is a range or an option.
+        feat = re.split(r"\s-\s+(?=[A-Za-z])", feat)[0]
         # Separate the supply heading from other specs later in the feature.
         heading = re.match(r"[^\d:：]+", feat)
         if heading:
-            voltage = parse_supply_voltage(heading[0], feat[len(heading[0]):].lstrip(":： "))
+            value = feat[len(heading[0]):].lstrip(":： ")
+            # Supply options as sub-points ("Operating voltage:<br>- 9V~16V (AC/DC external power
+            # supply)<br>- 4.2V (single cell 4.2V lithium battery)<br>- 4V…", BM42P782N1) are
+            # alternative supplies: "or" modes. A note in brackets names the source, not a value.
+            if value.startswith("- "):
+                options = (re.sub(r"\([^)]*\)", " ", option).strip() for option in re.split(r"\s-\s+", value[2:]))
+                value = " or ".join(options)
+            voltage = parse_supply_voltage(heading[0], value)
             if voltage is not None:
                 return voltage
     return None
@@ -455,7 +472,7 @@ def scrape_bestmodules(output_dir: Path) -> None:
                 errors += 1
                 continue
 
-            html = resp.text
+            html = _HTML_COMMENT_RE.sub(" ", resp.text)
             title = _extract_title(html)
             product_id = _extract_product_id(html, url)
 

@@ -4,6 +4,37 @@ Notable changes to PCB Parts MCP, newest first.
 
 Versions follow semver. While the project is in beta (0.x), a minor release such as 0.7.0 can change replies; its **Breaking** section lists what to check. Patch releases don't change tool names, arguments or reply fields, except where noted. Entries before 0.6.0 are brief; the commit history has the details. Each version is tagged `vX.Y.Z`; from 0.10.5 only minor and major versions are GitHub releases, with every entry since the last one as the notes (0.8.21 to 0.10.4: every version).
 
+## 0.10.17 (2026-12-02)
+
+### Added
+
+- **`sensor_recommend`**: `lifecycle_status` (`nrnd`, `last_time_buy`, `obsolete`, as in `part_lifecycle`) and `successor` on sensors their maker no longer makes or recommends, such as Winsen's MH-Z19B, ST's LSM9DS1 and Vishay's VEML6075; they rank after active ones.
+
+### Fixed
+
+- The daily catalog scrape no longer runs twice when GitHub's backup schedule starts late: the backup scrapes only when `main` has no scrape since the server's daily trigger.
+- **`sensor_recommend`**: ESPHome's switch to sensor presets hid many measures from the monthly scrape: INA2xx, BL0906, BQ27220 and MAX9611 list current and voltage again, LC709203F voltage, and 68 ESPHome sensors are found again instead of being carried over until dropped.
+- **`sensor_recommend`**: MAX31826 is 1-Wire again (Zephyr renamed its 1-Wire binding), and Winsen's ZEH100 (CAN, RS-485), ZEHS04 (UART, RS-485) and ZM01 (I2C) have their own outputs back.
+- **`sensor_recommend`**: a breakout board no longer adds interfaces or gases its maker doesn't list: Winsen's GM-x02B gas sensors are analog again, and GM-512B loses `nh3`.
+- **`sensor_recommend`**: LD2451 is no longer a wind sensor; ADT7604 is an RTD and thermistor system, not a thermocouple one; STC31 runs on 2.7-5.5 V; ZH101 (rain and light) and ZH401 (light) are no longer typed as semiconductor gas sensors, and MG-812 is a solid-electrolyte CO2 sensor.
+- **`sensor_recommend`**: 31 more Winsen sensors, which Winsen lists only in its site menu (most of them discontinued); its gas flow meters measure flow, not gas, and US1000 and WS-USCGL are ultrasonic; Winsen's carbon monoxide sensors list `co`, and its pyroelectric flame sensors are no longer motion sensors.
+- **`sensor_recommend`**: Hi-Link radars that measure range (LD2450S, LD2452, LD2453, LD2454, LD2416, LD2423) list `distance`, and their interfaces come from the product's own text, not the site menu; Benewake's NOVA20 is listed.
+- **`sensor_recommend`**: SGX6410, STPM32, AGH3485, AHT30, ICTx53xx and Wilcoxon 883M have their makers' interfaces, supplies and measures; HTU21 is HTU21D; a hobby board and an unnumbered Winsen probe are no longer listed.
+- **`sensor_recommend`**: Arduino sensor libraries filed under Device Control are read: ST's VL53L1, VL53L3CX, VL53L4ED, VL53L7CH, VL53L8CX and VL53L8CH and the RCWL-1605 are listed.
+- **`sensor_recommend`**: MPRLS is listed once and found from more Arduino libraries; AQ01 lists eCO2 and VOC; VCNL4020 lists ambient light.
+- **`sensor_recommend`**: Hi-Link's 5.8 and 10 GHz radars (LD012, LD020, LD021, LD1040) list GPIO, not UART; LD1040C lists both, LD2417 adds CAN and GPIO, LD2415H RS-485 and LD8001B SPI, and LD6002C lists UART and GPIO, not I2C (its page copies the radar chip's IO list).
+- **`sensor_recommend`**: Benewake's TF02-Pro-W-485 (RS-485, 7-30 V) is listed and TF02-Pro-W no longer lists RS-485; BM42P782-N1 lists its battery supply options.
+- **`sensor_recommend`**: Winsen sensor descriptions no longer start with "(Discontinued)", and about 110 more give their detection range.
+- **`sensor_recommend`**: descriptions from Zephyr no longer name the binding's bus or end in a datasheet link (BMA400, BMI270 and about 60 others).
+- **`sensor_recommend`**: LTC2984, ADXL373 and TSL2522 have their supplies, and ADXL373 and TSL2522 their types; VL53L7CX lists I2C, LD2410D GPIO and UART and both its supplies, and RCWL-1605 its maker's supply and interfaces.
+- **`sensor_recommend`**: VL53L4CX, VL53L7CX, TMF8829 and DTS6012M list `tof`; DFRobot's SGX6410 Gravity board (SEN0771) is its own DFRobot module with temperature and humidity; SPD1200's description names it again and lists UART.
+
+### Changed
+
+- **`cse_search`, `cse_get_kicad`**: the pause while SamacSys is down is kept across server restarts, so calls after a deploy don't wait on it to fail again, and the probe after a pause isn't retried.
+- SamacSys outages are logged as warnings, not errors.
+- The monthly sensor scrape keeps a source's last data, and fails, when that source finds over 15% fewer sensors than the last scrape without reporting errors; a manual run can accept a drop that is real.
+
 ## 0.10.16 (2026-12-01)
 
 ### Added

@@ -41,30 +41,35 @@ data/sensors/
 
 | Source | ICs | Platform tag | What it provides |
 |---|---|---|---|
-| Arduino Library Index | 642 | `arduino` | IC names, popularity, descriptions, manufacturer, GitHub URLs |
-| ESPHome | 224 | `esphome` | Protocol (i2c/spi/uart/one_wire, ble for BLE devices), I2C addresses. Clones `dev`; each link is the component's page on esphome.io, else next.esphome.io (merged for the next release), else its source on GitHub, found by listing the esphome.io docs repo |
-| CircuitPython | 126 | `circuitpython` | Adafruit driver URLs. Reads `docs/drivers.rst` from the Adafruit bundle on GitHub, not docs.circuitpython.org: Read the Docs gives GitHub Actions runners a Cloudflare challenge (HTTP 429) |
-| MicroPython | 165 | `micropython` | GitHub URLs, category-based measures |
+| Arduino Library Index | 766 | `arduino` | IC names, popularity, descriptions, manufacturer, GitHub URLs. The Sensors category, plus Device Control libraries whose first model's clause calls it a sensor (or Time-of-Flight) of something measurable: ST's VL53 drivers, RCWL-1605; not LOPORO's TB6612FNG motor driver |
+| ESPHome | 227 | `esphome` | Protocol (i2c/spi/uart/one_wire, ble for BLE devices), I2C addresses. Measures from each component's constants, its `sensor_schema(kind=sensor.X)` presets (expanded from `sensor/__init__.py`; ESPHome's own since 2026-11) and an IMU's `motion.py` flags (`has_accel`, `has_gyro`). A device on an IMU's aux interface (`aux_device: BMM150` on BMI270) is its own part: its measures (`AUX_DEVICE_MEASURES`) stay off the host, and an aux device not in that table is logged. Clones `dev`; each link is the component's page on esphome.io, else next.esphome.io (merged for the next release), else its source on GitHub, found by listing the esphome.io docs repo |
+| CircuitPython | 129 | `circuitpython` | Adafruit driver URLs. Reads `docs/drivers.rst` from the Adafruit bundle on GitHub, not docs.circuitpython.org: Read the Docs gives GitHub Actions runners a Cloudflare challenge (HTTP 429) |
+| MicroPython | 164 | `micropython` | GitHub URLs, category-based measures |
 | Tasmota | 103 | `tasmota` | Protocol, similar to ESPHome |
-| Zephyr RTOS | 214 | `zephyr` | Protocol, manufacturer (from devicetree vendor prefixes) |
+| Zephyr RTOS | 258 | `zephyr` | Protocol, manufacturer (from devicetree vendor prefixes) |
 
 ### Manufacturer sources (unique sensors, no platform tag)
 
 | Source | ICs | What it provides |
 |---|---|---|
-| Winsen | 377 | Gas/environmental sensors. Voltage, sensor_type, datasheet URLs, protocol |
-| MaxBotix | 125 | Ultrasonic distance sensors. All measure `distance` + `ultrasonic` |
-| Hi-Link | 36 | mmWave radar modules. Motion/distance/biometric |
-| Benewake | 19 | LiDAR sensors. All measure `distance` + `lidar`. Interfaces per model from the product menu's Interface row (I/O = `gpio`) |
+| Winsen | 432 | Gas/environmental sensors. Voltage, sensor_type, datasheet URLs, protocol. Listing pages come from the site's own menu as well as the fixed categories (Winsen drops live products from its category lists), and last run's product URLs are fetched again. A page that answers 404/410 is gone, not an error: a last-run page's record is dropped by the link check, and a listed one is a dead link on Winsen's own menu (logged). A product page without its Specifications table (served on some runs: 2026-06, 09, 12) is fetched once more, then skipped as an error so last month's record is kept. A discontinued product (title prefix "(Discontinued)" in any case, or the Notes row "has been discontinued") gets `lifecycle_status: obsolete`, and a "find more" link to a product its `successor` (the link's model; a category link none); the prefix leaves the description. A flow sensor or meter measures `flow`: "gas" in its title or target is the medium (FR03, WSUS-CGL), and a detection principle "Ultrasonic" is type `ultrasonic` |
+| MaxBotix | 125 | Ultrasonic distance sensors. All measure `distance` + `ultrasonic`. RETIRED listings are skipped: MaxBotix replaces them with a part-number list (no description, outputs or supply) |
+| Hi-Link | 40 | mmWave radar modules. Motion/distance/biometric; measures and interfaces from the product's own text (`#content-intro`), not the site menu, plus each band's output (`BAND_PROTOCOLS`): 5.8 and 10 GHz Doppler switches have only an OUT pin (`gpio`), 24/60/79 GHz modules a UART. A product page's copy of the radar chip's IO list (LD6002C: "Available IOs: --- 1 SPI Channels … --- 1 I2Cs") isn't the module's interface and is skipped (`_CHIP_IO_LIST`). The build has no Hi-Link radar default. Hi-Link's LD1040 and LD1040C titles are swapped against their boards (LD1040 has VCC/OUT/GND, LD1040C TX and RX too): curated.json holds their outputs |
+| Benewake | 21 | LiDAR sensors (TF, Horn, VL and NOVA models). All measure `distance` + `lidar`. Interfaces per model from the product menu's Interface row (I/O = `gpio`). `VARIANTS`: a variant with its own manual, interface and supply is its own record (TF02-Pro-W-485: RS-485 only, 7-30 V) and its interface leaves the base model's; TF03 and TF350 aren't split (one manual covers all their versions). SR-series pages (SR18: pre-order only) are left out at discovery, so they aren't counted as errors |
 | Atlas Scientific | 28 | Water quality (pH, ORP, DO, EC, RTD). Protocol (i2c/uart) |
-| Best Modules Corp | 81 | Holtek sensor modules. Voltage, protocol, sensor_type, datasheet URLs |
+| Best Modules Corp | 81 | Holtek sensor modules. Voltage, protocol, sensor_type, datasheet URLs. HTML comments are stripped first, ended as browsers end them (`-->` or `--!>`): hidden list items reached features and overviews |
 
 ### Breakout board sources (IC discovery, no platform tag)
 
 | Source | ICs | What it provides |
 |---|---|---|
-| SparkFun | 119 | IC extraction from product names, protocol from Qwiic/descriptions |
-| DFRobot | 82 | IC extraction from GitHub repo names (`DFRobot_{IC}`) |
+| SparkFun | 140 | IC extraction from product names, protocol from Qwiic/descriptions |
+| DFRobot | 89 | IC extraction from GitHub repo names (`DFRobot_{IC}`) |
+
+A board's protocols and measures are added only to a part whose maker source (Winsen, MaxBotix,
+Hi-Link, Benewake, Atlas Scientific, Best Modules) lists none: a board's interface can be its own, as
+with SparkFun's Qwiic boards of Winsen's analog GM-x02B gas sensors, read through an I2C ADC, and its
+prose can name gases the maker doesn't target (SparkFun's GM-512B board: "ammonia").
 
 ## Output Schema
 
@@ -92,6 +97,8 @@ Each `{source}.json` has this structure:
       "datasheet_url": "...",   // optional
       "voltage": "1.8-3.6",    // optional
       "type": "ndir",          // optional (Winsen sensor technology)
+      "lifecycle_status": "obsolete",  // optional: nrnd, last_time_buy or obsolete (part_lifecycle's values); absent or "active" = active or unknown
+      "successor": "GM-302C",  // optional, only with lifecycle_status: the replacement its maker names
       "urls": ["https://..."]  // optional, max 5-10
     }
   ]
@@ -99,6 +106,8 @@ Each `{source}.json` has this structure:
 ```
 
 Fields are sparse — only included when the source provides them. Different sources contribute different fields.
+
+The build takes `lifecycle_status` and `successor` together from one source: a maker's status beats a platform's, a platform's a board's, and a source without one clears none. Discontinued parts stay in the catalog (their layouts and reference designs are still useful); `sensor_recommend` returns both fields where set and ranks such parts after active ones, exact id matches still first. A successor the catalog lists as obsolete or last-time-buy gives way to its own successor, or to none (`resolve_successors`: ZP211's ZRT510 is discontinued too); it is matched to a record by id, alias, name or a page slug of its own, and one it can't match stays as the maker wrote it. A curated successor is left as reviewed.
 
 Measures describe the part's own sensing channels. ADC applications, external
 transducers, host-supplied compensation inputs and calculated outputs do not add
@@ -137,7 +146,10 @@ when the cause affects a class of records. Each corrected field has its own
 ```
 
 Supported fields are `name`, `description` (up to 200 characters), `manufacturer`,
-`type`, `voltage`, `datasheet_url`, `measures`, `protocols`, and `exclude`.
+`type`, `voltage`, `datasheet_url`, `measures`, `protocols`, `lifecycle_status`,
+`successor` and `exclude`. `lifecycle_status` is `nrnd`, `last_time_buy` or `obsolete`;
+`active` or `null` clears a scraped status and its successor. A `successor` needs a status
+(in the same entry, or else it is dropped with a warning).
 `measures` and `protocols` values are exact arrays, including `[]` to clear them;
 they replace the scraped unions and any legacy additions/removals. Nullable
 scalars (`manufacturer`, `type`, `voltage`, `datasheet_url`) accept `null` to clear
@@ -176,7 +188,9 @@ Superseded entries are removed from `VOLTAGE_TABLE`.
 The Winsen and Best Modules voltage extractors require an explicit supply label
 and a volt unit (including a separate table unit column). They preserve voltage
 tolerances, reject noise/bias/heater rows and upper bounds, and do not turn
-discrete supply options into a continuous interval.
+discrete supply options into a continuous interval. Best Modules' supply sub-points
+("- 5V (USB supply)", "- 4.2V (single cell…)") become "or" modes (BM42P782-N1: "4 or 4.2
+or 6 or 9-16"), never a range across them.
 
 ### Record identity and driver support
 
@@ -216,9 +230,9 @@ the local `sensor.db` integration tests, run
 `uv run pytest tests/test_sensor_recommend.py -q -m integration` (these sensor
 tests query the local database without calling the deployed MCP).
 
-`write_source_json()` (common.py) keeps sensors that drop out of a scrape. A sensor in the previous `{source}.json` that this scrape didn't find is written again, unchanged, after the fresh ones, and `missed_scrapes` counts how many scrapes in a row have missed it. The third miss in a row (`REMOVE_AFTER_MISSED_SCRAPES`) drops it, and a sensor that comes back is written as scraped with its count cleared. New sensors are added straight away. A missed sensor whose own pages all answer 404 or 410 (a deleted driver repo) is dropped at once instead. The reason for carrying the rest is that sources flicker: on 2026-11-01 the Best Modules listing left out its five HT7M21xx modules for one run while their product pages were still up.
+`write_source_json()` (common.py) keeps sensors that drop out of a scrape. A sensor in the previous `{source}.json` that this scrape didn't find is written again, unchanged, in its place (each file is sorted by id), and `missed_scrapes` counts how many scrapes in a row have missed it. The third miss in a row (`REMOVE_AFTER_MISSED_SCRAPES`) drops it, and a sensor that comes back is written as scraped with its count cleared. New sensors are added straight away. A missed sensor whose own pages all answer 404 or 410 (a deleted driver repo) is dropped at once instead. The reason for carrying the rest is that sources flicker: on 2026-11-01 the Best Modules listing left out its five HT7M21xx modules for one run while their product pages were still up.
 
-`stats.sensor_count` is still the number the scrape found, so the deploy gate still fails a source that finds nothing, while its last data stays in place. `stats.kept_missing` counts the carried sensors, and the scrape log names each one. A rerun within 20 hours of the last scrape (`SAME_SCRAPE_HOURS`: a re-dispatched job, a local run) is the same monthly scrape, so a sensor it misses again keeps its count. An old ID that today's `normalize_sensor_id()` maps to an ID this scrape found (Tasmota's hlkld2410 is ld2410) is a rename, not a miss, and isn't carried. Any other ID scheme change still carries the old IDs for two more scrapes, so delete `{source}.json` before that run.
+`stats.sensor_count` is still the number the scrape found, so the deploy gate still fails a source that finds nothing, while its last data stays in place. A source that finds over 15% fewer sensors than the last scrape (`stats.previous_sensor_count`, `MAX_SOURCE_DROP` in `check_scrape_status.py`), counting the pages it reported as errors as found (they have their own limit, and 4 failed pages are already 19% of Benewake's 21), is a scraper broken by an upstream change, not parts leaving; finding nothing counts too, and an empty scrape keeps the baseline it was compared with. In CI the commit gate (`--build-only --hold-drops`) puts back its committed file (`HOLD: ...`, `git checkout HEAD`), so its data never reaches `main`, whose daily catalog deploy would ship it whatever the deploy gate says; the other sources still land, and the deploy gate then fails on that source's stale file. Run by hand without `--hold-drops`, nothing is put back and the drop fails the check. A real drop you have checked: dispatch "Scrape Sensor Data" with `allow_source_drop` (`--allow-drop` on both gates). ESPHome's switch to sensor presets cut its count from 222 to 159 on 2026-12-02, and its carried sensors would have dropped out after two more scrapes; monthly changes before that stayed under 10%. `stats.kept_missing` counts the carried sensors, and the scrape log names each one. A rerun within 20 hours of the last scrape (`SAME_SCRAPE_HOURS`: a re-dispatched job, a local run) is the same monthly scrape, so a sensor it misses again keeps its count. An old ID that today's `normalize_sensor_id()` maps to an ID this scrape found (Tasmota's hlkld2410 is ld2410) is a rename, not a miss, and isn't carried. Any other ID scheme change still carries the old IDs for two more scrapes, so delete `{source}.json` before that run.
 
 ## Measure Types (historical snapshot)
 
@@ -260,7 +274,7 @@ wind (7), soil_moisture (5), moisture (5), tilt (5), rain (4), dissolved_oxygen 
 # All scrapers
 uv run python -m scripts.scrape_sensors
 
-# Single source
+# Single source (the status file keeps the other sources' results and the full run's run_at)
 uv run python -m scripts.scrape_sensors --source arduino
 
 # Winsen is slow (~25 min, ~400 pages from 30 category listings; a listing gets 60s with 20s tries,
@@ -305,7 +319,12 @@ Merge pipeline: load sources in priority order → resolve identities (aliases) 
 
 The build refuses to produce a `sensor.db` with fewer than `MIN_SENSOR_COUNT` (1200)
 sensors (guards the deploy path against a truncated dataset) and builds atomically via
-`.db.tmp` + rename — a failed or interrupted build leaves the old DB in place.
+its own temp file (`sensor.<pid>-<hex>.db.tmp`) + rename — a failed or interrupted build leaves
+the old DB in place, and a crashed build's temp files are deleted after an hour. After a failed
+build the server fails sensor calls at once for `BUILD_RETRY_SECONDS` (5 min) before trying again. The server builds
+`data/sensor.db` on first use when it is missing, and again when it lacks a column the search reads
+(`REQUIRED_COLUMNS` in `sensor_db/__init__.py`: one built by an older version, as in a checkout run from
+source); the image always builds its own.
 
 Runtime module: `src/pcbparts_mcp/sensor_db/` exposes `sensor_recommend` MCP tool.
 
@@ -319,7 +338,9 @@ marketing cannot displace a useful IC title. `scripts/build_sensor_db.py` shares
 software-prefix cleanup between the build and Arduino/MicroPython/DFRobot scrapers. These scrapers
 mark cleaned titles with optional `description_is_library_title: true` so removing a prefix
 does not promote the text's rank after the next scrape. Zephyr binding instructions are cut
-at instruction/code boundaries, preserving preceding hardware sentences. The build applies
+at instruction/code boundaries, preserving preceding hardware sentences; a binding title's bus
+("in SPI mode", "accessed through I2C bus", "on I3C": one binding file per bus) and "See more
+info/datasheet at" links are dropped (`trim_zephyr_description`). The build applies
 the same rules to existing source JSON. Curated corrections still win last. Source URLs remain available.
 CCS811's `eco2` output is estimated, humidity/temperature are compensation inputs, and its
 reviewed operating supply is 1.8–3.3 V (3.6 V absolute maximum). The runtime reply cites ams
@@ -332,7 +353,12 @@ An audit of 80 records against maker sources found these general causes, fixed a
 
 - Arduino: a Deneyap board-library title ("Deneyap Temperature&Humidity, Barometer Sensor SHT4X")
   describes the whole board, so it supplies a chip's measures and description only when no other
-  library describes that chip (`chip_texts()`).
+  library describes that chip (`chip_texts()`). A gas formula the model pattern matches ("SCD4x CO2
+  sensor") isn't the part: the next model, a family "x" included, is. For a library nothing else
+  identifies, two last strategies: an all-capitals word of four or more letters that is already a
+  known id (MPRLS), then the one known model its paragraph says it supports (ErdiLRF: SPD1200).
+  ST's "Allows controlling the X (…)" becomes "X …" after the description is chosen, so it never
+  outranks another library's.
 - Winsen: every output the spec and summary tables name is kept, including rowspan continuation
   rows (ZH08 "UART_TTL Output" + "PWMOutput"). Voltage spans, DAC, millivolt and 4-20 mA outputs
   are `analog`, IIC/I²C `i2c`, a case-sensitive CAN `can`, high/low-level outputs `gpio`. LIN has

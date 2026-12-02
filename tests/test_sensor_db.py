@@ -31,7 +31,9 @@ CREATE TABLE sensors (
     platform_count INTEGER DEFAULT 0,
     description TEXT,
     source_tier TEXT DEFAULT 'primary',
-    sources TEXT
+    sources TEXT,
+    lifecycle_status TEXT,
+    successor TEXT
 );
 CREATE TABLE sensor_measures (
     sensor_id TEXT NOT NULL REFERENCES sensors(id),
@@ -559,7 +561,9 @@ def test_real_sensor_verified_datasheet_fields(real_sensor_catalog, sid, evidenc
 def test_real_sensor_max30105_obsolescence_and_parent_capabilities(real_sensor_catalog):
     child = search_sensors(real_sensor_catalog, query="MAX30105")["results"][0]
     parent = search_sensors(real_sensor_catalog, query="MAX30101")["results"][0]
-    assert "Obsolete at Analog Devices" in child["capability_note"]
+    # Obsolete at Analog Devices, which names the MAX30101 (curated.json): the lifecycle fields say it
+    assert (child["lifecycle_status"], child["successor"]) == ("obsolete", "MAX30101")
+    assert "Obsolete" not in child["capability_note"] and "lifecycle_status" not in parent
     assert "smoke/particle" in child["capability_note"]
     assert "particulate" in child["measures"]
     assert "particulate" not in parent["measures"]

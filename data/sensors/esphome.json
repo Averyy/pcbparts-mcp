@@ -2,84 +2,16 @@
   "source": "esphome",
   "source_url": "https://github.com/esphome/esphome",
   "scraper_version": "1.0.0",
-  "scraped_at": "2026-12-02T01:45:10.985990+00:00",
+  "scraped_at": "2026-12-02T16:06:15.172280+00:00",
   "stats": {
-    "sensor_count": 159,
+    "sensor_count": 227,
     "total_components_checked": 360,
-    "skipped_non_sensor": 91,
-    "skipped_no_measures": 90,
-    "kept_missing": 68
+    "skipped_non_sensor": 94,
+    "skipped_no_measures": 19,
+    "kept_missing": 0,
+    "previous_sensor_count": null
   },
-  "missed_scrapes": {
-    "ade7880": 1,
-    "ade7953": 1,
-    "apds9306": 1,
-    "atm90e26": 1,
-    "atm90e32": 1,
-    "bh1750": 1,
-    "bh1900nux": 1,
-    "bl0939": 1,
-    "bl0940": 1,
-    "bl0942": 1,
-    "bq25820": 1,
-    "bq76972": 1,
-    "cd74hc4067": 1,
-    "cs5460a": 1,
-    "cse7761": 1,
-    "cse7766": 1,
-    "ctclamp": 1,
-    "cw2017": 1,
-    "d01": 1,
-    "ds1603l": 1,
-    "ds18b20": 1,
-    "ds3231": 1,
-    "emc2101": 1,
-    "ezopmp": 1,
-    "fusb302b": 1,
-    "glr01": 1,
-    "gp2y1010au0f": 1,
-    "haierwaterheater": 1,
-    "hlw8012": 1,
-    "hlw8032": 1,
-    "icm20689": 1,
-    "ina219": 1,
-    "ina226": 1,
-    "ina260": 1,
-    "ina3221": 1,
-    "lis3dh": 1,
-    "lm75b": 1,
-    "lsm6ds": 1,
-    "max17043": 1,
-    "max17048": 1,
-    "max31855": 1,
-    "max31856": 1,
-    "max31865": 1,
-    "max31888": 1,
-    "max44009": 1,
-    "max6675": 1,
-    "mcp9600": 1,
-    "mcp9808": 1,
-    "mics5524": 1,
-    "mlx90614": 1,
-    "opt3001": 1,
-    "pzem6l24": 1,
-    "qmi8658": 1,
-    "sdp3x": 1,
-    "sts3x": 1,
-    "stts22h": 1,
-    "systabus": 1,
-    "tc74": 1,
-    "tee501": 1,
-    "tmc2209": 1,
-    "tmp102": 1,
-    "tmp1075": 1,
-    "tmp117": 1,
-    "tsl2561": 1,
-    "veml3235": 1,
-    "waveshareioch32v003": 1,
-    "wts01": 1,
-    "zioultrasonic": 1
-  },
+  "missed_scrapes": {},
   "sensors": [
     {
       "id": "a01nyub",
@@ -111,6 +43,47 @@
       ],
       "protocol": [
         "uart"
+      ]
+    },
+    {
+      "id": "ade7880",
+      "name": "ade7880",
+      "measures": [
+        "current",
+        "voltage"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/ade7880/"
+      ],
+      "protocol": [
+        "i2c"
+      ],
+      "i2c_address": [
+        "0x38"
+      ]
+    },
+    {
+      "id": "ade7953",
+      "name": "ade7953",
+      "measures": [
+        "current",
+        "voltage"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/ade7953/"
+      ],
+      "protocol": [
+        "i2c",
+        "spi"
+      ],
+      "i2c_address": [
+        "0x38"
       ]
     },
     {
@@ -246,6 +219,25 @@
       ]
     },
     {
+      "id": "apds9306",
+      "name": "apds9306",
+      "measures": [
+        "light"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/apds9306/"
+      ],
+      "protocol": [
+        "i2c"
+      ],
+      "i2c_address": [
+        "0x52"
+      ]
+    },
+    {
       "id": "apds9930",
       "name": "apds9930",
       "measures": [
@@ -375,6 +367,41 @@
       ]
     },
     {
+      "id": "atm90e26",
+      "name": "atm90e26",
+      "measures": [
+        "current",
+        "voltage"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/atm90e26/"
+      ],
+      "protocol": [
+        "spi"
+      ]
+    },
+    {
+      "id": "atm90e32",
+      "name": "atm90e32",
+      "measures": [
+        "current",
+        "temperature",
+        "voltage"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/atm90e32/"
+      ],
+      "protocol": [
+        "spi"
+      ]
+    },
+    {
       "id": "bh1745",
       "name": "bh1745",
       "measures": [
@@ -395,8 +422,27 @@
       ]
     },
     {
-      "id": "bl0906",
-      "name": "bl0906",
+      "id": "bh1750",
+      "name": "bh1750",
+      "measures": [
+        "light"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/bh1750/"
+      ],
+      "protocol": [
+        "i2c"
+      ],
+      "i2c_address": [
+        "0x23"
+      ]
+    },
+    {
+      "id": "bh1900nux",
+      "name": "bh1900nux",
       "measures": [
         "temperature"
       ],
@@ -404,7 +450,81 @@
         "esphome"
       ],
       "urls": [
+        "https://esphome.io/components/sensor/bh1900nux/"
+      ],
+      "protocol": [
+        "i2c"
+      ],
+      "i2c_address": [
+        "0x48"
+      ]
+    },
+    {
+      "id": "bl0906",
+      "name": "bl0906",
+      "measures": [
+        "current",
+        "temperature",
+        "voltage"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
         "https://esphome.io/components/sensor/bl0906/"
+      ],
+      "protocol": [
+        "uart"
+      ]
+    },
+    {
+      "id": "bl0939",
+      "name": "bl0939",
+      "measures": [
+        "current",
+        "temperature",
+        "voltage"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/bl0939/"
+      ],
+      "protocol": [
+        "uart"
+      ]
+    },
+    {
+      "id": "bl0940",
+      "name": "bl0940",
+      "measures": [
+        "current",
+        "temperature",
+        "voltage"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/bl0940/"
+      ],
+      "protocol": [
+        "uart"
+      ]
+    },
+    {
+      "id": "bl0942",
+      "name": "bl0942",
+      "measures": [
+        "current",
+        "voltage"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/bl0942/"
       ],
       "protocol": [
         "uart"
@@ -458,6 +578,7 @@
       "id": "bme680bsec",
       "name": "bme680_bsec",
       "measures": [
+        "co2",
         "gas",
         "humidity",
         "pressure",
@@ -480,6 +601,7 @@
       "id": "bme68xbsec2",
       "name": "bme68x_bsec2",
       "measures": [
+        "co2",
         "gas",
         "humidity",
         "pressure",
@@ -517,6 +639,8 @@
       "id": "bmi270",
       "name": "bmi270",
       "measures": [
+        "acceleration",
+        "gyroscope",
         "temperature"
       ],
       "platforms": [
@@ -613,10 +737,33 @@
       ]
     },
     {
+      "id": "bq25820",
+      "name": "bq25820",
+      "measures": [
+        "current",
+        "temperature",
+        "voltage"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://next.esphome.io/components/bq25820/"
+      ],
+      "protocol": [
+        "i2c"
+      ],
+      "i2c_address": [
+        "0x6b"
+      ]
+    },
+    {
       "id": "bq27220",
       "name": "bq27220",
       "measures": [
-        "temperature"
+        "current",
+        "temperature",
+        "voltage"
       ],
       "platforms": [
         "esphome"
@@ -629,6 +776,26 @@
       ],
       "i2c_address": [
         "0x55"
+      ]
+    },
+    {
+      "id": "bq76972",
+      "name": "bq76972",
+      "measures": [
+        "temperature",
+        "voltage"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/bq76972/"
+      ],
+      "protocol": [
+        "i2c"
+      ],
+      "i2c_address": [
+        "0x08"
       ]
     },
     {
@@ -654,6 +821,19 @@
       ]
     },
     {
+      "id": "cd74hc4067",
+      "name": "cd74hc4067",
+      "measures": [
+        "voltage"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/cd74hc4067/"
+      ]
+    },
+    {
       "id": "cm1106",
       "name": "cm1106",
       "measures": [
@@ -670,9 +850,110 @@
       ]
     },
     {
+      "id": "cs5460a",
+      "name": "cs5460a",
+      "measures": [
+        "current",
+        "voltage"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/cs5460a/"
+      ],
+      "protocol": [
+        "spi"
+      ]
+    },
+    {
+      "id": "cse7761",
+      "name": "cse7761",
+      "measures": [
+        "current",
+        "voltage"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/cse7761/"
+      ],
+      "protocol": [
+        "uart"
+      ]
+    },
+    {
+      "id": "cse7766",
+      "name": "cse7766",
+      "measures": [
+        "current",
+        "voltage"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/cse7766/"
+      ],
+      "protocol": [
+        "uart"
+      ]
+    },
+    {
+      "id": "ctclamp",
+      "name": "ct_clamp",
+      "measures": [
+        "current"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/ct_clamp/"
+      ]
+    },
+    {
+      "id": "cw2017",
+      "name": "cw2017",
+      "measures": [
+        "voltage"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/cw2017/"
+      ],
+      "protocol": [
+        "i2c"
+      ],
+      "i2c_address": [
+        "0x63"
+      ]
+    },
+    {
+      "id": "d01",
+      "name": "d01",
+      "measures": [
+        "particulate"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/d01/"
+      ],
+      "protocol": [
+        "uart"
+      ]
+    },
+    {
       "id": "dalybms",
       "name": "daly_bms",
       "measures": [
+        "current",
+        "temperature",
         "voltage"
       ],
       "platforms": [
@@ -757,6 +1038,57 @@
       ]
     },
     {
+      "id": "ds1603l",
+      "name": "ds1603l",
+      "measures": [
+        "distance"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/ds1603l/"
+      ],
+      "protocol": [
+        "uart"
+      ]
+    },
+    {
+      "id": "ds18b20",
+      "name": "dallas_temp",
+      "measures": [
+        "temperature"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/dallas_temp/"
+      ],
+      "protocol": [
+        "one_wire"
+      ]
+    },
+    {
+      "id": "ds3231",
+      "name": "ds3231",
+      "measures": [
+        "temperature"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/ds3231/"
+      ],
+      "protocol": [
+        "i2c"
+      ],
+      "i2c_address": [
+        "0x68"
+      ]
+    },
+    {
       "id": "duco",
       "name": "duco",
       "measures": [
@@ -811,6 +1143,25 @@
       ],
       "i2c_address": [
         "0x5f"
+      ]
+    },
+    {
+      "id": "emc2101",
+      "name": "emc2101",
+      "measures": [
+        "temperature"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/emc2101/"
+      ],
+      "protocol": [
+        "i2c"
+      ],
+      "i2c_address": [
+        "0x4c"
       ]
     },
     {
@@ -875,6 +1226,22 @@
       ]
     },
     {
+      "id": "ezopmp",
+      "name": "ezo_pmp",
+      "measures": [
+        "voltage"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/ezo_pmp/"
+      ],
+      "protocol": [
+        "i2c"
+      ]
+    },
+    {
       "id": "fingerprintgrow",
       "name": "fingerprint_grow",
       "measures": [
@@ -924,6 +1291,26 @@
       ],
       "i2c_address": [
         "0x28"
+      ]
+    },
+    {
+      "id": "fusb302b",
+      "name": "fusb302b",
+      "measures": [
+        "current",
+        "voltage"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/fusb302b/"
+      ],
+      "protocol": [
+        "i2c"
+      ],
+      "i2c_address": [
+        "0x22"
       ]
     },
     {
@@ -983,6 +1370,38 @@
       ]
     },
     {
+      "id": "glr01",
+      "name": "gl_r01",
+      "measures": [
+        "distance"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/gl_r01/"
+      ],
+      "protocol": [
+        "i2c"
+      ],
+      "i2c_address": [
+        "0x74"
+      ]
+    },
+    {
+      "id": "gp2y1010au0f",
+      "name": "gp2y1010au0f",
+      "measures": [
+        "particulate"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/gp2y1010au0f/"
+      ]
+    },
+    {
       "id": "gy39",
       "name": "gy39",
       "measures": [
@@ -1002,6 +1421,19 @@
       ],
       "i2c_address": [
         "0x5b"
+      ]
+    },
+    {
+      "id": "haierwaterheater",
+      "name": "haier_water_heater",
+      "measures": [
+        "temperature"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://github.com/esphome/esphome/tree/dev/esphome/components/haier_water_heater"
       ]
     },
     {
@@ -1098,6 +1530,37 @@
       ],
       "i2c_address": [
         "0x44"
+      ]
+    },
+    {
+      "id": "hlw8012",
+      "name": "hlw8012",
+      "measures": [
+        "current",
+        "voltage"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/hlw8012/"
+      ]
+    },
+    {
+      "id": "hlw8032",
+      "name": "hlw8032",
+      "measures": [
+        "current",
+        "voltage"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/hlw8032/"
+      ],
+      "protocol": [
+        "uart"
       ]
     },
     {
@@ -1342,9 +1805,88 @@
       ]
     },
     {
+      "id": "icm20689",
+      "name": "icm20689",
+      "measures": [
+        "acceleration",
+        "gyroscope",
+        "temperature"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/icm20689/"
+      ],
+      "protocol": [
+        "spi"
+      ]
+    },
+    {
+      "id": "ina219",
+      "name": "ina219",
+      "measures": [
+        "current",
+        "voltage"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/ina219/"
+      ],
+      "protocol": [
+        "i2c"
+      ],
+      "i2c_address": [
+        "0x40"
+      ]
+    },
+    {
+      "id": "ina226",
+      "name": "ina226",
+      "measures": [
+        "current",
+        "voltage"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/ina226/"
+      ],
+      "protocol": [
+        "i2c"
+      ],
+      "i2c_address": [
+        "0x40"
+      ]
+    },
+    {
+      "id": "ina260",
+      "name": "ina260",
+      "measures": [
+        "current",
+        "voltage"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/ina260/"
+      ],
+      "protocol": [
+        "i2c"
+      ],
+      "i2c_address": [
+        "0x40"
+      ]
+    },
+    {
       "id": "ina2xx",
       "name": "ina2xx",
       "measures": [
+        "current",
         "temperature",
         "voltage"
       ],
@@ -1357,6 +1899,26 @@
       "protocol": [
         "i2c",
         "spi"
+      ],
+      "i2c_address": [
+        "0x40"
+      ]
+    },
+    {
+      "id": "ina3221",
+      "name": "ina3221",
+      "measures": [
+        "current",
+        "voltage"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/ina3221/"
+      ],
+      "protocol": [
+        "i2c"
       ],
       "i2c_address": [
         "0x40"
@@ -1401,7 +1963,8 @@
       "id": "lc709203f",
       "name": "lc709203f",
       "measures": [
-        "temperature"
+        "temperature",
+        "voltage"
       ],
       "platforms": [
         "esphome"
@@ -1505,8 +2068,7 @@
       "id": "ld2451",
       "name": "ld2451",
       "measures": [
-        "distance",
-        "wind"
+        "distance"
       ],
       "platforms": [
         "esphome"
@@ -1548,6 +2110,42 @@
       ]
     },
     {
+      "id": "lis3dh",
+      "name": "lis3dh",
+      "measures": [
+        "acceleration",
+        "temperature"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/lis3dh/"
+      ],
+      "protocol": [
+        "i2c"
+      ]
+    },
+    {
+      "id": "lm75b",
+      "name": "lm75b",
+      "measures": [
+        "temperature"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/lm75b/"
+      ],
+      "protocol": [
+        "i2c"
+      ],
+      "i2c_address": [
+        "0x48"
+      ]
+    },
+    {
       "id": "lps22",
       "name": "lps22",
       "measures": [
@@ -1565,6 +2163,24 @@
       ],
       "i2c_address": [
         "0x5d"
+      ]
+    },
+    {
+      "id": "lsm6ds",
+      "name": "lsm6ds",
+      "measures": [
+        "acceleration",
+        "gyroscope",
+        "temperature"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/lsm6ds/"
+      ],
+      "protocol": [
+        "i2c"
       ]
     },
     {
@@ -1628,10 +2244,149 @@
       ]
     },
     {
+      "id": "max17043",
+      "name": "max17043",
+      "measures": [
+        "voltage"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/max17043/"
+      ],
+      "protocol": [
+        "i2c"
+      ],
+      "i2c_address": [
+        "0x36"
+      ]
+    },
+    {
+      "id": "max17048",
+      "name": "max17048",
+      "measures": [
+        "voltage"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/max17048/"
+      ],
+      "protocol": [
+        "i2c"
+      ],
+      "i2c_address": [
+        "0x36"
+      ]
+    },
+    {
+      "id": "max31855",
+      "name": "max31855",
+      "measures": [
+        "temperature"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/max31855/"
+      ],
+      "protocol": [
+        "spi"
+      ]
+    },
+    {
+      "id": "max31856",
+      "name": "max31856",
+      "measures": [
+        "temperature"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/max31856/"
+      ],
+      "protocol": [
+        "spi"
+      ]
+    },
+    {
+      "id": "max31865",
+      "name": "max31865",
+      "measures": [
+        "temperature"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/max31865/"
+      ],
+      "protocol": [
+        "spi"
+      ]
+    },
+    {
+      "id": "max31888",
+      "name": "max31888",
+      "measures": [
+        "temperature"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/max31888/"
+      ],
+      "protocol": [
+        "one_wire"
+      ]
+    },
+    {
+      "id": "max44009",
+      "name": "max44009",
+      "measures": [
+        "light"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/max44009/"
+      ],
+      "protocol": [
+        "i2c"
+      ],
+      "i2c_address": [
+        "0x4a"
+      ]
+    },
+    {
+      "id": "max6675",
+      "name": "max6675",
+      "measures": [
+        "temperature"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/max6675/"
+      ],
+      "protocol": [
+        "spi"
+      ]
+    },
+    {
       "id": "max9611",
       "name": "max9611",
       "measures": [
-        "temperature"
+        "current",
+        "temperature",
+        "voltage"
       ],
       "platforms": [
         "esphome"
@@ -1644,6 +2399,44 @@
       ],
       "i2c_address": [
         "0x70"
+      ]
+    },
+    {
+      "id": "mcp9600",
+      "name": "mcp9600",
+      "measures": [
+        "temperature"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/mcp9600/"
+      ],
+      "protocol": [
+        "i2c"
+      ],
+      "i2c_address": [
+        "0x67"
+      ]
+    },
+    {
+      "id": "mcp9808",
+      "name": "mcp9808",
+      "measures": [
+        "temperature"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/mcp9808/"
+      ],
+      "protocol": [
+        "i2c"
+      ],
+      "i2c_address": [
+        "0x18"
       ]
     },
     {
@@ -1683,6 +2476,19 @@
       ]
     },
     {
+      "id": "mics5524",
+      "name": "mics_5524",
+      "measures": [
+        "voltage"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/mics_5524/"
+      ]
+    },
+    {
       "id": "mk2pvrouter",
       "name": "mk2pvrouter",
       "measures": [
@@ -1703,6 +2509,7 @@
       "id": "mlx90393",
       "name": "mlx90393",
       "measures": [
+        "magnetic_field",
         "temperature"
       ],
       "platforms": [
@@ -1716,6 +2523,25 @@
       ],
       "i2c_address": [
         "0x0c"
+      ]
+    },
+    {
+      "id": "mlx90614",
+      "name": "mlx90614",
+      "measures": [
+        "temperature"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/mlx90614/"
+      ],
+      "protocol": [
+        "i2c"
+      ],
+      "i2c_address": [
+        "0x5a"
       ]
     },
     {
@@ -1993,6 +2819,25 @@
       ]
     },
     {
+      "id": "opt3001",
+      "name": "opt3001",
+      "measures": [
+        "light"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/opt3001/"
+      ],
+      "protocol": [
+        "i2c"
+      ],
+      "i2c_address": [
+        "0x44"
+      ]
+    },
+    {
       "id": "pm1006",
       "name": "pm1006",
       "measures": [
@@ -2050,7 +2895,6 @@
       "id": "pmsx003",
       "name": "pmsx003",
       "measures": [
-        "gas",
         "humidity",
         "particulate",
         "temperature"
@@ -2085,6 +2929,23 @@
       ]
     },
     {
+      "id": "pzem6l24",
+      "name": "pzem6l24",
+      "measures": [
+        "current",
+        "voltage"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/pzem6l24/"
+      ],
+      "i2c_address": [
+        "0x01"
+      ]
+    },
+    {
       "id": "qmc5883l",
       "name": "qmc5883l",
       "measures": [
@@ -2102,6 +2963,24 @@
       ],
       "i2c_address": [
         "0x0d"
+      ]
+    },
+    {
+      "id": "qmi8658",
+      "name": "qmi8658",
+      "measures": [
+        "acceleration",
+        "gyroscope",
+        "temperature"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/qmi8658/"
+      ],
+      "protocol": [
+        "i2c"
       ]
     },
     {
@@ -2144,7 +3023,9 @@
       "id": "renogyinverterble",
       "name": "renogy_inverter_ble",
       "measures": [
-        "temperature"
+        "current",
+        "temperature",
+        "voltage"
       ],
       "platforms": [
         "esphome"
@@ -2196,6 +3077,25 @@
       ],
       "i2c_address": [
         "0x62"
+      ]
+    },
+    {
+      "id": "sdp3x",
+      "name": "sdp3x",
+      "measures": [
+        "pressure"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/sdp3x/"
+      ],
+      "protocol": [
+        "i2c"
+      ],
+      "i2c_address": [
+        "0x21"
       ]
     },
     {
@@ -2604,8 +3504,8 @@
       ]
     },
     {
-      "id": "sungtil2",
-      "name": "sun_gtil2",
+      "id": "sts3x",
+      "name": "sts3x",
       "measures": [
         "temperature"
       ],
@@ -2613,7 +3513,62 @@
         "esphome"
       ],
       "urls": [
+        "https://esphome.io/components/sensor/sts3x/"
+      ],
+      "protocol": [
+        "i2c"
+      ],
+      "i2c_address": [
+        "0x4a"
+      ]
+    },
+    {
+      "id": "stts22h",
+      "name": "stts22h",
+      "measures": [
+        "temperature"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/stts22h/"
+      ],
+      "protocol": [
+        "i2c"
+      ],
+      "i2c_address": [
+        "0x3c"
+      ]
+    },
+    {
+      "id": "sungtil2",
+      "name": "sun_gtil2",
+      "measures": [
+        "temperature",
+        "voltage"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
         "https://esphome.io/components/sun_gtil2/"
+      ],
+      "protocol": [
+        "uart"
+      ]
+    },
+    {
+      "id": "systabus",
+      "name": "systa_bus",
+      "measures": [
+        "temperature"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/systa_bus/"
       ],
       "protocol": [
         "uart"
@@ -2636,6 +3591,25 @@
       ]
     },
     {
+      "id": "tc74",
+      "name": "tc74",
+      "measures": [
+        "temperature"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/tc74/"
+      ],
+      "protocol": [
+        "i2c"
+      ],
+      "i2c_address": [
+        "0x48"
+      ]
+    },
+    {
       "id": "tcs34725",
       "name": "tcs34725",
       "measures": [
@@ -2653,6 +3627,25 @@
       ],
       "i2c_address": [
         "0x29"
+      ]
+    },
+    {
+      "id": "tee501",
+      "name": "tee501",
+      "measures": [
+        "temperature"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/tee501/"
+      ],
+      "protocol": [
+        "i2c"
+      ],
+      "i2c_address": [
+        "0x48"
       ]
     },
     {
@@ -2692,6 +3685,76 @@
       ]
     },
     {
+      "id": "tmc2209",
+      "name": "tmc2209",
+      "measures": [
+        "current"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://github.com/esphome/esphome/tree/dev/esphome/components/tmc2209"
+      ]
+    },
+    {
+      "id": "tmp102",
+      "name": "tmp102",
+      "measures": [
+        "temperature"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/tmp102/"
+      ],
+      "protocol": [
+        "i2c"
+      ],
+      "i2c_address": [
+        "0x48"
+      ]
+    },
+    {
+      "id": "tmp1075",
+      "name": "tmp1075",
+      "measures": [
+        "temperature"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/tmp1075/"
+      ],
+      "protocol": [
+        "i2c"
+      ],
+      "i2c_address": [
+        "0x48"
+      ]
+    },
+    {
+      "id": "tmp117",
+      "name": "tmp117",
+      "measures": [
+        "temperature"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/tmp117/"
+      ],
+      "protocol": [
+        "i2c"
+      ],
+      "i2c_address": [
+        "0x48"
+      ]
+    },
+    {
       "id": "tof10120",
       "name": "tof10120",
       "measures": [
@@ -2708,6 +3771,25 @@
       ],
       "i2c_address": [
         "0x52"
+      ]
+    },
+    {
+      "id": "tsl2561",
+      "name": "tsl2561",
+      "measures": [
+        "light"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/tsl2561/"
+      ],
+      "protocol": [
+        "i2c"
+      ],
+      "i2c_address": [
+        "0x39"
       ]
     },
     {
@@ -2807,6 +3889,25 @@
       ],
       "urls": [
         "https://esphome.io/components/sensor/ultrasonic/"
+      ]
+    },
+    {
+      "id": "veml3235",
+      "name": "veml3235",
+      "measures": [
+        "light"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/veml3235/"
+      ],
+      "protocol": [
+        "i2c"
+      ],
+      "i2c_address": [
+        "0x10"
       ]
     },
     {
@@ -2934,6 +4035,41 @@
       ]
     },
     {
+      "id": "waveshareioch32v003",
+      "name": "waveshare_io_ch32v003",
+      "measures": [
+        "voltage"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/waveshare_io_ch32v003/"
+      ],
+      "protocol": [
+        "i2c"
+      ],
+      "i2c_address": [
+        "0x24"
+      ]
+    },
+    {
+      "id": "wts01",
+      "name": "wts01",
+      "measures": [
+        "temperature"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/wts01/"
+      ],
+      "protocol": [
+        "uart"
+      ]
+    },
+    {
       "id": "xdb401",
       "name": "xdb401",
       "measures": [
@@ -3026,1203 +4162,6 @@
       ]
     },
     {
-      "id": "zyaura",
-      "name": "zyaura",
-      "measures": [
-        "co2",
-        "humidity",
-        "temperature"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/zyaura/"
-      ]
-    },
-    {
-      "id": "ade7880",
-      "name": "ade7880",
-      "measures": [
-        "current",
-        "voltage"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/ade7880/"
-      ],
-      "protocol": [
-        "i2c"
-      ],
-      "i2c_address": [
-        "0x38"
-      ]
-    },
-    {
-      "id": "ade7953",
-      "name": "ade7953",
-      "measures": [
-        "current",
-        "voltage"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/ade7953/"
-      ],
-      "protocol": [
-        "i2c",
-        "spi"
-      ],
-      "i2c_address": [
-        "0x38"
-      ]
-    },
-    {
-      "id": "apds9306",
-      "name": "apds9306",
-      "measures": [
-        "light"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/apds9306/"
-      ],
-      "protocol": [
-        "i2c"
-      ],
-      "i2c_address": [
-        "0x52"
-      ]
-    },
-    {
-      "id": "atm90e26",
-      "name": "atm90e26",
-      "measures": [
-        "current",
-        "voltage"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/atm90e26/"
-      ],
-      "protocol": [
-        "spi"
-      ]
-    },
-    {
-      "id": "atm90e32",
-      "name": "atm90e32",
-      "measures": [
-        "current",
-        "temperature",
-        "voltage"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/atm90e32/"
-      ],
-      "protocol": [
-        "spi"
-      ]
-    },
-    {
-      "id": "bh1750",
-      "name": "bh1750",
-      "measures": [
-        "light"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/bh1750/"
-      ],
-      "protocol": [
-        "i2c"
-      ],
-      "i2c_address": [
-        "0x23"
-      ]
-    },
-    {
-      "id": "bh1900nux",
-      "name": "bh1900nux",
-      "measures": [
-        "temperature"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/bh1900nux/"
-      ],
-      "protocol": [
-        "i2c"
-      ],
-      "i2c_address": [
-        "0x48"
-      ]
-    },
-    {
-      "id": "bl0939",
-      "name": "bl0939",
-      "measures": [
-        "current",
-        "temperature",
-        "voltage"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/bl0939/"
-      ],
-      "protocol": [
-        "uart"
-      ]
-    },
-    {
-      "id": "bl0940",
-      "name": "bl0940",
-      "measures": [
-        "current",
-        "temperature",
-        "voltage"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/bl0940/"
-      ],
-      "protocol": [
-        "uart"
-      ]
-    },
-    {
-      "id": "bl0942",
-      "name": "bl0942",
-      "measures": [
-        "current",
-        "voltage"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/bl0942/"
-      ],
-      "protocol": [
-        "uart"
-      ]
-    },
-    {
-      "id": "bq25820",
-      "name": "bq25820",
-      "measures": [
-        "current",
-        "temperature",
-        "voltage"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://next.esphome.io/components/bq25820/"
-      ],
-      "protocol": [
-        "i2c"
-      ],
-      "i2c_address": [
-        "0x6b"
-      ]
-    },
-    {
-      "id": "bq76972",
-      "name": "bq76972",
-      "measures": [
-        "temperature",
-        "voltage"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://next.esphome.io/components/sensor/bq76972/"
-      ],
-      "protocol": [
-        "i2c"
-      ],
-      "i2c_address": [
-        "0x08"
-      ]
-    },
-    {
-      "id": "cd74hc4067",
-      "name": "cd74hc4067",
-      "measures": [
-        "voltage"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/cd74hc4067/"
-      ]
-    },
-    {
-      "id": "cs5460a",
-      "name": "cs5460a",
-      "measures": [
-        "current",
-        "voltage"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/cs5460a/"
-      ],
-      "protocol": [
-        "spi"
-      ]
-    },
-    {
-      "id": "cse7761",
-      "name": "cse7761",
-      "measures": [
-        "current",
-        "voltage"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/cse7761/"
-      ],
-      "protocol": [
-        "uart"
-      ]
-    },
-    {
-      "id": "cse7766",
-      "name": "cse7766",
-      "measures": [
-        "current",
-        "voltage"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/cse7766/"
-      ],
-      "protocol": [
-        "uart"
-      ]
-    },
-    {
-      "id": "ctclamp",
-      "name": "ct_clamp",
-      "measures": [
-        "current"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/ct_clamp/"
-      ]
-    },
-    {
-      "id": "cw2017",
-      "name": "cw2017",
-      "measures": [
-        "voltage"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://next.esphome.io/components/sensor/cw2017/"
-      ],
-      "protocol": [
-        "i2c"
-      ],
-      "i2c_address": [
-        "0x63"
-      ]
-    },
-    {
-      "id": "d01",
-      "name": "d01",
-      "measures": [
-        "particulate"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/d01/"
-      ],
-      "protocol": [
-        "uart"
-      ]
-    },
-    {
-      "id": "ds1603l",
-      "name": "ds1603l",
-      "measures": [
-        "distance"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/ds1603l/"
-      ],
-      "protocol": [
-        "uart"
-      ]
-    },
-    {
-      "id": "ds18b20",
-      "name": "dallas_temp",
-      "measures": [
-        "temperature"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/dallas_temp/"
-      ],
-      "protocol": [
-        "one_wire"
-      ]
-    },
-    {
-      "id": "ds3231",
-      "name": "ds3231",
-      "measures": [
-        "temperature"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://next.esphome.io/components/sensor/ds3231/"
-      ],
-      "protocol": [
-        "i2c"
-      ],
-      "i2c_address": [
-        "0x68"
-      ]
-    },
-    {
-      "id": "emc2101",
-      "name": "emc2101",
-      "measures": [
-        "temperature"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/emc2101/"
-      ],
-      "protocol": [
-        "i2c"
-      ],
-      "i2c_address": [
-        "0x4c"
-      ]
-    },
-    {
-      "id": "ezopmp",
-      "name": "ezo_pmp",
-      "measures": [
-        "voltage"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/ezo_pmp/"
-      ],
-      "protocol": [
-        "i2c"
-      ]
-    },
-    {
-      "id": "fusb302b",
-      "name": "fusb302b",
-      "measures": [
-        "current",
-        "voltage"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://next.esphome.io/components/fusb302b/"
-      ],
-      "protocol": [
-        "i2c"
-      ],
-      "i2c_address": [
-        "0x22"
-      ]
-    },
-    {
-      "id": "glr01",
-      "name": "gl_r01",
-      "measures": [
-        "distance"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/gl_r01/"
-      ],
-      "protocol": [
-        "i2c"
-      ],
-      "i2c_address": [
-        "0x74"
-      ]
-    },
-    {
-      "id": "gp2y1010au0f",
-      "name": "gp2y1010au0f",
-      "measures": [
-        "gas",
-        "particulate"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/gp2y1010au0f/"
-      ]
-    },
-    {
-      "id": "haierwaterheater",
-      "name": "haier_water_heater",
-      "measures": [
-        "temperature"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://github.com/esphome/esphome/tree/dev/esphome/components/haier_water_heater"
-      ]
-    },
-    {
-      "id": "hlw8012",
-      "name": "hlw8012",
-      "measures": [
-        "current",
-        "voltage"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/hlw8012/"
-      ]
-    },
-    {
-      "id": "hlw8032",
-      "name": "hlw8032",
-      "measures": [
-        "current",
-        "voltage"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/hlw8032/"
-      ],
-      "protocol": [
-        "uart"
-      ]
-    },
-    {
-      "id": "icm20689",
-      "name": "icm20689",
-      "measures": [
-        "temperature"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://next.esphome.io/components/sensor/icm20689/"
-      ],
-      "protocol": [
-        "spi"
-      ]
-    },
-    {
-      "id": "ina219",
-      "name": "ina219",
-      "measures": [
-        "current",
-        "voltage"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/ina219/"
-      ],
-      "protocol": [
-        "i2c"
-      ],
-      "i2c_address": [
-        "0x40"
-      ]
-    },
-    {
-      "id": "ina226",
-      "name": "ina226",
-      "measures": [
-        "current",
-        "voltage"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/ina226/"
-      ],
-      "protocol": [
-        "i2c"
-      ],
-      "i2c_address": [
-        "0x40"
-      ]
-    },
-    {
-      "id": "ina260",
-      "name": "ina260",
-      "measures": [
-        "current",
-        "voltage"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/ina260/"
-      ],
-      "protocol": [
-        "i2c"
-      ],
-      "i2c_address": [
-        "0x40"
-      ]
-    },
-    {
-      "id": "ina3221",
-      "name": "ina3221",
-      "measures": [
-        "current",
-        "voltage"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/ina3221/"
-      ],
-      "protocol": [
-        "i2c"
-      ],
-      "i2c_address": [
-        "0x40"
-      ]
-    },
-    {
-      "id": "lis3dh",
-      "name": "lis3dh",
-      "measures": [
-        "temperature"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://next.esphome.io/components/sensor/lis3dh/"
-      ],
-      "protocol": [
-        "i2c"
-      ]
-    },
-    {
-      "id": "lm75b",
-      "name": "lm75b",
-      "measures": [
-        "temperature"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/lm75b/"
-      ],
-      "protocol": [
-        "i2c"
-      ],
-      "i2c_address": [
-        "0x48"
-      ]
-    },
-    {
-      "id": "lsm6ds",
-      "name": "lsm6ds",
-      "measures": [
-        "temperature"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/lsm6ds/"
-      ],
-      "protocol": [
-        "i2c"
-      ]
-    },
-    {
-      "id": "max17043",
-      "name": "max17043",
-      "measures": [
-        "voltage"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/max17043/"
-      ],
-      "protocol": [
-        "i2c"
-      ],
-      "i2c_address": [
-        "0x36"
-      ]
-    },
-    {
-      "id": "max17048",
-      "name": "max17048",
-      "measures": [
-        "voltage"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://next.esphome.io/components/sensor/max17048/"
-      ],
-      "protocol": [
-        "i2c"
-      ],
-      "i2c_address": [
-        "0x36"
-      ]
-    },
-    {
-      "id": "max31855",
-      "name": "max31855",
-      "measures": [
-        "temperature"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/max31855/"
-      ],
-      "protocol": [
-        "spi"
-      ]
-    },
-    {
-      "id": "max31856",
-      "name": "max31856",
-      "measures": [
-        "temperature"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/max31856/"
-      ],
-      "protocol": [
-        "spi"
-      ]
-    },
-    {
-      "id": "max31865",
-      "name": "max31865",
-      "measures": [
-        "temperature"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/max31865/"
-      ],
-      "protocol": [
-        "spi"
-      ]
-    },
-    {
-      "id": "max31888",
-      "name": "max31888",
-      "measures": [
-        "temperature"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://next.esphome.io/components/sensor/max31888/"
-      ],
-      "protocol": [
-        "one_wire"
-      ]
-    },
-    {
-      "id": "max44009",
-      "name": "max44009",
-      "measures": [
-        "light"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/max44009/"
-      ],
-      "protocol": [
-        "i2c"
-      ],
-      "i2c_address": [
-        "0x4a"
-      ]
-    },
-    {
-      "id": "max6675",
-      "name": "max6675",
-      "measures": [
-        "temperature"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/max6675/"
-      ],
-      "protocol": [
-        "spi"
-      ]
-    },
-    {
-      "id": "mcp9600",
-      "name": "mcp9600",
-      "measures": [
-        "temperature"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/mcp9600/"
-      ],
-      "protocol": [
-        "i2c"
-      ],
-      "i2c_address": [
-        "0x67"
-      ]
-    },
-    {
-      "id": "mcp9808",
-      "name": "mcp9808",
-      "measures": [
-        "temperature"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/mcp9808/"
-      ],
-      "protocol": [
-        "i2c"
-      ],
-      "i2c_address": [
-        "0x18"
-      ]
-    },
-    {
-      "id": "mics5524",
-      "name": "mics_5524",
-      "measures": [
-        "voltage"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://next.esphome.io/components/sensor/mics_5524/"
-      ]
-    },
-    {
-      "id": "mlx90614",
-      "name": "mlx90614",
-      "measures": [
-        "temperature"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/mlx90614/"
-      ],
-      "protocol": [
-        "i2c"
-      ],
-      "i2c_address": [
-        "0x5a"
-      ]
-    },
-    {
-      "id": "opt3001",
-      "name": "opt3001",
-      "measures": [
-        "light"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/opt3001/"
-      ],
-      "protocol": [
-        "i2c"
-      ],
-      "i2c_address": [
-        "0x44"
-      ]
-    },
-    {
-      "id": "pzem6l24",
-      "name": "pzem6l24",
-      "measures": [
-        "current",
-        "voltage"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/pzem6l24/"
-      ],
-      "i2c_address": [
-        "0x01"
-      ]
-    },
-    {
-      "id": "qmi8658",
-      "name": "qmi8658",
-      "measures": [
-        "temperature"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/qmi8658/"
-      ],
-      "protocol": [
-        "i2c"
-      ]
-    },
-    {
-      "id": "sdp3x",
-      "name": "sdp3x",
-      "measures": [
-        "pressure"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/sdp3x/"
-      ],
-      "protocol": [
-        "i2c"
-      ],
-      "i2c_address": [
-        "0x21"
-      ]
-    },
-    {
-      "id": "sts3x",
-      "name": "sts3x",
-      "measures": [
-        "temperature"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/sts3x/"
-      ],
-      "protocol": [
-        "i2c"
-      ],
-      "i2c_address": [
-        "0x4a"
-      ]
-    },
-    {
-      "id": "stts22h",
-      "name": "stts22h",
-      "measures": [
-        "temperature"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/stts22h/"
-      ],
-      "protocol": [
-        "i2c"
-      ],
-      "i2c_address": [
-        "0x3c"
-      ]
-    },
-    {
-      "id": "systabus",
-      "name": "systa_bus",
-      "measures": [
-        "temperature"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/systa_bus/"
-      ],
-      "protocol": [
-        "uart"
-      ]
-    },
-    {
-      "id": "tc74",
-      "name": "tc74",
-      "measures": [
-        "temperature"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/tc74/"
-      ],
-      "protocol": [
-        "i2c"
-      ],
-      "i2c_address": [
-        "0x48"
-      ]
-    },
-    {
-      "id": "tee501",
-      "name": "tee501",
-      "measures": [
-        "temperature"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/tee501/"
-      ],
-      "protocol": [
-        "i2c"
-      ],
-      "i2c_address": [
-        "0x48"
-      ]
-    },
-    {
-      "id": "tmc2209",
-      "name": "tmc2209",
-      "measures": [
-        "current"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://github.com/esphome/esphome/tree/dev/esphome/components/tmc2209"
-      ]
-    },
-    {
-      "id": "tmp102",
-      "name": "tmp102",
-      "measures": [
-        "temperature"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/tmp102/"
-      ],
-      "protocol": [
-        "i2c"
-      ],
-      "i2c_address": [
-        "0x48"
-      ]
-    },
-    {
-      "id": "tmp1075",
-      "name": "tmp1075",
-      "measures": [
-        "temperature"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/tmp1075/"
-      ],
-      "protocol": [
-        "i2c"
-      ],
-      "i2c_address": [
-        "0x48"
-      ]
-    },
-    {
-      "id": "tmp117",
-      "name": "tmp117",
-      "measures": [
-        "temperature"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/tmp117/"
-      ],
-      "protocol": [
-        "i2c"
-      ],
-      "i2c_address": [
-        "0x48"
-      ]
-    },
-    {
-      "id": "tsl2561",
-      "name": "tsl2561",
-      "measures": [
-        "light"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/tsl2561/"
-      ],
-      "protocol": [
-        "i2c"
-      ],
-      "i2c_address": [
-        "0x39"
-      ]
-    },
-    {
-      "id": "veml3235",
-      "name": "veml3235",
-      "measures": [
-        "light"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/veml3235/"
-      ],
-      "protocol": [
-        "i2c"
-      ],
-      "i2c_address": [
-        "0x10"
-      ]
-    },
-    {
-      "id": "waveshareioch32v003",
-      "name": "waveshare_io_ch32v003",
-      "measures": [
-        "voltage"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/waveshare_io_ch32v003/"
-      ],
-      "protocol": [
-        "i2c"
-      ],
-      "i2c_address": [
-        "0x24"
-      ]
-    },
-    {
-      "id": "wts01",
-      "name": "wts01",
-      "measures": [
-        "temperature"
-      ],
-      "platforms": [
-        "esphome"
-      ],
-      "urls": [
-        "https://esphome.io/components/sensor/wts01/"
-      ],
-      "protocol": [
-        "uart"
-      ]
-    },
-    {
       "id": "zioultrasonic",
       "name": "zio_ultrasonic",
       "measures": [
@@ -4236,6 +4175,21 @@
       ],
       "protocol": [
         "i2c"
+      ]
+    },
+    {
+      "id": "zyaura",
+      "name": "zyaura",
+      "measures": [
+        "co2",
+        "humidity",
+        "temperature"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://esphome.io/components/sensor/zyaura/"
       ]
     }
   ]

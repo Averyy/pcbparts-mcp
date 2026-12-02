@@ -3708,20 +3708,27 @@
  },
  "bm42p782n1": {
   "voltage": {
-   "value": "9-16",
+   "value": "4 or 4.2 or 6 or 9-16",
    "evidence": {
     "url": "https://www.bestmodulescorp.com/en/amfile/file/download/file/488/product/1259/",
-    "page_or_section": "Maker supply-voltage specification / electrical characteristics (full passage refreshed)",
-    "quote": "Operating voltage:\n♦ 9V~16V (AC/DC external power supply)"
+    "page_or_section": "Datasheet Rev. 1.10, Functional Description, Power",
+    "quote": "The module power supply can be sourced from the external AC/DC power supply or the battery power supply. - Select the external AC/DC power supply, provided by the AC/DC input, 9V~16V. - Select the battery power supply, provided by the BAT+ and BAT- input. Rechargeable battery specifications: Single 4.2V lithium battery, 4V lead acid battery and 6V lead acid battery.",
+    "also": [
+     {
+      "url": "https://www.bestmodulescorp.com/en/amfile/file/download/file/488/product/1259/",
+      "page_or_section": "Datasheet Rev. 1.10, D.C. Electrical Characteristics, VDD Operating Voltage",
+      "quote": "AC/DC power supply 9 12 16 V; Single 4.2V lithium battery - 4.2 - V; Single 4V lead acid battery - 4 - V; Single 6V lead acid battery - 6 - V"
+     },
+     {
+      "url": "https://www.bestmodulescorp.com/en/bm42p782-n1.html",
+      "page_or_section": "Product features",
+      "quote": "Operating voltage: - 9V~16V (AC/DC external power supply) - 4.2V (single cell 4.2V lithium battery) - 4V (4V lead-acid battery) - 6V (6V lead-acid battery)"
+     }
+    ]
    },
-   "review_date": "2026-11-10",
-   "rule": "confirmed",
-   "reason": "Module input supply; manufacturer manual checked. Not an absolute maximum rating.",
-   "source_run_evidence": {
-    "url": "https://www.bestmodulescorp.com/en/amfile/file/download/file/488/product/1259/",
-    "page_or_section": "Features / electrical characteristics: operating supply",
-    "quote": "- Operating voltage:"
-   }
+   "review_date": "2026-12-02",
+   "rule": "supply_modes",
+   "reason": "Two supply inputs: AC/DC1/AC/DC2 take 9-16 V through a bridge rectifier and buck converter; BAT+/BAT- take a 4 V, 4.2 V or 6 V battery chosen by the battery-type jumper. The 2026-11-10 value 9-16 kept only the AC/DC input. Separate modes, not one 4-16 V range."
   }
  },
  "bm42s3021": {
@@ -9871,19 +9878,6 @@
    "reason": "Bare device main supply; separate I/O supply, where present, must satisfy its own datasheet limits."
   }
  },
- "htu21": {
-  "voltage": {
-   "value": "1.5-3.6",
-   "evidence": {
-    "url": "https://www.farnell.com/datasheets/2207166.pdf",
-    "page_or_section": "Supply specification / electrical characteristics",
-    "quote": "Voltage Supply VDD 1.5 3.0 3.6 V\n\n\nidd"
-   },
-   "review_date": "2026-11-10",
-   "rule": "confirmed",
-   "reason": "HTU21D(F) die supply; breakout input requirements can differ."
-  }
- },
  "htu21d": {
   "voltage": {
    "value": "1.5-3.6",
@@ -10739,6 +10733,16 @@
    },
    "review_date": "2026-11-10",
    "reason": "The scraped description was the Arduino library's text (\"Allows to read pressure and temperature data ...\")."
+  },
+  "lifecycle_status": {
+   "value": "nrnd",
+   "evidence": {
+    "url": "https://product.tdk.com/en/search/sensor/pressure/capacitive-pressure/info?part_no=ICP-10100",
+    "page_or_section": "ICP-10100 detail page, Product Status",
+    "quote": "Product Status | Production (NRND)"
+   },
+   "review_date": "2026-12-02",
+   "reason": "TDK names no replacement on the page."
   }
  },
  "icp10111": {
@@ -12091,6 +12095,16 @@
    "review_date": "2026-11-10",
    "rule": "confirmed",
    "reason": "Separate VDD_IO 1.71 V to VDD+0.1 V."
+  },
+  "lifecycle_status": {
+   "value": "obsolete",
+   "evidence": {
+    "url": "https://www.st.com/en/mems-and-sensors/l3gd20.html",
+    "page_or_section": "Product page title (status)",
+    "quote": "L3GD20 Obsolete Out of Production. Design Win Low power 3-axis gyroscope, I2C/SPI digital output"
+   },
+   "review_date": "2026-12-02",
+   "reason": "ST names no replacement on the page."
   }
  },
  "l58touch": {
@@ -12317,6 +12331,26 @@
    "review_date": "2026-11-10",
    "rule": "corrected",
    "reason": ""
+  },
+  "protocols": {
+   "value": [
+    "gpio"
+   ],
+   "evidence": {
+    "url": "https://www.hlktech.net/index.php?id=1347",
+    "page_or_section": "Introduction tab, Product Schematic Diagram image (res/_cache/auto/21/2118.png)",
+    "quote": "Detected motion human IO output 3.3V high level. Interface type: (hole spacing2.0/ 2.54mm X 3PIN) VCC: 5~12V OUT: high/low level output G: GND, power ground. The other end is a download and debugging port",
+    "also": [
+     {
+      "url": "https://www.hlktech.net/index.php?id=1347",
+      "page_or_section": "Introduction tab, Product functions",
+      "quote": "After the module is turned on and the O port output is high for 1 second, it remains low for 7 seconds before starting normal detection mode"
+     }
+    ]
+   },
+   "review_date": "2026-12-02",
+   "rule": "corrected",
+   "reason": "The page title's \"uart output with MCU\" contradicts the module's own pinout: three pins, motion reported as a level on OUT; the T/R pads are its download and debugging port. LD1040C is the version with TX/RX."
   }
  },
  "ld1040c": {
@@ -12330,6 +12364,20 @@
    "review_date": "2026-11-10",
    "rule": "corrected",
    "reason": "Output level is nominal 3.3 V; this is not module input supply."
+  },
+  "protocols": {
+   "value": [
+    "gpio",
+    "uart"
+   ],
+   "evidence": {
+    "url": "https://www.hlktech.net/index.php?id=1346",
+    "page_or_section": "Introduction tab, Product Schematic Diagram image (res/_cache/auto/21/2120.png)",
+    "quote": "Interface type: (hole spacing 2.54mm X 5PIN) VCC: 5~12V G: GND, power ground TX: serial port sending RX: serial port receiving OUT: high/low level output"
+   },
+   "review_date": "2026-12-02",
+   "rule": "corrected",
+   "reason": "The page text names no interface and the title says only \"IFC output\"; the pinout image shows a serial port besides the OUT level output."
   }
  },
  "ld2401": {
@@ -12449,15 +12497,29 @@
  },
  "ld2410d": {
   "voltage": {
-   "value": "4.5-5.5",
+   "value": "3.0-3.6 or 4.5-5.5",
    "evidence": {
     "url": "https://www.hlktech.net/index.php?id=1376",
-    "page_or_section": "Electrical parameters / default LDO populated",
-    "quote": "| Add LDO power supply voltage | 4.5 | 5 | 5.5 | V | default add |"
+    "page_or_section": "Product Features; Product Specifications",
+    "quote": "3.3V and 5V power supply, supporting a wide voltage range of 3.0V~3.6V and 4.5~5.5V … | Supply Voltage | 3.0 | 3.3 | 3.6 | V | … | Add LDO power supply voltage | 4.5 | 5 | 5.5 | V | default add |"
    },
-   "review_date": "2026-11-10",
+   "review_date": "2026-12-02",
+   "rule": "supply_modes",
+   "reason": "Two supplies, 3.3 V direct or 5 V through the LDO. Which one a module ships with is unclear: the product page says the LDO is added by default, the user manual V1.00 that it isn't, so neither is given as the default."
+  },
+  "protocols": {
+   "value": [
+    "gpio",
+    "uart"
+   ],
+   "evidence": {
+    "url": "https://hubtronics.in/docs/HLK%E2%80%91LD2410D.pdf",
+    "page_or_section": "Hi-Link HLK-LD2410D User Manual V1.00 (2025-5-13), §1 and §3.2 Pin definition (maker manual on a distributor host)",
+    "quote": "HLK-LD2410D supports GPIO and UART interfaces ... 1 OUT Target state output ... 2 UART_Tx Serial port Tx"
+   },
+   "review_date": "2026-12-02",
    "rule": "corrected",
-   "reason": "Default LDO-equipped module accepts 4.5–5.5 V. Alternate no-LDO configuration requires 3.0–3.6 V; these are separate hardware configurations, not one continuous 3.0–5.5 V range."
+   "reason": "The product page names no interface, so the scraper gave only its band's UART; pin 1 is the OUT presence output"
   }
  },
  "ld2410s": {
@@ -12578,6 +12640,26 @@
    "review_date": "2026-11-10",
    "rule": "confirmed",
    "reason": "Nominal module input; maker documentation specifies >200 mA supply capacity."
+  }
+ },
+ "ld2450s": {
+  "voltage": {
+   "value": "5",
+   "evidence": {
+    "url": "https://www.hlktech.net/index.php?id=1640",
+    "page_or_section": "Introduction, Product Features image (res/_cache/auto/33/3353.png)",
+    "quote": "Supply voltage: 5V (Typ.)",
+    "also": [
+     {
+      "url": "https://www.hlktech.net/index.php?id=1640",
+      "page_or_section": "Introduction, Product Schematic Diagram image (res/_cache/auto/33/3356.png)",
+      "quote": "1: 5V, Power Input / 2: R, UART_RX / 3: T, UART_TX / 4: G, Ground"
+     }
+    ]
+   },
+   "review_date": "2026-12-02",
+   "rule": "confirmed",
+   "reason": "Nominal module input on the 4-pin connector; the maker states no range."
   }
  },
  "ld2451": {
@@ -12720,6 +12802,32 @@
    "review_date": "2026-11-10",
    "rule": "corrected",
    "reason": "Maker technical specification independently states VCC min 3.1/typ 3.3/max 3.5 V. Ignore the site's automated DeepSeek forum response claiming 5 V; trust module datasheet/product specification."
+  },
+  "protocols": {
+   "value": [
+    "gpio",
+    "uart"
+   ],
+   "evidence": {
+    "url": "https://d.hlktech.net/download/HLK-LD6002C/1/HLK-LD6002C%20Fall%20detection%20radar%20module%20specification_V1.0.pdf",
+    "page_or_section": "User manual 2023.9, 6.1 Typical application circuit",
+    "quote": "The LD6002C module can directly use the TX2 pin to output detected target information (high level for falling output, low level for unmanned falling), while UART0 outputs detection results according to the specified protocol.",
+    "also": [
+     {
+      "url": "https://d.hlktech.net/download/HLK-LD6002C/1/HLK-LD6002C%20Fall%20detection%20radar%20module%20specification_V1.0.pdf",
+      "page_or_section": "5.2 Pin definition",
+      "quote": "1 3V3 POWER INPUT 3.3V 2 GND GND 3 P19 GPIO19 Boot1 4 TX2 GPIO20 5 AIO1 Analog IO 6 SCL0 GPIO07 7 TX0 Connected to external serial port TX 8 RX0 Connected to external serial port RX"
+     },
+     {
+      "url": "https://www.hlktech.net/index.php?id=1178",
+      "page_or_section": "Introduction tab, Product Features (the ADT6101P radar chip's feature list)",
+      "quote": "Available IOs: --- 1 SPI Channels --- 1 CAN2.0/CAN-FD --- 3 UARTs --- 1 I2Cs"
+     }
+    ]
+   },
+   "review_date": "2026-12-02",
+   "rule": "corrected",
+   "reason": "SPI and I2C came from the product page's copy of the radar chip's feature list, not the module: its 8 pins bring out UART0 and GPIOs, and TX2 goes high on a fall."
   }
  },
  "ld6002h": {
@@ -13928,6 +14036,25 @@
    "review_date": "2026-11-10",
    "rule": "confirmed",
    "reason": "Bare packaged sensor. Separate I/O rail: Vdd_IO Module power supply for I/O 1.71 Vdd+0.1. No other wrong field established."
+  },
+  "lifecycle_status": {
+   "value": "obsolete",
+   "evidence": {
+    "url": "https://www.st.com/en/mems-and-sensors/lsm9ds1.html",
+    "page_or_section": "Product page title (status) and obsolescence banner",
+    "quote": "LSM9DS1 Obsolete Out of Production. … This product is Obsolete. We recommend you that replacement part: LSM6DSO"
+   },
+   "review_date": "2026-12-02"
+  },
+  "successor": {
+   "value": "LSM6DSO",
+   "evidence": {
+    "url": "https://www.st.com/en/mems-and-sensors/lsm9ds1.html",
+    "page_or_section": "Product page title (status) and obsolescence banner",
+    "quote": "LSM9DS1 Obsolete Out of Production. … This product is Obsolete. We recommend you that replacement part: LSM6DSO"
+   },
+   "review_date": "2026-12-02",
+   "reason": "ST's named replacement; the LSM6DSO has no magnetometer."
   }
  },
  "lsm9ds1tr": {
@@ -14653,6 +14780,25 @@
    "review_date": "2026-11-10",
    "rule": "confirmed",
    "reason": "Separate LED supply required; see device-specific VLED range, not the core VDD value. Integrated optical package is treated as the bare component, not a regulated breakout."
+  },
+  "lifecycle_status": {
+   "value": "obsolete",
+   "evidence": {
+    "url": "https://www.analog.com/en/products/max30105.html",
+    "page_or_section": "Product status and overview",
+    "quote": "MAX30105 … Obsolete … Not recommended for future designs. Please refer to MAX30101."
+   },
+   "review_date": "2026-12-02"
+  },
+  "successor": {
+   "value": "MAX30101",
+   "evidence": {
+    "url": "https://www.analog.com/en/products/max30105.html",
+    "page_or_section": "Product status and overview",
+    "quote": "MAX30105 … Obsolete … Not recommended for future designs. Please refer to MAX30101."
+   },
+   "review_date": "2026-12-02",
+   "reason": "Analog Devices' named replacement, a pulse-oximetry and heart-rate module, not a smoke sensor."
   }
  },
  "max3010x": {
@@ -20090,6 +20236,31 @@
    "review_date": "2026-11-10",
    "rule": "corrected",
    "reason": "Bare Honeywell MPR sensor family; not Adafruit breakout input."
+  },
+  "type": {
+   "value": "mems",
+   "evidence": {
+    "url": "https://prod-edam.honeywell.com/content/dam/honeywell-edam/sps/siot/es-mx/products/sensors/pressure-sensors/board-mount-pressure-sensors/micropressure-mpr-series/documents/sps-siot-mpr-series-datasheet-32332628-ciid-172626.pdf",
+    "page_or_section": "Datasheet p. 1, Description",
+    "quote": "The MPR Series is a very small\npiezoresistive silicon pressure sensor\noffering a digital output for reading\npressure over the specified full scale\npressure span and temperature range.\n"
+   },
+   "review_date": "2026-12-02",
+   "rule": "catalog_consistency",
+   "reason": "Honeywell identifies a piezoresistive silicon pressure sensor; ms5607, ms5611 and ms5637 use mems for this technology."
+  },
+  "protocols": {
+   "value": [
+    "i2c",
+    "spi"
+   ],
+   "evidence": {
+    "url": "https://prod-edam.honeywell.com/content/dam/honeywell-edam/sps/siot/es-mx/products/sensors/pressure-sensors/board-mount-pressure-sensors/micropressure-mpr-series/documents/sps-siot-mpr-series-datasheet-32332628-ciid-172626.pdf",
+    "page_or_section": "Datasheet p. 1, Features",
+    "quote": "24-bit digital I [2] C or SPI-compatible\noutput"
+   },
+   "review_date": "2026-12-02",
+   "rule": "maker_statement",
+   "reason": "The bare Honeywell MPR/MPRLS family offers I2C and SPI output variants (record merged from i2cmprls, the I2C_MPRLS library's title)."
   }
  },
  "mpu6000": {
@@ -25790,15 +25961,26 @@
    "review_date": "2026-11-10"
   },
   "voltage": {
-   "value": "3.3",
+   "value": "2.7-5.5",
    "evidence": {
-    "url": "https://docs.sparkfun.com/SparkFun_CO2_Sensor-STC31/hardware_overview/",
-    "page_or_section": "Power",
-    "quote": "The two sensors on the board are powered with 3.3V"
+    "url": "https://sensirion.com/media/documents/7B1D0EA7/61652CD0/Sensirion_Thermal_Conductivity_Datasheet_STC31_D1_1.pdf",
+    "page_or_section": "p.3, 2.1 Electrical Specifications",
+    "quote": "Supply Voltage VDD 2.7 3.3 5.5 V Sensor is calibrated at 3.3V"
    },
-   "review_date": "2026-11-10",
+   "review_date": "2026-12-02",
    "rule": "corrected",
-   "reason": "Provenance identifies the SparkFun Qwiic breakout. Board input is 3.3V and must not exceed 3.6V because of its onboard SHTC3. Bare STC31 VDD is 2.7–5.5V. Catalog 1.08V minimum applies to neither."
+   "reason": "The record is the bare Sensirion STC31 (Zephyr sensirion,stc31 binding); 3.3 V was the SparkFun Qwiic board's supply, limited to 3.6 V by its SHTC3. Absolute maximum VDD 5.5 V (p.3, 2.5).",
+   "previous_review": {
+    "value": "3.3",
+    "evidence": {
+     "url": "https://docs.sparkfun.com/SparkFun_CO2_Sensor-STC31/hardware_overview/",
+     "page_or_section": "Power",
+     "quote": "The two sensors on the board are powered with 3.3V"
+    },
+    "review_date": "2026-11-10",
+    "rule": "corrected",
+    "reason": "Provenance identifies the SparkFun Qwiic breakout. Board input is 3.3V and must not exceed 3.6V because of its onboard SHTC3. Bare STC31 VDD is 2.7–5.5V. Catalog 1.08V minimum applies to neither."
+   }
   }
  },
  "stcc4": {
@@ -26559,6 +26741,38 @@
    "review_date": "2026-11-10",
    "rule": "corrected",
    "reason": "UART/I2C version lacks overvoltage and reverse-polarity protection. Catalog 12V maximum is unsafe. The distinct TF02-Pro-W-485 version accepts 7–30V and needs its own record."
+  },
+  "protocols": {
+   "value": [
+    "i2c",
+    "uart"
+   ],
+   "evidence": {
+    "url": "https://ai.benewake.com/en/resources/technical-documents/tf02-pro-w-user-manual/",
+    "page_or_section": "§7 Q&A, Q5",
+    "quote": "TF02-Pro-W currently does not support interfaces other than UART and IIC. For RS-485 communication interface and Modbus protocol, refer to TF02-Pro-W-485.",
+    "also": [
+     {
+      "url": "https://ai.benewake.com/en/resources/technical-documents/tf02-pro-w-user-manual/",
+      "page_or_section": "§2.1 Table2-1",
+      "quote": "White | RXD/SDA | Receiving/Data; Green | TXD/SCL | Transmitting/Clock"
+     }
+    ]
+   },
+   "review_date": "2026-12-02",
+   "rule": "corrected",
+   "reason": "The product menu's Interface row (UART, RS-485, I²C) also covers TF02-Pro-W-485; only that variant has RS-485."
+  },
+  "description": {
+   "value": "Benewake TF02-Pro-W self-cleaning industrial LiDAR for bulk material level detection: 25 m range, UART and I²C. The RS-485/Modbus version is the TF02-Pro-W-485.",
+   "evidence": {
+    "url": "https://ai.benewake.com/en/resources/technical-documents/tf02-pro-w-user-manual/",
+    "page_or_section": "§7 Q&A, Q5",
+    "quote": "TF02-Pro-W currently does not support interfaces other than UART and IIC. For RS-485 communication interface and Modbus protocol, refer to TF02-Pro-W-485."
+   },
+   "review_date": "2026-12-02",
+   "rule": "corrected",
+   "reason": "The maker's page description (\"Modbus/RS-485 ready\") covers both versions; RS-485 is only on the TF02-Pro-W-485, its own record."
   }
  },
  "tf03": {
@@ -28355,6 +28569,19 @@
    "review_date": "2026-11-10",
    "rule": "confirmed",
    "reason": "Separate IR anode supply 2.5-5 V."
+  },
+  "measures": {
+   "value": [
+    "light",
+    "proximity"
+   ],
+   "evidence": {
+    "url": "https://www.vishay.com/docs/83476/vcnl4020.pdf",
+    "page_or_section": "Rev. 1.6, p.1 Description",
+    "quote": "The VCNL4020 is a fully integrated proximity and ambient light sensor."
+   },
+   "review_date": "2026-12-02",
+   "reason": "Sources write \"light and proximity sensor\", which the keyword matcher reads as proximity only."
   }
  },
  "vcnl4030x01": {
@@ -28555,6 +28782,17 @@
    "review_date": "2026-11-10",
    "rule": "confirmed",
    "reason": "Vishay datasheet mirrored by Farnell; discontinued device."
+  },
+  "lifecycle_status": {
+   "value": "obsolete",
+   "evidence": {
+    "url": "https://www.mouser.com/PCN/Vishay_PTN_OSI_01093_2019_Rev_0.pdf",
+    "page_or_section": "Vishay Product Termination Notification PTN OSI-01093-2019, title, as the search engine indexes the PDF (not opened: the project doesn't fetch from distributor sites)",
+    "quote": "TITLE: Product discontinuation VEML6070 and VEML6070-SB … Product End of Life … Product Obsolescence"
+   },
+   "review_date": "2026-12-02",
+   "rule": "maker_statement",
+   "reason": "Vishay's own termination notice, hosted only by a distributor (vishay.com no longer has a page for the part). The quoted words are the search engine's index of the PDF; the same 2019 notice series and wording as VEML6075's PTN OSI-1059-2019, which was read in full."
   }
  },
  "veml6075": {
@@ -28568,6 +28806,17 @@
    "review_date": "2026-11-10",
    "rule": "confirmed",
    "reason": "Vishay datasheet mirrored on muman.ch; discontinued device."
+  },
+  "lifecycle_status": {
+   "value": "obsolete",
+   "evidence": {
+    "url": "https://www.allelcoelec.com/datasheets.29/VEML6075.pdf",
+    "page_or_section": "Vishay Product Termination Notification PTN OSI-1059-2019 Rev. 0 (21-FEB-2019), p.1",
+    "quote": "TITLE: Product discontinuation VEML6075 and VEML6075-SB DESCRIPTION OF CHANGE: Product End of Life CLASSIFICATION OF CHANGE: Product Obsolescence … Last Time Buy Date: 31-MAY-2019 Last Time Shipment Date: 31-DEC-2019"
+   },
+   "review_date": "2026-12-02",
+   "rule": "maker_statement",
+   "reason": "Vishay's own termination notice, on a datasheet host: vishay.com no longer has a page for the part. It names no replacement."
   }
  },
  "veml7700": {
@@ -28690,6 +28939,16 @@
    "review_date": "2026-11-10",
    "rule": "confirmed",
    "reason": "AVDD and AVDD_VCSEL both 2.6-3.0 V; follow power sequencing."
+  },
+  "description": {
+   "value": "STMicroelectronics VL6180X time-of-flight proximity and ambient light sensor (ALS) module with I2C interface",
+   "evidence": {
+    "url": "https://www.st.com/resource/en/datasheet/vl6180x.pdf",
+    "page_or_section": "DocID026171 Rev 7, p.1",
+    "quote": "VL6180X Proximity and ambient light sensing (ALS) module ... Host control and result reading is performed using an I2C interface."
+   },
+   "review_date": "2026-12-02",
+   "reason": "Replaces CircuitPython's 'VL6180x 5 - 100 mm'. The VL6180 (DocID024986, proximity only, no ALS) stays a separate record"
   }
  },
  "vncl4020c": {
@@ -31736,16 +31995,29 @@
    "reason": "Vendor metadata specifies the physical module I2C interface."
   },
   "voltage": {
-   "value": null,
+   "value": "5",
    "evidence": {
-    "url": "https://raw.githubusercontent.com/emakefun-arduino-library/aq01/master/README.md",
-    "page_or_section": "Specifications",
-    "quote": "# Arduino library for the AQ01 air quality sensor",
-    "also": []
+    "url": "https://github.com/emakefun/emakefun-docsify/blob/main/docs/zh-cn/ph2.0_sensors/sensors/aq01/aq01.md",
+    "page_or_section": "模块参数 (Module parameters)",
+    "quote": "供电电压：5V"
    },
-   "review_date": "2026-11-10",
-   "rule": "no_source",
-   "reason": "No maker or vendor source found establishing supply or a unique hardware identity. Searched the emakefun AQ01 library, Google AQ01 air-quality sensor datasheet and exact AQ01/emakefun voltage searches; the vendor README supplies only a name, without electrical documentation."
+   "review_date": "2026-12-02",
+   "rule": "maker_statement",
+   "reason": "The maker's module page gives a 5 V supply (the nulllab library README wires VCC to 5V); replaces the earlier no_source null."
+  },
+  "measures": {
+   "value": [
+    "eco2",
+    "gas",
+    "voc"
+   ],
+   "evidence": {
+    "url": "https://github.com/emakefun/emakefun-docsify/blob/main/docs/zh-cn/ph2.0_sensors/sensors/aq01/aq01.md",
+    "page_or_section": "概述 (Overview)",
+    "quote": "AQ01空气质量传感器是一款用于测量总有机挥发物（TVOC（包含氨气、氢气、酒精、一氧化碳、二氧化碳、甲烷、甲醛等有机挥发气体……）），并同步输出 总有机挥发物（TVOC）、二氧化碳（CO₂）、甲醛（HCHO） 三种浓度数据的三合一空气质量传感器模块。 特别说明：二氧化碳（CO₂）和甲醛（HCHO）浓度数据是模块经过软件换算的模拟数值。"
+   },
+   "review_date": "2026-12-02",
+   "reason": "The maker (emakefun/nulllab) measures TVOC; its CO2 and HCHO outputs are values converted in software (\"simulated values\"), so eco2 and voc, not co2 or formaldehyde, as for sm300d2."
   }
  },
  "devlabgt365xx": {
@@ -32827,6 +33099,17 @@
    "review_date": "2026-11-10",
    "rule": "confirmed",
    "reason": "Maker module/transmitter input supply. 8-30 V explicitly applies to 4-20 mA/RS485 configurations; IIC supply is not specified."
+  },
+  "description": {
+   "value": "WPCK16 Diffused Silicon Pressure Transmitter. Range: -100kPa～100MPa; 4-20 mA, I2C or RS485 output",
+   "evidence": {
+    "url": "https://www.winsen-sensor.com/product/wpck16.html",
+    "page_or_section": "Summary table",
+    "quote": "Detection range: | 8-30V for 4-20mA and RS485 outputs … Output signal: | 4-20mA（Default）/ IIC / RS485 … Pressure Range: | -100kPa～100MPa"
+   },
+   "review_date": "2026-12-02",
+   "rule": "corrected",
+   "reason": "Winsen's summary puts the supply (8-30 V) in its Detection range row, which the scraped description used as the range."
   }
  },
  "wpck63": {
@@ -33933,45 +34216,6 @@
    "reason": "Main operating supply from the maker or module vendor. VDDIO is separately 1.2-3.6 V."
   }
  },
- "i2cmprls": {
-  "type": {
-   "value": "mems",
-   "evidence": {
-    "url": "https://prod-edam.honeywell.com/content/dam/honeywell-edam/sps/siot/es-mx/products/sensors/pressure-sensors/board-mount-pressure-sensors/micropressure-mpr-series/documents/sps-siot-mpr-series-datasheet-32332628-ciid-172626.pdf",
-    "page_or_section": "Datasheet p. 1, Description",
-    "quote": "The MPR Series is a very small\npiezoresistive silicon pressure sensor\noffering a digital output for reading\npressure over the specified full scale\npressure span and temperature range.\n"
-   },
-   "review_date": "2026-11-10",
-   "rule": "catalog_consistency",
-   "reason": "Honeywell identifies a piezoresistive silicon pressure sensor; siblings mprls, ms5607, ms5611 and ms5637 use mems for this technology."
-  },
-  "protocols": {
-   "value": [
-    "i2c",
-    "spi"
-   ],
-   "evidence": {
-    "url": "https://prod-edam.honeywell.com/content/dam/honeywell-edam/sps/siot/es-mx/products/sensors/pressure-sensors/board-mount-pressure-sensors/micropressure-mpr-series/documents/sps-siot-mpr-series-datasheet-32332628-ciid-172626.pdf",
-    "page_or_section": "Datasheet p. 1, Features",
-    "quote": "24-bit digital I [2] C or SPI-compatible\noutput"
-   },
-   "review_date": "2026-11-10",
-   "rule": "maker_statement",
-   "reason": "The bare Honeywell MPR/MPRLS family offers I2C and SPI output variants; the integration library name does not limit the hardware family to its I2C implementation."
-  },
-  "voltage": {
-   "value": "1.8-3.6",
-   "evidence": {
-    "url": "https://prod-edam.honeywell.com/content/dam/honeywell-edam/sps/siot/es-mx/products/sensors/pressure-sensors/board-mount-pressure-sensors/micropressure-mpr-series/documents/sps-siot-mpr-series-datasheet-32332628-ciid-172626.pdf",
-    "page_or_section": "Operating supply / recommended electrical characteristics",
-    "quote": "**Supply voltage (Vsupply):** **[1]** 1.8 3.3 3.6 Vdc",
-    "also": []
-   },
-   "review_date": "2026-11-10",
-   "rule": "confirmed",
-   "reason": "Honeywell MPRLS IC family main supply; this is not the input voltage of a third-party regulated breakout."
-  }
- },
  "icm56686": {
   "type": {
    "value": "mems",
@@ -34123,6 +34367,30 @@
    "review_date": "2026-11-10",
    "rule": "no_source",
    "reason": "No maker or vendor source found establishing a common operating supply for every model in this merged ERDI library record. Source library covers 22 modules across LR, LRF-A1, SPD1200N, LRF-H and LRF-VB series and explicitly requires model-specific power verification. Maker/distributor exact-series searches did not provide a sourced range for each member; no one-model voltage is applied to the entire record."
+  },
+  "description": {
+   "value": "ERDI SPD1200 905 nm laser rangefinder modules (SPD1200N, SPD1200S2G) with a UART interface",
+   "evidence": {
+    "url": "https://github.com/ErdiTech/ErdiLRF",
+    "page_or_section": "README (ERDI TECH LTD's own repository)",
+    "quote": "Arduino and ESP32 library for 24 ERDI 905 nm laser rangefinder modules over UART (LR1000E-LR2000E, LRF1200A1, LRF3000A1, SPD1200N, SPD1200S2G, LRF50H-LRF1500H, LRF10VB, LRF22VB, LRF50VB)."
+   },
+   "review_date": "2026-12-02",
+   "rule": "corrected",
+   "reason": "The library's 0.2 text no longer names SPD1200 (\"Driver for ERDI 905 nm laser rangefinder modules over UART\")."
+  },
+  "protocols": {
+   "value": [
+    "uart"
+   ],
+   "evidence": {
+    "url": "https://github.com/ErdiTech/ErdiLRF",
+    "page_or_section": "README (ERDI TECH LTD's own repository)",
+    "quote": "Arduino and ESP32 library for 24 ERDI 905 nm laser rangefinder modules over UART (LR1000E-LR2000E, LRF1200A1, LRF3000A1, SPD1200N, SPD1200S2G, LRF50H-LRF1500H, LRF10VB, LRF22VB, LRF50VB)."
+   },
+   "review_date": "2026-12-02",
+   "rule": "maker_statement",
+   "reason": "The maker's driver talks to the modules over UART."
   }
  },
  "xgzp68xxd": {
@@ -36102,6 +36370,21 @@
    "review_date": "2026-11-10",
    "rule": "confirmed",
    "reason": "Hi-Link module input from maker datasheet reproduced at Manuals+. Module I/O is separately 3.3 V; testboard USB input is not used as the module range."
+  },
+  "protocols": {
+   "value": [
+    "can",
+    "gpio",
+    "uart"
+   ],
+   "evidence": {
+    "url": "https://www.hlktech.net/index.php?id=1524",
+    "page_or_section": "Introduction tab, Product Schematic Diagram image (res/_cache/auto/25/2540.png)",
+    "quote": "1: VCC, 5V-12V power supply input 2: GND, power ground 3:TXC, UART TX pin 4:RXC, UART RX pin 5: IO1, GPIO1 6:IO2,GPIO2 7: CANH, CAN interface 8: CANL, CAN interface"
+   },
+   "review_date": "2026-12-02",
+   "rule": "corrected",
+   "reason": "The product tab is images only, so the scraper reads no interface and its 24 GHz band rule gives only UART."
   }
  },
  "zrt512": {
@@ -36281,6 +36564,500 @@
    "review_date": "2026-11-10",
    "rule": "confirmed",
    "reason": "Best Modules BM22S3021-1 methane detector module (semiconductor sensor with UART); the module input is a nominal 5 V. The maker states no tolerance."
+  }
+ },
+ "883m": {
+  "name": {
+   "value": "883M",
+   "evidence": {
+    "url": "https://wilcoxon.com/883m/",
+    "page_or_section": "Product title",
+    "quote": "Digital triaxial accelerometer and temperature sensor Model 883M"
+   },
+   "review_date": "2026-12-02",
+   "reason": "The Arduino library Wilcoxon883MRTU is a Modbus RTU client for this sensor; RTU names the protocol, not a model."
+  },
+  "manufacturer": {
+   "value": "Wilcoxon",
+   "evidence": {
+    "url": "https://wilcoxon.com/wp-content/uploads/2025/08/883M-spec-99473A4.pdf",
+    "page_or_section": "Footer, pages 1-2",
+    "quote": "Wilcoxon Sensing Technologies 8435 Progress Drive Frederick, MD 21701 An Amphenol Company"
+   },
+   "review_date": "2026-12-02"
+  },
+  "description": {
+   "value": "Wilcoxon 883M triaxial MEMS accelerometer and temperature sensor with RS485 Modbus RTU output of vibration spectrum, waveforms and metrics",
+   "evidence": {
+    "url": "https://wilcoxon.com/883m/",
+    "page_or_section": "Product summary and features",
+    "quote": "Triaxial accelerometer and temperature sensor; acceleration range ±16 g, peak; Modbus digital output of vibration spectrum, time waveforms, 15 calculated vibration metrics, and temperature"
+   },
+   "review_date": "2026-12-02"
+  },
+  "measures": {
+   "value": [
+    "acceleration",
+    "temperature",
+    "vibration"
+   ],
+   "evidence": {
+    "url": "https://wilcoxon.com/883m/",
+    "page_or_section": "Features",
+    "quote": "Synchronous measurement of machine vibrations in three axes and temperature; Detection of overall of vibration acceleration, velocity, and displacement"
+   },
+   "review_date": "2026-12-02"
+  },
+  "voltage": {
+   "value": "6-24",
+   "evidence": {
+    "url": "https://wilcoxon.com/wp-content/uploads/2025/08/883M-spec-99473A4.pdf",
+    "page_or_section": "p.2, Electrical",
+    "quote": "Power 6 - 24 VDC"
+   },
+   "review_date": "2026-12-02",
+   "rule": "confirmed",
+   "reason": "Sensor supply on M8 pin 1; RS485 signal on pins 3/4."
+  }
+ },
+ "stpm32": {
+  "description": {
+   "value": "STMicroelectronics STPM32 electrical power and energy measurement IC with one voltage and one current channel, SPI and UART interfaces",
+   "evidence": {
+    "url": "https://www.st.com/resource/en/datasheet/stpm32.pdf",
+    "page_or_section": "DS10272 Rev 14, p.1 Features/Description; p.5-6 Table 1",
+    "quote": "UART and SPI serial interface with programmable CRC polynomial verification … The STPM3x provides instantaneous voltage and current waveforms and calculates RMS values of voltage and currents, active, reactive and apparent power and energies. Table 1: STPM32 has VIP1, VIN1, IIP1, IIN1 and no VIP2, VIN2, IIP2, IIN2 pins."
+   },
+   "review_date": "2026-12-02"
+  },
+  "measures": {
+   "value": [
+    "current",
+    "voltage"
+   ],
+   "evidence": {
+    "url": "https://www.st.com/resource/en/datasheet/stpm32.pdf",
+    "page_or_section": "DS10272 Rev 14, p.1 Features",
+    "quote": "RMS and instantaneous voltage and current"
+   },
+   "review_date": "2026-12-02"
+  },
+  "voltage": {
+   "value": "3.0-3.6",
+   "evidence": {
+    "url": "https://www.st.com/resource/en/datasheet/stpm32.pdf",
+    "page_or_section": "DS10272 Rev 14, p.6 Table 1 (VCC pin 17 on STPM32)",
+    "quote": "VCC Voltage supply From 3.0 V to 3.6 V",
+    "also": [
+     {
+      "url": "https://www.st.com/resource/en/datasheet/stpm32.pdf",
+      "page_or_section": "p.1 Features",
+      "quote": "Vcc supply range 3.3 V ± 10%"
+     },
+     {
+      "url": "https://www.st.com/resource/en/datasheet/stpm32.pdf",
+      "page_or_section": "p.8 Table 4",
+      "quote": "VCC Operating supply voltage - 2.95 3.3 3.65 V"
+     }
+    ]
+   },
+   "review_date": "2026-12-02",
+   "rule": "confirmed",
+   "reason": "Same family supply as the STPM34 entry: the pin table's 3.0-3.6 V. Internal VDDA 3 V and VDDD 1.2 V are regulator outputs."
+  }
+ },
+ "agh3485": {
+  "voltage": {
+   "value": "12-32",
+   "evidence": {
+    "url": "https://robu-prod-media.s3.ap-south-1.amazonaws.com/products/attachments/TGwjwLg9ROGoz9cD86gwOiLvElpKZAD2AfkvtC8i.pdf",
+    "page_or_section": "ASAIR AGH Series Digital Temperature and Humidity Transmitter (RS485 Output) Datasheet, Work environment",
+    "quote": "Work voltage: DC12V～32V",
+    "also": [
+     {
+      "url": "https://robu-prod-media.s3.ap-south-1.amazonaws.com/products/attachments/TGwjwLg9ROGoz9cD86gwOiLvElpKZAD2AfkvtC8i.pdf",
+      "page_or_section": "Model table",
+      "quote": "AGH3485 Pipeline D16*200"
+     },
+     {
+      "url": "https://robu-prod-media.s3.ap-south-1.amazonaws.com/products/attachments/TGwjwLg9ROGoz9cD86gwOiLvElpKZAD2AfkvtC8i.pdf",
+      "page_or_section": "Electrical installation",
+      "quote": "Red: Power supply (+ DC 12V-32V)"
+     }
+    ]
+   },
+   "review_date": "2026-12-02",
+   "rule": "confirmed",
+   "reason": "Transmitter input supply; the AGH series datasheet (distributor-hosted copy) covers AGH1485, AGH3485 and AGH4485."
+  }
+ },
+ "sgx6410": {
+  "description": {
+   "value": "SGX Sensortech SGX6410 MEMS metal oxide gas sensor module with calibrated TVOC, IAQ and estimated eCO2 output over I2C or UART",
+   "evidence": {
+    "url": "https://www.sgxsensortech.com/sensor/sgx6410",
+    "page_or_section": "Product description and features",
+    "quote": "The sensor module consists of a MEMS gas sensing element, CMOS signal conditioning IC, and microcontroller. … a metal oxide (MOx) chemiresistor … Absolute measurement of total organic compounds(TVOC) concentrations and indoor air quality (IAQ) … Estimated carbon dioxide level (eCO2) … Supports I2C and UART"
+   },
+   "review_date": "2026-12-02"
+  },
+  "measures": {
+   "value": [
+    "eco2",
+    "gas",
+    "voc"
+   ],
+   "evidence": {
+    "url": "https://www.sgxsensortech.com/sensor/sgx6410",
+    "page_or_section": "Features",
+    "quote": "Absolute measurement of total organic compounds(TVOC) concentrations and indoor air quality (IAQ) … Estimated carbon dioxide level (eCO2)"
+   },
+   "review_date": "2026-12-02",
+   "reason": "eCO2 is estimated from the MOx response, so eco2, not co2."
+  },
+  "voltage": {
+   "value": "1.8-3.6",
+   "evidence": {
+    "url": "https://www.sgxsensortech.com/sensor/sgx6410",
+    "page_or_section": "Features",
+    "quote": "Supply voltage: 1.8V to 3.6V"
+   },
+   "review_date": "2026-12-02",
+   "rule": "confirmed",
+   "reason": "Bare SGX6410 module supply; DFRobot's boards may have their own regulator."
+  }
+ },
+ "aht30": {
+  "voltage": {
+   "value": "2.2-5.5",
+   "evidence": {
+    "url": "https://asairsensors.com/product/aht30-integrated-temperature-and-humidity-sensor/",
+    "page_or_section": "Additional information",
+    "quote": "Supply voltage | DC : 2.2 – 5.5V"
+   },
+   "review_date": "2026-12-02",
+   "rule": "confirmed",
+   "reason": "ASAIR (Aosong) maker page; aosong.com's AHT30 datasheet did not load in this review."
+  }
+ },
+ "adt7604": {
+  "type": {
+   "value": "rtd",
+   "evidence": {
+    "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/adt7604.pdf",
+    "page_or_section": "Rev. 0, p.1, Features",
+    "quote": "Directly Digitizes: Copper Trace Temperature Sensors, Liquid Leakage Sensing, 2-, 3-, or 4-Wire RTDs, Thermistors"
+   },
+   "review_date": "2026-12-02",
+   "rule": "corrected",
+   "reason": "Zephyr's adi,adt7604 binding copied the LTC2984's text (thermocouples, diodes), which set thermocouple; the ADT7604's sensor-type table has RTDs, NI-120, copper trace, thermistors and leak sensing only"
+  },
+  "voltage": {
+   "value": "2.85-5.25",
+   "evidence": {
+    "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/adt7604.pdf",
+    "page_or_section": "Rev. 0, p.1, Features",
+    "quote": "Single 2.85V to 5.25V Supply"
+   },
+   "review_date": "2026-12-02",
+   "rule": "corrected",
+   "reason": "No supply was scraped"
+  },
+  "protocols": {
+   "value": [
+    "spi"
+   ],
+   "evidence": {
+    "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/adt7604.pdf",
+    "page_or_section": "Rev. 0, pin functions and SPI interface",
+    "quote": "SPI Instruction Byte"
+   },
+   "review_date": "2026-12-02",
+   "rule": "corrected",
+   "reason": "SPI only (CS, SCK, SDI, SDO)"
+  },
+  "description": {
+   "value": "Analog Devices ADT7604 20-channel temperature measurement and leak sensing system that digitizes 2-, 3- or 4-wire RTDs, thermistors, copper trace sensors and resistive leak sensors over SPI",
+   "evidence": {
+    "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/adt7604.pdf",
+    "page_or_section": "Rev. 0, p.1, Features",
+    "quote": "Directly Digitizes: Copper Trace Temperature Sensors, Liquid Leakage Sensing, 2-, 3-, or 4-Wire RTDs, Thermistors"
+   },
+   "review_date": "2026-12-02",
+   "rule": "corrected",
+   "reason": "The scraped description repeated the binding's false thermocouple claim"
+  }
+ },
+ "ictx53xx": {
+  "type": {
+   "value": "magnetoresistive",
+   "evidence": {
+    "url": "https://d17t6iyxenbwp1.cloudfront.net/s3fs-public/2026-08/ds-000548-ict-15312-ict-15318-datasheet-v1.1.pdf",
+    "page_or_section": "DS-000548 rev 1.1, p.1, General description",
+    "quote": "3-axis electronic magnetometer ICs with TMR sensor technology"
+   },
+   "review_date": "2026-12-02",
+   "rule": "corrected",
+   "reason": "Tunnel magnetoresistance, typed magnetoresistive like the BMM350; no type was scraped"
+  },
+  "voltage": {
+   "value": "1.62-1.98",
+   "evidence": {
+    "url": "https://d17t6iyxenbwp1.cloudfront.net/s3fs-public/2026-08/ds-000548-ict-15312-ict-15318-datasheet-v1.1.pdf",
+    "page_or_section": "DS-000548 rev 1.1, electrical characteristics",
+    "quote": "VDD 1.8V +/- 10%"
+   },
+   "review_date": "2026-12-02",
+   "rule": "corrected",
+   "reason": "No supply was scraped"
+  },
+  "protocols": {
+   "value": [
+    "i2c",
+    "i3c"
+   ],
+   "evidence": {
+    "url": "https://d17t6iyxenbwp1.cloudfront.net/s3fs-public/2026-08/ds-000548-ict-15312-ict-15318-datasheet-v1.1.pdf",
+    "page_or_section": "DS-000548 rev 1.1, p.1",
+    "quote": "ICT-15312 supports 1.2V VDDIO and has I2C host interface. ICT-15318 supports 1.8V VDDIO and has I2C or I3C host interface options."
+   },
+   "review_date": "2026-12-02",
+   "rule": "corrected",
+   "reason": "I3C on the ICT-15318 only; no SPI (4-pin WLCSP: VSS, SCL, VDD, SDA)"
+  }
+ },
+ "ltc2984": {
+  "voltage": {
+   "value": "2.85-5.25",
+   "evidence": {
+    "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/2984fb.pdf",
+    "page_or_section": "Rev. C, p.1 Features; p.4 Complete system electrical characteristics",
+    "quote": "Single 2.85V to 5.25V Supply"
+   },
+   "review_date": "2026-12-02",
+   "rule": "corrected",
+   "reason": "No supply was scraped"
+  }
+ },
+ "adxl373": {
+  "voltage": {
+   "value": "1.6-3.5",
+   "evidence": {
+    "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/adxl373.pdf",
+    "page_or_section": "Rev. B, p.1 Features",
+    "quote": "Wide operating voltage range: 1.6 V to 3.5 V"
+   },
+   "review_date": "2026-12-02",
+   "rule": "corrected",
+   "reason": "No supply was scraped"
+  },
+  "type": {
+   "value": "mems",
+   "evidence": {
+    "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/adxl373.pdf",
+    "page_or_section": "Rev. B, p.1 title",
+    "quote": "Micropower, 3-Axis, ±400 g, Digital Output, MEMS Accelerometer"
+   },
+   "review_date": "2026-12-02",
+   "rule": "corrected",
+   "reason": "No type was scraped; typed like the ADXL372"
+  }
+ },
+ "tsl2522": {
+  "voltage": {
+   "value": "1.7-1.98",
+   "evidence": {
+    "url": "https://look.ams-osram.com/m/297a255d37b15c/original/TSL2522-Highly-sensitive-ambient-light-sensor-with-light-flicker-detection.pdf",
+    "page_or_section": "DS001058 v6-00, Table 5 Recommended operating conditions",
+    "quote": "VDD Supply voltage 1.7 1.8 1.98 V"
+   },
+   "review_date": "2026-12-02",
+   "rule": "corrected",
+   "reason": "No supply was scraped; the separate VDD/IO pin takes 1.62-3.3 V"
+  },
+  "type": {
+   "value": "photodiode",
+   "evidence": {
+    "url": "https://look.ams-osram.com/m/297a255d37b15c/original/TSL2522-Highly-sensitive-ambient-light-sensor-with-light-flicker-detection.pdf",
+    "page_or_section": "DS001058 v6-00, p.3 General description",
+    "quote": "The device incorporates a set of Photopic photodiodes and a set of Infrared photodiodes."
+   },
+   "review_date": "2026-12-02",
+   "rule": "corrected",
+   "reason": "No type was scraped; typed like the TSL2540"
+  }
+ },
+ "nova20": {
+  "voltage": {
+   "value": "4.75-5.25",
+   "evidence": {
+    "url": "https://ai.benewake.com/en/products/nova20/",
+    "page_or_section": "Specifications",
+    "quote": "Operating voltage DC 5 V ± 5%",
+    "also": [
+     {
+      "url": "https://ai.benewake.com/uploads/documents/05522977-a63b-4ed7-b320-b93fec60d3fd.pdf",
+      "page_or_section": "NOVA 20 User Manual, power supply",
+      "quote": "The supply range is DC 5 V ±5%."
+     }
+    ]
+   },
+   "review_date": "2026-12-02",
+   "rule": "corrected",
+   "reason": "Nominal 5 V with a ±5% tolerance, as an interval; the scraped product page gives no supply."
+  }
+ },
+ "wsm1300": {
+  "measures": {
+   "value": [
+    "co",
+    "co2",
+    "formaldehyde",
+    "gas",
+    "humidity",
+    "particulate",
+    "temperature",
+    "voc"
+   ],
+   "evidence": {
+    "url": "https://www.winsen-sensor.com/product/ws-m1300.html",
+    "page_or_section": "Target",
+    "quote": "Target: PM, CO2, TVOC, CH2O, CO, T & H"
+   },
+   "review_date": "2026-12-02",
+   "rule": "corrected",
+   "reason": "The scraper's target words miss \"PM\" (particulate matter) and \"T & H\" (temperature and humidity); only this monitor writes them so. TVOC, CH2O and CO are fitted by product code (the page: \"optional mounted according to the product code\")."
+  }
+ },
+ "rcwl1605": {
+  "voltage": {
+   "value": "2.8-5.0",
+   "evidence": {
+    "url": "https://manuals.plus/m/451c0b6b526439b19d15c0629ebd9c1b40ff4be0640e101d1990fb10bfe3c6cd",
+    "page_or_section": "RCWL-1605 V2.0 datasheet p.1 主要特性 and p.2 性能参数",
+    "quote": "主要特性: 工作电压：2.8-5V … 性能参数: 工作电压 2.8 5.5 V"
+   },
+   "review_date": "2026-12-02",
+   "rule": "corrected",
+   "reason": "The datasheet's feature list says 2.8-5 V and its parameter table 2.8-5.5 V: the safe intersection. Wuxi Richen's datasheet (the maker's site lists the module but hosts no PDF)."
+  },
+  "protocols": {
+   "value": [
+    "gpio",
+    "i2c",
+    "uart"
+   ],
+   "evidence": {
+    "url": "https://manuals.plus/m/451c0b6b526439b19d15c0629ebd9c1b40ff4be0640e101d1990fb10bfe3c6cd",
+    "page_or_section": "RCWL-1605 V2.0 datasheet p.2",
+    "quote": "输出接口模式 GPIO/UART/IIC/1-WIRE"
+   },
+   "review_date": "2026-12-02",
+   "rule": "maker_statement",
+   "reason": "Set by the M1/M2 resistors. Its 1-WIRE mode is the trigger/echo pulse on one pin (the maker's 1-WIRE sketch uses pulseIn), not a 1-Wire bus, so gpio."
+  },
+  "description": {
+   "value": "Wuxi Richen RCWL-1605 16 mm single-transducer ultrasonic ranging module (RCWL-9623 chip), 25 cm to 4.5 m, with HC-SR04-compatible GPIO, UART or I2C output",
+   "evidence": {
+    "url": "https://manuals.plus/m/451c0b6b526439b19d15c0629ebd9c1b40ff4be0640e101d1990fb10bfe3c6cd",
+    "page_or_section": "RCWL-1605 V2.0 datasheet p.1, 产品概述",
+    "quote": "RCWL-1605 是一款采用我司自主研发芯片 RCWL-9623 设计的收发一体超声波测距模块 … 可以通过电阻设置成 UART，IIC 或单总线模式。25CM 盲区，4.5M 典型最远测距"
+   },
+   "review_date": "2026-12-02",
+   "rule": "corrected",
+   "reason": "Replaces the Arduino library's \"I2C mode of … RCWL-1605, RCWL-1005, and probably HC-SR04P\"."
+  }
+ },
+ "tf02prow485": {
+  "voltage": {
+   "value": "7.0-30.0",
+   "evidence": {
+    "url": "https://en.benewake.com/uploadfiles/2025/04/20250430175656702.pdf",
+    "page_or_section": "TF02-Pro-W-485 User Manual (REV 01/04/2024) §2.2",
+    "quote": "Supply voltage DC 7V~30V"
+   },
+   "review_date": "2026-12-02",
+   "rule": "maker_statement",
+   "reason": "The RS-485 version's own manual; the UART/I2C TF02-Pro-W takes 4.8-5.5 V."
+  }
+ },
+ "mg812": {
+  "type": {
+   "value": "solid_electrolyte",
+   "evidence": {
+    "url": "https://www.winsen-sensor.com/product/mg-812.html",
+    "page_or_section": "Description; Specifications",
+    "quote": "MG-812 is a semiconductor oxide chemical sensor that uses solid electrolyte battery principles to detect CO2. … the output signal voltage is inversely proportional to the logarithm of the CO2 concentration. … Zero EM F | 200-400mV (in 400ppm CO2)"
+   },
+   "review_date": "2026-12-02",
+   "rule": "corrected",
+   "reason": "The summary row says Semiconductor, but the part is a solid-electrolyte cell with an EMF output, as MG811 (solid_electrolyte)."
+  }
+ },
+ "sgx610gravity": {
+  "name": {
+   "value": "SGX6410 Gravity",
+   "evidence": {
+    "url": "https://github.com/DFRobot/DFRobot_SGX610_Gravity",
+    "page_or_section": "README title",
+    "quote": "DFRobot_SGX6410_Gravity is the Arduino library for the Gravity MEMS Air Quality Sensor (SKU: SEN0771)."
+   },
+   "review_date": "2026-12-02",
+   "rule": "corrected",
+   "reason": "The repository's name drops a digit (SGX610); the board is DFRobot's SGX6410 Gravity module."
+  },
+  "manufacturer": {
+   "value": "DFRobot",
+   "evidence": {
+    "url": "https://github.com/DFRobot/DFRobot_SGX610_Gravity",
+    "page_or_section": "README",
+    "quote": "The host talks to the Gravity module over I2C or UART Modbus RTU, not to the SGX6410 or SHT40 chips on the bus directly."
+   },
+   "review_date": "2026-12-02",
+   "rule": "corrected",
+   "reason": "DFRobot's module with its own register map (vendor ID 0x3343) and an SHT40: a board of its own under the identity policy, not the bare SGX6410 (sgx6410). The sgx prefix named SGX Sensortech."
+  },
+  "measures": {
+   "value": [
+    "eco2",
+    "gas",
+    "humidity",
+    "temperature",
+    "voc"
+   ],
+   "evidence": {
+    "url": "https://github.com/DFRobot/DFRobot_SGX610_Gravity",
+    "page_or_section": "README introduction; Summary",
+    "quote": "The module uses an SGX6410 gas sensor to estimate indoor air quality and reports IAQ, TVOC, ethanol equivalent (ETOH), estimated CO2 (eCO2), and relative IAQ (RelIAQ). An on-board SHT40 can supply temperature and humidity for automatic humidity compensation. … getSHT40Data() returns that cached temperature (°C) and humidity (%RH)"
+   },
+   "review_date": "2026-12-02",
+   "rule": "corrected",
+   "reason": "Calculated CO2 is eco2; the SHT40's readings are readable outputs."
+  },
+  "protocols": {
+   "value": [
+    "i2c",
+    "uart"
+   ],
+   "evidence": {
+    "url": "https://github.com/DFRobot/DFRobot_SGX610_Gravity",
+    "page_or_section": "README introduction",
+    "quote": "The host talks to the Gravity module over I2C or UART Modbus RTU, not to the SGX6410 or SHT40 chips on the bus directly."
+   },
+   "review_date": "2026-12-02",
+   "rule": "corrected",
+   "reason": "I2C registers or UART Modbus RTU (TTL, 9600 8N1), selected by COM_SEL."
+  },
+  "description": {
+   "value": "DFRobot Gravity SGX6410 air quality module (SEN0771): IAQ, TVOC and estimated eCO2, with an SHT40 for humidity compensation, over I2C or UART Modbus",
+   "evidence": {
+    "url": "https://github.com/DFRobot/DFRobot_SGX610_Gravity",
+    "page_or_section": "README introduction",
+    "quote": "The module uses an SGX6410 gas sensor to estimate indoor air quality and reports IAQ, TVOC, ethanol equivalent (ETOH), estimated CO2 (eCO2), and relative IAQ (RelIAQ). An on-board SHT40 can supply temperature and humidity for automatic humidity compensation."
+   },
+   "review_date": "2026-12-02",
+   "rule": "corrected",
+   "reason": "Replaces the library's \"Read air quality data from…\"."
   }
  }
 }
