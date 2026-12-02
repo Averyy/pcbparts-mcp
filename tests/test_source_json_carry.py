@@ -37,7 +37,7 @@ def test_first_scrape_writes_what_it_found(tmp_path):
     data = _scrape(tmp_path, ["a", "b"])
     assert _ids(data) == ["a", "b"]
     assert data["missed_scrapes"] == {}
-    assert data["stats"] == {"sensor_count": 2, "kept_missing": 0}
+    assert data["stats"] == {"sensor_count": 2, "kept_missing": 0, "previous_sensor_count": None}
 
 
 def test_missing_sensor_kept_until_third_miss(tmp_path):
@@ -47,7 +47,7 @@ def test_missing_sensor_kept_until_third_miss(tmp_path):
     data = _scrape(tmp_path, ["a"])
     assert _ids(data) == ["a", "b"]
     assert data["missed_scrapes"] == {"b": 1}
-    assert data["stats"] == {"sensor_count": 1, "kept_missing": 1}
+    assert data["stats"] == {"sensor_count": 1, "kept_missing": 1, "previous_sensor_count": 2}
 
     data = _scrape(tmp_path, ["a"])
     assert _ids(data) == ["a", "b"]
@@ -67,7 +67,7 @@ def test_same_day_rerun_does_not_use_up_a_miss(tmp_path):
     assert data["missed_scrapes"] == {"b": 1}
 
     data = _scrape(tmp_path, ["a"], rerun=True)
-    assert _ids(data) == ["a", "c", "b"]  # carried ones follow, in the previous file's order
+    assert _ids(data) == ["a", "b", "c"]  # by id: carried ones keep their place
     assert data["missed_scrapes"] == {"b": 1, "c": 1}  # c's first miss still counts
 
     data = _scrape(tmp_path, ["a"])  # next month
@@ -79,7 +79,7 @@ def test_sensor_found_under_its_new_id_is_not_carried(tmp_path):
     was carried as a missed duplicate of the same row for three scrapes."""
     _scrape(tmp_path, ["hlkld2410", "a"])
     data = _scrape(tmp_path, ["ld2410", "a"])
-    assert _ids(data) == ["ld2410", "a"]
+    assert _ids(data) == ["a", "ld2410"]
     assert data["missed_scrapes"] == {}
 
 
@@ -116,7 +116,7 @@ def test_empty_scrape_keeps_data_but_still_fails_the_gate(tmp_path):
     _scrape(tmp_path, ["a", "b"])
     data = _scrape(tmp_path, [])
     assert _ids(data) == ["a", "b"]
-    assert data["stats"] == {"sensor_count": 0, "kept_missing": 2}
+    assert data["stats"] == {"sensor_count": 0, "kept_missing": 2, "previous_sensor_count": 2}
 
     status = {"run_at": "2000-01-01T00:00:00+00:00", "sources": {"src": {"ok": True, "error": None}}}
     assert check_status(status, tmp_path, keys=["src"]) == ["src: sensor_count is 0"]
@@ -154,7 +154,7 @@ def test_missed_sensor_whose_pages_are_gone_is_dropped_at_once(tmp_path):
     found = [sensors[0], sensors[3]]  # half found: not a collapsed source
     write_source_json("src", "https://example.com", found, {"sensor_count": 2}, tmp_path, links_gone=gone)
     data = json.loads((tmp_path / "src.json").read_text(encoding="utf-8"))
-    assert _ids(data) == ["a", "d", "c"] and data["missed_scrapes"] == {"c": 1}
+    assert _ids(data) == ["a", "c", "d"] and data["missed_scrapes"] == {"c": 1}
     assert checked == [["https://github.com/x/gone"], ["https://github.com/x/flaky"]]  # only missed ones
 
 
@@ -192,3 +192,49 @@ def test_link_checks_are_bounded_and_skipped_for_a_collapsed_source(tmp_path, mo
     write_source_json("src2", "https://example.com", many[:35], {"sensor_count": 35}, tmp_path,
                       links_gone=lambda urls: calls.append(urls) or False)
     assert len(calls) == min(25, common.LINK_CHECK_LIMIT)
+
+
+def test_page_errors_are_not_a_silent_drop(tmp_path):
+    """Pages a scrape reported as errors have their own limit: 4 failed pages are 19% of Benewake's 21,
+    and the drop gate counts them as found, so it catches only what a scraper loses without an error."""
+    status = {"run_at": "2000-01-01T00:00:00+00:00", "sources": {"src": {"ok": True, "error": None}}}
+    path = tmp_path / "src.json"
+    path.write_text(json.dumps({"scraped_at": "2026-12-02T12:00:00+00:00",
+                                "stats": {"sensor_count": 17, "errors": 4, "previous_sensor_count": 21},
+                                "sensors": []}), encoding="utf-8")
+    assert check_status(status, tmp_path, keys=["src"]) == []
+    path.write_text(json.dumps({"scraped_at": "2026-12-02T12:00:00+00:00",
+                                "stats": {"sensor_count": 15, "errors": 2, "previous_sensor_count": 21},
+                                "sensors": []}), encoding="utf-8")
+    assert check_status(status, tmp_path, keys=["src"]) == [
+        "src: found 15 sensors and 2 errors, 19% fewer than the last scrape's 21 (max 15%): check the scraper"]
+
+
+def test_a_sharp_drop_fails_the_gate(tmp_path):
+    """ESPHome's scraper, broken by an upstream rewrite, found 159 sensors after 222 (2026-12-02),
+    and nothing failed. A drop over MAX_SOURCE_DROP from the last scrape's count now does; a same-day
+    rerun compares with the scrape before the first run, not with that run's own low count."""
+    status = {"run_at": "2000-01-01T00:00:00+00:00", "sources": {"src": {"ok": True, "error": None}}}
+    ids = [f"s{i:02d}" for i in range(20)]
+    _scrape(tmp_path, ids)
+    data = _scrape(tmp_path, ids[:17])  # 15% fewer: within the limit
+    assert data["stats"]["previous_sensor_count"] == 20
+    assert check_status(status, tmp_path, keys=["src"]) == []
+    data = _scrape(tmp_path, ids[:14])  # 18% fewer than 17
+    assert check_status(status, tmp_path, keys=["src"]) == [
+        "src: found 14 sensors, 18% fewer than the last scrape's 17 (max 15%): check the scraper"]
+    data = _scrape(tmp_path, ids[:14], rerun=True)
+    assert data["stats"]["previous_sensor_count"] == 17
+
+
+def test_a_scrape_that_found_nothing_keeps_the_baseline(tmp_path):
+    """Every page gone (a URL scheme change) finds 0: next month a half-fixed scraper finding 10 is
+    still compared with the 20 before it, not passed because the 0 left no baseline."""
+    status = {"run_at": "2000-01-01T00:00:00+00:00", "sources": {"src": {"ok": True, "error": None}}}
+    ids = [f"s{i:02d}" for i in range(20)]
+    _scrape(tmp_path, ids)
+    assert _scrape(tmp_path, [])["stats"]["previous_sensor_count"] == 20
+    data = _scrape(tmp_path, ids[:10])
+    assert data["stats"]["previous_sensor_count"] == 20
+    assert check_status(status, tmp_path, keys=["src"]) == [
+        "src: found 10 sensors, 50% fewer than the last scrape's 20 (max 15%): check the scraper"]

@@ -1,6 +1,7 @@
 """Tests for the Best Modules (Holtek) scraper's page parsing (no network)."""
 
 import json
+import pytest
 import sys
 from pathlib import Path
 
@@ -263,3 +264,45 @@ def test_scrape_skips_pages_that_are_not_sensors(tmp_path, monkeypatch):
     output = json.loads((tmp_path / "bestmodules.json").read_text(encoding="utf-8"))
     assert [s["id"] for s in output["sensors"]] == ["bm22s4421"]
     assert output["stats"]["skipped"] == 2
+
+
+@pytest.mark.parametrize("feature,expected", [
+    ("Operating voltage: 4.0V~12.0V - UART voltage level: 3.3V", "4-12"),  # BM22S4421, 2026-12
+    ("Operating voltage: - 9V~16V (AC/DC external power supply) - 4.2V (single cell 4.2V lithium battery)"
+     " - 4V (4V lead-acid battery) - 6V (6V lead-acid battery)",
+     "4 or 4.2 or 6 or 9-16"),  # BM42P782N1, 2026-12: an AC/DC input or a battery, as modes
+    ("Operating voltage: 3.3V - 5V", "3.3-5"),  # " - " before a digit is still a range
+    ("Operating voltage: 2.7V~5.5V", "2.7-5.5"),
+], ids=["subpoint", "options", "dash", "plain"])
+def test_supply_voltage_sub_points(feature, expected):
+    from scrapers.bestmodules import _extract_voltage
+
+    assert _extract_voltage(["Interface: UART", feature]) == expected
+
+
+def test_commented_out_markup_is_not_read(tmp_path, monkeypatch):
+    """Visitors don't see <!-- --> blocks: a feature line taken off the page or a "RESOURCES" list
+    copied from another product. Comments end as browsers end them: "<!-->" is empty, and "--!>"
+    closes one (HT7M2127's hidden links end so, right before its Documents tab)."""
+    url = "https://www.bestmodulescorp.com/en/bm22s4421-1.html"
+    features = ("<!-- <li>Operating voltage: 2.0V~3.6V</li> -->"
+                "<li>Operating voltage: 4.0V~12.0V</li>"
+                "<!--><li>UART interface</li>"
+                "<!-- <li>Interface: I2C, SPI</li> -->"
+                "<li>Detection range: 0.5m~10m</li>")
+    documents = ("<!-- <p>RESOURCES: <a href='https://www.holtek.com/page/vg/BC2502C'>BC2502C</a></p> --!>"
+                 + _file_link("Datasheet V1.00", 31) + "<!-- ko template: getTemplate() --><!-- /ko -->")
+    page = _page("5.8GHz Microwave Radar Sensor Module BM22S4421-1", [], documents).replace(
+        "<ol></ol>", f"<ol>{features}</ol>")
+
+    class Session:
+        def get(self, get_url, **kwargs):
+            return _Response(f'<a href="{url}">' if "sensor-module.html" in get_url else page)
+
+    monkeypatch.setattr(bestmodules, "make_session", lambda *a, **k: Session())
+    bestmodules.scrape_bestmodules(tmp_path)
+
+    [sensor] = json.loads((tmp_path / "bestmodules.json").read_text(encoding="utf-8"))["sensors"]
+    assert sensor["protocol"] == ["uart"]
+    assert sensor["voltage"] == "4-12"
+    assert sensor["datasheet_url"].endswith("/file/31/product/3/")

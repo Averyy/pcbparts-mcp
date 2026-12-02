@@ -18,7 +18,7 @@ if _aliases_path.exists():
 # calculated from other gases, so these parts aren't listed under co2.
 CAPABILITY_NOTES: dict[str, dict[str, Any]] = {
     "max30105": {
-        "capability_note": "Obsolete at Analog Devices; sold for smoke/particle detection. The listed voltage is VDD (1.7-2.0V); the LEDs require a separate 3.1-5.25V supply. Source: https://www.analog.com/en/products/max30105.html and its Rev 1 datasheet.",
+        "capability_note": "Sold for smoke/particle detection. The listed voltage is VDD (1.7-2.0V); the LEDs require a separate 3.1-5.25V supply. Source: https://www.analog.com/en/products/max30105.html and its Rev 1 datasheet.",
     },
     "max30100": {"capability_note": "The listed voltage is VDD (1.7-2.0V); the LEDs require a separate 3.1-5.0V supply (Analog Devices MAX30100 datasheet, electrical characteristics)."},
     "as7262": {"capability_note": "Visible spectral sensor. The listed 2.7-3.6V supply range applies to I2C; UART requires 2.97-3.6V (ams AS7262 DS000486, electrical characteristics)."},
@@ -257,7 +257,8 @@ def search_sensors(
                 return {"error": f"Unsupported value for {name}: '{item}'", "valid_values": valid, "results": [], "total": 0}
 
     # Build query dynamically
-    select_cols = "s.id, s.name, s.manufacturer, s.type, s.voltage, s.datasheet_url, s.platform_count, s.description, s.source_tier"
+    select_cols = ("s.id, s.name, s.manufacturer, s.type, s.voltage, s.datasheet_url, s.platform_count, s.description, "
+                   "s.source_tier, s.lifecycle_status, s.successor")
     from_clause = "sensors s"
     where_clauses: list[str] = []
     params: list[Any] = []
@@ -391,7 +392,8 @@ def search_sensors(
             order_boost = "CASE WHEN s.id = ? THEN 0 ELSE 1 END, "
             order_boost_params = [normalized]
 
-    order_by = f"ORDER BY {order_boost}s.platform_count DESC, s.name ASC"
+    # nrnd, last_time_buy and obsolete parts after active ones; an exact ID/alias match still first.
+    order_by = f"ORDER BY {order_boost}s.lifecycle_status IS NOT NULL, s.platform_count DESC, s.name ASC"
 
     # Check if we need GROUP BY for multi-measure AND
     need_group_by = (
@@ -480,6 +482,11 @@ def search_sensors(
             "platforms": platforms,
             "urls": urls,
         })
+        # Only when set, like capability_note: part_lifecycle's status and the maker's named replacement
+        if row[9]:
+            results[-1]["lifecycle_status"] = row[9]
+            if row[10]:
+                results[-1]["successor"] = row[10]
 
     for result in results:
         if extra := CAPABILITY_NOTES.get(result["id"]):

@@ -62,10 +62,16 @@ def main():
             statuses[key] = {"ok": True, "error": None}
 
     status_path = args.output / "_scrape_status.json"
-    status_path.write_text(
-        json.dumps({"run_at": run_at, "sources": statuses}, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    status = {"run_at": run_at, "sources": statuses}
+    if args.source:
+        # One source scraped again: the other sources' results and the full run's start stay, so
+        # check_scrape_status.py still sees every source (this one's data is newer than run_at).
+        try:
+            previous = json.loads(status_path.read_text(encoding="utf-8"))
+            status = {"run_at": previous["run_at"], "sources": {**previous["sources"], **statuses}}
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
+    status_path.write_text(json.dumps(status, indent=2) + "\n", encoding="utf-8")
     logger.info(f"Wrote scrape status to {status_path}")
 
 

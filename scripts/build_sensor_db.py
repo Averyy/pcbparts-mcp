@@ -10,9 +10,12 @@ Usage:
 
 import argparse
 import json
+import os
 import re
+import secrets
 import sqlite3
 import sys
+import time
 from datetime import date
 
 from pathlib import Path
@@ -29,6 +32,17 @@ SOURCE_ORDER = [
 ]
 
 TIER3_SOURCES = {"sparkfun", "dfrobot"}
+MAKER_SOURCES = {"winsen", "maxbotix", "hilink", "benewake", "atlas_scientific", "bestmodules"}
+
+# A record's `lifecycle_status`, with part_lifecycle's values ("active" or absent: active or
+# unknown), and the `successor` its maker names, taken together from one source: a maker's status
+# beats a platform's, a platform's a breakout board's. An absent status clears none; curated.json's
+# `lifecycle_status` and `successor` fields beat them all.
+LIFECYCLE_STATUSES = {"nrnd", "last_time_buy", "obsolete"}
+
+
+def lifecycle_rank(source: str) -> int:
+    return 2 if source in MAKER_SOURCES else 0 if source in TIER3_SOURCES else 1
 
 # IDs to skip entirely — these are Arduino library names, generic component wrappers,
 # or product names that don't correspond to actual sensor ICs/modules.
@@ -91,6 +105,10 @@ SKIP_IDS = {
     "dnmsi2c",  # DNMS custom/hobby sound sensor project
     "somo1elv",  # ELV Somo1 proprietary soil sensor
     "tfa433receiver",  # TFA 433MHz temperature receiver (generic RF)
+    "echoguard8",  # EchoGuard-8: open-hardware prototype board of 8 ATGM336H GNSS receivers (github.com/rmingon/EchoGuard-8)
+    # Winsen "EGTS Sensor": an automotive exhaust probe on its PT200 element (listed as pt200), with no
+    # part number, datasheet or shop listing; its unnumbered siblings fail the scraper's id rule
+    "egtssensor",
     # Unknown/undocumented
     "hc8",  # Unknown/undocumented sensor
     "glr01",  # Unknown/undocumented sensor
@@ -482,6 +500,7 @@ IC_PREFIX_MANUFACTURERS: dict[str, str | None] = {
 
     # MICS — SGX Sensortech (now Amphenol)
     "mics": "SGX Sensortech",      # MICS4514, MICS6814
+    "sgx": "SGX Sensortech",       # SGX6410 (https://www.sgxsensortech.com/sensor/sgx6410)
 
     # IPS7100 — Piera Systems
     "ips7100": "Piera Systems",    # IPS7100 particle sensor
@@ -519,6 +538,7 @@ IC_PREFIX_MANUFACTURERS: dict[str, str | None] = {
 
     # AGS — ASAIR (now Aosong subsidiary)
     "ags": "ASAIR",                # AGS01DB, AGS02MA
+    "agh": "ASAIR",                # AGH1485, AGH3485, AGH4485 RS485 transmitters (ASAIR AGH series datasheet)
 
     # Acconeer
     "a111": "Acconeer",            # A111 radar sensor
@@ -1182,7 +1202,8 @@ def enrich_descriptions(merged: dict[str, dict], quiet: bool = False) -> int:
         current = (sensor.get("description") or "").strip()
         override = DESCRIPTION_OVERRIDES[sid]
         # Correct known component/family contamination; otherwise fill only missing or short prose.
-        if sid in {"lsm6dsox", "fs3000", "scd41"} or not current or (len(current) < 20 and len(override) > len(current)):
+        if sid in {"lsm6dsox", "fs3000", "scd41"} or not current or (
+                len(current) < 20 and len(override) > len(current)):
             sensor["description"] = override
             enriched += 1
 
@@ -1384,6 +1405,7 @@ IC_TYPE_OVERRIDES: dict[str, str | None] = {
     "ags10": "semiconductor",
     "mics4514": "semiconductor",
     "mics6814": "semiconductor",
+    "sgx6410": "semiconductor",  # https://www.sgxsensortech.com/sensor/sgx6410: "metal oxide (MOx) chemiresistor"
     "ags01db": "semiconductor",
     "ags2616": "semiconductor",
     "ags3870": "semiconductor",
@@ -1402,8 +1424,7 @@ IC_TYPE_OVERRIDES: dict[str, str | None] = {
     "mp4": "semiconductor",
     "mp7": "semiconductor",
     "mpn5": "semiconductor",
-    "zh101": "semiconductor",
-    "zh401": "semiconductor",
+    "zh101": "optical",  # rain by total reflection of light (Winsen page, 2026-12-02); was semiconductor
     "zi100zi101": "semiconductor",
     "zl940v3c": "semiconductor",
     "zmod4450": "semiconductor",
@@ -1572,7 +1593,6 @@ IC_TYPE_OVERRIDES: dict[str, str | None] = {
     "hs3003": "capacitive",
     "hs400x": "capacitive",
     "hte501": "capacitive",
-    "htu21": "capacitive",
     "hyt271": "capacitive",
     "sht3xd": "capacitive",
     "sht11": "capacitive",
@@ -1613,6 +1633,7 @@ IC_TYPE_OVERRIDES: dict[str, str | None] = {
     "lis3mdl": "mems",
     "adxl345": "mems",
     "adxl343": "mems",
+    "883m": "mems",  # Wilcoxon 883M spec 99473 Rev.A4: "Digital triaxial MEMS accelerometer"
     "icm20948": "mems",
     "icm42688": "mems",
     "ism330dlc": "mems",
@@ -2764,6 +2785,7 @@ IC_PROTOCOLS: dict[str, list[str]] = {
     "sht11": ["i2c"],
     "shtcx": ["i2c"],
     "aht20": ["i2c"],
+    "aht30": ["i2c"],  # https://asairsensors.com/product/aht30-integrated-temperature-and-humidity-sensor/: "Output signal | I2C signal"
     "ahtx0": ["i2c"],
     "htu21df": ["i2c"],
     "si7021": ["i2c"],
@@ -2896,6 +2918,7 @@ IC_PROTOCOLS: dict[str, list[str]] = {
     "adxl345": ["i2c", "spi"],
     "adxl335": ["analog"],
     "adxl343": ["i2c", "spi"],
+    "883m": ["rs485"],  # Wilcoxon 883M spec 99473 Rev.A4: "Interface RS485; Protocol Modbus RTU"
     "adxl34x": ["i2c", "spi"],
     "adxl355": ["i2c", "spi"],
     "adxl375": ["i2c", "spi"],
@@ -3017,6 +3040,7 @@ IC_PROTOCOLS: dict[str, list[str]] = {
     "ags2616": ["uart"],
     "ags3870": ["i2c"],
     "ags3871": ["i2c"],
+    "agh3485": ["rs485"],  # ASAIR AGH series datasheet: "This product uses the RS485 Modbus RTU standard protocol format"
     "sen54": ["i2c"],
     "sen55": ["i2c"],
     "sfa40": ["i2c"],
@@ -3029,6 +3053,7 @@ IC_PROTOCOLS: dict[str, list[str]] = {
     "acd10": ["i2c"],
     "acd3100": ["i2c"],
     "mics6814": ["i2c", "analog"],
+    "sgx6410": ["i2c", "uart"],  # https://www.sgxsensortech.com/sensor/sgx6410: "Supports I2C and UART"
     "ppd71": ["analog"],
     "gp2y1010au0f": ["analog"],
     "pm1006k": ["uart"],
@@ -3040,6 +3065,17 @@ IC_PROTOCOLS: dict[str, list[str]] = {
     "vl53l1x": ["i2c"],
     "vl6180x": ["i2c"],
     "vl6180": ["i2c"],
+    # ST datasheets, p.1 Features: "I²C interface (up to 1 MHz)" (VL53L1 DS11786, VL53L3CX DS13204,
+    # VL53L4CX DS13805, VL53L4ED DS14256); VL53L7CH DS14309 and VL53L7CX DS13865 Table 1 "I2C
+    # interface"; "I²C (up to 1 MHz) or SPI (up to 3 MHz) interface" (VL53L8CX DS14161, VL53L8CH DS14310)
+    "vl53l1": ["i2c"],
+    "vl53l3cx": ["i2c"],
+    "vl53l4cx": ["i2c"],
+    "vl53l4ed": ["i2c"],
+    "vl53l7ch": ["i2c"],
+    "vl53l7cx": ["i2c"],
+    "vl53l8ch": ["i2c", "spi"],
+    "vl53l8cx": ["i2c", "spi"],
     "ds18b20": ["one_wire"],
     "ds18x20": ["one_wire"],
     "max31820": ["one_wire"],
@@ -3101,6 +3137,7 @@ IC_PROTOCOLS: dict[str, list[str]] = {
     "mcp3427": ["i2c"],
     "mcp39f521": ["i2c", "uart"],
     "stpm34": ["spi", "uart"],
+    "stpm32": ["spi", "uart"],  # https://www.st.com/resource/en/datasheet/stpm32.pdf p.1: "UART and SPI serial interface"
 
     # ===== Weight / Force =====
     "hx711": ["gpio"],
@@ -3142,7 +3179,6 @@ IC_PROTOCOLS: dict[str, list[str]] = {
     "amg88xx": ["i2c"],
     "ad8494": ["analog"],
     "tsd305": ["i2c"],
-    "pt1000probe": ["spi"],
 
     # ===== Touch =====
     "mpr121": ["i2c"],
@@ -3340,7 +3376,7 @@ IC_PROTOCOLS: dict[str, list[str]] = {
     "ze510ch2o": ["uart"],
     "ze610h2": ["uart"],
     "ze630h2": ["uart"],
-    "zeh100": ["uart"],
+    "zeh100": ["can", "rs485"],  # https://www.winsen-sensor.com/product/zeh100.html: "Output signal | CAN, 485"
     # ZW-series water quality modules
     "zwc101": ["uart"],
     "zwc102": ["uart"],
@@ -3743,8 +3779,9 @@ MAXBOTIX_PROTOCOLS = ["analog", "uart", "pwm"]
 # former UART+I2C default for every Benewake part contradicted that row for CAN/RS-485-only
 # (TF02-i, TFmini-i), RS-232-only (TFA170-L) and Ethernet (Horn) parts, so there is none.
 
-# Hi-Link radar modules (LD-series) — all use UART
-HILINK_RADAR_PROTOCOLS = ["uart"]
+# Hi-Link radar interfaces come from the scraper: the product text, plus the output each band always
+# has (scripts/scrapers/hilink.py BAND_PROTOCOLS). The former UART default for every radar gave the
+# 5.8/10 GHz Doppler switches (LD012, LD020, LD021, LD1040), whose only output is an OUT pin, a UART.
 HILINK_IMU_PROTOCOLS = ["uart"]
 
 # Atlas EZO/OEM digital circuits; probes and Surveyor meters have separate outputs.
@@ -3784,15 +3821,10 @@ def enrich_protocols(merged: dict[str, dict], quiet: bool = False) -> int:
 
         # MaxBotix outputs are model-specific; supplied by the scraper or IC lookup.
 
-        # 5. Hi-Link modules
-        if not added and "hilink" in sensor["sources"]:
-            stype = (sensor.get("type") or "").lower()
-            if stype == "radar":
-                sensor["protocols"].update(HILINK_RADAR_PROTOCOLS)
-                added = True
-            elif stype == "imu":
-                sensor["protocols"].update(HILINK_IMU_PROTOCOLS)
-                added = True
+        # 5. Hi-Link IMU modules; radar interfaces come from the scraper
+        if not added and "hilink" in sensor["sources"] and (sensor.get("type") or "").lower() == "imu":
+            sensor["protocols"].update(HILINK_IMU_PROTOCOLS)
+            added = True
 
         # 6. Atlas digital circuits only; never infer a probe's bus from its reader.
         if not had_protocols and not added and "atlas_scientific" in sensor["sources"] and (
@@ -3821,7 +3853,9 @@ CREATE TABLE sensors (
     platform_count INTEGER DEFAULT 0,
     description TEXT,
     source_tier TEXT DEFAULT 'primary',
-    sources TEXT
+    sources TEXT,
+    lifecycle_status TEXT,
+    successor TEXT
 );
 
 CREATE TABLE sensor_measures (
@@ -3914,6 +3948,9 @@ _DESC_CLEAN = [
     ),
     # Broader: "A library for/to/of ..." (simpler preambles without verb)
     re.compile(r"^A library\s+(?:for|to|of)\s+(?:the\s+)?", re.IGNORECASE),
+    # What a scraper's prefix strip left of "A library for interacting with the HPMA115 …" before
+    # 0.10.17's prefix took the verb too (hpma115, mpm10 and rcwl9610 in arduino.json, 2026-12)
+    re.compile(r"^(?:interfacing|interacting|communicating)\s+with\s+(?:the\s+)?", re.IGNORECASE),
     # Strip "Driver for (the) (manufacturer) ..." preamble — keep the IC part
     re.compile(
         r"^Driver for\s+(?:the\s+)?"
@@ -3961,8 +3998,12 @@ def clean_name(name: str, sensor_id: str = "") -> str:
 
 
 _SOFTWARE_PREFIX = re.compile(
-    r"^(?:An\s+)?(?:Arduino\s+library|MicroPython\s+(?:driver|module)|Library)"
-    r"\s+for\s+(?:the\s+)?", re.IGNORECASE,
+    # "Simple library for AHT30 …" (2026-12) is as much library prose as "Library for"
+    r"^(?:An?\s+)?(?:(?:Simple|Basic|Minimal|Lightweight|Small|Tiny|Easy)\s+)?"
+    r"(?:Arduino\s+library|MicroPython\s+(?:driver|module)|Library)"
+    r"\s+for\s+(?:the\s+)?"
+    # "A library for interacting with the Honeywell HPMA115 …": the verb is library prose too
+    r"(?:(?:interfacing|interacting|communicating)\s+with\s+(?:the\s+)?)?", re.IGNORECASE,
 )
 _SENSING = re.compile(
     r"\b(?:sensor|accelerometer|gyroscope|magnetometer|encoder|imu|adc|"
@@ -3981,7 +4022,8 @@ _SOFTWARE = re.compile(
     r"interfacing|communicating|controlling|interrupt[- ]based|dependenc(?:y|ies)|"
     # An application built around the part ("Current monitor using the INA219 and an SSD1306 OLED",
     # "Air Quality monitor using PMS5003 sensor and WiPy") is not the part's own description
-    r"SSD1306|OLED|WiPy|monitor\s+using)\b|^reading\b|\ballows\s+reading\b", re.IGNORECASE,
+    # "control QMC5883L geomagnetic sensor." is what "MicroPython module for" leaves of a driver's line
+    r"SSD1306|OLED|WiPy|monitor\s+using)\b|^reading\b|^control\b|\ballows\s+reading\b", re.IGNORECASE,
 )
 _BOARD_PROSE = re.compile(
     r"\b(?:boards?|shields?|breakouts?|development\s+kit|platform\s+for|"
@@ -4012,15 +4054,31 @@ _BINDING_BOUNDARY = re.compile(
 )
 
 
+# A binding file exists per bus, and its title names that file's bus, not the part's: "Bosch BMA400
+# 3-axis acceleration sensors in SPI mode" (BMA400 has I2C and SPI), "accessed through I2C bus",
+# "on I3C". The record's protocols hold the buses.
+_BINDING_BUS = re.compile(
+    r",?\s+(?:accessed\s+through\s+(?:the\s+|an?\s+)?(?:I2C|I²C|SPI|I3C)(?:\s+bus)?|"
+    r"in\s+(?:I2C|I²C|SPI|I3C)\s+mode|on\s+(?:the\s+|an?\s+)?(?:I2C|I²C|SPI|I3C)(?:\s+bus)?)"
+    r"(?=\s*(?:[.;]|$))", re.IGNORECASE,
+)
+# "See more info at: https://…" / "See datasheet at https://…" (cut short by the scraper as "See
+# datasheet at https://look.ams-osram.com/…-with-...") spends the description on a link.
+_REFERENCE_LINK = re.compile(
+    r"\s*\bSee\s+(?:more\s+info\s+at|datasheet\s+at)\s*:?\s*(?:https?://\S*|\.{2,}|…)", re.IGNORECASE,
+)
+
+
 def trim_zephyr_description(description: str) -> str:
-    """Cut at binding prose/code, preserving every preceding hardware sentence."""
+    """Cut at binding prose/code, preserving every preceding hardware sentence; drop the binding's
+    bus wording and reference links."""
     boundary = _BINDING_BOUNDARY.search(description)
-    if not boundary:
-        return description
-    hardware = description[:boundary.start()].rstrip()
-    # A reference link immediately before instructions is not a hardware sentence.
-    hardware = re.sub(r"\s+See\s+(?:more info at:?\s+|datasheet at\s+)?https?://\S+\s*$",
-                      "", hardware, flags=re.IGNORECASE)
+    hardware = description[:boundary.start()].rstrip() if boundary else description
+    if boundary:
+        # A reference link immediately before instructions is not a hardware sentence.
+        hardware = re.sub(r"\s+See\s+https?://\S+\s*$", "", hardware, flags=re.IGNORECASE)
+    hardware = _REFERENCE_LINK.sub("", hardware)
+    hardware = _BINDING_BUS.sub("", hardware)
     return hardware.rstrip()
 
 
@@ -4124,6 +4182,63 @@ def normalize_manufacturer(name: str | None) -> str | None:
     return MANUFACTURER_ALIASES.get(key, name.strip())
 
 
+def _key(text: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", text.lower())
+
+
+# A replacement that is itself going away is no replacement
+GONE_STATUSES = {"obsolete", "last_time_buy"}
+
+
+def resolve_successors(merged: dict[str, dict], aliases: dict[str, str],
+                       curated: frozenset[str] = frozenset()) -> int:
+    """A successor that is itself discontinued gives way to its own successor, or to none: Winsen
+    names ZRT510 for ZP211, and ZRT510's page says it is discontinued too (2026-12). The successor
+    text is matched to a record by id, alias, name or the slug of a page of its own
+    (".../product/zrt510.html" is zrt510r290's); one it can't match stays as the maker wrote it.
+    A curated successor (curated: the ids whose curated.json entry sets one) is left as reviewed.
+    Returns how many successors changed."""
+    index: dict[str, str | None] = {}
+
+    def add(key: str, sid: str) -> None:
+        if key and index.get(key, sid) != sid:
+            index[key] = None  # two records: not a match
+        elif key:
+            index.setdefault(key, sid)
+
+    for sid in merged:
+        index[sid] = sid
+    for alias, canonical in aliases.items():
+        if canonical in merged:
+            index.setdefault(_key(alias), canonical)
+    for sid, sensor in merged.items():
+        for name in sorted(sensor.get("_search_names", set()) | {sensor["name"]}):
+            add(_key(name), sid)
+    for sid, sensor in merged.items():
+        for url in sensor.get("urls", []):
+            slug = url.rstrip("/").rsplit("/", 1)[-1].split("?")[0].rsplit(".", 1)[0]
+            if url.startswith("http") and "github.com" not in url:
+                add(_key(slug), sid)
+
+    changed = 0
+    for sid, sensor in merged.items():
+        if not (sensor.get("lifecycle_status") and sensor.get("successor")) or sid in curated:
+            continue
+        successor, seen = sensor["successor"], {sid}
+        target = index.get(_key(successor))
+        while target and merged[target].get("lifecycle_status") in GONE_STATUSES:
+            if target in seen:  # every part in the chain is going away
+                successor = None
+                break
+            seen.add(target)
+            successor = merged[target].get("successor")
+            target = index.get(_key(successor)) if successor else None
+        if successor != sensor["successor"]:
+            sensor["successor"] = successor
+            changed += 1
+    return changed
+
+
 def load_aliases(data_dir: Path) -> dict[str, str]:
     """Load IC alias mapping (alias_id -> canonical_id)."""
     alias_file = data_dir / "sensors" / "ic_aliases.json"
@@ -4160,7 +4275,7 @@ def apply_curated(merged: dict[str, dict], data_dir: Path) -> list[str]:
             raise ValueError(f"{path}: {sid}: expected field corrections")
         for field, correction in fields.items():
             context = f"{path}: {sid}.{field}"
-            if field not in scalar_fields | {"measures", "protocols", "exclude"}:
+            if field not in scalar_fields | {"measures", "protocols", "lifecycle_status", "successor", "exclude"}:
                 raise ValueError(f"{context}: unsupported curated field")
             if not isinstance(correction, dict) or "value" not in correction:
                 raise ValueError(f"{context}: missing value")
@@ -4189,6 +4304,16 @@ def apply_curated(merged: dict[str, dict], data_dir: Path) -> list[str]:
             elif field in {"measures", "protocols"}:
                 if not isinstance(value, list) or any(not isinstance(v, str) or not v.strip() for v in value):
                     raise ValueError(f"{context}: expected an exact list of nonempty strings")
+            elif field == "lifecycle_status":
+                # "active" or null clears a scraped status (and its successor)
+                if not (value is None or (isinstance(value, str) and value in LIFECYCLE_STATUSES | {"active"})):
+                    raise ValueError(f"{context}: expected one of {sorted(LIFECYCLE_STATUSES | {'active'})} or null")
+            elif field == "successor":
+                if not ((isinstance(value, str) and value.strip()) or value is None):
+                    raise ValueError(f"{context}: expected a nonempty string or null")
+                status = fields.get("lifecycle_status")
+                if value is not None and isinstance(status, dict) and status.get("value") in (None, "active"):
+                    raise ValueError(f"{context}: a successor needs a lifecycle_status")
             elif not isinstance(value, bool) or not isinstance(correction.get("reason"), str) or not correction["reason"].strip():
                 raise ValueError(f"{context}: exclude requires a boolean value and a reason")
 
@@ -4197,9 +4322,15 @@ def apply_curated(merged: dict[str, dict], data_dir: Path) -> list[str]:
             continue
         sensor = merged[sid]
         for field, correction in fields.items():
-            if field != "exclude":
+            if field == "lifecycle_status":
+                sensor["lifecycle_status"] = None if correction["value"] == "active" else correction["value"]
+            elif field != "exclude":
                 value = correction["value"]
                 sensor[field] = set(value) if field in {"measures", "protocols"} else value
+        if not sensor.get("lifecycle_status"):  # a successor only beside a status
+            if (fields.get("successor") or {}).get("value"):
+                print(f"  WARNING: curated successor for {sid} dropped: it has no lifecycle_status", file=sys.stderr)
+            sensor["successor"] = None
         # Measures have legacy additions/removals at insertion time; bypass them
         # only when an exact curated set is present.
         sensor["_curated_measures"] = "measures" in fields
@@ -4376,6 +4507,8 @@ def merge_sensors(data_dir: Path, aliases: dict[str, str], quiet: bool = False) 
                 library_title=raw.get("description_is_library_title", False),
             ) if new_desc else (-1, -1, 0)
 
+            lifecycle = raw.get("lifecycle_status") if raw.get("lifecycle_status") in LIFECYCLE_STATUSES else None
+
             if existing is None:
                 # New entry
                 merged[canonical_id] = {
@@ -4395,6 +4528,11 @@ def merge_sensors(data_dir: Path, aliases: dict[str, str], quiet: bool = False) 
                     "_search_names": {raw.get("name", raw_id)},
                     "_from_alias": is_alias,
                     "_description_rank": rank,
+                    "_maker_protocols": source_name in MAKER_SOURCES and bool(raw.get("protocol")),
+                    "_maker_measures": source_name in MAKER_SOURCES and bool(raw.get("measures")),
+                    "lifecycle_status": lifecycle,
+                    "successor": (raw.get("successor") or None) if lifecycle else None,
+                    "_lifecycle_rank": lifecycle_rank(source_name) if lifecycle else -1,
                 }
             else:
                 # Enrich existing entry
@@ -4406,9 +4544,19 @@ def merge_sensors(data_dir: Path, aliases: dict[str, str], quiet: bool = False) 
 
                 existing["_search_names"].add(raw.get("name", raw_id))
 
-                # Multi-value: union
-                existing["measures"].update(raw.get("measures", []))
-                existing["protocols"].update(raw.get("protocol", []))
+                # Multi-value: union. A maker's page states its part's outputs and targets; a breakout
+                # board's interface can be its own (SparkFun's Qwiic boards of Winsen's analog GM-x02B gas
+                # sensors read them through an I2C ADC, 2026-12) and its prose lists gases the maker
+                # doesn't target (GM-512B's "ammonia"), so a board adds protocols or measures only to a
+                # part whose maker listed none.
+                if not (is_tier3 and existing["_maker_measures"]):
+                    existing["measures"].update(raw.get("measures", []))
+                if not (is_tier3 and existing["_maker_protocols"]):
+                    existing["protocols"].update(raw.get("protocol", []))
+                if source_name in MAKER_SOURCES and raw.get("protocol"):
+                    existing["_maker_protocols"] = True
+                if source_name in MAKER_SOURCES and raw.get("measures"):
+                    existing["_maker_measures"] = True
                 existing["platforms"].update(raw.get("platforms", []))
 
                 # URLs: append + dedup, max 10
@@ -4426,6 +4574,11 @@ def merge_sensors(data_dir: Path, aliases: dict[str, str], quiet: bool = False) 
                         existing["voltage"] = raw["voltage"]
                     if not existing["datasheet_url"] and raw.get("datasheet_url"):
                         existing["datasheet_url"] = raw["datasheet_url"]
+
+                if lifecycle and lifecycle_rank(source_name) > existing["_lifecycle_rank"]:
+                    existing["lifecycle_status"] = lifecycle
+                    existing["successor"] = raw.get("successor") or None
+                    existing["_lifecycle_rank"] = lifecycle_rank(source_name)
 
                 # Description: hardware quality first, authority and length break ties.
                 if rank > existing["_description_rank"]:
@@ -4464,9 +4617,10 @@ def build_db(merged: dict[str, dict], output_path: Path, quiet: bool = False):
 
     # Build to a temp path and atomically replace on success — an interrupted build never
     # leaves a missing/corrupt sensor.db (mirrors build_history_db.py / build_boards_db.py).
-    tmp_path = output_path.with_suffix(".db.tmp")
-    for suffix in ("", "-wal", "-shm"):
-        Path(str(tmp_path) + suffix).unlink(missing_ok=True)  # clear stale tmp from a prior crash
+    # The temp name is this build's own: the server rebuilds an outdated sensor.db on first use,
+    # and two processes starting together each build into their own file (the last swap wins).
+    tmp_path = output_path.with_suffix(f".{os.getpid()}-{secrets.token_hex(4)}.db.tmp")
+    _remove_stale_tmp(output_path)
 
     try:
         _build_into_tmp(merged, output_path, tmp_path)
@@ -4478,6 +4632,20 @@ def build_db(merged: dict[str, dict], output_path: Path, quiet: bool = False):
 
     if not quiet:
         print_stats(output_path)
+
+
+STALE_TMP_SECONDS = 3600  # a build takes seconds: an older temp file is a crashed build's
+
+
+def _remove_stale_tmp(output_path: Path) -> None:
+    """Delete temp files a crashed build left (an hour old), not another build's in progress."""
+    cutoff = time.time() - STALE_TMP_SECONDS
+    for leftover in output_path.parent.glob(f"{output_path.stem}.*db.tmp*"):
+        try:
+            if leftover.stat().st_mtime < cutoff:
+                leftover.unlink()
+        except OSError:
+            pass  # gone already, or held open by its build
 
 
 def _build_into_tmp(merged: dict[str, dict], output_path: Path, tmp_path: Path):
@@ -4521,6 +4689,8 @@ def _fill_tmp_and_swap(conn: sqlite3.Connection, merged: dict[str, dict], output
             fit_description(tidy_text(s["description"])),
             s["source_tier"],
             json.dumps(s["sources"]),
+            s.get("lifecycle_status"),
+            s.get("successor") if s.get("lifecycle_status") else None,
         ))
 
         measures = set(s["measures"])
@@ -4537,7 +4707,7 @@ def _fill_tmp_and_swap(conn: sqlite3.Connection, merged: dict[str, dict], output
             url_rows.append((sid, url))
 
     conn.executemany(
-        "INSERT INTO sensors VALUES (?,?,?,?,?,?,?,?,?,?)",
+        "INSERT INTO sensors VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
         sensor_rows,
     )
     conn.executemany("INSERT INTO sensor_measures VALUES (?,?)", measure_rows)
@@ -4673,6 +4843,14 @@ def build(data_dir: Path, output: Path, verbose: bool = True) -> None:
         for sid, names in json.loads(name_aliases.read_text(encoding="utf-8")).items():
             if sid in merged:
                 merged[sid]["_search_names"].update(names)
+
+    curated_file = data_dir / "sensors" / "curated.json"
+    curated_successors = frozenset(
+        sid for sid, fields in (json.loads(curated_file.read_text(encoding="utf-8")) if curated_file.exists()
+                                else {}).items() if isinstance(fields, dict) and "successor" in fields)
+    resolved = resolve_successors(merged, aliases, curated_successors)
+    if resolved and not quiet:
+        print(f"  Successors past a discontinued replacement: {resolved}")
 
     if not quiet:
         print(f"\nBuilding database ({len(merged)} sensors)...")

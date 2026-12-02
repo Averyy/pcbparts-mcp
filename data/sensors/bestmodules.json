@@ -2,13 +2,14 @@
   "source": "bestmodules",
   "source_url": "https://www.bestmodulescorp.com",
   "scraper_version": "1.0.0",
-  "scraped_at": "2026-12-02T02:12:57.704792+00:00",
+  "scraped_at": "2026-12-02T16:39:23.829437+00:00",
   "stats": {
     "sensor_count": 81,
     "total_pages_checked": 91,
     "skipped": 5,
     "errors": 0,
-    "kept_missing": 0
+    "kept_missing": 0,
+    "previous_sensor_count": null
   },
   "missed_scrapes": {},
   "sensors": [
@@ -284,6 +285,7 @@
       ],
       "manufacturer": "Holtek",
       "datasheet_url": "https://www.bestmodulescorp.com/en/amfile/file/download/file/339/product/1176/",
+      "voltage": "4-12",
       "type": "radar"
     },
     {
@@ -303,6 +305,7 @@
       ],
       "manufacturer": "Holtek",
       "datasheet_url": "https://www.bestmodulescorp.com/en/amfile/file/download/file/2451/product/1336/",
+      "voltage": "4-12",
       "type": "radar"
     },
     {
@@ -497,6 +500,7 @@
       ],
       "manufacturer": "Holtek",
       "datasheet_url": "https://www.bestmodulescorp.com/en/amfile/file/download/file/488/product/1259/",
+      "voltage": "4 or 4.2 or 6 or 9-16",
       "type": "strain_gauge"
     },
     {
@@ -685,7 +689,7 @@
       "urls": [
         "https://www.bestmodulescorp.com/en/bm92s2231-1.html"
       ],
-      "description": "Capacitive Fingerprint Sensor (450) BM92S2231-1. Storage capacity: 450 fingerprints (switchable to 1000 via command) - Effective sensing area: 9.6 x 12.8 mm - Image size: 192 x 256 pixels - Resolut...",
+      "description": "Capacitive Fingerprint Sensor (450) BM92S2231-1. Fingerprint capacity: 450 - Effective sensing area: 9.6 x 12.8 mm - Image size: 192 x 256 pixels - Resolution: 508dpi",
       "protocol": [
         "uart"
       ],

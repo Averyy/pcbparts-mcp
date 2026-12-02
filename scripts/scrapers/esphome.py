@@ -83,6 +83,9 @@ ESPHOME_UNIT_MEASURES = {
     "UNIT_HECTOPASCAL": "pressure",
     "UNIT_PASCAL": "pressure",
     "UNIT_PARTS_PER_MILLION": None,  # ambiguous (CO2 or VOC) — skip
+    # Only gas concentrations: SEN0321 ozone, SFA30/SFA40 formaldehyde, iAQ-Core TVOC (2026-12).
+    # SEN0321's only other signal was ICON_CHEMICAL_WEAPON, no longer read.
+    "UNIT_PARTS_PER_BILLION": "gas",
     "UNIT_MICROGRAMS_PER_CUBIC_METER": "particulate",
     "UNIT_BEATS_PER_MINUTE": "biometric",
     "UNIT_BECQUEREL_PER_CUBIC_METER": "radiation",
@@ -95,7 +98,8 @@ ESPHOME_UNIT_MEASURES = {
     "UNIT_KILOMETER": None,  # too ambiguous
     "UNIT_OHM": None,  # resistance reading, not a measure type
     "UNIT_KILOGRAM": "weight",
-    "UNIT_KILOMETER_PER_HOUR": "wind",
+    # km/h is a vehicle's speed on the Hi-Link LD2451 radar (2026-12); TX20's wind speed has CONF_WIND_SPEED
+    "UNIT_KILOMETER_PER_HOUR": None,
 }
 
 # DEVICE_CLASS_* -> measures (fills remaining gaps)
@@ -135,7 +139,8 @@ ESPHOME_ICON_MEASURES = {
     "ICON_FINGERPRINT": "biometric",
     "ICON_ACCOUNT": "face_recognition",
     "ICON_GAS_CYLINDER": "gas",
-    "ICON_CHEMICAL_WEAPON": "gas",
+    # ICON_CHEMICAL_WEAPON omitted: particulate sensors' icon (PMSX003, SPS30, HM3301; from 2026-11 the
+    # PM presets'), not a gas reading. Gas sensors name their gas or device class.
     "ICON_MOLECULE_CO2": "co2",
     "ICON_MOLECULE_CO": "co",
     # ICON_LIGHTBULB omitted — used for power/energy, not light sensing
@@ -177,7 +182,9 @@ ESPHOME_SKIP_COMPONENTS = {
     # Comms/network modules (not sensors)
     "sim800l",
     # Pure ADCs (not sensors, they just sample voltage)
-    "mcp3008", "mcp3204", "mcp3221", "adc128s102",
+    "mcp3008", "mcp3204", "mcp3221", "adc128s102", "ads131m0x",
+    # Power management ICs reporting their own rails (nPM1300, TPS65185 e-paper PMIC)
+    "npm1300", "tps65185",
     # Sensor-dir components that are NOT sensor ICs
     "am43",             # blind motor controller
     "bedjet",           # climate appliance
@@ -211,10 +218,41 @@ ESPHOME_NAME_OVERRIDES = {
 }
 
 
-def _extract_esphome_measures(all_content: str) -> set[str]:
+def esphome_sensor_kinds(sensor_init: str) -> dict[str, str]:
+    """ESPHome's sensor presets in sensor/__init__.py, each as the UNIT_/DEVICE_CLASS_ constants it
+    stands for: `VOLTAGE = SensorKind(UNIT_VOLT, DEVICE_CLASS_VOLTAGE)`, `PM25 =
+    _particulate(DEVICE_CLASS_PM25)`. From 2026-11 components pass them as
+    sensor_schema(kind=sensor.VOLTAGE) instead of naming the constants (esphome #22066 and
+    others), which hid 68 sensors' measures from this scraper. A preset's icon is left out: the
+    particulate presets' ICON_CHEMICAL_WEAPON isn't a gas reading."""
+    kinds = {}
+    for m in re.finditer(r'^([A-Z][A-Z0-9_]*)\s*=\s*(?:SensorKind|_particulate)\(((?:[^()]|\([^()]*\))*)\)',
+                         sensor_init, re.M):
+        constants = re.findall(r'\b(?:UNIT|DEVICE_CLASS)_[A-Z0-9_]+\b', m.group(2))
+        if constants:
+            kinds[m.group(1)] = " ".join(constants)
+    return kinds
+
+
+def _expand_sensor_kinds(all_content: str, kinds: dict[str, str]) -> str:
+    """Replace each kind=sensor.X (or an alias such as TEMPERATURE_KIND) by its preset's constants,
+    and a call of the IMU platform's helper (motion.)temperature_sensor_schema( (esphome #22107,
+    2026-11-30; LIS3DH, LSM6DS, ICM20689, QMI8658) by TEMPERATURE's."""
+    def kind(m: re.Match) -> str:
+        name = m.group(1)
+        return kinds.get(name) or kinds.get(name.removesuffix("_KIND")) or m.group(0)
+    all_content = re.sub(r'\bkind\s*=\s*(?:sensor\.)?([A-Z][A-Z0-9_]*)\b', kind, all_content)
+    if "TEMPERATURE" in kinds:
+        all_content = re.sub(r'(?<!def )\b(?:motion\.)?temperature_sensor_schema\(',
+                             lambda m: kinds["TEMPERATURE"] + " " + m.group(0), all_content)
+    return all_content
+
+
+def _extract_esphome_measures(all_content: str, kinds: dict[str, str] | None = None) -> set[str]:
     """Extract measures from ESPHome component source using all available signals.
 
-    Checks (in order): CONF_* keys, UNIT_* constants, DEVICE_CLASS_*, ICON_*.
+    Checks (in order): CONF_* keys, UNIT_* constants, DEVICE_CLASS_*, ICON_*. kinds: the sensor
+    presets (esphome_sensor_kinds), expanded first.
     """
     measures = set()
 
@@ -222,6 +260,8 @@ def _extract_esphome_measures(all_content: str) -> set[str]:
     # entities: GY-39's and MPL3115A2's altitude is computed from pressure, so its UNIT_METER
     # and DEVICE_CLASS_DISTANCE are not a distance sensor.
     all_content = re.sub(r'from\s+esphome\.const\s+import\s*(?:\([^()]*\)|[^\n]*)', '', all_content)
+    if kinds:
+        all_content = _expand_sensor_kinds(all_content, kinds)
     all_content = re.sub(r'CONF_ALTITUDE\)\s*:\s*sensor\.sensor_schema\((?:[^()]|\([^()]*\))*\)', '',
                          all_content)
     # Rainfall in mm (Hydreon RG-15) is precipitation, not a distance reading.
@@ -339,6 +379,168 @@ def esphome_docs_url(
     return f"{ESPHOME_SOURCE_TREE}/{dirs[0] if dirs else base_name}"
 
 
+# A part wired to an IMU's auxiliary interface is a separate part: ESPHome's bmi270 reads a BMM150
+# magnetometer through it (aux_device: BMM150; bmi270/sensor.py: "This sensor requires the parent
+# bmi270's 'aux_device' to be set to 'BMM150'"), and the BMI270 has no magnetometer of its own.
+# Its readings are left off the host (2026-12).
+AUX_DEVICE_MEASURES = {
+    "bmm150": {"magnetic_field"},
+}
+
+
+def esphome_aux_devices(content: str) -> set[str]:
+    """The devices a component's aux_device option names: cv.Optional(CONF_AUX_DEVICE,
+    default="NONE"): cv.one_of("NONE", "BMM150", upper=True) gives {"bmm150"}."""
+    devices = set()
+    for m in re.finditer(r'cv\.(?:Optional|Required)\(\s*CONF_AUX_DEVICE\b[^)]*\)\s*:\s*cv\.one_of\(([^)]*)\)',
+                         content):
+        devices.update(normalize_sensor_id(name) or name.lower() for name in re.findall(r'"([^"]+)"', m.group(1)))
+    devices.discard("none")
+    return devices
+
+
+def scan_esphome_components(components_dir: Path) -> tuple[dict[str, dict], int, int]:
+    """Each sensor IC's protocols, I2C addresses and measures from an ESPHome checkout's
+    esphome/components, merging _i2c/_spi/_uart variants: (by IC id, components skipped as
+    non-sensors, components with sensor support)."""
+    sensor_init = components_dir / "sensor" / "__init__.py"
+    kinds = esphome_sensor_kinds(sensor_init.read_text(encoding="utf-8", errors="ignore")
+                                 if sensor_init.exists() else "")
+    # Match both */sensor.py and */sensor/__init__.py patterns
+    sensor_file_hits = list(components_dir.glob("*/sensor.py"))
+    sensor_dir_hits = list(components_dir.glob("*/sensor/__init__.py"))
+    # Build list of (sensor_py_path, component_dir) tuples
+    sensor_entries = [(f, f.parent) for f in sensor_file_hits]
+    sensor_entries += [(f, f.parent.parent) for f in sensor_dir_hits]
+    # Deduplicate by component dir (some may have both)
+    seen_dirs = set()
+    unique_entries = []
+    for sensor_py, comp_dir in sensor_entries:
+        if comp_dir not in seen_dirs:
+            seen_dirs.add(comp_dir)
+            unique_entries.append((sensor_py, comp_dir))
+    sensor_entries = unique_entries
+    logger.info(f"Found {len(sensor_entries)} components with sensor support ({len(sensor_file_hits)} file, {len(sensor_dir_hits)} dir)")
+
+    # Aggregate by normalized IC id (to merge _i2c/_spi variants)
+    ic_data: dict[str, dict] = {}
+    skipped = 0
+
+    for sensor_py, comp_dir in sensor_entries:
+        comp_name = comp_dir.name
+
+        # Skip *_base dirs
+        if comp_name.endswith("_base"):
+            continue
+
+        # Skip non-sensor components (virtual, BLE consumer, utility meters)
+        if comp_name in ESPHOME_SKIP_COMPONENTS:
+            skipped += 1
+            continue
+
+        # Read sensor.py content
+        content = sensor_py.read_text(encoding="utf-8", errors="ignore")
+
+        # Skip fully deprecated components (CONFIG_SCHEMA = cv.invalid(...))
+        # but NOT components that only deprecate individual options
+        if re.search(r'CONFIG_SCHEMA\s*=\s*cv\.invalid\(', content):
+            continue
+
+        # Also read __init__.py if exists
+        init_py = comp_dir / "__init__.py"
+        init_content = init_py.read_text(encoding="utf-8", errors="ignore") if init_py.exists() else ""
+        all_content = content + "\n" + init_content
+
+        # Check for base component and read its __init__.py too
+        base_name = re.sub(r'_(i2c|spi|uart)$', '_base', comp_name)
+        if base_name != comp_name:
+            base_init = components_dir / base_name / "__init__.py"
+            if base_init.exists():
+                all_content += "\n" + base_init.read_text(encoding="utf-8", errors="ignore")
+            # Also read the base's sensor.py if it exists
+            base_sensor = components_dir / base_name / "sensor.py"
+            if base_sensor.exists():
+                all_content += "\n" + base_sensor.read_text(encoding="utf-8", errors="ignore")
+
+        # Strip variant suffix to get base IC name
+        base_ic = re.sub(r'_(i2c|spi|uart)$', '', comp_name)
+        # Apply name overrides (e.g., dallas_temp -> ds18b20)
+        ic_id = ESPHOME_NAME_OVERRIDES.get(base_ic, base_ic)
+        normalized = normalize_sensor_id(ic_id)
+        if normalized:
+            ic_id = normalized
+
+        # Protocol detection
+        protocols = set()
+        if 'i2c.I2CDevice' in all_content or re.search(r'DEPENDENCIES\s*=\s*\[.*"i2c"', all_content):
+            protocols.add("i2c")
+        if 'spi.SPIDevice' in all_content or re.search(r'DEPENDENCIES\s*=\s*\[.*"spi"', all_content):
+            protocols.add("spi")
+        if 'uart.UARTDevice' in all_content or re.search(r'DEPENDENCIES\s*=\s*\[.*"uart"', all_content):
+            protocols.add("uart")
+        if 'one_wire.OneWireDevice' in all_content or re.search(r'DEPENDENCIES\s*=\s*\[.*"one_wire"', all_content):
+            protocols.add("one_wire")
+        # BLE devices (Xiaomi thermometers, Aranet) are read from their advertisements
+        if re.search(r'(?:AUTO_LOAD|DEPENDENCIES)\s*=\s*\[[^\]]*"(?:esp32_ble_tracker|ble_client|ble_device_base)"',
+                     all_content):
+            protocols.add("ble")
+
+        # I2C address
+        i2c_addresses = set()
+        for m in re.finditer(r'i2c_device_schema\((?:default_address=)?(0x[0-9a-fA-F]+)', all_content):
+            addr = m.group(1).lower()
+            if addr != "0x00":  # filter invalid
+                i2c_addresses.add(addr)
+        for m in re.finditer(r'cv\.Optional.*CONF_ADDRESS.*default\s*=\s*(0x[0-9a-fA-F]+)', all_content):
+            addr = m.group(1).lower()
+            if addr != "0x00":
+                i2c_addresses.add(addr)
+
+        # Measures: known IC override or source code analysis
+        if ic_id in KNOWN_IC_MEASURES:
+            measures = set(KNOWN_IC_MEASURES[ic_id])
+        else:
+            measures = _extract_esphome_measures(all_content, kinds)
+            # An IMU's acceleration and gyroscope entities are the motion platform's, enabled by its
+            # own motion.py: motion_schema(LIS3DHComponent, has_accel=True, has_gyro=False)
+            motion_py = comp_dir / "motion.py"
+            motion = motion_py.read_text(encoding="utf-8", errors="ignore") if motion_py.exists() else ""
+            if re.search(r'\bhas_accel\s*=\s*True\b', motion):
+                measures.add("acceleration")
+            if re.search(r'\bhas_gyro\s*=\s*True\b', motion):
+                measures.add("gyroscope")
+            for aux in esphome_aux_devices(all_content + "\n" + motion):
+                if aux in AUX_DEVICE_MEASURES:
+                    measures -= AUX_DEVICE_MEASURES[aux]
+                else:
+                    logger.warning(f"ESPHome {comp_name}: aux device {aux} has no AUX_DEVICE_MEASURES entry; "
+                                   "its readings stay on the host")
+
+        # Aggregate variants
+        if ic_id not in ic_data:
+            ic_data[ic_id] = {
+                "comp_name": base_ic,
+                "component_dirs": [],
+                "protocols": set(),
+                "i2c_addresses": set(),
+                "measures": set(),
+            }
+        entry = ic_data[ic_id]
+        entry["component_dirs"].append(comp_name)
+        entry["protocols"].update(protocols)
+        entry["i2c_addresses"].update(i2c_addresses)
+        entry["measures"].update(measures)
+
+    # A preset this scraper can't resolve hides that entity's measure: say so in the run log
+    used = set()
+    for sensor_py, comp_dir in sensor_entries:
+        used.update(re.findall(r'\bkind\s*=\s*sensor\.([A-Z][A-Z0-9_]*)\b',
+                               sensor_py.read_text(encoding="utf-8", errors="ignore")))
+    if used - set(kinds):
+        logger.warning("ESPHome sensor presets not resolved: " + ", ".join(sorted(used - set(kinds))))
+    return ic_data, skipped, len(sensor_entries)
+
+
 def scrape_esphome(output_dir: Path) -> None:
     """Scrape ESPHome components for sensor protocol, i2c, and measures."""
     source_url = "https://github.com/esphome/esphome"
@@ -354,116 +556,7 @@ def scrape_esphome(output_dir: Path) -> None:
             raise RuntimeError(f"git clone failed: {result.stderr}")
 
         components_dir = clone_dir / "esphome" / "components"
-        # Match both */sensor.py and */sensor/__init__.py patterns
-        sensor_file_hits = list(components_dir.glob("*/sensor.py"))
-        sensor_dir_hits = list(components_dir.glob("*/sensor/__init__.py"))
-        # Build list of (sensor_py_path, component_dir) tuples
-        sensor_entries = [(f, f.parent) for f in sensor_file_hits]
-        sensor_entries += [(f, f.parent.parent) for f in sensor_dir_hits]
-        # Deduplicate by component dir (some may have both)
-        seen_dirs = set()
-        unique_entries = []
-        for sensor_py, comp_dir in sensor_entries:
-            if comp_dir not in seen_dirs:
-                seen_dirs.add(comp_dir)
-                unique_entries.append((sensor_py, comp_dir))
-        sensor_entries = unique_entries
-        logger.info(f"Found {len(sensor_entries)} components with sensor support ({len(sensor_file_hits)} file, {len(sensor_dir_hits)} dir)")
-
-        # Aggregate by normalized IC id (to merge _i2c/_spi variants)
-        ic_data: dict[str, dict] = {}
-        skipped = 0
-
-        for sensor_py, comp_dir in sensor_entries:
-            comp_name = comp_dir.name
-
-            # Skip *_base dirs
-            if comp_name.endswith("_base"):
-                continue
-
-            # Skip non-sensor components (virtual, BLE consumer, utility meters)
-            if comp_name in ESPHOME_SKIP_COMPONENTS:
-                skipped += 1
-                continue
-
-            # Read sensor.py content
-            content = sensor_py.read_text(encoding="utf-8", errors="ignore")
-
-            # Skip fully deprecated components (CONFIG_SCHEMA = cv.invalid(...))
-            # but NOT components that only deprecate individual options
-            if re.search(r'CONFIG_SCHEMA\s*=\s*cv\.invalid\(', content):
-                continue
-
-            # Also read __init__.py if exists
-            init_py = comp_dir / "__init__.py"
-            init_content = init_py.read_text(encoding="utf-8", errors="ignore") if init_py.exists() else ""
-            all_content = content + "\n" + init_content
-
-            # Check for base component and read its __init__.py too
-            base_name = re.sub(r'_(i2c|spi|uart)$', '_base', comp_name)
-            if base_name != comp_name:
-                base_init = components_dir / base_name / "__init__.py"
-                if base_init.exists():
-                    all_content += "\n" + base_init.read_text(encoding="utf-8", errors="ignore")
-                # Also read the base's sensor.py if it exists
-                base_sensor = components_dir / base_name / "sensor.py"
-                if base_sensor.exists():
-                    all_content += "\n" + base_sensor.read_text(encoding="utf-8", errors="ignore")
-
-            # Strip variant suffix to get base IC name
-            base_ic = re.sub(r'_(i2c|spi|uart)$', '', comp_name)
-            # Apply name overrides (e.g., dallas_temp -> ds18b20)
-            ic_id = ESPHOME_NAME_OVERRIDES.get(base_ic, base_ic)
-            normalized = normalize_sensor_id(ic_id)
-            if normalized:
-                ic_id = normalized
-
-            # Protocol detection
-            protocols = set()
-            if 'i2c.I2CDevice' in all_content or re.search(r'DEPENDENCIES\s*=\s*\[.*"i2c"', all_content):
-                protocols.add("i2c")
-            if 'spi.SPIDevice' in all_content or re.search(r'DEPENDENCIES\s*=\s*\[.*"spi"', all_content):
-                protocols.add("spi")
-            if 'uart.UARTDevice' in all_content or re.search(r'DEPENDENCIES\s*=\s*\[.*"uart"', all_content):
-                protocols.add("uart")
-            if 'one_wire.OneWireDevice' in all_content or re.search(r'DEPENDENCIES\s*=\s*\[.*"one_wire"', all_content):
-                protocols.add("one_wire")
-            # BLE devices (Xiaomi thermometers, Aranet) are read from their advertisements
-            if re.search(r'(?:AUTO_LOAD|DEPENDENCIES)\s*=\s*\[[^\]]*"(?:esp32_ble_tracker|ble_client|ble_device_base)"',
-                         all_content):
-                protocols.add("ble")
-
-            # I2C address
-            i2c_addresses = set()
-            for m in re.finditer(r'i2c_device_schema\((?:default_address=)?(0x[0-9a-fA-F]+)', all_content):
-                addr = m.group(1).lower()
-                if addr != "0x00":  # filter invalid
-                    i2c_addresses.add(addr)
-            for m in re.finditer(r'cv\.Optional.*CONF_ADDRESS.*default\s*=\s*(0x[0-9a-fA-F]+)', all_content):
-                addr = m.group(1).lower()
-                if addr != "0x00":
-                    i2c_addresses.add(addr)
-
-            # Measures: known IC override or source code analysis
-            if ic_id in KNOWN_IC_MEASURES:
-                measures = set(KNOWN_IC_MEASURES[ic_id])
-            else:
-                measures = _extract_esphome_measures(all_content)
-
-            # Aggregate variants
-            if ic_id not in ic_data:
-                ic_data[ic_id] = {
-                    "comp_name": base_ic,
-                    "component_dirs": [],
-                    "protocols": set(),
-                    "i2c_addresses": set(),
-                    "measures": set(),
-                }
-            entry = ic_data[ic_id]
-            entry["component_dirs"].append(comp_name)
-            entry["protocols"].update(protocols)
-            entry["i2c_addresses"].update(i2c_addresses)
-            entry["measures"].update(measures)
+        ic_data, skipped, components_checked = scan_esphome_components(components_dir)
 
         docs_pages = {
             branch: _esphome_docs_pages(branch, tmpdir) for branch, _site in ESPHOME_DOCS_SITES
@@ -493,7 +586,7 @@ def scrape_esphome(output_dir: Path) -> None:
             logger.info(f"Dropped {skipped_no_measures} sensors with no identifiable measures")
         stats = {
             "sensor_count": len(sensors),
-            "total_components_checked": len(sensor_entries),
+            "total_components_checked": components_checked,
             "skipped_non_sensor": skipped,
             "skipped_no_measures": skipped_no_measures,
         }

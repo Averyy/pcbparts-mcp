@@ -2,7 +2,7 @@
   "source": "dfrobot",
   "source_url": "https://github.com/DFRobot",
   "scraper_version": "1.0.0",
-  "scraped_at": "2026-12-02T02:13:49.230418+00:00",
+  "scraped_at": "2026-12-02T16:40:14.655581+00:00",
   "stats": {
     "sensor_count": 89,
     "total_repos": 504,
@@ -10,7 +10,8 @@
     "skipped_non_sensor": 105,
     "skipped_no_ic": 51,
     "library_properties_fetched": 80,
-    "kept_missing": 0
+    "kept_missing": 0,
+    "previous_sensor_count": null
   },
   "missed_scrapes": {},
   "sensors": [
@@ -1291,7 +1292,8 @@
       "id": "vl6180x",
       "name": "VL6180X",
       "measures": [
-        "distance"
+        "distance",
+        "tof"
       ],
       "platforms": [
         "arduino",

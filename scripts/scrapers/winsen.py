@@ -1,7 +1,8 @@
 """Winsen gas sensor scraper.
 
-Dynamic scraper that discovers all product pages from the sitemap,
-then extracts model, specs, protocols, and datasheet URLs from each page.
+Dynamic scraper that discovers all product pages from the site's listing pages (a fixed list
+plus every listing the site menu links) and the last scrape's pages, then extracts model,
+specs, protocols, and datasheet URLs from each page.
 """
 
 import logging
@@ -13,14 +14,22 @@ from urllib.parse import unquote
 
 import wafer
 
-from .common import infer_measures, make_sensor_entry, make_session, parse_supply_voltage, write_source_json
+from .common import (
+    _previous_source,
+    infer_measures,
+    make_sensor_entry,
+    make_session,
+    parse_supply_voltage,
+    write_source_json,
+)
 
 logger = logging.getLogger(__name__)
 
 BASE_URL = "https://www.winsen-sensor.com"
 
-# Product category listing pages — discovered from site navigation.
-# Each category page lists products with links to /product/{slug}.html
+# Product category listing pages. Each lists products with links to /product/{slug}.html.
+# Discovery also follows every listing the site menu links (see _menu_listing_links): the
+# technology categories below are not in the menu, the application pages are only there.
 CATEGORY_URLS = [
     # By target gas / measurand
     f"{BASE_URL}/co2-sensor/",
@@ -82,8 +91,9 @@ TYPE_RULES = [
     (r"\bphoto-?conduct\w*", [], "photoresistor"),
     # Flame sensors (pyroelectric flame detectors — before PIR)
     (r"\bflame\b", ["flame"], "pyroelectric"),
-    # PIR / pyroelectric (motion/presence — NOT flame)
-    (r"\bPIR\b|\bpyroelectric\b", ["motion", "pir"], "pir"),
+    # PIR / pyroelectric (motion/presence — NOT flame). A pyroelectric flame sensor (RD-913FB1,
+    # RP911, RPFA913CC: "pyroelectric effect") sees a flame's flicker, not people moving.
+    (r"(?s)^(?!.*\bflame\b).*(?:\bPIR\b|\bpyroelectric\b)", ["motion", "pir"], "pir"),
     # Non-contact (thermal radiation) temperature, e.g. the ZMT510-A boil-dry sensor
     (r"\bboil-dry\b|\bthermal\s+radiation\b", ["ir_temperature"], None),
     # Thermopile / IR temperature. A "Thermopile Gas Sensor" (RTGA71) is the IR detector inside an
@@ -110,6 +120,10 @@ TYPE_RULES = [
     (r"\bliquid level\b|\blevel transmitter\b|\bwater level\b", ["level"], None),
     # Specific gas types (must be after CO2)
     (r"\bCO\b(?!\s*2).*(?:sensor|module|detect)", ["co"], "electrochemical"),
+    # Spelled out ("MP-7 Carbon Monoxide GAS SENSOR", "MQ-7B Semiconductor Sensor for Carbon
+    # Monoxide"), which the rule above missed. With "gas": these were gas sensors by the target
+    # default, and keep that. No type: MQ-7B and MP-7 are semiconductor parts, not cells.
+    (r"\bcarbon\s+monoxide\b", ["co", "gas"], None),
     (r"\bO2\b|(?<!dissolved )\boxygen\b", ["oxygen"], "electrochemical"),
     (r"\bO3\b|\bozone\b", ["gas", "ozone"], "electrochemical"),
     (r"\bNH3\b(?!-N)|\bammonia\b(?!\s*&?\s*nitrogen)", ["gas", "nh3"], "electrochemical"),
@@ -143,6 +157,7 @@ TYPE_RULES = [
 
 # Compile patterns
 _TYPE_RULES = [(re.compile(pat, re.IGNORECASE), measures, stype) for pat, measures, stype in TYPE_RULES]
+_TARGET_CO_RE = re.compile(r"\bCO\b(?!\s*2)")
 
 # Skip non-sensor products
 SKIP_KEYWORDS = {"accessory", "accessories", "adapter", "cable", "connector", "ion generator",
@@ -154,7 +169,8 @@ DISCOVERY_SECONDS = 900
 
 
 def _discover_product_urls(session: wafer.SyncSession) -> list[str]:
-    """Discover all product page URLs by crawling category listing pages.
+    """Discover all product page URLs by crawling category listing pages and the listing pages
+    the site menu links.
 
     More reliable than sitemap.xml which hasn't been updated since ~2023.
     """
@@ -164,10 +180,13 @@ def _discover_product_urls(session: wafer.SyncSession) -> list[str]:
     # 13 of 30 timed out on 2026-11-10 and their products went unscraped. Give them longer
     # tries, and retry the failures once after the first pass.
     pending = list(CATEGORY_URLS)
+    listings = set(pending)
+    menu_found = False
     deadline = time.monotonic() + DISCOVERY_SECONDS  # the whole sensor scrape job has 60 minutes
     for attempt in (1, 2):
         failed = []
-        for cat_url in pending:
+        while pending:
+            cat_url = pending.pop(0)
             if time.monotonic() > deadline:
                 logger.warning(f"Category discovery passed {DISCOVERY_SECONDS}s; skipping {cat_url}")
                 failed.append(cat_url)
@@ -175,16 +194,55 @@ def _discover_product_urls(session: wafer.SyncSession) -> list[str]:
             text = _fetch_category(session, cat_url)
             if text is None:
                 failed.append(cat_url)
-            else:
-                _collect_product_links(text, seen)
+                continue
+            _collect_product_links(text, seen)
+            # Every page carries the menu: queue the listings it links that aren't queued yet
+            for link in _menu_listing_links(text):
+                menu_found = True
+                if link not in listings:
+                    listings.add(link)
+                    pending.append(link)
         if not failed:
             break
         logger.warning(f"{len(failed)} category pages failed on pass {attempt}"
                        + (", retrying" if attempt == 1 else ": " + ", ".join(failed)))
         pending = failed
 
-    logger.info(f"Discovered {len(seen)} unique product URLs from {len(CATEGORY_URLS)} category pages")
+    if not menu_found:
+        logger.warning("No site menu found on Winsen's listing pages: only the fixed category list was read")
+    logger.info(f"Discovered {len(seen)} unique product URLs from {len(listings)} listing pages")
     return sorted(seen)
+
+
+# Menu links that list no sensors: company and news pages, the sensor-principle articles, and the
+# gas sensor test systems (bench test instruments, not sensors).
+_NOT_LISTING_RE = re.compile(
+    r"^/(?:about-us|contact-us|distributor-recruitment)\.html$"
+    r"|^/(?:articles|new_faq|video|exhibition|knowledge|gas-sensor-test-system)(?:/|\.html|$)"
+)
+
+
+def _menu_listing_links(text: str) -> list[str]:
+    """The listing pages the site menu (`<ul id="mainNav">`) links: product and application
+    categories, the selection guides and the mining solution page, as absolute URLs.
+
+    Winsen's category listings dropped ZH101, ZH401 and ZHMT101 in 2026-12 while the Automotive
+    selection guide still links them. Product links in the menu (ZMT510-A) are left to
+    _collect_product_links.
+    """
+    menu = re.search(r'<ul\b[^>]*\bid="mainNav"[^>]*>(.*?)</nav>', text, re.DOTALL | re.IGNORECASE)
+    if not menu:
+        return []
+    links = []
+    for href in re.findall(r'href="([^"#]+)"', menu[1]):
+        path = re.sub(r"^https?://www\.winsen-sensor\.com", "", href.strip()).split("?")[0]
+        if (not path.startswith("/") or path.startswith("//") or path == "/"
+                or path.startswith("/product/") or _NOT_LISTING_RE.search(path)):
+            continue
+        link = BASE_URL + path
+        if link not in links:
+            links.append(link)
+    return links
 
 
 def _fetch_category(session: wafer.SyncSession, cat_url: str) -> str | None:
@@ -402,6 +460,10 @@ def _extract_specs(html: str) -> dict:
                 specs["target_gas"] = val
             if ("detection principle" in key or "sensor type" in key) and "detection_principle" not in specs:
                 specs["detection_principle"] = val
+            # The summary's range, for the description only: ZM01's spec table puts its range in a
+            # four-cell row's second pair, which isn't read ("See Manul" names none)
+            if ("detection range" in key or "measuring range" in key) and re.search(r"\d", val):
+                specs.setdefault("summary_range", val)
             if _is_output_key(key):
                 _add_output(specs, [val, *_spanned_values(rows0, index, key)])
             # Summary conditions may contain several semicolon-separated rails.
@@ -471,6 +533,43 @@ def _feature_outputs(html: str) -> list[str]:
 def _clean_title(raw: str) -> str:
     """Page title without the site name some pages append ("... Module | Winsen")."""
     return re.sub(r"\s*[|｜]\s*Winsen\s*$", "", unescape(raw).strip(), flags=re.I)
+
+
+# "(Discontinued) MH-711A Infrared CO2 Gas Sensor", "(Discontinued)MH-Z19B NDIR CO2 Module",
+# "(discontinued) ZRT510 Refrigerant R290 Sensor Module"
+_DISCONTINUED_TITLE_RE = re.compile(r"^\s*[(（]\s*discontinued\s*[)）]\s*", re.IGNORECASE)
+_DISCONTINUED_NOTE_RE = re.compile(r"\bhas\s+been\s+discontinued\b(.*?)(?:</td>|$)", re.IGNORECASE | re.DOTALL)
+_FIND_MORE_LINK_RE = re.compile(r"\bfind\s+more\s*<a\b[^>]*\bhref=\"([^\"]+)\"[^>]*>(.*?)</a>", re.IGNORECASE | re.DOTALL)
+_FIND_MORE_TEXT_RE = re.compile(r"(?:and\s+)?find\s+more\s+([A-Za-z0-9][\w.-]*?)\s*\.?", re.IGNORECASE)
+
+
+def _lifecycle(title: str, html: str) -> tuple[str, str | None, str | None]:
+    """The title without its "(Discontinued)" prefix, the lifecycle status ("obsolete" for a
+    discontinued product, else None) and the successor.
+
+    Winsen marks a discontinued product in its title ("(Discontinued)MH-Z19B NDIR CO2 Module"),
+    in its summary table's Notes row ("This product has been discontinued and find more
+    MH-T8041A", MH-T7042A), or both. The successor is the product the note links ("find more
+    <a href=".../product/gm-302c.html">GM-302C</a>"); a link to a category ("find more VOC
+    sensors", ZM01) names none. The note is read from the page's tables only: related-product
+    cards repeat other parts' titles.
+    """
+    stripped = _DISCONTINUED_TITLE_RE.sub("", title)
+    discontinued = stripped != title
+    successor = None
+    note = _DISCONTINUED_NOTE_RE.search("".join(re.findall(r"<table[^>]*>(.*?)</table>", html, re.DOTALL)))
+    if note:
+        discontinued = True
+        link = _FIND_MORE_LINK_RE.search(note[1])
+        if link and "/product/" in link[1]:
+            # The link's model, without the product words some links add ("FRn03P Flow Sensor")
+            model = next((word for word in _clean_html(link[2]).split() if re.search(r"\d", word)), None)
+            successor = model or _extract_model_from_url(link[1])
+        elif not link:
+            plain = _FIND_MORE_TEXT_RE.fullmatch(_clean_html(note[1]))
+            if plain and re.search(r"\d", plain[1]) and re.search(r"[A-Za-z]", plain[1]):
+                successor = plain[1]
+    return stripped, ("obsolete" if discontinued else None), successor
 
 
 def _is_supply_key(key: str) -> bool:
@@ -585,10 +684,33 @@ def _type_from_principle(principle: str) -> str | None:
         return "laser"
     if "mems" in p:
         return "mems"
+    # "Residential Ultrasonic Gas Flow Meter" (WSUS-CGL) was typed catalytic from its target gases;
+    # US1001 and US1010 say "Ultrasound"
+    if "ultraso" in p:
+        return "ultrasonic"
     return None
 
 
+# A flow sensor or meter measures flow: "gas" in its title or target names the medium it meters
+# ("Gas Flow Sensor FR03", "Residential Ultrasonic Gas Flow Meter"), not a gas it detects
+_FLOW_PART_RE = re.compile(r"\bflow\s+(?:sensor|meter)\b", re.IGNORECASE)
+# ...unless the product detects gas as well ("Gas Leak Detector with Flow Sensor")
+_GAS_DETECTOR_RE = re.compile(r"\b(?:detector|detection|alarm|leak)", re.IGNORECASE)
+
+
 def _classify_sensor(title: str, specs: dict) -> tuple[list[str], str | None]:
+    """Measures and type (_classify_measures); a flow sensor's medium is not a measure."""
+    measures, sensor_type = _classify_measures(title, specs)
+    if "flow" in measures and _FLOW_PART_RE.search(title) and not _GAS_DETECTOR_RE.search(title):
+        measures = [m for m in measures if m != "gas"]
+        # Its type is its own technology (a principle row, else the title's "Ultrasonic"/"MEMS"),
+        # never the metered gas's: "Residential Gas Flow Meter" for combustible gas isn't catalytic
+        sensor_type = (_type_from_principle(specs.get("detection_principle", ""))
+                       or _type_from_principle(title))
+    return measures, sensor_type
+
+
+def _classify_measures(title: str, specs: dict) -> tuple[list[str], str | None]:
     """Classify sensor into measures and type from title and specs.
 
     Collects ALL matching measures (for multi-function sensors like 4-in-1
@@ -612,6 +734,12 @@ def _classify_sensor(title: str, specs: dict) -> tuple[list[str], str | None]:
             if first_type is None and stype:
                 first_type = stype
 
+    # CO named in the target list: "CO, CH4" (ZE33), "CO, SO2, NO2, O3" (ZEHS04). The CO rule
+    # needs "sensor"/"module" after it, which a target list doesn't have; case-sensitive and in the
+    # target only, so title words can't match.
+    if _TARGET_CO_RE.search(specs.get("target_gas", "")):
+        all_measures.update(("co", "gas"))
+
     # Override type from detection_principle if available (more reliable)
     principle = specs.get("detection_principle", "")
     if principle:
@@ -622,12 +750,15 @@ def _classify_sensor(title: str, specs: dict) -> tuple[list[str], str | None]:
     if all_measures:
         return (sorted(all_measures), first_type)
 
-    # Fallback: if we have target_gas, it's probably a gas sensor
-    if specs.get("target_gas"):
-        return (["gas"], first_type)
-
     # The shared keyword rules before the gas default: Winsen also sells light, vibration and
-    # water-quality parts, which the default listed as gas sensors.
+    # water-quality parts, which the default listed as gas sensors. A product with a target can
+    # name its measures only in its range: ZH101 "Light and Rainfall Composite Sensor", target
+    # "Water & Light", range "Rainfall ... Light intensity ... Temperature ... Humidity".
+    if specs.get("target_gas"):
+        inferred = infer_measures(" ".join(filter(None, [combined, specs.get("detection_range")])))
+        # Otherwise it's probably a gas sensor
+        return (inferred or ["gas"], first_type)
+
     inferred = infer_measures(combined)
     if inferred:
         return (inferred, first_type)
@@ -689,24 +820,83 @@ def _build_description(title: str, specs: dict) -> str:
         # Only add if not already obvious from title
         if tg.lower() not in title.lower():
             parts.append(f"Target: {tg}")
-    if specs.get("detection_range"):
-        parts.append(f"Range: {specs['detection_range']}")
+    # The spec table's range, else the summary's; one without a number ("See manual") says nothing
+    ranges = [specs.get("detection_range"), specs.get("summary_range")]
+    if detection := next((r for r in ranges if r and re.search(r"\d", r)), None):
+        parts.append(f"Range: {detection}")
     desc = ". ".join(parts)
     if len(desc) > 200:
         desc = desc[:197] + "..."
     return desc
 
 
+_SPEC_HEADING_RE = re.compile(r">\s*Specifications\s*</h4>", re.IGNORECASE)
+
+
+def _page_problem(html: str) -> str | None:
+    """Why a product page looks incomplete, or None.
+
+    On the 2026-06-01, 09-01 and 12-02 scrapes the same 11 pages (ZM01, ZEH100, ZPHS01...)
+    arrived with their title, summary table and datasheet link but without the Specifications
+    table, and the parser read the summary as the spec table: their supply and protocols were
+    lost with no error logged.
+    """
+    if "</html>" not in html[-4096:].lower():
+        return "no </html> at the end"
+    if len(re.findall(r"<table\b", html, re.IGNORECASE)) != len(re.findall(r"</table>", html, re.IGNORECASE)):
+        return "unclosed table"
+    heading = _SPEC_HEADING_RE.search(html)
+    if heading is None:
+        return "no Specifications heading"
+    end = html.find("Technical Support:", heading.end())
+    if not re.search(r"<table\b", html[heading.end():end if end >= 0 else len(html)], re.IGNORECASE):
+        return "no table under Specifications"
+    return None
+
+
+def _checked_page(session: wafer.SyncSession, url: str, html: str, earlier: dict | None) -> str | None:
+    """The page to parse: `html`, or a refetched copy when `html` looks incomplete and the last
+    scrape's record for it (`earlier`) has a supply or protocols it would lose. None (skip the page
+    and count an error, so write_source_json keeps that record) when the refetch is incomplete too.
+    A page whose record had neither has nothing to lose and is parsed as it came."""
+    problem = _page_problem(html)
+    if problem is None:
+        return html
+    if not earlier or not (earlier.get("voltage") or earlier.get("protocol")):
+        logger.info(f"Page looks incomplete ({problem}); no earlier supply or protocols to keep: {url}")
+        return html
+    try:
+        resp = session.get(url, timeout=15)
+        again = resp.text if resp.status_code == 200 else None
+        second = _page_problem(again) if again is not None else f"HTTP {resp.status_code}"
+    except Exception as e:
+        again, second = None, f"fetch error: {e}"
+    if again is not None and second is None:
+        logger.info(f"Refetched a page that looked incomplete ({problem}): {url}")
+        return again
+    logger.warning(f"Incomplete page ({problem}; refetch: {second}), keeping the last scrape's "
+                   f"{earlier.get('id')}: {url}")
+    return None
+
+
 def scrape_winsen(output_dir: Path) -> None:
     """Scrape Winsen for gas and environmental sensors."""
     source_url = BASE_URL
-    logger.info("Discovering Winsen products from sitemap...")
+    logger.info("Discovering Winsen products from the category listings and site menu...")
 
     session = make_session(15)
-    product_urls = _discover_product_urls(session)
-    logger.info(f"Found {len(product_urls)} product pages")
+    listed = _discover_product_urls(session)
+    # The last scrape's pages too: Winsen drops products from its listings while their pages stay
+    # up (ZH101, ZH401 and ZHMT101 in 2026-12). A live one stays; a gone one (404/410) is left
+    # out, and write_source_json drops its record once its own link check sees it gone.
+    previous, _, _ = _previous_source(output_dir / "winsen.json")
+    earlier_by_url = {u: s for s in previous for u in s.get("urls", []) if isinstance(u, str)}
+    earlier_by_id = {s["id"]: s for s in previous}
+    unlisted = {u for u in earlier_by_url if u.startswith(BASE_URL + "/")} - set(listed)
+    product_urls = sorted(set(listed) | unlisted)
+    logger.info(f"Found {len(product_urls)} product pages ({len(unlisted)} only in the last scrape)")
 
-    if not product_urls:
+    if not listed:
         logger.error("No product URLs found — aborting")
         return
 
@@ -714,6 +904,8 @@ def scrape_winsen(output_dir: Path) -> None:
     sensor_data: dict[str, dict] = {}  # sensor_id -> collected data
     skipped = 0
     errors = 0
+    gone = []
+    dead_links = []
 
     for i, url in enumerate(product_urls):
         if (i + 1) % 50 == 0:
@@ -721,6 +913,12 @@ def scrape_winsen(output_dir: Path) -> None:
 
         try:
             resp = session.get(url, timeout=15)
+            # A last scrape's page that is gone isn't an error, nor is a listed one: Winsen's own menu
+            # links deleted pages (mh-z1341a, reg-x2212-13co2 and zed100 in 2026-12). Every page gone
+            # at once (a URL scheme change) empties the scrape, and the drop gate holds that.
+            if resp.status_code in (404, 410):
+                (gone if url in unlisted else dead_links).append(url)
+                continue
             if resp.status_code != 200:
                 logger.warning(f"HTTP {resp.status_code}: {url}")
                 errors += 1
@@ -730,14 +928,18 @@ def scrape_winsen(output_dir: Path) -> None:
             errors += 1
             continue
 
-        html = resp.text
+        earlier = earlier_by_url.get(url) or earlier_by_id.get(_make_sensor_id(_extract_model_from_url(url)))
+        html = _checked_page(session, url, resp.text, earlier)
+        if html is None:
+            errors += 1
+            continue
 
         # Extract title
         title_match = re.search(r"<title>([^<]+)</title>", html)
         if not title_match:
             errors += 1
             continue
-        title = _clean_title(title_match.group(1))
+        title, lifecycle_status, successor = _lifecycle(_clean_title(title_match.group(1)), html)
 
         # Skip non-sensor items
         title_lower = title.lower()
@@ -788,6 +990,8 @@ def scrape_winsen(output_dir: Path) -> None:
             "datasheet": datasheet,
             "voltage": voltage,
             "sensor_type": sensor_type,
+            "lifecycle_status": lifecycle_status,
+            "successor": successor,
         }
 
     # Build sensor entries
@@ -805,9 +1009,16 @@ def scrape_winsen(output_dir: Path) -> None:
             datasheet_url=data["datasheet"],
             voltage=data["voltage"],
             sensor_type=data["sensor_type"],
+            lifecycle_status=data["lifecycle_status"],
+            successor=data["successor"],
         ))
 
     logger.info(f"Scraped {len(sensors)} Winsen sensors ({skipped} skipped, {errors} errors)")
+    if gone:
+        logger.info(f"{len(gone)} pages from the last scrape are gone (404/410): {', '.join(gone)}")
+    if dead_links:
+        logger.warning(f"{len(dead_links)} listed pages are gone (404/410), dead links on Winsen's site: "
+                       f"{', '.join(dead_links)}")
 
     stats = {
         "sensor_count": len(sensors),

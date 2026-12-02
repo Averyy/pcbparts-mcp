@@ -2,19 +2,16 @@
   "source": "winsen",
   "source_url": "https://www.winsen-sensor.com",
   "scraper_version": "1.0.0",
-  "scraped_at": "2026-12-02T02:08:27.474569+00:00",
+  "scraped_at": "2026-12-02T21:40:17.925706+00:00",
   "stats": {
-    "sensor_count": 393,
-    "total_product_pages": 402,
-    "skipped": 5,
+    "sensor_count": 430,
+    "total_product_pages": 444,
+    "skipped": 7,
     "errors": 0,
-    "kept_missing": 6
+    "kept_missing": 2,
+    "previous_sensor_count": null
   },
   "missed_scrapes": {
-    "zh101": 1,
-    "zh401": 1,
-    "zhmt101": 1,
-    "zrt510r290": 1,
     "zi100zi101": 2,
     "zi121": 2
   },
@@ -81,8 +78,103 @@
       "urls": [
         "https://www.winsen-sensor.com/product/egts-sensor.html"
       ],
-      "description": "EGTS Sensor",
+      "description": "EGTS Sensor. Range: −40 ~ 850 ℃",
       "manufacturer": "Winsen"
+    },
+    {
+      "id": "fr03",
+      "name": "FR03",
+      "measures": [
+        "flow"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/fr03.html"
+      ],
+      "description": "Gas Flow Sensor FR03. Target: Mass gas flow monitoring of gas medium in the pipe. Range: 0.2/0.3/0.4/0.5SLM",
+      "manufacturer": "Winsen",
+      "voltage": "5-14",
+      "type": "mems",
+      "lifecycle_status": "obsolete",
+      "successor": "FRn03P"
+    },
+    {
+      "id": "fr03h",
+      "name": "FR03H",
+      "measures": [
+        "flow"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/fr03h.html"
+      ],
+      "description": "Gas Flow Sensor FR03H. Target: Mass gas flow monitoring of gases in the pipe. Range: 5L/min @20℃ 101.325kPa",
+      "manufacturer": "Winsen",
+      "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/fr03h.pdf",
+      "voltage": "4.9-14",
+      "type": "mems",
+      "lifecycle_status": "obsolete",
+      "successor": "FRn03H"
+    },
+    {
+      "id": "fr06",
+      "name": "FR06",
+      "measures": [
+        "flow"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/fr06.html"
+      ],
+      "description": "Flow Sensor FR06. Target: Flow monitoring of pipeline gas medium. Range: 150/200/300",
+      "manufacturer": "Winsen",
+      "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/fr06.pdf",
+      "voltage": "5-14",
+      "type": "mems",
+      "lifecycle_status": "obsolete",
+      "successor": "FRn06"
+    },
+    {
+      "id": "fr08h0a",
+      "name": "FR08-H0A",
+      "measures": [
+        "flow"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/fr08-h0a.html"
+      ],
+      "description": "FR08-H0A Thermal Mass Gas Flow Sensor. Target: Dry, non-corrosive gas",
+      "protocol": [
+        "analog"
+      ],
+      "manufacturer": "Winsen",
+      "voltage": "5-14",
+      "type": "mems",
+      "lifecycle_status": "obsolete",
+      "successor": "FRn08"
+    },
+    {
+      "id": "fr20",
+      "name": "FR20",
+      "measures": [
+        "flow"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/fr20.html"
+      ],
+      "description": "Gas Flow Sensor FR20. Target: Measure the mass flow of gases in the pipe, dry and non-corrosive gases. Range: 150/200/300",
+      "protocol": [
+        "analog",
+        "i2c"
+      ],
+      "manufacturer": "Winsen",
+      "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/fr20.pdf",
+      "voltage": "4.9-14",
+      "type": "mems",
+      "lifecycle_status": "obsolete",
+      "successor": "FRn20"
     },
     {
       "id": "frn03h",
@@ -225,7 +317,9 @@
       ],
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/gm-302b.pdf",
-      "type": "mems"
+      "type": "mems",
+      "lifecycle_status": "obsolete",
+      "successor": "GM-302C"
     },
     {
       "id": "gm302c",
@@ -698,7 +792,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/me2-c2h5oh-13%C3%9713.html"
       ],
-      "description": "ME2-C2H5OH-13×13 Alcohol Sensor. Target: C2H5OH Alcohol",
+      "description": "ME2-C2H5OH-13×13 Alcohol Sensor. Target: C2H5OH Alcohol. Range: 0-1mg/L, Max 2mg/L",
       "protocol": [
         "analog"
       ],
@@ -716,7 +810,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/me2-c2h5oh-%D1%8416.html"
       ],
-      "description": "ME2-C2H5OH-Ф16 Alcohol Sensor. Target: C2H5OH Alcohol",
+      "description": "ME2-C2H5OH-Ф16 Alcohol Sensor. Target: C2H5OH Alcohol. Range: 0-1mg/L, Max 2mg/L",
       "protocol": [
         "analog"
       ],
@@ -735,7 +829,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/me2-ch2o-%D1%8416.html"
       ],
-      "description": "ME2-CH2O-Ф16 HCHO Formaldehyde Sensor",
+      "description": "ME2-CH2O-Ф16 HCHO Formaldehyde Sensor. Range: 0-5/10ppm, Max 20/50ppm",
       "protocol": [
         "analog"
       ],
@@ -754,7 +848,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/me2-ch2o-16%C3%9715.html"
       ],
-      "description": "ME2-CH2O-16×15 HCHO Formaldehyde Sensor. Target: Formaldehyde (CH2O)",
+      "description": "ME2-CH2O-16×15 HCHO Formaldehyde Sensor. Target: Formaldehyde (CH2O). Range: 0-5ppm, Max 20ppm",
       "protocol": [
         "analog"
       ],
@@ -766,13 +860,14 @@
       "id": "me2co",
       "name": "ME2-CO",
       "measures": [
-        "co"
+        "co",
+        "gas"
       ],
       "platforms": [],
       "urls": [
         "https://www.winsen-sensor.com/product/me2-co-%CF%8620%C3%97164.html"
       ],
-      "description": "ME2-CO Electrochemical Carbon Monoxide Sensor",
+      "description": "ME2-CO Electrochemical Carbon Monoxide Sensor. Range: 0-1000ppm，Max 2000ppm",
       "protocol": [
         "analog"
       ],
@@ -791,7 +886,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/me2-co-%D1%8414x14.html"
       ],
-      "description": "ME2-CO-Ф14x14 Carbon Monoxide Gas Sensor. Target: Carbon Monoxide (CO)",
+      "description": "ME2-CO-Ф14x14 Carbon Monoxide Gas Sensor. Target: Carbon Monoxide (CO). Range: 0-1000ppm，Max 2000ppm",
       "protocol": [
         "analog"
       ],
@@ -810,7 +905,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/me2-co-%CF%8614x5.html"
       ],
-      "description": "ME2-CO-Φ14x5 Carbon Monoxide Gas Sensor",
+      "description": "ME2-CO-Φ14x5 Carbon Monoxide Gas Sensor. Range: 0~5000ppm max 10000",
       "protocol": [
         "analog"
       ],
@@ -822,19 +917,40 @@
       "id": "me2co14x50c",
       "name": "ME2-CO-Ф14x50-C",
       "measures": [
-        "co"
+        "co",
+        "gas"
       ],
       "platforms": [],
       "urls": [
         "https://www.winsen-sensor.com/product/me2-co-%D1%8414x50-c.html"
       ],
-      "description": "ME2-CO-Ф14x50-C Carbon Monoxide Sensor",
+      "description": "ME2-CO-Ф14x50-C Carbon Monoxide Sensor. Range: 0-1000ppm,Max 2000ppm",
       "protocol": [
         "analog"
       ],
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/me2-co-ф14x50-c.pdf",
       "type": "electrochemical"
+    },
+    {
+      "id": "me2o220",
+      "name": "ME2-O2-Ф20",
+      "measures": [
+        "oxygen"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/me2-o2-%D1%8420.html"
+      ],
+      "description": "ME2-O2-Ф20 Oxygen Sensor. Range: 0～25%Vol",
+      "protocol": [
+        "analog"
+      ],
+      "manufacturer": "Winsen",
+      "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/me2-o2-ф20.pdf",
+      "type": "electrochemical",
+      "lifecycle_status": "obsolete",
+      "successor": "MEu-O2"
     },
     {
       "id": "me2o3",
@@ -847,7 +963,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/me2-o3.html"
       ],
-      "description": "ME2-O3 O3 Gas Sensor",
+      "description": "ME2-O3 O3 Gas Sensor. Range: 0-10/100ppm,Max 200ppm",
       "protocol": [
         "analog"
       ],
@@ -866,7 +982,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/me2-o3-16x15.html"
       ],
-      "description": "ME2-O3-16x15 O3 Gas Sensor",
+      "description": "ME2-O3-16x15 O3 Gas Sensor. Range: 0-10/100ppm,Max 200ppm",
       "protocol": [
         "analog"
       ],
@@ -884,7 +1000,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/me3-c2h3cl.html"
       ],
-      "description": "ME3-C2H3Cl  Electrochemical Gas Sensor. Target: C2H3Cl (chloroethylene)",
+      "description": "ME3-C2H3Cl  Electrochemical Gas Sensor. Target: C2H3Cl (chloroethylene). Range: 0～20ppm",
       "protocol": [
         "analog"
       ],
@@ -920,7 +1036,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/me3-c2h6s.html"
       ],
-      "description": "ME3-C2H6S Electrochemical Gas Sensor",
+      "description": "ME3-C2H6S Electrochemical Gas Sensor. Range: 0～100ppm",
       "protocol": [
         "analog"
       ],
@@ -938,7 +1054,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/me3-c2h6s2.html"
       ],
-      "description": "ME3-C2H6S2 Electrochemical Gas Sensor",
+      "description": "ME3-C2H6S2 Electrochemical Gas Sensor. Range: 0～100ppm",
       "protocol": [
         "analog"
       ],
@@ -956,7 +1072,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/me3-c3h9n.html"
       ],
-      "description": "ME3-C3H9N Electrochemical Gas Sensor",
+      "description": "ME3-C3H9N Electrochemical Gas Sensor. Range: 0～100ppm",
       "protocol": [
         "analog"
       ],
@@ -974,7 +1090,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/me3-c6h6.html"
       ],
-      "description": "ME3-C6H6 Gas Sensor",
+      "description": "ME3-C6H6 Gas Sensor. Range: 0-100ppm, Max 500ppm",
       "protocol": [
         "analog"
       ],
@@ -992,7 +1108,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/me3-c7h8.html"
       ],
-      "description": "ME3-C7H8 Gas Sensor",
+      "description": "ME3-C7H8 Gas Sensor. Range: 0-500ppm, Max 1000ppm",
       "protocol": [
         "analog"
       ],
@@ -1010,7 +1126,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/me3-c8h8.html"
       ],
-      "description": "ME3-C8H8 Electrochemical Gas Sensor",
+      "description": "ME3-C8H8 Electrochemical Gas Sensor. Range: 0～100ppm",
       "protocol": [
         "analog"
       ],
@@ -1028,7 +1144,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/me3-ch2chcl.html"
       ],
-      "description": "ME3-C2H3Cl Gas Sensor. Target: C2H3Cl (chloroethylene)",
+      "description": "ME3-C2H3Cl Gas Sensor. Target: C2H3Cl (chloroethylene). Range: 0-20ppm, Max 100ppm",
       "protocol": [
         "analog"
       ],
@@ -1047,7 +1163,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/me3-ch2o.html"
       ],
-      "description": "ME3-CH2O Electrochemical HCHO Formaldehyde Sensor",
+      "description": "ME3-CH2O Electrochemical HCHO Formaldehyde Sensor. Range: 0～10ppm",
       "protocol": [
         "analog"
       ],
@@ -1065,7 +1181,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/me3-ch4s.html"
       ],
-      "description": "ME3-CH4S Electrochemical Gas sensor",
+      "description": "ME3-CH4S Electrochemical Gas sensor. Range: 0～100ppm",
       "protocol": [
         "analog"
       ],
@@ -1102,7 +1218,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/me3-co.html"
       ],
-      "description": "ME3-CO Carbon Monoxide Gas Sensor. Target: Carbon Monoxide (CO)",
+      "description": "ME3-CO Carbon Monoxide Gas Sensor. Target: Carbon Monoxide (CO). Range: 0-1000ppm, Max 2000ppm",
       "protocol": [
         "analog"
       ],
@@ -1120,7 +1236,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/me3-cs2.html"
       ],
-      "description": "ME3-CS2 Electrochemical Gas Sensor",
+      "description": "ME3-CS2 Electrochemical Gas Sensor. Range: 0～100ppm",
       "protocol": [
         "analog"
       ],
@@ -1138,7 +1254,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/me3-eto.html"
       ],
-      "description": "ME3-ETO Gas Sensor",
+      "description": "ME3-ETO Gas Sensor. Range: 0-20ppm, Max 100ppm",
       "protocol": [
         "analog"
       ],
@@ -1156,7 +1272,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/me3-h2.html"
       ],
-      "description": "ME3-H2 Gas Sensor",
+      "description": "ME3-H2 Gas Sensor. Range: 0-1000ppm, Max 2000ppm",
       "protocol": [
         "analog"
       ],
@@ -1193,7 +1309,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/me3-hcl.html"
       ],
-      "description": "ME3-HCL gas sensor",
+      "description": "ME3-HCL gas sensor. Range: 0～20ppm",
       "protocol": [
         "analog"
       ],
@@ -1211,7 +1327,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/me3-hcn.html"
       ],
-      "description": "ME3-HCN Hydrogen Cyanide Sensor",
+      "description": "ME3-HCN Hydrogen Cyanide Sensor. Range: 0-100ppm, Max 150ppm",
       "protocol": [
         "analog"
       ],
@@ -1229,7 +1345,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/me3-hf.html"
       ],
-      "description": "ME3-HF Gas Sensor",
+      "description": "ME3-HF Gas Sensor. Range: 0-10ppm, Max 100ppm",
       "protocol": [
         "analog"
       ],
@@ -1248,7 +1364,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/me3-nh3.html"
       ],
-      "description": "ME3-NH3 Gas Sensor",
+      "description": "ME3-NH3 Gas Sensor. Range: 0-100ppm, Max 200ppm",
       "protocol": [
         "analog"
       ],
@@ -1266,7 +1382,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/me3-no2.html"
       ],
-      "description": "ME3-NO2 Electrochemical Gas Sensor",
+      "description": "ME3-NO2 Electrochemical Gas Sensor. Range: 0-20ppm, Max 150ppm",
       "protocol": [
         "analog"
       ],
@@ -1285,7 +1401,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/me3-o3.html"
       ],
-      "description": "ME3-O3 Gas Sensor",
+      "description": "ME3-O3 Gas Sensor. Range: 0-10/20ppm, Max 50/100ppm",
       "protocol": [
         "analog"
       ],
@@ -1303,7 +1419,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/me3-ph3.html"
       ],
-      "description": "ME3-PH3 Gas Sensor",
+      "description": "ME3-PH3 Gas Sensor. Range: 0-10ppm, Max 20ppm",
       "protocol": [
         "analog"
       ],
@@ -1321,7 +1437,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/me3-so2.html"
       ],
-      "description": "ME3-SO2/HCL Gas Sensor",
+      "description": "ME3-SO2/HCL Gas Sensor. Range: 0-20ppm, SO2 Max 150ppm, HCL Max 200ppm",
       "protocol": [
         "analog"
       ],
@@ -1536,13 +1652,14 @@
       "id": "mesco",
       "name": "MEs-CO",
       "measures": [
-        "co"
+        "co",
+        "gas"
       ],
       "platforms": [],
       "urls": [
         "https://www.winsen-sensor.com/product/mes-co.html"
       ],
-      "description": "MEs-CO Carbon Monoxide sensor",
+      "description": "MEs-CO Carbon Monoxide sensor. Range: 0～1000ppm",
       "protocol": [
         "analog"
       ],
@@ -1554,13 +1671,14 @@
       "id": "meu2co",
       "name": "MEu-2CO",
       "measures": [
+        "co",
         "gas"
       ],
       "platforms": [],
       "urls": [
         "https://www.winsen-sensor.com/product/meu-2co.html"
       ],
-      "description": "MEu-2CO Carbon Monoxide Sensor Over 7 years lifetime. Target: Carbon monoxide(CO)",
+      "description": "MEu-2CO Carbon Monoxide Sensor Over 7 years lifetime. Target: Carbon monoxide(CO). Range: 0～500ppm,Max Range 1000ppm",
       "protocol": [
         "analog"
       ],
@@ -1578,7 +1696,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/meu-2o2.html"
       ],
-      "description": "MEu-2O2 Oxygen Sensor. Target: Oxygen(O2)",
+      "description": "MEu-2O2 Oxygen Sensor. Target: Oxygen(O2). Range: 0～25% VOL",
       "protocol": [
         "analog"
       ],
@@ -1590,13 +1708,14 @@
       "id": "meuco",
       "name": "MEu-CO",
       "measures": [
-        "co"
+        "co",
+        "gas"
       ],
       "platforms": [],
       "urls": [
         "https://www.winsen-sensor.com/product/meu-co.html"
       ],
-      "description": "MEu-CO Carbon Monoxide Sensor. Target: Carbon monoxide(CO)",
+      "description": "MEu-CO Carbon Monoxide Sensor. Target: Carbon monoxide(CO). Range: 0～1000ppm",
       "protocol": [
         "analog"
       ],
@@ -1615,7 +1734,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/meu-h2s.html"
       ],
-      "description": "MEu-H2S Hydrogen Sulfide Gas Sensor. Target: Hydrogen Sulfide(H2S)",
+      "description": "MEu-H2S Hydrogen Sulfide Gas Sensor. Target: Hydrogen Sulfide(H2S). Range: 0～100ppm",
       "protocol": [
         "analog"
       ],
@@ -1633,7 +1752,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/meu-o2.html"
       ],
-      "description": "MEu-O2 Oxygeon Sensor. Target: Oxygen(O2)",
+      "description": "MEu-O2 Oxygeon Sensor. Target: Oxygen(O2). Range: 0～25% VOL",
       "protocol": [
         "analog"
       ],
@@ -1651,13 +1770,29 @@
       "urls": [
         "https://www.winsen-sensor.com/product/mev-gh01.html"
       ],
-      "description": "MEv-GH01 Hydrogen Gas Sensor. Target: H2",
+      "description": "MEv-GH01 Hydrogen Gas Sensor. Target: H2. Range: 0～2000ppm",
       "protocol": [
         "analog"
       ],
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/mev-gh01.pdf",
       "type": "electrochemical"
+    },
+    {
+      "id": "mg812",
+      "name": "MG-812",
+      "measures": [
+        "co2"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/mg-812.html"
+      ],
+      "description": "MG-812 Low Power-Consumption CO2 Sensor. Range: 0~10000ppm CO2",
+      "manufacturer": "Winsen",
+      "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/mg-812.pdf",
+      "type": "semiconductor",
+      "lifecycle_status": "obsolete"
     },
     {
       "id": "mh410d",
@@ -1790,7 +1925,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/mh-711a.html"
       ],
-      "description": "(Discontinued) MH-711A Infrared CO2 Gas Sensor",
+      "description": "MH-711A Infrared CO2 Gas Sensor. Range: 0～5% Vol optional",
       "protocol": [
         "analog",
         "i2c",
@@ -1799,7 +1934,8 @@
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/mh-711a.pdf",
       "voltage": "4.5-5.5",
-      "type": "ndir"
+      "type": "ndir",
+      "lifecycle_status": "obsolete"
     },
     {
       "id": "mh712b",
@@ -1812,7 +1948,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/mh-712b.html"
       ],
-      "description": "(Discontinued) MH-712B Infrared CO2 Gas Sensor",
+      "description": "MH-712B Infrared CO2 Gas Sensor. Range: 0～5% Vol optional",
       "protocol": [
         "analog",
         "uart"
@@ -1820,7 +1956,29 @@
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/mh-712b.pdf",
       "voltage": "4.5-5.5",
-      "type": "ndir"
+      "type": "ndir",
+      "lifecycle_status": "obsolete"
+    },
+    {
+      "id": "mh741a",
+      "name": "MH-741A",
+      "measures": [
+        "gas"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/mh-741a.html"
+      ],
+      "description": "MH-741A Infrared CH4 Methane Gas Sensor. Target: CH4 methane, natural gas, combustible gas. Range: 0~100%VOL optional",
+      "protocol": [
+        "analog",
+        "i2c"
+      ],
+      "manufacturer": "Winsen",
+      "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/mh-741a.pdf",
+      "voltage": "4.5-5.5",
+      "type": "ndir",
+      "lifecycle_status": "obsolete"
     },
     {
       "id": "mh742b",
@@ -1832,7 +1990,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/mh-742b.html"
       ],
-      "description": "MH-742B Combustible Gas Sensor",
+      "description": "MH-742B Combustible Gas Sensor. Range: 0～100% Vol optional",
       "protocol": [
         "analog",
         "uart"
@@ -1840,7 +1998,25 @@
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/mh-742b.pdf",
       "voltage": "4.5-5.5",
-      "type": "ndir"
+      "type": "ndir",
+      "lifecycle_status": "obsolete"
+    },
+    {
+      "id": "mhl1141au100l",
+      "name": "MH-L1141A-U-100L",
+      "measures": [
+        "gas"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/mh-l1141a-u-100l.html"
+      ],
+      "description": "MH-L1141A-U-100L Laser Sensor. Target: Methane（CH4）. Range: 0~100%LEL",
+      "manufacturer": "Winsen",
+      "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/mh-l1141a-u-100l.pdf",
+      "voltage": "3.3-5",
+      "type": "laser",
+      "lifecycle_status": "obsolete"
     },
     {
       "id": "mht4041a",
@@ -1852,7 +2028,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/mh-t4041a.html"
       ],
-      "description": "MH-T4041A Low Power Consumption Infrared Gas Sensor. Target: Hydrocarbon flammable gases",
+      "description": "MH-T4041A Low Power Consumption Infrared Gas Sensor. Target: Hydrocarbon flammable gases. Range: 0～10% Vol optional(refer to sheet 2)",
       "protocol": [
         "uart"
       ],
@@ -1879,6 +2055,29 @@
       "voltage": "4.9-5.1"
     },
     {
+      "id": "mht7042a",
+      "name": "MH-T7042A",
+      "measures": [
+        "gas"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/mh-t7042a.html"
+      ],
+      "description": "MH-T7042A Infrared CH4 Gas Sensor. Target: Combustible gas(CH4). Range: 0~100%VOL optional",
+      "protocol": [
+        "analog",
+        "i2c",
+        "uart"
+      ],
+      "manufacturer": "Winsen",
+      "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/mh-t7042a.pdf",
+      "voltage": "4.5-5.5",
+      "type": "ndir",
+      "lifecycle_status": "obsolete",
+      "successor": "MH-T8041A"
+    },
+    {
       "id": "mht8041a",
       "name": "MH-T8041A",
       "measures": [
@@ -1888,7 +2087,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/mh-t8041a.html"
       ],
-      "description": "Industrial laser CH4 gas sensors MH-T8041A. Target: Methane (CH4)",
+      "description": "Industrial laser CH4 gas sensors MH-T8041A. Target: Methane (CH4). Range: 0-100.00%VOL",
       "manufacturer": "Winsen",
       "voltage": "3.3-5.5",
       "type": "laser"
@@ -1918,7 +2117,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/mh-td11.html"
       ],
-      "description": "CH4 Industrial Laser Methane Gas Sensor MH-TD11. Target: Methane (CH₄)",
+      "description": "CH4 Industrial Laser Methane Gas Sensor MH-TD11. Target: Methane (CH₄). Range: 0-5 % VOL",
       "manufacturer": "Winsen",
       "voltage": "3.6-5",
       "type": "laser"
@@ -1957,7 +2156,9 @@
       ],
       "manufacturer": "Winsen",
       "voltage": "4.9-5.1",
-      "type": "ndir"
+      "type": "ndir",
+      "lifecycle_status": "obsolete",
+      "successor": "MH-V1512A"
     },
     {
       "id": "mhz1341b",
@@ -1969,7 +2170,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/mh-z1341b.html"
       ],
-      "description": "MH-Z1341B NDIR Low Power Consumption Methane Gas Sensor. Target: Combustible gas",
+      "description": "MH-Z1341B NDIR Low Power Consumption Methane Gas Sensor. Target: Combustible gas. Range: 0~100%LEL optional",
       "protocol": [
         "uart"
       ],
@@ -1997,7 +2198,9 @@
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/mh-z14a.pdf",
       "voltage": "4.9-5.1",
-      "type": "ndir"
+      "type": "ndir",
+      "lifecycle_status": "obsolete",
+      "successor": "MH-Z16"
     },
     {
       "id": "mhz14b",
@@ -2017,7 +2220,9 @@
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/mh-z14b.pdf",
       "voltage": "4.9-5.1",
-      "type": "ndir"
+      "type": "ndir",
+      "lifecycle_status": "obsolete",
+      "successor": "MH-Z16"
     },
     {
       "id": "mhz1542br32",
@@ -2069,7 +2274,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/mh-z1911a.html"
       ],
-      "description": "MH-Z1911A NDIR CO2 Module",
+      "description": "MH-Z1911A NDIR CO2 Module. Range: 400~10000ppm optional",
       "protocol": [
         "pwm",
         "uart"
@@ -2089,7 +2294,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/mh-z19b.html"
       ],
-      "description": "(Discontinued)MH-Z19B NDIR CO2 Module. Range: 400~2000/5000/10000ppm(optional)",
+      "description": "MH-Z19B NDIR CO2 Module. Range: 400~2000/5000/10000ppm(optional)",
       "protocol": [
         "pwm",
         "uart"
@@ -2097,7 +2302,8 @@
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/mh-z19b.pdf",
       "voltage": "4.5-5.5",
-      "type": "ndir"
+      "type": "ndir",
+      "lifecycle_status": "obsolete"
     },
     {
       "id": "mhz19c",
@@ -2197,6 +2403,7 @@
       "id": "mp135",
       "name": "MP135",
       "measures": [
+        "co",
         "gas"
       ],
       "platforms": [],
@@ -2357,6 +2564,7 @@
       "id": "mp7",
       "name": "MP-7",
       "measures": [
+        "co",
         "gas"
       ],
       "platforms": [],
@@ -2793,6 +3001,7 @@
       "id": "mq7b",
       "name": "MQ-7B",
       "measures": [
+        "co",
         "gas"
       ],
       "platforms": [],
@@ -2825,6 +3034,7 @@
       "id": "mq9b",
       "name": "MQ-9B",
       "measures": [
+        "co",
         "gas"
       ],
       "platforms": [],
@@ -2847,7 +3057,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/mr007.html"
       ],
-      "description": "MR007 CH4 Methane C3H8 Propane Gas Sensor. Target: CH4 methane C3H8 propane, combustible gas, natural gas, coal gas, LPG gas",
+      "description": "MR007 CH4 Methane C3H8 Propane Gas Sensor. Target: CH4 methane C3H8 propane, combustible gas, natural gas, coal gas, LPG gas. Range: 0~100 LEL",
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/mr007.pdf",
       "voltage": "2.4-2.6",
@@ -2866,7 +3076,25 @@
       "description": "MR513 Hot-wire Alcohol Gas sensor. Target: C2H5OH, alcohol, ethanol",
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/mr513.pdf",
+      "voltage": "2.4-2.6",
       "type": "semiconductor"
+    },
+    {
+      "id": "mrt311",
+      "name": "MRT311",
+      "measures": [
+        "ir_temperature",
+        "temperature"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/mrt311.html"
+      ],
+      "description": "MRT311 Thermopile Temperature Sensor. Range: -30-100℃",
+      "manufacturer": "Winsen",
+      "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/mrt311.pdf",
+      "type": "thermopile",
+      "lifecycle_status": "obsolete"
     },
     {
       "id": "mrt311s",
@@ -2879,7 +3107,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/mrt311s.html"
       ],
-      "description": "MRT311S Thermopile Temperature Sensor",
+      "description": "MRT311S Thermopile Temperature Sensor. Range: -30-100℃",
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/mrt311s.pdf",
       "type": "thermopile"
@@ -2911,7 +3139,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/mrt511.html"
       ],
-      "description": "MRT511 Thermopile Temperature Sensor",
+      "description": "MRT511 Thermopile Temperature Sensor. Range: -30-100℃",
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/mrt511.pdf",
       "type": "thermopile"
@@ -2927,7 +3155,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/mrtd-3011.html"
       ],
-      "description": "RTT-D7211-5.5 Digital Thermopile Temperature Sensor",
+      "description": "RTT-D7211-5.5 Digital Thermopile Temperature Sensor. Range: -20-250℃",
       "manufacturer": "Winsen",
       "voltage": "2.6-5.5",
       "type": "thermopile"
@@ -2945,6 +3173,22 @@
       ],
       "description": "MS-Z202 Temperature and Humidity Sensor. Range: 10-90%RH（@ 0-60℃）",
       "manufacturer": "Winsen"
+    },
+    {
+      "id": "msz3",
+      "name": "MS-Z3",
+      "measures": [
+        "humidity",
+        "temperature"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/ms-z3.html"
+      ],
+      "description": "MS-Z3 Macromolecule Humidity Sensor. Target: Environment relative humidity,temperature. Range: 10~90%RH(0~60℃)",
+      "manufacturer": "Winsen",
+      "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/ms-z3.pdf",
+      "lifecycle_status": "obsolete"
     },
     {
       "id": "msz302",
@@ -2971,7 +3215,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/mw-o101.html"
       ],
-      "description": "MW-O101 dissolved oxygen water quality detection sensor. Target: Solution",
+      "description": "MW-O101 dissolved oxygen water quality detection sensor. Target: Solution. Range: 0～20 mg/L",
       "protocol": [
         "analog"
       ],
@@ -2989,7 +3233,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/mw-o201.html"
       ],
-      "description": "MW-O201 dissolved oxygen water quality detection sensor. Target: Liquid",
+      "description": "MW-O201 dissolved oxygen water quality detection sensor. Target: Liquid. Range: 0～20 mg/L",
       "protocol": [
         "analog"
       ],
@@ -3007,7 +3251,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/mw-orp101.html"
       ],
-      "description": "MW-ORP101 water quality detection sensor. Target: Liquid",
+      "description": "MW-ORP101 water quality detection sensor. Target: Liquid. Range: -2000 mV ~﹢2000 mV",
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/mw-orp101.pdf"
     },
@@ -3022,7 +3266,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/mw-ph101.html"
       ],
-      "description": "MW-pH101 water quality detection sensor. Target: Liquid",
+      "description": "MW-pH101 water quality detection sensor. Target: Liquid. Range: 1～14",
       "protocol": [
         "analog"
       ],
@@ -3040,7 +3284,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/mw-rcl101.html"
       ],
-      "description": "MW-RCl101 residual chlorine water quality sensor. Target: Solution",
+      "description": "MW-RCl101 residual chlorine water quality sensor. Target: Solution. Range: 0～20 mg/L",
       "protocol": [
         "analog"
       ],
@@ -3057,7 +3301,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/mw-tds101.html"
       ],
-      "description": "MW-TDS101 TDS Water Quality Sensor",
+      "description": "MW-TDS101 TDS Water Quality Sensor. Range: 0-2000ppm",
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/mw-tds101.pdf"
     },
@@ -3071,7 +3315,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/mw-tds110.html"
       ],
-      "description": "MW-TDS110 TDS Water Quality Sensor",
+      "description": "MW-TDS110 TDS Water Quality Sensor. Range: 0-2000ppm",
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/mw-tds110.pdf"
     },
@@ -3085,7 +3329,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/pas-co2.html"
       ],
-      "description": "H101-CO2-Z8S-U-40kP Photoacoustic PAS Carbon Dioxide CO2 Sensor. Target: CO₂",
+      "description": "H101-CO2-Z8S-U-40kP Photoacoustic PAS Carbon Dioxide CO2 Sensor. Target: CO₂. Range: 400 - 5000 ppm (expandable to 40000 ppm)",
       "protocol": [
         "uart"
       ],
@@ -3115,7 +3359,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/pt1000-csmd.html"
       ],
-      "description": "Pt1000-CSMD Thin-Film Platinum Resistance Temperature Sensor",
+      "description": "Pt1000-CSMD Thin-Film Platinum Resistance Temperature Sensor. Range: -50℃ to 400℃",
       "manufacturer": "Winsen"
     },
     {
@@ -3141,7 +3385,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/pt100-csmd.html"
       ],
-      "description": "Pt100-CSMD Thin-Film Platinum Resistance Temperature Sensor",
+      "description": "Pt100-CSMD Thin-Film Platinum Resistance Temperature Sensor. Range: -50℃ to 400℃",
       "manufacturer": "Winsen"
     },
     {
@@ -3175,6 +3419,24 @@
       "type": "pir"
     },
     {
+      "id": "rd624",
+      "name": "RD-624",
+      "measures": [
+        "motion",
+        "pir"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/rd-624.html"
+      ],
+      "description": "RD-624 PIR Pyroelectric Infrared Sensor. Target: human body induction",
+      "manufacturer": "Winsen",
+      "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/rd-624.pdf",
+      "voltage": "3-15",
+      "type": "pir",
+      "lifecycle_status": "obsolete"
+    },
+    {
       "id": "rd626w",
       "name": "RD-626W",
       "measures": [
@@ -3195,9 +3457,7 @@
       "id": "rd913fb1",
       "name": "RD-913FB1",
       "measures": [
-        "flame",
-        "motion",
-        "pir"
+        "flame"
       ],
       "platforms": [],
       "urls": [
@@ -3207,15 +3467,14 @@
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/rd-913fb1.pdf",
       "voltage": "2-15",
-      "type": "pyroelectric"
+      "type": "pyroelectric",
+      "lifecycle_status": "obsolete"
     },
     {
       "id": "rd913fb2",
       "name": "RD-913FB2",
       "measures": [
-        "flame",
-        "motion",
-        "pir"
+        "flame"
       ],
       "platforms": [],
       "urls": [
@@ -3225,15 +3484,14 @@
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/rd-913fb2.pdf",
       "voltage": "2-15",
-      "type": "pyroelectric"
+      "type": "pyroelectric",
+      "lifecycle_status": "obsolete"
     },
     {
       "id": "rd913fb3",
       "name": "RD-913FB3",
       "measures": [
-        "flame",
-        "motion",
-        "pir"
+        "flame"
       ],
       "platforms": [],
       "urls": [
@@ -3243,15 +3501,14 @@
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/rd-913fb3.pdf",
       "voltage": "2-15",
-      "type": "pyroelectric"
+      "type": "pyroelectric",
+      "lifecycle_status": "obsolete"
     },
     {
       "id": "rd913fb4",
       "name": "RD-913FB4",
       "measures": [
-        "flame",
-        "motion",
-        "pir"
+        "flame"
       ],
       "platforms": [],
       "urls": [
@@ -3261,15 +3518,14 @@
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/rd-913fb4.pdf",
       "voltage": "2-15",
-      "type": "pyroelectric"
+      "type": "pyroelectric",
+      "lifecycle_status": "obsolete"
     },
     {
       "id": "rd913fb5",
       "name": "RD-913FB5",
       "measures": [
-        "flame",
-        "motion",
-        "pir"
+        "flame"
       ],
       "platforms": [],
       "urls": [
@@ -3279,7 +3535,8 @@
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/rd-913fb5.pdf",
       "voltage": "2-15",
-      "type": "pyroelectric"
+      "type": "pyroelectric",
+      "lifecycle_status": "obsolete"
     },
     {
       "id": "rda223",
@@ -3460,9 +3717,7 @@
       "id": "rp911",
       "name": "RP911",
       "measures": [
-        "flame",
-        "motion",
-        "pir"
+        "flame"
       ],
       "platforms": [],
       "urls": [
@@ -3473,6 +3728,91 @@
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/rp911.pdf",
       "voltage": "2-15",
       "type": "pyroelectric"
+    },
+    {
+      "id": "rpfa913cc",
+      "name": "RPFA913CC",
+      "measures": [
+        "flame"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/rpfa913cc.html"
+      ],
+      "description": "RPFA913CC Pyro-electric Flame sensor",
+      "manufacturer": "Winsen",
+      "voltage": "2-15",
+      "type": "pyroelectric",
+      "lifecycle_status": "obsolete",
+      "successor": "RP911"
+    },
+    {
+      "id": "rpfa913cd",
+      "name": "RPFA913CD",
+      "measures": [
+        "flame"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/rpfa913cd.html"
+      ],
+      "description": "RPFA913CD Pyro-electric Flame sensor",
+      "manufacturer": "Winsen",
+      "voltage": "2-15",
+      "type": "pyroelectric",
+      "lifecycle_status": "obsolete",
+      "successor": "RP911"
+    },
+    {
+      "id": "rpfa913ce",
+      "name": "RPFA913CE",
+      "measures": [
+        "flame"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/rpfa913ce.html"
+      ],
+      "description": "RPFA913CE Pyro-electric Flame sensor",
+      "manufacturer": "Winsen",
+      "voltage": "2-15",
+      "type": "pyroelectric",
+      "lifecycle_status": "obsolete",
+      "successor": "RP911"
+    },
+    {
+      "id": "rpfa913cf",
+      "name": "RPFA913CF",
+      "measures": [
+        "flame"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/rpfa913cf.html"
+      ],
+      "description": "RPFA913CF Pyro-electric Flame sensor",
+      "manufacturer": "Winsen",
+      "voltage": "2-15",
+      "type": "pyroelectric",
+      "lifecycle_status": "obsolete",
+      "successor": "RP911"
+    },
+    {
+      "id": "rpfa913cg",
+      "name": "RPFA913CG",
+      "measures": [
+        "flame"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/rpfa913cg.html"
+      ],
+      "description": "RPFA913CG Pyro-electric Flame sensor",
+      "manufacturer": "Winsen",
+      "voltage": "2-15",
+      "type": "pyroelectric",
+      "lifecycle_status": "obsolete",
+      "successor": "RP911"
     },
     {
       "id": "rpta628",
@@ -3537,7 +3877,8 @@
       "description": "RTGA71 Thermopile Gas Sensor. Target: CO2",
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/rtga71.pdf",
-      "type": "ndir"
+      "type": "ndir",
+      "lifecycle_status": "obsolete"
     },
     {
       "id": "rtta71",
@@ -3550,7 +3891,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/rtta71.html"
       ],
-      "description": "RTTA71 Thermopile Temperature Sensor",
+      "description": "RTTA71 Thermopile Temperature Sensor. Range: -30-125℃",
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/rtta71.pdf",
       "type": "thermopile"
@@ -3573,6 +3914,7 @@
       "id": "smx100",
       "name": "SMX100",
       "measures": [
+        "co",
         "gas",
         "h2s",
         "oxygen"
@@ -3600,7 +3942,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/ue-nh3.html"
       ],
-      "description": "UE-NH3 Electrochemical Gas Sensor. Target: AmmoniaNH3",
+      "description": "UE-NH3 Electrochemical Gas Sensor. Target: AmmoniaNH3. Range: 0～100ppm",
       "protocol": [
         "analog"
       ],
@@ -3625,7 +3967,7 @@
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/us1000.pdf",
       "voltage": "4.5-13.2",
-      "type": "electrochemical"
+      "type": "ultrasonic"
     },
     {
       "id": "us1001",
@@ -3643,7 +3985,7 @@
       ],
       "manufacturer": "Winsen",
       "voltage": "4.5-13.2",
-      "type": "electrochemical"
+      "type": "ultrasonic"
     },
     {
       "id": "us1010",
@@ -3662,7 +4004,7 @@
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/us1010.pdf",
       "voltage": "4.5-13.2",
-      "type": "electrochemical"
+      "type": "ultrasonic"
     },
     {
       "id": "wai01",
@@ -3923,6 +4265,34 @@
       "manufacturer": "Winsen"
     },
     {
+      "id": "wpak65",
+      "name": "WPAK65",
+      "measures": [
+        "pressure"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/wpak65.html"
+      ],
+      "description": "WPAK65 General Type Isolation-Film Pressure Sensor. Range: -100kPa～0～10kPa…16MPa",
+      "manufacturer": "Winsen",
+      "lifecycle_status": "obsolete"
+    },
+    {
+      "id": "wpak66",
+      "name": "WPAK66",
+      "measures": [
+        "pressure"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/wpak66.html"
+      ],
+      "description": "WPAK66 General Type Isolation-Film Pressure Sensor. Range: 6MPa…60MPa",
+      "manufacturer": "Winsen",
+      "lifecycle_status": "obsolete"
+    },
+    {
       "id": "wpak67",
       "name": "WPAK67",
       "measures": [
@@ -3939,6 +4309,20 @@
       "manufacturer": "Winsen"
     },
     {
+      "id": "wpak68",
+      "name": "WPAK68",
+      "measures": [
+        "pressure"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/wpak68.html"
+      ],
+      "description": "WPAK68 General Type Isolation-Film Pressure Sensor. Range: -100kPa～0～10kPa…100MPa",
+      "manufacturer": "Winsen",
+      "lifecycle_status": "obsolete"
+    },
+    {
       "id": "wpak69",
       "name": "WPAK69",
       "measures": [
@@ -3951,6 +4335,20 @@
       "description": "WPAK69 General Type Isolation-Film Pressure Sensor. Range: -100kPa～0～10kPa…10MPa",
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/wpak69.pdf"
+    },
+    {
+      "id": "wpak70",
+      "name": "WPAK70",
+      "measures": [
+        "pressure"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/wpak70.html"
+      ],
+      "description": "WPAK70 General Type Isolation-Film Pressure Sensor. Range: -100kPa～0～10kPa…10MPa",
+      "manufacturer": "Winsen",
+      "lifecycle_status": "obsolete"
     },
     {
       "id": "wpak76",
@@ -4065,7 +4463,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/wpas12.html"
       ],
-      "description": "WPAS12 Plastic Package Pressure Sensor. Range: Pamb",
+      "description": "WPAS12 Plastic Package Pressure Sensor",
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/wpas12.pdf",
       "voltage": "4.5-5.5"
@@ -4222,6 +4620,24 @@
       "voltage": "3.3-5.5"
     },
     {
+      "id": "wpck05",
+      "name": "WPCK05",
+      "measures": [
+        "pressure"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/wpck05.html"
+      ],
+      "description": "WPCK05 Diffused Silicon Pressure Transmitter",
+      "protocol": [
+        "analog"
+      ],
+      "manufacturer": "Winsen",
+      "voltage": "12-30",
+      "lifecycle_status": "obsolete"
+    },
+    {
       "id": "wpck07",
       "name": "WPCK07",
       "measures": [
@@ -4285,7 +4701,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/wpck16.html"
       ],
-      "description": "WPCK16 Diffused Silicon Pressure Transmitter",
+      "description": "WPCK16 Diffused Silicon Pressure Transmitter. Range: 8-30V for 4-20mA and RS485 outputs",
       "protocol": [
         "analog",
         "i2c",
@@ -4293,6 +4709,23 @@
       ],
       "manufacturer": "Winsen",
       "voltage": "8-30"
+    },
+    {
+      "id": "wpck62",
+      "name": "WPCK62",
+      "measures": [
+        "pressure"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/wpck62.html"
+      ],
+      "description": "WPCK62 Diffussed Silicon Pressure Transmitter",
+      "protocol": [
+        "analog"
+      ],
+      "manufacturer": "Winsen",
+      "lifecycle_status": "obsolete"
     },
     {
       "id": "wpck63",
@@ -4416,12 +4849,28 @@
       "type": "mems"
     },
     {
+      "id": "wsm1300",
+      "name": "WS-M1300",
+      "measures": [
+        "co",
+        "co2",
+        "formaldehyde",
+        "gas",
+        "voc"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/ws-m1300.html"
+      ],
+      "description": "IAQ Indoor Air Quality Monitor WS-M1300. Target: PM, CO2, TVOC, CH2O, CO, T & H",
+      "manufacturer": "Winsen",
+      "type": "ndir"
+    },
+    {
       "id": "wsm8000a",
       "name": "WS-M8000A",
       "measures": [
-        "flame",
-        "motion",
-        "pir"
+        "flame"
       ],
       "platforms": [],
       "urls": [
@@ -4455,8 +4904,7 @@
       "id": "wsuscgl",
       "name": "WSUS-CGL",
       "measures": [
-        "flow",
-        "gas"
+        "flow"
       ],
       "platforms": [],
       "urls": [
@@ -4465,7 +4913,7 @@
       "description": "Residential Ultrasonic Gas Flow Meter. Target: CH4 methane, Natural Gas, LPG Gas and other combustible gas",
       "manufacturer": "Winsen",
       "voltage": "6",
-      "type": "catalytic"
+      "type": "ultrasonic"
     },
     {
       "id": "wvi01",
@@ -4607,7 +5055,8 @@
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/zc08-h2.pdf",
       "voltage": "4.9-5.1",
-      "type": "catalytic"
+      "type": "catalytic",
+      "lifecycle_status": "obsolete"
     },
     {
       "id": "zc101",
@@ -4675,7 +5124,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zc601.html"
       ],
-      "description": "Catalytic hydrogen module ZC601",
+      "description": "Catalytic hydrogen module ZC601. Range: 0~40000ppm (0-100%LEL)",
       "protocol": [
         "analog",
         "uart"
@@ -4709,6 +5158,7 @@
       "id": "zce04b",
       "name": "ZCE04B",
       "measures": [
+        "co",
         "gas",
         "h2s",
         "oxygen"
@@ -4717,9 +5167,10 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zce04b.html"
       ],
-      "description": "4-in-1 Industrial Gas Detection Module  ZCE04B. Target: CH4（1%LEL）, CO（1ppm）, H2S（1ppm）, O2（0.1%LEL）. Range: 0-100%LEL ,0-1000ppm ,0-100ppm ,0-30%LEL",
+      "description": "4-in-1 Industrial Gas Detection Module  ZCE04B. Target: CO: 0-1000ppm H2S: 0-100ppm O2: 0-30%vol CH4: 0-100%LEL. Range: 0-100%LEL ,0-1000ppm ,0-100ppm ,0-30%LEL",
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/zce04b.pdf",
+      "voltage": "3.5-5",
       "type": "electrochemical"
     },
     {
@@ -4732,7 +5183,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zd100.html"
       ],
-      "description": "Radon Gas Detection Module ZD100",
+      "description": "Radon Gas Detection Module ZD100. Range: 0~20000, unit: Bq/m3",
       "protocol": [
         "uart"
       ],
@@ -4743,6 +5194,7 @@
       "id": "ze03",
       "name": "ZE03",
       "measures": [
+        "co",
         "gas",
         "h2s",
         "nh3",
@@ -4877,16 +5329,18 @@
       "urls": [
         "https://www.winsen-sensor.com/product/ze11.html"
       ],
-      "description": "Electrochemical Detection Module ZE11. Target: benzene, dimethyl benzene, ethylene, chloro ethylene",
+      "description": "Electrochemical Detection Module ZE11. Target: benzene, dimethyl benzene, ethylene, chloro ethylene. Range: (0～100)ppm",
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/ze11.pdf",
       "voltage": "4.9-5.1",
-      "type": "electrochemical"
+      "type": "electrochemical",
+      "lifecycle_status": "obsolete"
     },
     {
       "id": "ze12a",
       "name": "ZE12A",
       "measures": [
+        "co",
         "gas",
         "h2s",
         "ozone"
@@ -4997,9 +5451,10 @@
       "urls": [
         "https://www.winsen-sensor.com/product/ze21-cs.html"
       ],
-      "description": "Battery Leak Detection Module ZE21-CS/CO for Electric Vehicle. Target: CO, Battery leakage comprehensive gas. Range: 0～1000ppm",
+      "description": "Battery Leak Detection Module ZE21-CS/CO for Electric Vehicle. Target: Battery leakage integrated gas. Range: 0～1000ppm",
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/ze21-cs.pdf",
+      "voltage": "5-10",
       "type": "electrochemical"
     },
     {
@@ -5016,7 +5471,8 @@
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/ze21-h2.pdf",
       "voltage": "5-10",
-      "type": "electrochemical"
+      "type": "electrochemical",
+      "lifecycle_status": "obsolete"
     },
     {
       "id": "ze25ao3",
@@ -5120,6 +5576,7 @@
       "id": "ze33",
       "name": "ZE33",
       "measures": [
+        "co",
         "gas"
       ],
       "platforms": [],
@@ -5228,13 +5685,14 @@
       "id": "ze730co",
       "name": "ZE730-CO",
       "measures": [
+        "co",
         "gas"
       ],
       "platforms": [],
       "urls": [
         "https://www.winsen-sensor.com/product/ze730-co.html"
       ],
-      "description": "Electrochemical Carbon Monoxide Gas Sensor Module ZE730-CO",
+      "description": "Electrochemical Carbon Monoxide Gas Sensor Module ZE730-CO. Range: 0～1000ppm",
       "protocol": [
         "pwm",
         "uart"
@@ -5255,7 +5713,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/ze801-nh3.html"
       ],
-      "description": "(Discontinued) ZE801-NH3 Malodorous Gases Odor Sensor Module. Target: NH₃. Range: 0～50 PPM",
+      "description": "ZE801-NH3 Malodorous Gases Odor Sensor Module. Target: NH₃. Range: 0～50 PPM",
       "protocol": [
         "analog",
         "uart"
@@ -5263,7 +5721,29 @@
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/ze801-nh3.pdf",
       "voltage": "4.9-5.1",
-      "type": "electrochemical"
+      "type": "electrochemical",
+      "lifecycle_status": "obsolete"
+    },
+    {
+      "id": "ze809ou",
+      "name": "ZE809",
+      "measures": [
+        "gas"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/ze809.html"
+      ],
+      "description": "ZE809-OU Malodorous Gases Odor Sensor Module. Target: Stench, odor. Range: 0~100 OU",
+      "protocol": [
+        "analog",
+        "uart"
+      ],
+      "manufacturer": "Winsen",
+      "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/ze809.pdf",
+      "voltage": "4.9-5.1",
+      "type": "electrochemical",
+      "lifecycle_status": "obsolete"
     },
     {
       "id": "ze830",
@@ -5288,6 +5768,7 @@
       "id": "zeh100",
       "name": "ZEH100",
       "measures": [
+        "co",
         "gas",
         "temperature",
         "voc"
@@ -5297,14 +5778,20 @@
         "https://www.winsen-sensor.com/product/zeh100.html"
       ],
       "description": "ZEH100 Multi-in-One Energy Storage Sensor Module. Target: CO, H2, VOC, Smoke, Temperature",
+      "protocol": [
+        "can",
+        "rs485"
+      ],
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/zeh100.pdf",
+      "voltage": "12-30",
       "type": "electrochemical"
     },
     {
       "id": "zehs04",
       "name": "ZEHS04",
       "measures": [
+        "co",
         "gas",
         "humidity",
         "ozone",
@@ -5315,15 +5802,21 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zehs04.html"
       ],
-      "description": "Atmospheric Monitoring Sensor Module ZEHS04. Target: CO, SO2, NO2, O3 (Scalable PM2.5, PM10, Temperature, Humidity). Range: See manual",
+      "description": "Atmospheric Monitoring Sensor Module ZEHS04. Target: CO, SO2, NO2, O3 (PM2.5, PM10, temperature and humidity expansion compatible)",
+      "protocol": [
+        "rs485",
+        "uart"
+      ],
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/zehs04.pdf",
+      "voltage": "9-24",
       "type": "electrochemical"
     },
     {
       "id": "zeqh101",
       "name": "ZEQH-101",
       "measures": [
+        "co",
         "co2",
         "gas",
         "pressure",
@@ -5334,13 +5827,14 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zeqh-101.html"
       ],
-      "description": "(Discontinued) ZEQH-101- All-in-one Lithium Battery Thermal Runaway Sensor. Target: CO, CO2, VOC, temperature, pressure. Range: CO：0～1000ppm CO2：400～10000ppm VOC：200～10000ppm pressure：0 ～130kPa tem...",
+      "description": "ZEQH-101- All-in-one Lithium Battery Thermal Runaway Sensor. Target: CO, CO2, VOC, temperature, pressure. Range: CO：0～1000ppm CO2：400～10000ppm VOC：200～10000ppm pressure：0 ～130kPa temperature：-40℃～200℃",
       "protocol": [
         "can"
       ],
       "manufacturer": "Winsen",
       "voltage": "9-16",
-      "type": "ndir"
+      "type": "ndir",
+      "lifecycle_status": "obsolete"
     },
     {
       "id": "zh03b",
@@ -5352,7 +5846,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zh03b.html"
       ],
-      "description": "ZH03B Laser Dust Sensor Module. Target: PM1.0,PM2.5,PM10",
+      "description": "ZH03B Laser Dust Sensor Module. Target: PM1.0,PM2.5,PM10. Range: 0-1000μg/m³",
       "protocol": [
         "pwm",
         "uart"
@@ -5443,6 +5937,27 @@
       "type": "laser"
     },
     {
+      "id": "zh07",
+      "name": "ZH07",
+      "measures": [
+        "particulate"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/zh07.html"
+      ],
+      "description": "ZH07 Laser dust sensor. Target: particulate matters PM1.0, PM2.5, PM4.25, PM10. Range: 0-1000μg/m³",
+      "protocol": [
+        "pwm",
+        "uart"
+      ],
+      "manufacturer": "Winsen",
+      "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/zh07.pdf",
+      "voltage": "4.8-5.5",
+      "type": "laser",
+      "lifecycle_status": "obsolete"
+    },
+    {
       "id": "zh08",
       "name": "ZH08",
       "measures": [
@@ -5483,6 +5998,26 @@
       "type": "laser"
     },
     {
+      "id": "zh101",
+      "name": "ZH101",
+      "measures": [
+        "humidity",
+        "light",
+        "rain",
+        "temperature"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/zh101.html"
+      ],
+      "description": "ZH101- Light and Rainfall Composite Sensor. Target: Water & Light. Range: Rainfall：7*7mm（Rainfall detection area） Lighting directly above：1000～50000lx（Light intensity detection range） front light：1...",
+      "protocol": [
+        "can"
+      ],
+      "manufacturer": "Winsen",
+      "voltage": "9-24"
+    },
+    {
       "id": "zh10f",
       "name": "ZH10-F",
       "measures": [
@@ -5492,7 +6027,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zh10-f.html"
       ],
-      "description": "ZH10-F Compact Laser Dust Sensor Module. Target: PM1.0,PM2.5,PM10",
+      "description": "ZH10-F Compact Laser Dust Sensor Module. Target: PM1.0,PM2.5,PM10. Range: 0-1000 μg/m³",
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/zh10-f.pdf",
       "voltage": "4.5-5.5",
@@ -5515,6 +6050,7 @@
       "description": "ZH10-VHT Compact 4-in-1 Air Quality Sensor Module. Target: PM2.5,VOC,Temperature,Humidity",
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/zh10-vht.pdf",
+      "voltage": "4.5-5.5",
       "type": "laser"
     },
     {
@@ -5536,6 +6072,91 @@
       "type": "laser"
     },
     {
+      "id": "zh401",
+      "name": "ZH401",
+      "measures": [
+        "light"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/zh401.html"
+      ],
+      "description": "ZH401- Light Sensor. Range: 1500～6000lx",
+      "protocol": [
+        "gpio"
+      ],
+      "manufacturer": "Winsen",
+      "voltage": "9-16"
+    },
+    {
+      "id": "zhmt101",
+      "name": "ZHMT101",
+      "measures": [
+        "ir_temperature"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/zhmt101.html"
+      ],
+      "description": "ZHMT101- Life Presence Sensor. Target: Life form. Range: Detection field of view range：0.6*1.4*0.6m CO2：400～5000ppm Temperature：-50～100℃",
+      "protocol": [
+        "can"
+      ],
+      "manufacturer": "Winsen",
+      "voltage": "9-16",
+      "type": "ndir"
+    },
+    {
+      "id": "zi01",
+      "name": "ZI01",
+      "measures": [
+        "gas",
+        "voc"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/zi01.html"
+      ],
+      "description": "ZI01 PID sensor module. Target: VOCs. Range: Subject to table2.",
+      "protocol": [
+        "analog",
+        "uart"
+      ],
+      "manufacturer": "Winsen",
+      "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/zi01.pdf",
+      "voltage": "4.9-5.1",
+      "type": "pid",
+      "lifecycle_status": "obsolete"
+    },
+    {
+      "id": "zi100zi101",
+      "name": "ZI100/ZI101",
+      "measures": [
+        "gas"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/zi100-zi101.html"
+      ],
+      "description": "ZI100 / ZI101 Negative Ion Generator",
+      "manufacturer": "Winsen",
+      "voltage": "9-16"
+    },
+    {
+      "id": "zi121",
+      "name": "ZI121",
+      "measures": [
+        "gas"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/zi121.html"
+      ],
+      "description": "ZI121 Nano Water Ion Generator",
+      "manufacturer": "Winsen",
+      "voltage": "9-16"
+    },
+    {
       "id": "zm01",
       "name": "ZM01",
       "measures": [
@@ -5547,9 +6168,14 @@
         "https://www.winsen-sensor.com/product/zm01.html"
       ],
       "description": "ZM01 MEMS VOC Gas Sensor Module. Range: 0-5ppm",
+      "protocol": [
+        "i2c"
+      ],
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/zm01.pdf",
-      "type": "semiconductor"
+      "voltage": "2.4-2.6",
+      "type": "semiconductor",
+      "lifecycle_status": "obsolete"
     },
     {
       "id": "zm03",
@@ -5564,7 +6190,9 @@
       "description": "ZM03 Digital MEMS Digital alcohol module. Range: 0-50ppm",
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/zm03.pdf",
-      "type": "semiconductor"
+      "voltage": "2.4-2.6",
+      "type": "semiconductor",
+      "lifecycle_status": "obsolete"
     },
     {
       "id": "zm101a",
@@ -5584,6 +6212,7 @@
       "id": "zm102",
       "name": "ZM102",
       "measures": [
+        "co",
         "gas",
         "nh3"
       ],
@@ -5666,6 +6295,25 @@
       "type": "ndir"
     },
     {
+      "id": "zmt500a",
+      "name": "ZMT500-A",
+      "measures": [
+        "ir_temperature",
+        "temperature"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/zmt500-a.html"
+      ],
+      "description": "ZMT500-A Non-contact anti-dry probe",
+      "protocol": [
+        "analog"
+      ],
+      "manufacturer": "Winsen",
+      "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/zmt500-a.pdf",
+      "type": "thermopile"
+    },
+    {
       "id": "zmt510a",
       "name": "ZMT510-A",
       "measures": [
@@ -5682,6 +6330,7 @@
       "id": "zp01mp503",
       "name": "ZP01-MP503",
       "measures": [
+        "co",
         "formaldehyde",
         "gas",
         "nh3"
@@ -5690,7 +6339,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zp01-mp503.html"
       ],
-      "description": "ZP01-MP503 Air-Quality Detection Module. Target: formaldehyde,benzene,carbon monoxide,hydrogen,alcohol,ammonia, smoke of cigarette, essence, etc.",
+      "description": "ZP01-MP503 Air-Quality Detection Module. Target: formaldehyde,benzene,carbon monoxide,hydrogen,alcohol,ammonia, smoke of cigarette, essence, etc.. Range: Output 0－3 grade pollution signal",
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/zp01-mp503.pdf",
       "voltage": "4.8-5.2",
@@ -5748,6 +6397,7 @@
       "id": "zp07",
       "name": "ZP07",
       "measures": [
+        "co",
         "formaldehyde",
         "gas",
         "nh3"
@@ -5756,7 +6406,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zp07.html"
       ],
-      "description": "ZP07 Air-Quality Detection Module. Target: formaldehyde,benzene,carbon monoxide,hydrogen, alcohol,ammonia, smoke of cigarette, essence, etc.",
+      "description": "ZP07 Air-Quality Detection Module. Target: formaldehyde,benzene,carbon monoxide,hydrogen, alcohol,ammonia, smoke of cigarette, essence, etc.. Range: Output 0－3 grade pollution signal",
       "protocol": [
         "uart"
       ],
@@ -5775,7 +6425,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zp101.html"
       ],
-      "description": "ZP101 Burnt Smell Detection Module. Target: food burnt gas",
+      "description": "ZP101 Burnt Smell Detection Module. Target: food burnt gas. Range: 820～1300(10ppm alcohol) (20℃-26℃/30%RH～70%RH)",
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/zp101.pdf",
       "voltage": "4.9-5.1",
@@ -5807,7 +6457,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zp14.html"
       ],
-      "description": "ZP14 Combustible Gas Detection Sensor Module. Target: Natural gas",
+      "description": "ZP14 Combustible Gas Detection Sensor Module. Target: Natural gas. Range: 0-5000PPM,Resolution 50PPM",
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/zp14.pdf",
       "voltage": "3-5",
@@ -5817,6 +6467,7 @@
       "id": "zp16",
       "name": "ZP16",
       "measures": [
+        "co",
         "formaldehyde",
         "gas",
         "nh3"
@@ -5825,7 +6476,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zp16.html"
       ],
-      "description": "ZP16 Air-Quality Detection Module. Target: formaldehyde, benzene, carbon monoxide, hydrogen, alcohol, ammonia, smoke of cigarette, essence &etc.",
+      "description": "ZP16 Air-Quality Detection Module. Target: formaldehyde, benzene, carbon monoxide, hydrogen, alcohol, ammonia, smoke of cigarette, essence &etc.. Range: 0-10mg/m3",
       "protocol": [
         "uart"
       ],
@@ -5838,6 +6489,7 @@
       "id": "zp16a",
       "name": "ZP16-A",
       "measures": [
+        "co",
         "formaldehyde",
         "gas",
         "nh3"
@@ -5846,7 +6498,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zp16-a.html"
       ],
-      "description": "ZP16-A Air-Quality Detection Module. Target: formaldehyde, benzene, carbon monoxide, hydrogen, alcohol, ammonia, smoke of cigarette, essence &etc.",
+      "description": "ZP16-A Air-Quality Detection Module. Target: formaldehyde, benzene, carbon monoxide, hydrogen, alcohol, ammonia, smoke of cigarette, essence &etc.. Range: VOC:0-2.000mg/m3 CO2:350-2000ppm CH2O:0-1....",
       "protocol": [
         "uart"
       ],
@@ -5864,11 +6516,29 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zp201.html"
       ],
-      "description": "ZP201 Refrigerant gas detection module. Target: Refrigerant gas R32",
+      "description": "ZP201 Refrigerant gas detection module. Target: Refrigerant gas R32. Range: Alarm value 5000ppm",
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/zp201.pdf",
       "voltage": "4.8-5.2",
       "type": "semiconductor"
+    },
+    {
+      "id": "zp211",
+      "name": "ZP211",
+      "measures": [
+        "gas"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/zp211.html"
+      ],
+      "description": "ZP211 Refrigerant gas detection module. Target: Refrigerant gas R290",
+      "manufacturer": "Winsen",
+      "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/zp211.pdf",
+      "voltage": "4.8-5.2",
+      "type": "semiconductor",
+      "lifecycle_status": "obsolete",
+      "successor": "ZRT510"
     },
     {
       "id": "zp510",
@@ -5882,7 +6552,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zp510.html"
       ],
-      "description": "ZP150 Odor Detection Module. Target: Hydrogen sulfide, ammonia, alcohol...",
+      "description": "ZP150 Odor Detection Module. Target: Hydrogen sulfide, ammonia, alcohol.... Range: 0-5ppm",
       "protocol": [
         "uart"
       ],
@@ -5923,7 +6593,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zph01b.html"
       ],
-      "description": "ZPH01B Particles  and VOC Sensor. Target: PM2.5",
+      "description": "ZPH01B Particles  and VOC Sensor. Target: PM2.5. Range: VOC is 4 level Output",
       "protocol": [
         "pwm",
         "uart"
@@ -5945,7 +6615,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zph02.html"
       ],
-      "description": "ZPH02 Particles and VOC Sensor. Target: PM2.5",
+      "description": "ZPH02 Particles and VOC Sensor. Target: PM2.5. Range: VOC is 5 level Output",
       "protocol": [
         "pwm",
         "uart"
@@ -6049,7 +6719,8 @@
       "protocol": [
         "can"
       ],
-      "manufacturer": "Winsen"
+      "manufacturer": "Winsen",
+      "voltage": "9-16"
     },
     {
       "id": "zphs01",
@@ -6067,18 +6738,20 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zphs01.html"
       ],
-      "description": "ZPHS01 Multi-in-One Sensor Module (HCHO version). Target: CO2, PM2.5, CH2O, VOC, Temperature, Humidity. Range: CO2: 0-5000ppm; PM2.5: 0-1000μg/m³; CH2O: 0-1.6ppm; VOC: 4 level; Temperature: 0-65℃ (...",
+      "description": "ZPHS01 Multi-in-One Sensor Module (HCHO version). Target: CO2、PM2.5、CH2O、TVOC、Temperature、Humidity. Range: CO2: 0-5000ppm; PM2.5: 0-1000μg/m³; CH2O: 0-1.6ppm; VOC: 4 level; Temperature: 0-65℃ (Accu...",
       "protocol": [
         "uart"
       ],
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/zphs01.pdf",
+      "voltage": "5",
       "type": "ndir"
     },
     {
       "id": "zphs01b",
       "name": "ZPHS01B",
       "measures": [
+        "co",
         "co2",
         "formaldehyde",
         "gas",
@@ -6123,12 +6796,14 @@
       ],
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/zphs01c.pdf",
+      "voltage": "5",
       "type": "ndir"
     },
     {
       "id": "zps20",
       "name": "ZPS20",
       "measures": [
+        "co",
         "formaldehyde",
         "gas",
         "humidity",
@@ -6294,6 +6969,24 @@
       "type": "pyroelectric"
     },
     {
+      "id": "zrp820",
+      "name": "ZRP321",
+      "measures": [
+        "flame"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/zrp820.html"
+      ],
+      "description": "ZRP321 Dual channel open flame detection module",
+      "protocol": [
+        "uart"
+      ],
+      "manufacturer": "Winsen",
+      "voltage": "12",
+      "type": "pyroelectric"
+    },
+    {
       "id": "zrt510er290",
       "name": "ZRT510E-R290",
       "measures": [
@@ -6309,6 +7002,27 @@
       ],
       "manufacturer": "Winsen",
       "type": "ndir"
+    },
+    {
+      "id": "zrt510r290",
+      "name": "ZRT510",
+      "measures": [
+        "gas"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/zrt510.html"
+      ],
+      "description": "ZRT510 Refrigerant R290 Sensor Module. Range: 0-50%LFL",
+      "protocol": [
+        "rs485",
+        "uart"
+      ],
+      "manufacturer": "Winsen",
+      "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/zrt510.pdf",
+      "voltage": "4.8-5.2",
+      "type": "ndir",
+      "lifecycle_status": "obsolete"
     },
     {
       "id": "zrt510r32",
@@ -6354,7 +7068,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zrt512.html"
       ],
-      "description": "ZRT512 Series Refrigerant Detection Module. Target: R290",
+      "description": "ZRT512 Series Refrigerant Detection Module. Target: R290. Range: 0~100%LFL",
       "protocol": [
         "rs485"
       ],
@@ -6392,7 +7106,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zrt512c-r454b-4-ti.html"
       ],
-      "description": "ZRT512C-R454B-4-TI Refrigerant Sensor Module",
+      "description": "ZRT512C-R454B-4-TI Refrigerant Sensor Module. Range: 0～50% LFL",
       "protocol": [
         "rs485"
       ],
@@ -6410,7 +7124,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zrt512e.html"
       ],
-      "description": "ZRT512E-R454B & R32 Series refrigerant detection module. Target: R454B&R32",
+      "description": "ZRT512E-R454B & R32 Series refrigerant detection module. Target: R454B&R32. Range: 0~100% LFL",
       "manufacturer": "Winsen",
       "voltage": "4.5-5.5",
       "type": "ndir"
@@ -6501,6 +7215,24 @@
       "voltage": "3.3-5.5"
     },
     {
+      "id": "zs05",
+      "name": "ZS05",
+      "measures": [
+        "humidity",
+        "temperature"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/zs05.html"
+      ],
+      "description": "ZS05 Temperature and Humidity Module. Target: Environment relative humidity,temperature. Range: 20～90%RH",
+      "manufacturer": "Winsen",
+      "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/zs05.pdf",
+      "voltage": "3.3-5.5",
+      "lifecycle_status": "obsolete",
+      "successor": "ZS0501"
+    },
+    {
       "id": "zs11",
       "name": "ZS11",
       "measures": [
@@ -6552,6 +7284,28 @@
       "type": "semiconductor"
     },
     {
+      "id": "zw03",
+      "name": "ZW03",
+      "measures": [
+        "ph",
+        "water_quality"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/zw03.html"
+      ],
+      "description": "ZW03 pH water quality sensor module",
+      "protocol": [
+        "rs485"
+      ],
+      "manufacturer": "Winsen",
+      "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/zw03.pdf",
+      "voltage": "12",
+      "type": "electrochemical",
+      "lifecycle_status": "obsolete",
+      "successor": "ZW-PH101"
+    },
+    {
       "id": "zwc101",
       "name": "ZW-C101",
       "measures": [
@@ -6562,7 +7316,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zw-c101.html"
       ],
-      "description": "ZW-C101 Electrical Conductivity Water Quality Sensor",
+      "description": "ZW-C101 Electrical Conductivity Water Quality Sensor. Range: 0～20000μS/cm",
       "protocol": [
         "analog",
         "rs485"
@@ -6637,7 +7391,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zw-nh101.html"
       ],
-      "description": "ZW-NH101 Ammonia& Nitrogen Detection Module. Target: Liquid",
+      "description": "ZW-NH101 Ammonia& Nitrogen Detection Module. Target: Liquid. Range: 0～1000 mg/L",
       "protocol": [
         "rs485",
         "uart"
@@ -6658,7 +7412,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zw-o101.html"
       ],
-      "description": "ZW-O101 dissolved oxygen water quality detection module",
+      "description": "ZW-O101 dissolved oxygen water quality detection module. Range: 0-20mg/L",
       "protocol": [
         "rs485"
       ],
@@ -6677,7 +7431,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zw-o103.html"
       ],
-      "description": "ZW-O103 Dissolved oxygen water quality detection module",
+      "description": "ZW-O103 Dissolved oxygen water quality detection module. Range: 0-20mg/L",
       "protocol": [
         "uart"
       ],
@@ -6696,7 +7450,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zw-o201.html"
       ],
-      "description": "ZW-O201 Dissolved Oxygen Detection Module",
+      "description": "ZW-O201 Dissolved Oxygen Detection Module. Range: (0–20 )mg/L",
       "protocol": [
         "analog",
         "rs485"
@@ -6735,7 +7489,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zw-orp201.html"
       ],
-      "description": "ZW-ORP201 ORP Water Quality Detection Module",
+      "description": "ZW-ORP201 ORP Water Quality Detection Module. Range: -2000 mV ~﹢2000 mV",
       "protocol": [
         "rs485"
       ],
@@ -6774,7 +7528,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zw-ph102.html"
       ],
-      "description": "ZW-pH102 water quality sensor module",
+      "description": "ZW-pH102 water quality sensor module. Range: 1-14",
       "protocol": [
         "analog"
       ],
@@ -6812,7 +7566,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zw-ph201.html"
       ],
-      "description": "ZW-pH201 pH Water Quality Detection Module",
+      "description": "ZW-pH201 pH Water Quality Detection Module. Range: 1-14",
       "protocol": [
         "analog",
         "rs485"
@@ -6849,7 +7603,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zw-rcl201.html"
       ],
-      "description": "ZW-RCl201 Residual Chlorine Detection Module",
+      "description": "ZW-RCl201 Residual Chlorine Detection Module. Range: (0–20) mg/L",
       "protocol": [
         "analog",
         "rs485"
@@ -6868,7 +7622,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zw-tds102.html"
       ],
-      "description": "ZW-TDS102 TDS Water Quality Detection Module",
+      "description": "ZW-TDS102 TDS Water Quality Detection Module. Range: 0-2000μs/cm",
       "protocol": [
         "rs485"
       ],
@@ -6905,7 +7659,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zw-ts101.html"
       ],
-      "description": "ZW-TS101 Water Quality Temperature +TDS Detection Module",
+      "description": "ZW-TS101 Water Quality Temperature +TDS Detection Module. Range: 0～100℃; 0-2000μs/cm",
       "protocol": [
         "rs485"
       ],
@@ -6942,7 +7696,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zw-tur102.html"
       ],
-      "description": "ZW-TUR102 Turbidity Water Quality Sensor Module",
+      "description": "ZW-TUR102 Turbidity Water Quality Sensor Module. Range: 0-1000NTU(+/-30)",
       "protocol": [
         "uart"
       ],
@@ -6959,7 +7713,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zw-tur1021.html"
       ],
-      "description": "ZW-TUR1021 Turbidity Water Quality Sensor",
+      "description": "ZW-TUR1021 Turbidity Water Quality Sensor. Range: 0–20 NTU",
       "protocol": [
         "analog",
         "uart"
@@ -6978,113 +7732,13 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zw-tur103.html"
       ],
-      "description": "ZW-TUR103 Turbidity water quality sensor module",
+      "description": "ZW-TUR103 Turbidity water quality sensor module. Range: 0-100/0-1000/0-4000NTU",
       "protocol": [
         "rs485"
       ],
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/zw-tur103.pdf",
       "voltage": "12-24"
-    },
-    {
-      "id": "zh101",
-      "name": "ZH101",
-      "measures": [
-        "gas"
-      ],
-      "platforms": [],
-      "urls": [
-        "https://www.winsen-sensor.com/product/zh101.html"
-      ],
-      "description": "ZH101- Light and Rainfall Composite Sensor. Target: Water & Light. Range: Rainfall：7*7mm（Rainfall detection area） Lighting directly above：1000～50000lx（Light intensity detection range） front light：1...",
-      "protocol": [
-        "can"
-      ],
-      "manufacturer": "Winsen",
-      "voltage": "9-24"
-    },
-    {
-      "id": "zh401",
-      "name": "ZH401",
-      "measures": [
-        "light"
-      ],
-      "platforms": [],
-      "urls": [
-        "https://www.winsen-sensor.com/product/zh401.html"
-      ],
-      "description": "ZH401- Light Sensor. Range: 1500～6000lx",
-      "protocol": [
-        "gpio"
-      ],
-      "manufacturer": "Winsen",
-      "voltage": "9-16"
-    },
-    {
-      "id": "zhmt101",
-      "name": "ZHMT101",
-      "measures": [
-        "ir_temperature"
-      ],
-      "platforms": [],
-      "urls": [
-        "https://www.winsen-sensor.com/product/zhmt101.html"
-      ],
-      "description": "ZHMT101- Life Presence Sensor. Target: Life form. Range: Detection field of view range：0.6*1.4*0.6m CO2：400～5000ppm Temperature：-50～100℃",
-      "protocol": [
-        "can"
-      ],
-      "manufacturer": "Winsen",
-      "voltage": "9-16",
-      "type": "ndir"
-    },
-    {
-      "id": "zrt510r290",
-      "name": "ZRT510",
-      "measures": [
-        "gas"
-      ],
-      "platforms": [],
-      "urls": [
-        "https://www.winsen-sensor.com/product/zrt510.html"
-      ],
-      "description": "ZRT510 Refrigerant R290 Sensor Module. Range: 0-50%LFL",
-      "protocol": [
-        "rs485",
-        "uart"
-      ],
-      "manufacturer": "Winsen",
-      "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/zrt510.pdf",
-      "voltage": "4.8-5.2",
-      "type": "ndir"
-    },
-    {
-      "id": "zi100zi101",
-      "name": "ZI100/ZI101",
-      "measures": [
-        "gas"
-      ],
-      "platforms": [],
-      "urls": [
-        "https://www.winsen-sensor.com/product/zi100-zi101.html"
-      ],
-      "description": "ZI100 / ZI101 Negative Ion Generator",
-      "manufacturer": "Winsen",
-      "voltage": "9-16"
-    },
-    {
-      "id": "zi121",
-      "name": "ZI121",
-      "measures": [
-        "gas"
-      ],
-      "platforms": [],
-      "urls": [
-        "https://www.winsen-sensor.com/product/zi121.html"
-      ],
-      "description": "ZI121 Nano Water Ion Generator",
-      "manufacturer": "Winsen",
-      "voltage": "9-16"
     }
   ]
 }

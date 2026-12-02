@@ -305,6 +305,10 @@ class CSEClient:
         self._outage_pauses = 0  # failed probes in this outage: picks the pause (_outage_pause)
         self._outages: list[tuple[float, object]] = []  # (when, call) of recent outage failures
         self._probe: object | None = None
+        # The pause kept in the store for the next restart (_save_outage): a change not written yet,
+        # and the task writing it
+        self._outage_dirty = False
+        self._outage_saver: asyncio.Task | None = None
         # Downloads stay on one login until SamacSys refuses it, then move to the next one that
         # isn't paused (_login_to_use). The state is per login, in _logins() order.
         self._login_states: list[_Login] = []
@@ -317,6 +321,7 @@ class CSEClient:
         self._store = CSEStore(store_path) if store_path else None
         if self._store is not None:
             self._store.prune()
+            self._restore_outage()
         self._semaphore: asyncio.Semaphore | None = None
         self._http: httpx.AsyncClient | None = None
 
@@ -654,12 +659,47 @@ class CSEClient:
                     logger.warning("CSE requests paused for %d s more: the probe after the pause got a server "
                                    "error; paused since %s", self._outage_pause(), _utc_iso(self._outage_since))
                 self._outage_until = now + self._outage_pause()
+                self._save_outage()
             return
         self._outages = []
         if self._outage_since is not None:
             logger.info("CSE requests resumed at %s: SamacSys answered; paused since %s",
                         _utc_iso(now), _utc_iso(self._outage_since))
             self._outage_since, self._outage_until, self._outage_pauses = None, 0.0, 0
+            self._save_outage()
+
+    def _restore_outage(self) -> None:
+        """Pick up a pause stored before a restart: the daily data deploy restarts the server, and
+        SamacSys's outages have lasted days. One still running goes on (calls fail at once); one over
+        leaves the next call as its probe, and a failed probe moves to the next longer pause."""
+        stored = self._store.get_outage() if self._store is not None else None
+        if stored is None or CSE_OUTAGE_PAUSE_SECONDS <= 0:
+            return
+        self._outage_since, self._outage_until, self._outage_pauses = stored
+        logger.warning("CSE requests still paused after a restart: SamacSys stopped answering at %s; "
+                       "next try at %s", _utc_iso(self._outage_since),
+                       _utc_iso(max(self._outage_until, self._clock())))
+
+    def _save_outage(self) -> None:
+        """Write the pause, or its end, to the store for the next restart: off the event loop, one
+        write at a time, the last state always written last."""
+        if self._store is None:
+            return
+        self._outage_dirty = True
+        if self._outage_saver is None:
+            self._outage_saver = asyncio.get_running_loop().create_task(self._write_outage())
+
+    async def _write_outage(self) -> None:
+        try:
+            while self._outage_dirty:
+                self._outage_dirty = False
+                state = None if self._outage_since is None else (
+                    self._outage_since, self._outage_until, self._outage_pauses)
+                await asyncio.to_thread(self._store.put_outage, state)
+        except Exception as exc:  # the store logs its own SQLite errors; nothing may stop close()
+            logger.warning("CSE outage pause not stored: %s", exc)
+        finally:
+            self._outage_saver = None
 
     def _down_wait(self) -> str:
         """For a reply saying SamacSys is down, after its failure is recorded: the pause that failure
@@ -697,9 +737,11 @@ class CSEClient:
 
     def _retry_delay(self, what: str, response: httpx.Response | None, elapsed: float | None) -> float | None:
         """Seconds to wait before a failed request goes out again; None for no retry: the retry
-        guard is on (an outage, or failures in a row), a 5xx took longer than CSE_SLOW_ERROR_SECONDS
-        (elapsed: that attempt's seconds), or its Retry-After asks for longer than _RETRY_AFTER_MAX."""
-        if self._guard.disabled():
+        guard is on (an outage, or failures in a row), requests are paused or this is the probe after
+        the pause (a pause kept across a restart comes with a fresh guard), a 5xx took longer than
+        CSE_SLOW_ERROR_SECONDS (elapsed: that attempt's seconds), or its Retry-After asks for longer
+        than _RETRY_AFTER_MAX."""
+        if self._guard.disabled() or self._outage_since is not None:
             return None
         if response is not None and response.status_code >= 500:
             if elapsed is not None and elapsed > CSE_SLOW_ERROR_SECONDS:
@@ -719,7 +761,7 @@ class CSEClient:
             return False
         logger.warning("CSE request failed (%s); sending it again in %g s", what, delay)
         await self._sleep(delay)
-        return not self._guard.disabled()
+        return not self._guard.disabled() and self._outage_since is None
 
     async def _quota_refused(self, index: int) -> None:
         """Pause a login SamacSys refused for its daily quota until its next try."""
@@ -893,9 +935,11 @@ class CSEClient:
         return self._store.counts() if self._store is not None and self._store.enabled else None
 
     async def close(self) -> None:
-        """Close the HTTP client and the store."""
+        """Close the HTTP client and the store, after a pause write still going."""
         if self._http:
             await self._http.aclose()
             self._http = None
+        if self._outage_saver is not None:
+            await self._outage_saver
         if self._store is not None:
             await asyncio.to_thread(self._store.close)

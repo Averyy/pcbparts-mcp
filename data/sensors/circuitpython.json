@@ -2,12 +2,13 @@
   "source": "circuitpython",
   "source_url": "https://raw.githubusercontent.com/adafruit/Adafruit_CircuitPython_Bundle/main/docs/drivers.rst",
   "scraper_version": "1.0.0",
-  "scraped_at": "2026-12-02T01:45:11.491357+00:00",
+  "scraped_at": "2026-12-02T16:06:16.063507+00:00",
   "stats": {
     "sensor_count": 129,
     "total_entries_checked": 412,
     "skipped_no_measures": 1,
-    "kept_missing": 0
+    "kept_missing": 0,
+    "previous_sensor_count": null
   },
   "missed_scrapes": {},
   "sensors": [
@@ -1839,7 +1840,8 @@
       "id": "vl53l5cx",
       "name": "vl53l5cx",
       "measures": [
-        "distance"
+        "distance",
+        "tof"
       ],
       "platforms": [
         "circuitpython"
@@ -1853,7 +1855,8 @@
       "id": "vl53l7cx",
       "name": "vl53l7cx",
       "measures": [
-        "distance"
+        "distance",
+        "tof"
       ],
       "platforms": [
         "circuitpython"

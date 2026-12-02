@@ -2,13 +2,14 @@
   "source": "atlas_scientific",
   "source_url": "https://atlas-scientific.com",
   "scraper_version": "1.0.0",
-  "scraped_at": "2026-12-02T01:49:56.855059+00:00",
+  "scraped_at": "2026-12-02T16:11:00.701744+00:00",
   "stats": {
     "sensor_count": 28,
     "total_products": 94,
     "skipped": 23,
     "errors": 0,
-    "kept_missing": 0
+    "kept_missing": 0,
+    "previous_sensor_count": null
   },
   "missed_scrapes": {},
   "sensors": [
@@ -74,7 +75,9 @@
         "https://atlas-scientific.com/probes/conductivity-probe-k-0-1/",
         "https://atlas-scientific.com/probes/conductivity-probe-k-1-0/",
         "https://atlas-scientific.com/probes/conductivity-probe-k-10/",
-        "https://atlas-scientific.com/probes/industrial-conductivity-probe-k-0-1/"
+        "https://atlas-scientific.com/probes/industrial-conductivity-probe-k-0-1/",
+        "https://atlas-scientific.com/probes/industrial-conductivity-probe-k-1-0/",
+        "https://atlas-scientific.com/probes/mini-e-c-probe-k-1-0/"
       ],
       "description": "The Atlas Scientific line of conductivity probes has been designed to provide stable and precise readings free of fringe effect over a broad conductivity range.",
       "protocol": [
@@ -343,7 +346,9 @@
         "https://atlas-scientific.com/probes/gen-3-industrial-orp-probe-gold/",
         "https://atlas-scientific.com/probes/industrial-orp-probe/",
         "https://atlas-scientific.com/probes/lab-grade-gold-orp-probe/",
-        "https://atlas-scientific.com/probes/micro-orp-probe/"
+        "https://atlas-scientific.com/probes/micro-orp-probe/",
+        "https://atlas-scientific.com/probes/mini-orp-probe/",
+        "https://atlas-scientific.com/probes/orp-probe/"
       ],
       "description": "The Atlas Scientific consumer-grade ORP probe is the perfect choice for testing water samples, environmental monitoring, basic lab work, and early-stage prototypes.",
       "protocol": [
@@ -379,7 +384,11 @@
         "https://atlas-scientific.com/probes/industrial-gen3-ph-probe-nt/",
         "https://atlas-scientific.com/probes/industrial-ph-probe/",
         "https://atlas-scientific.com/probes/micro-ph-probe/",
-        "https://atlas-scientific.com/probes/mini-ph-probe/"
+        "https://atlas-scientific.com/probes/mini-ph-probe/",
+        "https://atlas-scientific.com/probes/ph-flow-cell/",
+        "https://atlas-scientific.com/probes/ph-probe/",
+        "https://atlas-scientific.com/probes/research-grade-ph-probe/",
+        "https://atlas-scientific.com/probes/spear-tip-ph-probe/"
       ],
       "description": "The Atlas Scientific Consumer Grade pH probe gives accurate readings over a wide pH range. This probe has been designed to work will in common pH reading application.",
       "protocol": [
@@ -413,7 +422,9 @@
         "https://atlas-scientific.com/probes/legacy-industrial-pt-1000-temperature-probe/",
         "https://atlas-scientific.com/probes/micro-pt-1000-temperature-probe/",
         "https://atlas-scientific.com/probes/sm-pt-1000-temp-probe/",
-        "https://atlas-scientific.com/probes/spike-tip-temp-probe/"
+        "https://atlas-scientific.com/probes/spike-tip-temp-probe/",
+        "https://atlas-scientific.com/probes/standard-temp-probe/",
+        "https://atlas-scientific.com/probes/threaded-temp-probe/"
       ],
       "description": "The Industrial PT-1000 Temperature Probe is a high-accuracy 4-wire temperature sensor.",
       "protocol": [

@@ -2,6 +2,7 @@
 
 import logging
 import re
+from html import unescape
 from pathlib import Path
 
 import wafer
@@ -15,6 +16,32 @@ HILINK_EXTRA_MEASURES = {
     "magnetic_field": ["magnetometer", "magnetic", "compass", "9-axis", "9 axis", "10-axis", "10 axis"],
     "pressure": ["barometer", "barometric", "pressure", "10-axis", "10 axis"],
 }
+
+# Phrases in a product's own text (the Introduction tab) saying it measures distance: "enabling
+# ranging, angle measurement", "Distance measurement accuracy 0.15 m", "Ranging accuracy". Not the
+# bare word "distance": a Doppler switch's "Sensing distance: hanging height 4-5m" (LD020) is its
+# detection range, not a measurement it reports.
+INTRO_DISTANCE_RE = re.compile(
+    r"\branging\b|\bdistance measurement|\bdistance,\s*angle|\brange measurement", re.IGNORECASE
+)
+
+# Interfaces named in a product's own text. "serial": "TTL serial port", "supports serial output".
+# Word starts, not substrings: "RESPIRATORY" holds "SPI"; "UARTs", "GPIO19", "IIC1_SCL" count.
+HILINK_PROTOCOLS = [
+    ("uart", re.compile(r"\bUART|\bserial\b", re.IGNORECASE)),
+    ("gpio", re.compile(r"\bGPIO", re.IGNORECASE)),
+    ("i2c", re.compile(r"\bI2C|\bIIC", re.IGNORECASE)),
+    ("spi", re.compile(r"\bSPI\b", re.IGNORECASE)),
+    ("rs485", re.compile(r"\bRS-?485\b", re.IGNORECASE)),
+]
+
+# The output every radar in a band has, which most pages show only in images (checked 2026-12-02).
+# 5.8 and 10 GHz modules are X-band Doppler switches with an OUT pin that goes high on motion
+# (LD012 "Inductive OUT=1", LD020/LD021 "OUT: TTL high level output", LD1040/LD1040C "OUT:
+# high/low level output"); none reports over a UART unless its page says so (LD1040C's TX/RX).
+# 24, 60 and 79 GHz modules are FMCW radars whose MCU reports over a UART (LD2410D "TTL serial
+# port command", LD2411 TXD/RXD, LD2423 "TTL serial port tool", LD6001's TTL serial RX/TX pins).
+BAND_PROTOCOLS = {"5.8GHz": "gpio", "10GHz": "gpio", "24GHz": "uart", "60GHz": "uart", "79GHz": "uart"}
 
 
 logger = logging.getLogger(__name__)
@@ -92,29 +119,50 @@ def _discover_products(session: wafer.SyncSession, category: str) -> list[tuple[
     return all_products
 
 
-def _extract_protocols(html: str) -> list[str]:
-    """Extract communication protocols from product page."""
-    protocols = set()
-    text_upper = html.upper()
-    if "UART" in text_upper:
-        protocols.add("uart")
-    if "GPIO" in text_upper:
-        protocols.add("gpio")
-    if "I2C" in text_upper:
-        protocols.add("i2c")
-    if "SPI" in text_upper and "DISPLAY" not in text_upper:
-        protocols.add("spi")
-    return sorted(protocols)
+def _product_text(html: str) -> str:
+    """The product's own text on a detail page: its Introduction tab (#content-intro), as text.
+
+    The rest of the page is the site menu and footer, which name other products ("5 UART Gigabit
+    Router WiFi Module" is on every page), so it can't say what this product has.
+    """
+    start = html.find('id="content-intro"')
+    if start < 0:
+        return ""
+    start = html.find(">", start) + 1
+    end = html.find('class="footer"', start)
+    end = html.rfind("<", start, end) if end > 0 else len(html)  # the footer's opening tag
+    block = html[start:max(end, start)]
+    return re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", block))).strip()
 
 
-def _infer_hilink_measures(title: str) -> list[str]:
-    """Infer measures from Hi-Link product title. All radar sensors measure motion;
-    some also measure distance (liquid level, ranging) or biometric (heartbeat)."""
-    measures = {"motion"}
+# The radar chip's IO list some pages copy into the product text: "Available IOs: --- 1 SPI Channels
+# --- 1 CAN2.0/CAN-FD --- 3 UARTs --- 1 I2Cs" (LD6002C) names the chip's pins, not the module's.
+# Each item is up to four words, so the last one ends even when prose follows it.
+_CHIP_IO_LIST = re.compile(
+    r"\bAvailable\s+IOs?\s*:\s*(?:-{2,}\s*(?!-)\S+(?:\s+(?!-{2,})\S+){0,3}\s*)+", re.IGNORECASE
+)
+
+
+def _extract_protocols(title: str, product_text: str, band: str | None = None) -> list[str]:
+    """Interfaces named in the product's title or its own text (see `_product_text`) outside a
+    chip's IO list, plus the output its frequency band always has (`BAND_PROTOCOLS`)."""
+    text = f"{title} {_CHIP_IO_LIST.sub(' ', product_text)}"
+    found = {tag for tag, pattern in HILINK_PROTOCOLS if pattern.search(text)}
+    if band in BAND_PROTOCOLS:
+        found.add(BAND_PROTOCOLS[band])
+    return sorted(found)
+
+
+def _infer_hilink_measures(title: str, product_text: str, default_measures: list[str]) -> list[str]:
+    """The category's measures, plus extras named in the title (liquid level, ranging, heartbeat,
+    magnetometer...) and distance when the product's own text says it measures distance."""
+    measures = set(default_measures)
     text_lower = title.lower()
     for measure, keywords in HILINK_EXTRA_MEASURES.items():
         if any(kw in text_lower for kw in keywords):
             measures.add(measure)
+    if INTRO_DISTANCE_RE.search(product_text):
+        measures.add("distance")
     return sorted(measures)
 
 
@@ -213,6 +261,8 @@ def scrape_hilink(output_dir: Path) -> None:
         if not detail_url:
             continue
 
+        # Radar band from the product title (radar only), which also gives its output
+        freq = _detect_frequency(data["titles"][0]) if data["category"] == "RadarModule" else None
         try:
             resp = session.get(detail_url, timeout=15)
             if resp.status_code != 200:
@@ -225,16 +275,17 @@ def scrape_hilink(output_dir: Path) -> None:
                     urls=data["urls"][:3],
                     manufacturer="Hi-Link",
                     sensor_type=data["sensor_type"],
+                    protocol=_extract_protocols(data["titles"][0], "", freq) or None,
                 ))
                 continue
 
             html = resp.text
+            product_text = _product_text(html)
+            if 'id="content-intro"' not in html:  # some tabs hold only images: that's no layout change
+                logger.warning(f"Hi-Link {sensor_id}: no Introduction tab on {detail_url}")
 
-            # Extract frequency from product title (radar only)
-            freq = _detect_frequency(data["titles"][0]) if data["category"] == "RadarModule" else None
-
-            # Extract protocols from detail page
-            protocols = _extract_protocols(html)
+            # Protocols from the title and the product's own text, not the site menu, and the band
+            protocols = _extract_protocols(data["titles"][0], product_text, freq)
 
             # Build description
             desc = data["titles"][0]
@@ -243,17 +294,13 @@ def scrape_hilink(output_dir: Path) -> None:
             if len(desc) > 200:
                 desc = desc[:197] + "..."
 
-            # Infer measures: start with category defaults, add extras from title
-            measures = set(data["default_measures"])
-            text_lower = desc.lower()
-            for measure, keywords in HILINK_EXTRA_MEASURES.items():
-                if any(kw in text_lower for kw in keywords):
-                    measures.add(measure)
+            # Measures: category defaults, extras from the title, distance from the product text
+            measures = _infer_hilink_measures(desc, product_text, data["default_measures"])
 
             sensors.append(make_sensor_entry(
                 sensor_id=sensor_id,
                 name=data["model"],
-                measures=sorted(measures),
+                measures=measures,
                 platforms=[],
                 urls=data["urls"][:3],
                 description=desc,
@@ -273,6 +320,7 @@ def scrape_hilink(output_dir: Path) -> None:
                 urls=data["urls"][:3],
                 manufacturer="Hi-Link",
                 sensor_type=data["sensor_type"],
+                protocol=_extract_protocols(data["titles"][0], "", freq) or None,
             ))
 
     logger.info(f"Scraped {len(sensors)} Hi-Link sensors ({errors} errors)")

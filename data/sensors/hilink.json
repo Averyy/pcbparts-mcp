@@ -2,13 +2,14 @@
   "source": "hilink",
   "source_url": "https://www.hlktech.net/index.php?id=product",
   "scraper_version": "1.0.0",
-  "scraped_at": "2026-12-02T01:48:38.844657+00:00",
+  "scraped_at": "2026-12-02T18:21:29.244036+00:00",
   "stats": {
     "sensor_count": 40,
     "total_products": 77,
     "skipped_non_sensor": 22,
     "errors": 0,
-    "kept_missing": 0
+    "kept_missing": 0,
+    "previous_sensor_count": null
   },
   "missed_scrapes": {},
   "sensors": [
@@ -63,7 +64,7 @@
       ],
       "description": "5.8GHz Ultra-low Power 5.8G Radar Sensor Module Radar Induction Switch Sensor Module HLK-LD012-5G",
       "protocol": [
-        "uart"
+        "gpio"
       ],
       "manufacturer": "Hi-Link",
       "type": "radar"
@@ -81,7 +82,7 @@
       ],
       "description": "5.8GHz Hi-link 5.8G X-band moving induction/detection sensor radar module LD020 widely used in fluorescent lamps, bulb lamps, tube lamps, ceiling lamps",
       "protocol": [
-        "uart"
+        "gpio"
       ],
       "manufacturer": "Hi-Link",
       "type": "radar"
@@ -99,7 +100,7 @@
       ],
       "description": "5.8GHz 5.8G radar sensing module human movement sensor HLK-LD021 low-power intelligent sensing switch",
       "protocol": [
-        "uart"
+        "gpio"
       ],
       "manufacturer": "Hi-Link",
       "type": "radar"
@@ -117,6 +118,7 @@
       ],
       "description": "10GHz Hi-link 10G radar sensing module HLK-LD1040 low-power micro motion intelligent sensing sensor uart output with MCU",
       "protocol": [
+        "gpio",
         "uart"
       ],
       "manufacturer": "Hi-Link",
@@ -135,7 +137,7 @@
       ],
       "description": "10GHz Hi-link 10G radar sensing module HLK-LD1040C low-power micro motion intelligent sensing sensor IFC output",
       "protocol": [
-        "uart"
+        "gpio"
       ],
       "manufacturer": "Hi-Link",
       "type": "radar"
@@ -163,6 +165,7 @@
       "id": "ld2402",
       "name": "LD2402",
       "measures": [
+        "distance",
         "motion",
         "radar"
       ],
@@ -262,6 +265,7 @@
       "id": "ld2410s",
       "name": "LD2410S",
       "measures": [
+        "distance",
         "motion",
         "radar"
       ],
@@ -368,6 +372,7 @@
       ],
       "description": "24GHz 24G millimeter wave vehicle speed measurement radar sensor module HLK-LD2415H remote speed measurement serial communication",
       "protocol": [
+        "rs485",
         "uart"
       ],
       "manufacturer": "Hi-Link",
@@ -377,6 +382,7 @@
       "id": "ld2416",
       "name": "LD2416",
       "measures": [
+        "distance",
         "motion",
         "radar"
       ],
@@ -417,6 +423,7 @@
       "id": "ld2423",
       "name": "LD2423",
       "measures": [
+        "distance",
         "motion",
         "radar"
       ],
@@ -435,6 +442,7 @@
       "id": "ld2450",
       "name": "LD2450",
       "measures": [
+        "distance",
         "motion",
         "radar"
       ],
@@ -453,6 +461,7 @@
       "id": "ld2450s",
       "name": "LD2450S",
       "measures": [
+        "distance",
         "motion",
         "radar"
       ],
@@ -492,6 +501,7 @@
       "id": "ld2452",
       "name": "LD2452",
       "measures": [
+        "distance",
         "motion",
         "radar"
       ],
@@ -510,6 +520,7 @@
       "id": "ld2453",
       "name": "LD2453",
       "measures": [
+        "distance",
         "motion",
         "radar"
       ],
@@ -529,6 +540,7 @@
       "id": "ld2454",
       "name": "LD2454",
       "measures": [
+        "distance",
         "motion",
         "radar"
       ],
@@ -654,7 +666,6 @@
       ],
       "description": "60GHz 60G Millimeter Wave Fall Detection Radar Module HLK-LD6002C Non-contact Intelligent Monitoring with 2T2R",
       "protocol": [
-        "i2c",
         "uart"
       ],
       "manufacturer": "Hi-Link",
@@ -752,6 +763,7 @@
       "description": "79GHz 79G millimeter wave liquid level detection sensor HLK-LD8001B non-contact radar module for high-precision level measurement 15m detect range",
       "protocol": [
         "i2c",
+        "spi",
         "uart"
       ],
       "manufacturer": "Hi-Link",

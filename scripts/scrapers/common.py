@@ -229,10 +229,11 @@ MEASURE_KEYWORDS = {
     "temperature": ["temperature", "thermometer", "thermocouple", "thermopile", "thermistor", "pyrometer", "rtd"],
     "humidity": ["humidity", "hygrometer"],
     "pressure": ["pressure", "barometric", "barometer", "altimeter"],
-    "distance": ["distance", "rangefinder", "ranging", "range sensor", "range finder", "time of flight", "ultrasonic", "lidar", "tof sensor"],
+    "distance": ["distance", "rangefinder", "ranging", "range sensor", "range finder", "time of flight", "time-of-flight", "ultrasonic", "lidar", "tof sensor"],
     "ultrasonic": ["ultrasonic", "sonar sensor", "sonar range"],
     "lidar": ["lidar", "laser range", "laser distance", "laser ranging"],
-    "tof": ["time of flight", "tof sensor", "tof module"],
+    # "Time-of-Flight" as ST and CircuitPython's drivers.rst write it (VL53L7CX lacked tof, 2026-12)
+    "tof": ["time of flight", "time-of-flight", "tof sensor", "tof module"],
     "acceleration": ["accelerometer", "acceleration", "accel"],
     "gyroscope": ["gyroscope", "gyro", "angular rate"],
     "magnetic_field": ["magnetometer", "magnetic", "compass", "heading", "geomagnetic", "hall.effect"],
@@ -512,12 +513,16 @@ def make_sensor_entry(
     datasheet_url: str | None = None,
     voltage: str | None = None,
     sensor_type: str | None = None,
+    lifecycle_status: str | None = None,
+    successor: str | None = None,
 ) -> dict:
     """Create a standardized sensor entry dict.
 
     Only includes fields that have values — no null padding.
     Different sources provide different fields (e.g. ESPHome has protocol/i2c,
-    Arduino has manufacturer/popularity).
+    Arduino has manufacturer/popularity). `lifecycle_status` is part_lifecycle's "nrnd",
+    "last_time_buy" or "obsolete" when the maker says so ("active" or absent: active or unknown);
+    `successor` is the replacement the maker names, kept only with a status.
     """
     entry: dict = {
         "id": sensor_id,
@@ -544,6 +549,10 @@ def make_sensor_entry(
         entry["voltage"] = voltage
     if sensor_type:
         entry["type"] = sensor_type
+    if lifecycle_status and lifecycle_status != "active":
+        entry["lifecycle_status"] = lifecycle_status
+        if successor:
+            entry["successor"] = successor
     return entry
 
 
@@ -573,6 +582,23 @@ def _previous_source(path: Path) -> tuple[list[dict], dict[str, int], datetime |
     except (KeyError, TypeError, ValueError):
         scraped_at = None
     return sensors, missed, scraped_at
+
+
+def _previous_found(path: Path, rerun: bool) -> int | None:
+    """The last scrape's own found count (stats.sensor_count), for check_scrape_status.py's drop
+    check; a rerun the same day keeps the count the run before it was compared with."""
+    def count(value) -> int | None:
+        return value if isinstance(value, int) and not isinstance(value, bool) and value > 0 else None
+
+    try:
+        stats = json.loads(path.read_text(encoding="utf-8")).get("stats", {})
+        if rerun:
+            return count(stats.get("previous_sensor_count"))
+        # A scrape that found nothing (its scraper broke) is no baseline: keep the one it was
+        # compared with, so a half-fixed scraper next month is still checked against it
+        return count(stats.get("sensor_count")) or count(stats.get("previous_sensor_count"))
+    except (OSError, ValueError, AttributeError):
+        return None
 
 
 LINK_CHECK_LIMIT = 25
@@ -609,7 +635,8 @@ def write_source_json(source: str, source_url: str, sensors: list[dict], stats: 
     scraped and its count cleared. A rerun within SAME_SCRAPE_HOURS of the last
     scrape doesn't add to a count already started, and a sensor found under the
     id today's rules give its old one (hlkld2410 is ld2410) isn't a miss. `stats.sensor_count` stays the number this
-    scrape found (the deploy gate fails a source on 0), and `stats.kept_missing`
+    scrape found (the deploy gate fails a source on 0, or on a drop of over 15% from
+    `stats.previous_sensor_count`, the last scrape's), and `stats.kept_missing`
     counts the carried ones.
     """
     path = output_dir / f"{source}.json"
@@ -617,6 +644,7 @@ def write_source_json(source: str, source_url: str, sensors: list[dict], stats: 
     rerun = (previous_at is not None
              and datetime.now(timezone.utc) - previous_at < timedelta(hours=SAME_SCRAPE_HOURS))
     found = {s["id"] for s in sensors}
+    previous_found = _previous_found(path, rerun)
 
     kept: list[dict] = []
     missed: dict[str, int] = {}
@@ -672,9 +700,11 @@ def write_source_json(source: str, source_url: str, sensors: list[dict], stats: 
         "source_url": source_url,
         "scraper_version": SCRAPER_VERSION,
         "scraped_at": datetime.now(timezone.utc).isoformat(),
-        "stats": {**stats, "kept_missing": len(kept)},
+        "stats": {**stats, "kept_missing": len(kept), "previous_sensor_count": previous_found},
         "missed_scrapes": missed,
-        "sensors": sensors + kept,
+        # By id, so a sensor carried over (or found again) keeps its place: appending the kept ones
+        # moved 68 ESPHome records to the end in 2026-12, a 2,500-line diff for 35 changes
+        "sensors": sorted(sensors + kept, key=lambda s: s["id"]),
     }
     # Half an emoji ("\ud83d" in a page's JSON) can't be written as UTF-8: as U+FFFD instead. Written
     # whole or not at all: a write that failed half way left an empty file that failed the sensor build.

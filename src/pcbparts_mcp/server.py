@@ -4074,9 +4074,12 @@ async def cse_search(
         }
     except CSEUnavailable as e:  # paused after failures in a row: logged once by the client, not per call
         return e.error
+    except CSEDown as e:  # SamacSys's outage, which the reply says: not an error of this server's
+        logger.warning(f"CSE search failed: {type(e).__name__}: {e}")
+        return e.error
     except Exception as e:
         logger.error(f"CSE search failed: {type(e).__name__}: {e}")
-        return e.error if isinstance(e, CSEDown) else {"error": "CSE search failed. Check server logs for details."}
+        return {"error": "CSE search failed. Check server logs for details."}
 
 
 @mcp.tool(
@@ -4112,9 +4115,12 @@ async def cse_get_kicad(
 
     try:
         return await _cse_client.get_kicad(query=query, part_id=part_id, manufacturer=manufacturer)
+    except CSEDown as e:  # SamacSys's outage, which the reply says: not an error of this server's
+        logger.warning(f"CSE get_kicad failed: {type(e).__name__}: {e}")
+        return e.error
     except Exception as e:
         logger.error(f"CSE get_kicad failed: {type(e).__name__}: {e}")
-        return e.error if isinstance(e, CSEDown) else {"error": "CSE get_kicad failed. Check server logs for details."}
+        return {"error": "CSE get_kicad failed. Check server logs for details."}
 
 
 

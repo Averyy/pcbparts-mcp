@@ -2,14 +2,15 @@
   "source": "zephyr",
   "source_url": "https://github.com/zephyrproject-rtos/zephyr",
   "scraper_version": "1.0.0",
-  "scraped_at": "2026-12-02T01:45:15.089975+00:00",
+  "scraped_at": "2026-12-02T16:06:18.877410+00:00",
   "stats": {
     "sensor_count": 255,
     "total_bindings": 519,
     "skipped_internal": 55,
     "skipped_bus_variant": 76,
     "skipped_no_measures": 32,
-    "kept_missing": 3
+    "kept_missing": 3,
+    "previous_sensor_count": null
   },
   "missed_scrapes": {
     "bcm283xvcthermal": 2,
@@ -340,7 +341,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/adi,adxl366.html"
       ],
-      "description": "ADXL366 3-axis nanopower accelerometer, accessed through I2C bus",
+      "description": "ADXL366 3-axis nanopower accelerometer",
       "protocol": [
         "i2c",
         "spi"
@@ -359,7 +360,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/adi,adxl367.html"
       ],
-      "description": "ADXL367 3-axis nanopower accelerometer, accessed through I2C bus",
+      "description": "ADXL367 3-axis nanopower accelerometer",
       "protocol": [
         "i2c",
         "spi"
@@ -378,7 +379,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/adi,adxl372.html"
       ],
-      "description": "ADXL372 3-axis high-g accelerometer, accessed through I2C bus",
+      "description": "ADXL372 3-axis high-g accelerometer",
       "protocol": [
         "i2c",
         "spi"
@@ -397,7 +398,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/adi,adxl373.html"
       ],
-      "description": "ADXL373 3-axis high-g accelerometer, accessed through I2C bus.",
+      "description": "ADXL373 3-axis high-g accelerometer.",
       "protocol": [
         "i2c",
         "spi"
@@ -473,7 +474,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/asahi-kasei,ak8975.html"
       ],
-      "description": "Asahi Kasei AK8975 Magnetometer. See datasheet at https://www.akm.com/akm/en/file/datasheet/AK8975.pdf",
+      "description": "Asahi Kasei AK8975 Magnetometer.",
       "protocol": [
         "i2c"
       ],
@@ -491,7 +492,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/asahi-kasei,akm09918c.html"
       ],
-      "description": "Asahi Kasei AKM09918C Magnetometer. See datasheet at https://www.akm.com/content/dam/documents/products/electronic-compass/ak09918c/ak09918c-en-datasheet.pdf",
+      "description": "Asahi Kasei AKM09918C Magnetometer.",
       "protocol": [
         "i2c"
       ],
@@ -654,7 +655,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/ams,as6212.html"
       ],
-      "description": "AMS AS6212 Digital Temperature Sensor.  See more info at https://ams.com/en/as621x",
+      "description": "AMS AS6212 Digital Temperature Sensor.",
       "protocol": [
         "i2c"
       ],
@@ -672,7 +673,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/ams,as6221.html"
       ],
-      "description": "AMS AS6221 Digital Temperature Sensor.  See more info at https://ams.com/en/as6221",
+      "description": "AMS AS6221 Digital Temperature Sensor.",
       "protocol": [
         "i2c"
       ],
@@ -695,6 +696,20 @@
         "i2c"
       ],
       "manufacturer": "ams-OSRAM"
+    },
+    {
+      "id": "bcm283xvcthermal",
+      "name": "BCM283XVCTHERMAL",
+      "measures": [
+        "temperature"
+      ],
+      "platforms": [
+        "zephyr"
+      ],
+      "urls": [
+        "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/raspberrypi,bcm283x-vc-thermal.html"
+      ],
+      "description": "Raspberry Pi BCM283x SoC die-temperature sensor. The SoC temperature is read through the VideoCore firmware GET_TEMPERATURE property tag -- the same source as `vcgencmd measure_temp`. The sensor ow..."
     },
     {
       "id": "bh1730",
@@ -763,7 +778,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/bosch,bma280.html"
       ],
-      "description": "Bosch BMA280 triaxial acceleration sensor.  See more info at: https://www.bosch-sensortec.com/products/motion-sensors/accelerometers/bma280.html",
+      "description": "Bosch BMA280 triaxial acceleration sensor.",
       "protocol": [
         "i2c"
       ],
@@ -781,7 +796,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/bosch,bma400.html"
       ],
-      "description": "Bosch BMA400 3-axis acceleration sensors in SPI mode.  See more info at: https://www.bosch-sensortec.com/products/motion-sensors/accelerometers/",
+      "description": "Bosch BMA400 3-axis acceleration sensors.",
       "protocol": [
         "spi"
       ],
@@ -799,7 +814,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/bosch,bma4xx.html"
       ],
-      "description": "Bosch BMA4xx 3-axis acceleration sensors in I2C mode.  See more info at: https://www.bosch-sensortec.com/products/motion-sensors/accelerometers/",
+      "description": "Bosch BMA4xx 3-axis acceleration sensors.",
       "protocol": [
         "i2c",
         "spi"
@@ -818,7 +833,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/bosch,bmc150_magn.html"
       ],
-      "description": "Bosch BMC150 Magnetometer.  See more info at: https://www.bosch-sensortec.com/bst/products/all_products/bmc150",
+      "description": "Bosch BMC150 Magnetometer.",
       "protocol": [
         "i2c"
       ],
@@ -880,7 +895,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/bosch,bmg160.html"
       ],
-      "description": "Bosch BMG160 gyroscope.  See more info at: https://www.bosch-sensortec.com/bst/products/all_products/bmg160",
+      "description": "Bosch BMG160 gyroscope.",
       "protocol": [
         "i2c"
       ],
@@ -939,7 +954,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/bosch,bmi270.html"
       ],
-      "description": "The BMI270 is an inertial measurement unit. See more info at: https://www.bosch-sensortec.com/products/motion-sensors/imus/bmi270.html",
+      "description": "The BMI270 is an inertial measurement unit.",
       "protocol": [
         "i2c",
         "spi"
@@ -977,7 +992,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/bosch,bmm150.html"
       ],
-      "description": "Bosch BMM150 Geomagnetic sensor.  See more info at: https://www.bosch-sensortec.com/bst/products/all_products/bmm150",
+      "description": "Bosch BMM150 Geomagnetic sensor.",
       "protocol": [
         "i2c",
         "spi"
@@ -996,7 +1011,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/bosch,bmm350.html"
       ],
-      "description": "Bosch BMM350 Geomagnetic sensor on I3C.  See more info at: https://www.bosch-sensortec.com/products/motion-sensors/magnetometers/bmm350/",
+      "description": "Bosch BMM350 Geomagnetic sensor.",
       "protocol": [
         "i2c"
       ],
@@ -1015,7 +1030,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/bosch,bmp180.html"
       ],
-      "description": "Bosch BMP180 pressure sensor accessed through I2C bus",
+      "description": "Bosch BMP180 pressure sensor",
       "protocol": [
         "i2c"
       ],
@@ -1034,7 +1049,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/bosch,bmp388.html"
       ],
-      "description": "Bosch BMP388 pressure sensor accessed through I2C bus",
+      "description": "Bosch BMP388 pressure sensor",
       "protocol": [
         "i2c",
         "spi"
@@ -1054,7 +1069,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/bosch,bmp390.html"
       ],
-      "description": "Bosch BMP390 pressure sensor accessed through I2C bus",
+      "description": "Bosch BMP390 pressure sensor",
       "protocol": [
         "i2c",
         "spi"
@@ -1074,7 +1089,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/bosch,bmp581.html"
       ],
-      "description": "The BMP581 is a Barometric pressure sensor on I2C.",
+      "description": "The BMP581 is a Barometric pressure sensor.",
       "protocol": [
         "i2c",
         "spi"
@@ -1184,7 +1199,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/infineon,dps310.html"
       ],
-      "description": "Infineon DPS310 temperature and pressure sensor on I2C",
+      "description": "Infineon DPS310 temperature and pressure sensor",
       "protocol": [
         "i2c",
         "spi"
@@ -1204,6 +1219,9 @@
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/maxim,ds18b20.html"
       ],
       "description": "Maxim 1-Wire temperature sensor",
+      "protocol": [
+        "one_wire"
+      ],
       "manufacturer": "Maxim"
     },
     {
@@ -1219,6 +1237,9 @@
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/maxim,ds18s20.html"
       ],
       "description": "Maxim 1-Wire ds18s20 temperature sensor",
+      "protocol": [
+        "one_wire"
+      ],
       "manufacturer": "Maxim"
     },
     {
@@ -1237,6 +1258,21 @@
       "manufacturer": "Maxim"
     },
     {
+      "id": "emu",
+      "name": "EMU",
+      "measures": [
+        "temperature"
+      ],
+      "platforms": [
+        "zephyr"
+      ],
+      "urls": [
+        "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/silabs,emu-temp.html"
+      ],
+      "description": "Silicon Labs Series 2 EMU internal die temperature sensor. The Energy Management Unit (EMU) periodically samples the die temperature (every ~250 ms) and stores the result in EMU_TEMP. The value is ...",
+      "manufacturer": "Silicon Labs"
+    },
+    {
       "id": "ens160",
       "name": "ENS160",
       "measures": [
@@ -1249,7 +1285,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/sciosense,ens160.html"
       ],
-      "description": "ScioSense ENS160 Digital Metal Oxide Multi-Gas Sensor on I2C bus",
+      "description": "ScioSense ENS160 Digital Metal Oxide Multi-Gas Sensor",
       "protocol": [
         "i2c",
         "spi"
@@ -1549,7 +1585,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/hoperf,hp206c.html"
       ],
-      "description": "HopeRF Electronic HP206C precision barometer and altimeter. See more info at: https://www.hoperf.com/sensor/pressure_sensor/HP206C.html",
+      "description": "HopeRF Electronic HP206C precision barometer and altimeter.",
       "protocol": [
         "i2c"
       ],
@@ -1606,7 +1642,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/st,hts221.html"
       ],
-      "description": "STMicroelectronics HTS221 humidity and temperature sensor on I2C bus",
+      "description": "STMicroelectronics HTS221 humidity and temperature sensor",
       "protocol": [
         "i2c",
         "spi"
@@ -1663,7 +1699,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/avia,hx711-spi.html"
       ],
-      "description": "Avia Semiconductor HX711 24-bit ADC Specialized for Load Cells / Strain Gauges on SPI bus",
+      "description": "Avia Semiconductor HX711 24-bit ADC Specialized for Load Cells / Strain Gauges",
       "protocol": [
         "spi"
       ]
@@ -1738,7 +1774,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/invensense,icm42605.html"
       ],
-      "description": "ICM-42605 motion tracking device in I2C mode",
+      "description": "ICM-42605 motion tracking device",
       "protocol": [
         "i2c",
         "spi"
@@ -1992,7 +2028,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/st,iis2dh.html"
       ],
-      "description": "STMicroelectronics IIS2DH accelerometer accessed through I2C bus",
+      "description": "STMicroelectronics IIS2DH accelerometer",
       "protocol": [
         "i2c",
         "spi"
@@ -2011,7 +2047,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/st,iis2dlpc.html"
       ],
-      "description": "STMicroelectronics IIS2DLPC accelerometer accessed through I2C bus",
+      "description": "STMicroelectronics IIS2DLPC accelerometer",
       "protocol": [
         "i2c",
         "spi"
@@ -2030,7 +2066,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/st,iis2iclx.html"
       ],
-      "description": "STMicroelectronics IIS2ICLX 2-axis accelerometer sensor accessed through I2C bus",
+      "description": "STMicroelectronics IIS2ICLX 2-axis accelerometer sensor",
       "protocol": [
         "i2c",
         "spi"
@@ -2049,7 +2085,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/st,iis2mdc.html"
       ],
-      "description": "STMicroelectronics IIS2MDC magnetometer accessed through I2C bus",
+      "description": "STMicroelectronics IIS2MDC magnetometer",
       "protocol": [
         "i2c",
         "spi"
@@ -2068,7 +2104,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/st,iis328dq.html"
       ],
-      "description": "STMicroelectronics IIS328DQ accelerometer accessed through I2C bus",
+      "description": "STMicroelectronics IIS328DQ accelerometer",
       "protocol": [
         "i2c",
         "spi"
@@ -2087,7 +2123,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/st,iis3dhhc.html"
       ],
-      "description": "STMicroelectronics IIS3DHHC 3-axis accelerometer accessed through SPI bus",
+      "description": "STMicroelectronics IIS3DHHC 3-axis accelerometer",
       "protocol": [
         "spi"
       ],
@@ -2105,7 +2141,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/st,iis3dwb.html"
       ],
-      "description": "STMicroelectronics IIS3DWB 3-axis accelerometer accessed through SPI bus",
+      "description": "STMicroelectronics IIS3DWB 3-axis accelerometer",
       "protocol": [
         "spi"
       ],
@@ -2251,11 +2287,10 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/isil,isl29035.html"
       ],
-      "description": "Intersil ISL29035 Light Sensor. See datasheet at https://www.renesas.com/us/en/www/doc/datasheet/isl29035.pdf",
+      "description": "Intersil ISL29035 Light Sensor.",
       "protocol": [
         "i2c"
-      ],
-      "manufacturer": "Renesas"
+      ]
     },
     {
       "id": "ism330dhcx",
@@ -2270,7 +2305,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/st,ism330dhcx.html"
       ],
-      "description": "STMicroelectronics ISM330DHCX 6-axis IMU (Inertial Measurement Unit) sensor accessed through I2C bus",
+      "description": "STMicroelectronics ISM330DHCX 6-axis IMU (Inertial Measurement Unit) sensor",
       "protocol": [
         "i2c",
         "spi"
@@ -2290,7 +2325,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/st,ism6hg256x.html"
       ],
-      "description": "STMicroelectronics ISM6HG256X 6-axis IMU (Inertial Measurement Unit) sensor accessed through I2C bus",
+      "description": "STMicroelectronics ISM6HG256X 6-axis IMU (Inertial Measurement Unit) sensor",
       "protocol": [
         "i2c",
         "spi"
@@ -2309,7 +2344,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/isentek,ist8310.html"
       ],
-      "description": "iSentek ist8310 Geomagnetic sensor.  See more info at: https://isentek.com/products_view.php?PID=10&sn=13",
+      "description": "iSentek ist8310 Geomagnetic sensor.",
       "protocol": [
         "i2c"
       ],
@@ -2344,7 +2379,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/st,lis2de12.html"
       ],
-      "description": "STMicroelectronics LIS2DE12 3-axis ultra-low power accelerometer sensor accessed through I2C bus",
+      "description": "STMicroelectronics LIS2DE12 3-axis ultra-low power accelerometer sensor",
       "protocol": [
         "i2c",
         "spi"
@@ -2363,7 +2398,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/st,lis2dh.html"
       ],
-      "description": "STMicroelectronics LIS2DH 3-axis accelerometer accessed through I2C bus",
+      "description": "STMicroelectronics LIS2DH 3-axis accelerometer",
       "protocol": [
         "i2c",
         "spi"
@@ -2400,7 +2435,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/st,lis2ds12.html"
       ],
-      "description": "STMicroelectronics LIS2DS12 3-axis accelerometer accessed through SPI bus",
+      "description": "STMicroelectronics LIS2DS12 3-axis accelerometer",
       "protocol": [
         "i2c",
         "spi"
@@ -2419,7 +2454,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/st,lis2du12.html"
       ],
-      "description": "STMicroelectronics LIS2DU12 3-axis ultra-low power accelerometer sensor accessed through I2C bus",
+      "description": "STMicroelectronics LIS2DU12 3-axis ultra-low power accelerometer sensor",
       "protocol": [
         "i2c",
         "spi"
@@ -2438,7 +2473,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/st,lis2dux12.html"
       ],
-      "description": "STMicroelectronics LIS2DUX12 3-axis accelerometer accessed through SPI bus",
+      "description": "STMicroelectronics LIS2DUX12 3-axis accelerometer",
       "protocol": [
         "i2c",
         "spi"
@@ -2457,7 +2492,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/st,lis2duxs12.html"
       ],
-      "description": "STMicroelectronics LIS2DUXS12 3-axis accelerometer accessed through SPI bus",
+      "description": "STMicroelectronics LIS2DUXS12 3-axis accelerometer",
       "protocol": [
         "i2c",
         "spi"
@@ -2476,7 +2511,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/st,lis2dw12.html"
       ],
-      "description": "STMicroelectronics LIS2DW12 3-axis accelerometer accessed through SPI bus",
+      "description": "STMicroelectronics LIS2DW12 3-axis accelerometer",
       "protocol": [
         "i2c",
         "spi"
@@ -2495,7 +2530,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/st,lis2mdl.html"
       ],
-      "description": "STMicroelectronics LIS2MDL magnetometer accessed through I2C bus",
+      "description": "STMicroelectronics LIS2MDL magnetometer",
       "protocol": [
         "i2c",
         "spi"
@@ -2665,7 +2700,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/st,lsm303agr-accel.html"
       ],
-      "description": "STMicroelectronics LSM303AGR 3-axis accelerometer accessed through I2C bus",
+      "description": "STMicroelectronics LSM303AGR 3-axis accelerometer",
       "protocol": [
         "i2c",
         "spi"
@@ -2722,7 +2757,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/st,lsm6dsl.html"
       ],
-      "description": "STMicroelectronics LSM6DSL 6-axis accelerometer and gyrometer accessed through I2C bus",
+      "description": "STMicroelectronics LSM6DSL 6-axis accelerometer and gyrometer",
       "protocol": [
         "i2c",
         "spi"
@@ -2742,7 +2777,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/st,lsm6dso.html"
       ],
-      "description": "STMicroelectronics LSM6DSO 6-axis IMU (Inertial Measurement Unit) sensor accessed through I2C bus",
+      "description": "STMicroelectronics LSM6DSO 6-axis IMU (Inertial Measurement Unit) sensor",
       "protocol": [
         "i2c",
         "spi"
@@ -2762,7 +2797,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/st,lsm6dso16is.html"
       ],
-      "description": "STMicroelectronics LSM6DSO16IS 6-axis IMU (Inertial Measurement Unit) sensor accessed through I2C bus",
+      "description": "STMicroelectronics LSM6DSO16IS 6-axis IMU (Inertial Measurement Unit) sensor",
       "protocol": [
         "i2c",
         "spi"
@@ -2782,7 +2817,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/st,lsm6dso32.html"
       ],
-      "description": "STMicroelectronics LSM6DSO32 6-axis IMU (Inertial Measurement Unit) sensor accessed through I2C bus",
+      "description": "STMicroelectronics LSM6DSO32 6-axis IMU (Inertial Measurement Unit) sensor",
       "protocol": [
         "i2c",
         "spi"
@@ -2802,7 +2837,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/st,lsm6dsv16x.html"
       ],
-      "description": "STMicroelectronics LSM6DSV16X 6-axis IMU (Inertial Measurement Unit) sensor accessed through I2C bus",
+      "description": "STMicroelectronics LSM6DSV16X 6-axis IMU (Inertial Measurement Unit) sensor",
       "protocol": [
         "i2c",
         "spi"
@@ -2822,7 +2857,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/st,lsm6dsv320x.html"
       ],
-      "description": "STMicroelectronics LSM6DSV320X 6-axis IMU (Inertial Measurement Unit) sensor accessed through I2C bus",
+      "description": "STMicroelectronics LSM6DSV320X 6-axis IMU (Inertial Measurement Unit) sensor",
       "protocol": [
         "i2c",
         "spi"
@@ -2842,7 +2877,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/st,lsm6dsv32x.html"
       ],
-      "description": "STMicroelectronics LSM6DSV32X 6-axis IMU (Inertial Measurement Unit) sensor accessed through I2C bus",
+      "description": "STMicroelectronics LSM6DSV32X 6-axis IMU (Inertial Measurement Unit) sensor",
       "protocol": [
         "i2c",
         "spi"
@@ -2862,7 +2897,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/st,lsm6dsv80x.html"
       ],
-      "description": "STMicroelectronics LSM6DSV80X 6-axis IMU (Inertial Measurement Unit) sensor accessed through I2C bus",
+      "description": "STMicroelectronics LSM6DSV80X 6-axis IMU (Inertial Measurement Unit) sensor",
       "protocol": [
         "i2c",
         "spi"
@@ -2920,7 +2955,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/st,lsm9ds1.html"
       ],
-      "description": "STMicroelectronics LSM9DS1 3-axis accelerometer + gyroscope accessed through I2C bus.",
+      "description": "STMicroelectronics LSM9DS1 3-axis accelerometer + gyroscope.",
       "protocol": [
         "i2c"
       ],
@@ -2938,7 +2973,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/st,lsm9ds1_mag.html"
       ],
-      "description": "STMicroelectronics LSM9DS1-MAG 3-axis magnetometer accessed through I2C bus.",
+      "description": "STMicroelectronics LSM9DS1-MAG 3-axis magnetometer.",
       "protocol": [
         "i2c"
       ],
@@ -3121,6 +3156,9 @@
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/maxim,max31826.html"
       ],
       "description": "Maxim MAX31826 1-Wire temperature sensor",
+      "protocol": [
+        "one_wire"
+      ],
       "manufacturer": "Maxim"
     },
     {
@@ -3207,7 +3245,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/maxim,max44009.html"
       ],
-      "description": "Maxim MAX44009 Ambient Light Sensor. See datasheet at https://datasheets.maximintegrated.com/en/ds/MAX44009.pdf",
+      "description": "Maxim MAX44009 Ambient Light Sensor.",
       "protocol": [
         "i2c"
       ],
@@ -3331,7 +3369,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/melexis,mlx90394.html"
       ],
-      "description": "Melexis MLX90394 Magnetometer. See datasheet at https://media.melexis.com/-/media/files/documents/datasheets/mlx90394-datasheet-melexis.pdf",
+      "description": "Melexis MLX90394 Magnetometer.",
       "protocol": [
         "i2c"
       ],
@@ -3389,7 +3427,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/invensense,mpu9250.html"
       ],
-      "description": "InvenSense MPU-9250 Nine-Axis (Gyro + Accelerometer + Compass). See more info at https://www.invensense.com/products/motion-tracking/9-axis/mpu-9250/",
+      "description": "InvenSense MPU-9250 Nine-Axis (Gyro + Accelerometer + Compass).",
       "protocol": [
         "i2c"
       ],
@@ -3675,7 +3713,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/hamamatsu,s11059.html"
       ],
-      "description": "Hamamatsu Photonics S11059 Color Sensor.  See datasheet at https://datasheetspdf.com/pdf/1323325/Hamamatsu/S11059-02DT/1",
+      "description": "Hamamatsu Photonics S11059 Color Sensor.",
       "protocol": [
         "i2c"
       ],
@@ -3710,7 +3748,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/hamamatsu,s9706.html"
       ],
-      "description": "Hamamatsu S9706 Digital Color Sensor. See datasheet at https://www.hamamatsu.com/content/dam/hamamatsu-photonics/sites/documents/99_SALES_LIBRARY/ssd/s9706_kpic1060e.pdf",
+      "description": "Hamamatsu S9706 Digital Color Sensor.",
       "manufacturer": "Hamamatsu"
     },
     {
@@ -4045,7 +4083,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/semtech,sx9500.html"
       ],
-      "description": "Semtech SX9500 capacitive proximity/button. See more info at https://www.semtech.com/products/smart-sensing/touch-proximity-devices/sx9500",
+      "description": "Semtech SX9500 capacitive proximity/button.",
       "protocol": [
         "i2c"
       ],
@@ -4138,7 +4176,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/hoperf,th02.html"
       ],
-      "description": "TH02 Temperature and Humidity sensor. See datasheet at http://www.datasheetspdf.com/mobile/748107/TH02.html",
+      "description": "TH02 Temperature and Humidity sensor.",
       "protocol": [
         "i2c"
       ],
@@ -4210,7 +4248,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/ti,tmp007.html"
       ],
-      "description": "TMP007 Digital Temperature Sensor.  See datasheet at https://cdn-shop.adafruit.com/datasheets/tmp007.pdf",
+      "description": "TMP007 Digital Temperature Sensor.",
       "protocol": [
         "i2c"
       ],
@@ -4228,7 +4266,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/ti,tmp1075.html"
       ],
-      "description": "TMP1075 Digital Temperature Sensor.  See more info at https://www.ti.com/product/TMP1075",
+      "description": "TMP1075 Digital Temperature Sensor.",
       "protocol": [
         "i2c"
       ],
@@ -4246,7 +4284,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/ti,tmp108.html"
       ],
-      "description": "TMP108 Digital Temperature Sensor.  See more info at https://www.ti.com/product/TMP108",
+      "description": "TMP108 Digital Temperature Sensor.",
       "protocol": [
         "i2c"
       ],
@@ -4264,7 +4302,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/ti,tmp112.html"
       ],
-      "description": "TMP112 Digital Temperature Sensor.  See more info at https://www.ti.com/product/TMP112",
+      "description": "TMP112 Digital Temperature Sensor.",
       "protocol": [
         "i2c"
       ],
@@ -4343,6 +4381,20 @@
       "manufacturer": "Texas Instruments"
     },
     {
+      "id": "tsen",
+      "name": "TSEN",
+      "measures": [
+        "temperature"
+      ],
+      "platforms": [
+        "zephyr"
+      ],
+      "urls": [
+        "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/bflb,tsen.html"
+      ],
+      "description": "TSEN is an internal input of the GPADC. It has no external pins: the analog front-end is shared with the general-purpose ADC and is switched into temperature-sense mode by the BFLB ADC driver when ..."
+    },
+    {
       "id": "tsicxx6",
       "name": "TSICXX6",
       "measures": [
@@ -4369,7 +4421,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/ams,tsl2522.html"
       ],
-      "description": "ams OSRAM TSL2522 ambient light sensing and light flicker detection sensor. See datasheet at https://look.ams-osram.com/m/297a255d37b15c/original/TSL2522-Highly-sensitive-ambient-light-sensor-with-...",
+      "description": "ams OSRAM TSL2522 ambient light sensing and light flicker detection sensor.",
       "protocol": [
         "i2c"
       ],
@@ -4387,7 +4439,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/ams,tsl2540.html"
       ],
-      "description": "TSL2540 series ambient light sensor.  See datasheet at https://ams.com/documents/20143/36005/TSL2540_DS000564_4-00.pdf/39728ac4-098c-9eca-b5ca-61d9c6f3a588",
+      "description": "TSL2540 series ambient light sensor.",
       "protocol": [
         "i2c"
       ],
@@ -4441,7 +4493,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/vishay,vcnl36825t.html"
       ],
-      "description": "VCNL36825T proximity and ambient light sensor.  See datasheet at https://www.vishay.com/docs/84274/vcnl36825t.pdf",
+      "description": "VCNL36825T proximity and ambient light sensor.",
       "protocol": [
         "i2c"
       ],
@@ -4460,7 +4512,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/vishay,vcnl4040.html"
       ],
-      "description": "VCNL4040 proximity and ambient light sensor.  See datasheet at https://www.vishay.com/docs/84274/vcnl4040.pdf",
+      "description": "VCNL4040 proximity and ambient light sensor.",
       "protocol": [
         "i2c"
       ],
@@ -4562,7 +4614,8 @@
       "id": "vl53l5cx",
       "name": "VL53L5CX",
       "measures": [
-        "distance"
+        "distance",
+        "tof"
       ],
       "platforms": [
         "zephyr"
@@ -4744,49 +4797,6 @@
       "protocol": [
         "i2c"
       ]
-    },
-    {
-      "id": "bcm283xvcthermal",
-      "name": "BCM283XVCTHERMAL",
-      "measures": [
-        "temperature"
-      ],
-      "platforms": [
-        "zephyr"
-      ],
-      "urls": [
-        "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/raspberrypi,bcm283x-vc-thermal.html"
-      ],
-      "description": "Raspberry Pi BCM283x SoC die-temperature sensor. The SoC temperature is read through the VideoCore firmware GET_TEMPERATURE property tag -- the same source as `vcgencmd measure_temp`. The sensor ow..."
-    },
-    {
-      "id": "emu",
-      "name": "EMU",
-      "measures": [
-        "temperature"
-      ],
-      "platforms": [
-        "zephyr"
-      ],
-      "urls": [
-        "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/silabs,emu-temp.html"
-      ],
-      "description": "Silicon Labs Series 2 EMU internal die temperature sensor. The Energy Management Unit (EMU) periodically samples the die temperature (every ~250 ms) and stores the result in EMU_TEMP. The value is ...",
-      "manufacturer": "Silicon Labs"
-    },
-    {
-      "id": "tsen",
-      "name": "TSEN",
-      "measures": [
-        "temperature"
-      ],
-      "platforms": [
-        "zephyr"
-      ],
-      "urls": [
-        "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/bflb,tsen.html"
-      ],
-      "description": "TSEN is an internal input of the GPADC. It has no external pins: the analog front-end is shared with the general-purpose ADC and is switched into temperature-sense mode by the BFLB ADC driver when ..."
     }
   ]
 }
