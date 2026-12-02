@@ -2,17 +2,21 @@
   "source": "winsen",
   "source_url": "https://www.winsen-sensor.com",
   "scraper_version": "1.0.0",
-  "scraped_at": "2026-11-11T02:10:40.375892+00:00",
+  "scraped_at": "2026-12-02T02:08:27.474569+00:00",
   "stats": {
-    "sensor_count": 396,
-    "total_product_pages": 405,
+    "sensor_count": 393,
+    "total_product_pages": 402,
     "skipped": 5,
     "errors": 0,
-    "kept_missing": 2
+    "kept_missing": 6
   },
   "missed_scrapes": {
-    "zi100zi101": 1,
-    "zi121": 1
+    "zh101": 1,
+    "zh401": 1,
+    "zhmt101": 1,
+    "zrt510r290": 1,
+    "zi100zi101": 2,
+    "zi121": 2
   },
   "sensors": [
     {
@@ -66,6 +70,19 @@
       "manufacturer": "Winsen",
       "voltage": "18-28",
       "type": "piezoelectric"
+    },
+    {
+      "id": "egtssensor",
+      "name": "EGTS Sensor",
+      "measures": [
+        "temperature"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/egts-sensor.html"
+      ],
+      "description": "EGTS Sensor",
+      "manufacturer": "Winsen"
     },
     {
       "id": "frn03h",
@@ -2849,7 +2866,6 @@
       "description": "MR513 Hot-wire Alcohol Gas sensor. Target: C2H5OH, alcohol, ethanol",
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/mr513.pdf",
-      "voltage": "2.4-2.6",
       "type": "semiconductor"
     },
     {
@@ -4701,10 +4717,9 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zce04b.html"
       ],
-      "description": "4-in-1 Industrial Gas Detection Module  ZCE04B. Target: CO: 0-1000ppm H2S: 0-100ppm O2: 0-30%vol CH4: 0-100%LEL",
+      "description": "4-in-1 Industrial Gas Detection Module  ZCE04B. Target: CH4（1%LEL）, CO（1ppm）, H2S（1ppm）, O2（0.1%LEL）. Range: 0-100%LEL ,0-1000ppm ,0-100ppm ,0-30%LEL",
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/zce04b.pdf",
-      "voltage": "3.5-5",
       "type": "electrochemical"
     },
     {
@@ -4982,10 +4997,9 @@
       "urls": [
         "https://www.winsen-sensor.com/product/ze21-cs.html"
       ],
-      "description": "Battery Leak Detection Module ZE21-CS/CO for Electric Vehicle. Target: Battery leakage integrated gas. Range: 0～1000ppm",
+      "description": "Battery Leak Detection Module ZE21-CS/CO for Electric Vehicle. Target: CO, Battery leakage comprehensive gas. Range: 0～1000ppm",
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/ze21-cs.pdf",
-      "voltage": "5-10",
       "type": "electrochemical"
     },
     {
@@ -5283,13 +5297,8 @@
         "https://www.winsen-sensor.com/product/zeh100.html"
       ],
       "description": "ZEH100 Multi-in-One Energy Storage Sensor Module. Target: CO, H2, VOC, Smoke, Temperature",
-      "protocol": [
-        "can",
-        "rs485"
-      ],
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/zeh100.pdf",
-      "voltage": "12-30",
       "type": "electrochemical"
     },
     {
@@ -5306,14 +5315,9 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zehs04.html"
       ],
-      "description": "Atmospheric Monitoring Sensor Module ZEHS04. Target: CO, SO2, NO2, O3 (PM2.5, PM10, temperature and humidity expansion compatible)",
-      "protocol": [
-        "rs485",
-        "uart"
-      ],
+      "description": "Atmospheric Monitoring Sensor Module ZEHS04. Target: CO, SO2, NO2, O3 (Scalable PM2.5, PM10, Temperature, Humidity). Range: See manual",
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/zehs04.pdf",
-      "voltage": "9-24",
       "type": "electrochemical"
     },
     {
@@ -5330,7 +5334,7 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zeqh-101.html"
       ],
-      "description": "ZEQH-101- All-in-one Lithium Battery Thermal Runaway Sensor. Target: CO, CO2, VOC, temperature, pressure. Range: CO：0～1000ppm CO2：400～10000ppm VOC：200～10000ppm pressure：0 ～130kPa temperature：-40℃～200℃",
+      "description": "(Discontinued) ZEQH-101- All-in-one Lithium Battery Thermal Runaway Sensor. Target: CO, CO2, VOC, temperature, pressure. Range: CO：0～1000ppm CO2：400～10000ppm VOC：200～10000ppm pressure：0 ～130kPa tem...",
       "protocol": [
         "can"
       ],
@@ -5479,23 +5483,6 @@
       "type": "laser"
     },
     {
-      "id": "zh101",
-      "name": "ZH101",
-      "measures": [
-        "gas"
-      ],
-      "platforms": [],
-      "urls": [
-        "https://www.winsen-sensor.com/product/zh101.html"
-      ],
-      "description": "ZH101- Light and Rainfall Composite Sensor. Target: Water & Light. Range: Rainfall：7*7mm（Rainfall detection area） Lighting directly above：1000～50000lx（Light intensity detection range） front light：1...",
-      "protocol": [
-        "can"
-      ],
-      "manufacturer": "Winsen",
-      "voltage": "9-24"
-    },
-    {
       "id": "zh10f",
       "name": "ZH10-F",
       "measures": [
@@ -5528,7 +5515,6 @@
       "description": "ZH10-VHT Compact 4-in-1 Air Quality Sensor Module. Target: PM2.5,VOC,Temperature,Humidity",
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/zh10-vht.pdf",
-      "voltage": "4.5-5.5",
       "type": "laser"
     },
     {
@@ -5550,41 +5536,6 @@
       "type": "laser"
     },
     {
-      "id": "zh401",
-      "name": "ZH401",
-      "measures": [
-        "light"
-      ],
-      "platforms": [],
-      "urls": [
-        "https://www.winsen-sensor.com/product/zh401.html"
-      ],
-      "description": "ZH401- Light Sensor. Range: 1500～6000lx",
-      "protocol": [
-        "gpio"
-      ],
-      "manufacturer": "Winsen",
-      "voltage": "9-16"
-    },
-    {
-      "id": "zhmt101",
-      "name": "ZHMT101",
-      "measures": [
-        "ir_temperature"
-      ],
-      "platforms": [],
-      "urls": [
-        "https://www.winsen-sensor.com/product/zhmt101.html"
-      ],
-      "description": "ZHMT101- Life Presence Sensor. Target: Life form. Range: Detection field of view range：0.6*1.4*0.6m CO2：400～5000ppm Temperature：-50～100℃",
-      "protocol": [
-        "can"
-      ],
-      "manufacturer": "Winsen",
-      "voltage": "9-16",
-      "type": "ndir"
-    },
-    {
       "id": "zm01",
       "name": "ZM01",
       "measures": [
@@ -5595,13 +5546,9 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zm01.html"
       ],
-      "description": "ZM01 MEMS VOC Gas Sensor Module",
-      "protocol": [
-        "i2c"
-      ],
+      "description": "ZM01 MEMS VOC Gas Sensor Module. Range: 0-5ppm",
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/zm01.pdf",
-      "voltage": "2.4-2.6",
       "type": "semiconductor"
     },
     {
@@ -5614,10 +5561,9 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zm03.html"
       ],
-      "description": "ZM03 Digital MEMS Digital alcohol module",
+      "description": "ZM03 Digital MEMS Digital alcohol module. Range: 0-50ppm",
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/zm03.pdf",
-      "voltage": "2.4-2.6",
       "type": "semiconductor"
     },
     {
@@ -6103,8 +6049,7 @@
       "protocol": [
         "can"
       ],
-      "manufacturer": "Winsen",
-      "voltage": "9-16"
+      "manufacturer": "Winsen"
     },
     {
       "id": "zphs01",
@@ -6122,13 +6067,12 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zphs01.html"
       ],
-      "description": "ZPHS01 Multi-in-One Sensor Module (HCHO version). Target: CO2、PM2.5、CH2O、TVOC、Temperature、Humidity",
+      "description": "ZPHS01 Multi-in-One Sensor Module (HCHO version). Target: CO2, PM2.5, CH2O, VOC, Temperature, Humidity. Range: CO2: 0-5000ppm; PM2.5: 0-1000μg/m³; CH2O: 0-1.6ppm; VOC: 4 level; Temperature: 0-65℃ (...",
       "protocol": [
         "uart"
       ],
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/zphs01.pdf",
-      "voltage": "5",
       "type": "ndir"
     },
     {
@@ -6173,13 +6117,12 @@
       "urls": [
         "https://www.winsen-sensor.com/product/zphs01c.html"
       ],
-      "description": "Multi-in-One Sensor Module ZPHS01C. Target: PM2.5, CO2, CH2O, TVOC,Temperature&Humidity",
+      "description": "Multi-in-One Sensor Module ZPHS01C. Target: PM2.5, CO2, CH2O, TVOC,Temperature&Humidity. Range: CO2: 400~5000ppm; PM2.5: 0-1000μg/m³; CH2O: 0-1.6ppm; VOC: 4 level; Temperature: 0-65℃ (Accuracy±0.5℃...",
       "protocol": [
         "uart"
       ],
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/zphs01c.pdf",
-      "voltage": "5",
       "type": "ndir"
     },
     {
@@ -6365,26 +6308,6 @@
         "rs485"
       ],
       "manufacturer": "Winsen",
-      "type": "ndir"
-    },
-    {
-      "id": "zrt510r290",
-      "name": "ZRT510",
-      "measures": [
-        "gas"
-      ],
-      "platforms": [],
-      "urls": [
-        "https://www.winsen-sensor.com/product/zrt510.html"
-      ],
-      "description": "ZRT510 Refrigerant R290 Sensor Module. Range: 0-50%LFL",
-      "protocol": [
-        "rs485",
-        "uart"
-      ],
-      "manufacturer": "Winsen",
-      "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/zrt510.pdf",
-      "voltage": "4.8-5.2",
       "type": "ndir"
     },
     {
@@ -7062,6 +6985,78 @@
       "manufacturer": "Winsen",
       "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/zw-tur103.pdf",
       "voltage": "12-24"
+    },
+    {
+      "id": "zh101",
+      "name": "ZH101",
+      "measures": [
+        "gas"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/zh101.html"
+      ],
+      "description": "ZH101- Light and Rainfall Composite Sensor. Target: Water & Light. Range: Rainfall：7*7mm（Rainfall detection area） Lighting directly above：1000～50000lx（Light intensity detection range） front light：1...",
+      "protocol": [
+        "can"
+      ],
+      "manufacturer": "Winsen",
+      "voltage": "9-24"
+    },
+    {
+      "id": "zh401",
+      "name": "ZH401",
+      "measures": [
+        "light"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/zh401.html"
+      ],
+      "description": "ZH401- Light Sensor. Range: 1500～6000lx",
+      "protocol": [
+        "gpio"
+      ],
+      "manufacturer": "Winsen",
+      "voltage": "9-16"
+    },
+    {
+      "id": "zhmt101",
+      "name": "ZHMT101",
+      "measures": [
+        "ir_temperature"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/zhmt101.html"
+      ],
+      "description": "ZHMT101- Life Presence Sensor. Target: Life form. Range: Detection field of view range：0.6*1.4*0.6m CO2：400～5000ppm Temperature：-50～100℃",
+      "protocol": [
+        "can"
+      ],
+      "manufacturer": "Winsen",
+      "voltage": "9-16",
+      "type": "ndir"
+    },
+    {
+      "id": "zrt510r290",
+      "name": "ZRT510",
+      "measures": [
+        "gas"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.winsen-sensor.com/product/zrt510.html"
+      ],
+      "description": "ZRT510 Refrigerant R290 Sensor Module. Range: 0-50%LFL",
+      "protocol": [
+        "rs485",
+        "uart"
+      ],
+      "manufacturer": "Winsen",
+      "datasheet_url": "https://www.winsen-sensor.com/d/files/manual/zrt510.pdf",
+      "voltage": "4.8-5.2",
+      "type": "ndir"
     },
     {
       "id": "zi100zi101",

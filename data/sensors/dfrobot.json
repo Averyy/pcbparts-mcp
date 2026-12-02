@@ -2,14 +2,14 @@
   "source": "dfrobot",
   "source_url": "https://github.com/DFRobot",
   "scraper_version": "1.0.0",
-  "scraped_at": "2026-11-10T23:57:24.286112+00:00",
+  "scraped_at": "2026-12-02T02:13:49.230418+00:00",
   "stats": {
-    "sensor_count": 87,
-    "total_repos": 499,
-    "dfrobot_repos": 246,
-    "skipped_non_sensor": 104,
-    "skipped_no_ic": 50,
-    "library_properties_fetched": 78,
+    "sensor_count": 89,
+    "total_repos": 504,
+    "dfrobot_repos": 250,
+    "skipped_non_sensor": 105,
+    "skipped_no_ic": 51,
+    "library_properties_fetched": 80,
     "kept_missing": 0
   },
   "missed_scrapes": {},
@@ -1025,6 +1025,30 @@
         "https://github.com/DFRobot/DFRobot_SGP40"
       ],
       "description": "DFRobot_SGP40 is the sensor library of DFRobot"
+    },
+    {
+      "id": "sgx610gravity",
+      "name": "SGX610_Gravity",
+      "measures": [
+        "gas"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://github.com/DFRobot/DFRobot_SGX610_Gravity"
+      ],
+      "description": "Read air quality data from the Gravity MEMS AQI Sensor SGX6410.(SKU: SEN0771)"
+    },
+    {
+      "id": "sgx6410",
+      "name": "SGX6410",
+      "measures": [
+        "gas"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://github.com/DFRobot/DFRobot_SGX6410"
+      ],
+      "description": "MEMS air quality sensor library.(SKU: SEN0772)"
     },
     {
       "id": "sht20",

@@ -2,13 +2,13 @@
   "source": "sparkfun",
   "source_url": "https://www.sparkfun.com/graphql",
   "scraper_version": "1.0.0",
-  "scraped_at": "2026-11-11T02:00:13.463179+00:00",
+  "scraped_at": "2026-12-02T02:13:04.758811+00:00",
   "stats": {
-    "sensor_count": 131,
-    "total_products": 415,
+    "sensor_count": 140,
+    "total_products": 425,
     "skipped_sku_prefix": 57,
     "skipped_pattern": 64,
-    "skipped_no_ic": 112,
+    "skipped_no_ic": 113,
     "kept_missing": 0
   },
   "missed_scrapes": {},
@@ -674,6 +674,148 @@
       ]
     },
     {
+      "id": "gm102b",
+      "name": "SparkFun Nitrogen Dioxide Gas Sensor - GM-102B (Qwiic)",
+      "measures": [
+        "gas"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.sparkfun.com/sparkfun-nitrogen-dioxide-gas-sensor-gm-102b-qwiic.html"
+      ],
+      "description": "Measure indoor nitrogen dioxide (NO 2 ) concentrations from 0.1 to 10 ppm with this Qwiic-enabled GM-102B MEMS gas sensor.",
+      "protocol": [
+        "i2c"
+      ]
+    },
+    {
+      "id": "gm202b",
+      "name": "SparkFun Ethanol & Smoke Gas Sensor - GM-202B (Qwiic)",
+      "measures": [
+        "gas"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.sparkfun.com/sparkfun-ethanol-smoke-gas-sensor-gm-202b-qwiic.html"
+      ],
+      "description": "Measure indoor ethanol and smoke concentrations from 10 to 1000 ppm with this Qwiic-enabled GM-202B MEMS gas sensor.",
+      "protocol": [
+        "i2c"
+      ]
+    },
+    {
+      "id": "gm302b",
+      "name": "SparkFun Alcohol/Ethanol Gas Sensor - GM-302B (Qwiic)",
+      "measures": [
+        "gas"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.sparkfun.com/sparkfun-alcohol-ethanol-gas-sensor-gm-302b-qwiic.html"
+      ],
+      "description": "Measure indoor alcohol/ethanol concentrations from 1 to 500 ppm with this Qwiic-enabled GM-302B MEMS gas sensor.",
+      "protocol": [
+        "i2c"
+      ]
+    },
+    {
+      "id": "gm402b",
+      "name": "SparkFun Combustible Gas Sensor - GM-402B (Qwiic)",
+      "measures": [
+        "gas"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.sparkfun.com/sparkfun-combustible-gas-sensor-gm-402b-qwiic.html"
+      ],
+      "description": "Measure indoor methane (CH 4 ) and propane (C 3 H 8 ) concentrations from 1 to 10,000 ppm with this Qwiic-enabled GM-402B MEMS combustible gas sensor.",
+      "protocol": [
+        "i2c"
+      ]
+    },
+    {
+      "id": "gm502b",
+      "name": "SparkFun VOC Gas Sensor - GM-502B (Qwiic)",
+      "measures": [
+        "formaldehyde",
+        "gas",
+        "voc"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.sparkfun.com/sparkfun-voc-gas-sensor-gm-502b-qwiic.html"
+      ],
+      "description": "Measure indoor VOC concentrations (including ethanol, acetone, formaldehyde, and benzene) from 1 to 500 ppm with this Qwiic-enabled GM-502B MEMS gas sensor.",
+      "protocol": [
+        "i2c"
+      ]
+    },
+    {
+      "id": "gm512b",
+      "name": "SparkFun Bad Breath Gas Sensor - GM-512B (Qwiic)",
+      "measures": [
+        "gas",
+        "h2s",
+        "nh3"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.sparkfun.com/sparkfun-bad-breath-gas-sensor-gm-512b-qwiic.html"
+      ],
+      "description": "Measure indoor concentrations of breath-emitted gases (including hydrogen sulfide, ammonia, acetone, and alcohol) from 0.5 to 50 ppm with this Qwiic-enabled GM-512B MEMS gas sensor.",
+      "protocol": [
+        "i2c"
+      ]
+    },
+    {
+      "id": "gm602b",
+      "name": "SparkFun Hydrogen Sulfide Gas Sensor - GM-602B (Qwiic)",
+      "measures": [
+        "gas",
+        "h2s"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.sparkfun.com/sparkfun-hydrogen-sulfide-gas-sensor-gm-602b-qwiic.html"
+      ],
+      "description": "Measure indoor hydrogen sulfide (H 2 S) concentrations from 0.5 to 50 ppm with this Qwiic-enabled GM-602B MEMS gas sensor.",
+      "protocol": [
+        "i2c"
+      ]
+    },
+    {
+      "id": "gm702b",
+      "name": "SparkFun Carbon Monoxide Gas Sensor - GM-702B (Qwiic)",
+      "measures": [
+        "co",
+        "gas"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.sparkfun.com/sparkfun-carbon-monoxide-gas-sensor-gm-702b-qwiic.html"
+      ],
+      "description": "Measure indoor carbon monoxide (CO) concentrations from 5 to 5,000 ppm with this Qwiic-enabled GM-702B MEMS gas sensor.",
+      "protocol": [
+        "i2c"
+      ]
+    },
+    {
+      "id": "gm802b",
+      "name": "SparkFun Ammonia Gas Sensor - GM-802B (Qwiic)",
+      "measures": [
+        "gas",
+        "nh3"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.sparkfun.com/sparkfun-ammonia-gas-sensor-gm-802b-qwiic.html"
+      ],
+      "description": "Measure indoor ammonia (NH 3 ) concentrations from 1 to 300 ppm with this Qwiic-enabled GM-802B MEMS gas sensor.",
+      "protocol": [
+        "i2c"
+      ]
+    },
+    {
       "id": "gp2y0a21yk",
       "name": "Infrared Proximity Sensor - Sharp GP2Y0A21YK",
       "measures": [
@@ -749,8 +891,8 @@
       ],
       "platforms": [],
       "urls": [
-        "https://www.sparkfun.com/sparkfun-hmc6343-breakout.html",
-        "https://www.sparkfun.com/sparkfun-digital-compass-hmc6343-qwiic.html"
+        "https://www.sparkfun.com/sparkfun-digital-compass-hmc6343-qwiic.html",
+        "https://www.sparkfun.com/sparkfun-hmc6343-breakout.html"
       ],
       "description": "Get professional-grade, tilt-compensated heading data instantly with this solder-free Qwiic update to our most capable compass module.",
       "protocol": [

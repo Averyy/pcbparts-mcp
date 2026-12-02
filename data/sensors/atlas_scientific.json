@@ -2,10 +2,10 @@
   "source": "atlas_scientific",
   "source_url": "https://atlas-scientific.com",
   "scraper_version": "1.0.0",
-  "scraped_at": "2026-11-10T21:56:03.132490+00:00",
+  "scraped_at": "2026-12-02T01:49:56.855059+00:00",
   "stats": {
     "sensor_count": 28,
-    "total_products": 92,
+    "total_products": 94,
     "skipped": 23,
     "errors": 0,
     "kept_missing": 0
@@ -269,6 +269,7 @@
       "platforms": [],
       "urls": [
         "https://atlas-scientific.com/probes/color-sensor-p/",
+        "https://atlas-scientific.com/probes/color-sensor-uv/",
         "https://atlas-scientific.com/probes/color-sensor/"
       ],
       "description": "The Atlas Scientific EZO-RGB sensor has a weather-resistant housing, on-board LEDs and an easy to use data protocol so your machine can detect colors.",
@@ -411,8 +412,8 @@
         "https://atlas-scientific.com/probes/industrial-pt-1000-temperature-probe/",
         "https://atlas-scientific.com/probes/legacy-industrial-pt-1000-temperature-probe/",
         "https://atlas-scientific.com/probes/micro-pt-1000-temperature-probe/",
-        "https://atlas-scientific.com/probes/spike-tip-temp-probe/",
-        "https://atlas-scientific.com/probes/standard-temp-probe/"
+        "https://atlas-scientific.com/probes/sm-pt-1000-temp-probe/",
+        "https://atlas-scientific.com/probes/spike-tip-temp-probe/"
       ],
       "description": "The Industrial PT-1000 Temperature Probe is a high-accuracy 4-wire temperature sensor.",
       "protocol": [

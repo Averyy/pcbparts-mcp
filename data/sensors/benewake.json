@@ -2,7 +2,7 @@
   "source": "benewake",
   "source_url": "https://en.benewake.com",
   "scraper_version": "1.0.0",
-  "scraped_at": "2026-11-11T01:57:16.169539+00:00",
+  "scraped_at": "2026-12-02T01:46:26.120714+00:00",
   "stats": {
     "sensor_count": 19,
     "total_pages_checked": 21,
@@ -44,7 +44,6 @@
       ],
       "description": "TF02-Pro-W is a self-cleaning industrial LiDAR for bulk material level detection. 25m range, Modbus/RS-485 ready, LoRaWAN/4G options. Built for dust and smoke.",
       "protocol": [
-        "gpio",
         "i2c",
         "rs485",
         "uart"

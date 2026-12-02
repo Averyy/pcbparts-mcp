@@ -2,11 +2,11 @@
   "source": "hilink",
   "source_url": "https://www.hlktech.net/index.php?id=product",
   "scraper_version": "1.0.0",
-  "scraped_at": "2026-11-10T21:54:47.270171+00:00",
+  "scraped_at": "2026-12-02T01:48:38.844657+00:00",
   "stats": {
-    "sensor_count": 39,
-    "total_products": 74,
-    "skipped_non_sensor": 21,
+    "sensor_count": 40,
+    "total_products": 77,
+    "skipped_non_sensor": 22,
     "errors": 0,
     "kept_missing": 0
   },
@@ -443,6 +443,25 @@
         "https://www.hlktech.net/index.php?id=1157"
       ],
       "description": "24GHz 24Ghz one-transmitter-two-receiver human motion tracking trajectory radar module Wall mounted installation HLK-LD2450",
+      "protocol": [
+        "uart"
+      ],
+      "manufacturer": "Hi-Link",
+      "type": "radar"
+    },
+    {
+      "id": "ld2450s",
+      "name": "LD2450S",
+      "measures": [
+        "motion",
+        "radar"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.hlktech.net/index.php?id=1641",
+        "https://www.hlktech.net/index.php?id=1640"
+      ],
+      "description": "24GHz Hi-Link 24G Human Motion Trajectory Tracking LD2450S Radar Module, Motion Positioning and Tracking, 1T2R Wall-mounted Type with connecting line",
       "protocol": [
         "uart"
       ],

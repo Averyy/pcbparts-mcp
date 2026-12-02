@@ -2,17 +2,18 @@
   "source": "arduino",
   "source_url": "https://downloads.arduino.cc/libraries/library_index.json",
   "scraper_version": "1.0.0",
-  "scraped_at": "2026-11-11T02:17:03.061148+00:00",
+  "scraped_at": "2026-12-02T01:44:58.110820+00:00",
   "stats": {
-    "sensor_count": 743,
-    "total_libs_checked": 2068,
-    "skipped_no_ic": 475,
-    "skipped_nonsensor": 151,
+    "sensor_count": 748,
+    "total_libs_checked": 2090,
+    "skipped_no_ic": 483,
+    "skipped_nonsensor": 152,
     "skipped_no_measures": 115,
-    "kept_missing": 1
+    "kept_missing": 2
   },
   "missed_scrapes": {
-    "pm1": 1
+    "spd1200": 1,
+    "pm1": 2
   },
   "sensors": [
     {
@@ -724,6 +725,23 @@
       "description_is_library_title": true
     },
     {
+      "id": "agh3485",
+      "name": "AGH3485",
+      "measures": [
+        "humidity",
+        "temperature"
+      ],
+      "platforms": [
+        "arduino"
+      ],
+      "popularity": 1,
+      "urls": [
+        "https://github.com/usmanargit/AsairAgh3485.git"
+      ],
+      "description": "ASAIR AGH3485 Modbus RS485 temperature and humidity sensor.",
+      "description_is_library_title": true
+    },
+    {
       "id": "ags02ma",
       "name": "AGS02MA",
       "measures": [
@@ -834,15 +852,32 @@
       "platforms": [
         "arduino"
       ],
-      "popularity": 5,
+      "popularity": 6,
       "urls": [
         "https://github.com/sparkfun/SparkFun_Qwiic_Humidity_AHT20_Arduino_Library.git",
         "https://github.com/dvarrel/AHT20.git",
         "https://github.com/Seeed-Studio/Seeed_Arduino_AHT20.git",
         "https://github.com/PTSolns/PTSolns_AHTx.git",
-        "https://github.com/PTSolns/I2Connect_AHT20.git"
+        "https://github.com/PTSolns/I2Connect_AHT20.git",
+        "https://github.com/bonezegei/Bonezegei_AHT20.git"
       ],
       "description": "library to drive AHT20 temperature and humidity IC. Forked from https://github.com/sparkfun/SparkFun_Qwiic_Humidity_AHT20_Arduino_Library"
+    },
+    {
+      "id": "aht30",
+      "name": "AHT30",
+      "measures": [
+        "humidity",
+        "temperature"
+      ],
+      "platforms": [
+        "arduino"
+      ],
+      "popularity": 1,
+      "urls": [
+        "https://github.com/bonezegei/Bonezegei_AHT30.git"
+      ],
+      "description": "Simple library for AHT30 temperature and humidity sensor over I2C."
     },
     {
       "id": "ak09918",
@@ -1178,9 +1213,10 @@
       "platforms": [
         "arduino"
       ],
-      "popularity": 1,
+      "popularity": 2,
       "urls": [
-        "https://github.com/emakefun-arduino-library/aq01.git"
+        "https://github.com/emakefun-arduino-library/aq01.git",
+        "https://github.com/nulllab-arduino/aq01_arduino_lib.git"
       ],
       "description": "AQ01 air quality sensor.",
       "description_is_library_title": true
@@ -3079,12 +3115,14 @@
       "id": "co2",
       "name": "CO2",
       "measures": [
-        "co2"
+        "co2",
+        "humidity",
+        "temperature"
       ],
       "platforms": [
         "arduino"
       ],
-      "popularity": 16,
+      "popularity": 17,
       "urls": [
         "https://github.com/tobiasschuerg/MH-Z-CO2-Sensors.git",
         "https://github.com/mhorimoto/ELT_S300_HOLLY.git",
@@ -3565,6 +3603,21 @@
         "https://github.com/fan4tix/DTS6012M.git"
       ],
       "description": "Enhanced Arduino library for DTS6012M Time-of-Flight sensor with robust error handling, data quality assessment, and calibration."
+    },
+    {
+      "id": "echoguard8",
+      "name": "ECHOGUARD8",
+      "measures": [
+        "gps"
+      ],
+      "platforms": [
+        "arduino"
+      ],
+      "popularity": 1,
+      "urls": [
+        "https://github.com/rmingon/EchoGuard8-Library.git"
+      ],
+      "description": "Read the fused position of an EchoGuard-8 GNSS array over SPI."
     },
     {
       "id": "ee895",
@@ -4416,6 +4469,22 @@
       ],
       "description": "Capacitive digital sensor for relative humidity and temperature.",
       "manufacturer": "STMicroelectronics"
+    },
+    {
+      "id": "htu21",
+      "name": "HTU21",
+      "measures": [
+        "humidity",
+        "temperature"
+      ],
+      "platforms": [
+        "arduino"
+      ],
+      "popularity": 1,
+      "urls": [
+        "https://github.com/bonezegei/Bonezegei_HTU21.git"
+      ],
+      "description": "Simple library for HTU21 temperature and humidity sensor over I2C."
     },
     {
       "id": "htu21d",
@@ -7875,7 +7944,7 @@
       "platforms": [
         "arduino"
       ],
-      "popularity": 22,
+      "popularity": 23,
       "urls": [
         "https://github.com/Tockn/MPU6050_tockn.git",
         "https://github.com/ElectronicCats/mpu6050.git",
@@ -9175,11 +9244,12 @@
       "platforms": [
         "arduino"
       ],
-      "popularity": 3,
+      "popularity": 4,
       "urls": [
         "https://github.com/wilson-malone/RS485_Arduino_Wind_Direction_Speed_Sensors.git",
         "https://github.com/dvelaren/Halisense_SoilSensor.git",
-        "https://github.com/kennedy-kitoko/TerraSoil.git"
+        "https://github.com/kennedy-kitoko/TerraSoil.git",
+        "https://github.com/OmnIoT/agrinovo-arduino.git"
       ],
       "description": "Allows an Arduino to operate the RS485 wind speed and direction sensors from DFRobot"
     },
@@ -10519,21 +10589,6 @@
       "description_is_library_title": true
     },
     {
-      "id": "spd1200",
-      "name": "SPD1200",
-      "measures": [
-        "distance"
-      ],
-      "platforms": [
-        "arduino"
-      ],
-      "popularity": 1,
-      "urls": [
-        "https://github.com/yu911517778-a11y/ErdiLRF.git"
-      ],
-      "description": "Driver for ERDI 905 nm laser rangefinder modules (LR/LRF-A1/SPD1200/LRF-H/LRF-VB series) over UART."
-    },
-    {
       "id": "spl06",
       "name": "SPL06",
       "measures": [
@@ -10577,7 +10632,7 @@
       "platforms": [
         "arduino"
       ],
-      "popularity": 24,
+      "popularity": 26,
       "urls": [
         "https://github.com/Martinsos/arduino-lib-hc-sr04.git",
         "https://github.com/Spaguetron/ST_HW_HC_SR04.git",
@@ -10585,10 +10640,10 @@
         "https://github.com/shubhamtivedi95/UltraDistSensor.git",
         "https://github.com/jeremylindsayni/Bifrost.Arduino.Sensors.HCSR04.git",
         "https://github.com/patou01/HC-SR04.git",
+        "https://github.com/luisllamasbinaburo/Arduino-AsyncSonar.git",
         "https://github.com/Teknologiskolen/HCSR04.git",
         "https://github.com/d03n3rfr1tz3/HC-SR04.git",
-        "https://github.com/mobergmann/Simple_HCSR04.git",
-        "https://github.com/Mirco04/Simple_HC-SR04_Control.git"
+        "https://github.com/mobergmann/Simple_HCSR04.git"
       ],
       "description": "High-level movement detection and state tracking using ultrasonic distance sensors like HC-SR04."
     },
@@ -10690,6 +10745,22 @@
         "https://github.com/RLL-Blue-Dragon/OSS-EC_STM_STLM20W87F_00000057.git"
       ],
       "description": "STMicroelectronics STLM20W87F Temperature Sensor Library.",
+      "manufacturer": "STMicroelectronics"
+    },
+    {
+      "id": "stpm32",
+      "name": "STPM32",
+      "measures": [
+        "current"
+      ],
+      "platforms": [
+        "arduino"
+      ],
+      "popularity": 1,
+      "urls": [
+        "https://github.com/mustafabagr/STPM32_UART.git"
+      ],
+      "description": "UART driver for the ST STPM32 single-phase energy metering IC on ESP32.",
       "manufacturer": "STMicroelectronics"
     },
     {
@@ -11573,13 +11644,15 @@
       "platforms": [
         "arduino"
       ],
-      "popularity": 3,
+      "popularity": 4,
       "urls": [
         "https://github.com/adafruit/Adafruit_TSL2561.git",
         "https://github.com/sparkfun/SparkFun_TSL2561_Arduino_Library.git",
-        "https://github.com/Seeed-Studio/Grove_Digital_Light_Sensor.git"
+        "https://github.com/Seeed-Studio/Grove_Digital_Light_Sensor.git",
+        "https://github.com/bonezegei/Bonezegei_TSL2561.git"
       ],
-      "description": "An Arduino Library for the TSL2561 Luminosity Sensor Breakout from SparkFun Electronics."
+      "description": "TSL2561 digital ambient light sensor.",
+      "description_is_library_title": true
     },
     {
       "id": "tsl2585",
@@ -12215,6 +12288,21 @@
       "description_is_library_title": true
     },
     {
+      "id": "wilcoxon883mrtu",
+      "name": "WILCOXON883MRTU",
+      "measures": [
+        "temperature"
+      ],
+      "platforms": [
+        "arduino"
+      ],
+      "popularity": 1,
+      "urls": [
+        "https://github.com/dineshpalsingh1989/Wilcoxon883MRTU.git"
+      ],
+      "description": "Beta ESP32 and RP2040/RP2350 Modbus RTU client for the Wilcoxon 883M sensor, with an optional Modbus TCP server for PLCs."
+    },
+    {
       "id": "wpi430",
       "name": "WPI430",
       "measures": [
@@ -12388,6 +12476,21 @@
       "description": "controlling Murata ZPA4756-0311A-R barometric pressure sensor.",
       "manufacturer": "Murata",
       "description_is_library_title": true
+    },
+    {
+      "id": "spd1200",
+      "name": "SPD1200",
+      "measures": [
+        "distance"
+      ],
+      "platforms": [
+        "arduino"
+      ],
+      "popularity": 1,
+      "urls": [
+        "https://github.com/yu911517778-a11y/ErdiLRF.git"
+      ],
+      "description": "Driver for ERDI 905 nm laser rangefinder modules (LR/LRF-A1/SPD1200/LRF-H/LRF-VB series) over UART."
     },
     {
       "id": "pm1",

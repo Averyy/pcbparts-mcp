@@ -2,7 +2,7 @@
   "source": "micropython",
   "source_url": "https://raw.githubusercontent.com/mcauser/awesome-micropython/master/readme.md",
   "scraper_version": "1.0.0",
-  "scraped_at": "2026-11-10T21:51:16.878487+00:00",
+  "scraped_at": "2026-12-02T01:45:11.800416+00:00",
   "stats": {
     "sensor_count": 164,
     "kept_missing": 0
@@ -949,7 +949,8 @@
         "https://gitlab.com/n.rj.powers/micropython-current-monitor",
         "https://github.com/octaprog7/INA_TI"
       ],
-      "description": "Current monitor using the INA219 and an SSD1306 OLED."
+      "description": "INA219 current sensor.",
+      "description_is_library_title": true
     },
     {
       "id": "isl29125",
@@ -1732,7 +1733,7 @@
         "https://github.com/kevinkk525/pms5003_micropython",
         "https://github.com/miketeachman/micropython-pms5003-minimal"
       ],
-      "description": "Air Quality monitor using PMS5003 sensor and WiPy."
+      "description": "Driver for PMS5003 air quality sensor for MicroPython."
     },
     {
       "id": "pms7003",
@@ -1805,7 +1806,8 @@
         "https://github.com/robert-hh/QMC5883",
         "https://github.com/octaprog7/QMC5883"
       ],
-      "description": "Python class for the QMC5883 Three-Axis Digital Compass IC."
+      "description": "control QMC5883L geomagnetic sensor.",
+      "description_is_library_title": true
     },
     {
       "id": "qmc5883l",

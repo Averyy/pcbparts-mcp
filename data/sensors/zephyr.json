@@ -2,19 +2,19 @@
   "source": "zephyr",
   "source_url": "https://github.com/zephyrproject-rtos/zephyr",
   "scraper_version": "1.0.0",
-  "scraped_at": "2026-11-10T21:51:22.593509+00:00",
+  "scraped_at": "2026-12-02T01:45:15.089975+00:00",
   "stats": {
-    "sensor_count": 248,
-    "total_bindings": 508,
+    "sensor_count": 255,
+    "total_bindings": 519,
     "skipped_internal": 55,
-    "skipped_bus_variant": 74,
+    "skipped_bus_variant": 76,
     "skipped_no_measures": 32,
     "kept_missing": 3
   },
   "missed_scrapes": {
-    "bcm283xvcthermal": 1,
-    "emu": 1,
-    "tsen": 1
+    "bcm283xvcthermal": 2,
+    "emu": 2,
+    "tsen": 2
   },
   "sensors": [
     {
@@ -237,6 +237,24 @@
       "manufacturer": "Analog Devices"
     },
     {
+      "id": "adt7604",
+      "name": "ADT7604",
+      "measures": [
+        "temperature"
+      ],
+      "platforms": [
+        "zephyr"
+      ],
+      "urls": [
+        "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/adi,adt7604.html"
+      ],
+      "description": "ADT7604 20-Channel Digital Temperature Measurement System The ADT7604 supports multiple sensor types including RTDs, thermocouples, thermistors, diodes, and direct ADC measurements across 20 channels.",
+      "protocol": [
+        "spi"
+      ],
+      "manufacturer": "Analog Devices"
+    },
+    {
       "id": "adxl313",
       "name": "ADXL313",
       "measures": [
@@ -361,6 +379,25 @@
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/adi,adxl372.html"
       ],
       "description": "ADXL372 3-axis high-g accelerometer, accessed through I2C bus",
+      "protocol": [
+        "i2c",
+        "spi"
+      ],
+      "manufacturer": "Analog Devices"
+    },
+    {
+      "id": "adxl373",
+      "name": "ADXL373",
+      "measures": [
+        "acceleration"
+      ],
+      "platforms": [
+        "zephyr"
+      ],
+      "urls": [
+        "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/adi,adxl373.html"
+      ],
+      "description": "ADXL373 3-axis high-g accelerometer, accessed through I2C bus.",
       "protocol": [
         "i2c",
         "spi"
@@ -729,6 +766,24 @@
       "description": "Bosch BMA280 triaxial acceleration sensor.  See more info at: https://www.bosch-sensortec.com/products/motion-sensors/accelerometers/bma280.html",
       "protocol": [
         "i2c"
+      ],
+      "manufacturer": "Bosch"
+    },
+    {
+      "id": "bma400",
+      "name": "BMA400",
+      "measures": [
+        "acceleration"
+      ],
+      "platforms": [
+        "zephyr"
+      ],
+      "urls": [
+        "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/bosch,bma400.html"
+      ],
+      "description": "Bosch BMA400 3-axis acceleration sensors in SPI mode.  See more info at: https://www.bosch-sensortec.com/products/motion-sensors/accelerometers/",
+      "protocol": [
+        "spi"
       ],
       "manufacturer": "Bosch"
     },
@@ -1129,9 +1184,10 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/infineon,dps310.html"
       ],
-      "description": "Infineon DPS310 temperature and pressure sensor",
+      "description": "Infineon DPS310 temperature and pressure sensor on I2C",
       "protocol": [
-        "i2c"
+        "i2c",
+        "spi"
       ],
       "manufacturer": "Infineon"
     },
@@ -1148,9 +1204,6 @@
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/maxim,ds18b20.html"
       ],
       "description": "Maxim 1-Wire temperature sensor",
-      "protocol": [
-        "one_wire"
-      ],
       "manufacturer": "Maxim"
     },
     {
@@ -1166,9 +1219,6 @@
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/maxim,ds18s20.html"
       ],
       "description": "Maxim 1-Wire ds18s20 temperature sensor",
-      "protocol": [
-        "one_wire"
-      ],
       "manufacturer": "Maxim"
     },
     {
@@ -1909,6 +1959,24 @@
       "protocol": [
         "i2c",
         "spi"
+      ],
+      "manufacturer": "InvenSense"
+    },
+    {
+      "id": "ictx53xx",
+      "name": "ICTX53XX",
+      "measures": [
+        "magnetic_field"
+      ],
+      "platforms": [
+        "zephyr"
+      ],
+      "urls": [
+        "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/invensense,ictx53xx.html"
+      ],
+      "description": "ICTx53xx High Accuracy TMR Magnetometer Sensor",
+      "protocol": [
+        "i2c"
       ],
       "manufacturer": "InvenSense"
     },
@@ -2877,6 +2945,24 @@
       "manufacturer": "STMicroelectronics"
     },
     {
+      "id": "ltc2984",
+      "name": "LTC2984",
+      "measures": [
+        "temperature"
+      ],
+      "platforms": [
+        "zephyr"
+      ],
+      "urls": [
+        "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/adi,ltc2984.html"
+      ],
+      "description": "LTC2984 Multi-Sensor High Accuracy Digital Temperature Measurement System The LTC2984 is register-compatible with the ADT7604 and additionally supports thermocouples (with automatic cold junction c...",
+      "protocol": [
+        "spi"
+      ],
+      "manufacturer": "Analog Devices"
+    },
+    {
       "id": "ltc4286",
       "name": "LTC4286",
       "measures": [
@@ -3035,9 +3121,6 @@
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/maxim,max31826.html"
       ],
       "description": "Maxim MAX31826 1-Wire temperature sensor",
-      "protocol": [
-        "one_wire"
-      ],
       "manufacturer": "Maxim"
     },
     {
@@ -3840,6 +3923,25 @@
       "manufacturer": "Silicon Labs"
     },
     {
+      "id": "stc31",
+      "name": "STC31",
+      "measures": [
+        "co2",
+        "temperature"
+      ],
+      "platforms": [
+        "zephyr"
+      ],
+      "urls": [
+        "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/sensirion,stc31.html"
+      ],
+      "description": "Sensirion STC31 thermal conductivity CO2 sensor IC. Measures high-range CO2 concentration (vol%) and temperature over I2C. A binary gas model must be selected before measurements.",
+      "protocol": [
+        "i2c"
+      ],
+      "manufacturer": "Sensirion"
+    },
+    {
       "id": "stcc4",
       "name": "STCC4",
       "measures": [
@@ -4254,6 +4356,24 @@
       ],
       "description": "TSic xx6 temperature sensor. https://www.ist-ag.com/sites/default/files/downloads/ATTSic_E.pdf",
       "manufacturer": "IST AG"
+    },
+    {
+      "id": "tsl2522",
+      "name": "TSL2522",
+      "measures": [
+        "light"
+      ],
+      "platforms": [
+        "zephyr"
+      ],
+      "urls": [
+        "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/ams,tsl2522.html"
+      ],
+      "description": "ams OSRAM TSL2522 ambient light sensing and light flicker detection sensor. See datasheet at https://look.ams-osram.com/m/297a255d37b15c/original/TSL2522-Highly-sensitive-ambient-light-sensor-with-...",
+      "protocol": [
+        "i2c"
+      ],
+      "manufacturer": "ams-OSRAM"
     },
     {
       "id": "tsl2540",

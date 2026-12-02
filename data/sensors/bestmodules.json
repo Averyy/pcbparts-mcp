@@ -2,7 +2,7 @@
   "source": "bestmodules",
   "source_url": "https://www.bestmodulescorp.com",
   "scraper_version": "1.0.0",
-  "scraped_at": "2026-11-10T22:43:59.190187+00:00",
+  "scraped_at": "2026-12-02T02:12:57.704792+00:00",
   "stats": {
     "sensor_count": 81,
     "total_pages_checked": 91,
@@ -284,7 +284,6 @@
       ],
       "manufacturer": "Holtek",
       "datasheet_url": "https://www.bestmodulescorp.com/en/amfile/file/download/file/339/product/1176/",
-      "voltage": "4-12",
       "type": "radar"
     },
     {
@@ -304,7 +303,6 @@
       ],
       "manufacturer": "Holtek",
       "datasheet_url": "https://www.bestmodulescorp.com/en/amfile/file/download/file/2451/product/1336/",
-      "voltage": "4-12",
       "type": "radar"
     },
     {
@@ -499,7 +497,6 @@
       ],
       "manufacturer": "Holtek",
       "datasheet_url": "https://www.bestmodulescorp.com/en/amfile/file/download/file/488/product/1259/",
-      "voltage": "9-16",
       "type": "strain_gauge"
     },
     {
@@ -688,7 +685,7 @@
       "urls": [
         "https://www.bestmodulescorp.com/en/bm92s2231-1.html"
       ],
-      "description": "Capacitive Fingerprint Sensor (1000) BM92S2231-1. Maximum fingerprint storage capacity: 1000 - Sensing pad dimension: 9.6 x 12.8mm - Image size: 192 x 256 pixel - Resolution: 508dpi",
+      "description": "Capacitive Fingerprint Sensor (450) BM92S2231-1. Storage capacity: 450 fingerprints (switchable to 1000 via command) - Effective sensing area: 9.6 x 12.8 mm - Image size: 192 x 256 pixels - Resolut...",
       "protocol": [
         "uart"
       ],
