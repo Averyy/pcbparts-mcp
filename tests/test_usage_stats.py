@@ -884,8 +884,11 @@ ERROR_REPLIES = {
     "SamacSys's daily model download limit for this shared server is used up; the KiCad model couldn't be downloaded. {} KiCad files pcbparts already has stored still work.": "rate_limited",
     "CSE search failed. Check server logs for details.": "failed",
     "CSE get_kicad failed. Check server logs for details.": "failed",
-    "CSE search failed: SamacSys isn't answering, so this server has paused its requests to it. Try again in {}.": "failed",
-    "CSE get_kicad failed: SamacSys isn't answering, so this server has paused its requests to it. Try again in {}.": "failed",
+    # 0.10.16: SamacSys down (reason cse_down); before, "CSE search failed: SamacSys isn't answering, ..."
+    "CSE is down, sorry: SamacSys isn't answering, so this server has paused its requests to it. Try again in {}.": "failed",
+    "CSE is down, sorry: {} Try again in {}.": "failed",
+    "CSE is down, sorry: SamacSys's model download couldn't be reached (connection failed). Try again in {}.": "failed",
+    "CSE is down, sorry: SamacSys's model download returned HTTP {}. Try again in {}.": "failed",
     "Mouser API key not configured. Set MOUSER_API_KEY in environment.": "failed",
     "DigiKey API credentials not configured. Set DIGIKEY_CLIENT_ID and DIGIKEY_CLIENT_SECRET in environment.": "failed",
     "Mouser part lookup failed: {}": "failed",

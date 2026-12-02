@@ -65,7 +65,7 @@ from .extensions import ExtensionContext, extension_failed, load_digikey_ext
 from .digikey import DigiKeyClient, DigiKeyError
 from .distributor_store import DistributorStore
 from .lifecycle import Entry, LifecycleLookup, Reading, STATUSES, makers_match, utc_text
-from .cse import CSEClient, CSEUnavailable
+from .cse import CSEClient, CSEDown, CSEUnavailable
 from .mounting import english_package
 from .db_worker import BOARD_POOL, COMPONENT_POOL, RULES_POOL, SENSOR_POOL, database_pressure, offload, run_db
 from .db import get_db, close_db
@@ -3221,7 +3221,36 @@ _GET_PARTS_NOT_FOUND_HINT = (
 # The fields of each part an MPN row lists (up to 10 per line, so 50 lines stay small); a part's
 # description and category are in its LCSC code's row or jlc_get_part
 _PARTS_MATCH_KEYS = ("lcsc", "model", "manufacturer", "package", "stock", "price", "prices", "library_type",
-                     "preferred", "gone", "gone_since", "last_stock", "lifecycle")
+                     "preferred", "pcba_type", "gone", "gone_since", "last_stock", "lifecycle")
+
+
+def _line_pcba_type(parts: list[dict[str, Any]]) -> str | None:
+    """A BOM line's PCBA type when every in-stock part it can mean has the same one, else None
+    (unknown: no part, a part without one, or matches that disagree). pcba_type is JLCPCB's own
+    per-part flag, as its part pages show it."""
+    types = {part.get("pcba_type") for part in parts}
+    return types.pop() if len(types) == 1 and None not in types else None
+
+
+def _bom_pcba(line_types: list[str | None | bool]) -> dict[str, Any] | None:
+    """jlc_get_parts' pcba summary from each line's PCBA type (None: unknown; False: a placeholder
+    line, left out); None when every line is a placeholder. One standard_only part moves the whole
+    order to Standard assembly. Counts are by line; the lines to act on are listed (0-based)."""
+    lines = [(index, kind) for index, kind in enumerate(line_types) if kind is not False]
+    if not lines:
+        return None
+    standard = [index for index, kind in lines if kind == "standard_only"]
+    unknown = [index for index, kind in lines if kind is None]
+    summary: dict[str, Any] = {
+        "type": "standard_only" if standard else "unknown" if unknown else "economic",
+        "counts": {"economic": len(lines) - len(standard) - len(unknown), "standard_only": len(standard),
+                   "unknown": len(unknown)},
+    }
+    if standard:
+        summary["standard_only"] = standard
+    if unknown:
+        summary["unknown"] = unknown
+    return summary
 
 # MPN lookups: (in-stock parts, their match info, gone parts, their match info)
 PartsLookup = tuple[list[dict[str, Any]], dict[str, Any], list[dict[str, Any]], dict[str, Any]]
@@ -3311,9 +3340,9 @@ PartsItem = Annotated[Any, WithJsonSchema({"anyOf": [{"type": "string"},
 )
 @offload(COMPONENT_POOL)
 def jlc_get_parts(parts: list[PartsItem] | dict[str, Any] | str) -> dict:
-    """BOM refreshes: up to 50 JLCPCB parts from the daily snapshot, no live requests.
-    MPNs never match by full text; search values with jlc_search. For specs or live stock,
-    use jlc_get_part (live=true for live stock).
+    """BOM checks: up to 50 JLCPCB parts from the daily snapshot, no live requests;
+    pcba says whether the parts allow Economic assembly. MPNs never match by full text;
+    search values with jlc_search. For specs or live stock, use jlc_get_part (live=true).
 
     Args:
         parts: Codes/MPNs or {"mpn","manufacturer","lcsc"}; list/JSON array/string, max 50; lcsc wins; use {"mpn":"C1815"} for code-shaped MPNs.
@@ -3403,6 +3432,7 @@ def jlc_get_parts(parts: list[PartsItem] | dict[str, Any] | str) -> dict:
             if mismatch:
                 mismatches[index] = mismatch
         data_as_of, prices_as_of, tiers_as_of = db.scraped_at(), db.prices_as_of(), db.price_tiers_as_of()
+        has_pcba_types = db.pcba_type_loaded()
     except (OSError, sqlite3.Error):
         logger.exception("jlc_get_parts: catalog lookup failed")
         return {"error": "Database not available"}
@@ -3410,17 +3440,23 @@ def jlc_get_parts(parts: list[PartsItem] | dict[str, Any] | str) -> dict:
     # found: in the snapshot (stock >= 10); gone: answered from the parts kept after they left it
     counts = {"found": 0, "gone": 0, "not_found": 0, "error": 0}
     results = []
+    line_types: list[str | None | bool] = []  # each line's PCBA type for the pcba summary (_bom_pcba)
     for index, (entry, result) in enumerate(zip(entries, answers)):
         row: dict[str, Any] = {"input": entry.input}
+        line_type: str | None | bool = None  # unknown unless found
         if index in as_mpn:
             result = as_mpn[index]
             row.update(_get_parts_mpn_row(entry.lcsc, result[0], result[2], result[1], listed))
             row["note"] = " ".join(filter(None, [row.get("note"), _code_as_mpn_note(entry.lcsc)]))
             counts[result[0][0]] += 1
+            if result[0][0] == "found":
+                line_type = _line_pcba_type(result[0][1])
         elif entry.error is not None:
             # not_sent (a placeholder's) is part_lifecycle's: no distributor request is made here
             row.update((key, value) for key, value in entry.error.items() if key != "not_sent")
             counts["error"] += 1
+            if entry.error.get("not_sent") == "placeholder":
+                line_type = False  # not fitted or not chosen: no part to place
         elif index in retry_failed:
             row["error"] = "Database not available"
             counts["error"] += 1
@@ -3434,6 +3470,8 @@ def jlc_get_parts(parts: list[PartsItem] | dict[str, Any] | str) -> dict:
                 row["note"] = " ".join(filter(None, [row.get("note"),
                     "Check this BOM row: the given MPN or manufacturer disagrees with the LCSC code's part."]))
             counts["not_found" if not part else "gone" if part.get("gone") else "found"] += 1
+            if part and not part.get("gone"):
+                line_type = _line_pcba_type([part])
         elif result is None:  # the database failed on this number; the others are answered
             row["error"] = "Database not available"
             counts["error"] += 1
@@ -3441,10 +3479,15 @@ def jlc_get_parts(parts: list[PartsItem] | dict[str, Any] | str) -> dict:
             (kind, *_), gone, everyone = result
             row.update(_get_parts_mpn_row(entry.mpn, result[0], everyone, gone, listed))
             counts["not_found" if kind == "none" else kind] += 1
+            if kind == "found":
+                line_type = _line_pcba_type(result[0][1])
         results.append(row)
+        line_types.append(line_type)
     reply: dict[str, Any] = {"data_as_of": data_as_of, "prices_as_of": prices_as_of,
                              "price_tiers_as_of": tiers_as_of, "total": len(results),
                              "counts": counts, "results": results}
+    if has_pcba_types and (pcba := _bom_pcba(line_types)):
+        reply["pcba"] = pcba
     hints = [_GONE_HINT] if counts["gone"] else []
     if counts["not_found"]:
         hints.append(_GET_PARTS_NOT_FOUND_HINT)
@@ -4030,11 +4073,10 @@ async def cse_search(
             "total": result["total"],
         }
     except CSEUnavailable as e:  # paused after failures in a row: logged once by the client, not per call
-        return {"error": "CSE search failed: SamacSys isn't answering, so this server has paused its requests "
-                         f"to it. Try again in {e.wait}."}
+        return e.error
     except Exception as e:
         logger.error(f"CSE search failed: {type(e).__name__}: {e}")
-        return {"error": "CSE search failed. Check server logs for details."}
+        return e.error if isinstance(e, CSEDown) else {"error": "CSE search failed. Check server logs for details."}
 
 
 @mcp.tool(
@@ -4072,7 +4114,7 @@ async def cse_get_kicad(
         return await _cse_client.get_kicad(query=query, part_id=part_id, manufacturer=manufacturer)
     except Exception as e:
         logger.error(f"CSE get_kicad failed: {type(e).__name__}: {e}")
-        return {"error": "CSE get_kicad failed. Check server logs for details."}
+        return e.error if isinstance(e, CSEDown) else {"error": "CSE get_kicad failed. Check server logs for details."}
 
 
 

@@ -256,8 +256,9 @@ button.quiet:hover, button.dismiss:hover { color: var(--copper-bright); border-c
 .tile .value small { font-size: 14px; font-weight: 500; color: var(--silk-dim); margin-left: 5px; }
 .tile .note { font-size: 12px; line-height: 1.4; color: var(--silk-dim); }
 /* each budget in the list, under a budget tile: a pad row each */
-.budgets { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 3px; font-size: 11.5px; color: var(--silk-dim); }
-.budgets li { display: grid; grid-template-columns: auto minmax(28px, 1fr) auto; gap: 1px 8px; align-items: center; }
+.budgets { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: auto minmax(28px, 1fr) auto; gap: 3px 8px; font-size: 11.5px; color: var(--silk-dim); }
+/* rows share the list's columns, so names, bars and numbers line up whatever each name's length */
+.budgets li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; row-gap: 1px; align-items: center; }
 .budgets .b-name { font-family: var(--font-code); font-size: 11px; }
 .budgets .b-bar { height: 5px; background: var(--trace-dim); border-radius: 1px; display: flex; overflow: hidden; }
 .budgets .b-bar i { display: block; height: 100%; background: var(--silk-dim); opacity: 0.6; }
@@ -268,6 +269,9 @@ button.quiet:hover, button.dismiss:hover { color: var(--copper-bright); border-c
 .budgets li[data-state="in-use"] .b-bar i { background: var(--copper); opacity: 1; }
 .budgets li[data-state="in-use"] .b-state { color: var(--copper-bright); }
 .budgets li[data-state="paused"] .b-state { color: var(--warning); }
+/* DigiKey's ext: its bar is always full; highlighted while it answers */
+.budgets li.b-ext[data-state="in-use"] .b-bar i { background: var(--copper-bright); }
+.budgets .b-inf { font-size: 13px; line-height: 1; }
 .tile .spark { margin-top: auto; padding-top: 6px; }
 .delta { font-size: 12.5px; font-weight: 500; white-space: nowrap; }
 /* in a tile the whole line must stay readable on a phone: it wraps instead of being cut */

@@ -166,8 +166,10 @@ DOWNLOAD_TRANSIENT = {
     "conn": lambda: httpx.RemoteProtocolError("dropped"),
     "html": lambda: model(b"<html>maintenance</html>"),
 }
-DOWNLOAD_ERRORS = {"5xx": "CSE model download failed (HTTP 503)",
-                   "conn": "CSE model download failed (network/connection error)",
+# 0.10.16: a server error or a dropped connection says SamacSys is down (was "CSE model download failed (...)")
+DOWN = "CSE is down, sorry: SamacSys's model download {} Try again in a few minutes."
+DOWNLOAD_ERRORS = {"5xx": DOWN.format("returned HTTP 503."),
+                   "conn": DOWN.format("couldn't be reached (connection failed)."),
                    "html": "CSE returned invalid zip file"}
 
 
@@ -225,7 +227,7 @@ class TestDownload:
     async def test_a_lookup_by_query_sends_at_most_two_of_each(self, fake):
         f = fake(httpx.Response(503), ok(), httpx.ConnectError("refused"), httpx.ConnectError("refused"))
         reply = await f.client.get_kicad(query="P1")
-        assert reply["error"] == "CSE model download failed (network/connection error)"
+        assert reply["error"] == DOWNLOAD_ERRORS["conn"]
         assert [r.url.path for r in f.requests] == ["/alligatorHandler.php"] * 2 + ["/ga/model.php"] * 2
 
 
@@ -247,7 +249,7 @@ class TestRetryGuard:
             f.replies.extend([httpx.Response(503), httpx.Response(502)])
             with pytest.raises(ValueError, match="HTTP 503"):
                 await f.client.search("P2")
-            assert (await f.client.get_kicad(part_id=7))["error"] == "CSE model download failed (HTTP 502)"
+            assert (await f.client.get_kicad(part_id=7))["error"] == DOWN.format("returned HTTP 502.")
             assert len(f.requests) == 12 and len(f.waits) == 5 and retries() == 5
             # Five minutes later the failures have aged out: a failure is retried again
             f.now += 301
@@ -321,7 +323,7 @@ class TestFailuresInARow:
         with pytest.raises(ValueError, match="network/connection error"):
             await f.client.search("P1")
         f.now += cse_module.CSE_OUTAGE_PAUSE_SECONDS  # the download is the probe after the pause
-        assert (await f.client.get_kicad(part_id=7)) == {"error": "CSE model download failed (HTTP 502)"}
+        assert (await f.client.get_kicad(part_id=7)) == {"error": DOWN.format("returned HTTP 502.")}
         assert len(f.requests) == 3 and f.waits == [3.0] and retries() == 1
 
     async def test_a_success_clears_it(self, fake, caplog):

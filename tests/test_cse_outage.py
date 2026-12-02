@@ -19,9 +19,9 @@ from pcbparts_mcp.cse import CSEClient, CSEUnavailable, wait_text
 NOW = 1_793_546_220.0  # 2026-11-01T15:17:00Z
 SUCCESS = {"status": "Success", "partCount": 1,
            "parts": [{"PartNo": "P1", "Manuf": "TI", "PartID": 1, "ECAD_M": "x", "Quality": 3}]}
-PAUSED = "SamacSys isn't answering, so this server has paused its requests to it. Try again in {}."
-SEARCH = "CSE search failed: " + PAUSED
-KICAD = "CSE get_kicad failed: " + PAUSED
+# 0.10.16: both tools say SamacSys is down (they said "CSE search failed: ..." / "CSE get_kicad failed: ...")
+PAUSED = "CSE is down, sorry: SamacSys isn't answering, so this server has paused its requests to it. Try again in {}."
+SEARCH = KICAD = PAUSED
 PAUSE_LOG = ("CSE requests paused for 300 s after server errors on 2 calls in a row; calls fail at once "
              "until SamacSys answers a probe")
 LOGINS = [("first-user", "first-pass"), ("second-user", "second-pass")]
@@ -133,25 +133,50 @@ async def test_trip_fails_fast(make, caplog):
 
 
 async def test_probe_cycle(make, caplog):
+    """Each failed probe starts a longer pause: 5 min, then 30, then an hour, hourly until an answer."""
     caplog.set_level(logging.INFO, logger="pcbparts_mcp.cse")
     f = make()
     started = await f.trip()
     f.now = started + 300  # the pause is over: one request goes out, not retried
-    f.replies.append(httpx.Response(503))
-    with pytest.raises(ValueError, match="HTTP 503"):
-        await f.client.search("P1")
-    assert len(f.requests) == 4
-    with pytest.raises(CSEUnavailable) as raised:  # failed: the pause starts again
-        await f.client.search("P1")
-    assert raised.value.retry_in == 300 and len(f.requests) == 4
-    f.now += 300
+    for pause in (1800, 3600, 3600):
+        sent_before = len(f.requests)
+        f.replies.append(httpx.Response(503))
+        with pytest.raises(ValueError, match="HTTP 503") as failed:
+            await f.client.search("P1")
+        assert failed.value.error == {"error": "CSE is down, sorry: SamacSys's search returned HTTP 503. "
+                                               f"Try again in {wait_text(pause)}."}
+        assert len(f.requests) == sent_before + 1
+        with pytest.raises(CSEUnavailable) as raised:  # failed: a longer pause starts
+            await f.client.search("P1")
+        assert raised.value.retry_in == pause and len(f.requests) == sent_before + 1
+        f.now += pause - 1  # still paused a second before its end
+        assert await f.client.get_kicad(part_id=7) == {"error": KICAD.format("1 s")}
+        f.now += 1
+    assert caplog.messages.count("CSE requests paused for 3600 s more: the probe after the pause got a server "
+                                 "error; paused since 2026-11-01T15:17:03Z") == 2
     f.replies.append(ok())
     assert (await f.client.search("P1"))["total"] == 1
-    assert ("CSE requests resumed at 2026-11-01T15:27:03Z: SamacSys answered; paused since "
+    assert ("CSE requests resumed at 2026-11-01T17:52:03Z: SamacSys answered; paused since "
             "2026-11-01T15:17:03Z") in caplog.messages
     f.replies += [httpx.Response(503), ok()]  # as usual again: a failure is retried
     assert (await f.client.search("P2"))["total"] == 1
-    assert len(f.requests) == 7 and caplog.messages.count(PAUSE_LOG) == 1
+    assert len(f.requests) == 9 and caplog.messages.count(PAUSE_LOG) == 1
+    await f.trip()  # a new outage starts with the short pause again
+    with pytest.raises(CSEUnavailable) as raised:
+        await f.client.search("P3")
+    assert raised.value.retry_in == 300 and caplog.messages.count(PAUSE_LOG) == 2
+
+
+async def test_straggler_keeps_the_short_pause(make):
+    """A request sent before the pause that fails during the probe's turn isn't the probe: it restarts
+    the current pause, as any server error does, but doesn't move to a longer one."""
+    f = make()
+    started = await f.trip()
+    f.now = started + 300
+    f.client._record(transient=True, outcome="outage", call=object())  # another call's late failure
+    with pytest.raises(CSEUnavailable) as raised:
+        await f.client.search("P1")
+    assert raised.value.retry_in == 300 and f.client._outage_pauses == 0
 
 
 async def test_calls_during_probe(make):
@@ -226,7 +251,8 @@ async def test_no_login_rotation(make, monkeypatch, caplog):
     f = make(httpx.Response(503), httpx.ReadTimeout("slow"), httpx.Response(503))
     assert await f.client.get_kicad(part_id=7) == {"error": "CSE model download failed (network/connection error)"}
     # a second call's server error (not retried: two failures in a row) starts the pause
-    assert await f.client.get_kicad(part_id=8) == {"error": "CSE model download failed (HTTP 503)"}
+    assert await f.client.get_kicad(part_id=8) == {  # it started the pause: its wait
+        "error": "CSE is down, sorry: SamacSys's model download returned HTTP 503. Try again in 5 min."}
     assert await f.client.get_kicad(part_id=9) == {"error": KICAD.format("5 min")}
     states = f.client._states()
     assert all(s.paused_until == 0.0 and s.refused_since is None and not s.auth_failed for s in states)
@@ -274,13 +300,41 @@ async def test_tool_replies(make, monkeypatch, caplog):
     assert not any(r.levelno >= logging.ERROR for r in caplog.records)  # no line per call
     day = stats.usage.summary()["days"][0]
     assert day["tools"]["cse_search"]["failed"] == 1 and day["tools"]["cse_get_kicad"]["failed"] == 1
-    assert day["reasons"] == {"cse_search": {"cse_lookup_failed": 1}, "cse_get_kicad": {"cse_lookup_failed": 1}}
+    assert day["reasons"] == {"cse_search": {"cse_down": 1}, "cse_get_kicad": {"cse_down": 1}}
     assert len(f.requests) == 3
     assert not any(part in caplog.text for login in LOGINS for part in login)
 
 
+@pytest.mark.parametrize("failure,cause", [
+    (lambda: httpx.Response(503), "SamacSys's search returned HTTP 503."),
+    (lambda: httpx.ConnectError("refused"), "SamacSys's search couldn't be reached (connection failed)."),
+])
+async def test_tool_replies_down(make, monkeypatch, failure, cause):
+    """A search SamacSys didn't answer (before any pause) says CSE is down, counted as cse_down; a
+    timeout or another unexpected failure keeps the old reply and reason."""
+    f = make(httpx.ReadTimeout("slow"), failure(), failure())
+
+    @asynccontextmanager
+    async def lifespan(app):
+        yield {}
+
+    monkeypatch.setattr(server.mcp, "_lifespan", lifespan)
+    monkeypatch.setattr(server, "_cse_client", f.client)
+    async with Client(server.mcp) as mcp:
+        slow = await mcp.call_tool("cse_search", {"query": "P4"})  # then retries are off: one request each
+        search = await mcp.call_tool("cse_search", {"query": "P2"})
+        kicad = await mcp.call_tool("cse_get_kicad", {"query": "P3"})
+    assert len(f.requests) == 3
+    # the second call's failure starts the pause: its reply gives the pause's wait
+    assert search.structured_content == {"error": f"CSE is down, sorry: {cause} Try again in a few minutes."}
+    assert kicad.structured_content == {"error": f"CSE is down, sorry: {cause} Try again in 5 min."}
+    assert slow.structured_content == {"error": "CSE search failed. Check server logs for details."}
+    day = stats.usage.summary()["days"][0]
+    assert day["reasons"] == {"cse_search": {"cse_down": 1, "cse_lookup_failed": 1}, "cse_get_kicad": {"cse_down": 1}}
+
+
 @pytest.mark.parametrize("seconds,text", [(0, "1 s"), (0.2, "1 s"), (45, "45 s"), (59.5, "1 min"),
-                                          (60, "1 min"), (61, "2 min"), (300, "5 min")])
+                                          (60, "1 min"), (61, "2 min"), (300, "5 min"), (1800, "30 min")])
 def test_wait_text(seconds, text):
     assert wait_text(seconds) == text
 

@@ -339,7 +339,7 @@ def _normalize_part(part: dict[str, Any]) -> dict[str, Any]:
     elif part.get("IsDiscontinued") is True or str(part.get("IsDiscontinued") or "").strip().casefold() in ("yes", "true"):
         lifecycle = "Discontinued"
 
-    return {
+    result = {
         "source": "mouser",
         "part_number": part.get("MouserPartNumber", ""),
         "mfr_part_number": part.get("ManufacturerPartNumber", ""),
@@ -359,6 +359,10 @@ def _normalize_part(part: dict[str, Any]) -> dict[str, Any]:
         "unit_weight_g": _parse_unit_weight_g(part),
         "currency": price_breaks[0]["currency"] if price_breaks else "USD",
     }
+    # Mouser's replacement for an NRND or obsolete part, only when it names one
+    if isinstance(replacement := part.get("SuggestedReplacement"), str) and replacement.strip():
+        result["suggested_replacement"] = replacement.strip()  # a Mouser part number
+    return result
 
 
 class MouserClient:

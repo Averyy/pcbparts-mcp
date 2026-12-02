@@ -1072,7 +1072,8 @@ for (const n of [1, 3]) test(`DigiKey now: ext answering, API answering or pause
   const budget = (used, inUse) => ({ used_today: used, limit: 1000, api_remaining: 1000 - used, paused_until: null, in_use: inUse });
   const state = (digikey, limits) => {
     const app = setup(payload({ health: { status: "healthy", distributor_quota: { digikey } },
-      edays: [day("2026-11-23", { complete: false, partial_end: true, distributor_limits: { digikey: limits || {} } })] }));
+      edays: [day("2026-11-23", { complete: false, partial_end: true, distributor_limits: { digikey: limits || {} },
+        distributors: { digikey: { sent: 1300, cached: 0, rate_limited: 0, ext_sent: 1234 } } })] }));
     app.render();
     return app.el("tiles").children[8];
   };
@@ -1082,14 +1083,25 @@ for (const n of [1, 3]) test(`DigiKey now: ext answering, API answering or pause
   { held_back: { address_daily: 4 }, ext_held_back: { address_daily: 1 }, refusals: { refused: 2 }, ext_refusals: { refused: 2 } });
   assert.match(tile.textContent, /DigiKey nowext answeringSince 8:05 AM; API day spent, resets 7 PM\. Checked/);
   assert.match(tile.textContent, /Today, turned away: API 3, ext 1; refused: API 0, ext 2/);
-  assert.equal(tile.querySelectorAll("li").length, n > 1 ? n : 0);
+  // ext under the budgets: today's lookups through it
+  const rows = tile.querySelectorAll("li");
+  assert.equal(rows.length, n > 1 ? n + 1 : 1);
+  // spent budgets are grey, the one in use too; only ext, which answers, is highlighted
+  assert.ok(rows.slice(0, -1).every((li) => li.dataset.state !== "in-use"));
+  const ext = rows.at(-1);
+  assert.equal(ext.className, "b-ext");
+  assert.equal(ext.dataset.state, "in-use");
+  assert.equal(ext.textContent, "ext1,234 of ∞in use");
+  assert.equal(ext.querySelector(".b-bar i").style.width, "100%");
   const fresh = Array.from({ length: n }, (_, i) => budget(i ? 0 : 400, i === 0));
   tile = state({ used_today: 400, limit: 1000, paused_until: null, budgets: fresh, ext: { active: false, paused_until: null } });
   assert.match(tile.textContent, new RegExp(`API answering${format.full(n * 1000 - 400)} of the day's ${format.full(n * 1000)} requests left; resets 7 PM`));
   tile = state({ used_today: 10, limit: 1000, paused_until: "2026-11-23 15:10 UTC", budgets: fresh, ext: { active: false, paused_until: null } });
   assert.match(tile.textContent, /Paused.*Until 10:10 AM; ext not in use/);
+  assert.equal(tile.querySelectorAll("li").at(-1).dataset.state, "idle"); // ext not in use: dim
   tile = state({ used_today: 10, limit: 1000, paused_until: "2026-11-23 15:10 UTC" });
   assert.match(tile.textContent, /API paused.*Until 10:10 AM\./);
+  assert.equal(tile.querySelector(".b-ext"), null); // no ext status: no ext row
 });
 
 test("server starts: the deploy's exact time, restarts tagged, counted since midnight", () => {
@@ -1311,12 +1323,13 @@ test("a pause of the whole pool pauses every budget, and in use is the server's 
   assert.match(rows[0].textContent, /paused until 11:00 AM$/);
   assert.match(rows[1].textContent, /paused until 12:00 PM$/); // its own pause runs later
   assert.match(rows[3].textContent, /in use, paused until 11:00 AM$/);
-  assert.equal(rows[3].dataset.state, "in-use");
+  assert.equal(rows[3].dataset.state, "paused"); // grey while paused, though it's the one in use
   app.setNow("2026-11-23T16:30:00Z");
   app.render();
   const later = app.el("tiles").children[7].querySelectorAll("li");
   assert.match(later[0].textContent, /spent$/);
   assert.match(later[3].textContent, /in use$/);
+  assert.equal(later[3].dataset.state, "in-use"); // answering again: highlighted
 });
 
 // ---------------------------------------------------------------- Traffic: which tools failed, by hour

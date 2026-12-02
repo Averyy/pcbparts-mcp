@@ -174,7 +174,7 @@ async def test_batch_only_adds_valid_short_link(base, invalid_host, private_requ
     monkeypatch.setattr(server, "get_db", lambda: SimpleNamespace(
         get_snapshot_rows=lambda codes: {code: dict(snapshot) for code in codes},
         scraped_at=lambda: "2026-11-22", prices_as_of=lambda: "2026-11-22",
-        price_tiers_as_of=lambda: "2026-11-22"))
+        price_tiers_as_of=lambda: "2026-11-22", pcba_type_loaded=lambda: False))
     reply = await server.jlc_get_parts(parts=["C15127"])
     assert reply["counts"]["found"] == 1
     part = reply["results"][0]

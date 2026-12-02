@@ -65,12 +65,15 @@ CSE_SLOW_ERROR_SECONDS = 10.0
 CSE_FAILURES_IN_A_ROW = 2
 
 # After server errors (HTTP 5xx) or dropped connections on CSE_FAILURES_IN_A_ROW different calls within
-# CSE_OUTAGE_WINDOW_SECONDS, nothing is sent for this long (calls fail at once), then one request goes
-# out as a probe: failed, the pause starts again; answered, requests go out as usual. SamacSys's
-# backend hung from 2026-11-27, each call waiting 20-30 s to fail. Not a call's own retry, a timeout
-# (healthy calls take up to a minute), an unreadable reply or a bad archive: one call for one odd part
-# paused everyone's for 5 minutes. 0 turns the pause off.
+# CSE_OUTAGE_WINDOW_SECONDS, nothing is sent for CSE_OUTAGE_PAUSE_SECONDS (calls fail at once), then one
+# request goes out as a probe: answered, requests go out as usual; failed, a longer pause starts, the
+# next of CSE_OUTAGE_LONGER_PAUSES after each failed probe (the last repeats). SamacSys's backend hung
+# from 2026-11-27, each call waiting 20-30 s to fail, and its API answered 503s for days: 5-minute
+# pauses kept a caller waiting on a probe 12 times an hour. Not a call's own retry, a timeout (healthy
+# calls take up to a minute), an unreadable reply or a bad archive: one call for one odd part paused
+# everyone's for 5 minutes. 0 turns the pause off.
 CSE_OUTAGE_PAUSE_SECONDS = 300
+CSE_OUTAGE_LONGER_PAUSES = (1800, 3600)
 CSE_OUTAGE_WINDOW_SECONDS = 300
 
 
@@ -80,10 +83,29 @@ def wait_text(seconds: float) -> str:
     return f"{math.ceil(seconds / 60)} min" if seconds >= 60 else f"{seconds} s"
 
 
+# The tools' errors when SamacSys is down (a server error, a dropped connection or the pause) start
+# "CSE is down, sorry: " (tool_outcomes: reason cse_down). Written out at each reply, so the usage tests'
+# inventory of error replies sees them.
+
+
+class CSEDown(ValueError):
+    """A search SamacSys didn't answer: a server error (HTTP 5xx) or a dropped connection, after any
+    retry. str(): the failure as logged; error: the tools' reply; wait: CSEClient._down_wait()."""
+
+    def __init__(self, failure: str, cause: str, wait: str):
+        super().__init__(failure)
+        self.cause, self.wait = cause, wait
+
+    @property
+    def error(self) -> dict[str, str]:
+        return {"error": f"CSE is down, sorry: {self.cause} Try again in {self.wait}."}
+
+
 class CSEUnavailable(ValueError):
     """No request was sent: SamacSys stopped answering and this server's requests are paused
-    (CSE_OUTAGE_PAUSE_SECONDS), or the one probe after the pause is still out. retry_in: seconds
-    until this server asks again (at most a request's timeout while the probe is out)."""
+    (CSE_OUTAGE_PAUSE_SECONDS, then CSE_OUTAGE_LONGER_PAUSES), or the one probe after the pause is
+    still out. retry_in: seconds until this server asks again (at most a request's timeout while the
+    probe is out); error: the tools' reply."""
 
     def __init__(self, retry_in: float):
         self.retry_in = retry_in
@@ -92,6 +114,11 @@ class CSEUnavailable(ValueError):
     @property
     def wait(self) -> str:
         return wait_text(self.retry_in)
+
+    @property
+    def error(self) -> dict[str, str]:
+        return {"error": "CSE is down, sorry: SamacSys isn't answering, so this server has paused its requests "
+                         f"to it. Try again in {self.wait}."}
 
 
 def _outcome(exc: httpx.HTTPError) -> str:
@@ -275,6 +302,7 @@ class CSEClient:
         # and the call whose request is the probe after the pause
         self._outage_since: float | None = None
         self._outage_until = 0.0
+        self._outage_pauses = 0  # failed probes in this outage: picks the pause (_outage_pause)
         self._outages: list[tuple[float, object]] = []  # (when, call) of recent outage failures
         self._probe: object | None = None
         # Downloads stay on one login until SamacSys refuses it, then move to the next one that
@@ -400,6 +428,9 @@ class CSEClient:
                 if transient and not last and await self._retry_wait(f"search: {type(exc).__name__}", None):
                     retrying = True
                     continue
+                if transient:  # a timeout proves nothing: healthy searches can take a minute
+                    raise CSEDown(failure, "SamacSys's search couldn't be reached (connection failed).",
+                                  self._down_wait()) from None
                 raise ValueError(failure) from None
 
             if response.status_code >= 400:
@@ -410,6 +441,9 @@ class CSEClient:
                         f"search: HTTP {response.status_code}", response, elapsed):
                     retrying = True
                     continue
+                if transient:
+                    raise CSEDown(failure, f"SamacSys's search returned HTTP {response.status_code}.",
+                                  self._down_wait())
                 raise ValueError(failure)
             data = _json_object(response)
             if data is None:  # not JSON, or not an object: a redirect page, a cut-off body
@@ -598,8 +632,9 @@ class CSEClient:
         """Record a sent request's outcome on the retry guard (RetryGuard.record), and for the pause:
         outcome "outage" (an HTTP 5xx or a dropped connection), "silent" (a timeout: proves nothing) or
         "answered" (anything SamacSys sent back). Outages on CSE_FAILURES_IN_A_ROW different calls (call:
-        the tool call it was sent for) within CSE_OUTAGE_WINDOW_SECONDS, or one on the probe after a
-        pause, pause requests for CSE_OUTAGE_PAUSE_SECONDS from now; an answer ends a pause."""
+        the tool call it was sent for) within CSE_OUTAGE_WINDOW_SECONDS pause requests for
+        CSE_OUTAGE_PAUSE_SECONDS from now; one on the probe after a pause, for the next of
+        CSE_OUTAGE_LONGER_PAUSES (the last repeats); an answer ends a pause."""
         self._guard.record(transient=transient, failed=failed)
         now = self._clock()
         if outcome == "silent":
@@ -609,17 +644,33 @@ class CSEClient:
             self._outages.append((now, call if call is not None else object()))
             calls = len({id(by) for _, by in self._outages})
             if CSE_OUTAGE_PAUSE_SECONDS > 0 and (self._outage_since is not None or calls >= CSE_FAILURES_IN_A_ROW):
-                self._outage_until = now + CSE_OUTAGE_PAUSE_SECONDS
                 if self._outage_since is None:
-                    self._outage_since = now
+                    self._outage_since, self._outage_pauses = now, 0
                     logger.warning("CSE requests paused for %d s after server errors on %d calls in a row; calls "
                                    "fail at once until SamacSys answers a probe", CSE_OUTAGE_PAUSE_SECONDS, calls)
+                elif call is not None and call is self._probe and now >= self._outage_until:
+                    # the probe after a pause failed (once: its pause is set): a longer one
+                    self._outage_pauses += 1
+                    logger.warning("CSE requests paused for %d s more: the probe after the pause got a server "
+                                   "error; paused since %s", self._outage_pause(), _utc_iso(self._outage_since))
+                self._outage_until = now + self._outage_pause()
             return
         self._outages = []
         if self._outage_since is not None:
             logger.info("CSE requests resumed at %s: SamacSys answered; paused since %s",
                         _utc_iso(now), _utc_iso(self._outage_since))
-            self._outage_since, self._outage_until = None, 0.0
+            self._outage_since, self._outage_until, self._outage_pauses = None, 0.0, 0
+
+    def _down_wait(self) -> str:
+        """For a reply saying SamacSys is down, after its failure is recorded: the pause that failure
+        started or restarted (a failed probe's longer one), else "a few minutes"."""
+        left = self._outage_until - self._clock()
+        return wait_text(left) if self._outage_since is not None and left > 0 else "a few minutes"
+
+    def _outage_pause(self) -> float:
+        """The current pause's length: the first, or the longer one for the failed probes so far."""
+        pauses = (CSE_OUTAGE_PAUSE_SECONDS, *CSE_OUTAGE_LONGER_PAUSES)
+        return pauses[min(self._outage_pauses, len(pauses) - 1)]
 
     def _outage_gate(self, call: object | None = None) -> None:
         """Raise CSEUnavailable instead of a send while requests are paused, or while the probe after
@@ -642,8 +693,7 @@ class CSEClient:
 
     @staticmethod
     def _unavailable(exc: CSEUnavailable) -> dict[str, Any]:
-        return {"error": "CSE get_kicad failed: SamacSys isn't answering, so this server has paused its requests "
-                         f"to it. Try again in {exc.wait}."}
+        return exc.error
 
     def _retry_delay(self, what: str, response: httpx.Response | None, elapsed: float | None) -> float | None:
         """Seconds to wait before a failed request goes out again; None for no retry: the retry
@@ -754,6 +804,9 @@ class CSEClient:
                 if transient and not last and await self._retry_wait(f"model download: {type(exc).__name__}", None):
                     retried = retrying = True
                     continue
+                if transient:  # a timeout proves nothing, as for searches
+                    return {"error": "CSE is down, sorry: SamacSys's model download couldn't be reached "
+                                     f"(connection failed). Try again in {self._down_wait()}."}
                 return {"error": "CSE model download failed (network/connection error)"}
             except CSEUnavailable as exc:
                 return self._unavailable(exc)
@@ -780,6 +833,9 @@ class CSEClient:
                         f"model download: HTTP {response.status_code}", response, elapsed):
                     retried = retrying = True
                     continue
+                if transient:
+                    return {"error": f"CSE is down, sorry: SamacSys's model download returned HTTP "
+                                     f"{response.status_code}. Try again in {self._down_wait()}."}
                 return {"error": f"CSE model download failed (HTTP {response.status_code})"}
 
             # Check response size to prevent zip bombs
