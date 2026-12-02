@@ -8,9 +8,9 @@
 {"l":"C5167307","m":"2-747580-2","f":"TE Connectivity","p":"-","t":"e","c":3222,"d":"- Modules ROHS","a":[["Features","-"]],"x":0}
 {"l":"C5168727","m":"5205980-3","f":"TE Connectivity","p":"-","t":"e","c":3222,"d":"- Modules ROHS","a":[["Features","-"]],"x":0,"n":1}
 {"l":"C5172288","m":"5499923-8","f":"TE Connectivity","p":"Plugin","t":"e","c":3222,"d":"Plugin Modules ROHS","a":[["Features","-"]],"x":0}
-{"l":"C5356671","m":"4881","f":"Keystone","p":"SMD","t":"e","c":3222,"d":"Overcurrent Protection、Undervoltage Protection、Short-Circuit  Protection SMD Modules ROHS","a":[["Features","Overcurrent Protection、Undervoltage Protection、Short-Circuit  Protection"]],"x":0}
+{"l":"C5356671","m":"4881","f":"Keystone","p":"SMD","t":"e","c":3222,"d":"Overcurrent Protection、Undervoltage Protection、Short-Circuit  Protection SMD Modules ROHS","a":[["Operating Temperature","-"],["Type","-"],["Voltage - Supply","-"],["Features","Overcurrent Protection、Undervoltage Protection、Short-Circuit  Protection"],["Interface","-"]],"x":0}
 {"l":"C5366085","m":"24882","f":"Keystone","p":"SMT","t":"e","c":3222,"d":"SMT Modules ROHS","a":[["Features","Overcurrent Protection、Thermal Protection、Undervoltage Protection、Short-Circuit  Protection"]],"x":2}
-{"l":"C7429170","m":"BMI-S-205-F","f":"Laird","p":"-","t":"e","c":3222,"d":"- Modules ROHS","a":[["Features","-"]],"x":0}
+{"l":"C7429170","m":"BMI-S-205-F","f":"Laird","p":"-","t":"e","c":3222,"d":"- Modules ROHS","a":[["Operating Temperature","-"],["Type","-"],["Voltage - Supply","-"],["Features","-"],["Interface","-"]],"x":0,"o":"https://www.laird.com/sites/default/files/bmi-s-205-sales.pdf"}
 {"l":"C7434850","m":"4929","f":"Keystone","p":"SMD","t":"e","c":3222,"d":"Overcurrent Protection、Undervoltage Protection、Short-Circuit  Protection SMD Modules ROHS","a":[["Operating Temperature","-"],["Type","-"],["Voltage - Supply","-"],["Features","Overcurrent Protection、Undervoltage Protection、Short-Circuit  Protection"],["Interface","-"]],"x":2}
 {"l":"C7496533","m":"Large Empty Reel(Op-amp and Other Chips)","f":"LCSC","p":"-","t":"e","c":3222,"d":"- Modules ROHS","a":[],"x":0,"n":1}
 {"l":"C17595535","m":"EV-VNH7040AY","f":"STMicroelectronics","p":"-","t":"e","c":3222,"d":"Power Management - Modules ROHS","a":[["Type","Power Management"],["Features","-"]],"x":0}

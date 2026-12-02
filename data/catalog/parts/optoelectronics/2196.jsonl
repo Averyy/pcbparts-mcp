@@ -47,6 +47,7 @@
 {"l":"C17499567","m":"FT50MHNR","f":"Firecomms","p":"-","t":"e","c":2196,"d":"- Fiber Optical Transceivers ROHS","a":[],"x":0,"n":1}
 {"l":"C17556252","m":"FT50MVIR","f":"Firecomms","p":"-","t":"e","c":2196,"d":"- Fiber Optical Transceivers ROHS","a":[],"x":0,"n":1}
 {"l":"C17575280","m":"SP000063866","f":"Broadcom Limited","p":"Plugin","t":"e","c":2196,"d":"插件 Fiber Optical Transceivers ROHS","a":[],"x":0}
+{"l":"C17576190","m":"AFBR-2539Z","f":"Broadcom Limited","p":"-","t":"e","c":2196,"d":"- Fiber Optical Transceivers ROHS","a":[["Features","-"]],"x":0}
 {"l":"C17592444","m":"FR50MVIR","f":"Firecomms","p":"-","t":"e","c":2196,"d":"- Fiber Optical Transceivers ROHS","a":[["Features","-"]],"x":0}
 {"l":"C17617067","m":"AFBR-1644Z","f":"Broadcom Limited","p":"-","t":"e","c":2196,"d":"- Fiber Optical Transceivers ROHS","a":[["Features","-"]],"x":0}
 {"l":"C17652054","m":"FT50MVNR","f":"Firecomms","p":"-","t":"e","c":2196,"d":"- Fiber Optical Transceivers ROHS","a":[],"x":0,"n":1}
@@ -65,6 +66,7 @@
 {"l":"C53262689","m":"NRS2521ETZ","f":"Neorock","p":"Plugin","t":"e","c":2196,"d":"-40℃~+85℃ 50MBd 650nm Receivers 插件 Fiber Optical Transceivers ROHS","a":[["Operating Temperature","-40℃~+85℃"],["Type","Receivers"],["Features","-"],["Signaling Rate","50MBd"],["Wavelength","650nm"]],"x":0,"n":1}
 {"l":"C53262690","m":"NRS1521CZ","f":"Neorock","p":"Plugin","t":"e","c":2196,"d":"-40℃~+95℃ 50MBd 650nm Transmitter 插件 Fiber Optical Transceivers ROHS","a":[["Operating Temperature","-40℃~+95℃"],["Type","Transmitter"],["Features","-"],["Signaling Rate","50MBd"],["Wavelength","650nm"]],"x":0,"n":1}
 {"l":"C53262691","m":"NRS2521CZ","f":"Neorock","p":"Plugin","t":"e","c":2196,"d":"-40℃~+95℃ 5MBd 650nm Receivers 插件 Fiber Optical Transceivers ROHS","a":[["Operating Temperature","-40℃~+95℃"],["Type","Receivers"],["Signaling Rate","5MBd"],["Wavelength","650nm"]],"x":0,"n":1}
+{"l":"C53262692","m":"NRS1528Z","f":"Neorock","p":"Plugin","t":"e","c":2196,"d":"-40℃~+85℃ 10MBd 650nm Transmitter 插件 Fiber Optical Transceivers ROHS","a":[["Operating Temperature","-40℃~+85℃"],["Type","Transmitter"],["Features","-"],["Signaling Rate","10MBd"],["Wavelength","650nm"]],"x":0,"n":1}
 {"l":"C53262693","m":"NRS2528Z","f":"Neorock","p":"Plugin","t":"e","c":2196,"d":"-40℃~+85℃ 10MBd 650nm Receivers 插件 Fiber Optical Transceivers ROHS","a":[["Operating Temperature","-40℃~+85℃"],["Type","Receivers"],["Signaling Rate","10MBd"],["Wavelength","650nm"]],"x":0,"n":1}
 {"l":"C53262696","m":"NRS1629Z","f":"Neorock","p":"Plugin","t":"e","c":2196,"d":"-40℃~+85℃ 50MBd 650nm Transmitter 插件 Fiber Optical Transceivers ROHS","a":[["Operating Temperature","-40℃~+85℃"],["Type","Transmitter"],["Features","-"],["Signaling Rate","50MBd"],["Wavelength","650nm"]],"x":0,"n":1}
 {"l":"C53262697","m":"NRS2529Z","f":"Neorock","p":"Plugin","t":"e","c":2196,"d":"-40℃~+85℃ 50MBd 650nm Receivers 插件 Fiber Optical Transceivers ROHS","a":[["Operating Temperature","-40℃~+85℃"],["Type","Receivers"],["Signaling Rate","50MBd"],["Wavelength","650nm"]],"x":0,"n":1}

@@ -1,6 +1,6 @@
 {"l":"C61724","m":"IRISAperture Female Socket","f":"BOOMELE(Boom Precision Elec)","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C111506","m":"177918-1","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
-{"l":"C122433","m":"343450001","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
+{"l":"C122433","m":"343450001","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"o":"https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/343/34345/343450001_sd.pdf?inline"}
 {"l":"C130272","m":"LX40-20P","f":"HRS(Hirose)","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C161882","m":"VHSC-5V","f":"JST","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C161904","m":"PSS-187-2A-10","f":"JST","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
@@ -62,7 +62,7 @@
 {"l":"C274381","m":"PNIS-04V","f":"JST","p":"-","t":"e","c":3287,"d":"4 Holder - Connector Accessories ROHS","a":[["Type","Holder"],["Number of Pins","4"]],"x":0}
 {"l":"C274382","m":"PMS-04V-S","f":"JST","p":"-","t":"e","c":3287,"d":"4 Holder PA - Connector Accessories ROHS","a":[["Type","Holder"],["Reference Series","PA"],["Number of Pins","4"]],"x":0}
 {"l":"C277382","m":"875691040","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
-{"l":"C277658","m":"5601250500","f":"MOLEX","p":"-","t":"e","c":3287,"d":"5 DuraClik(MX 2.0) Holder - Connector Accessories ROHS","a":[["Type","Holder"],["Reference Series","DuraClik(MX 2.0)"],["Number of Pins","5"]],"x":0}
+{"l":"C277658","m":"5601250500","f":"MOLEX","p":"-","t":"e","c":3287,"d":"5 DuraClik(MX 2.0) Holder - Connector Accessories ROHS","a":[["Type","Holder"],["Reference Series","DuraClik(MX 2.0)"],["Number of Pins","5"]],"x":0,"o":"https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/560/560125/5601250500_sd.pdf?inline"}
 {"l":"C277671","m":"5051521000","f":"MOLEX","p":"-","t":"e","c":3287,"d":"10 DuraClik(MX 2.0) Holder - Connector Accessories ROHS","a":[["Type","Holder"],["Reference Series","DuraClik(MX 2.0)"],["Number of Pins","10"]],"x":0}
 {"l":"C277676","m":"5601250800","f":"MOLEX","p":"-","t":"e","c":3287,"d":"8 DuraClik(MX 2.0) Holder - Connector Accessories ROHS","a":[["Type","Holder"],["Reference Series","DuraClik(MX 2.0)"],["Number of Pins","8"]],"x":0}
 {"l":"C277692","m":"5601251000","f":"MOLEX","p":"-","t":"e","c":3287,"d":"10 DuraClik(MX 2.0) Holder - Connector Accessories ROHS","a":[["Type","Holder"],["Reference Series","DuraClik(MX 2.0)"],["Number of Pins","10"]],"x":0}
@@ -175,7 +175,7 @@
 {"l":"C499180","m":"967067-2","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"1 Sealing plug - Connector Accessories ROHS","a":[["Type","Sealing plug"],["Number of Pins","1"]],"x":0}
 {"l":"C499183","m":"1587828-3","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C499185","m":"2822352-1","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"Sealing plug - Connector Accessories ROHS","a":[["Type","Sealing plug"]],"x":0}
-{"l":"C504835","m":"5601251200","f":"MOLEX","p":"-","t":"e","c":3287,"d":"12 DuraClik(MX 2.0) Holder - Connector Accessories ROHS","a":[["Type","Holder"],["Reference Series","DuraClik(MX 2.0)"],["Number of Pins","12"]],"x":0}
+{"l":"C504835","m":"5601251200","f":"MOLEX","p":"-","t":"e","c":3287,"d":"12 DuraClik(MX 2.0) Holder - Connector Accessories ROHS","a":[["Type","Holder"],["Reference Series","DuraClik(MX 2.0)"],["Number of Pins","12"]],"x":0,"o":"https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/560/560125/5601251200_sd.pdf?inline"}
 {"l":"C504966","m":"512170205","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C504975","m":"1053251008","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C504985","m":"5601250200","f":"MOLEX","p":"-","t":"e","c":3287,"d":"2 DuraClik(MX 2.0) Holder - Connector Accessories ROHS","a":[["Type","Holder"],["Reference Series","DuraClik(MX 2.0)"],["Number of Pins","2"]],"x":0}
@@ -235,7 +235,7 @@
 {"l":"C559942","m":"HX18003-3S","f":"HX(Zhejiang Yueqing Hongxing Elec)","p":"-","t":"e","c":3287,"d":"300V Phosphor Bronze Tin - Connector Accessories ROHS","a":[["Rated Voltage (Max)","300V"],["Contact Plating","Tin"],["Contact Material","Phosphor Bronze"]],"x":0}
 {"l":"C560009","m":"HX63080-4S","f":"HX(Zhejiang Yueqing Hongxing Elec)","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C563724","m":"1727090003","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
-{"l":"C564281","m":"511640305","f":"MOLEX","p":"-","t":"e","c":3287,"d":"3 Holder - Connector Accessories ROHS","a":[["Type","Holder"],["Number of Pins","3"]],"x":0}
+{"l":"C564281","m":"511640305","f":"MOLEX","p":"-","t":"e","c":3287,"d":"3 Holder - Connector Accessories ROHS","a":[["Type","Holder"],["Number of Pins","3"]],"x":0,"o":"https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/511/51164/511640305_sd.pdf?inline"}
 {"l":"C564282","m":"511640505","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C564283","m":"511640605","f":"MOLEX","p":"-","t":"e","c":3287,"d":"6 Holder - Connector Accessories ROHS","a":[["Type","Holder"],["Number of Pins","6"]],"x":0}
 {"l":"C564285","m":"511640905","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
@@ -244,15 +244,15 @@
 {"l":"C564341","m":"1053252002","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C564370","m":"15979081","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C564393","m":"1722641008","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
-{"l":"C564403","m":"1729531001","f":"MOLEX","p":"-","t":"e","c":3287,"d":"5 Holder Micro-Fit(MX 3.0) - Connector Accessories ROHS","a":[["Type","Holder"],["Reference Series","Micro-Fit(MX 3.0)"],["Number of Pins","5"]],"x":0}
-{"l":"C564578","m":"359650292","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
-{"l":"C564666","m":"5008170605","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
+{"l":"C564403","m":"1729531001","f":"MOLEX","p":"-","t":"e","c":3287,"d":"5 Holder Micro-Fit(MX 3.0) - Connector Accessories ROHS","a":[["Type","Holder"],["Reference Series","Micro-Fit(MX 3.0)"],["Number of Pins","5"]],"x":0,"o":"https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/172/172953/1729531001_sd.pdf?inline"}
+{"l":"C564578","m":"359650292","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"o":"https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/359/35965/359650292_sd.pdf?inline"}
+{"l":"C564666","m":"5008170605","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"o":"https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/500/500817/5008170605_sd.pdf?inline"}
 {"l":"C564998","m":"368040001","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C565011","m":"191600009","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C565087","m":"314148700","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C565181","m":"192050006","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C565258","m":"511640405","f":"MOLEX","p":"-","t":"e","c":3287,"d":"4 Holder - Connector Accessories ROHS","a":[["Type","Holder"],["Number of Pins","4"]],"x":0}
-{"l":"C565317","m":"511640205","f":"MOLEX","p":"-","t":"e","c":3287,"d":"2 Holder - Connector Accessories ROHS","a":[["Type","Holder"],["Number of Pins","2"]],"x":0}
+{"l":"C565317","m":"511640205","f":"MOLEX","p":"-","t":"e","c":3287,"d":"2 Holder - Connector Accessories ROHS","a":[["Type","Holder"],["Number of Pins","2"]],"x":0,"o":"https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/511/51164/511640205_sd.pdf?inline"}
 {"l":"C566251","m":"HILS-03V","f":"JST","p":"-","t":"e","c":3287,"d":"3 Holder - Connector Accessories ROHS","a":[["Type","Holder"],["Number of Pins","3"]],"x":0}
 {"l":"C566252","m":"PMS-08V-S","f":"JST","p":"-","t":"e","c":3287,"d":"8 Holder PA - Connector Accessories ROHS","a":[["Type","Holder"],["Reference Series","PA"],["Number of Pins","8"]],"x":0}
 {"l":"C566668","m":"SQXC-02H-1W-D","f":"JST","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
@@ -320,21 +320,21 @@
 {"l":"C585254","m":"1054390004","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C585257","m":"512170705","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C585272","m":"5602370200","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
-{"l":"C585285","m":"5601450101","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
+{"l":"C585285","m":"5601450101","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"o":"https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/560/560145/5601450101_sd.pdf?inline"}
 {"l":"C585410","m":"1727090001","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C585511","m":"5601910111","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C585644","m":"752341478","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C585722","m":"936000046","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C585767","m":"15040211","f":"MOLEX","p":"-","t":"e","c":3287,"d":"Key - Connector Accessories ROHS","a":[["Type","Key"]],"x":0}
-{"l":"C585842","m":"345860001","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
+{"l":"C585842","m":"345860001","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"o":"https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/345/34586/345860001_sd.pdf?inline"}
 {"l":"C586005","m":"747370004","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C586041","m":"900590007","f":"MOLEX","p":"P=2.54mm","t":"e","c":3287,"d":"P=2.54mm Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C586071","m":"1053252005","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C586125","m":"5601890101","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C586248","m":"1053251002","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C586278","m":"11030044","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
-{"l":"C586464","m":"15040219","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
-{"l":"C586469","m":"15049209","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
+{"l":"C586464","m":"15040219","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"o":"https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/256/2560/015040219_sd.pdf?inline"}
+{"l":"C586469","m":"15049209","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"o":"https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/416/4161/015049209_sd.pdf?inline"}
 {"l":"C586687","m":"1727040122","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C586689","m":"1727040135","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C586704","m":"1729531401","f":"MOLEX","p":"-","t":"e","c":3287,"d":"7 Holder Micro-Fit(MX 3.0) - Connector Accessories ROHS","a":[["Type","Holder"],["Reference Series","Micro-Fit(MX 3.0)"],["Number of Pins","7"]],"x":0}
@@ -399,7 +399,6 @@
 {"l":"C591270","m":"1971567-2","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C591466","m":"1734300-1","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C591472","m":"62307-2","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
-{"l":"C591581","m":"2201864-2","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C591969","m":"0462-201-16141","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C592187","m":"1027-017-1200","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"Mounting hardware - Connector Accessories ROHS","a":[["Type","Mounting hardware"]],"x":0}
 {"l":"C592550","m":"1011-233-0305","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
@@ -562,7 +561,7 @@
 {"l":"C2880646","m":"U262-061N-4BF712","f":"XKB Connection","p":"Plugin","t":"e","c":3287,"d":"插件 Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C2916489","m":"X09DIGY","f":"XKB Connection","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C2916497","m":"X38ADGWA6SB1075","f":"XKB Connection","p":"SMD","t":"e","c":3287,"d":"Holder SMD Connector Accessories ROHS","a":[["Type","Holder"]],"x":0}
-{"l":"C2926878","m":"191640056","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
+{"l":"C2926878","m":"191640056","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"o":"https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/191/19164/191640056_sd.pdf?inline"}
 {"l":"C2939351","m":"SH1000-WT-02","f":"HOOYA","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C2939358","m":"SH1000-WT-09-01","f":"HOOYA","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C2939360","m":"SH1000-WT-11","f":"HOOYA","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
@@ -755,11 +754,12 @@
 {"l":"C5336410","m":"09330006202","f":"Harting Tech","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C5336411","m":"09330006205","f":"Harting Tech","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C5336429","m":"09210643101","f":"Harting Tech","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
-{"l":"C5338266","m":"2121340004","f":"MOLEX","p":"SMD-4P,P=1.0mm","t":"e","c":3287,"d":"SMD-4P,P=1.0mm Connector Accessories ROHS","a":[],"x":0}
+{"l":"C5338266","m":"2121340004","f":"MOLEX","p":"SMD-4P,P=1.0mm","t":"e","c":3287,"d":"SMD-4P,P=1.0mm Connector Accessories ROHS","a":[],"x":0,"o":"https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/212/212134/2121340005_sd.pdf?inline"}
 {"l":"C5340446","m":"2118721-2","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C5340458","m":"3-2199250-4","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C5340487","m":"T2010032201-000","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C5340848","m":"T1509031100-000","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
+{"l":"C5340858","m":"2118728-2","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":2}
 {"l":"C5341305","m":"1586359-6","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"6 Sealing plug - Connector Accessories ROHS","a":[["Type","Sealing plug"],["Number of Pins","6"]],"x":0}
 {"l":"C5341853","m":"DT6S-BT","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C5341862","m":"2366517-2","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
@@ -771,7 +771,6 @@
 {"l":"C5342116","m":"T2050001016-000","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C5342122","m":"T1410242000-000","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C5342124","m":"T1510063000-000","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
-{"l":"C5342126","m":"T1320100125-000","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C5342136","m":"T2080072201-000","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C5342137","m":"T1012241100-000","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C5342144","m":"T1010061400-000","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
@@ -785,6 +784,7 @@
 {"l":"C5352614","m":"3244575","f":"Phoenix Contact","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C5353520","m":"TFM-105-02-S-D-WT","f":"Samtec","p":"SMD-10","t":"e","c":3287,"d":"SMD-10 Connector Accessories ROHS","a":[],"x":0}
 {"l":"C5356971","m":"SO96-4-00","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
+{"l":"C5357048","m":"09150006104","f":"Harting Tech","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C5357052","m":"09670019941","f":"Harting Tech","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C5373242","m":"MUP-U22201-1Waterproof O-ring","f":"MUP","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C5374863","m":"AT06-6S-CAP","f":"Amphenol ICC","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
@@ -818,7 +818,7 @@
 {"l":"C5439640","m":"1376111-7","f":"TE Connectivity","p":"Plugin","t":"e","c":3287,"d":"插件 Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C5439650","m":"1924487-3","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C5443575","m":"1734401","f":"Phoenix Contact","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
-{"l":"C5484191","m":"2032630006","f":"MOLEX","p":"-","t":"e","c":3287,"d":"Silver - Connector Accessories ROHS","a":[["Contact Plating","Silver"]],"x":0}
+{"l":"C5484191","m":"2032630006","f":"MOLEX","p":"-","t":"e","c":3287,"d":"Silver - Connector Accessories ROHS","a":[["Contact Plating","Silver"]],"x":0,"o":"https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/203/203263/2032630006_sd.pdf?inline"}
 {"l":"C5832957","m":"5006380507","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C5832962","m":"5006381407","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C5832963","m":"5046950307","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
@@ -899,7 +899,7 @@
 {"l":"C17211028","m":"AHDP18-PN01","f":"Amphenol ICC","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17211330","m":"GPSK-01-01","f":"Samtec","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17211657","m":"2032000901","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
-{"l":"C17212217","m":"1722644002","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
+{"l":"C17212217","m":"1722644002","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"o":"https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/172/172264/1722643003_sd.pdf?inline"}
 {"l":"C17212316","m":"WB-60PA","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17212492","m":"MS27488-16-3","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17212540","m":"1663608","f":"Phoenix Contact","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
@@ -976,7 +976,6 @@
 {"l":"C17317454","m":"20100013212","f":"Harting Tech","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17325932","m":"1731120202","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17327996","m":"2325347-3","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"3 Sealing plug - Connector Accessories ROHS","a":[["Type","Sealing plug"],["Number of Pins","3"]],"x":0}
-{"l":"C17330466","m":"LX40-16BS(4.5)","f":"HRS(Hirose)","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17332455","m":"172264-3002","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C17333345","m":"202112","f":"Amphenol ICC","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17334221","m":"2-323930-2","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
@@ -998,7 +997,7 @@
 {"l":"C17362591","m":"16-04978","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17365162","m":"1597862","f":"Phoenix Contact","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17366628","m":"1722643004","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
-{"l":"C17366798","m":"1722643005","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
+{"l":"C17366798","m":"1722643005","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"o":"https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/172/172264/1722643003_sd.pdf?inline"}
 {"l":"C17368244","m":"M39029/63-368","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C17368620","m":"AT12S-BT","f":"Amphenol ICC","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17371810","m":"GPPK-01-01","f":"Samtec","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
@@ -1049,15 +1048,15 @@
 {"l":"C17421455","m":"0305-1-15-15-47-27-10-0","f":"Mill-Max Mfg. Corp.","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17422696","m":"936010187","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories","a":[],"x":0,"n":1}
 {"l":"C17424840","m":"936010053","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
-{"l":"C17425447","m":"5601900101","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
+{"l":"C17425447","m":"5601900101","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"o":"https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/560/560190/5601900101_sd.pdf?inline"}
 {"l":"C17427343","m":"MX36004XF3","f":"JAE Electronics","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
-{"l":"C17432564","m":"2074590006","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
+{"l":"C17432564","m":"2074590006","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"o":"https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/207/207459/2074590006_sd.pdf?inline"}
 {"l":"C17434489","m":"1053252008","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17435325","m":"P-1616A-C(50)","f":"HRS(Hirose)","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17435739","m":"3505-8016","f":"3M","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17435972","m":"DF56-40P-SHL","f":"HRS(Hirose)","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17436205","m":"1731120461","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
-{"l":"C17437715","m":"2074590002","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
+{"l":"C17437715","m":"2074590002","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"o":"https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/207/207459/2074590002_sd.pdf?inline"}
 {"l":"C17438087","m":"AT13-217-1605","f":"Amphenol ICC","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C17439061","m":"0050650010","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17439194","m":"207299-2","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
@@ -1075,7 +1074,7 @@
 {"l":"C17457630","m":"AW2S-B","f":"Amphenol ICC","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17458705","m":"0936010045","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C17459478","m":"172264-4005","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
-{"l":"C17460426","m":"1053252007","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
+{"l":"C17460426","m":"1053252007","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"o":"https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/105/105325/1053252007_sd.pdf?inline"}
 {"l":"C17460978","m":"2321919-4","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17461525","m":"1-5380758-1","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17462094","m":"CAP-WD1CSPA1","f":"Amphenol ICC","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
@@ -1095,13 +1094,13 @@
 {"l":"C17485271","m":"ATM06-12SA-CAP","f":"Amphenol ICC","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17488109","m":"09030009958","f":"Harting Tech","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17489192","m":"2357686-2","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"2 Holder - Connector Accessories ROHS","a":[["Type","Holder"],["Number of Pins","2"]],"x":0}
-{"l":"C17497358","m":"0875691026","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
+{"l":"C17497358","m":"0875691026","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"o":"https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/875/87569/875691034_sd.pdf?inline"}
 {"l":"C17497720","m":"2327810-1","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C17497797","m":"09330006223","f":"Harting Tech","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17499523","m":"51217-1405","f":"MOLEX","p":"-","t":"e","c":3287,"d":"14 Holder - Connector Accessories ROHS","a":[["Type","Holder"],["Number of Pins","14"]],"x":0}
 {"l":"C17502497","m":"10-838137-00D","f":"Amphenol ICC","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17506553","m":"1722644006","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
-{"l":"C17507513","m":"2127252080","f":"MOLEX","p":"-","t":"e","c":3287,"d":"8 Holder - Connector Accessories ROHS","a":[["Type","Holder"],["Number of Pins","8"]],"x":0}
+{"l":"C17507513","m":"2127252080","f":"MOLEX","p":"-","t":"e","c":3287,"d":"8 Holder - Connector Accessories ROHS","a":[["Type","Holder"],["Number of Pins","8"]],"x":0,"o":"https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/212/212725/2127252080_sd.pdf?inline"}
 {"l":"C17508509","m":"0737260000","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C17509556","m":"AHDP24-PN01","f":"Amphenol ICC","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C17511020","m":"09060480515","f":"Harting Tech","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
@@ -1114,8 +1113,9 @@
 {"l":"C17513547","m":"726151101","f":"Wurth Elektronik","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17513791","m":"09030009959","f":"Harting Tech","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17514101","m":"343454001","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
-{"l":"C17515463","m":"1729530801","f":"MOLEX","p":"-","t":"e","c":3287,"d":"4 Holder Micro-Fit(MX 3.0) - Connector Accessories ROHS","a":[["Type","Holder"],["Reference Series","Micro-Fit(MX 3.0)"],["Number of Pins","4"]],"x":0}
+{"l":"C17515463","m":"1729530801","f":"MOLEX","p":"-","t":"e","c":3287,"d":"4 Holder Micro-Fit(MX 3.0) - Connector Accessories ROHS","a":[["Type","Holder"],["Reference Series","Micro-Fit(MX 3.0)"],["Number of Pins","4"]],"x":0,"o":"https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/172/172953/1729531001_sd.pdf?inline"}
 {"l":"C17516692","m":"HR30-7R-C(31)","f":"HRS(Hirose)","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
+{"l":"C17517129","m":"1674969","f":"Phoenix Contact","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17518277","m":"H3192-05","f":"Harwin","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17519216","m":"09030009921","f":"Harting Tech","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17519704","m":"2127252030","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
@@ -1148,7 +1148,7 @@
 {"l":"C17569226","m":"2321919-3","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17569866","m":"347707-1","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17570235","m":"D38999/33W15N","f":"Amphenol ICC","p":"-","t":"e","c":3287,"d":"- Connector Accessories","a":[],"x":0}
-{"l":"C17570772","m":"1731120226","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
+{"l":"C17570772","m":"1731120226","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"o":"https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/173/173112/1731120226_sd.pdf?inline"}
 {"l":"C17571120","m":"0393-0-15-15-07-27-10-0","f":"Mill-Max Mfg. Corp.","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C17573374","m":"1663404","f":"Phoenix Contact","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17573519","m":"JR25WCCA-10(71)","f":"HRS(Hirose)","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
@@ -1194,7 +1194,7 @@
 {"l":"C17628566","m":"P-1660A-C(50)","f":"HRS(Hirose)","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17628844","m":"1054150001","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C17630515","m":"0384-0-67-80-23-27-10-0","f":"Mill-Max Mfg. Corp.","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
-{"l":"C17632238","m":"1722643007","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
+{"l":"C17632238","m":"1722643007","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"o":"https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/172/172264/1722643003_sd.pdf?inline"}
 {"l":"C17632998","m":"2112302-1","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17637155","m":"172709-0012","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C17638556","m":"DF1E-3RS/P-2.5","f":"HRS(Hirose)","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
@@ -1228,6 +1228,7 @@
 {"l":"C17676355","m":"HR10A-13R-C","f":"HRS(Hirose)","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17677135","m":"2357686-3","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"3 Holder - Connector Accessories ROHS","a":[["Type","Holder"],["Number of Pins","3"]],"x":0}
 {"l":"C17677317","m":"1603513","f":"Phoenix Contact","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
+{"l":"C17678070","m":"2292802-1","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17678821","m":"0936010041","f":"MOLEX","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17681367","m":"1663239","f":"Phoenix Contact","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C17684189","m":"02440000007","f":"Harting Tech","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
@@ -1375,7 +1376,6 @@
 {"l":"C20608479","m":"327-J/06","f":"WECO","p":"P=14.5mm","t":"e","c":3287,"d":"6 P=14.5mm Connector Accessories ROHS","a":[["Number of Pins","6"]],"x":0}
 {"l":"C20624782","m":"34-02-000014","f":"MUP","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C20624783","m":"34-02-000015","f":"MUP","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
-{"l":"C20627105","m":"D3086-97","f":"Harwin","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C20699354","m":"Z02G-4G7R1-11000","f":"Amphenol ICC","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C20848922","m":"11301","f":"Keystone","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C20850105","m":"8-323994-3","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
@@ -1417,14 +1417,19 @@
 {"l":"C22378307","m":"XAD-24S","f":"DLL","p":"P=2.5mm","t":"e","c":3287,"d":"24 Holder XAD P=2.5mm Connector Accessories ROHS","a":[["Type","Holder"],["Reference Series","XAD"],["Number of Pins","24"]],"x":0}
 {"l":"C22378309","m":"XAD-28S","f":"DLL","p":"P=2.5mm","t":"e","c":3287,"d":"28 Holder XAD P=2.5mm Connector Accessories ROHS","a":[["Type","Holder"],["Reference Series","XAD"],["Number of Pins","28"]],"x":0}
 {"l":"C22378311","m":"XAD-32S","f":"DLL","p":"P=2.5mm","t":"e","c":3287,"d":"32 Holder XAD P=2.5mm Connector Accessories ROHS","a":[["Type","Holder"],["Reference Series","XAD"],["Number of Pins","32"]],"x":0}
+{"l":"C22378314","m":"XAD-38S","f":"DLL","p":"P=2.5mm","t":"e","c":3287,"d":"38 Holder XAD P=2.5mm Connector Accessories ROHS","a":[["Type","Holder"],["Reference Series","XAD"],["Number of Pins","38"]],"x":0}
 {"l":"C22378315","m":"XAD-40S","f":"DLL","p":"P=2.5mm","t":"e","c":3287,"d":"40 Holder XAD P=2.5mm Connector Accessories ROHS","a":[["Type","Holder"],["Reference Series","XAD"],["Number of Pins","40"]],"x":0}
+{"l":"C22382793","m":"DL25018-2S","f":"DLL","p":"P=2.5mm","t":"e","c":3287,"d":"2 Holder P=2.5mm Connector Accessories ROHS","a":[["Type","Holder"],["Reference Series","-"],["Number of Pins","2"]],"x":0}
 {"l":"C22382797","m":"DL25018-6S","f":"DLL","p":"P=2.5mm","t":"e","c":3287,"d":"6 Holder P=2.5mm Connector Accessories ROHS","a":[["Type","Holder"],["Reference Series","-"],["Number of Pins","6"]],"x":0}
 {"l":"C22382812","m":"DL25018-2RS","f":"DLL","p":"P=2.5mm","t":"e","c":3287,"d":"2 Holder P=2.5mm Connector Accessories ROHS","a":[["Type","Holder"],["Reference Series","-"],["Number of Pins","2"]],"x":0}
+{"l":"C22382813","m":"DL25018-3RS","f":"DLL","p":"P=2.5mm","t":"e","c":3287,"d":"3 Holder P=2.5mm Connector Accessories ROHS","a":[["Type","Holder"],["Reference Series","-"],["Number of Pins","3"]],"x":0}
 {"l":"C22382814","m":"DL25018-4RS","f":"DLL","p":"P=2.5mm","t":"e","c":3287,"d":"4 Holder P=2.5mm Connector Accessories ROHS","a":[["Type","Holder"],["Reference Series","-"],["Number of Pins","4"]],"x":0}
 {"l":"C22382815","m":"DL25018-5RS","f":"DLL","p":"P=2.5mm","t":"e","c":3287,"d":"5 Holder P=2.5mm Connector Accessories ROHS","a":[["Type","Holder"],["Reference Series","-"],["Number of Pins","5"]],"x":0}
 {"l":"C22382816","m":"DL25018-6RS","f":"DLL","p":"P=2.5mm","t":"e","c":3287,"d":"6 Holder P=2.5mm Connector Accessories ROHS","a":[["Type","Holder"],["Reference Series","-"],["Number of Pins","6"]],"x":0}
+{"l":"C22382817","m":"DL25018-7RS","f":"DLL","p":"P=2.5mm","t":"e","c":3287,"d":"7 Holder P=2.5mm Connector Accessories ROHS","a":[["Type","Holder"],["Reference Series","-"],["Number of Pins","7"]],"x":0}
 {"l":"C22382818","m":"DL25018-8RS","f":"DLL","p":"P=2.5mm","t":"e","c":3287,"d":"8 Holder P=2.5mm Connector Accessories ROHS","a":[["Type","Holder"],["Reference Series","-"],["Number of Pins","8"]],"x":0}
 {"l":"C22382819","m":"DL25018-9RS","f":"DLL","p":"P=2.5mm","t":"e","c":3287,"d":"9 Holder P=2.5mm Connector Accessories ROHS","a":[["Type","Holder"],["Reference Series","-"],["Number of Pins","9"]],"x":0}
+{"l":"C22382820","m":"DL25018-10RS","f":"DLL","p":"P=2.5mm","t":"e","c":3287,"d":"10 Holder P=2.5mm Connector Accessories ROHS","a":[["Type","Holder"],["Reference Series","-"],["Number of Pins","10"]],"x":0}
 {"l":"C22387867","m":"ZB5(1-10)","f":"Toponelec","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C22387868","m":"ZB6(1-10)","f":"Toponelec","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C22387869","m":"ZB8(1-10)","f":"Toponelec","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
@@ -1482,13 +1487,12 @@
 {"l":"C22423259","m":"15327913","f":"APTIV(Delphi)","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C22423285","m":"15324984","f":"APTIV(Delphi)","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C22423822","m":"870-402","f":"WAGO","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
-{"l":"C22426285","m":"P-1612BA(09)","f":"HRS(Hirose)","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C22426483","m":"P-1608BA(09)","f":"HRS(Hirose)","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C22427429","m":"09060008481","f":"Harting Tech","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C22427504","m":"S7171-45R","f":"Harwin","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C22427520","m":"S7111-42R","f":"Harwin","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C22427737","m":"R30-6200614","f":"Harwin","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
-{"l":"C22431423","m":"331211503040","f":"Wurth Elektronik","p":"-","t":"e","c":3287,"d":"- ROHS","a":[],"x":0}
+{"l":"C22431423","m":"331211503040","f":"Wurth Elektronik","p":"-","t":"e","c":3287,"d":"- ROHS","a":[],"x":0,"o":"https://www.we-online.com/components/products/datasheet/331211503040.pdf"}
 {"l":"C22432582","m":"709176001522006","f":"--","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0,"n":1}
 {"l":"C22435779","m":"VH-2S","f":"DLL","p":"P=3.96mm","t":"e","c":3287,"d":"2 Holder P=3.96mm Connector Accessories ROHS","a":[["Type","Holder"],["Reference Series","-"],["Number of Pins","2"]],"x":0}
 {"l":"C22435780","m":"VH-3S","f":"DLL","p":"P=3.96mm","t":"e","c":3287,"d":"3 Holder P=3.96mm Connector Accessories ROHS","a":[["Type","Holder"],["Reference Series","-"],["Number of Pins","3"]],"x":0}

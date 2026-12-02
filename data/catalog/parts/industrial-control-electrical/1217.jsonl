@@ -7,7 +7,7 @@
 {"l":"C6630024","m":"PTS526SMG15SMTR21 LFS","f":"C&K","p":"-","t":"e","c":1217,"d":"- Tactile Switch/Push Button Switch ROHS","a":[],"x":0}
 {"l":"C6644885","m":"JB15LPC","f":"NKK Switches","p":"Plugin","t":"e","c":1217,"d":"插件 Tactile Switch/Push Button Switch ROHS","a":[],"x":0}
 {"l":"C6650173","m":"1301.9303","f":"SCHURTER","p":"Plugin","t":"e","c":1217,"d":"插件 Tactile Switch/Push Button Switch ROHS","a":[],"x":0}
-{"l":"C6650427","m":"1571262-4","f":"TE Connectivity","p":"-","t":"e","c":1217,"d":"- Tactile Switch/Push Button Switch ROHS","a":[],"x":0,"n":1}
+{"l":"C6650427","m":"1571262-4","f":"TE Connectivity","p":"-","t":"e","c":1217,"d":"- Tactile Switch/Push Button Switch ROHS","a":[],"x":0}
 {"l":"C6669023","m":"RT1105AF350Q","f":"E-Switch","p":"Plugin","t":"e","c":1217,"d":"插件 Tactile Switch/Push Button Switch ROHS","a":[],"x":0}
 {"l":"C6717758","m":"TL1016AAF220QG","f":"E-Switch","p":"-","t":"e","c":1217,"d":"- Tactile Switch/Push Button Switch ROHS","a":[],"x":0}
 {"l":"C6734770","m":"USLPT2819DT2TR","f":"TE Connectivity","p":"-","t":"e","c":1217,"d":"- Tactile Switch/Push Button Switch ROHS","a":[],"x":0}
@@ -18,6 +18,7 @@
 {"l":"C19191551","m":"TPB01-142L4","f":"ROCPU Switches","p":"-","t":"e","c":1217,"d":"- Tactile Switch/Push Button Switch ROHS","a":[],"x":0}
 {"l":"C19191552","m":"TPS645-5NC60","f":"ROCPU Switches","p":"-","t":"e","c":1217,"d":"- Tactile Switch/Push Button Switch ROHS","a":[],"x":0}
 {"l":"C49108617","m":"YZA-021","f":"YIZHI","p":"-","t":"e","c":1217,"d":"-10°C to +60°C -40°C to +80°C 2*4*3.5MM 50,000 cycles 50mA Rectangle button SPST Surface Mount Tactile Switch - Tactile Switch/Push Button Switch","a":[["StorageTemperatureRange","-40°C to +80°C"],["Installation Method","Surface Mount"],["Type","Tactile Switch"],["Switch Size","2*4*3.5MM"],["ButtonShape","Rectangle button"],["WorkingLife","50,000 cycles"],["Circuit","SPST"],["RatedCurrent","50mA"],["ApplicableTemperatureRange","-10°C to +60°C"]],"x":0}
+{"l":"C49108618","m":"YZA-022","f":"YIZHI","p":"-","t":"e","c":1217,"d":"- Tactile Switch/Push Button Switch","a":[],"x":0,"n":1}
 {"l":"C49108619","m":"YZA-042-1.5","f":"YIZHI","p":"-","t":"e","c":1217,"d":"- Tactile Switch/Push Button Switch","a":[["StorageTemperatureRange","-40°C to +80°C"],["Installation Method","Momentary"],["Type","Tactile Switch"],["Switch Size","3.3*3.3*1.5MM"],["ButtonShape","Rectangle button"],["PressForce","250±50gf"],["WorkingLife","50,000 cycles"],["Circuit","SPST"],["RatedCurrent","50mA"],["ApplicableTemperatureRange","-10°C to +60°C"]],"x":0,"n":1}
 {"l":"C49108621","m":"YZA-009","f":"YIZHI","p":"-","t":"e","c":1217,"d":"- Tactile Switch/Push Button Switch","a":[["StorageTemperatureRange","-30~80℃"],["Installation Method","Momentary"],["Type","Tactile Switch"],["Switch Size","3*4*2.0MM"],["ButtonShape","Rectangle button"],["PressForce","250±50gf"],["WorkingLife","30,000 cycles"],["Circuit","SPST"],["RatedCurrent","50mA"]],"x":0,"n":1}
 {"l":"C49108622","m":"YZA-011","f":"YIZHI","p":"-","t":"e","c":1217,"d":"- Tactile Switch/Push Button Switch","a":[],"x":0,"n":1}
@@ -59,6 +60,7 @@
 {"l":"C49339754","m":"YZA-054","f":"YIZHI","p":"-","t":"e","c":1217,"d":"- Tactile Switch/Push Button Switch","a":[],"x":0,"n":1}
 {"l":"C49339760","m":"YZA-006","f":"YIZHI","p":"-","t":"e","c":1217,"d":"- Tactile Switch/Push Button Switch","a":[],"x":0,"n":1}
 {"l":"C49339761","m":"YZA-007","f":"YIZHI","p":"-","t":"e","c":1217,"d":"- Tactile Switch/Push Button Switch","a":[],"x":0,"n":1}
+{"l":"C49339765","m":"YZA-069-5.0","f":"YIZHI","p":"-","t":"e","c":1217,"d":"- Tactile Switch/Push Button Switch","a":[],"x":0}
 {"l":"C49339773","m":"YZA-030-4.3","f":"YIZHI","p":"-","t":"e","c":1217,"d":"- Tactile Switch/Push Button Switch","a":[],"x":0,"n":1}
 {"l":"C50377143","m":"SK22D07VG3","f":"YIZHI","p":"-","t":"e","c":1217,"d":"-","a":[],"x":0}
 {"l":"C50377144","m":"SK22D07VG4","f":"YIZHI","p":"-","t":"e","c":1217,"d":"-","a":[],"x":0}
