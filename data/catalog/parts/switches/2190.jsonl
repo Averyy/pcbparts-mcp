@@ -10,9 +10,9 @@
 {"l":"C55055907","m":"KG06A-06DFS-02","f":"ZGWD","p":"Plugin","t":"e","c":2190,"d":"插件 Specialty Switches ROHS","a":[],"x":0,"n":1}
 {"l":"C55055909","m":"KG06A-14DFS-02","f":"ZGWD","p":"Plugin","t":"e","c":2190,"d":"插件 Specialty Switches ROHS","a":[],"x":0,"n":1}
 {"l":"C55055910","m":"KG06A-10DFS-01","f":"ZGWD","p":"Plugin","t":"e","c":2190,"d":"插件 Specialty Switches ROHS","a":[],"x":0,"n":1}
-{"l":"C55239885","m":"H30-109","f":"HAOSWITCH","p":"-","t":"e","c":2190,"d":"- Specialty Switches ROHS","a":[],"x":0,"n":1}
-{"l":"C55239887","m":"H30-115","f":"HAOSWITCH","p":"-","t":"e","c":2190,"d":"- Specialty Switches ROHS","a":[],"x":0,"n":1}
-{"l":"C55239889","m":"H30-152-01","f":"HAOSWITCH","p":"-","t":"e","c":2190,"d":"- Specialty Switches ROHS","a":[],"x":0,"n":1}
+{"l":"C55239885","m":"H30-109","f":"HAOSWITCH","p":"-","t":"e","c":2190,"d":"- Specialty Switches ROHS","a":[["Voltage Rating","125V"],["Current Rating","6A"],["Mechanical Life","10000Times"]],"x":0,"n":1}
+{"l":"C55239887","m":"H30-115","f":"HAOSWITCH","p":"-","t":"e","c":2190,"d":"- Specialty Switches ROHS","a":[["Voltage Rating","125V"],["Current Rating","6A"],["Mechanical Life","10000Times"]],"x":0,"n":1}
+{"l":"C55239889","m":"H30-152-01","f":"HAOSWITCH","p":"-","t":"e","c":2190,"d":"- Specialty Switches ROHS","a":[["Voltage Rating","125V"],["Current Rating","6A"],["Mechanical Life","10000Times"]],"x":0,"n":1}
 {"l":"C55239890","m":"H30-178-01","f":"HAOSWITCH","p":"-","t":"e","c":2190,"d":"- Specialty Switches ROHS","a":[],"x":0,"n":1}
-{"l":"C55239891","m":"H30-178-02","f":"HAOSWITCH","p":"-","t":"e","c":2190,"d":"- Specialty Switches ROHS","a":[],"x":0,"n":1}
+{"l":"C55239891","m":"H30-178-02","f":"HAOSWITCH","p":"-","t":"e","c":2190,"d":"- Specialty Switches ROHS","a":[["Voltage Rating","125V"],["Current Rating","6A"],["Mechanical Life","10000Times"]],"x":0,"n":1}
 {"l":"C56452157","m":"RT-M1-0C3B16C200-P","f":"Legion","p":"Plugin","t":"e","c":2190,"d":"Plugin Specialty Switches ROHS","a":[],"x":0,"n":1}

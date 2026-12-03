@@ -149,9 +149,9 @@
 {"l":"C27636754","m":"GT-HD005A-CGNG0","f":"G-Switch","p":"SMD","t":"e","c":3260,"d":"-55℃~+105℃ 19P 1A 24V Female HDMI-C Surface Mount, Right Angle SMD HDMI Connectors ROHS","a":[["Operating Temperature","-55℃~+105℃"],["Voltage Rating","24V"],["Connector Type","HDMI-C"],["Current Rating","1A"],["Number of Pins","19P"],["Gender","Female"],["Mounting Type","Surface Mount, Right Angle"]],"x":0}
 {"l":"C27636755","m":"GT-HD006A-CGNG0","f":"G-Switch","p":"SMD","t":"e","c":3260,"d":"-55℃~+105℃ 19P 1A 24V Female HDMI-C Recessed SMD HDMI Connectors ROHS","a":[["Operating Temperature","-55℃~+105℃"],["Voltage Rating","24V"],["Connector Type","HDMI-C"],["Current Rating","1A"],["Number of Pins","19P"],["Gender","Female"],["Mounting Type","Recessed"]],"x":0}
 {"l":"C27636756","m":"GT-HD006B-CGNG0","f":"G-Switch","p":"SMD","t":"e","c":3260,"d":"-55℃~+105℃ 19P 1A 24V Female HDMI-C Recessed SMD HDMI Connectors ROHS","a":[["Operating Temperature","-55℃~+105℃"],["Voltage Rating","24V"],["Connector Type","HDMI-C"],["Current Rating","1A"],["Number of Pins","19P"],["Gender","Female"],["Mounting Type","Recessed"]],"x":0}
-{"l":"C31225471","m":"HD12-19-SMT-TR","f":"CUI","p":"SMD","t":"e","c":3260,"d":"SMD HDMI Connectors ROHS","a":[],"x":0,"n":1}
-{"l":"C32677702","m":"HD09-19-MSMT-TR","f":"CUI","p":"Plugin","t":"e","c":3260,"d":"Plugin HDMI Connectors ROHS","a":[],"x":0,"n":1}
-{"l":"C37364824","m":"HD05-19-TH-TR","f":"CUI","p":"SMD","t":"e","c":3260,"d":"SMD HDMI Connectors ROHS","a":[],"x":0,"n":1}
+{"l":"C31225471","m":"HD12-19-SMT-TR","f":"Same Sky/CUl","p":"SMD","t":"e","c":3260,"d":"SMD HDMI Connectors ROHS","a":[],"x":0,"n":1}
+{"l":"C32677702","m":"HD09-19-MSMT-TR","f":"Same Sky/CUl","p":"Plugin","t":"e","c":3260,"d":"Plugin HDMI Connectors ROHS","a":[],"x":0,"n":1}
+{"l":"C37364824","m":"HD05-19-TH-TR","f":"Same Sky/CUl","p":"SMD","t":"e","c":3260,"d":"SMD HDMI Connectors ROHS","a":[],"x":0,"n":1}
 {"l":"C37634944","m":"E13T-FH4-PPF","f":"CAZN","p":"Plugin","t":"e","c":3260,"d":"-40℃~+105℃ 50mA Female Through Hole 插件 HDMI Connectors ROHS","a":[["Operating Temperature","-40℃~+105℃"],["Current Rating","50mA"],["Number of Pins","19P"],["Gender","Female"],["Mounting Type","Through Hole"]],"x":0,"n":1}
 {"l":"C37634956","m":"E16B-FH4-PPF","f":"CAZN","p":"Plugin","t":"e","c":3260,"d":"插件 HDMI Connectors ROHS","a":[["Operating Temperature","-40℃~+105℃"],["Current Rating","500mA"],["Gender","Female"],["Mounting Type","Through Hole"]],"x":0,"n":1}
 {"l":"C41347845","m":"HDMI-001A","f":"XUNPU","p":"Push-Pull","t":"e","c":3260,"d":"-40℃~+85℃ 19P 40V 500mA Female HDMI-A Vertical, Flag 弯插 HDMI Connectors ROHS","a":[["Operating Temperature","-40℃~+85℃"],["Voltage Rating","40V"],["Current Rating","500mA"],["Number of Pins","19P"],["Connector Type","HDMI-A"],["Gender","Female"],["Mounting Type","Side Entry"]],"x":0}
@@ -172,7 +172,6 @@
 {"l":"C42421462","m":"HYCW125-HDMIA19-120B","f":"HOAUC","p":"Plugin","t":"e","c":3260,"d":"Plugin HDMI Connectors ROHS","a":[],"x":2,"n":1}
 {"l":"C42421463","m":"HYCW37-HDMIA19-160B","f":"HOAUC","p":"Plugin","t":"e","c":3260,"d":"-25℃~+85℃ 19P 40V 500mA Clamping plate Female HDMI-A 插件 HDMI Connectors ROHS","a":[["Operating Temperature","-25℃~+85℃"],["Voltage Rating","40V"],["Current Rating","500mA"],["Number of Pins","19P"],["Connector Type","HDMI-A"],["Gender","Female"],["Mounting Type","Clamping plate"]],"x":2,"n":1}
 {"l":"C42421472","m":"HYCW13-HDMI-280B","f":"HOAUC","p":"-","t":"e","c":3260,"d":"38P Female HDMI-A - HDMI Connectors ROHS","a":[["Number of Pins","38P"],["Connector Type","HDMI-A"],["Gender","Female"]],"x":0}
-{"l":"C42683767","m":"2485396-1","f":"TE Connectivity","p":"Plugin","t":"e","c":3260,"d":"Plugin HDMI Connectors ROHS","a":[],"x":0,"n":1}
 {"l":"C43422673","m":"2494824-1","f":"TE Connectivity","p":"-","t":"e","c":3260,"d":"- HDMI Connectors ROHS","a":[],"x":0,"n":1}
 {"l":"C47326407","m":"HDMI-224-H105","f":"Hanbo Electronic","p":"SMD","t":"e","c":3260,"d":"SMD HDMI Connectors ROHS","a":[],"x":0}
 {"l":"C47326408","m":"HDMI-224-H130","f":"Hanbo Electronic","p":"SMD","t":"e","c":3260,"d":"SMD HDMI Connectors ROHS","a":[],"x":0}

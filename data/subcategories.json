@@ -3624,6 +3624,16 @@
     "category_id": 49,
     "category_name": "Office Daily Use"
   },
+  "3791": {
+    "name": "External Hard Drive",
+    "category_id": 49,
+    "category_name": "Office Daily Use"
+  },
+  "3790": {
+    "name": "Memory Module",
+    "category_id": 49,
+    "category_name": "Office Daily Use"
+  },
   "1107": {
     "name": "Panel Switch/Panel Socket",
     "category_id": 49,
@@ -3938,11 +3948,6 @@
     "name": "Isolated Power Modules",
     "category_id": 68,
     "category_name": "Power Modules"
-  },
-  "500": {
-    "name": "Safety warning labels",
-    "category_id": 56,
-    "category_name": "Safety/fire protection"
   },
   "2029": {
     "name": "SiC Diodes",
@@ -4306,6 +4311,11 @@
   },
   "1448": {
     "name": "Multi-conductor cables",
+    "category_id": 61,
+    "category_name": "Wires and cables"
+  },
+  "3789": {
+    "name": "Multi-Core Sheathed Cable",
     "category_id": 61,
     "category_name": "Wires and cables"
   },

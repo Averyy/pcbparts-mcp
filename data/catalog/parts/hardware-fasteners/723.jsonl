@@ -92,6 +92,7 @@
 {"l":"C3020110","m":"SMTWE2720MTJ","f":"Sinhoo","p":"-","t":"e","c":723,"d":"2.7*5*2+1.4 Tin plated - Patch round nut ROHS","a":[["surface treatment","Tin Plated"],["material quality","-"],["Product Description","2.7*5*2+1.4"]],"x":0}
 {"l":"C3020111","m":"SMTWE2730MTJ","f":"Sinhoo","p":"-","t":"e","c":723,"d":"2.7*5*3+1.4 Tin plated - Patch round nut ROHS","a":[["surface treatment","Tin Plated"],["material quality","-"],["Product Description","2.7*5*3+1.4"]],"x":0}
 {"l":"C3020114","m":"SMTWE3320MTJ","f":"Sinhoo","p":"-","t":"e","c":723,"d":"3.3*6*2+1.4 Tin plated - Patch round nut ROHS","a":[["surface treatment","Tin Plated"],["material quality","-"],["Product Description","3.3*6*2+1.4"]],"x":2}
+{"l":"C3020115","m":"SMTWE3325MTJ","f":"Sinhoo","p":"-","t":"e","c":723,"d":"3.3*6*2.5+1.4 Tin plated - Patch round nut ROHS","a":[["surface treatment","Tin plated"],["material quality","-"],["Product Description","3.3*6*2.5+1.4"]],"x":0}
 {"l":"C3020117","m":"SMTWE3340MTJ","f":"Sinhoo","p":"-","t":"e","c":723,"d":"3.3*6*4+1.4 Tin plated - Patch round nut ROHS","a":[["surface treatment","Tin Plated"],["material quality","-"],["Product Description","3.3*6*4+1.4"]],"x":0}
 {"l":"C3020118","m":"SMTWE3350MTJ","f":"Sinhoo","p":"-","t":"e","c":723,"d":"3.3*6*5+1.4 Tin plated - Patch round nut ROHS","a":[["surface treatment","Tin Plated"],["material quality","-"],["Product Description","3.3*6*5+1.4"]],"x":2}
 {"l":"C3020120","m":"SMTWE3370MTJ","f":"Sinhoo","p":"-","t":"e","c":723,"d":"- Patch round nut ROHS","a":[],"x":2}
@@ -173,6 +174,7 @@
 {"l":"C18337457","m":"9774070243R","f":"Wurth Elektronik","p":"-","t":"e","c":723,"d":"- Patch round nut ROHS","a":[],"x":2,"o":"https://www.we-online.com/components/products/datasheet/9774070243R.pdf"}
 {"l":"C19190303","m":"SMTSO30150CTJ","f":"Sinhoo","p":"-","t":"e","c":723,"d":"- Patch round nut ROHS","a":[],"x":0}
 {"l":"C19267830","m":"SMTSO3230CTJ","f":"Sinhoo","p":"-","t":"e","c":723,"d":"- Patch round nut ROHS","a":[],"x":0}
+{"l":"C19274041","m":"9774050360R","f":"Wurth Elektronik","p":"-","t":"e","c":723,"d":"- Patch round nut ROHS","a":[],"x":2,"o":"https://www.we-online.com/components/products/datasheet/9774050360R.pdf"}
 {"l":"C19626599","m":"SMTSOM240BTR","f":"YIYUAN","p":"-","t":"e","c":723,"d":"- Patch round nut ROHS","a":[],"x":2,"o":"http://www.yiyuanswitches.com/productinfo/1033448.html"}
 {"l":"C19674126","m":"SMTSO2535CTJ","f":"Sinhoo","p":"-","t":"e","c":723,"d":"- Patch round nut ROHS","a":[],"x":2}
 {"l":"C20416173","m":"9774027151R","f":"Wurth Elektronik","p":"-","t":"e","c":723,"d":"- Patch round nut ROHS","a":[],"x":0,"o":"https://www.we-online.com/components/products/datasheet/9774027151R.pdf"}
@@ -207,7 +209,6 @@
 {"l":"C30182746","m":"SMTSO2525CTJ","f":"Sinhoo","p":"-","t":"e","c":723,"d":"- Patch round nut ROHS","a":[],"x":2}
 {"l":"C30182749","m":"SMTSO2545MTJ","f":"Sinhoo","p":"-","t":"e","c":723,"d":"- Patch round nut ROHS","a":[],"x":2,"n":1}
 {"l":"C30182750","m":"SMTSO2570MTJ","f":"Sinhoo","p":"-","t":"e","c":723,"d":"- Patch round nut ROHS","a":[],"x":2}
-{"l":"C30182753","m":"SMTSO25110MTJ-B","f":"Sinhoo","p":"-","t":"e","c":723,"d":"- Patch round nut ROHS","a":[],"x":2}
 {"l":"C30182754","m":"SMTSO25120CTJ","f":"Sinhoo","p":"-","t":"e","c":723,"d":"Copper M2.5X12 Tin plated - Patch round nut ROHS","a":[["Size specifications","-"],["Rated current","-"],["surface treatment","Tin Plated"],["size","-"],["material quality","Copper"],["length","-"],["pitch","-"],["specifications","M2.5X12"],["Product Description","-"],["height","-"]],"x":2}
 {"l":"C30182760","m":"SMTSO3005CTJ","f":"Sinhoo","p":"-","t":"e","c":723,"d":"Copper M3X0.5 Tin plated - Patch round nut ROHS","a":[["Size specifications","-"],["Rated current","-"],["surface treatment","Tin Plated"],["size","-"],["material quality","Copper"],["length","-"],["pitch","-"],["specifications","M3X0.5"],["Product Description","-"],["height","-"]],"x":2}
 {"l":"C30182762","m":"SMTSO30110CTJ","f":"Sinhoo","p":"-","t":"e","c":723,"d":"- Patch round nut ROHS","a":[],"x":2}
@@ -243,7 +244,6 @@
 {"l":"C36498720","m":"SMTWE20100MTJ","f":"Sinhoo","p":"-","t":"e","c":723,"d":"- Patch round nut","a":[],"x":2}
 {"l":"C36498729","m":"SMTWE2510MTJ","f":"Sinhoo","p":"-","t":"e","c":723,"d":"- Patch round nut","a":[],"x":0,"n":1}
 {"l":"C36498731","m":"SMTWE2520CTJ","f":"Sinhoo","p":"-","t":"e","c":723,"d":"- Patch round nut","a":[],"x":0,"n":1}
-{"l":"C36498732","m":"SMTWE2527MTJ","f":"Sinhoo","p":"-","t":"e","c":723,"d":"Environmental protection iron M2.5X2.7 Tin plated - Patch round nut","a":[["Size specifications","M2.5X2.7"],["Rated current","-"],["surface treatment","Tin plated"],["size","-"],["material quality","Environmental protection iron"],["length","-"],["pitch","-"],["specifications","-"],["Product Description","-"],["height","-"]],"x":2}
 {"l":"C36498741","m":"SMTWE2565MTJ","f":"Sinhoo","p":"-","t":"e","c":723,"d":"- Patch round nut","a":[],"x":0}
 {"l":"C36498742","m":"SMTWE2570MTJ","f":"Sinhoo","p":"-","t":"e","c":723,"d":"Environmental protection iron M2.5X7 Tin plated - Patch round nut","a":[["Size specifications","M2.5X7"],["Rated current","-"],["surface treatment","Tin Plated"],["size","-"],["material quality","Environmental protection iron"],["length","-"],["pitch","-"],["specifications","-"],["Product Description","-"],["height","-"]],"x":2}
 {"l":"C36498751","m":"SMTWE2740MTJ","f":"Sinhoo","p":"-","t":"e","c":723,"d":"- Patch round nut","a":[],"x":0}
@@ -274,6 +274,7 @@
 {"l":"C46538223","m":"SMTSOM280STR","f":"YIYUAN","p":"-","t":"e","c":723,"d":"- Patch round nut ROHS","a":[],"x":2,"n":1}
 {"l":"C46538279","m":"SMTSOM460BTR","f":"YIYUAN","p":"SMD","t":"e","c":723,"d":"SMD Patch round nut ROHS","a":[],"x":0,"n":1}
 {"l":"C49236398","m":"TH162003BTR","f":"YYT","p":"-","t":"e","c":723,"d":"- Patch round nut","a":[],"x":0,"n":1}
+{"l":"C49236400","m":"SMTSOM460BTR","f":"YYT","p":"-","t":"e","c":723,"d":"- Patch round nut","a":[],"x":0,"n":1}
 {"l":"C49236403","m":"SMTWEM270STR","f":"YYT","p":"-","t":"e","c":723,"d":"- Patch round nut","a":[],"x":2,"n":1}
 {"l":"C49236404","m":"SMTSOM2.560BTR","f":"YYT","p":"-","t":"e","c":723,"d":"- Patch round nut","a":[],"x":2,"n":1}
 {"l":"C49236405","m":"SMTSOM2.580BTR","f":"YYT","p":"-","t":"e","c":723,"d":"- Patch round nut","a":[],"x":0,"n":1}

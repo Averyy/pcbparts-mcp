@@ -1,6 +1,4 @@
 {"l":"C561758","m":"1050400001","f":"MOLEX","p":"SMD","t":"e","c":2989,"d":"SMD Button And Strip Battery Connector ROHS","a":[],"x":0,"n":1}
-{"l":"C962133","m":"AAA-BAT-029-K01","f":"LOTES","p":"Plugin","t":"e","c":2989,"d":"Battery base CR2032 插件 Button And Strip Battery Connector ROHS","a":[["Operating Temperature","-"],["Connector Type","Battery base"],["Battery Type","CR2032"]],"x":0}
-{"l":"C962134","m":"AAA-BAT-038-K01","f":"LOTES","p":"Plugin","t":"e","c":2989,"d":"Battery base CR2032 Phosphor bronze 插件 Button And Strip Battery Connector ROHS","a":[["Operating Temperature","-"],["Contact Material","Phosphor Bronze"],["Connector Type","Battery base"],["Battery Type","CR2032"]],"x":0}
 {"l":"C2829975","m":"GT-CR1632-1Au","f":"G-Switch","p":"SMD","t":"e","c":2989,"d":"-20℃~+70℃ Battery base CR1632 Gold High Conductivity Copper SMD Button And Strip Battery Connector ROHS","a":[["Operating Temperature","-20℃~+70℃"],["Contact Plating","Gold"],["Contact Material","High Conductivity Copper"],["Connector Type","Battery base"],["Battery Type","CR1632"]],"x":0}
 {"l":"C2926854","m":"AAA-BAT-046-K01","f":"LOTES","p":"SMD","t":"e","c":2989,"d":"Battery base Phosphor bronze SMD Button And Strip Battery Connector ROHS","a":[["Contact Plating","Gold"],["Contact Material","Phosphor Bronze"],["Connector Type","Battery base"],["Battery Type","No. 7"]],"x":0}
 {"l":"C2935308","m":"BC-4-3PD","f":"Korean Hroparts Elec","p":"SMD","t":"e","c":2989,"d":"-55℃~+125℃ Battery base Gold Phosphor bronze SMD Button And Strip Battery Connector ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Contact Plating","Gold"],["Contact Material","Phosphor Bronze"],["Connector Type","Battery base"]],"x":0}
@@ -24,7 +22,6 @@
 {"l":"C3683506","m":"0431602103","f":"MOLEX","p":"Plugin","t":"e","c":2989,"d":"-40℃~+75℃ Brass Tin 插件 Button And Strip Battery Connector ROHS","a":[["Operating Temperature","-40℃~+75℃"],["Contact Plating","Tin"],["Contact Material","Brass"]],"x":0,"n":1}
 {"l":"C3683519","m":"MPT-02-6.30-01-L-V","f":"Samtec","p":"Plugin","t":"e","c":2989,"d":"-55℃~+125℃ Copper alloy Gold 插件 Button And Strip Battery Connector ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Contact Plating","Gold"],["Contact Material","Copper alloy"]],"x":0}
 {"l":"C3683586","m":"PES-06-02-L-VT","f":"Samtec","p":"Plugin","t":"e","c":2989,"d":"-55℃~+125℃ Copper alloy Gold 插件 Button And Strip Battery Connector ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Contact Plating","Gold"],["Contact Material","Copper alloy"]],"x":0}
-{"l":"C3683600","m":"MPT-04-6.30-03-L-V","f":"Samtec","p":"Plugin","t":"e","c":2989,"d":"-55℃~+125℃ Copper alloy Gold 插件 Button And Strip Battery Connector ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Contact Plating","Gold"],["Contact Material","Copper alloy"]],"x":0}
 {"l":"C3683666","m":"UMPT-04-02.5-L-V-S-W-TR","f":"Samtec","p":"Plugin","t":"e","c":2989,"d":"-55℃~+125℃ Copper alloy Gold 插件 Button And Strip Battery Connector ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Contact Plating","Gold"],["Contact Material","Copper alloy"]],"x":0}
 {"l":"C3683691","m":"UMPT-10-02.5-L-V-S-W-P-TR","f":"Samtec","p":"-","t":"e","c":2989,"d":"-55℃~+125℃ Copper alloy Gold - Button And Strip Battery Connector ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Contact Plating","Gold"],["Contact Material","Copper Alloy"]],"x":0}
 {"l":"C3683715","m":"MPT-04-01-03-L-RA-SD","f":"Samtec","p":"Plugin","t":"e","c":2989,"d":"-55℃~+125℃ Copper alloy Gold 插件 Button And Strip Battery Connector ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Contact Plating","Gold"],["Contact Material","Copper alloy"]],"x":0}
@@ -197,6 +194,8 @@
 {"l":"C56136381","m":"LIN-014-AU","f":"HOOYA","p":"SMD","t":"e","c":2989,"d":"SMD Button And Strip Battery Connector ROHS","a":[],"x":0,"n":1}
 {"l":"C56136382","m":"LIN-023","f":"HOOYA","p":"SMD","t":"e","c":2989,"d":"SMD Button And Strip Battery Connector ROHS","a":[],"x":0,"n":1}
 {"l":"C56302259","m":"BH-18650-A6AA012","f":"MYOUNG","p":"Plugin","t":"e","c":2989,"d":"Plugin Button And Strip Battery Connector ROHS","a":[],"x":0,"n":1}
+{"l":"C56302262","m":"BS-24-A1AJ004-F","f":"MYOUNG","p":"Plugin","t":"e","c":2989,"d":"Plugin Button And Strip Battery Connector ROHS","a":[],"x":0,"n":1}
+{"l":"C56302263","m":"BS-24-A1AJ004-Z","f":"MYOUNG","p":"Plugin","t":"e","c":2989,"d":"Plugin Button And Strip Battery Connector ROHS","a":[],"x":0,"n":1}
 {"l":"C56302296","m":"BS-24-B6AK014","f":"MYOUNG","p":"SMD","t":"e","c":2989,"d":"SMD Button And Strip Battery Connector ROHS","a":[],"x":0,"n":1}
 {"l":"C56302298","m":"BH-21700-A1CJ005","f":"MYOUNG","p":"Plugin","t":"e","c":2989,"d":"Plugin Button And Strip Battery Connector ROHS","a":[],"x":0,"n":1}
 {"l":"C56302300","m":"MY-FJ-134-J","f":"MYOUNG","p":"Plugin","t":"e","c":2989,"d":"Plugin Button And Strip Battery Connector ROHS","a":[],"x":0,"n":1}
@@ -208,3 +207,5 @@
 {"l":"C56525288","m":"BAF00-02402-8700P-01","f":"SYNWIN","p":"Plugin","t":"e","c":2989,"d":"Plugin Button And Strip Battery Connector ROHS","a":[],"x":0,"n":1}
 {"l":"C56525289","m":"C1101-1002-322","f":"SYNWIN","p":"Plugin","t":"e","c":2989,"d":"Plugin Button And Strip Battery Connector ROHS","a":[],"x":0,"n":1}
 {"l":"C56525290","m":"C1119-1003-312","f":"SYNWIN","p":"Plugin","t":"e","c":2989,"d":"Plugin Button And Strip Battery Connector ROHS","a":[],"x":0,"n":1}
+{"l":"C56650240","m":"SH-CR1220 battery holder","f":"SHOU HAN","p":"SMD","t":"e","c":2989,"d":"SMD Button And Strip Battery Connector ROHS","a":[],"x":0,"n":1}
+{"l":"C56650241","m":"SH-CR1220-BD","f":"SHOU HAN","p":"SMD","t":"e","c":2989,"d":"SMD Button And Strip Battery Connector ROHS","a":[],"x":0,"n":1}

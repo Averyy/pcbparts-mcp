@@ -24,6 +24,7 @@
 {"l":"C5171742","m":"3-1105050-1","f":"TE Connectivity","p":"-","t":"e","c":2047,"d":"- Pin / Jack ROHS","a":[["Contact Material","黄铜"]],"x":0}
 {"l":"C5172242","m":"2-5331677-2","f":"TE Connectivity","p":"-","t":"e","c":2047,"d":"- Pin / Jack ROHS","a":[],"x":0}
 {"l":"C5336409","m":"09330006214","f":"Harting Tech","p":"-","t":"e","c":2047,"d":"- Pin / Jack ROHS","a":[],"x":0}
+{"l":"C5362599","m":"09152006224","f":"Harting Tech","p":"-","t":"e","c":2047,"d":"- Pin / Jack ROHS","a":[],"x":0}
 {"l":"C5399843","m":"8638PPS2005LF","f":"Amphenol ICC","p":"Plugin","t":"e","c":2047,"d":"插件 Pin / Jack ROHS","a":[],"x":0,"n":1}
 {"l":"C5401895","m":"8638PSS2005LF","f":"Amphenol ICC","p":"Plugin","t":"e","c":2047,"d":"插件 Pin / Jack ROHS","a":[],"x":0,"n":1}
 {"l":"C5402275","m":"8638PSS1505LF","f":"Amphenol ICC","p":"-","t":"e","c":2047,"d":"- Pin / Jack ROHS","a":[],"x":0,"n":1}
@@ -61,10 +62,10 @@
 {"l":"C29618731","m":"132A11019X","f":"Amphenol ICC","p":"-","t":"e","c":2047,"d":"- Pin / Jack ROHS","a":[],"x":0,"n":1}
 {"l":"C30745627","m":"09030006161","f":"Harting Tech","p":"-","t":"e","c":2047,"d":"- Pin / Jack ROHS","a":[],"x":0,"n":1}
 {"l":"C32443210","m":"330-7708-001","f":"ITT CANNON","p":"-","t":"e","c":2047,"d":"- Pin / Jack ROHS","a":[],"x":0,"n":1}
-{"l":"C33945619","m":"CPG-04-TH-TR","f":"CUI","p":"-","t":"e","c":2047,"d":"- Pin / Jack ROHS","a":[],"x":0,"n":1}
+{"l":"C33945619","m":"CPG-04-TH-TR","f":"Same Sky/CUl","p":"-","t":"e","c":2047,"d":"- Pin / Jack ROHS","a":[],"x":0,"n":1}
 {"l":"C36800326","m":"CDF-1.5","f":"TE Connectivity","p":"-","t":"e","c":2047,"d":"- Pin / Jack ROHS","a":[],"x":0,"n":1}
 {"l":"C41473338","m":"T2400012002-000","f":"TE Connectivity","p":"-","t":"e","c":2047,"d":"- Pin / Jack ROHS","a":[],"x":0,"n":1}
-{"l":"C45202240","m":"CPG-09-SMT-B","f":"CUI","p":"-","t":"e","c":2047,"d":"- Pin / Jack ROHS","a":[],"x":0,"n":1}
+{"l":"C45202240","m":"CPG-09-SMT-B","f":"Same Sky/CUl","p":"-","t":"e","c":2047,"d":"- Pin / Jack ROHS","a":[],"x":0,"n":1}
 {"l":"C54935084","m":"2LC000-714","f":"HJ Tech","p":"Plugin","t":"e","c":2047,"d":"插件 Pin / Jack ROHS","a":[],"x":0,"n":1}
 {"l":"C54935085","m":"2LC000-715","f":"HJ Tech","p":"Plugin","t":"e","c":2047,"d":"插件 Pin / Jack ROHS","a":[],"x":0,"n":1}
 {"l":"C54935086","m":"2LC000-716","f":"HJ Tech","p":"Plugin","t":"e","c":2047,"d":"插件 Pin / Jack ROHS","a":[],"x":0,"n":1}
