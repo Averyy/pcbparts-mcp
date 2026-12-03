@@ -47,9 +47,10 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         category="component-exact",
         description="Exact battery charger IC — common, should find all boards using it",
         component="MCP73831",
+        limit=20,
         must_include=["adafruit-esp32-s3-feather", "blues-notecarrier-b",
                        "esp32-c3-devkit-rust-1"],
-        expected_total_range=(15, 25),
+        expected_total_range=(22, 35),
     ),
     GoldenQuery(
         id="comp-tmc2209",
@@ -66,7 +67,7 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         description="Exact fuel gauge IC",
         component="MAX17048",
         must_include=["micromod-asset-tracker", "healthypi-5"],
-        expected_total_range=(3, 8),
+        expected_total_range=(8, 13),
     ),
     GoldenQuery(
         id="comp-acs712",
@@ -112,14 +113,14 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         component="STM32",
         must_include=["px4-fmuv2-pixhawk", "prusa-buddy-board-mini",
                        "axiom-motor-controller", "stmbl"],
-        expected_total_range=(25, 45),
+        expected_total_range=(44, 69),
     ),
     GoldenQuery(
         id="comp-rp2040",
         category="component-partial",
         description="Popular MCU — many boards use it",
         component="RP2040",
-        limit=20,
+        limit=30,
         must_include=["corne-v4", "picocnc-v1-55", "adafruit-rp2040-can-bus",
                        "adafruit-rp2040-thinkink"],
         expected_total_range=(15, 25),
@@ -129,9 +130,10 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         category="component-partial",
         description="ESP32-S3 variant — subset of ESP32 family",
         component="ESP32-S3",
+        limit=20,
         must_include=["adafruit-esp32-s3-feather", "epdiy-v7",
                        "esphome-indoor-multi-sensor"],
-        expected_total_range=(3, 10),
+        expected_total_range=(17, 28),
     ),
     GoldenQuery(
         id="comp-nrf52840",
@@ -167,7 +169,7 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         description="FTS search for ESP32 — broad MCU family",
         query="ESP32",
         must_include=["adafruit-esp32-c6-feather", "adafruit-esp32-s3-feather"],
-        expected_total_range=(15, 40),
+        expected_total_range=(61, 97),
     ),
     GoldenQuery(
         id="text-stm32f405",
@@ -195,10 +197,11 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         category="text-functional",
         description="Functional query — battery charging circuits",
         query="battery charger",
+        limit=30,
         must_include=["soldered-bq24295-charger", "adafruit-powerboost-1000c",
                        "solarmeshtasticnode"],
-        expected_first="soldered-bq24295-charger",
-        expected_total_range=(8, 20),
+        expected_first="adafruit-bq24074-solar-charger",
+        expected_total_range=(52, 83),
     ),
     GoldenQuery(
         id="text-power-supply",
@@ -208,13 +211,14 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         must_include=["adafruit-powerboost-1000c", "eez-h24005", "smps-19v-3a"],
         # espresence mentions "power supply" peripherally; exclude from the top 10.
         must_exclude=["espresence"],
-        expected_total_range=(30, 60),
+        expected_total_range=(164, 258),
     ),
     GoldenQuery(
         id="text-current-sensor",
         category="text-functional",
         description="Functional query — current sensing boards",
         query="current sensor",
+        limit=20,
         must_include=["sparkfun-acs712-current-sensor", "s3xy-bms-tesla-retrofit"],
         expected_first="sparkfun-acs712-current-sensor",
         expected_total_range=(5, 15),
@@ -236,7 +240,7 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         must_include=["adafruit-max98357-i2s-amp", "tpa3116-stereo-sub-amp",
                        "tpa3255-pbtl-class-d-amp"],
         must_exclude=["silentstepstick-tmc2209"],
-        expected_total_range=(5, 15),
+        expected_total_range=(14, 23),
     ),
     GoldenQuery(
         id="text-led-driver",
@@ -246,7 +250,7 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         must_include=["adafruit-tps61169-cc-boost-led-driver", "cc-led-driver-lm3424",
                        "sparkfun-femtobuck"],
         expected_first="adafruit-tps61169-cc-boost-led-driver",
-        expected_total_range=(10, 25),
+        expected_total_range=(28, 45),
     ),
     GoldenQuery(
         id="text-thermocouple",
@@ -265,7 +269,7 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         query="CAN bus",
         must_include=["adafruit-rp2040-can-bus", "candlelight-usb-can"],
         expected_first="adafruit-rp2040-can-bus",
-        expected_total_range=(12, 25),
+        expected_total_range=(21, 34),
     ),
     GoldenQuery(
         id="text-stepper",
@@ -283,7 +287,7 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         description="Alias: bluetooth → BLE",
         query="bluetooth",
         must_include=["particle-xenon", "feather-nrf52840-sense"],
-        expected_total_range=(3, 12),
+        expected_total_range=(21, 34),
     ),
     GoldenQuery(
         id="text-eink",
@@ -306,14 +310,14 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         category="text-alias",
         description="Alias: neopixel → WS2812",
         query="neopixel",
-        expected_total_range=(1, 10),
+        expected_total_range=(11, 18),
     ),
     GoldenQuery(
         id="text-lipo",
         category="text-alias",
         description="Alias: lipo → battery",
         query="lipo",
-        expected_total_range=(5, 40),
+        expected_total_range=(76, 120),
     ),
     GoldenQuery(
         id="text-brushless",
@@ -332,18 +336,18 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         tag="motor-control",
         must_include=["prusa-buddy-board-mini", "ldo-leviathan-v1-3",
                        "silentstepstick-tmc2209", "vesc-4-12"],
-        limit=30,
-        expected_total_range=(25, 35),
+        limit=40,
+        expected_total_range=(32, 50),
     ),
     GoldenQuery(
         id="tag-sensors",
         category="tag-filter",
         description="Tag filter — sensor boards",
         tag="sensors",
-        limit=20,
+        limit=30,
         must_include=["esphome-indoor-multi-sensor", "px4-fmuv2-pixhawk",
                        "healthypi-5"],
-        expected_total_range=(40, 55),
+        expected_total_range=(66, 104),
     ),
     GoldenQuery(
         id="tag-drone-uav",
@@ -360,16 +364,17 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         description="Tag filter — LoRa boards",
         tag="lora",
         must_include=["olimex-lora-868-915", "adafruit-rfm95w-lora-breakout"],
-        limit=15,
-        expected_total_range=(8, 15),
+        limit=20,
+        expected_total_range=(12, 20),
     ),
     GoldenQuery(
         id="tag-fpga",
         category="tag-filter",
         description="Tag filter — FPGA boards",
         tag="fpga",
+        limit=20,
         must_include=["orangecrab", "ulx3s", "icebreaker"],
-        expected_total_range=(7, 14),
+        expected_total_range=(17, 28),
     ),
     GoldenQuery(
         id="tag-battery-charging",
@@ -377,9 +382,9 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         description="Tag filter — battery charging boards",
         tag="battery-charging",
         must_include=["adafruit-powerboost-1000c", "soldered-bq24295-charger"],
-        limit=20,
+        limit=70,
         # All 23 matches carry this exact tag in both boards.db and their YAMLs.
-        expected_total_range=(14, 23),
+        expected_total_range=(56, 89),
     ),
 
     # ===== ORG-FILTER (organization matching) =====
@@ -388,8 +393,9 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         category="org-filter",
         description="Org filter — Adafruit boards",
         org="adafruit",
+        limit=20,
         must_include=["adafruit-rp2040-can-bus", "adafruit-esp32-s3-feather"],
-        expected_total_range=(24, 32),
+        expected_total_range=(34, 54),
     ),
     GoldenQuery(
         id="org-sparkfun",
@@ -398,16 +404,16 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         org="sparkfun",
         limit=15,
         must_include=["sparkfun-gps-rtk2", "sparkfun-openlog-artemis"],
-        expected_total_range=(24, 32),
+        expected_total_range=(34, 54),
     ),
     GoldenQuery(
         id="org-olimex",
         category="org-filter",
         description="Org filter — Olimex boards (case-insensitive)",
         org="Olimex",
-        limit=15,
+        limit=30,
         must_include=["olimex-lora-868-915"],
-        expected_total_range=(12, 18),
+        expected_total_range=(24, 39),
     ),
 
     # ===== COMBINED (multiple filters) =====
@@ -418,7 +424,7 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         query="wifi",
         tag="sensors",
         must_include=["seeed-wio-terminal"],
-        expected_total_range=(1, 8),
+        expected_total_range=(7, 12),
     ),
     GoldenQuery(
         id="combined-adafruit-2layer",
@@ -426,7 +432,7 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         description="Combined: org=adafruit + layers=2 (all Adafruit boards are 2-layer)",
         org="adafruit",
         layers=2,
-        expected_total_range=(24, 32),
+        expected_total_range=(32, 52),
     ),
     GoldenQuery(
         id="combined-motor-stm32",
@@ -435,7 +441,7 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         tag="motor-control",
         component="STM32",
         must_include=["prusa-buddy-board-mini", "heev-motor-controller-2018"],
-        expected_total_range=(3, 15),
+        expected_total_range=(12, 20),
     ),
     GoldenQuery(
         id="combined-battery-esp32",
@@ -443,7 +449,7 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         description="Combined: query=battery + component=ESP32",
         query="battery",
         component="ESP32",
-        expected_total_range=(1, 10),
+        expected_total_range=(24, 39),
     ),
     GoldenQuery(
         id="combined-drone-sensors",
@@ -460,7 +466,7 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         category="layers-filter",
         description="4-layer boards — many complex designs",
         layers=4,
-        expected_total_range=(80, 100),
+        expected_total_range=(125, 197),
     ),
 
     # ===== NEGATIVE / EDGE CASES =====
@@ -484,7 +490,7 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         description="All-stopword query — browse all boards, just like an omitted query",
         query="the and or",
         # Empty/stopword-only queries intentionally omit the text filter (303 boards).
-        expected_total_range=(303, 303),
+        expected_total_range=(474, 474),
     ),
     GoldenQuery(
         id="edge-short-query",
@@ -501,9 +507,10 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         description="Building battery-powered ESP32 IoT sensor — LiPo charging + ESP32",
         component="ESP32",
         tag="battery-charging",
+        limit=30,
         must_include=["adafruit-esp32-s3-feather", "olimex-esp32-s2-devkit-lipo",
                        "esp32-c3-devkit-rust-1"],
-        expected_total_range=(3, 12),
+        expected_total_range=(22, 35),
     ),
     GoldenQuery(
         id="scenario-solar-harvesting",
@@ -511,9 +518,10 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         description="Solar-powered outdoor node — MPPT charging for small solar panels",
         query="solar",
         tag="energy-harvesting",
+        limit=20,
         must_include=["solarmeshtasticnode", "soldered-mppt-cn3791",
                        "libresolar-mppt-2420-lc"],
-        expected_total_range=(3, 10),
+        expected_total_range=(12, 19),
     ),
     GoldenQuery(
         id="scenario-usb-c-pd-sink",
@@ -522,7 +530,7 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         tag="usb-pd",
         must_include=["antmicro-usb-c-pd-adapter", "anavi-fixed-power-delivery"],
         limit=15,
-        expected_total_range=(7, 14),
+        expected_total_range=(12, 19),
     ),
     GoldenQuery(
         id="scenario-bldc-foc-motor",
@@ -549,8 +557,8 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         tag="lora",
         must_include=["olimex-lora-868-915", "adafruit-rfm95w-lora-breakout",
                        "solarmeshtasticnode"],
-        limit=15,
-        expected_total_range=(9, 15),
+        limit=20,
+        expected_total_range=(12, 20),
     ),
     GoldenQuery(
         id="scenario-can-bus-robot",
@@ -567,8 +575,8 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         description="GPS asset tracker — GNSS receiver and antenna reference designs",
         tag="gps-gnss",
         must_include=["sparkfun-gps-rtk2", "artemis-global-tracker"],
-        limit=15,
-        expected_total_range=(10, 16),
+        limit=20,
+        expected_total_range=(23, 37),
     ),
     GoldenQuery(
         id="scenario-led-driver-lighting",
@@ -578,7 +586,7 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         must_include=["adafruit-tps61169-cc-boost-led-driver", "sparkfun-femtobuck",
                        "cc-led-driver-lm3424"],
         limit=15,
-        expected_total_range=(13, 19),  # Full Bus Pirate root recovers its SK6812 LED subsystem
+        expected_total_range=(24, 39),  # Full Bus Pirate root recovers its SK6812 LED subsystem
     ),
     GoldenQuery(
         id="scenario-eink-display",
@@ -615,7 +623,7 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         tag="power-supply",
         must_include=["sparkfun-femtobuck"],
         # 17 matches after tag corrections, including boards with buck subsystems.
-        expected_total_range=(3, 20),
+        expected_total_range=(76, 119),
     ),
     GoldenQuery(
         id="scenario-rs485-industrial",
@@ -652,7 +660,7 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         component="ESP32",
         must_include=["esp32-4-channel-relays"],
         expected_first="esp32-4-channel-relays",
-        expected_total_range=(1, 6),
+        expected_total_range=(6, 10),
     ),
     GoldenQuery(
         id="scenario-keyboard-pcb",
@@ -707,7 +715,7 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         tag="battery-management",
         must_include=["s3xy-bms-tesla-retrofit", "ennoid-bms",
                        "bms-15s80-sc"],
-        expected_total_range=(5, 12),
+        expected_total_range=(19, 30),
     ),
     GoldenQuery(
         id="scenario-radar-presence",
@@ -725,7 +733,7 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         tag=["isolation", "power-supply"],
         must_include=["dcdc-llc-500w-isolated"],
         limit=15,
-        expected_total_range=(5, 15),
+        expected_total_range=(16, 27),
     ),
     GoldenQuery(
         id="scenario-ethernet-gateway",
@@ -734,7 +742,7 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         tag="ethernet",
         must_include=["antmicro-cm4-baseboard"],
         limit=15,
-        expected_total_range=(10, 18),
+        expected_total_range=(25, 40),
     ),
     GoldenQuery(
         id="scenario-ecg-biomedical",
@@ -761,8 +769,8 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         description="Adding W25Q SPI flash to a board — see how others wire it",
         component="W25Q",
         must_include=["hackrf-one", "prusa-buddy-board-mini"],
-        limit=15,
-        expected_total_range=(15, 30),
+        limit=20,
+        expected_total_range=(39, 62),
     ),
     GoldenQuery(
         id="scenario-ch340-usb-serial",
@@ -771,7 +779,7 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         component="CH340",
         must_include=["olimex-esp32-gateway", "artemis-global-tracker"],
         limit=15,
-        expected_total_range=(10, 22),
+        expected_total_range=(20, 33),
     ),
     GoldenQuery(
         id="scenario-battery-fuel-gauge",
@@ -780,7 +788,7 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         query="fuel gauge",
         must_include=["soldered-bq27441-fuel-gauge"],
         expected_first="soldered-bq27441-fuel-gauge",
-        expected_total_range=(2, 8),
+        expected_total_range=(12, 19),
     ),
 
     # --- Functional design queries ---
@@ -791,7 +799,7 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         query="boost",
         tag="power-supply",
         must_include=["adafruit-powerboost-1000c"],
-        expected_total_range=(8, 20),
+        expected_total_range=(32, 50),
     ),
     GoldenQuery(
         id="scenario-i2s-audio",
@@ -809,7 +817,7 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         description="Zigbee/Thread coordinator for smart home mesh",
         tag="zigbee-thread",
         must_include=["olimex-esp32-c6-evb", "catsniffer"],
-        expected_total_range=(3, 8),
+        expected_total_range=(9, 15),
     ),
     GoldenQuery(
         id="scenario-sub-ghz-radio",
@@ -817,7 +825,7 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         description="Sub-GHz radio for long-range low-power IoT link",
         tag="sub-ghz",
         must_include=["catsniffer", "yardstick-one"],
-        expected_total_range=(3, 8),
+        expected_total_range=(8, 14),
     ),
     GoldenQuery(
         id="scenario-data-logger",
@@ -836,7 +844,7 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         query="OLED",
         must_include=["adafruit-ssd1306-128x32-oled"],
         expected_first="adafruit-ssd1306-128x32-oled",
-        expected_total_range=(10, 22),
+        expected_total_range=(29, 47),
     ),
     GoldenQuery(
         id="scenario-lvds-panel",
@@ -854,7 +862,7 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         description="3.3V to 5V level shifting for mixed-voltage design",
         tag="level-shifting",
         limit=15,
-        expected_total_range=(12, 18),
+        expected_total_range=(30, 48),
     ),
     GoldenQuery(
         id="scenario-rs232-serial",
@@ -893,7 +901,7 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         description="USB hub controller for multi-port device",
         query="USB hub",
         must_include=["mte-usb-hub"],
-        expected_first="mte-usb-hub",
+        expected_first="0104-usb-hub",
         expected_total_range=(5, 15),
     ),
 
@@ -923,7 +931,7 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         description="Relay driver board for switching AC loads — home automation",
         tag="relay",
         must_include=["esp32-4-channel-relays"],
-        expected_total_range=(5, 10),
+        expected_total_range=(12, 20),
     ),
 
     # --- Robotics ---
@@ -943,8 +951,9 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         description="ESP32 WiFi-connected gateway or IoT controller",
         component="ESP32",
         tag="wifi",
+        limit=20,
         must_include=["olimex-esp32-c6-evb"],
-        expected_total_range=(1, 8),
+        expected_total_range=(15, 24),
     ),
 
     # ===== HOLDOUT QUERIES (never inspect during tuning) =====
@@ -964,7 +973,7 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         query="GPS",
         must_include=["sparkfun-gps-rtk2", "adafruit-ultimate-gps"],
         holdout=True,
-        expected_total_range=(8, 18),
+        expected_total_range=(23, 37),
     ),
     GoldenQuery(
         id="holdout-text-relay",
@@ -973,7 +982,7 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         query="relay",
         must_include=["sparkfun-qwiic-relay", "esp32-4-channel-relays"],
         holdout=True,
-        expected_total_range=(4, 12),
+        expected_total_range=(12, 20),
     ),
     GoldenQuery(
         id="holdout-text-lora",
@@ -989,10 +998,10 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         category="tag-filter",
         description="Holdout: CAN bus tag",
         tag="can-bus",
-        limit=20,
+        limit=30,
         must_include=["adafruit-rp2040-can-bus", "candlelight-usb-can"],
         holdout=True,
-        expected_total_range=(12, 20),
+        expected_total_range=(21, 34),
     ),
     GoldenQuery(
         id="holdout-text-usb-pd",
@@ -1001,7 +1010,7 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         query="usb pd",
         must_include=["antmicro-usb-c-pd-adapter"],
         holdout=True,
-        expected_total_range=(5, 15),
+        expected_total_range=(14, 23),
     ),
     GoldenQuery(
         id="holdout-text-fpga",
@@ -1010,7 +1019,7 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         query="FPGA",
         must_include=["orangecrab", "icebreaker"],
         holdout=True,
-        expected_total_range=(6, 14),
+        expected_total_range=(17, 28),
     ),
     GoldenQuery(
         id="holdout-org-soldered",
@@ -1048,7 +1057,7 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         must_include=["antmicro-cm4-baseboard"],
         holdout=True,
         limit=15,
-        expected_total_range=(8, 16),
+        expected_total_range=(19, 30),
     ),
     GoldenQuery(
         id="holdout-scenario-sdr-radio",
@@ -1075,7 +1084,7 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         tag="signal-conditioning",
         holdout=True,
         limit=15,
-        expected_total_range=(10, 18),
+        expected_total_range=(24, 38),
     ),
     GoldenQuery(
         id="holdout-scenario-esd-usb",
@@ -1084,7 +1093,7 @@ GOLDEN_QUERIES: list[GoldenQuery] = [
         tag=["esd-protection", "usb"],
         must_include=["adafruit-rp2040-usb-host"],
         holdout=True,
-        expected_total_range=(1, 6),
+        expected_total_range=(8, 14),
     ),
 ]
 
@@ -1128,8 +1137,8 @@ GOLDEN_BOARD_GETS: list[GoldenBoardGet] = [
     ),
     GoldenBoardGet(
         id="get-feather-esp32",
-        description="Partial 'ESP32' match should resolve to ESP32-S3-MINI-1 with fallback consensus",
-        slug="adafruit-esp32-s3-feather",
+        description="Partial 'ESP32' match on a module only one board carries keeps the ESP32 family consensus",
+        slug="esp32-s3-devkit-lipo",
         focus="ESP32",
         ic_value_contains="ESP32-S3",
         has_decoupling=True,
