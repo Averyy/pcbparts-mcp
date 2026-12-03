@@ -1,0 +1,310 @@
+name: nRFMicro
+slug: nrfmicro
+source: joric/nrfmicro
+format: kicad6
+description: 'nRF52840 Pro Micro keyboard controller: BLE module (E73-2G4M08S1C), LiPo charger (TP4054)'
+tags: [battery-charging, bluetooth, keyboard, power-supply]
+key_ics: [E73-2G4M08S1C, TP4054, nRF52840]
+outline:
+  width_mm: 18.06
+  height_mm: 33.29
+design_rules:
+  layers: 2
+  min_trace: 0.2mm
+  min_clearance: 0.2mm
+  min_drill: 0.33mm
+  min_via: 0.6mm
+components:
+- ref: D1
+  value: 1N5819
+  footprint: SOD-323F
+- ref: D2
+  value: blue LED
+  footprint: '0603'
+- ref: D3
+  value: red LED
+  footprint: '0603'
+- ref: J1
+  value: USB-C
+  footprint: USB-C
+  pin_count: 9
+- ref: J2
+  value: 1x4 header
+  footprint: connector_swd
+  pin_count: 4
+- ref: J3
+  value: 1x2 header
+  footprint: connector_bat
+- ref: J4
+  value: 1x4 header
+  footprint: connector_usb
+  pin_count: 4
+- ref: JP1
+  value: solder jumper (NO)
+  footprint: Jumper_SMD
+- ref: Q1
+  value: AO3407
+  footprint: SOT-23
+  pin_count: 3
+- ref: Q2
+  value: AO3407
+  footprint: SOT-23
+  pin_count: 3
+- ref: R1
+  value: 100kohm
+  footprint: '0603'
+- ref: R2
+  value: 5.1kohm
+  footprint: '0603'
+  pulldown: CC2
+- ref: R3
+  value: 5.1kohm
+  footprint: '0603'
+  pulldown: CC1
+- ref: R4
+  value: 1kohm
+  footprint: '0603'
+- ref: R5
+  value: RPROG
+  footprint: '0603'
+- ref: R6
+  value: 820kohm
+  footprint: '0603'
+  pullup: BATTERY_PIN
+- ref: R7
+  value: 2Mohm
+  footprint: '0603'
+- ref: R8
+  value: 1kohm
+  footprint: '0603'
+- ref: R9
+  value: 2Mohm
+  footprint: '0603'
+- ref: U1
+  value: E73-2G4M08S1C
+  footprint: E73-2G4M08S1C-52840
+  pin_count: 43
+  nc_pins: {P0.26: '12', P0.05/AIN3: '15', P0.12: '20', P0.07: '22', DCCH: '25', P0.22: '34', P1.00: '36', P1.02: '38'}
+- ref: U2
+  value: AP2112K-3.3
+  footprint: SOT-23-5
+  pin_count: 5
+  nc_pins: {NC: '4'}
+- ref: U3
+  value: TP4054
+  footprint: SOT-23-5
+  pin_count: 5
+- ref: U4
+  value: ProMicro
+  footprint: pro_micro
+  pin_count: 24
+- ref: X1
+  value: 32768kHz
+  footprint: Crystal_SMD_MicroCrystal_CM9V-T1A-2Pin_1.6x1.0
+nets:
+- name: /P0.00
+  pins: [U1.P0.00/XL1, X1.2]
+- name: /P0.01
+  pins: [U1.P0.01/XL2, X1.1]
+- name: /P0.02
+  pins: [U1.P0.02/AIN0, U4.PF7]
+- name: /P0.03
+  pins: [U1.P0.03/AIN1, U4.PB3]
+- name: /P0.06
+  pins: [U1.P0.06, U4.PD3]
+- name: /P0.08
+  pins: [U1.P0.08, U4.PD2]
+- name: /P0.09
+  pins: [U1.P0.09/NFC1, U4.PE6]
+- name: /P0.10
+  pins: [U1.P0.10/NFC2, U4.PB4]
+- name: /P0.13
+  pins: [U1.P0.13, U4.PC6]
+- name: /P0.15
+  pins: [U1.P0.15, U4.PD1]
+- name: /P0.17
+  pins: [U1.P0.17, U4.PD0]
+- name: /P0.20
+  pins: [U1.P0.20, U4.PD4]
+- name: /P0.24
+  pins: [U1.P0.24, U4.PD7]
+- name: /P0.28
+  pins: [U1.P0.28/AIN4, U4.PB2]
+- name: /P0.29
+  pins: [U1.P0.29/AIN5, U4.PF6]
+- name: /P0.30
+  pins: [U1.P0.30/AIN6, U4.PF4]
+- name: /P0.31
+  pins: [U1.P0.31/AIN7, U4.PF5]
+- name: /P1.04
+  pins: [JP1.A, U1.P1.04]
+- name: /P1.06
+  pins: [U1.P1.06, U4.PB5]
+- name: /P1.11
+  pins: [JP1.B, U1.P1.11, U4.PB6]
+- name: /P1.13
+  pins: [U1.P1.13, U4.PB1]
+- name: BATTERY_PIN
+  pins: [R6.2, R7.1, U1.P0.04/AIN2]
+- name: BLUE_LED
+  pins: [D2.A, U1.P1.10]
+- name: CC1
+  pins: [J1.CC1, R3.1]
+- name: CC2
+  pins: [J1.CC2, R2.1]
+- name: DATA+
+  pins: [J1.D+@A6, J1.D+@B6, J4.Pin_2, U1.USB_D+]
+- name: DATA-
+  pins: [J1.D-@A7, J1.D-@B7, J4.Pin_3, U1.USB_D-]
+- name: EN
+  pins: [D1.K, Q1.S, U2.EN, U2.VIN]
+- name: EXT_VCC
+  pins: [Q2.D, U4.VCC]
+- name: GND
+  pins:
+  - J1.GND@A1
+  - J1.SHIELD@S1
+  - J2.Pin_2
+  - J3.Pin_2
+  - J4.Pin_1
+  - R1.2
+  - R2.2
+  - R3.2
+  - R4.2
+  - R5.2
+  - R7.2
+  - R9.2
+  - U1.GND@21
+  - U1.GND@24
+  - U1.GND@5
+  - U2.GND
+  - U3.VSS
+  - U4.GND@15
+  - U4.GND@16
+  - U4.GND@2
+- name: Net-(D2-Pad1)
+  pins: [D2.K, R4.1]
+- name: Net-(D3-Pad1)
+  pins: [D3.K, R8.1]
+- name: POWER_PIN
+  pins: [Q2.G, R9.1, U1.P1.09]
+- name: PROG
+  pins: [R5.1, U3.PROG]
+- name: RESET
+  pins: [U1.P0.18/RESET, U4.RST]
+- name: STAT
+  pins: [R8.2, U3.STAT]
+- name: SWC
+  pins: [J2.Pin_4, U1.SWDCLK]
+- name: SWD
+  pins: [J2.Pin_3, U1.SWDIO]
+- name: VBAT
+  pins: [J3.Pin_1, Q1.D, R6.1, U3.VBAT, U4.RAW]
+- name: VBUS
+  pins:
+  - D1.A
+  - D3.A
+  - J1.VBUS@A4
+  - J4.Pin_4
+  - Q1.G
+  - R1.1
+  - U1.VBUS
+  - U3.VDD
+- name: nRF_VDD
+  pins: [J2.Pin_1, Q2.S, U1.VDD, U1.VDDH, U2.VOUT]
+positions:
+- ref: D1
+  x: 27.72
+  y: 27.5
+  rot: -90.0
+- ref: D2
+  x: 21.7
+  y: 30.6
+  rot: 90.0
+- ref: D3
+  x: 33.73
+  y: 30.6
+  rot: 90.0
+- ref: J1
+  x: 27.73
+  y: 24.1
+- ref: J2
+  x: 27.72
+  y: 47.94
+  rot: 180.0
+- ref: J3
+  x: 27.72
+  y: 20.0
+  rot: 180.0
+- ref: J4
+  x: 30.26
+  y: 47.94
+  rot: 180.0
+- ref: JP1
+  x: 25.56
+  y: 46.63
+  rot: 180.0
+  side: back
+- ref: Q1
+  x: 22.67
+  y: 27.38
+  rot: 180.0
+- ref: Q2
+  x: 32.77
+  y: 27.38
+- ref: R1
+  x: 24.93
+  y: 27.38
+  rot: -90.0
+- ref: R2
+  x: 26.2
+  y: 27.38
+  rot: -90.0
+- ref: R3
+  x: 29.25
+  y: 27.38
+  rot: -90.0
+- ref: R4
+  x: 23.3
+  y: 30.6
+  rot: 90.0
+- ref: R5
+  x: 29.27
+  y: 33.0
+  rot: 180.0
+- ref: R6
+  x: 23.34
+  y: 33.0
+- ref: R7
+  x: 26.18
+  y: 33.0
+- ref: R8
+  x: 32.15
+  y: 30.6
+  rot: 90.0
+- ref: R9
+  x: 30.55
+  y: 27.38
+  rot: -90.0
+- ref: U1
+  x: 27.72
+  y: 33.97
+  rot: -90.0
+- ref: U2
+  x: 25.82
+  y: 30.56
+  rot: -90.0
+- ref: U3
+  x: 29.63
+  y: 30.56
+  rot: -90.0
+- ref: U4
+  x: 27.72
+  y: 36.51
+- ref: X1
+  x: 32.6
+  y: 32.85
+copper_pours:
+- net: ''
+  layers: [F&B.Cu]
+  keepout: true

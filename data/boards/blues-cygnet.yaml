@@ -1,0 +1,1059 @@
+name: Blues Cygnet
+slug: blues-cygnet
+source: blues/note-hardware
+format: kicad9
+description: 'Feather-format host board for a Notecard: MCU (STM32L433) with USB-C and SWD header, buck-boost (TPS63020)'
+tags: [battery-charging, esd-protection, power-supply]
+key_ics: [STM32L433, TPS63020, ISL9122, LM66200, MCP73831, AP2139AK]
+outline:
+  width_mm: 50.8
+  height_mm: 22.86
+design_rules:
+  layers: 4
+  min_trace: 0.1mm
+  min_clearance: 0.102mm
+  min_drill: 0.2mm
+  min_via: 0.35mm
+components:
+- ref: C1
+  value: 4.7uF
+  footprint: CAPC0603(1608)100_L
+  mpn: C1608X5R1A475K/0.50
+  tolerance: 10%
+  voltage: 10V
+  description: "Chip Capacitor, 4.7\xB5F +/-20%, 10V, 0603, Thickness 1 mm"
+- ref: C10
+  value: 1uF 16V-XR5
+  footprint: C0402B105K016T-Footprint-1
+  mpn: C0402B105K016T
+  description: Cap Cer 1UF 16V X5R 0402
+- ref: C11
+  value: 10nF
+  footprint: FP-GRM033-0_03-MFG
+  mpn: GRM033R61C103KA12D
+  description: "Multilayer Ceramic Capacitor, 0.01 uF, 16 V, \xB1 10%, X5R, 0201 [0603 Metric]"
+  voltage: 16V
+  dielectric: X5R
+- ref: C12
+  value: 4pF
+  footprint: FP-GRM033-0_03-MFG
+  mpn: GRM0335C1H4R0BA01D
+  description: "GRM Series 0201 4 Ohm 50 V \xB10.1 pF Tolerance C0G Multilayer Ceramic Capacitor"
+- ref: C13
+  value: 4pF
+  footprint: FP-GRM033-0_03-MFG
+  mpn: GRM0335C1H4R0BA01D
+  description: "GRM Series 0201 4 Ohm 50 V \xB10.1 pF Tolerance C0G Multilayer Ceramic Capacitor"
+- ref: C14
+  value: 100nF
+  footprint: GRM033R61C104KE84J-Footprint-1
+  mpn: GRM033R61C104KE84J
+  description: Cap Ceramic 0.1uF 16V X5R 10% Pad SMD 0201 85C T/R
+  voltage: 16V
+  dielectric: X5R
+- ref: C15
+  value: 100nF
+  footprint: GRM033R61C104KE84J-Footprint-1
+  mpn: GRM033R61C104KE84J
+  description: Cap Ceramic 0.1uF 16V X5R 10% Pad SMD 0201 85C T/R
+  voltage: 16V
+  dielectric: X5R
+- ref: C16
+  value: 100nF
+  footprint: GRM033R61C104KE84J-Footprint-1
+  mpn: GRM033R61C104KE84J
+  description: Cap Ceramic 0.1uF 16V X5R 10% Pad SMD 0201 85C T/R
+  voltage: 16V
+  dielectric: X5R
+- ref: C17
+  value: 10uF
+  footprint: FP-GRM18-0_15-IPC_A
+  mpn: GRM188R61A106KE69D
+  description: "Multilayer Ceramic Capacitor, 10 uF, 10 V, \xB1 10%, X5R, 0603 [1608 Metric]"
+  voltage: 10V
+  dielectric: X5R
+- ref: C18
+  value: 10uF
+  footprint: FP-GRM18-0_15-IPC_A
+  mpn: GRM188R61A106KE69D
+  description: "Multilayer Ceramic Capacitor, 10 uF, 10 V, \xB1 10%, X5R, 0603 [1608 Metric]"
+  voltage: 10V
+  dielectric: X5R
+- ref: C19
+  value: 100uF
+  footprint: F930J107KAABE1-Footprint-1
+  mpn: F930J107KAABE1
+  description: "F93-BE Series 1206 100 uF \xB110% 6.3 V Surface Mount J-Lead Tantalum Capacitor"
+  voltage: 6.3V
+- ref: C2
+  value: 100nF
+  footprint: GRM033R61C104KE84J-Footprint-1
+  mpn: GRM033R61C104KE84J
+  description: Cap Ceramic 0.1uF 16V X5R 10% Pad SMD 0201 85C T/R
+  voltage: 16V
+  dielectric: X5R
+- ref: C20
+  value: 100uF
+  footprint: F930J107KAABE1-Footprint-1
+  mpn: F930J107KAABE1
+  description: "F93-BE Series 1206 100 uF \xB110% 6.3 V Surface Mount J-Lead Tantalum Capacitor"
+  voltage: 6.3V
+- ref: C21
+  value: 100nF
+  footprint: GRM033R61C104KE84J-Footprint-1
+  mpn: GRM033R61C104KE84J
+  description: Cap Ceramic 0.1uF 16V X5R 10% Pad SMD 0201 85C T/R
+  voltage: 16V
+  dielectric: X5R
+- ref: C22
+  value: 10uF
+  footprint: FP-GRM18-0_15-IPC_A
+  mpn: GRM188R61A106KE69D
+  description: "Multilayer Ceramic Capacitor, 10 uF, 10 V, \xB1 10%, X5R, 0603 [1608 Metric]"
+  voltage: 10V
+  dielectric: X5R
+- ref: C23
+  value: 10uF 10V-X5R
+  footprint: FP-GRM18-0_15-IPC_A
+  mpn: GRM188R61A106KE69D
+  description: "Multilayer Ceramic Capacitor, 10 uF, 10 V, \xB1 10%, X5R, 0603 [1608 Metric]"
+  voltage: 10V
+  dielectric: X5R
+- ref: C24
+  value: 1uF
+  footprint: C0402B105K016T-Footprint-1
+  mpn: C0402B105K016T
+  description: Cap Cer 1UF 16V X5R 0402
+  voltage: 16V
+  dielectric: X5R
+- ref: C25
+  value: 1uF
+  footprint: C0402B105K016T-Footprint-1
+  mpn: C0402B105K016T
+  description: Cap Cer 1UF 16V X5R 0402
+  voltage: 16V
+  dielectric: X5R
+- ref: C26
+  value: 4.7uF
+  footprint: FP-CL10-IPC_B
+  mpn: CL10A475KP8NNNC
+  description: "Multilayer Ceramic Capacitor, 4.7 uF, 10 V, \xB1 10%, X5R, 0603 [1608 Metric]"
+  voltage: 10V
+  dielectric: X5R
+- ref: C27
+  value: 4.7uF
+  footprint: FP-CL10-IPC_B
+  mpn: CL10A475KP8NNNC
+  description: "Multilayer Ceramic Capacitor, 4.7 uF, 10 V, \xB1 10%, X5R, 0603 [1608 Metric]"
+  voltage: 10V
+  dielectric: X5R
+- ref: C28
+  value: 100nF
+  footprint: GRM033R61C104KE84J-Footprint-1
+  mpn: GRM033R61C104KE84J
+  description: Cap Ceramic 0.1uF 16V X5R 10% Pad SMD 0201 85C T/R
+  voltage: 16V
+  dielectric: X5R
+- ref: C29
+  value: 1uF
+  footprint: C0402B105K016T-Footprint-1
+  mpn: C0402B105K016T
+  description: Cap Cer 1UF 16V X5R 0402
+  voltage: 16V
+  dielectric: X5R
+- ref: C3
+  value: 100nF
+  footprint: GRM033R61C104KE84J-Footprint-1
+  mpn: GRM033R61C104KE84J
+  description: Cap Ceramic 0.1uF 16V X5R 10% Pad SMD 0201 85C T/R
+  voltage: 16V
+  dielectric: X5R
+- ref: C30
+  value: 100nF
+  footprint: GRM033R61C104KE84J-Footprint-1
+  mpn: GRM033R61C104KE84J
+  description: Cap Ceramic 0.1uF 16V X5R 10% Pad SMD 0201 85C T/R
+  voltage: 16V
+  dielectric: X5R
+- ref: C31
+  value: 1uF
+  footprint: C0402B105K016T-Footprint-1
+  mpn: C0402B105K016T
+  description: Cap Cer 1UF 16V X5R 0402
+  voltage: 16V
+  dielectric: X5R
+- ref: C32
+  value: 10nF
+  footprint: CS1206KKX7RCBB103-Footprint-1
+  mpn: CS1206KKX7RCBB103
+  description: "Multilayer Ceramic Capacitor, 0.01 uF, 1000 V, \xB1 10%, X7R, 1206 [3216 Metric]"
+- ref: C33
+  value: 100nF
+  footprint: FP-CC0402-MFG
+  mpn: CC0402KRX7R7BB104
+  description: "Multilayer Ceramic Capacitor, 0.1 uF, 25 V, \xB1 10%, X7R, 0402 [1005 Metric]"
+- ref: C4
+  value: 100nF
+  footprint: GRM033R61C104KE84J-Footprint-1
+  mpn: GRM033R61C104KE84J
+  description: Cap Ceramic 0.1uF 16V X5R 10% Pad SMD 0201 85C T/R
+  voltage: 16V
+  dielectric: X5R
+- ref: C5
+  value: 100nF
+  footprint: GRM033R61C104KE84J-Footprint-1
+  mpn: GRM033R61C104KE84J
+  description: Cap Ceramic 0.1uF 16V X5R 10% Pad SMD 0201 85C T/R
+  voltage: 16V
+  dielectric: X5R
+- ref: C6
+  value: 1uF
+  footprint: C0402B105K016T-Footprint-1
+  mpn: C0402B105K016T
+  description: Cap Cer 1UF 16V X5R 0402
+  voltage: 16V
+  dielectric: X5R
+- ref: C7
+  value: 10nF
+  footprint: FP-GRM033-0_03-MFG
+  mpn: GRM033R61C103KA12D
+  description: "Multilayer Ceramic Capacitor, 0.01 uF, 16 V, \xB1 10%, X5R, 0201 [0603 Metric]"
+  voltage: 16V
+  dielectric: X5R
+- ref: C8
+  value: 100nF
+  footprint: GRM033R61C104KE84J-Footprint-1
+  mpn: GRM033R61C104KE84J
+  description: Cap Ceramic 0.1uF 16V X5R 10% Pad SMD 0201 85C T/R
+  voltage: 16V
+  dielectric: X5R
+- ref: C9
+  value: 100nF
+  footprint: GRM033R61C104KE84J-Footprint-1
+  mpn: GRM033R61C104KE84J
+  description: Cap Ceramic 0.1uF 16V X5R 10% Pad SMD 0201 85C T/R GRM033R61C104KE84J
+  voltage: 16V
+  dielectric: X5R
+- ref: CST12
+  value: 12 pin castellated hole 1.6mm/ 1mm
+  footprint: 12 pin castellated hole 1.6mm_ 1mm-Footprint-1
+  description: 12 pin castellated hole 1.6mm/ 1mm
+  pin_count: 12
+- ref: CST16
+  value: 16 pin castellations 1.6mm/ 1mm
+  footprint: castellations 1mm_ 0.7mm-Footprint-1
+  description: 16 pin castellations 1.6mm/ 1mm
+  pin_count: 16
+- ref: J1
+  value: 12402012E212A
+  footprint: AMPHENOL_12402012E212A
+  mpn: 12402012E212A
+  manufacturer: Amphenol ICC (Commercial Products)
+  description: USB2.0, Type C, Top mount, CH 1.68mm, Dual Row SMT
+  pin_count: 16
+  nc_pins: {SBU1: A8, SBU2: B8}
+- ref: J4
+  value: JST SH 4-pin
+  footprint: FP-BM04B-SRSS-TBT_LF_SN-MFG
+  mpn: BM04B-SRSS-TBT(LF)(SN)
+  description: 1.0mm Pitch, Ultra-Compact, Low Profile Design, Interchangeable Shrouded Header
+  pin_count: 6
+- ref: J5
+  value: FTSH-107-01-L-DV-K
+  footprint: FP-FTSH-107-01-L-DV-K-MFG
+  mpn: FTSH-107-01-L-DV-K
+  description: Conn Unshrouded Header HDR 14 POS 1.27mm Solder ST Top Entry SMD Tube
+  pin_count: 14
+  nc_pins: {'1': '1', '2': '2', '8': '8', '9': '9', '10': '10'}
+- ref: J6
+  value: 1769 - JST-PH 2-PIN SMT
+  footprint: 1769 - JST-PH 2-PIN SMT-Footprint-1
+  description: 1769 - JST-PH 2-PIN SMT
+  pin_count: 4
+- ref: L1
+  value: 1uH
+  footprint: MCKK1608T1R0MN-Footprint-1
+  mpn: MCKK1608T1R0MN
+  description: Ind Chip Power Chip Molded Multi-Layer 1uH 20% 1MHz Metal 1.3A 0603 Emboss T/R
+- ref: L2
+  value: 1.5uH
+  footprint: FP-XFL4020-MFG
+  mpn: XFL4020-152MEC
+- ref: LD1
+  value: SML-P12U2TT86R
+  footprint: SML-P12U2TT86R-Footprint-1
+  mpn: SML-P12U2TT86R
+- ref: LD2
+  value: SML-P12WTT86R
+  footprint: SML-P12WTT86R-Footprint-1
+  mpn: SML-P12WTT86R
+- ref: R1
+  value: 10kohm
+  footprint: RESC0603X26X15NL03T05
+  mpn: MC0201L6F1002SE
+  description: 'RESISTOR, THICK FILM, 10KOHM, 50MW, 1%; Resistance: 10kohm; Power Rating: 50mW'
+- ref: R10
+  value: 10kohm
+  footprint: RESC0603X26X15NL03T05
+  mpn: MC0201L6F1002SE
+  description: 'RESISTOR, THICK FILM, 10KOHM, 50MW, 1%; Resistance: 10kohm; Power Rating: 50mW'
+  pulldown: /CPU/SWCLK
+- ref: R11
+  value: 1kohm
+  footprint: RESC1005X40X25ML05T05
+  power: 63mW
+  mpn: RC0402FR-071KL
+  tolerance: 1%
+  description: Chip Resistor, 1 KOhm, +/- 1%, 63 mW, -55 to 155 degC, 0402 (1005 Metric)
+- ref: R12
+  value: 1Mohm
+  footprint: RESC0201(0603)_M
+  mpn: RC0201FR-071ML
+  description: "SMD Chip Resistor, 1 MOhm, \xB1 1%, 50 mW, 0201 [0603 Metric], Thick Film, General"
+- ref: R13
+  value: 100kohm
+  footprint: RESC0201(0603)_M
+  description: "SMD Chip Resistor, 100 kOhm, \xB1 1%, 50 mW, 0201 [0603 Metric], Thick Film"
+- ref: R14
+  value: 10kohm
+  footprint: RESC0603X26X15NL03T05
+  mpn: MC0201L6F1002SE
+  description: 'RESISTOR, THICK FILM, 10KOHM, 50MW, 1%; Resistance: 10kohm; Power Rating: 50mW'
+- ref: R15
+  value: 1Mohm
+  footprint: RESC0201(0603)_M
+  mpn: RC0201FR-071ML
+  description: "SMD Chip Resistor, 1 MOhm, \xB1 1%, 50 mW, 0201 [0603 Metric], Thick Film, General"
+- ref: R16
+  value: 180kohm
+  footprint: MR02X1803FAL-Footprint-1
+  mpn: MR02X1803FAL
+  description: "CHIP RES. 180K 0201 1/20W 1% 100PPM/\xB0C"
+  pulldown: U2.FB
+- ref: R17
+  value: 1kohm
+  footprint: RESC0603X28X15ML05T05
+  mpn: CRCW02011K00FNED
+  description: "SMD Chip Resistor, 1 kOhm, \xB1 1%, 50 mW, 0201 [0603 Metric], Thick Film, General"
+- ref: R18
+  value: 2.8kohm
+  footprint: RESC0603X28X15ML05T05
+  mpn: CRCW02012K80FKED
+  description: "Res Thick Film 0201 2.8K Ohm 1% 1/20W \xB1100ppm/\xB0C Molded SMD SMD Paper T/R"
+  pulldown: U5.PROG
+- ref: R19
+  value: 8.2Mohm
+  footprint: CRCW02018M20FNED-Footprint-1
+  mpn: CRCW02018M20FNED
+  description: 0201 (0603METRIC) Fixed Resistor Crcw 0.024LX0.012W 0.60MMX0.30MM 0.05W 1/20W
+- ref: R2
+  value: 10kohm
+  footprint: RESC0603X26X15NL03T05
+  mpn: MC0201L6F1002SE
+  description: 'RESISTOR, THICK FILM, 10KOHM, 50MW, 1%; Resistance: 10kohm; Power Rating: 50mW'
+- ref: R20
+  value: 5.1kohm
+  footprint: RESC1005X40X25NL05T10
+  mpn: RC0402JR-075K1L
+  description: "SMD Chip Resistor, 5.1 kOhm, \xB1 5%, 63 mW, 0402 [1005 Metric], Thick Film"
+  pulldown: J1.CC1_A
+- ref: R21
+  value: 5.1kohm
+  footprint: RESC1005X40X25NL05T10
+  mpn: RC0402JR-075K1L
+  description: "SMD Chip Resistor, 5.1 kOhm, \xB1 5%, 63 mW, 0402 [1005 Metric], Thick Film"
+  pulldown: /Feather Connector/USB_CC2
+- ref: R22
+  value: 1Mohm
+  footprint: RC1206FR-071ML-Footprint-1
+  mpn: RC1206FR-071ML
+  description: "SMD Chip Resistor, 1 MOhm, \xB1 1%, 250 mW, 1206 [3216 Metric], Thick Film"
+- ref: R23
+  value: solder jumper
+  footprint: RESC0603(1608)_L
+  description: Jumper 0603
+- ref: R3
+  value: 10Mohm
+  footprint: RESC0603X26X15NL03T05
+  mpn: RK73H1HTTC1005F
+  description: "Res Thick Film 0201 10M Ohm 1% 0.05W(1/20W) \xB1200ppm/\xB0C Pad SMD Automotive T/R"
+- ref: R4
+  value: 4.3Mohm
+  footprint: RESC0603X26X15NL03T05
+  mpn: RK73H1HTTC4304F
+  description: "Res Thick Film 0201 4.3M Ohm 1% 0.05W(1/20W) \xB1200ppm/C Pad SMD Automotive T/R"
+- ref: R5
+  value: 10kohm
+  footprint: RESC0603X26X15NL03T05
+  mpn: MC0201L6F1002SE
+  description: 'RESISTOR, THICK FILM, 10KOHM, 50MW, 1%; Resistance: 10kohm; Power Rating: 50mW'
+  pulldown: BOOT0
+- ref: R6
+  value: 10kohm
+  footprint: RESC0603X26X15NL03T05
+  mpn: MC0201L6F1002SE
+  description: 'RESISTOR, THICK FILM, 10KOHM, 50MW, 1%; Resistance: 10kohm; Power Rating: 50mW'
+- ref: R7
+  value: 1kohm
+  footprint: RESC0603X28X15ML05T05
+  mpn: CRCW02011K00FNED
+  description: "SMD Chip Resistor, 1 kOhm, \xB1 1%, 50 mW, 0201 [0603 Metric], Thick Film, General"
+- ref: R8
+  value: 10kohm
+  footprint: RESC0603X26X15NL03T05
+  mpn: MC0201L6F1002SE
+  description: 'RESISTOR, THICK FILM, 10KOHM, 50MW, 1%; Resistance: 10kohm; Power Rating: 50mW'
+- ref: R9
+  value: 10kohm
+  footprint: RESC0603X26X15NL03T05
+  mpn: MC0201L6F1002SE
+  description: 'RESISTOR, THICK FILM, 10KOHM, 50MW, 1%; Resistance: 10kohm; Power Rating: 50mW'
+- ref: SW1
+  value: PB-SKRPADE010
+  footprint: CAPC1005X06N
+  mpn: SKRPADE010
+  description: Push button switch Tactile N.O. SPST (BLACK)
+  pin_count: 4
+- ref: SW2
+  value: PB-SKRPABE010
+  footprint: CAPC1005X06N
+  mpn: SKRPABE010
+  description: Push button switch tactile N.O. SPST (WHITE)
+  pin_count: 4
+- ref: SW3
+  value: PB-SKRPADE010
+  footprint: CAPC1005X06N
+  mpn: SKRPADE010
+  description: Push button switch Tactile N.O. SPST (BLACK)
+  pin_count: 4
+- ref: TVS1
+  value: ESD5Z3.3T1G
+  footprint: ONSC-SOD-523-2-502-01_V
+  mpn: ESD5Z3.3T1G
+  description: TVS DIODE 3.3V 14.1V SOD523
+- ref: TVS2
+  value: ESD5Z3.3T1G
+  footprint: ONSC-SOD-523-2-502-01_V
+  mpn: ESD5Z3.3T1G
+  description: TVS DIODE 3.3V 14.1V SOD523
+- ref: TVS3
+  value: ESD5Z3.3T1G
+  footprint: ONSC-SOD-523-2-502-01_V
+  mpn: ESD5Z3.3T1G
+  description: TVS DIODE 3.3V 14.1V SOD523
+- ref: TVS4
+  value: SM6T6V8A
+  footprint: SM6T6V8A-Footprint-1
+  mpn: SM6T6V8A
+  description: TVS DIODE 5.8VWM 13.4VC SMB
+- ref: U1
+  value: STM32L433
+  footprint: FP-LQFP48-5B-IPC_A
+  mpn: STM32L433CCT6
+  description: Ultra-low-power with FPU ARM Cortex-M4 MCU 80 MHz with 256 Kbytes Flash, USB
+  pin_count: 48
+  nc_pins: {PB2: '20', PB12: '25'}
+- ref: U2
+  value: TPS63020DSJT
+  footprint: FP-DSJ0014A-MFG
+  mpn: TPS63020DSJT
+  description: High Efficiency Single Inductor Buck-Boost Converter with 4A Switch 14-VSON -40
+- ref: U3
+  value: ISL9122AIINZ-T
+  footprint: ISL9122AIINZ-T-Footprint-1
+  mpn: ISL9122AIINZ-T
+  description: Isl9122A 3.3V Ultra Low Iq Buck-Boost Regulator W/ Bypass, / Tape & Reel Rohs
+  pin_count: 8
+- ref: U4
+  value: LM66200DRLR
+  footprint: LM66200DRLR-Footprint-2
+  mpn: LM66200DRLR
+  description: "1.6-V to 5.5-V, 40-m\u2126, 2.5-A, low-IQ, dual ideal diode 8-SOT-5X3 -40 to 125"
+  pin_count: 8
+- ref: U5
+  value: MCP73831-2
+  footprint: FP-C04-123-IPC_A
+  mpn: MCP73831-2ACI/MC
+  description: Dfn Tiny Integrated Li-Ion/li-Poly Charge Mgnt Controller, 4.2V Vreg Out Rohs
+  pin_count: 9
+  nc_pins: {NC: '7'}
+- ref: U6
+  value: AP2139AK-3.3TRG1
+  footprint: AP2139AK-3.3TRG1-Footprint-1
+  description: 250mA 3.3V Ultra Low IQ LDO Reg. SOT23-5
+  pin_count: 5
+  nc_pins: {NC: '4'}
+- ref: Y1
+  value: ABS06-107-32.768KHZ-T
+  footprint: FP-ABS06-MFG
+  mpn: ABS06-107-32.768KHZ-T
+nets:
+- name: +3V3_OUT
+  pins:
+  - C19.1
+  - C20.1
+  - CST16.2@2
+  - J4.2
+  - R11.2
+  - R12.2
+  - U2.VOUT_1
+  - U2.VOUT_2
+- name: +3V3_USB
+  pins: [C28.1, C31.1, C9.1, U1.PB3, U1.VDDUSB, U6.VOUT]
+- name: +VBAT
+  pins:
+  - C25.1
+  - C26.1
+  - CST12.1@1
+  - J6.1
+  - U4.VIN2
+  - U5.VBAT@3
+  - U5.VBAT@4
+- name: +VIO
+  pins:
+  - C1.2
+  - C2.1
+  - C23.1
+  - C3.1
+  - C4.1
+  - C5.1
+  - C6.1
+  - C7.1
+  - J5.3
+  - R1.2
+  - R2.2
+  - R23.1
+  - R6.2
+  - R8.2
+  - R9.2
+  - SW1.3
+  - SW1.4
+  - U1.VBAT
+  - U1.VDD@24
+  - U1.VDD@48
+  - U3.VOUT
+- name: +VMAIN
+  pins:
+  - C17.1
+  - C18.1
+  - C22.1
+  - R13.2
+  - R3.2
+  - TVS4.K
+  - U2.VIN_1
+  - U2.VIN_2
+  - U3.VIN
+  - U4.VOUT@2
+  - U4.VOUT@7
+- name: +VUSB
+  pins:
+  - C24.1
+  - C27.1
+  - C29.1
+  - C30.1
+  - CST12.3@3
+  - J1.VBUS@A4_B9
+  - J1.VBUS@B4_A9
+  - LD2.A
+  - R14.2
+  - R19.1
+  - U4.VIN1
+  - U5.VDD@1
+  - U5.VDD@2
+  - U6.VIN
+- name: /CPU/LED_BUILTIN
+  pins: [R7.2, U1.PA8]
+- name: /CPU/LPUART1_RX
+  pins: [J5.13, U1.PB10]
+- name: /CPU/LPUART1_TX
+  pins: [J5.14, U1.PB11]
+- name: /CPU/STAT
+  pins: [C11.1, R3.1, R4.2, U1.PA4]
+- name: /CPU/SWCLK
+  pins: [J5.6, R10.2, U1.PA14]
+- name: /CPU/SWDIO
+  pins: [J5.4, R6.1, U1.PA13]
+- name: /Feather Connector/SHELL_GND
+  pins: [C32.1, J1.SHIELD@SH1, J1.SHIELD@SH2, J1.SHIELD@SH3, J1.SHIELD@SH4, R22.1]
+- name: /Feather Connector/USB_CC2
+  pins: [J1.CC1_B, R21.2]
+- name: A0
+  pins: [CST16.5@5, U1.PA0]
+- name: A1
+  pins: [CST16.6@6, U1.PA1]
+- name: A2
+  pins: [CST16.7@7, U1.PA2]
+- name: A3
+  pins: [CST16.8@8, U1.PA3]
+- name: A4
+  pins: [CST16.9@9, U1.PB1]
+- name: A5
+  pins: [CST16.10@10, U1.PA7]
+- name: AREF
+  pins: [C10.1, C33.1, C8.1, CST16.3@3, R23.2, U1.VDDA/VREF+]
+- name: BOOT0
+  pins:
+  - C14.1
+  - CST16.16@16
+  - R5.2
+  - SW1.1
+  - SW1.2
+  - TVS1.K
+  - U1.PH3-BOOT0
+- name: D10
+  pins: [CST12.7@7, U1.PB13]
+- name: D11
+  pins: [CST12.6@6, U1.PB0]
+- name: D12
+  pins: [CST12.5@5, U1.PB15]
+- name: D13
+  pins: [CST12.4@4, U1.PB4]
+- name: D5
+  pins: [CST12.10@10, U1.PB8]
+- name: D6
+  pins: [CST12.9@9, U1.PB9]
+- name: D9
+  pins: [CST12.8@8, U1.PB14]
+- name: DISCHARGE_3V3
+  pins: [R11.1, U1.PH1-OSC_OUT]
+- name: EN
+  pins: [CST12.2@2, R13.1, U3.EN]
+- name: ENABLE_3V3
+  pins: [R15.2, U1.PH0-OSC_IN, U2.EN]
+- name: GND
+  pins:
+  - C1.1
+  - C10.2
+  - C11.2
+  - C12.2
+  - C13.2
+  - C14.2
+  - C15.2
+  - C16.2
+  - C17.2
+  - C18.2
+  - C19.2
+  - C2.2
+  - C20.2
+  - C21.2
+  - C22.2
+  - C23.2
+  - C24.2
+  - C25.2
+  - C26.2
+  - C27.2
+  - C28.2
+  - C29.2
+  - C3.2
+  - C30.2
+  - C31.2
+  - C32.2
+  - C33.2
+  - C4.2
+  - C5.2
+  - C6.2
+  - C7.2
+  - C8.2
+  - C9.2
+  - CST16.4@4
+  - J1.GND@A1_B12
+  - J1.GND@B1_A12
+  - J4.1
+  - J4.MNT_1
+  - J4.MNT_2
+  - J5.11
+  - J5.5
+  - J5.7
+  - J6.2
+  - J6.MP1
+  - J6.MP2
+  - LD1.K
+  - R10.1
+  - R15.1
+  - R16.1
+  - R18.1
+  - R20.1
+  - R21.1
+  - R22.2
+  - R4.1
+  - R5.1
+  - SW2.1
+  - SW2.2
+  - SW3.1
+  - SW3.2
+  - TVS1.A
+  - TVS2.A
+  - TVS3.A
+  - TVS4.A
+  - U1.VSS@23
+  - U1.VSS@35
+  - U1.VSS@47
+  - U1.VSSA/VREF-
+  - U2.
+  - U2.EP
+  - U2.GND
+  - U2.PG
+  - U2.PS/SYNC
+  - U3.GND
+  - U3.SCL
+  - U3.SDA
+  - U4.GND@1
+  - U4.GND@5
+  - U4.nON
+  - U5.EP
+  - U5.VSS
+  - U6.GND
+- name: MISO
+  pins: [CST16.13@13, U1.PA6]
+- name: MOSI
+  pins: [CST16.12@12, U1.PB5]
+- name: NCHG_DETECT
+  pins: [R17.1, U1.PA15, U5.STAT]
+- name: NRST
+  pins:
+  - C15.1
+  - CST16.1@1
+  - J5.12
+  - R9.1
+  - SW2.3
+  - SW2.4
+  - TVS2.K
+  - U1.nRST
+- name: Net-(J1-CC1_A)
+  pins: [J1.CC1_A, R20.2]
+- name: Net-(LD1-A)
+  pins: [LD1.A, R7.1]
+- name: Net-(LD2-K)
+  pins: [LD2.K, R17.2]
+- name: Net-(U1-PC14-OSC32_IN)
+  pins: [C13.1, U1.PC14-OSC32_IN, Y1.2]
+- name: Net-(U1-PC15-OSC32_OUT)
+  pins: [C12.1, U1.PC15-OSC32_OUT, Y1.1]
+- name: Net-(U2-FB)
+  pins: [R12.1, R16.2, U2.FB]
+- name: Net-(U2-L1_1)
+  pins: [L2.2, U2.L1_1, U2.L1_2]
+- name: Net-(U2-L2_1)
+  pins: [L2.1, U2.L2_1, U2.L2_2]
+- name: Net-(U2-VINA)
+  pins: [C21.1, U2.VINA]
+- name: Net-(U3-LX1)
+  pins: [L1.2, U3.LX1]
+- name: Net-(U3-LX2)
+  pins: [L1.1, U3.LX2]
+- name: Net-(U4-ST)
+  pins: [R14.1, U4.ST]
+- name: Net-(U5-PROG)
+  pins: [R18.2, U5.PROG]
+- name: Net-(U6-CE)
+  pins: [R19.2, U6.CE]
+- name: RX
+  pins: [CST16.14@14, U1.PA10]
+- name: SCK
+  pins: [CST16.11@11, U1.PA5]
+- name: SCL
+  pins: [CST12.11@11, J4.4, R1.1, U1.PB6]
+- name: SDA
+  pins: [CST12.12@12, J4.3, R2.1, U1.PB7]
+- name: TX
+  pins: [CST16.15@15, U1.PA9]
+- name: USB_DM
+  pins: [J1.D-_A, J1.D-_B, U1.PA11]
+- name: USB_DP
+  pins: [J1.D+_A, J1.D+_B, U1.PA12]
+- name: USER_BTN
+  pins: [C16.1, R8.1, SW3.3, SW3.4, TVS3.K, U1.PC13]
+positions:
+- ref: C1
+  x: 162.13
+  y: 104.59
+  rot: 180.0
+- ref: C10
+  x: 134.56
+  y: 112.47
+- ref: C11
+  x: 158.59
+  y: 108.49
+- ref: C12
+  x: 155.11
+  y: 111.19
+  rot: -90.0
+- ref: C13
+  x: 152.06
+  y: 111.23
+  rot: -90.0
+- ref: C14
+  x: 166.93
+  y: 112.54
+  rot: 180.0
+- ref: C15
+  x: 166.93
+  y: 97.39
+- ref: C16
+  x: 125.56
+  y: 115.19
+  rot: 180.0
+- ref: C17
+  x: 140.78
+  y: 105.12
+  rot: 90.0
+- ref: C18
+  x: 142.21
+  y: 105.12
+  rot: 90.0
+- ref: C19
+  x: 147.71
+  y: 106.59
+  rot: -90.0
+- ref: C2
+  x: 150.25
+  y: 109.49
+- ref: C20
+  x: 144.52
+  y: 108.61
+- ref: C21
+  x: 146.35
+  y: 107.59
+- ref: C22
+  x: 136.01
+  y: 110.67
+  rot: -90.0
+- ref: C23
+  x: 139.71
+  y: 110.67
+  rot: -90.0
+- ref: C24
+  x: 134.78
+  y: 105.52
+  rot: 180.0
+- ref: C25
+  x: 139.21
+  y: 105.27
+- ref: C26
+  x: 137.58
+  y: 103.59
+  rot: 180.0
+- ref: C27
+  x: 137.58
+  y: 102.49
+  rot: 180.0
+- ref: C28
+  x: 135.06
+  y: 107.17
+  rot: 180.0
+- ref: C29
+  x: 132.63
+  y: 111.09
+- ref: C3
+  x: 150.25
+  y: 108.99
+- ref: C30
+  x: 132.62
+  y: 112.54
+- ref: C31
+  x: 134.78
+  y: 106.14
+  rot: 180.0
+- ref: C32
+  x: 126.71
+  y: 98.64
+- ref: C33
+  x: 134.59
+  y: 111.27
+- ref: C4
+  x: 158.31
+  y: 100.82
+  rot: 180.0
+- ref: C5
+  x: 150.24
+  y: 108.54
+- ref: C6
+  x: 150.18
+  y: 110.04
+- ref: C7
+  x: 158.3
+  y: 101.29
+  rot: 180.0
+- ref: C8
+  x: 134.28
+  y: 111.94
+- ref: C9
+  x: 151.21
+  y: 101.29
+  rot: 180.0
+- ref: CST12
+  x: 139.67
+  y: 95.11
+  rot: 90.0
+- ref: CST16
+  x: 129.27
+  y: 116.31
+  rot: 90.0
+- ref: J1
+  x: 124.98
+  y: 105.02
+  rot: -90.0
+- ref: J4
+  x: 160.68
+  y: 98.79
+- ref: J5
+  x: 168.09
+  y: 104.94
+  rot: 90.0
+- ref: J6
+  x: 134.23
+  y: 97.21
+  rot: 180.0
+- ref: L1
+  x: 137.73
+  y: 107.64
+  rot: 180.0
+- ref: L2
+  x: 144.88
+  y: 101.02
+  rot: 180.0
+- ref: LD1
+  x: 132.69
+  y: 105.02
+- ref: LD2
+  x: 142.53
+  y: 98.09
+- ref: R1
+  x: 162.13
+  y: 102.67
+  rot: 180.0
+- ref: R10
+  x: 163.78
+  y: 106.24
+- ref: R11
+  x: 162.13
+  y: 103.49
+- ref: R12
+  x: 147.81
+  y: 103.74
+- ref: R13
+  x: 138.18
+  y: 112.44
+  rot: 180.0
+- ref: R14
+  x: 139.03
+  y: 104.57
+- ref: R15
+  x: 150.86
+  y: 100.57
+  rot: 180.0
+- ref: R16
+  x: 147.81
+  y: 103.02
+  rot: 180.0
+- ref: R17
+  x: 139.68
+  y: 97.37
+- ref: R18
+  x: 139.63
+  y: 98.27
+  rot: 180.0
+- ref: R19
+  x: 132.65
+  y: 111.8
+- ref: R2
+  x: 162.13
+  y: 101.99
+  rot: 180.0
+- ref: R20
+  x: 132.43
+  y: 103.74
+  rot: 180.0
+- ref: R21
+  x: 132.46
+  y: 106.27
+  rot: 180.0
+- ref: R22
+  x: 126.33
+  y: 96.47
+- ref: R23
+  x: 130.66
+  y: 110.57
+  rot: 180.0
+- ref: R3
+  x: 158.88
+  y: 109.89
+- ref: R4
+  x: 158.76
+  y: 108.99
+  rot: 180.0
+- ref: R5
+  x: 167.23
+  y: 110.87
+  rot: 180.0
+- ref: R6
+  x: 163.41
+  y: 107.49
+  rot: 180.0
+- ref: R7
+  x: 150.18
+  y: 97.67
+- ref: R8
+  x: 126.91
+  y: 115.19
+- ref: R9
+  x: 171.03
+  y: 99.64
+  rot: 180.0
+- ref: SW1
+  x: 170.73
+  y: 113.0
+  rot: -45.0
+- ref: SW2
+  x: 170.47
+  y: 97.0
+  rot: 45.0
+- ref: SW3
+  x: 126.08
+  y: 112.24
+  rot: 180.0
+- ref: TVS1
+  x: 167.06
+  y: 110.19
+- ref: TVS2
+  x: 170.76
+  y: 100.42
+  rot: 180.0
+- ref: TVS3
+  x: 125.96
+  y: 114.17
+  rot: 180.0
+- ref: TVS4
+  x: 144.84
+  y: 111.24
+- ref: U1
+  x: 154.68
+  y: 105.02
+  rot: 90.0
+- ref: U2
+  x: 144.91
+  y: 105.17
+  rot: 180.0
+- ref: U3
+  x: 137.96
+  y: 110.64
+- ref: U4
+  x: 137.0
+  y: 105.32
+- ref: U5
+  x: 139.88
+  y: 100.51
+  rot: 90.0
+- ref: U6
+  x: 133.13
+  y: 108.74
+  rot: 90.0
+- ref: Y1
+  x: 153.56
+  y: 111.22
+  rot: 180.0
+copper_pours:
+- net: +3V3_OUT
+  layers: [F.Cu]
+- net: GND
+  layers: [B.Cu]

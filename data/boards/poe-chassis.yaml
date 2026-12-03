@@ -1,0 +1,887 @@
+name: PoE Chassis
+slug: poe-chassis
+source: crawford/PoE
+format: kicad6
+description: '802.3at PoE powered device: PD and flyback controller (TPS23754) behind two input bridge rectifiers'
+tags: [ethernet, isolation, power-supply]
+key_ics: [TPS23754, L78L33, KSZ8081RND, EFM32GG11B820]
+outline:
+  width_mm: 60.32
+  height_mm: 52.7
+design_rules:
+  layers: 2
+  min_trace: 0.102mm
+  min_clearance: 0.152mm
+  min_drill: 0.3mm
+  min_via: 0.152mm
+components:
+- ref: C1
+  value: 100nF
+  footprint: '0402'
+  voltage: 100V
+- ref: C10
+  value: 1.2nF
+  footprint: '0402'
+- ref: C11
+  value: 1uF
+  footprint: '0402'
+- ref: C12
+  value: 22uF
+  footprint: C_Elec_5x5.4
+  voltage: 25V
+- ref: C13
+  value: 1nF
+  footprint: '0402'
+  voltage: 100V
+- ref: C14
+  value: 100nF
+  footprint: '0402'
+  voltage: 100V
+- ref: C15
+  value: 2.2uF
+  footprint: '0402'
+  voltage: 2kV
+- ref: C16
+  value: 1uF
+  footprint: '0402'
+- ref: C17
+  value: 470nF
+  footprint: '0402'
+- ref: C18
+  value: 10nF
+  footprint: '0402'
+  voltage: 100V
+- ref: C19
+  value: 10nF
+  footprint: '0402'
+  voltage: 100V
+- ref: C2
+  value: 47uF
+  footprint: C_Elec_8x10.2
+  voltage: 63V
+- ref: C20
+  value: 10nF
+  footprint: '0402'
+  voltage: 100V
+- ref: C21
+  value: 10nF
+  footprint: '0402'
+  voltage: 100V
+- ref: C22
+  value: 470nF
+  footprint: '0402'
+- ref: C23
+  value: 330pF
+  footprint: '0402'
+- ref: C24
+  value: 3.3nF
+  footprint: '0402'
+- ref: C25
+  value: 1nF
+  footprint: '0402'
+  voltage: 100V
+- ref: C26
+  value: 2.2uF
+  footprint: '0402'
+- ref: C27
+  value: 100nF
+  footprint: '0402'
+- ref: C28
+  value: 22uF
+  footprint: 0805
+  decouples: U4
+- ref: C29
+  value: 100nF
+  footprint: '0402'
+  decouples: U4
+- ref: C3
+  value: 1uF
+  footprint: 0805
+  voltage: 100V
+- ref: C30
+  value: 22uF
+  footprint: 0805
+- ref: C31
+  value: 100nF
+  footprint: '0402'
+- ref: C32
+  value: 100nF
+  footprint: '0402'
+- ref: C33
+  value: 100nF
+  footprint: '0402'
+- ref: C34
+  value: 330nF
+  footprint: '0402'
+  decouples: U5
+- ref: C35
+  value: 100nF
+  footprint: '0402'
+  decouples: U5
+- ref: C4
+  value: 1uF
+  footprint: 0805
+  voltage: 100V
+- ref: C5
+  value: 100nF
+  footprint: '0402'
+  voltage: 100V
+- ref: C6
+  value: 141uF
+  footprint: C_Elec_6.3x7.7
+- ref: C7
+  value: 330uF
+  footprint: C_Elec_8x10.2
+- ref: C8
+  value: 330uF
+  footprint: C_Elec_8x10.2
+  decouples: U5
+- ref: C9
+  value: 1uF
+  footprint: '0402'
+  decouples: U5
+- ref: D1
+  value: diode
+  footprint: SMB
+  voltage: 200V
+- ref: D2
+  value: diode
+  footprint: SOD-323
+- ref: D3
+  value: zener
+  footprint: '0402'
+  voltage: 58V
+- ref: D4
+  value: bridge rectifier
+  footprint: Diode_Bridge_Diotec_ABS
+  pin_count: 4
+- ref: D5
+  value: bridge rectifier
+  footprint: Diode_Bridge_Diotec_ABS
+  pin_count: 4
+- ref: D6
+  value: TL431DBZ
+  footprint: SOT-23
+  pin_count: 3
+- ref: FB1
+  value: ferrite bead
+  footprint: '1206'
+- ref: FB2
+  value: ferrite bead
+  footprint: '1206'
+- ref: J1
+  value: RJ45_LED_Shielded
+  footprint: RJHSE-538X
+  pin_count: 13
+- ref: L1
+  value: 3.3uH
+  footprint: L_Abracon_ASPI-0630LR
+- ref: L2
+  value: 330nH
+  footprint: L_Abracon_ASPI-0630LR
+- ref: L3
+  value: ferrite bead
+  footprint: '0402'
+- ref: Q1
+  value: SiR422DP
+  footprint: PowerPAK_SO-8_Single
+  pin_count: 5
+- ref: Q2
+  value: Si7898DP
+  footprint: PowerPAK_SO-8_Single
+  pin_count: 5
+- ref: Q3
+  value: MMDT3906
+  footprint: SOT-363_SC-70-6
+  pin_count: 3
+- ref: R1
+  value: 1.2kohm
+  footprint: '0402'
+- ref: R10
+  value: 10ohm
+  footprint: '0402'
+- ref: R11
+  value: 63.4ohm
+  footprint: '0402'
+- ref: R12
+  value: 180mohm
+  footprint: 0805
+- ref: R13
+  value: 2kohm
+  footprint: '0402'
+- ref: R14
+  value: 10kohm
+  footprint: '0402'
+  pulldown: Q3.B1
+- ref: R15
+  value: 75ohm
+  footprint: '0402'
+- ref: R16
+  value: 75ohm
+  footprint: '0402'
+- ref: R17
+  value: 75ohm
+  footprint: '0402'
+- ref: R18
+  value: 75ohm
+  footprint: '0402'
+- ref: R19
+  value: 1kohm
+  footprint: '0402'
+- ref: R2
+  value: 39kohm
+  footprint: 0805
+- ref: R20
+  value: 115kohm
+  footprint: '0402'
+  pullup: D6.REF
+- ref: R21
+  value: 13.3kohm
+  footprint: '0402'
+  pulldown: D6.REF
+- ref: R22
+  value: 100ohm
+  footprint: '0402'
+- ref: R23
+  value: 1kohm
+  footprint: '0402'
+  pullup: ETH_INT
+- ref: R24
+  value: 6.49kohm
+  footprint: '0402'
+  pulldown: U4.REXT
+- ref: R25
+  value: 49.9ohm
+  footprint: '0402'
+- ref: R3
+  value: 10ohm
+  footprint: '0402'
+- ref: R4
+  value: 1.2kohm
+  footprint: '0402'
+- ref: R5
+  value: 24.9kohm
+  footprint: '0402'
+- ref: R6
+  value: 10ohm
+  footprint: '0402'
+- ref: R7
+  value: 22.1kohm
+  footprint: '0402'
+  pulldown: U1.DT
+- ref: R8
+  value: 69.8kohm
+  footprint: '0402'
+  pulldown: U1.BLNK
+- ref: R9
+  value: 69.8kohm
+  footprint: '0402'
+  pulldown: U1.FRS
+- ref: T1
+  value: PoE flyback transformer
+  footprint: POE_EP13
+  pin_count: 6
+- ref: T2
+  value: gate drive transformer
+  footprint: GDTI_EP7
+  pin_count: 4
+- ref: TR1
+  value: PT61017PEL
+  footprint: Transformer_Ethernet_Bourns_PT61017PEL
+  pin_count: 12
+- ref: U1
+  value: TPS23754PWPR
+  footprint: TSSOP-20
+  pin_count: 21
+- ref: U2
+  value: TCMT1107
+  footprint: SOP-4
+  pin_count: 4
+- ref: U3
+  value: TCMT1107
+  footprint: SOP-4
+  pin_count: 4
+- ref: U4
+  value: KSZ8081RND
+  footprint: QFN-24
+  pin_count: 25
+  nc_pins: {XO: '7', REF_CLK: '16'}
+- ref: U5
+  value: L78L33_SO8
+  footprint: SOIC-8
+  pin_count: 8
+  nc_pins: {NC@4: '4', NC@5: '5'}
+- ref: U6
+  value: EFM32GG11B820
+  footprint: QFP-64
+  description: EFM32 Giant Gecko 11 MCU, QFP-64
+  pin_count: 64
+  nc_pins: {PB5: '11', PB6: '12', PC4: '13', PC5: '14', PB7: '15', PB8: '16', PA8: '17', PA12: '18', PA14: '19', RESETn: '20',
+    PB11: '21', PB12: '22', PB13: '25', PB14: '26', VREGVSS: '36', VREGSW: '37', VREGVDD: '38', DECOUPLE: '40', VREGI: '45',
+    VREG0: '46', PF2: '51', VBUS: '52', PF12: '53', PF5: '54', PE8: '57', PE9: '58', PE10: '59', PE11: '60', PE12: '61', PE13: '62'}
+nets:
+- name: +12V
+  pins:
+  - C34.1
+  - C8.1
+  - C9.1
+  - L2.2
+  - R20.2
+  - U2.1
+  - U5.IN
+- name: +3V3
+  pins:
+  - C28.1
+  - C29.1
+  - C35.1
+  - L3.1
+  - R22.1
+  - R23.1
+  - U4.VDDIO
+  - U5.OUT
+  - U6.AVDD
+  - U6.DVDD
+  - U6.IOVDD0@27
+  - U6.IOVDD0@55
+  - U6.IOVDD0@7
+- name: /1V2
+  pins: [C26.1, C27.1, U4.VDD_1.2]
+- name: /3V3
+  pins: [C30.1, C31.1, L3.2, U4.VDDA_3.3]
+- name: /CTL
+  pins: [C24.2, R13.2, U1.CTL, U2.4]
+- name: /ETH_LED0
+  pins: [U3.3, U4.LED0/ANEN_SPEED]
+- name: /RX+
+  pins: [J1.3, TR1.TX+]
+- name: /RX-
+  pins: [J1.6, TR1.TX-]
+- name: /T2P
+  pins: [J1.11, U1.T2P]
+- name: /TX+
+  pins: [J1.1, TR1.RX-]
+- name: /TX-
+  pins: [J1.2, TR1.RX+]
+- name: /VB
+  pins: [C16.1, C24.1, R13.1, U1.VB]
+- name: /VC
+  pins: [C11.1, C12.1, D2.K, R1.2, R4.2, U1.VC]
+- name: AA
+  pins: [C6.1, C7.1, L2.1, T1.AA]
+- name: AB
+  pins: [C22.1, T2.AB]
+- name: B1
+  pins: [C17.1, Q3.B1, R14.2]
+- name: BLNK
+  pins: [R8.1, U1.BLNK]
+- name: CLS
+  pins: [R11.1, U1.CLS]
+- name: D
+  pins: [C10.2, Q1.D@5, T1.AB]
+- name: DEN
+  pins: [R5.1, U1.DEN]
+- name: DT
+  pins: [R7.1, U1.DT]
+- name: D_2
+  pins: [D1.A, Q2.D@5, T1.SB]
+- name: E1
+  pins: [Q1.G, Q3.E1]
+- name: ETH_INT
+  pins: [R23.2, U4.INTRP, U6.PF1]
+- name: ETH_LED
+  pins: [J1.9, U3.1]
+- name: ETH_MDC
+  pins: [U4.MDC, U6.PB4]
+- name: ETH_MDIO
+  pins: [U4.MDIO, U6.PB3]
+- name: ETH_RMII_CRS_DV
+  pins: ['U4.CRS_DV/PHYAD[1:0]', U6.PA4]
+- name: ETH_RMII_REFCLK
+  pins: [R25.2, U6.PA3]
+- name: ETH_RMII_RXD0
+  pins: [U4.RXD0, U6.PA2]
+- name: ETH_RMII_RXD1
+  pins: [U4.RXD1, U6.PA1]
+- name: ETH_RMII_RX_ERR
+  pins: [U4.RXER, U6.PA5]
+- name: ETH_RMII_TXD0
+  pins: [U4.TXD0, U6.PE15]
+- name: ETH_RMII_TXD1
+  pins: [U4.TXD1, U6.PE14]
+- name: ETH_RMII_TX_EN
+  pins: [U4.TXEN, U6.PA0]
+- name: ETH_RSTn
+  pins: [U4.nRST, U6.PF0]
+- name: ETH_RX+
+  pins: [TR1.RD+, U4.RXP]
+- name: ETH_RX-
+  pins: [TR1.RD-, U4.RXM]
+- name: ETH_RX_C
+  pins: [C33.1, TR1.C_TD]
+- name: ETH_TX+
+  pins: [TR1.TD+, U4.TXP]
+- name: ETH_TX-
+  pins: [TR1.TD-, U4.TXM]
+- name: ETH_TX_C
+  pins: [C32.1, TR1.C_RD]
+- name: Earth
+  pins: [C25.1, J1.SH]
+- name: FRS
+  pins: [R9.1, U1.FRS]
+- name: GAT2
+  pins: [C22.2, U1.GAT2]
+- name: GATE
+  pins: [R10.2, U1.GATE]
+- name: GNDA
+  pins:
+  - C1.2
+  - C11.2
+  - C12.2
+  - C15.2
+  - C16.2
+  - C2.2
+  - C23.1
+  - C3.2
+  - C4.2
+  - R12.1
+  - R7.2
+  - R8.2
+  - R9.2
+  - T1.SC
+  - T2.AA
+  - U1.APD
+  - U1.ARTN
+  - U1.COM
+  - U1.RTN
+  - U2.3
+- name: GNDD
+  pins:
+  - C15.1
+  - C26.2
+  - C27.2
+  - C28.2
+  - C29.2
+  - C30.2
+  - C31.2
+  - C32.2
+  - C33.2
+  - C34.2
+  - C35.2
+  - C6.2
+  - C7.2
+  - C8.2
+  - C9.2
+  - D6.A
+  - Q1.S@1
+  - Q1.S@2
+  - Q1.S@3
+  - Q3.C1
+  - R14.1
+  - R21.1
+  - R24.2
+  - R3.1
+  - T2.SA
+  - U4.GND@22
+  - U4.GND@25
+  - U5.GND@2
+  - U5.GND@3
+  - U5.GND@6
+  - U5.GND@7
+  - U6.VSS@23
+  - U6.VSS@56
+  - U6.VSS@8
+- name: Net-(C10-Pad1)
+  pins: [C10.1, R3.2]
+- name: Net-(C18-Pad1)
+  pins: [C18.1, D4.3, J1.7, J1.8]
+- name: Net-(C18-Pad2)
+  pins: [C18.2, R15.1]
+- name: Net-(C19-Pad1)
+  pins:
+  - C19.1
+  - C20.1
+  - D4.4
+  - D5.4
+  - J1.4
+  - J1.5
+  - TR1.C_TX
+- name: Net-(C19-Pad2)
+  pins: [C19.2, R16.1]
+- name: Net-(C20-Pad2)
+  pins: [C20.2, R17.1]
+- name: Net-(C21-Pad1)
+  pins: [C21.1, D5.3, TR1.C_RX]
+- name: Net-(C21-Pad2)
+  pins: [C21.2, R18.1]
+- name: Net-(C25-Pad2)
+  pins: [C25.2, R15.2, R16.2, R17.2, R18.2]
+- name: Net-(C5-Pad2)
+  pins: [C5.2, D1.K, R2.2]
+- name: Net-(D2-Pad2)
+  pins: [D2.A, R6.1]
+- name: Net-(D6-Pad1)
+  pins: [D6.K, R19.1]
+- name: Net-(D6-Pad2)
+  pins: [D6.REF, R20.1, R21.2]
+- name: Net-(J1-Pad10)
+  pins: [J1.10, R1.1]
+- name: Net-(J1-Pad12)
+  pins: [J1.12, R4.1]
+- name: Net-(Q2-Pad4)
+  pins: [Q2.G, R10.1]
+- name: Net-(R19-Pad2)
+  pins: [R19.2, U2.2]
+- name: Net-(R22-Pad2)
+  pins: [R22.2, U3.4]
+- name: PPD
+  pins:
+  - C14.2
+  - D3.A
+  - FB2.1
+  - R11.2
+  - U1.EPAD
+  - U1.PPD
+  - U1.VSS
+- name: REXT
+  pins: [R24.1, U4.REXT]
+- name: S
+  pins: [C23.2, Q2.S@1, Q2.S@2, Q2.S@3, R12.2, U1.CS]
+- name: SA
+  pins: [C3.1, C4.1, C5.1, L1.2, R2.1, T1.SA]
+- name: SB
+  pins: [C17.2, T2.SB]
+- name: SD
+  pins: [R6.2, T1.SD]
+- name: VDD1
+  pins:
+  - C1.1
+  - C14.1
+  - C2.1
+  - D3.K
+  - FB1.1
+  - L1.1
+  - R5.2
+  - U1.VDD
+  - U1.VDD1
+- name: VDDA
+  pins: [C13.1, D4.+, D5.+, FB1.2]
+- name: VSSA
+  pins: [C13.2, D4.-, D5.-, FB2.2, U3.2]
+- name: XI
+  pins: [R25.1, U4.XI]
+positions:
+- ref: C1
+  x: 128.27
+  y: 76.83
+- ref: C10
+  x: 156.84
+  y: 81.92
+  rot: -90.0
+- ref: C11
+  x: 123.19
+  y: 88.9
+  rot: 180.0
+- ref: C12
+  x: 123.19
+  y: 90.81
+  rot: 180.0
+- ref: C13
+  x: 121.92
+  y: 102.87
+  rot: -90.0
+- ref: C14
+  x: 114.3
+  y: 78.11
+  rot: 180.0
+- ref: C15
+  x: 139.7
+  y: 99.06
+  rot: 180.0
+- ref: C16
+  x: 119.38
+  y: 87.0
+  rot: 180.0
+- ref: C17
+  x: 147.96
+  y: 81.28
+  rot: 180.0
+- ref: C18
+  x: 113.67
+  y: 104.78
+  rot: 90.0
+- ref: C19
+  x: 111.76
+  y: 104.78
+  rot: 90.0
+- ref: C2
+  x: 128.27
+  y: 78.74
+- ref: C20
+  x: 133.99
+  y: 102.87
+  rot: -90.0
+- ref: C21
+  x: 132.72
+  y: 105.41
+  rot: 90.0
+- ref: C22
+  x: 125.09
+  y: 87.0
+  rot: 180.0
+- ref: C23
+  x: 121.92
+  y: 87.0
+  rot: 180.0
+- ref: C24
+  x: 131.44
+  y: 99.06
+  rot: 90.0
+- ref: C25
+  x: 111.76
+  y: 110.49
+  rot: 90.0
+- ref: C26
+  x: 150.5
+  y: 106.17
+  rot: 90.0
+- ref: C27
+  x: 151.76
+  y: 106.17
+  rot: 90.0
+- ref: C28
+  x: 152.4
+  y: 113.03
+- ref: C29
+  x: 152.4
+  y: 114.3
+- ref: C3
+  x: 128.27
+  y: 84.45
+  rot: 180.0
+- ref: C30
+  x: 147.96
+  y: 106.17
+  rot: 90.0
+- ref: C31
+  x: 146.69
+  y: 106.17
+  rot: 90.0
+- ref: C32
+  x: 144.78
+  y: 105.41
+- ref: C33
+  x: 144.78
+  y: 118.11
+- ref: C34
+  x: 155.57
+  y: 87.63
+- ref: C35
+  x: 155.57
+  y: 97.79
+- ref: C4
+  x: 128.27
+  y: 82.55
+  rot: 180.0
+- ref: C5
+  x: 128.27
+  y: 97.16
+  rot: 180.0
+- ref: C6
+  x: 151.76
+  y: 87.63
+- ref: C7
+  x: 151.76
+  y: 89.53
+- ref: C8
+  x: 151.76
+  y: 93.34
+- ref: C9
+  x: 151.76
+  y: 95.25
+- ref: D1
+  x: 128.27
+  y: 93.34
+  rot: 90.0
+- ref: D2
+  x: 125.73
+  y: 90.81
+- ref: D3
+  x: 114.3
+  y: 76.2
+  rot: 180.0
+- ref: D4
+  x: 117.47
+  y: 102.87
+  rot: -90.0
+- ref: D5
+  x: 127.64
+  y: 103.5
+- ref: D6
+  x: 149.86
+  y: 102.23
+- ref: FB1
+  x: 116.84
+  y: 81.92
+  rot: -90.0
+- ref: FB2
+  x: 113.67
+  y: 84.45
+  rot: -90.0
+- ref: J1
+  x: 122.56
+  y: 118.11
+- ref: L1
+  x: 128.27
+  y: 80.64
+- ref: L2
+  x: 151.76
+  y: 91.44
+- ref: L3
+  x: 149.22
+  y: 106.17
+  rot: -90.0
+- ref: Q1
+  x: 153.03
+  y: 79.95
+  rot: -90.0
+- ref: Q2
+  x: 123.19
+  y: 95.25
+- ref: Q3
+  x: 147.96
+  y: 76.83
+  rot: 180.0
+- ref: R1
+  x: 128.91
+  y: 99.69
+  rot: 180.0
+- ref: R10
+  x: 120.02
+  y: 90.81
+  rot: 90.0
+- ref: R11
+  x: 123.83
+  y: 75.56
+- ref: R12
+  x: 120.65
+  y: 88.9
+- ref: R13
+  x: 133.35
+  y: 99.06
+  rot: 90.0
+- ref: R14
+  x: 147.96
+  y: 79.38
+- ref: R15
+  x: 113.67
+  y: 102.23
+  rot: 90.0
+- ref: R16
+  x: 111.76
+  y: 102.23
+  rot: 90.0
+- ref: R17
+  x: 132.72
+  y: 102.87
+  rot: 90.0
+- ref: R18
+  x: 133.99
+  y: 105.41
+  rot: 90.0
+- ref: R19
+  x: 146.05
+  y: 101.6
+  rot: 180.0
+- ref: R2
+  x: 128.27
+  y: 95.25
+  rot: 180.0
+- ref: R20
+  x: 146.05
+  y: 102.87
+  rot: 180.0
+- ref: R21
+  x: 146.05
+  y: 104.14
+- ref: R22
+  x: 144.78
+  y: 120.02
+  rot: -90.0
+- ref: R23
+  x: 152.4
+  y: 109.22
+  rot: 90.0
+- ref: R24
+  x: 149.22
+  y: 115.57
+  rot: -90.0
+- ref: R25
+  x: 147.32
+  y: 115.57
+  rot: -90.0
+- ref: R3
+  x: 156.84
+  y: 78.11
+  rot: -90.0
+- ref: R4
+  x: 126.36
+  y: 99.69
+  rot: 180.0
+- ref: R5
+  x: 125.73
+  y: 76.83
+- ref: R6
+  x: 125.73
+  y: 88.9
+  rot: 180.0
+- ref: R7
+  x: 121.92
+  y: 76.83
+  rot: 180.0
+- ref: R8
+  x: 120.02
+  y: 74.93
+  rot: 180.0
+- ref: R9
+  x: 119.38
+  y: 76.83
+  rot: 180.0
+- ref: T1
+  x: 139.7
+  y: 91.44
+  rot: -90.0
+- ref: T2
+  x: 139.7
+  y: 79.38
+  rot: -90.0
+- ref: TR1
+  x: 139.7
+  y: 111.76
+  rot: 180.0
+- ref: U1
+  x: 123.19
+  y: 81.92
+  rot: 90.0
+- ref: U2
+  x: 139.7
+  y: 102.23
+  rot: 180.0
+- ref: U3
+  x: 139.7
+  y: 121.28
+- ref: U4
+  x: 148.59
+  y: 111.12
+- ref: U5
+  x: 156.84
+  y: 92.71
+  rot: 90.0
+- ref: U6
+  x: 160.66
+  y: 108.58
+  rot: 90.0
+copper_pours:
+- net: GNDA
+  layers: [B.Cu, F.Cu]
+- net: GNDD
+  layers: [B.Cu, F.Cu]

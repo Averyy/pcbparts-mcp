@@ -1156,7 +1156,6 @@ components:
   value: 10uH
   footprint: 0805
   lcsc: C281113
-  description: Inductor, small symbol
 - ref: PS1
   value: K7805-3
   footprint: '7450'
@@ -1276,6 +1275,7 @@ components:
   footprint: '0603'
   lcsc: C445630
   mpn: ERA3AEB222V
+  pullup: TH1
 - ref: R101
   value: 100ohm
   footprint: '0402'
@@ -1668,11 +1668,13 @@ components:
   footprint: '0603'
   lcsc: C445630
   mpn: ERA3AEB222V
+  pullup: TH2
 - ref: R77
   value: 2.2kohm
   footprint: '0603'
   lcsc: C445630
   mpn: ERA3AEB222V
+  pullup: TH3
 - ref: R78
   value: 100ohm
   footprint: '0603'
@@ -1804,6 +1806,7 @@ components:
   footprint: '0603'
   lcsc: C445630
   mpn: ERA3AEB222V
+  pullup: TH0
 - ref: RV1
   value: 54V
   footprint: '1206'

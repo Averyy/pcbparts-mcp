@@ -94,11 +94,9 @@ components:
 - ref: JP1
   value: solder jumper (NC)
   footprint: SJ-2
-  description: Jumper
 - ref: JP2
   value: solder jumper (NO)
   footprint: SJ-2
-  description: Jumper
 - ref: JP3
   value: solder jumper (NC)
   footprint: PTH-JUMPER-NC_BOTTOM_NO_SILK

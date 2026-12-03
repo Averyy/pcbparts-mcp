@@ -816,16 +816,16 @@ nets:
   pins: [DEBUG.SWDIO, U7.D21(SWDIO/RX1/SCCRST)]
 - name: ARTEMIS_TX0
   pins: [R3.1, U1.RXI, U7.~D48(TX0/SCL5/SCK5)]
-- name: C
-  pins: [C3.2, U2.C-]
 - name: CC3
   pins: [J2.CC2, R4.2]
 - name: CC4
   pins: [J2.CC1, R20.2]
+- name: CN
+  pins: [C3.2, U2.C-]
+- name: CP
+  pins: [C3.1, U2.C+]
 - name: CX
   pins: [C5.-, C6.+, SC1-.1, SC2+.1, U2.CX]
-- name: C_2
-  pins: [C3.1, U2.C+]
 - name: D+2
   pins: [J2.D+, U1.UD+]
 - name: D-2

@@ -142,7 +142,6 @@ components:
   value: PESD0402
   footprint: '0402'
   prod_id: DIO-15359
-  description: Bidirectional transient-voltage-suppression diode
 - ref: D9
   value: PESD3V3L4UG
   footprint: SOT-353

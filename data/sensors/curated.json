@@ -14081,6 +14081,30 @@
    "review_date": "2026-11-10",
    "rule": "confirmed",
    "reason": "Bare packaged sensor. Separate I/O rail: Vdd_IO Module power supply for I/O 1.71 Vdd+0.1. TR is the tape-and-reel ordering suffix; same die and VDD as LSM9DS1. No other wrong field established."
+  },
+  "lifecycle_status": {
+   "value": "obsolete",
+   "evidence": {
+    "url": "https://www.st.com/en/mems-and-sensors/lsm9ds1.html",
+    "page_or_section": "Product page title (status) and obsolescence banner; datasheet Table 1, Device summary",
+    "quote": "LSM9DS1 Obsolete Out of Production. … This product is Obsolete. We recommend you that replacement part: LSM6DSO",
+    "datasheet": {
+     "url": "https://www.st.com/resource/en/datasheet/lsm9ds1.pdf",
+     "quote": "LSM9DS1 -40 to +85 LGA-24L Tray; LSM9DS1TR -40 to +85 LGA-24L Tape and reel"
+    }
+   },
+   "review_date": "2026-12-02",
+   "reason": "LSM9DS1TR is the LSM9DS1's tape-and-reel order code, so it shares the LSM9DS1's status."
+  },
+  "successor": {
+   "value": "LSM6DSO",
+   "evidence": {
+    "url": "https://www.st.com/en/mems-and-sensors/lsm9ds1.html",
+    "page_or_section": "Product page title (status) and obsolescence banner",
+    "quote": "LSM9DS1 Obsolete Out of Production. … This product is Obsolete. We recommend you that replacement part: LSM6DSO"
+   },
+   "review_date": "2026-12-02",
+   "reason": "ST's named replacement for the LSM9DS1, whose tape-and-reel order code this is; the LSM6DSO has no magnetometer."
   }
  },
  "ltc2942": {

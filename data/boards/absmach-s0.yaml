@@ -189,12 +189,10 @@ components:
   value: coaxial connector
   footprint: U.FL_Hirose_U.FL-R-SMT-1_Vertical
   lcsc: C88373
-  description: coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)
 - ref: J3
   value: coaxial connector
   footprint: U.FL_Hirose_U.FL-R-SMT-1_Vertical
   lcsc: C88373
-  description: coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)
 - ref: J4
   value: ESP32 USB
   footprint: USB-C
@@ -228,6 +226,18 @@ components:
     Pin_22: '22', Pin_23: '23', Pin_24: '24', Pin_27: '27', Pin_28: '28', Pin_29: '29', Pin_30: '30', Pin_31: '31', Pin_32: '32',
     Pin_33: '33', Pin_34: '34', Pin_35: '35', Pin_36: '36', Pin_37: '37', Pin_38: '38', Pin_39: '39', Pin_40: '40', Pin_41: '41',
     Pin_42: '42'}
+- ref: JP1
+  value: solder jumper (NO)
+  footprint: SJ-2
+  description: Solder Jumper, 2-pole, open
+- ref: JP2
+  value: solder jumper (NO)
+  footprint: SJ-2
+  description: Solder Jumper, 2-pole, open
+- ref: JP3
+  value: solder jumper (NO)
+  footprint: SJ-2
+  description: Solder Jumper, 2-pole, open
 - ref: Q1
   value: NPN transistor
   footprint: SOT-23
@@ -610,7 +620,7 @@ nets:
 - name: NETLIGHT
   pins: [R12.1, U2.NETLIGHT]
 - name: Net-(D1-A2)
-  pins: [D1.A2, R4.2]
+  pins: [D1.A2, JP1.A, R4.2]
 - name: Net-(D12-A)
   pins: [D12.A, R22.2]
 - name: Net-(D4-K)
@@ -625,6 +635,12 @@ nets:
   pins: [J5.CC1, R21.1]
 - name: Net-(J5-CC2)
   pins: [J5.CC2, R20.1]
+- name: Net-(JP1-B)
+  pins: [JP1.B, U2.USB_BOOT]
+- name: Net-(JP2-A)
+  pins: [JP2.A, U4.B3]
+- name: Net-(JP3-A)
+  pins: [JP3.A, U4.B4]
 - name: Net-(Q1-B)
   pins: [Q1.B, R6.2, R9.1]
 - name: Net-(Q2-B)
@@ -657,6 +673,8 @@ nets:
   pins: [J7.Pin_19, U4.B8]
 - name: SDA
   pins: [J7.Pin_20, U4.B7]
+- name: SIM7080G_CTS
+  pins: [J8.Pin_20, JP3.B]
 - name: SIM7080G_D+
   pins: [D11.A2, J5.D+@A6, J5.D+@B6, J8.Pin_5, U2.USB_DP]
 - name: SIM7080G_D-
@@ -667,6 +685,8 @@ nets:
   pins: [J8.Pin_15, R6.1, U1.GPIO14]
 - name: SIM7080G_RING
   pins: [J8.Pin_18, U4.B6]
+- name: SIM7080G_RTS
+  pins: [J8.Pin_19, JP2.B]
 - name: SIM7080G_RX
   pins: [J7.Pin_13, U1.U0TXD/GPIO16, U4.B2]
 - name: SIM7080G_TX
@@ -875,6 +895,21 @@ positions:
 - ref: J8
   x: 92.64
   y: 65.68
+- ref: JP1
+  x: 51.56
+  y: 107.65
+  rot: 180.0
+  side: back
+- ref: JP2
+  x: 59.4
+  y: 72.32
+  rot: 90.0
+  side: back
+- ref: JP3
+  x: 56.73
+  y: 72.32
+  rot: -90.0
+  side: back
 - ref: Q1
   x: 77.05
   y: 87.79

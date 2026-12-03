@@ -250,9 +250,6 @@ components:
   value: BSS138
   footprint: SOT23
   pin_count: 3
-- ref: GND1
-  value: TESTPAD
-  footprint: TESTPAD_40-ROUND
 - ref: L1
   value: 2uH
   footprint: 0805
@@ -780,7 +777,6 @@ nets:
   - CR1.VSS
   - D2.A
   - FET4.S
-  - GND1.Pad
   - MICRO_SD1.PACK1
   - MICRO_SD1.PACK2
   - MICRO_SD1.VSS
@@ -1142,10 +1138,6 @@ positions:
   x: 119.13
   y: 105.79
   rot: -90.0
-- ref: GND1
-  x: 143.0
-  y: 131.83
-  side: back
 - ref: L1
   x: 94.74
   y: 122.81

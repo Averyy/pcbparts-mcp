@@ -1,0 +1,804 @@
+name: Splitflap Chainlink Driver
+slug: splitflap-chainlink-driver
+source: scottbez1/splitflap
+format: kicad_legacy
+description: 'Daisy-chained split-flap driver: hall-sensor input shift register 74HC165, output shift registers 74HC595'
+tags: [motor-control, sensors]
+key_ics: [TPL7407L, 74HC595, 74HC165]
+outline:
+  width_mm: 198.12
+  height_mm: 30.48
+design_rules:
+  layers: 2
+  min_trace: 0.127mm
+  min_clearance: 0.15mm
+  min_drill: 0.2mm
+  min_via: 0.45mm
+components:
+- ref: C1
+  value: 100nF
+  footprint: '0603'
+  lcsc: C14663
+  decouples: U2
+- ref: C10
+  value: 100nF
+  footprint: '0603'
+  lcsc: C14663
+  decouples: U6
+- ref: C11
+  value: 100nF
+  footprint: '0603'
+  lcsc: C14663
+  decouples: U7
+- ref: C12
+  value: 100nF
+  footprint: '0603'
+  lcsc: C14663
+  decouples: U10
+- ref: C2
+  value: 100nF
+  footprint: '0603'
+  lcsc: C14663
+  decouples: U4
+- ref: C3
+  value: 100uF
+  footprint: Electrolytic-8x10
+  lcsc: C176665
+- ref: C4
+  value: 100nF
+  footprint: '0603'
+  lcsc: C14663
+  decouples: U3
+- ref: C5
+  value: 100nF
+  footprint: '0603'
+  lcsc: C14663
+  decouples: U5
+- ref: C6
+  value: 100nF
+  footprint: '0603'
+  lcsc: C14663
+  decouples: U9
+- ref: C7
+  value: 100nF
+  footprint: '0603'
+  lcsc: C14663
+  decouples: U1
+- ref: C8
+  value: 10uF
+  footprint: Electrolytic-4x5.3
+  lcsc: C176661
+  decouples: U9
+- ref: C9
+  value: 100nF
+  footprint: '0603'
+  lcsc: C14663
+  decouples: U8
+- ref: D1
+  value: LED
+  footprint: '0603'
+  lcsc: C2286
+- ref: D2
+  value: LED
+  footprint: '0603'
+  lcsc: C2286
+- ref: D3
+  value: LED
+  footprint: '0603'
+  lcsc: C2286
+- ref: D4
+  value: LED
+  footprint: '0603'
+  lcsc: C2286
+- ref: D5
+  value: LED
+  footprint: '0603'
+  lcsc: C2286
+- ref: D6
+  value: LED
+  footprint: '0603'
+  lcsc: C2286
+- ref: J10
+  value: 1x3 2.54mm header
+  footprint: 1X3_P2.54mm
+  lcsc: C49257
+  pin_count: 3
+- ref: J11
+  value: 1x3 2.54mm header
+  footprint: 1X3_P2.54mm
+  lcsc: C49257
+  pin_count: 3
+- ref: J12
+  value: JST XH 5-pin
+  footprint: JST_XH_B5B-XH-A_1x05
+  lcsc: C157991
+  pin_count: 5
+- ref: J13
+  value: JST XH 5-pin
+  footprint: JST_XH_B5B-XH-A_1x05
+  lcsc: C157991
+  pin_count: 5
+- ref: J14
+  value: 1x3 2.54mm header
+  footprint: 1X3_P2.54mm
+  lcsc: C49257
+  pin_count: 3
+- ref: J15
+  value: 1x3 2.54mm header
+  footprint: 1X3_P2.54mm
+  lcsc: C49257
+  pin_count: 3
+- ref: J16
+  value: Power
+  footprint: Generic-5.08-2P
+  lcsc: C8465
+- ref: J17
+  value: Power
+  footprint: Generic-5.08-2P
+  lcsc: C8465
+- ref: J18
+  value: Power
+  footprint: Generic-5.08-2P
+  lcsc: C8465
+- ref: J19
+  value: 2x4 2.54mm header
+  footprint: IDC-Header_2x04
+  lcsc: C9135
+  pin_count: 8
+- ref: J20
+  value: 2x4 2.54mm header
+  footprint: IDC-Header_2x04
+  lcsc: C9135
+  pin_count: 8
+- ref: J3
+  value: JST XH 5-pin
+  footprint: JST_XH_B5B-XH-A_1x05
+  lcsc: C157991
+  pin_count: 5
+- ref: J5
+  value: JST XH 5-pin
+  footprint: JST_XH_B5B-XH-A_1x05
+  lcsc: C157991
+  pin_count: 5
+- ref: J6
+  value: JST XH 5-pin
+  footprint: JST_XH_B5B-XH-A_1x05
+  lcsc: C157991
+  pin_count: 5
+- ref: J7
+  value: JST XH 5-pin
+  footprint: JST_XH_B5B-XH-A_1x05
+  lcsc: C157991
+  pin_count: 5
+- ref: J8
+  value: 1x3 2.54mm header
+  footprint: 1X3_P2.54mm
+  lcsc: C49257
+  pin_count: 3
+- ref: J9
+  value: 1x3 2.54mm header
+  footprint: 1X3_P2.54mm
+  lcsc: C49257
+  pin_count: 3
+- ref: R1
+  value: 220ohm
+  footprint: '0603'
+  lcsc: C22962
+- ref: R10
+  value: 220ohm
+  footprint: '0603'
+  lcsc: C22962
+- ref: R11
+  value: 47kohm
+  footprint: '0603'
+  lcsc: C25819
+  pullup: /SENSOR_E
+- ref: R12
+  value: 47kohm
+  footprint: '0603'
+  lcsc: C25819
+  pullup: /SENSOR_F
+- ref: R14
+  value: 47kohm
+  footprint: '0603'
+  lcsc: C25819
+  pulldown: /SENSOR_IN
+- ref: R2
+  value: 220ohm
+  footprint: '0603'
+  lcsc: C22962
+- ref: R3
+  value: 220ohm
+  footprint: '0603'
+  lcsc: C22962
+- ref: R4
+  value: 220ohm
+  footprint: '0603'
+  lcsc: C22962
+- ref: R5
+  value: 220ohm
+  footprint: '0603'
+  lcsc: C22962
+- ref: R6
+  value: 47kohm
+  footprint: '0603'
+  lcsc: C25819
+  pullup: /SENSOR_A
+- ref: R7
+  value: 47kohm
+  footprint: '0603'
+  lcsc: C25819
+  pullup: /SENSOR_B
+- ref: R8
+  value: 47kohm
+  footprint: '0603'
+  lcsc: C25819
+  pullup: /SENSOR_C
+- ref: R9
+  value: 47kohm
+  footprint: '0603'
+  lcsc: C25819
+  pullup: /SENSOR_D
+- ref: U1
+  value: 74HC595
+  footprint: SOIC-16
+  lcsc: C5947
+  pin_count: 16
+- ref: U10
+  value: TPL7407L
+  footprint: SOIC-16
+  lcsc: C139663
+  pin_count: 16
+  nc_pins: {'10': '10'}
+- ref: U2
+  value: TPL7407L
+  footprint: SOIC-16
+  lcsc: C139663
+  pin_count: 16
+  nc_pins: {'10': '10'}
+- ref: U3
+  value: 74HC125
+  footprint: SOIC-14
+  lcsc: C5598
+  pin_count: 14
+  nc_pins: {'8': '8'}
+- ref: U4
+  value: 74HC165
+  footprint: SOIC-16
+  lcsc: C5613
+  pin_count: 16
+  nc_pins: {'7': '7'}
+- ref: U5
+  value: 74HC595
+  footprint: SOIC-16
+  lcsc: C5947
+  pin_count: 16
+- ref: U6
+  value: TPL7407L
+  footprint: SOIC-16
+  lcsc: C139663
+  pin_count: 16
+  nc_pins: {'10': '10'}
+- ref: U7
+  value: 74HC595
+  footprint: SOIC-16
+  lcsc: C5947
+  pin_count: 16
+- ref: U8
+  value: TPL7407L
+  footprint: SOIC-16
+  lcsc: C139663
+  pin_count: 16
+  nc_pins: {'10': '10'}
+- ref: U9
+  value: 74HC595
+  footprint: SOIC-16
+  lcsc: C5947
+  pin_count: 16
+nets:
+- name: +12V
+  pins:
+  - C1.2
+  - C10.2
+  - C12.2
+  - C3.1
+  - C9.2
+  - J12.5
+  - J13.5
+  - J18.1
+  - J18.2
+  - J3.5
+  - J5.5
+  - J6.5
+  - J7.5
+  - U10.9
+  - U2.9
+  - U6.9
+  - U8.9
+- name: +3V3
+  pins:
+  - C11.1
+  - C2.1
+  - C4.1
+  - C5.1
+  - C6.1
+  - C7.1
+  - C8.1
+  - J10.2
+  - J11.2
+  - J14.2
+  - J15.2
+  - J16.1
+  - J16.2
+  - J8.2
+  - J9.2
+  - R11.1
+  - R12.1
+  - R6.1
+  - R7.1
+  - R8.1
+  - R9.1
+  - U1.10
+  - U1.16
+  - U3.14
+  - U4.16
+  - U5.10
+  - U5.16
+  - U7.10
+  - U7.16
+  - U9.10
+  - U9.16
+- name: /CLOCK_IN
+  pins:
+  - J19.1
+  - U1.11
+  - U3.2
+  - U4.2
+  - U5.11
+  - U7.11
+  - U9.11
+- name: /CLOCK_OUT
+  pins: [J20.1, U3.3]
+- name: /LATCH_IN
+  pins:
+  - J19.7
+  - U1.12
+  - U3.5
+  - U4.1
+  - U5.12
+  - U7.12
+  - U9.12
+- name: /LATCH_OUT
+  pins: [J20.7, U3.6]
+- name: /LED_A
+  pins: [R2.2, U5.4]
+- name: /LED_B
+  pins: [R3.2, U5.5]
+- name: /LED_C
+  pins: [R4.2, U5.6]
+- name: /LED_D
+  pins: [R5.2, U9.15]
+- name: /LED_E
+  pins: [R1.2, U9.1]
+- name: /LED_F
+  pins: [R10.2, U9.2]
+- name: /LOOPBACK_A
+  pins: [U4.5, U5.7]
+- name: /LOOPBACK_B
+  pins: [U4.6, U9.3]
+- name: /MOTOR_A_PHASE_A
+  pins: [U1.15, U2.6]
+- name: /MOTOR_A_PHASE_B
+  pins: [U1.1, U2.5]
+- name: /MOTOR_A_PHASE_C
+  pins: [U1.2, U2.4]
+- name: /MOTOR_A_PHASE_D
+  pins: [U1.3, U2.3]
+- name: /MOTOR_B_PHASE_A
+  pins: [U1.4, U2.2]
+- name: /MOTOR_B_PHASE_B
+  pins: [U1.5, U2.1]
+- name: /MOTOR_B_PHASE_C
+  pins: [U1.6, U6.6]
+- name: /MOTOR_B_PHASE_D
+  pins: [U1.7, U6.5]
+- name: /MOTOR_C_PHASE_A
+  pins: [U5.15, U6.4]
+- name: /MOTOR_C_PHASE_B
+  pins: [U5.1, U6.3]
+- name: /MOTOR_C_PHASE_C
+  pins: [U5.2, U6.2]
+- name: /MOTOR_C_PHASE_D
+  pins: [U5.3, U6.1]
+- name: /MOTOR_D_PHASE_A
+  pins: [U8.6, U9.4]
+- name: /MOTOR_D_PHASE_B
+  pins: [U8.5, U9.5]
+- name: /MOTOR_D_PHASE_C
+  pins: [U8.4, U9.6]
+- name: /MOTOR_D_PHASE_D
+  pins: [U8.3, U9.7]
+- name: /MOTOR_E_PHASE_A
+  pins: [U7.15, U8.2]
+- name: /MOTOR_E_PHASE_B
+  pins: [U7.1, U8.1]
+- name: /MOTOR_E_PHASE_C
+  pins: [U10.6, U7.2]
+- name: /MOTOR_E_PHASE_D
+  pins: [U10.5, U7.3]
+- name: /MOTOR_F_PHASE_A
+  pins: [U10.4, U7.4]
+- name: /MOTOR_F_PHASE_B
+  pins: [U10.3, U7.5]
+- name: /MOTOR_F_PHASE_C
+  pins: [U10.2, U7.6]
+- name: /MOTOR_F_PHASE_D
+  pins: [U10.1, U7.7]
+- name: /MOTOR_IN
+  pins: [J19.3, U1.14]
+- name: /MOTOR_OUT
+  pins: [J20.3, U3.11]
+- name: /MOTOR_OUT_PRE_BUFFER
+  pins: [U3.12, U7.9]
+- name: /OUT_A_PHASE_A
+  pins: [J3.1, U2.11]
+- name: /OUT_A_PHASE_B
+  pins: [J3.2, U2.12]
+- name: /OUT_A_PHASE_C
+  pins: [J3.3, U2.13]
+- name: /OUT_A_PHASE_D
+  pins: [J3.4, U2.14]
+- name: /OUT_B_PHASE_A
+  pins: [J5.1, U2.15]
+- name: /OUT_B_PHASE_B
+  pins: [J5.2, U2.16]
+- name: /OUT_B_PHASE_C
+  pins: [J5.3, U6.11]
+- name: /OUT_B_PHASE_D
+  pins: [J5.4, U6.12]
+- name: /OUT_C_PHASE_A
+  pins: [J6.1, U6.13]
+- name: /OUT_C_PHASE_B
+  pins: [J6.2, U6.14]
+- name: /OUT_C_PHASE_C
+  pins: [J6.3, U6.15]
+- name: /OUT_C_PHASE_D
+  pins: [J6.4, U6.16]
+- name: /OUT_D_PHASE_A
+  pins: [J7.1, U8.11]
+- name: /OUT_D_PHASE_B
+  pins: [J7.2, U8.12]
+- name: /OUT_D_PHASE_C
+  pins: [J7.3, U8.13]
+- name: /OUT_D_PHASE_D
+  pins: [J7.4, U8.14]
+- name: /OUT_E_PHASE_A
+  pins: [J12.1, U8.15]
+- name: /OUT_E_PHASE_B
+  pins: [J12.2, U8.16]
+- name: /OUT_E_PHASE_C
+  pins: [J12.3, U10.11]
+- name: /OUT_E_PHASE_D
+  pins: [J12.4, U10.12]
+- name: /OUT_F_PHASE_A
+  pins: [J13.1, U10.13]
+- name: /OUT_F_PHASE_B
+  pins: [J13.2, U10.14]
+- name: /OUT_F_PHASE_C
+  pins: [J13.3, U10.15]
+- name: /OUT_F_PHASE_D
+  pins: [J13.4, U10.16]
+- name: /SENSOR_A
+  pins: [J8.3, R6.2, U4.11]
+- name: /SENSOR_B
+  pins: [J9.3, R7.2, U4.12]
+- name: /SENSOR_C
+  pins: [J10.3, R8.2, U4.13]
+- name: /SENSOR_D
+  pins: [J11.3, R9.2, U4.14]
+- name: /SENSOR_E
+  pins: [J14.3, R11.2, U4.3]
+- name: /SENSOR_F
+  pins: [J15.3, R12.2, U4.4]
+- name: /SENSOR_IN
+  pins: [J20.5, R14.1, U4.10]
+- name: /SENSOR_OUT
+  pins: [J19.5, U4.9]
+- name: GND
+  pins:
+  - C1.1
+  - C10.1
+  - C11.2
+  - C12.1
+  - C2.2
+  - C3.2
+  - C4.2
+  - C5.2
+  - C6.2
+  - C7.2
+  - C8.2
+  - C9.1
+  - D1.1
+  - D2.1
+  - D3.1
+  - D4.1
+  - D5.1
+  - D6.1
+  - J10.1
+  - J11.1
+  - J14.1
+  - J15.1
+  - J17.1
+  - J17.2
+  - J19.2
+  - J19.4
+  - J19.6
+  - J19.8
+  - J20.2
+  - J20.4
+  - J20.6
+  - J20.8
+  - J8.1
+  - J9.1
+  - R14.2
+  - U1.13
+  - U1.8
+  - U10.7
+  - U10.8
+  - U2.7
+  - U2.8
+  - U3.1
+  - U3.10
+  - U3.13
+  - U3.4
+  - U3.7
+  - U3.9
+  - U4.15
+  - U4.8
+  - U5.13
+  - U5.8
+  - U6.7
+  - U6.8
+  - U7.13
+  - U7.8
+  - U8.7
+  - U8.8
+  - U9.13
+  - U9.8
+- name: Net-(D1-Pad2)
+  pins: [D1.2, R2.1]
+- name: Net-(D2-Pad2)
+  pins: [D2.2, R3.1]
+- name: Net-(D3-Pad2)
+  pins: [D3.2, R4.1]
+- name: Net-(D4-Pad2)
+  pins: [D4.2, R5.1]
+- name: Net-(D5-Pad2)
+  pins: [D5.2, R1.1]
+- name: Net-(D6-Pad2)
+  pins: [D6.2, R10.1]
+- name: Net-(U1-Pad9)
+  pins: [U1.9, U5.14]
+- name: Net-(U5-Pad9)
+  pins: [U5.9, U9.14]
+- name: Net-(U7-Pad14)
+  pins: [U7.14, U9.9]
+positions:
+- ref: C1
+  x: 200.66
+  y: 34.29
+  rot: 90.0
+- ref: C10
+  x: 175.26
+  y: 34.29
+  rot: 90.0
+- ref: C11
+  x: 80.64
+  y: 39.37
+  rot: 90.0
+- ref: C12
+  x: 67.94
+  y: 33.78
+  rot: 90.0
+- ref: C2
+  x: 149.86
+  y: 44.45
+  rot: 270.0
+- ref: C3
+  x: 144.78
+  y: 31.75
+  rot: 270.0
+- ref: C4
+  x: 52.07
+  y: 33.02
+  rot: 180.0
+- ref: C5
+  x: 162.56
+  y: 39.37
+  rot: 90.0
+- ref: C6
+  x: 106.05
+  y: 38.1
+  rot: 90.0
+- ref: C7
+  x: 187.96
+  y: 39.37
+  rot: 90.0
+- ref: C8
+  x: 105.41
+  y: 30.48
+  rot: 180.0
+- ref: C9
+  x: 93.34
+  y: 34.29
+  rot: 90.0
+- ref: D1
+  x: 195.58
+  y: 52.7
+  rot: 180.0
+- ref: D2
+  x: 176.53
+  y: 52.7
+  rot: 180.0
+- ref: D3
+  x: 157.48
+  y: 52.7
+  rot: 180.0
+- ref: D4
+  x: 91.44
+  y: 52.7
+- ref: D5
+  x: 72.39
+  y: 52.7
+- ref: D6
+  x: 53.34
+  y: 52.7
+- ref: J10
+  x: 154.94
+  y: 46.99
+  rot: 90.0
+- ref: J11
+  x: 88.9
+  y: 46.99
+  rot: 90.0
+- ref: J12
+  x: 77.47
+  y: 29.21
+  rot: 180.0
+- ref: J13
+  x: 58.42
+  y: 29.21
+  rot: 180.0
+- ref: J14
+  x: 69.85
+  y: 46.99
+  rot: 90.0
+- ref: J15
+  x: 50.8
+  y: 46.99
+  rot: 90.0
+- ref: J16
+  x: 111.76
+  y: 31.75
+- ref: J17
+  x: 121.92
+  y: 31.75
+- ref: J18
+  x: 132.08
+  y: 31.75
+- ref: J19
+  x: 210.82
+  y: 36.83
+- ref: J20
+  x: 35.56
+  y: 36.83
+- ref: J3
+  x: 200.66
+  y: 29.21
+  rot: 180.0
+- ref: J5
+  x: 181.61
+  y: 29.21
+  rot: 180.0
+- ref: J6
+  x: 162.56
+  y: 29.21
+  rot: 180.0
+- ref: J7
+  x: 96.52
+  y: 29.21
+  rot: 180.0
+- ref: J8
+  x: 193.04
+  y: 46.99
+  rot: 90.0
+- ref: J9
+  x: 173.99
+  y: 46.99
+  rot: 90.0
+- ref: R1
+  x: 81.92
+  y: 52.7
+- ref: R10
+  x: 62.87
+  y: 52.7
+- ref: R11
+  x: 73.66
+  y: 44.45
+- ref: R12
+  x: 54.61
+  y: 44.45
+- ref: R14
+  x: 105.41
+  y: 48.9
+  rot: 270.0
+- ref: R2
+  x: 186.06
+  y: 52.7
+  rot: 180.0
+- ref: R3
+  x: 167.0
+  y: 52.7
+  rot: 180.0
+- ref: R4
+  x: 151.13
+  y: 52.7
+  rot: 180.0
+- ref: R5
+  x: 100.97
+  y: 52.7
+- ref: R6
+  x: 196.85
+  y: 44.45
+- ref: R7
+  x: 177.8
+  y: 44.45
+- ref: R8
+  x: 158.75
+  y: 44.45
+- ref: R9
+  x: 92.71
+  y: 44.45
+- ref: U1
+  x: 181.61
+  y: 36.83
+  rot: 270.0
+- ref: U10
+  x: 61.59
+  y: 36.83
+  rot: 90.0
+- ref: U2
+  x: 194.31
+  y: 36.83
+  rot: 90.0
+- ref: U3
+  x: 50.16
+  y: 38.73
+- ref: U4
+  x: 144.78
+  y: 48.26
+- ref: U5
+  x: 156.21
+  y: 36.83
+  rot: 270.0
+- ref: U6
+  x: 168.91
+  y: 36.83
+  rot: 90.0
+- ref: U7
+  x: 74.3
+  y: 36.83
+  rot: 270.0
+- ref: U8
+  x: 87.0
+  y: 36.83
+  rot: 90.0
+- ref: U9
+  x: 99.69
+  y: 36.83
+  rot: 270.0
+copper_pours:
+- net: +12V
+  layers: [B.Cu, F.Cu]
+- net: GND
+  layers: [B.Cu, F.Cu]

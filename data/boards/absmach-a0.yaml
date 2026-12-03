@@ -1,0 +1,819 @@
+name: Absmach a0
+slug: absmach-a0
+source: absmach/a0
+format: kicad9
+description: ESP32-C6 IoT gateway base board (ESP32-C6-MINI-1/U) with two MiBUS slots (paired 1x8 sockets) for its plug-in
+  radio modules
+tags: [battery-charging, power-supply]
+key_ics: [ESP32-C6-MINI-1, XL1509-5.0, MCP73831-2-OT]
+outline:
+  width_mm: 54.63
+  height_mm: 86.28
+design_rules:
+  layers: 4
+  min_trace: 0.15mm
+  min_clearance: 0.15mm
+  min_drill: 0.25mm
+  min_via: 0.6mm
+components:
+- ref: C1
+  value: 1uF
+  footprint: 0805
+  lcsc: C28323
+- ref: C10
+  value: 100nF
+  footprint: 0805
+  lcsc: C49678
+- ref: C11
+  value: 100nF
+  footprint: 0805
+  lcsc: C49678
+- ref: C12
+  value: 10uF
+  footprint: 0805
+  lcsc: C15850
+  description: "25V 10uF X5R \xB110% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+- ref: C13
+  value: 10uF
+  footprint: 0805
+  lcsc: C15850
+  description: "25V 10uF X5R \xB110% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+- ref: C14
+  value: 330uF
+  footprint: C_Elec_8x10.2
+  lcsc: C74593
+  description: "330uF 25V \xB120% SMD,D8xL10.2mm Aluminum Electrolytic Capacitors - SMD ROHS"
+- ref: C2
+  value: 1uF
+  footprint: 0805
+  lcsc: C28323
+- ref: C3
+  value: 22uF
+  footprint: 0805
+  lcsc: C45783
+  decouples: U4
+- ref: C4
+  value: 100nF
+  footprint: 0805
+  lcsc: C49678
+  decouples: U4
+- ref: C5
+  value: 4.7uF
+  footprint: 0805
+- ref: C6
+  value: 4.7uF
+  footprint: 0805
+  lcsc: C520074
+  decouples: U5
+- ref: C7
+  value: 4.7uF
+  footprint: 0805
+  lcsc: C520074
+  decouples: U5
+- ref: C8
+  value: 10uF
+  footprint: 0805
+  lcsc: C15850
+  decouples: U6
+- ref: C9
+  value: 10uF
+  footprint: 0805
+  lcsc: C15850
+  description: "25V 10uF X5R \xB110% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+- ref: D1
+  value: 40V 3A 550mV@3A Schottky
+  footprint: SMA-SMB_Universal
+  lcsc: C8678
+  description: 40V 3A 550mV@3A Schottky
+- ref: D10
+  value: LED
+  footprint: '0603'
+  lcsc: C6848499
+- ref: D2
+  value: ESD9B5.0ST5G
+  footprint: SOD-923
+  lcsc: C111566
+  description: ESD protection diode, 5.0Vrwm, SOD-923
+- ref: D3
+  value: ESD9B5.0ST5G
+  footprint: SOD-923
+  lcsc: C111566
+  description: ESD protection diode, 5.0Vrwm, SOD-923
+- ref: D4
+  value: ESD9B5.0ST5G
+  footprint: SOD-923
+  lcsc: C111566
+  description: ESD protection diode, 5.0Vrwm, SOD-923
+- ref: D5
+  value: 1SMA5935A
+  footprint: SMA
+  lcsc: C688905
+- ref: D6
+  value: LED
+  footprint: '0603'
+  lcsc: C6848499
+- ref: D7
+  value: 40V 3A 550mV@3A Schottky
+  footprint: SMA-SMB_Universal
+  lcsc: C8678
+- ref: D8
+  value: 40V 3A 550mV@3A Schottky
+  footprint: SMA-SMB_Universal
+  lcsc: C8678
+- ref: D9
+  value: 40V 3A 550mV@3A Schottky
+  footprint: SMA-SMB_Universal
+  lcsc: C8678
+- ref: F1
+  value: fuse
+  footprint: '1206'
+  lcsc: C3105
+- ref: FB1
+  value: ferrite bead
+  footprint: '1206'
+  lcsc: C668306
+- ref: J1
+  value: 1x8 2.54mm header
+  footprint: 1X8_P2.54mm
+  lcsc: C429957
+  pin_count: 8
+- ref: J10
+  value: SWD 10-pin
+  footprint: 2X5_P1.27mm
+  lcsc: C2935953
+  description: Cortex Debug Connector, standard ARM Cortex-M SWD and JTAG interface
+  pin_count: 10
+  nc_pins: {SWO/TDO: '6', KEY: '7'}
+- ref: J2
+  value: 1x8 2.54mm header
+  footprint: 1X8_P2.54mm
+  lcsc: C429957
+  pin_count: 8
+- ref: J3
+  value: 1x8 2.54mm header
+  footprint: 1X8_P2.54mm
+  lcsc: C429957
+  pin_count: 8
+- ref: J4
+  value: 1x8 2.54mm header
+  footprint: 1X8_P2.54mm
+  lcsc: C429957
+  pin_count: 8
+- ref: J5
+  value: 2x23 2.54mm header
+  footprint: 2X23_P2.54mm
+  lcsc: C725895
+  pin_count: 46
+  nc_pins: {Pin_3: '3', Pin_4: '4', Pin_5: '5', Pin_6: '6', Pin_7: '7', Pin_8: '8', Pin_9: '9', Pin_13: '13', Pin_18: '18',
+    Pin_19: '19', Pin_20: '20', Pin_21: '21', Pin_22: '22', Pin_23: '23', Pin_24: '24', Pin_25: '25', Pin_26: '26', Pin_27: '27',
+    Pin_28: '28', Pin_29: '29', Pin_30: '30', Pin_31: '31', Pin_32: '32', Pin_33: '33', Pin_34: '34', Pin_35: '35', Pin_36: '36',
+    Pin_37: '37', Pin_38: '38', Pin_39: '39', Pin_40: '40', Pin_41: '41', Pin_42: '42', Pin_43: '43', Pin_44: '44', Pin_45: '45',
+    Pin_46: '46'}
+- ref: J6
+  value: 2x23 2.54mm header
+  footprint: 2X23_P2.54mm
+  lcsc: C725895
+  pin_count: 46
+  nc_pins: {Pin_5: '5', Pin_6: '6', Pin_9: '9', Pin_10: '10', Pin_12: '12', Pin_14: '14', Pin_15: '15', Pin_16: '16', Pin_23: '23',
+    Pin_24: '24', Pin_25: '25', Pin_26: '26', Pin_27: '27', Pin_28: '28', Pin_29: '29', Pin_30: '30', Pin_31: '31', Pin_32: '32',
+    Pin_33: '33', Pin_35: '35', Pin_36: '36', Pin_37: '37', Pin_38: '38', Pin_39: '39', Pin_40: '40', Pin_41: '41', Pin_42: '42'}
+- ref: J7
+  value: ESP32 USB
+  footprint: USB-C
+  lcsc: C2765186
+  description: USB 2.0-only 14P Type-C Receptacle connector
+  pin_count: 15
+- ref: J8
+  value: 1x2 5.00mm screw terminal
+  footprint: TerminalBlock_MaiXu_MX126-5.0-02P_1x02
+  lcsc: C8404
+- ref: J9
+  value: BAT_JST_01x02
+  footprint: JST_EH_B2B-EH-A_1x02
+  lcsc: C20079
+- ref: JP1
+  value: solder jumper (NO)
+  footprint: SJ-2
+  description: Solder Jumper, 3-pole, open
+  pin_count: 3
+- ref: L1
+  value: 47uH
+  footprint: L_Chilisin_BMRB00060624
+  lcsc: C5189938
+  current: 2A
+- ref: R1
+  value: 10kohm
+  footprint: 0805
+  lcsc: C17414
+  pullup: MCU_RST
+- ref: R10
+  value: 10kohm
+  footprint: 0805
+  lcsc: C17414
+  description: "125mW Thick Film Resistors 150V \xB1100ppm/\u2103 \xB11% 10k\u03A9 0805 Chip Resistor - Surface"
+  pulldown: FB_5V
+- ref: R11
+  value: 220ohm
+  footprint: '0603'
+  lcsc: C22962
+- ref: R2
+  value: 2.2kohm
+  footprint: 0805
+  lcsc: C17520
+- ref: R3
+  value: 2.2kohm
+  footprint: 0805
+  lcsc: C17520
+- ref: R4
+  value: 10kohm
+  footprint: 0805
+  lcsc: C17414
+  pullup: GPIO9
+- ref: R5
+  value: 10kohm
+  footprint: 0805
+  lcsc: C17414
+  pullup: GPIO8
+- ref: R6
+  value: 5.1kohm
+  footprint: 0805
+  lcsc: C27834
+  pulldown: J7.CC2
+- ref: R7
+  value: 5.1kohm
+  footprint: 0805
+  lcsc: C27834
+  pulldown: J7.CC1
+- ref: R8
+  value: 2kohm
+  footprint: 0805
+  lcsc: C1359
+  pulldown: U5.PROG
+- ref: R9
+  value: 220ohm
+  footprint: 0805
+  lcsc: C17557
+- ref: SW1
+  value: tactile switch
+  footprint: SW_Push_SPST_NO_Alps_SKRK
+  lcsc: C720477
+- ref: SW2
+  value: tactile switch
+  footprint: SW_Push_SPST_NO_Alps_SKRK
+  lcsc: C720477
+- ref: SW5
+  value: SMXS-08K-TP
+  footprint: C5439767
+  manufacturer: SM Switch
+  mpn: SMXS-08K-TP
+  lcsc: C5439767
+  pin_count: 16
+  nc_pins: {'15': '15'}
+- ref: U1
+  value: SMXS-02K-TP
+  footprint: C5439761
+  manufacturer: SM Switch
+  mpn: SMXS-02K-TP
+  lcsc: C5439761
+  pin_count: 4
+- ref: U4
+  value: ESP32-C6-MINI-1/U
+  footprint: XCVR_ESP32-C3-MINI-1U-N4
+  lcsc: C20627095
+  description: ESP32-C6-MINI-1 is a module that supports 2.4 GHz Wi-Fi 6 (802.11 ax)
+  pin_count: 52
+  nc_pins: {NC@4: '4', NC@7: '7', NC@21: '21', NC@32: '32', NC@33: '33', NC@34: '34', NC@35: '35'}
+- ref: U5
+  value: MCP73831-2-OT
+  footprint: SOT-23-5
+  lcsc: C14879
+  description: Single cell, Li-Ion/Li-Po charge management controller, 4.20V, Tri-State Status
+  pin_count: 5
+- ref: U6
+  value: XL1509-5.0
+  footprint: SOIC-8
+  lcsc: C61063
+  description: Buck DC/DC Converter, 2A, 5V Output Voltage, 7-40V Input Voltage
+  pin_count: 8
+- ref: U7
+  value: AMS1117-3.3
+  footprint: SOT-223-3_TabPin2
+  lcsc: C6186
+  description: 1A Low Dropout regulator, positive, 3.3V fixed output, SOT-223
+  pin_count: 3
+- ref: U8
+  value: AMS1117-3.3
+  footprint: SOT-223-3_TabPin2
+  lcsc: C6186
+  description: 1A Low Dropout regulator, positive, 3.3V fixed output, SOT-223
+  pin_count: 3
+nets:
+- name: +3V3
+  pins:
+  - C3.1
+  - C4.1
+  - D10.A
+  - FB1.2
+  - J1.Pin_7
+  - J10.VTref
+  - J4.Pin_7
+  - J6.Pin_3
+  - J6.Pin_4
+  - JP1.C
+  - R1.1
+  - R4.1
+  - R5.1
+  - U4.3V3
+- name: FB_5V
+  pins:
+  - C14.1
+  - C5.1
+  - D2.A2
+  - D6.A
+  - D8.A
+  - J2.Pin_7
+  - J3.Pin_7
+  - J6.Pin_7
+  - J6.Pin_8
+  - J7.VBUS@A4
+  - J7.VBUS@A9
+  - J7.VBUS@B4
+  - J7.VBUS@B9
+  - L1.2
+  - R10.2
+  - U5.VDD
+  - U6.FB
+- name: GND
+  pins:
+  - C1.2
+  - C10.2
+  - C11.2
+  - C12.2
+  - C13.2
+  - C14.2
+  - C2.2
+  - C3.2
+  - C4.2
+  - C5.2
+  - C6.2
+  - C7.2
+  - C8.2
+  - C9.2
+  - D2.A1
+  - D3.A1
+  - D4.A1
+  - D5.A
+  - D9.A
+  - J1.Pin_8
+  - J10.GND@3
+  - J10.GND@5
+  - J10.GNDDetect
+  - J2.Pin_8
+  - J3.Pin_8
+  - J4.Pin_8
+  - J5.Pin_1
+  - J5.Pin_2
+  - J6.Pin_1
+  - J6.Pin_2
+  - J6.Pin_34
+  - J6.Pin_43
+  - J6.Pin_44
+  - J6.Pin_45
+  - J6.Pin_46
+  - J7.GND@A1
+  - J7.GND@A12
+  - J7.GND@B1
+  - J7.GND@B12
+  - J7.SHIELD@S1
+  - J8.Pin_2
+  - J9.Pin_2
+  - R10.1
+  - R11.2
+  - R6.2
+  - R7.2
+  - R8.1
+  - SW1.1
+  - SW2.1
+  - U4.GND@1
+  - U4.GND@11
+  - U4.GND@14
+  - U4.GND@2
+  - U4.GND@36
+  - U4.GND@37
+  - U4.GND@38
+  - U4.GND@39
+  - U4.GND@40
+  - U4.GND@41
+  - U4.GND@42
+  - U4.GND@43
+  - U4.GND@44
+  - U4.GND@45
+  - U4.GND@46
+  - U4.GND@47
+  - U4.GND@48
+  - U4.GND@50
+  - U4.GND@51
+  - U4.GND@52
+  - U4.GND@53
+  - U5.VSS
+  - U6.GND@5
+  - U6.GND@6
+  - U6.GND@7
+  - U6.GND@8
+  - U6.nEN
+  - U7.GND
+  - U8.GND
+- name: GPIO14
+  pins: [U1.1, U1.2, U4.GPIO14]
+- name: GPIO4
+  pins: [SW5.7, SW5.8, U4.MTMS/GPIO4/ADC1_CH4]
+- name: GPIO5
+  pins: [SW5.5, SW5.6, U4.MTDI/GPIO5/ADC1_CH5]
+- name: GPIO6
+  pins: [SW5.3, SW5.4, U4.MTCK/GPIO6/ADC1_CH6]
+- name: GPIO7
+  pins: [SW5.1, SW5.2, U4.MTDO/GPIO7]
+- name: GPIO8
+  pins: [R5.2, U4.GPIO8]
+- name: GPIO9
+  pins: [C2.1, R4.2, SW2.2, U4.GPIO9]
+- name: MCU_RST
+  pins: [C1.1, J10.nRESET, R1.2, SW1.2, U4.EN/CHIP_PU]
+- name: MISO
+  pins: [J1.Pin_5, J4.Pin_5, J6.Pin_21, U4.GPIO19]
+- name: MOSI
+  pins: [J1.Pin_6, J4.Pin_6, J6.Pin_18, U4.GPIO18]
+- name: MTCK
+  pins: [J10.SWCLK/TCK, SW5.13]
+- name: MTDI
+  pins: [J10.NC/TDI, SW5.11]
+- name: MTMS
+  pins: [J10.SWDIO/TMS, SW5.9]
+- name: MiBUS1_1
+  pins: [J1.Pin_1, J5.Pin_10, U1.3]
+- name: MiBUS1_2
+  pins: [J1.Pin_2, J5.Pin_11, U4.GPIO1/ADC1_CH1/XTAL_32K_N]
+- name: MiBUS1_3
+  pins: [J1.Pin_3, J5.Pin_12, U4.GPIO2/ADC1_CH2]
+- name: MiBUS1_4
+  pins: [J3.Pin_1, J5.Pin_14, U4.GPIO3/ADC1_CH3]
+- name: MiBUS1_5
+  pins: [J3.Pin_2, J5.Pin_15, U4.GPIO0/ADC1_CH0/XTAL_32K_P]
+- name: MiBUS1_RX
+  pins: [J3.Pin_3, J6.Pin_11, U4.U0TXD/GPIO16]
+- name: MiBUS1_TX
+  pins: [J3.Pin_4, J6.Pin_13, U4.U0RXD/GPIO17]
+- name: MiBUS2_1
+  pins: [J4.Pin_1, J5.Pin_16, U1.4]
+- name: MiBUS2_2
+  pins: [J4.Pin_2, J5.Pin_17, U4.GPIO22]
+- name: MiBUS2_3
+  pins: [J4.Pin_3, J6.Pin_17, U4.GPIO21]
+- name: MiBUS2_4
+  pins: [J2.Pin_1, U4.GPIO15]
+- name: MiBUS2_5
+  pins: [J2.Pin_2, U4.GPIO23]
+- name: MiBUS2_RX
+  pins: [J2.Pin_3, SW5.12]
+- name: MiBUS2_TX
+  pins: [J2.Pin_4, SW5.10]
+- name: Net-(D1-A)
+  pins: [D1.A, J8.Pin_1]
+- name: Net-(D10-K)
+  pins: [D10.K, R11.1]
+- name: Net-(D6-K)
+  pins: [D6.K, R9.1]
+- name: Net-(D7-K)
+  pins: [D7.K, D8.K, F1.1]
+- name: Net-(D9-K)
+  pins: [D9.K, L1.1, U6.OUT]
+- name: Net-(J7-CC1)
+  pins: [J7.CC1, R7.1]
+- name: Net-(J7-CC2)
+  pins: [J7.CC2, R6.1]
+- name: Net-(JP1-A)
+  pins: [JP1.A, R3.1]
+- name: Net-(JP1-B)
+  pins: [JP1.B, R2.2]
+- name: Net-(U5-PROG)
+  pins: [R8.2, U5.PROG]
+- name: Net-(U5-STAT)
+  pins: [R9.2, U5.STAT]
+- name: Net-(U7-VI)
+  pins: [C10.1, C11.1, C9.1, F1.2, U7.VI, U8.VI]
+- name: Net-(U7-VO)
+  pins: [C12.1, C13.1, FB1.1, U7.VO@2, U8.VO@2]
+- name: SCK
+  pins: [J1.Pin_4, J4.Pin_4, J6.Pin_22, U4.GPIO20]
+- name: SCL
+  pins: [J2.Pin_5, J3.Pin_5, J6.Pin_19, R3.2, SW5.16]
+- name: SDA
+  pins: [J2.Pin_6, J3.Pin_6, J6.Pin_20, R2.1, SW5.14]
+- name: USB_D+
+  pins: [D4.A2, J7.D+@A6, J7.D+@B6, U4.GPIO13/USB_D+]
+- name: USB_D-
+  pins: [D3.A2, J7.D-@A7, J7.D-@B7, U4.GPIO12/USB_D-]
+- name: VBAT
+  pins: [C6.1, C7.1, D7.A, J9.Pin_1, U5.VBAT]
+- name: VIN
+  pins: [C8.1, D1.K, D5.K, U6.VIN]
+positions:
+- ref: C1
+  x: 80.5
+  y: 129.55
+  rot: -90.0
+- ref: C10
+  x: 51.0
+  y: 117.1
+  rot: 180.0
+- ref: C11
+  x: 51.1
+  y: 122.7
+  rot: 180.0
+- ref: C12
+  x: 51.0
+  y: 114.6
+  rot: 180.0
+- ref: C13
+  x: 51.1
+  y: 120.2
+  rot: 180.0
+- ref: C14
+  x: 83.5
+  y: 80.5
+  rot: -90.0
+- ref: C2
+  x: 51.4
+  y: 91.0
+- ref: C3
+  x: 79.7
+  y: 111.8
+- ref: C4
+  x: 75.8
+  y: 111.8
+  rot: 180.0
+- ref: C5
+  x: 50.7
+  y: 79.3
+  rot: -90.0
+- ref: C6
+  x: 58.34
+  y: 79.2
+  rot: -90.0
+- ref: C7
+  x: 60.74
+  y: 79.2
+  rot: -90.0
+- ref: C8
+  x: 69.12
+  y: 90.0
+  rot: 180.0
+- ref: C9
+  x: 89.0
+  y: 74.5
+  rot: -90.0
+- ref: D1
+  x: 52.1
+  y: 63.3
+  rot: 90.0
+- ref: D10
+  x: 71.71
+  y: 99.0
+  rot: 180.0
+- ref: D2
+  x: 85.62
+  y: 58.4
+- ref: D3
+  x: 88.0
+  y: 58.4
+- ref: D4
+  x: 90.2
+  y: 58.4
+  rot: 180.0
+- ref: D5
+  x: 59.8
+  y: 61.5
+  rot: 90.0
+- ref: D6
+  x: 52.2
+  y: 75.8
+  rot: 180.0
+- ref: D7
+  x: 82.4
+  y: 70.9
+  rot: 180.0
+- ref: D8
+  x: 55.5
+  y: 86.0
+  rot: 180.0
+- ref: D9
+  x: 75.5
+  y: 81.0
+  rot: 90.0
+- ref: F1
+  x: 89.0
+  y: 70.0
+  rot: -90.0
+- ref: FB1
+  x: 64.4
+  y: 114.9
+  rot: 90.0
+- ref: J1
+  x: 56.62
+  y: 94.41
+  rot: 90.0
+- ref: J10
+  x: 86.4
+  y: 117.63
+- ref: J2
+  x: 56.0
+  y: 106.5
+  rot: 90.0
+- ref: J3
+  x: 56.62
+  y: 71.42
+  rot: 90.0
+- ref: J4
+  x: 56.0
+  y: 129.48
+  rot: 90.0
+- ref: J5
+  x: 46.9
+  y: 65.66
+  rot: 180.0
+  side: back
+- ref: J6
+  x: 95.1
+  y: 65.6
+  rot: 180.0
+  side: back
+- ref: J7
+  x: 88.6
+  y: 52.37
+  rot: 180.0
+- ref: J8
+  x: 59.45
+  y: 52.83
+  rot: 180.0
+- ref: J9
+  x: 49.0
+  y: 52.0
+  rot: -90.0
+- ref: JP1
+  x: 66.0
+  y: 125.5
+  rot: 180.0
+  side: back
+- ref: L1
+  x: 66.92
+  y: 78.0
+- ref: R1
+  x: 77.9
+  y: 129.6
+  rot: 90.0
+- ref: R10
+  x: 78.0
+  y: 74.5
+- ref: R11
+  x: 71.71
+  y: 101.4
+  rot: 180.0
+- ref: R2
+  x: 67.9
+  y: 121.51
+  rot: -90.0
+- ref: R3
+  x: 64.9
+  y: 121.6
+  rot: 90.0
+- ref: R4
+  x: 51.41
+  y: 94.0
+  rot: 180.0
+- ref: R5
+  x: 66.4
+  y: 118.1
+- ref: R6
+  x: 87.4
+  y: 61.3
+  rot: -90.0
+- ref: R7
+  x: 89.7
+  y: 61.3
+  rot: -90.0
+- ref: R8
+  x: 54.7
+  y: 82.3
+  rot: 180.0
+- ref: R9
+  x: 56.2
+  y: 75.8
+- ref: SW1
+  x: 85.0
+  y: 129.5
+  rot: 180.0
+- ref: SW2
+  x: 51.1
+  y: 98.5
+  rot: 90.0
+- ref: SW5
+  x: 84.1
+  y: 99.13
+  rot: 90.0
+- ref: U1
+  x: 60.6
+  y: 100.4
+  rot: -90.0
+- ref: U4
+  x: 75.9
+  y: 120.1
+  rot: -90.0
+- ref: U5
+  x: 54.7
+  y: 78.95
+  rot: 180.0
+- ref: U6
+  x: 67.03
+  y: 85.5
+  rot: 180.0
+- ref: U7
+  x: 58.0
+  y: 114.0
+- ref: U8
+  x: 57.9
+  y: 122.1
+copper_pours:
+- net: +3V3
+  layers: [B.Cu, F.Cu, In1.Cu, In2.Cu]
+- net: FB_5V
+  layers: [B.Cu, F.Cu, In1.Cu, In2.Cu]
+- net: GND
+  layers: [B.Cu, F.Cu, In1.Cu, In2.Cu]
+- net: GPIO14
+  layers: [F.Cu]
+- net: GPIO4
+  layers: [F.Cu]
+- net: GPIO5
+  layers: [F.Cu]
+- net: GPIO6
+  layers: [F.Cu]
+- net: GPIO7
+  layers: [F.Cu]
+- net: GPIO8
+  layers: [F.Cu]
+- net: GPIO9
+  layers: [F.Cu]
+- net: MCU_RST
+  layers: [F.Cu, In1.Cu]
+- net: MISO
+  layers: [B.Cu, F.Cu, In2.Cu]
+- net: MOSI
+  layers: [B.Cu, F.Cu, In1.Cu, In2.Cu]
+- net: MTCK
+  layers: [F.Cu, In2.Cu]
+- net: MTDI
+  layers: [F.Cu, In2.Cu]
+- net: MTMS
+  layers: [F.Cu, In2.Cu]
+- net: MiBUS1_1
+  layers: [F.Cu]
+- net: MiBUS1_2
+  layers: [F.Cu, In1.Cu, In2.Cu]
+- net: MiBUS1_3
+  layers: [B.Cu, F.Cu, In1.Cu]
+- net: MiBUS1_4
+  layers: [B.Cu, F.Cu, In2.Cu]
+- net: MiBUS1_5
+  layers: [B.Cu, F.Cu, In2.Cu]
+- net: MiBUS1_RX
+  layers: [B.Cu, F.Cu]
+- net: MiBUS1_TX
+  layers: [B.Cu, F.Cu]
+- net: MiBUS2_1
+  layers: [F.Cu, In2.Cu]
+- net: MiBUS2_2
+  layers: [F.Cu, In1.Cu]
+- net: MiBUS2_3
+  layers: [B.Cu, F.Cu, In1.Cu]
+- net: MiBUS2_4
+  layers: [F.Cu]
+- net: MiBUS2_5
+  layers: [F.Cu, In1.Cu]
+- net: MiBUS2_RX
+  layers: [F.Cu, In1.Cu]
+- net: MiBUS2_TX
+  layers: [F.Cu]
+- net: SCK
+  layers: [B.Cu, F.Cu, In1.Cu, In2.Cu]
+- net: SCL
+  layers: [B.Cu, F.Cu, In1.Cu, In2.Cu]
+- net: SDA
+  layers: [F.Cu, In2.Cu]
+- net: USB_D+
+  layers: [F.Cu]
+- net: USB_D-
+  layers: [F.Cu]
+- net: VBAT
+  layers: [F.Cu, In2.Cu]
+- net: VIN
+  layers: [F.Cu]

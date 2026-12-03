@@ -15,15 +15,6 @@ design_rules:
   min_drill: 0.4mm
   min_via: 0.8mm
 components:
-- ref: +3.3V1
-  value: TESTPAD
-  footprint: TEST_PAD40x70_SQUARE
-- ref: +5V1
-  value: TESTPAD
-  footprint: TEST_PAD40x70_SQUARE
-- ref: +5V_USB1
-  value: TESTPAD
-  footprint: TEST_PAD40x70_SQUARE
 - ref: BAT1
   value: PH2.0-2PWB
   footprint: PH2.0-2PWB
@@ -91,12 +82,6 @@ components:
   value: WPM2015-3/TR
   footprint: SOT23
   pin_count: 3
-- ref: GND1
-  value: TESTPAD
-  footprint: TEST_PAD40x70_SQUARE
-- ref: GND2
-  value: TESTPAD
-  footprint: TEST_PAD40x70_SQUARE
 - ref: L1
   value: 2.2uH
   footprint: YS75_7X8MM
@@ -226,12 +211,6 @@ components:
   mpn: A40-00119-A52-12
   pin_count: 17
   nc_pins: {SBU1: A8, SBU2: B8}
-- ref: VBAT1
-  value: TESTPAD
-  footprint: TEST_PAD40x70_SQUARE
-- ref: VBUS1
-  value: TESTPAD
-  footprint: TEST_PAD40x70_SQUARE
 - ref: pUEXT1
   value: SH1.0-10P-90D
   footprint: SM10B-SRSS-TB
@@ -239,7 +218,6 @@ components:
 nets:
 - name: +3.3V
   pins:
-  - +3.3V1.Pad
   - C1.2
   - C10.1
   - EXT1.1
@@ -254,10 +232,9 @@ nets:
   - UEXT4.1
   - pUEXT1.P1
 - name: +5V
-  pins: [+5V1.Pad, C6.1, D3.K@1, PWR_In/Out1.P2@3, R7.1]
+  pins: [C6.1, D3.K@1, PWR_In/Out1.P2@3, R7.1]
 - name: +5V_USB
   pins:
-  - +5V_USB1.Pad
   - C2.1
   - CHARGING1.A
   - D2.A@2
@@ -347,7 +324,7 @@ nets:
 - name: /SW1
   pins: [L2.1, U3.SW]
 - name: /VBUS
-  pins: [D4.A@2, USB-PWR_In1.VBUS@A4, USB-PWR_In1.VBUS@A9, USB-PWR_In1.VBUS@B4, USB-PWR_In1.VBUS@B9, VBUS1.Pad]
+  pins: [D4.A@2, USB-PWR_In1.VBUS@A4, USB-PWR_In1.VBUS@A9, USB-PWR_In1.VBUS@B4, USB-PWR_In1.VBUS@B9]
 - name: GND
   pins:
   - BAT1.P0@0
@@ -360,8 +337,6 @@ nets:
   - C6.2
   - C8.2
   - EXT1.2
-  - GND1.Pad
-  - GND2.Pad
   - PWR_In/Out1.P0@0
   - PWR_In/Out1.P1
   - R1.2
@@ -405,20 +380,8 @@ nets:
 - name: Net-(USB-PWR_In1-CC2)
   pins: [R5.2, USB-PWR_In1.CC2]
 - name: VBAT
-  pins: [BAT1.P1, FET1.3, R13.1, U1.VBAT, VBAT1.Pad]
+  pins: [BAT1.P1, FET1.3, R13.1, U1.VBAT]
 positions:
-- ref: +3.3V1
-  x: 226.0
-  y: 87.0
-  side: back
-- ref: +5V1
-  x: 226.0
-  y: 89.5
-  side: back
-- ref: +5V_USB1
-  x: 240.5
-  y: 143.0
-  side: back
 - ref: BAT1
   x: 228.0
   y: 133.0
@@ -480,16 +443,6 @@ positions:
   x: 242.0
   y: 78.5
   rot: 90.0
-  side: back
-- ref: GND1
-  x: 235.5
-  y: 143.0
-  rot: -90.0
-  side: back
-- ref: GND2
-  x: 226.0
-  y: 82.0
-  rot: 180.0
   side: back
 - ref: L1
   x: 246.75
@@ -622,15 +575,6 @@ positions:
 - ref: USB-PWR_In1
   x: 266.0
   y: 131.0
-  side: back
-- ref: VBAT1
-  x: 226.0
-  y: 84.5
-  side: back
-- ref: VBUS1
-  x: 238.0
-  y: 143.0
-  rot: -90.0
   side: back
 - ref: pUEXT1
   x: 226.25

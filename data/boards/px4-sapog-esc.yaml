@@ -982,9 +982,9 @@ nets:
   - R2.1
   - R26.1
   - R3.1
-- name: VSENSE
+- name: VSENSEN
   pins: [IC7.VSENSE-, R14.S2]
-- name: VSENSE_2
+- name: VSENSEP
   pins: [IC7.VSENSE+, R14.S1]
 - name: WP
   pins: [IC2.WP, R26.2]

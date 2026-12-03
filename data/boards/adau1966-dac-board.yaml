@@ -1,0 +1,3567 @@
+name: ADAU1966 DAC Board
+slug: adau1966-dac-board
+source: ohdsp/DAC-ADAU1966
+format: kicad_legacy
+description: 16-channel 24-bit/192 kHz audio DAC (ADAU1966) with differential outputs and passive output filters on every
+  channel
+tags: [adc-dac, audio, power-supply]
+key_ics: [ADAU1966, TPS7A4501, ADM811ZART]
+outline:
+  width_mm: 100.0
+  height_mm: 100.0
+design_rules:
+  layers: 4
+  min_trace: 0.13mm
+  min_clearance: 0.18mm
+  min_drill: 0.3mm
+  min_via: 0.4mm
+components:
+- ref: C301
+  value: 220uF
+  footprint: CAP-TH-D8mmP3.5mm
+  voltage: 25V
+  description: Aluminium electrolytic low impedance capacitor - eg Panasonic FC or FR parts
+- ref: C302
+  value: 22uF
+  footprint: 0805
+  voltage: 25V
+  description: Ceramic capacitor
+  tolerance: 20%
+- ref: C303
+  value: 100nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C304
+  value: 100pF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 5%
+- ref: C305
+  value: 10nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C306
+  value: 220uF
+  footprint: CAP-TH-D8mmP3.5mm
+  voltage: 25V
+  description: Aluminium electrolytic low impedance capacitor - eg Panasonic FC or FR parts
+- ref: C307
+  value: 22uF
+  footprint: 0805
+  voltage: 25V
+  description: Ceramic capacitor
+  tolerance: 20%
+- ref: C308
+  value: 22uF
+  footprint: 0805
+  voltage: 25V
+  description: Ceramic capacitor
+  tolerance: 20%
+- ref: C309
+  value: 100pF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 5%
+- ref: C310
+  value: 100nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C311
+  value: 100nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C312
+  value: 220uF
+  footprint: CAP-TH-D8mmP3.5mm
+  voltage: 25V
+  description: Aluminium electrolytic low impedance capacitor - eg Panasonic FC or FR parts
+- ref: C313
+  value: 10nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C314
+  value: 10nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C315
+  value: 22uF
+  footprint: 0805
+  voltage: 25V
+  description: Ceramic capacitor
+  tolerance: 20%
+- ref: C316
+  value: 100nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C317
+  value: 22uF
+  footprint: 0805
+  voltage: 10V
+  description: Ceramic capacitor
+  tolerance: 20%
+- ref: C318
+  value: 10nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C320
+  value: 22uF
+  footprint: 0805
+  voltage: 10V
+  description: Ceramic capacitor
+  tolerance: 20%
+- ref: C321
+  value: 100nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C322
+  value: 10nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C323
+  value: 22uF
+  footprint: 0805
+  voltage: 10V
+  description: Ceramic capacitor
+  tolerance: 20%
+  decouples: U302
+- ref: C324
+  value: 100nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+  decouples: U302
+- ref: C325
+  value: 220uF
+  footprint: CAP-TH-D6.3mmP2.5mm
+  voltage: 10V
+  description: Aluminium electrolytic low impedance capacitor - eg Panasonic FC or FR parts
+- ref: C326
+  value: 10nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+  decouples: U302
+- ref: C327
+  value: 22uF
+  footprint: 0805
+  voltage: 10V
+  description: Ceramic capacitor
+  tolerance: 20%
+- ref: C328
+  value: 100nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C329
+  value: 10nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C401
+  value: 100pF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 5%
+- ref: C402
+  value: 220uF
+  footprint: CAP-TH-D6.3mmP2.5mm
+  voltage: 10V
+  description: Aluminium electrolytic low impedance capacitor - eg Panasonic FC or FR parts
+- ref: C403
+  value: 22uF
+  footprint: 0805
+  voltage: 10V
+  description: Ceramic capacitor
+  tolerance: 20%
+- ref: C404
+  value: 100nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C405
+  value: 1uF
+  footprint: '0603'
+  voltage: 10V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C406
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C407
+  value: 10nF
+  footprint: '0603'
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C408
+  value: 1uF
+  footprint: '0603'
+  voltage: 10V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C409
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C410
+  value: 10nF
+  footprint: '0603'
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C411
+  value: 5.6nF
+  footprint: '0603'
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C412
+  value: 1uF
+  footprint: '0603'
+  voltage: 10V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C413
+  value: 390pF
+  footprint: '0603'
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 5%
+- ref: C414
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C415
+  value: 10nF
+  footprint: '0603'
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C416
+  value: 22uF
+  footprint: 0805
+  voltage: 10V
+  description: Ceramic capacitor
+  tolerance: 20%
+- ref: C417
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C418
+  value: 220uF
+  footprint: CAP-TH-D6.3mmP2.5mm
+  voltage: 10V
+  description: Aluminium electrolytic low impedance capacitor - eg Panasonic FC or FR parts
+- ref: C419
+  value: 100pF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 5%
+- ref: C420
+  value: 22uF
+  footprint: 0805
+  voltage: 10V
+  description: Ceramic capacitor
+  tolerance: 20%
+- ref: C421
+  value: 220uF
+  footprint: CAP-TH-D6.3mmP2.5mm
+  voltage: 10V
+  description: Aluminium electrolytic low impedance capacitor - eg Panasonic FC or FR parts
+- ref: C422
+  value: 100nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C423
+  value: 22uF
+  footprint: 0805
+  voltage: 10V
+  description: Ceramic capacitor
+  tolerance: 20%
+- ref: C424
+  value: 220uF
+  footprint: CAP-TH-D6.3mmP2.5mm
+  voltage: 10V
+  description: Aluminium electrolytic low impedance capacitor - eg Panasonic FC or FR parts
+- ref: C425
+  value: 10uF
+  footprint: 0805
+  voltage: 10V
+  description: Ceramic capacitor
+  tolerance: 20%
+  decouples: U401
+- ref: C426
+  value: 100nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C427
+  value: 22uF
+  footprint: 0805
+  voltage: 10V
+  description: Ceramic capacitor
+  tolerance: 20%
+- ref: C428
+  value: 100nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+  decouples: U401
+- ref: C429
+  value: 1uF
+  footprint: '0603'
+  voltage: 10V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C430
+  value: 100nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C431
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C432
+  value: 1uF
+  footprint: '0603'
+  voltage: 10V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C433
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C434
+  value: 100nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C436
+  value: 100nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C437
+  value: 100pF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 5%
+- ref: C438
+  value: 220uF
+  footprint: CAP-TH-D6.3mmP2.5mm
+  voltage: 10V
+  description: Aluminium electrolytic low impedance capacitor - eg Panasonic FC or FR parts
+- ref: C439
+  value: 100nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C440
+  value: 22uF
+  footprint: 0805
+  voltage: 10V
+  description: Ceramic capacitor
+  tolerance: 20%
+- ref: C441
+  value: 100nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C442
+  value: 470nF
+  footprint: '0603'
+  voltage: 10V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C443
+  value: 47uF
+  footprint: CAP-TH-D6.3mmP2.5mm
+  voltage: 10V
+  description: Aluminium electrolytic low impedance capacitor - eg Panasonic FC or FR parts
+- ref: C444
+  value: 470nF
+  footprint: '0603'
+  voltage: 10V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C445
+  value: 470nF
+  footprint: '0603'
+  voltage: 10V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C446
+  value: 100nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C447
+  value: 10nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C448
+  value: 470nF
+  footprint: '0603'
+  voltage: 10V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C449
+  value: 47uF
+  footprint: CAP-TH-D6.3mmP2.5mm
+  voltage: 10V
+  description: Aluminium electrolytic low impedance capacitor - eg Panasonic FC or FR parts
+- ref: C450
+  value: 100nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C451
+  value: 10nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C452
+  value: 1uF
+  footprint: '0603'
+  voltage: 10V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C453
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C454
+  value: 1uF
+  footprint: '0603'
+  voltage: 10V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C455
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C456
+  value: 1uF
+  footprint: '0603'
+  voltage: 10V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C457
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C458
+  value: 1uF
+  footprint: '0603'
+  voltage: 10V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C459
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C460
+  value: 100nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 10%
+- ref: C461
+  value: 10uF
+  footprint: 0805
+  voltage: 10V
+  description: Ceramic capacitor
+  tolerance: 20%
+- ref: C501
+  value: 2.7nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 5%
+- ref: C502
+  value: 2.7nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 5%
+- ref: C503
+  value: 2.7nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 5%
+- ref: C504
+  value: 2.7nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 5%
+- ref: C505
+  value: 2.7nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 5%
+- ref: C506
+  value: 2.7nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 5%
+- ref: C507
+  value: 2.7nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 5%
+- ref: C508
+  value: 2.7nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 5%
+- ref: C509
+  value: 2.7nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 5%
+- ref: C510
+  value: 2.7nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 5%
+- ref: C511
+  value: 2.7nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 5%
+- ref: C512
+  value: 2.7nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 5%
+- ref: C513
+  value: 2.7nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 5%
+- ref: C514
+  value: 2.7nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 5%
+- ref: C515
+  value: 2.7nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 5%
+- ref: C516
+  value: 2.7nF
+  footprint: 0805
+  voltage: 50V
+  description: Ceramic capacitor
+  tolerance: 5%
+- ref: D301
+  value: SS14L
+  footprint: DIODE-SOD-123
+  description: SS14L 1A 40V Schottky rectifier - Sub-SMA (SOD-123)
+- ref: D302
+  value: SS14L
+  footprint: DIODE-SOD-123
+  description: SS14L 1A 40V Schottky rectifier - Sub-SMA (SOD-123)
+- ref: D303
+  value: SS14L
+  footprint: DIODE-SOD-123
+  description: SS14L 1A 40V Schottky rectifier - Sub-SMA (SOD-123)
+- ref: D304
+  value: SS14L
+  footprint: DIODE-SOD-123
+  description: SS14L 1A 40V Schottky rectifier - Sub-SMA (SOD-123)
+- ref: D305
+  value: B130LAW-7-F
+  footprint: DIODE-SOD-123
+  description: 1A 30V Schottky Rectifier - SOD-123 - Low Vf (<0.3V@100mA)
+- ref: D306
+  value: SS14L
+  footprint: DIODE-SOD-123
+  description: SS14L 1A 40V Schottky rectifier - Sub-SMA (SOD-123)
+- ref: D307
+  value: SS14L
+  footprint: DIODE-SOD-123
+  description: SS14L 1A 40V Schottky rectifier - Sub-SMA (SOD-123)
+- ref: D308
+  value: SS14L
+  footprint: DIODE-SOD-123
+  description: SS14L 1A 40V Schottky rectifier - Sub-SMA (SOD-123)
+- ref: D309
+  value: Green LED 1206
+  footprint: '1206'
+  description: Green LED - SMD - Vf 1.8V to 2.2V
+- ref: D310
+  value: SS14L
+  footprint: DIODE-SOD-123
+  description: SS14L 1A 40V Schottky rectifier - Sub-SMA (SOD-123)
+- ref: JP401
+  value: 2x1 1.00mm header
+  footprint: CONN_SIL_2_1MM
+  description: 1x2 2.54mm pitch pin header
+- ref: JP402
+  value: 2x1 1.00mm header
+  footprint: CONN_SIL_2_1MM
+  description: 1x2 2.54mm pitch pin header
+- ref: JP403
+  value: 2x1 1.00mm header
+  footprint: CONN_SIL_2_1MM
+  description: 1x2 2.54mm pitch pin header
+- ref: JP404
+  value: 2x1 1.00mm header
+  footprint: CONN_SIL_2_1MM
+  description: 1x2 2.54mm pitch pin header
+- ref: JP405
+  value: 2x1 1.00mm header
+  footprint: CONN_SIL_2_1MM
+  description: 1x2 2.54mm pitch pin header
+- ref: JP406
+  value: 2x1 1.00mm header
+  footprint: CONN_SIL_2_1MM
+  description: 1x2 2.54mm pitch pin header
+- ref: JP407
+  value: 2x1 1.00mm header
+  footprint: CONN_SIL_2_1MM
+  description: 1x2 2.54mm pitch pin header
+- ref: L301
+  value: 600R@100MHz
+  footprint: 0805
+  description: Ferrite bead, current rating 0.3A or higher, 600R@100MHz
+- ref: L302
+  value: 600R@100MHz
+  footprint: 0805
+  description: Ferrite bead, current rating 0.3A or higher, 600R@100MHz
+- ref: L401
+  value: 600R@100MHz
+  footprint: 0805
+  description: Ferrite bead, current rating 0.3A or higher, 600R@100MHz
+- ref: L402
+  value: 600R@100MHz
+  footprint: 0805
+  description: Ferrite bead, current rating 0.3A or higher, 600R@100MHz
+- ref: L403
+  value: 600R@100MHz
+  footprint: 0805
+  description: Ferrite bead, current rating 0.3A or higher, 600R@100MHz
+- ref: P201
+  value: 2x5 1.00mm header
+  footprint: CONN_DIL_2X5
+  description: 2x5 2.54mm pitch box header
+  pin_count: 10
+- ref: P202
+  value: 2x5 1.00mm header
+  footprint: CONN_DIL_2X5
+  description: 2x5 2.54mm pitch box header
+  pin_count: 10
+- ref: P203
+  value: 2x5 1.00mm header
+  footprint: CONN_DIL_2X5
+  description: 2x5 2.54mm pitch box header
+  pin_count: 10
+- ref: P204
+  value: 2x5 1.00mm header
+  footprint: CONN_DIL_2X5
+  description: 2x5 2.54mm pitch box header
+  pin_count: 10
+- ref: P205
+  value: 3x1 1.00mm header
+  footprint: CONN_SIL_3_1MM
+  description: 1x3 2.54mm pitch pin header
+  pin_count: 3
+- ref: P206
+  value: 2x6 1.00mm header
+  footprint: CONN_DIL_2X6
+  description: 2x6 2.54mm pitch box header
+  pin_count: 12
+- ref: P303
+  value: 2x1 2.54mm header
+  footprint: CONN-2WAY-2.54mm-3.81mm-SPACING
+  description: 2 way screw terminal, 2.54mm to 3.81mm pitch
+- ref: P304
+  value: 2x1 2.54mm header
+  footprint: CONN-2WAY-2.54mm-3.81mm-SPACING
+  description: 2 way screw terminal, 2.54mm to 3.81mm pitch
+- ref: P410
+  value: 2x1 1.00mm header
+  footprint: CONN_SIL_2_1MM
+  description: 1x2 2.54mm pitch pin header
+- ref: P501
+  value: 2x10 1.00mm header
+  footprint: CONN_DIL_2X10
+  description: 2x10 2.54mm pitch box header
+  pin_count: 20
+- ref: P502
+  value: 2x10 1.00mm header
+  footprint: CONN_DIL_2X10
+  description: 2x10 2.54mm pitch box header
+  pin_count: 20
+- ref: P503
+  value: 2x10 1.00mm header
+  footprint: CONN_DIL_2X10
+  description: 2x10 2.54mm pitch box header
+  pin_count: 20
+- ref: P504
+  value: 2x10 1.00mm header
+  footprint: CONN_DIL_2X10
+  description: 2x10 2.54mm pitch box header
+  pin_count: 20
+- ref: R101
+  value: 1kohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+  pulldown: /ADAU1966/DACOUT_SDATA5
+- ref: R102
+  value: 1kohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+  pulldown: /ADAU1966/DACOUT_SDATA6
+- ref: R208
+  value: 10kohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+  pulldown: P203.2
+- ref: R209
+  value: 10kohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+  pulldown: P203.4
+- ref: R210
+  value: 10kohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+  pulldown: P203.6
+- ref: R211
+  value: 10kohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+  pulldown: P204.2
+- ref: R212
+  value: 10kohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+  pulldown: P204.4
+- ref: R213
+  value: 10kohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+  pulldown: P204.6
+- ref: R216
+  value: 10kohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+  pulldown: P202.2
+- ref: R217
+  value: 10kohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+  pulldown: P202.4
+- ref: R218
+  value: 10kohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+  pulldown: P202.6
+- ref: R219
+  value: 0ohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+- ref: R220
+  value: 0ohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+- ref: R221
+  value: 0ohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+- ref: R222
+  value: 0ohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+- ref: R223
+  value: 0ohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+- ref: R224
+  value: 0ohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+- ref: R225
+  value: 0ohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+- ref: R226
+  value: 75ohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+- ref: R227
+  value: 0ohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+- ref: R228
+  value: 0ohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+- ref: R229
+  value: 0ohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+- ref: R230
+  value: 0ohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+- ref: R231
+  value: 0ohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+- ref: R301
+  value: 47ohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+- ref: R302
+  value: 47ohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+- ref: R303
+  value: 47kohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+- ref: R309
+  value: 2.2kohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+  pulldown: U303.5
+- ref: R310
+  value: 0ohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+- ref: R311
+  value: 6.8kohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+- ref: R312
+  value: 470ohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+- ref: R401
+  value: 10kohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+- ref: R402
+  value: 47ohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+- ref: R405
+  value: 10kohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+- ref: R407
+  value: 10kohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+- ref: R409
+  value: 10kohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+- ref: R411
+  value: 562ohm
+  footprint: '0603'
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+- ref: R412
+  value: 10kohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+- ref: R414
+  value: 10kohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+- ref: R416
+  value: 10kohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+- ref: R418
+  value: 47ohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+- ref: R419
+  value: 1kohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+- ref: R420
+  value: 100kohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+  pulldown: U401.2
+- ref: R421
+  value: 100ohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+- ref: R422
+  value: 47ohm
+  footprint: 0805
+  power: 100mW
+  description: Thick or thin film resistor
+  tolerance: 1%
+- ref: R501
+  value: 240ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R502
+  value: 240ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R503
+  value: 240ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R504
+  value: 240ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R505
+  value: 240ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R506
+  value: 240ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R507
+  value: 240ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R508
+  value: 240ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R509
+  value: 240ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R510
+  value: 240ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R511
+  value: 240ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R512
+  value: 240ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R513
+  value: 240ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R514
+  value: 240ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R515
+  value: 240ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R516
+  value: 240ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R517
+  value: 100ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R518
+  value: 100ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R519
+  value: 100ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R520
+  value: 100ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R521
+  value: 100ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R522
+  value: 100ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R523
+  value: 100ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R524
+  value: 100ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R525
+  value: 100ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R526
+  value: 100ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R527
+  value: 100ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R528
+  value: 100ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R529
+  value: 100ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R530
+  value: 100ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R531
+  value: 100ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R532
+  value: 100ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R533
+  value: 100kohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+  pulldown: P501.4
+- ref: R534
+  value: 100kohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+  pulldown: P501.6
+- ref: R535
+  value: 100kohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+  pulldown: P501.8
+- ref: R536
+  value: 100kohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+  pulldown: P501.10
+- ref: R537
+  value: 100kohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+  pulldown: P501.12
+- ref: R538
+  value: 100kohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+  pulldown: P501.14
+- ref: R539
+  value: 100kohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+  pulldown: P501.16
+- ref: R540
+  value: 100kohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+  pulldown: P501.18
+- ref: R541
+  value: 100kohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+  pulldown: P502.4
+- ref: R542
+  value: 100kohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+  pulldown: P502.6
+- ref: R543
+  value: 100kohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+  pulldown: P502.8
+- ref: R544
+  value: 100kohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+  pulldown: P502.10
+- ref: R545
+  value: 100kohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+  pulldown: P502.12
+- ref: R546
+  value: 100kohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+  pulldown: P502.14
+- ref: R547
+  value: 100kohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+  pulldown: P502.16
+- ref: R548
+  value: 100kohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+  pulldown: P502.18
+- ref: R549
+  value: 240ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R550
+  value: 240ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R551
+  value: 240ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R552
+  value: 240ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R553
+  value: 240ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R554
+  value: 240ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R555
+  value: 240ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R556
+  value: 240ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R557
+  value: 240ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R558
+  value: 240ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R559
+  value: 240ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R560
+  value: 240ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R561
+  value: 240ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R562
+  value: 240ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R563
+  value: 240ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R564
+  value: 240ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R565
+  value: 100ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R566
+  value: 100ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R567
+  value: 100ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R568
+  value: 100ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R569
+  value: 100ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R570
+  value: 100ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R571
+  value: 100ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R572
+  value: 100ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R573
+  value: 100ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R574
+  value: 100ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R575
+  value: 100ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R576
+  value: 100ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R577
+  value: 100ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R578
+  value: 100ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R579
+  value: 100ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R580
+  value: 100ohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+- ref: R581
+  value: 100kohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+  pulldown: P503.4
+- ref: R582
+  value: 100kohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+  pulldown: P503.6
+- ref: R583
+  value: 100kohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+  pulldown: P503.8
+- ref: R584
+  value: 100kohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+  pulldown: P503.10
+- ref: R585
+  value: 100kohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+  pulldown: P503.12
+- ref: R586
+  value: 100kohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+  pulldown: P503.14
+- ref: R587
+  value: 100kohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+  pulldown: P503.16
+- ref: R588
+  value: 100kohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+  pulldown: P503.18
+- ref: R589
+  value: 100kohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+  pulldown: P504.4
+- ref: R590
+  value: 100kohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+  pulldown: P504.6
+- ref: R591
+  value: 100kohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+  pulldown: P504.8
+- ref: R592
+  value: 100kohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+  pulldown: P504.10
+- ref: R593
+  value: 100kohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+  pulldown: P504.12
+- ref: R594
+  value: 100kohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+  pulldown: P504.14
+- ref: R595
+  value: 100kohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+  pulldown: P504.16
+- ref: R596
+  value: 100kohm
+  footprint: '1206'
+  power: 250mW
+  description: MELF0204 1% =>250mW or 1206 1% =>250mW
+  tolerance: 1%
+  pulldown: P504.18
+- ref: U301
+  value: TLV1117LV33DCY
+  footprint: IC-SOT-223
+  description: TLV1117LV 1-A, Positive Fixed-Voltage, Low-Dropout Regulator - Fixed 3V3
+  pin_count: 3
+- ref: U302
+  value: TLV70025DDC
+  footprint: IC-SOT23-5
+  description: TLV700 200-mA, Low-IQ, Low-Dropout Regulator for Portable Devices - Fixed 2V5
+  pin_count: 5
+  nc_pins: {'4': '4'}
+- ref: U303
+  value: TPS7A4501
+  footprint: IC-SOT223-6
+  description: TPS7A45xx Low-Noise Fast-Transient-Response 1.5-A Low-Dropout Voltage Regulators - Adjustable
+  pin_count: 5
+- ref: U401
+  value: ADM811ZART
+  footprint: IC-SOT143
+  description: Microprocessor Supervisory - 2V32 Typical Threshold
+  pin_count: 4
+- ref: U402
+  value: IC-DAC-ADAU1966
+  footprint: IC-LQFP80-P065
+  description: 16-Channel High Performance Differential Output, 192 kHz, 24-Bit DAC
+  pin_count: 80
+  nc_pins: {'23': '23'}
+nets:
+- name: /ADAU1966/AVDD
+  pins:
+  - C438.1
+  - C440.1
+  - C441.1
+  - C442.1
+  - C443.1
+  - C445.1
+  - C446.1
+  - C447.1
+  - C449.1
+  - C450.1
+  - C451.1
+  - C452.1
+  - C453.1
+  - C454.1
+  - C455.1
+  - C456.1
+  - C457.1
+  - C458.1
+  - C459.1
+  - L403.2
+  - R422.1
+  - U402.12
+  - U402.3
+  - U402.49
+  - U402.58
+- name: /ADAU1966/DACOUT_LRCLK
+  pins: [R223.2, U402.28]
+- name: /ADAU1966/DACOUT_SDATA1
+  pins: [R225.2, U402.38]
+- name: /ADAU1966/DACOUT_SDATA2
+  pins: [R219.2, U402.37]
+- name: /ADAU1966/DACOUT_SDATA3
+  pins: [R220.2, U402.36]
+- name: /ADAU1966/DACOUT_SDATA4
+  pins: [R221.2, U402.35]
+- name: /ADAU1966/DACOUT_SDATA5
+  pins: [R101.1, U402.34]
+- name: /ADAU1966/DACOUT_SDATA6
+  pins: [R102.1, U402.33]
+- name: /ADAU1966/DAC_CLK
+  pins: [JP404.1, R227.1, R409.1, U402.44]
+- name: /ADAU1966/DAC_CS
+  pins: [JP405.1, R229.1, R412.1, U402.45]
+- name: /ADAU1966/DAC_MISO
+  pins: [JP403.1, R226.1, R407.1, U402.43]
+- name: /ADAU1966/DAC_MOSI
+  pins: [JP402.1, R228.1, R405.1, U402.42]
+- name: /ADAU1966/DAC_RESET
+  pins: [C439.1, R421.1, U402.47]
+- name: /ADAU1966/DSDATA7
+  pins: [JP406.1, R414.1, U402.32]
+- name: /ADAU1966/DSDATA8
+  pins: [JP407.1, R416.1, U402.31]
+- name: /ADAU1966/DVDD
+  pins:
+  - C402.1
+  - C403.1
+  - C404.1
+  - C405.1
+  - C406.1
+  - C407.1
+  - C408.1
+  - C409.1
+  - C410.1
+  - C412.1
+  - C414.1
+  - C415.1
+  - C416.1
+  - C417.1
+  - L401.2
+  - R402.1
+  - U402.16
+  - U402.20
+  - U402.29
+  - U402.41
+- name: /ADAU1966/IOVDD
+  pins:
+  - C421.1
+  - C423.1
+  - C426.1
+  - C429.1
+  - C431.1
+  - C432.1
+  - C433.1
+  - L402.2
+  - R418.1
+  - U402.22
+  - U402.39
+- name: /ADAU1966/LF
+  pins: [C411.1, C413.1, U402.15]
+- name: /ADAU1966/MAN_RST_IN
+  pins: [C436.1, P410.1, R230.1, R419.2]
+- name: /ADAU1966/MCLK
+  pins: [R222.2, U402.17]
+- name: /ADAU1966/OUT_10P
+  pins: [R551.1, U402.74]
+- name: /ADAU1966/OUT_11P
+  pins: [R553.1, U402.76]
+- name: /ADAU1966/OUT_12P
+  pins: [R555.1, U402.78]
+- name: /ADAU1966/OUT_13P
+  pins: [R557.1, U402.4]
+- name: /ADAU1966/OUT_14P
+  pins: [R559.1, U402.6]
+- name: /ADAU1966/OUT_15P
+  pins: [R561.1, U402.8]
+- name: /ADAU1966/OUT_16P
+  pins: [R563.1, U402.10]
+- name: /ADAU1966/OUT_1P
+  pins: [R501.1, U402.50]
+- name: /ADAU1966/OUT_2P
+  pins: [R503.1, U402.52]
+- name: /ADAU1966/OUT_3P
+  pins: [R505.1, U402.54]
+- name: /ADAU1966/OUT_4P
+  pins: [R507.1, U402.56]
+- name: /ADAU1966/OUT_5P
+  pins: [R509.1, U402.64]
+- name: /ADAU1966/OUT_6P
+  pins: [R511.1, U402.66]
+- name: /ADAU1966/OUT_7P
+  pins: [R513.1, U402.68]
+- name: /ADAU1966/OUT_8P
+  pins: [R515.1, U402.70]
+- name: /ADAU1966/OUT_9P
+  pins: [R549.1, U402.72]
+- name: /ADAU1966/SA
+  pins: [JP401.1, R401.1, U402.46]
+- name: /AnaloguePassiveFilters/N1
+  pins: [R502.1, U402.51]
+- name: /AnaloguePassiveFilters/N10
+  pins: [R552.1, U402.75]
+- name: /AnaloguePassiveFilters/N11
+  pins: [R554.1, U402.77]
+- name: /AnaloguePassiveFilters/N12
+  pins: [R556.1, U402.79]
+- name: /AnaloguePassiveFilters/N13
+  pins: [R558.1, U402.5]
+- name: /AnaloguePassiveFilters/N14
+  pins: [R560.1, U402.7]
+- name: /AnaloguePassiveFilters/N15
+  pins: [R562.1, U402.9]
+- name: /AnaloguePassiveFilters/N16
+  pins: [R564.1, U402.11]
+- name: /AnaloguePassiveFilters/N2
+  pins: [R504.1, U402.53]
+- name: /AnaloguePassiveFilters/N3
+  pins: [R506.1, U402.55]
+- name: /AnaloguePassiveFilters/N4
+  pins: [R508.1, U402.57]
+- name: /AnaloguePassiveFilters/N5
+  pins: [R510.1, U402.65]
+- name: /AnaloguePassiveFilters/N6
+  pins: [R512.1, U402.67]
+- name: /AnaloguePassiveFilters/N7
+  pins: [R514.1, U402.69]
+- name: /AnaloguePassiveFilters/N8
+  pins: [R516.1, U402.71]
+- name: /AnaloguePassiveFilters/N9
+  pins: [R550.1, U402.73]
+- name: /Connectors/BCLK
+  pins: [R224.2, U402.27]
+- name: GNDA
+  pins:
+  - C301.2
+  - C302.2
+  - C303.2
+  - C305.2
+  - C306.2
+  - C307.2
+  - C308.2
+  - C310.2
+  - C311.2
+  - C312.2
+  - C313.2
+  - C314.2
+  - C315.2
+  - C316.2
+  - C317.2
+  - C318.2
+  - C320.2
+  - C321.2
+  - C322.2
+  - C323.2
+  - C324.2
+  - C325.2
+  - C326.2
+  - C327.2
+  - C328.2
+  - C329.2
+  - C401.2
+  - C402.2
+  - C403.2
+  - C404.2
+  - C405.2
+  - C406.2
+  - C407.2
+  - C408.2
+  - C409.2
+  - C410.2
+  - C412.2
+  - C413.2
+  - C414.2
+  - C415.2
+  - C416.2
+  - C417.2
+  - C418.2
+  - C419.2
+  - C420.2
+  - C421.2
+  - C422.2
+  - C423.2
+  - C424.2
+  - C425.2
+  - C426.2
+  - C427.2
+  - C428.2
+  - C429.2
+  - C430.2
+  - C431.2
+  - C432.2
+  - C433.2
+  - C434.2
+  - C436.2
+  - C437.2
+  - C438.2
+  - C439.2
+  - C440.2
+  - C441.2
+  - C443.2
+  - C444.2
+  - C446.2
+  - C447.2
+  - C448.2
+  - C449.2
+  - C450.2
+  - C451.2
+  - C452.2
+  - C453.2
+  - C454.2
+  - C455.2
+  - C456.2
+  - C457.2
+  - C458.2
+  - C459.2
+  - C460.2
+  - C461.2
+  - D307.1
+  - D308.1
+  - D309.2
+  - D310.1
+  - JP401.2
+  - JP402.2
+  - JP403.2
+  - JP404.2
+  - JP405.2
+  - JP406.2
+  - JP407.2
+  - P201.1
+  - P201.10
+  - P201.3
+  - P201.5
+  - P201.7
+  - P201.9
+  - P202.1
+  - P202.10
+  - P202.3
+  - P202.5
+  - P202.7
+  - P202.9
+  - P203.1
+  - P203.10
+  - P203.3
+  - P203.5
+  - P203.7
+  - P203.9
+  - P204.1
+  - P204.10
+  - P204.3
+  - P204.5
+  - P204.7
+  - P204.9
+  - P205.1
+  - P205.3
+  - P206.1
+  - P206.11
+  - P206.3
+  - P206.5
+  - P206.7
+  - P206.9
+  - P303.2
+  - P304.2
+  - P410.2
+  - P501.1
+  - P501.11
+  - P501.13
+  - P501.15
+  - P501.17
+  - P501.19
+  - P501.2
+  - P501.20
+  - P501.3
+  - P501.5
+  - P501.7
+  - P501.9
+  - P502.1
+  - P502.11
+  - P502.13
+  - P502.15
+  - P502.17
+  - P502.19
+  - P502.2
+  - P502.20
+  - P502.3
+  - P502.5
+  - P502.7
+  - P502.9
+  - P503.1
+  - P503.11
+  - P503.13
+  - P503.15
+  - P503.17
+  - P503.19
+  - P503.2
+  - P503.20
+  - P503.3
+  - P503.5
+  - P503.7
+  - P503.9
+  - P504.1
+  - P504.11
+  - P504.13
+  - P504.15
+  - P504.17
+  - P504.19
+  - P504.2
+  - P504.20
+  - P504.3
+  - P504.5
+  - P504.7
+  - P504.9
+  - R101.2
+  - R102.2
+  - R208.2
+  - R209.2
+  - R210.2
+  - R211.2
+  - R212.2
+  - R213.2
+  - R216.2
+  - R217.2
+  - R218.2
+  - R301.2
+  - R302.2
+  - R309.2
+  - R411.2
+  - R420.1
+  - R533.2
+  - R534.2
+  - R535.2
+  - R536.2
+  - R537.2
+  - R538.2
+  - R539.2
+  - R540.2
+  - R541.2
+  - R542.2
+  - R543.2
+  - R544.2
+  - R545.2
+  - R546.2
+  - R547.2
+  - R548.2
+  - R581.2
+  - R582.2
+  - R583.2
+  - R584.2
+  - R585.2
+  - R586.2
+  - R587.2
+  - R588.2
+  - R589.2
+  - R590.2
+  - R591.2
+  - R592.2
+  - R593.2
+  - R594.2
+  - R595.2
+  - R596.2
+  - U301.1
+  - U302.2
+  - U303.3
+  - U401.1
+  - U402.13
+  - U402.14
+  - U402.21
+  - U402.24
+  - U402.25
+  - U402.26
+  - U402.30
+  - U402.40
+  - U402.48
+  - U402.61
+  - U402.80
+- name: Net-(C301-Pad1)
+  pins: [C301.1, C302.1, C303.1, C305.1, D302.2, L302.1]
+- name: Net-(C304-Pad1)
+  pins:
+  - C304.1
+  - C306.1
+  - C307.1
+  - C308.1
+  - C310.1
+  - C311.1
+  - C313.1
+  - C314.1
+  - D303.2
+  - D304.2
+  - L301.2
+  - U301.3
+  - U302.1
+- name: Net-(C304-Pad2)
+  pins: [C304.2, R301.1]
+- name: Net-(C309-Pad1)
+  pins:
+  - C309.1
+  - C312.1
+  - C315.1
+  - C316.1
+  - C318.1
+  - D306.2
+  - L302.2
+  - U303.1
+  - U303.2
+- name: Net-(C309-Pad2)
+  pins: [C309.2, R302.1]
+- name: Net-(C317-Pad1)
+  pins: [C317.1, D305.1, R303.2, U302.3]
+- name: Net-(C401-Pad1)
+  pins: [C401.1, R402.2]
+- name: Net-(C411-Pad2)
+  pins: [C411.2, R411.1]
+- name: Net-(C418-Pad1)
+  pins: [C418.1, C420.1, C422.1, U402.62]
+- name: Net-(C419-Pad1)
+  pins: [C419.1, R418.2]
+- name: Net-(C424-Pad1)
+  pins: [C424.1, C427.1, C430.1, U402.63]
+- name: Net-(C434-Pad1)
+  pins: [C434.1, R419.1, U401.3]
+- name: Net-(C435-Pad1)
+  pins: [R420.2, R421.2, U401.2]
+- name: Net-(C437-Pad1)
+  pins: [C437.1, R422.2]
+- name: Net-(C442-Pad2)
+  pins: [C442.2, U402.59]
+- name: Net-(C444-Pad1)
+  pins: [C444.1, U402.60]
+- name: Net-(C445-Pad2)
+  pins: [C445.2, U402.2]
+- name: Net-(C448-Pad1)
+  pins: [C448.1, U402.1]
+- name: Net-(C501-Pad1)
+  pins: [C501.1, R502.2, R518.1]
+- name: Net-(C501-Pad2)
+  pins: [C501.2, R501.2, R517.1]
+- name: Net-(C502-Pad1)
+  pins: [C502.1, R504.2, R520.1]
+- name: Net-(C502-Pad2)
+  pins: [C502.2, R503.2, R519.1]
+- name: Net-(C503-Pad1)
+  pins: [C503.1, R506.2, R522.1]
+- name: Net-(C503-Pad2)
+  pins: [C503.2, R505.2, R521.1]
+- name: Net-(C504-Pad1)
+  pins: [C504.1, R508.2, R524.1]
+- name: Net-(C504-Pad2)
+  pins: [C504.2, R507.2, R523.1]
+- name: Net-(C505-Pad1)
+  pins: [C505.1, R510.2, R526.1]
+- name: Net-(C505-Pad2)
+  pins: [C505.2, R509.2, R525.1]
+- name: Net-(C506-Pad1)
+  pins: [C506.1, R512.2, R528.1]
+- name: Net-(C506-Pad2)
+  pins: [C506.2, R511.2, R527.1]
+- name: Net-(C507-Pad1)
+  pins: [C507.1, R514.2, R530.1]
+- name: Net-(C507-Pad2)
+  pins: [C507.2, R513.2, R529.1]
+- name: Net-(C508-Pad1)
+  pins: [C508.1, R516.2, R532.1]
+- name: Net-(C508-Pad2)
+  pins: [C508.2, R515.2, R531.1]
+- name: Net-(C509-Pad1)
+  pins: [C509.1, R550.2, R566.1]
+- name: Net-(C509-Pad2)
+  pins: [C509.2, R549.2, R565.1]
+- name: Net-(C510-Pad1)
+  pins: [C510.1, R552.2, R568.1]
+- name: Net-(C510-Pad2)
+  pins: [C510.2, R551.2, R567.1]
+- name: Net-(C511-Pad1)
+  pins: [C511.1, R554.2, R570.1]
+- name: Net-(C511-Pad2)
+  pins: [C511.2, R553.2, R569.1]
+- name: Net-(C512-Pad1)
+  pins: [C512.1, R556.2, R572.1]
+- name: Net-(C512-Pad2)
+  pins: [C512.2, R555.2, R571.1]
+- name: Net-(C513-Pad1)
+  pins: [C513.1, R558.2, R574.1]
+- name: Net-(C513-Pad2)
+  pins: [C513.2, R557.2, R573.1]
+- name: Net-(C514-Pad1)
+  pins: [C514.1, R560.2, R576.1]
+- name: Net-(C514-Pad2)
+  pins: [C514.2, R559.2, R575.1]
+- name: Net-(C515-Pad1)
+  pins: [C515.1, R562.2, R578.1]
+- name: Net-(C515-Pad2)
+  pins: [C515.2, R561.2, R577.1]
+- name: Net-(C516-Pad1)
+  pins: [C516.1, R564.2, R580.1]
+- name: Net-(C516-Pad2)
+  pins: [C516.2, R563.2, R579.1]
+- name: Net-(D301-Pad1)
+  pins: [D301.1, P304.1]
+- name: Net-(D301-Pad2)
+  pins: [D301.2, L301.1]
+- name: Net-(D302-Pad1)
+  pins: [D302.1, P303.1]
+- name: Net-(D309-Pad1)
+  pins: [D309.1, R312.2]
+- name: Net-(P201-Pad2)
+  pins: [P201.2, R222.1]
+- name: Net-(P201-Pad4)
+  pins: [P201.4, R223.1]
+- name: Net-(P201-Pad6)
+  pins: [P201.6, R224.1]
+- name: Net-(P201-Pad8)
+  pins: [P201.8, R225.1]
+- name: Net-(P202-Pad2)
+  pins: [P202.2, R216.1]
+- name: Net-(P202-Pad4)
+  pins: [P202.4, R217.1]
+- name: Net-(P202-Pad6)
+  pins: [P202.6, R218.1]
+- name: Net-(P202-Pad8)
+  pins: [P202.8, R219.1]
+- name: Net-(P203-Pad2)
+  pins: [P203.2, R208.1]
+- name: Net-(P203-Pad4)
+  pins: [P203.4, R209.1]
+- name: Net-(P203-Pad6)
+  pins: [P203.6, R210.1]
+- name: Net-(P203-Pad8)
+  pins: [P203.8, R220.1]
+- name: Net-(P204-Pad2)
+  pins: [P204.2, R211.1]
+- name: Net-(P204-Pad4)
+  pins: [P204.4, R212.1]
+- name: Net-(P204-Pad6)
+  pins: [P204.6, R213.1]
+- name: Net-(P204-Pad8)
+  pins: [P204.8, R221.1]
+- name: Net-(P206-Pad10)
+  pins: [P206.10, R230.2]
+- name: Net-(P206-Pad12)
+  pins: [P206.12, R231.2]
+- name: Net-(P206-Pad2)
+  pins: [P206.2, R226.2]
+- name: Net-(P206-Pad4)
+  pins: [P206.4, R227.2]
+- name: Net-(P206-Pad6)
+  pins: [P206.6, R228.2]
+- name: Net-(P206-Pad8)
+  pins: [P206.8, R229.2]
+- name: Net-(P501-Pad10)
+  pins: [P501.10, R520.2, R536.1]
+- name: Net-(P501-Pad12)
+  pins: [P501.12, R521.2, R537.1]
+- name: Net-(P501-Pad14)
+  pins: [P501.14, R522.2, R538.1]
+- name: Net-(P501-Pad16)
+  pins: [P501.16, R523.2, R539.1]
+- name: Net-(P501-Pad18)
+  pins: [P501.18, R524.2, R540.1]
+- name: Net-(P501-Pad4)
+  pins: [P501.4, R517.2, R533.1]
+- name: Net-(P501-Pad6)
+  pins: [P501.6, R518.2, R534.1]
+- name: Net-(P501-Pad8)
+  pins: [P501.8, R519.2, R535.1]
+- name: Net-(P502-Pad10)
+  pins: [P502.10, R528.2, R544.1]
+- name: Net-(P502-Pad12)
+  pins: [P502.12, R529.2, R545.1]
+- name: Net-(P502-Pad14)
+  pins: [P502.14, R530.2, R546.1]
+- name: Net-(P502-Pad16)
+  pins: [P502.16, R531.2, R547.1]
+- name: Net-(P502-Pad18)
+  pins: [P502.18, R532.2, R548.1]
+- name: Net-(P502-Pad4)
+  pins: [P502.4, R525.2, R541.1]
+- name: Net-(P502-Pad6)
+  pins: [P502.6, R526.2, R542.1]
+- name: Net-(P502-Pad8)
+  pins: [P502.8, R527.2, R543.1]
+- name: Net-(P503-Pad10)
+  pins: [P503.10, R568.2, R584.1]
+- name: Net-(P503-Pad12)
+  pins: [P503.12, R569.2, R585.1]
+- name: Net-(P503-Pad14)
+  pins: [P503.14, R570.2, R586.1]
+- name: Net-(P503-Pad16)
+  pins: [P503.16, R571.2, R587.1]
+- name: Net-(P503-Pad18)
+  pins: [P503.18, R572.2, R588.1]
+- name: Net-(P503-Pad4)
+  pins: [P503.4, R565.2, R581.1]
+- name: Net-(P503-Pad6)
+  pins: [P503.6, R566.2, R582.1]
+- name: Net-(P503-Pad8)
+  pins: [P503.8, R567.2, R583.1]
+- name: Net-(P504-Pad10)
+  pins: [P504.10, R576.2, R592.1]
+- name: Net-(P504-Pad12)
+  pins: [P504.12, R577.2, R593.1]
+- name: Net-(P504-Pad14)
+  pins: [P504.14, R578.2, R594.1]
+- name: Net-(P504-Pad16)
+  pins: [P504.16, R579.2, R595.1]
+- name: Net-(P504-Pad18)
+  pins: [P504.18, R580.2, R596.1]
+- name: Net-(P504-Pad4)
+  pins: [P504.4, R573.2, R589.1]
+- name: Net-(P504-Pad6)
+  pins: [P504.6, R574.2, R590.1]
+- name: Net-(P504-Pad8)
+  pins: [P504.8, R575.2, R591.1]
+- name: Net-(R309-Pad1)
+  pins: [R309.1, R311.2, U303.5]
+- name: Net-(R310-Pad1)
+  pins: [R310.1, R311.1]
+- name: VAA
+  pins:
+  - C325.1
+  - C327.1
+  - C328.1
+  - C329.1
+  - D306.1
+  - D310.2
+  - L403.1
+  - R310.2
+  - U303.4
+- name: VDD
+  pins:
+  - C323.1
+  - C324.1
+  - C326.1
+  - C425.1
+  - C428.1
+  - D304.1
+  - D308.2
+  - L401.1
+  - U302.5
+  - U401.4
+- name: VPP
+  pins:
+  - C320.1
+  - C321.1
+  - C322.1
+  - C460.1
+  - C461.1
+  - D303.1
+  - D305.2
+  - D307.2
+  - L402.1
+  - R303.1
+  - R312.1
+  - R401.2
+  - R405.2
+  - R407.2
+  - R409.2
+  - R412.2
+  - R414.2
+  - R416.2
+  - U301.2
+positions:
+- ref: C301
+  x: 200.22
+  y: 136.03
+- ref: C302
+  x: 199.57
+  y: 132.22
+  side: back
+- ref: C303
+  x: 199.57
+  y: 139.84
+  side: back
+- ref: C304
+  x: 177.64
+  y: 146.44
+  side: back
+- ref: C305
+  x: 193.9
+  y: 143.65
+  rot: 270.0
+  side: back
+- ref: C306
+  x: 170.28
+  y: 144.69
+  rot: 90.0
+- ref: C307
+  x: 160.5
+  y: 145.94
+  rot: 270.0
+- ref: C308
+  x: 160.88
+  y: 135.27
+  rot: 90.0
+- ref: C309
+  x: 193.65
+  y: 130.02
+  rot: 270.0
+  side: back
+- ref: C310
+  x: 157.45
+  y: 140.98
+  rot: 90.0
+- ref: C311
+  x: 167.31
+  y: 139.33
+- ref: C312
+  x: 190.34
+  y: 130.67
+  rot: 270.0
+- ref: C313
+  x: 157.45
+  y: 145.94
+  rot: 270.0
+- ref: C314
+  x: 163.67
+  y: 135.27
+  rot: 90.0
+- ref: C315
+  x: 191.87
+  y: 124.35
+  rot: 90.0
+- ref: C316
+  x: 188.82
+  y: 124.35
+  rot: 90.0
+- ref: C317
+  x: 165.71
+  y: 132.98
+  rot: 90.0
+  side: back
+- ref: C318
+  x: 185.77
+  y: 124.35
+  rot: 90.0
+- ref: C320
+  x: 154.66
+  y: 131.97
+- ref: C321
+  x: 149.83
+  y: 135.27
+  rot: 180.0
+- ref: C322
+  x: 154.66
+  y: 135.01
+- ref: C323
+  x: 164.94
+  y: 124.73
+  rot: 180.0
+- ref: C324
+  x: 164.94
+  y: 127.9
+  rot: 180.0
+- ref: C325
+  x: 181.2
+  y: 125.87
+- ref: C326
+  x: 164.94
+  y: 130.95
+  rot: 180.0
+- ref: C327
+  x: 174.85
+  y: 122.44
+  rot: 180.0
+- ref: C328
+  x: 174.85
+  y: 125.62
+  rot: 180.0
+- ref: C329
+  x: 174.85
+  y: 128.79
+  rot: 180.0
+- ref: C401
+  x: 160.88
+  y: 128.41
+  rot: 270.0
+- ref: C402
+  x: 156.33
+  y: 122.31
+  rot: 180.0
+- ref: C403
+  x: 156.48
+  y: 119.27
+  rot: 180.0
+  side: back
+- ref: C404
+  x: 156.48
+  y: 125.36
+  rot: 180.0
+  side: back
+- ref: C405
+  x: 135.48
+  y: 95.14
+  rot: 270.0
+- ref: C406
+  x: 138.02
+  y: 95.14
+  rot: 270.0
+- ref: C407
+  x: 140.56
+  y: 95.14
+  rot: 270.0
+- ref: C408
+  x: 149.13
+  y: 101.74
+  side: back
+- ref: C409
+  x: 146.15
+  y: 99.01
+  rot: 90.0
+  side: back
+- ref: C410
+  x: 143.68
+  y: 101.74
+  rot: 180.0
+- ref: C411
+  x: 139.62
+  y: 88.53
+  rot: 180.0
+- ref: C412
+  x: 154.61
+  y: 113.42
+  rot: 180.0
+- ref: C413
+  x: 139.62
+  y: 86.5
+  rot: 180.0
+- ref: C414
+  x: 154.61
+  y: 110.88
+  rot: 180.0
+- ref: C415
+  x: 154.61
+  y: 108.34
+  rot: 180.0
+- ref: C416
+  x: 140.86
+  y: 90.94
+  rot: 180.0
+  side: back
+- ref: C417
+  x: 140.81
+  y: 90.97
+  rot: 180.0
+- ref: C418
+  x: 177.59
+  y: 91.71
+- ref: C419
+  x: 156.39
+  y: 127.14
+- ref: C420
+  x: 177.47
+  y: 88.72
+  side: back
+- ref: C421
+  x: 149.47
+  y: 122.57
+  rot: 180.0
+- ref: C422
+  x: 177.47
+  y: 94.56
+  side: back
+- ref: C423
+  x: 149.62
+  y: 125.62
+  rot: 180.0
+  side: back
+- ref: C424
+  x: 170.55
+  y: 91.03
+  rot: 90.0
+- ref: C425
+  x: 144.88
+  y: 127.65
+  rot: 90.0
+- ref: C426
+  x: 149.62
+  y: 119.52
+  rot: 180.0
+  side: back
+- ref: C427
+  x: 173.72
+  y: 91.17
+  rot: 90.0
+  side: back
+- ref: C428
+  x: 144.88
+  y: 133.24
+  rot: 270.0
+- ref: C429
+  x: 150.4
+  y: 111.27
+- ref: C430
+  x: 167.5
+  y: 91.17
+  rot: 90.0
+  side: back
+- ref: C431
+  x: 140.25
+  y: 98.44
+  rot: 180.0
+- ref: C432
+  x: 140.25
+  y: 98.56
+  rot: 180.0
+  side: back
+- ref: C433
+  x: 150.4
+  y: 108.85
+- ref: C434
+  x: 145.39
+  y: 139.25
+  rot: 270.0
+- ref: C436
+  x: 143.69
+  y: 143.14
+- ref: C437
+  x: 170.79
+  y: 125.19
+  rot: 270.0
+- ref: C438
+  x: 166.61
+  y: 116.96
+  rot: 180.0
+- ref: C439
+  x: 162.15
+  y: 110.63
+- ref: C440
+  x: 166.76
+  y: 113.91
+  rot: 180.0
+  side: back
+- ref: C441
+  x: 166.76
+  y: 120.01
+  rot: 180.0
+  side: back
+- ref: C442
+  x: 167.74
+  y: 97.68
+  rot: 180.0
+- ref: C443
+  x: 172.83
+  y: 98.04
+  rot: 270.0
+- ref: C444
+  x: 167.74
+  y: 95.14
+- ref: C445
+  x: 152.32
+  y: 82.44
+  rot: 270.0
+- ref: C446
+  x: 150.47
+  y: 80.66
+  rot: 180.0
+  side: back
+- ref: C447
+  x: 150.47
+  y: 74.31
+  rot: 180.0
+  side: back
+- ref: C448
+  x: 154.61
+  y: 82.44
+  rot: 90.0
+- ref: C449
+  x: 150.47
+  y: 77.46
+  rot: 180.0
+- ref: C450
+  x: 169.9
+  y: 97.89
+  rot: 270.0
+  side: back
+- ref: C451
+  x: 175.8
+  y: 97.89
+  rot: 270.0
+  side: back
+- ref: C452
+  x: 147.29
+  y: 88.28
+  side: back
+- ref: C453
+  x: 143.35
+  y: 87.52
+  rot: 135.0
+- ref: C454
+  x: 150.47
+  y: 87.32
+  rot: 270.0
+  side: back
+- ref: C455
+  x: 150.03
+  y: 82.44
+  rot: 90.0
+- ref: C456
+  x: 159.93
+  y: 106.31
+  rot: 270.0
+  side: back
+- ref: C457
+  x: 162.2
+  y: 105.98
+  rot: 315.0
+- ref: C458
+  x: 166.15
+  y: 100.72
+  side: back
+- ref: C459
+  x: 167.74
+  y: 100.22
+- ref: C460
+  x: 109.57
+  y: 123.58
+  rot: 90.0
+  side: back
+- ref: C461
+  x: 138.27
+  y: 124.35
+  rot: 90.0
+  side: back
+- ref: C501
+  x: 187.12
+  y: 118.12
+  rot: 270.0
+- ref: C502
+  x: 187.12
+  y: 110.76
+  rot: 270.0
+- ref: C503
+  x: 187.12
+  y: 103.39
+  rot: 270.0
+- ref: C504
+  x: 187.12
+  y: 96.03
+  rot: 270.0
+- ref: C505
+  x: 187.12
+  y: 87.01
+  rot: 270.0
+- ref: C506
+  x: 187.12
+  y: 79.64
+  rot: 270.0
+- ref: C507
+  x: 187.12
+  y: 72.28
+  rot: 270.0
+- ref: C508
+  x: 187.12
+  y: 64.91
+  rot: 270.0
+- ref: C509
+  x: 172.51
+  y: 66.94
+- ref: C510
+  x: 165.15
+  y: 66.94
+- ref: C511
+  x: 157.78
+  y: 66.94
+- ref: C512
+  x: 150.41
+  y: 66.94
+- ref: C513
+  x: 142.03
+  y: 66.94
+- ref: C514
+  x: 134.67
+  y: 66.94
+- ref: C515
+  x: 127.3
+  y: 66.94
+- ref: C516
+  x: 119.94
+  y: 66.94
+- ref: D301
+  x: 175.69
+  y: 140.35
+  side: back
+- ref: D302
+  x: 192.2
+  y: 139.84
+  rot: 180.0
+  side: back
+- ref: D303
+  x: 153.9
+  y: 143.14
+  rot: 180.0
+  side: back
+- ref: D304
+  x: 170.79
+  y: 127.9
+  rot: 90.0
+  side: back
+- ref: D305
+  x: 164.1
+  y: 136.54
+  side: back
+- ref: D306
+  x: 184.76
+  y: 128.92
+  rot: 180.0
+  side: back
+- ref: D307
+  x: 153.9
+  y: 139.59
+  side: back
+- ref: D308
+  x: 167.48
+  y: 127.9
+  rot: 270.0
+  side: back
+- ref: D309
+  x: 137.0
+  y: 135.44
+  rot: 270.0
+- ref: D310
+  x: 181.63
+  y: 122.82
+  side: back
+- ref: JP401
+  x: 110.08
+  y: 132.22
+  rot: 270.0
+- ref: JP402
+  x: 113.89
+  y: 132.22
+  rot: 270.0
+- ref: JP403
+  x: 117.7
+  y: 132.22
+  rot: 270.0
+- ref: JP404
+  x: 121.51
+  y: 132.22
+  rot: 270.0
+- ref: JP405
+  x: 125.32
+  y: 132.22
+  rot: 270.0
+- ref: JP406
+  x: 129.13
+  y: 132.22
+  rot: 270.0
+- ref: JP407
+  x: 132.94
+  y: 132.22
+  rot: 270.0
+- ref: L301
+  x: 173.83
+  y: 143.99
+  rot: 270.0
+  side: back
+- ref: L302
+  x: 197.37
+  y: 128.92
+  rot: 180.0
+  side: back
+- ref: L401
+  x: 164.94
+  y: 121.68
+  rot: 180.0
+- ref: L402
+  x: 150.72
+  y: 131.2
+  rot: 90.0
+- ref: L403
+  x: 174.85
+  y: 119.27
+  rot: 180.0
+- ref: P201
+  x: 120.24
+  y: 94.12
+- ref: P202
+  x: 120.24
+  y: 115.2
+- ref: P203
+  x: 110.84
+  y: 115.2
+- ref: P204
+  x: 110.84
+  y: 94.12
+- ref: P205
+  x: 129.64
+  y: 83.83
+- ref: P206
+  x: 125.7
+  y: 143.91
+  rot: 90.0
+- ref: P303
+  x: 190.09
+  y: 143.4
+  rot: 180.0
+- ref: P304
+  x: 177.39
+  y: 143.4
+- ref: P410
+  x: 142.59
+  y: 146.95
+- ref: P501
+  x: 198.8
+  y: 109.61
+  rot: 180.0
+- ref: P502
+  x: 198.8
+  y: 75.96
+  rot: 180.0
+- ref: P503
+  x: 164.64
+  y: 55.26
+  rot: 270.0
+- ref: P504
+  x: 130.98
+  y: 55.26
+  rot: 270.0
+- ref: R101
+  x: 137.51
+  y: 105.55
+  rot: 180.0
+- ref: R102
+  x: 137.51
+  y: 102.76
+  rot: 180.0
+- ref: R208
+  x: 111.01
+  y: 107.33
+  rot: 180.0
+  side: back
+- ref: R209
+  x: 114.65
+  y: 109.61
+  rot: 90.0
+  side: back
+- ref: R210
+  x: 114.65
+  y: 114.19
+  rot: 90.0
+  side: back
+- ref: R211
+  x: 111.01
+  y: 85.99
+  rot: 180.0
+  side: back
+- ref: R212
+  x: 115.41
+  y: 90.48
+  rot: 90.0
+  side: back
+- ref: R213
+  x: 115.41
+  y: 95.22
+  rot: 270.0
+  side: back
+- ref: R216
+  x: 125.57
+  y: 110.12
+  side: back
+- ref: R217
+  x: 125.53
+  y: 112.66
+  side: back
+- ref: R218
+  x: 125.53
+  y: 115.2
+  side: back
+- ref: R219
+  x: 129.47
+  y: 117.74
+  side: back
+- ref: R220
+  x: 120.24
+  y: 107.07
+  side: back
+- ref: R221
+  x: 120.24
+  y: 103.01
+  side: back
+- ref: R222
+  x: 127.35
+  y: 89.04
+- ref: R223
+  x: 127.35
+  y: 91.58
+  side: back
+- ref: R224
+  x: 127.35
+  y: 94.12
+- ref: R225
+  x: 127.35
+  y: 96.66
+- ref: R226
+  x: 119.35
+  y: 139.34
+  rot: 270.0
+  side: back
+- ref: R227
+  x: 121.89
+  y: 139.34
+  rot: 270.0
+  side: back
+- ref: R228
+  x: 115.92
+  y: 139.33
+  rot: 270.0
+  side: back
+- ref: R229
+  x: 126.97
+  y: 139.34
+  rot: 270.0
+  side: back
+- ref: R230
+  x: 130.61
+  y: 139.59
+  rot: 180.0
+  side: back
+- ref: R231
+  x: 137.56
+  y: 142.64
+  rot: 180.0
+  side: back
+- ref: R301
+  x: 182.72
+  y: 146.44
+  side: back
+- ref: R302
+  x: 193.65
+  y: 134.51
+  rot: 270.0
+  side: back
+- ref: R303
+  x: 163.5
+  y: 139.84
+  side: back
+- ref: R309
+  x: 175.61
+  y: 135.86
+  rot: 270.0
+- ref: R310
+  x: 172.31
+  y: 135.86
+  rot: 270.0
+- ref: R311
+  x: 174.51
+  y: 131.97
+- ref: R312
+  x: 137.0
+  y: 129.43
+  rot: 270.0
+- ref: R401
+  x: 110.08
+  y: 128.41
+  rot: 90.0
+  side: back
+- ref: R402
+  x: 160.88
+  y: 123.41
+  rot: 270.0
+- ref: R405
+  x: 113.89
+  y: 128.41
+  rot: 90.0
+  side: back
+- ref: R407
+  x: 117.7
+  y: 128.41
+  rot: 90.0
+  side: back
+- ref: R409
+  x: 121.51
+  y: 128.41
+  rot: 90.0
+  side: back
+- ref: R411
+  x: 136.44
+  y: 87.52
+  rot: 90.0
+- ref: R412
+  x: 125.32
+  y: 128.41
+  rot: 90.0
+  side: back
+- ref: R414
+  x: 129.13
+  y: 128.41
+  rot: 90.0
+  side: back
+- ref: R416
+  x: 132.94
+  y: 128.41
+  rot: 90.0
+  side: back
+- ref: R418
+  x: 151.82
+  y: 127.14
+- ref: R419
+  x: 142.08
+  y: 139.25
+  rot: 270.0
+- ref: R420
+  x: 141.41
+  y: 126.89
+  rot: 180.0
+- ref: R421
+  x: 141.41
+  y: 120.54
+  rot: 180.0
+- ref: R422
+  x: 170.79
+  y: 120.37
+  rot: 270.0
+- ref: R501
+  x: 183.05
+  y: 119.52
+- ref: R502
+  x: 183.05
+  y: 116.73
+- ref: R503
+  x: 183.05
+  y: 112.15
+- ref: R504
+  x: 183.05
+  y: 109.36
+- ref: R505
+  x: 183.05
+  y: 104.79
+- ref: R506
+  x: 183.05
+  y: 101.99
+- ref: R507
+  x: 183.05
+  y: 97.42
+- ref: R508
+  x: 183.05
+  y: 94.63
+- ref: R509
+  x: 183.05
+  y: 88.41
+- ref: R510
+  x: 183.05
+  y: 85.61
+- ref: R511
+  x: 183.05
+  y: 81.04
+- ref: R512
+  x: 183.05
+  y: 78.25
+- ref: R513
+  x: 183.05
+  y: 73.67
+- ref: R514
+  x: 183.05
+  y: 70.88
+- ref: R515
+  x: 183.05
+  y: 66.31
+- ref: R516
+  x: 183.05
+  y: 63.51
+- ref: R517
+  x: 191.18
+  y: 119.52
+- ref: R518
+  x: 191.18
+  y: 116.73
+- ref: R519
+  x: 191.18
+  y: 112.15
+- ref: R520
+  x: 191.18
+  y: 109.36
+- ref: R521
+  x: 191.18
+  y: 104.79
+- ref: R522
+  x: 191.18
+  y: 101.99
+- ref: R523
+  x: 191.18
+  y: 97.42
+- ref: R524
+  x: 191.18
+  y: 94.63
+- ref: R525
+  x: 191.18
+  y: 88.41
+- ref: R526
+  x: 191.18
+  y: 85.61
+- ref: R527
+  x: 191.18
+  y: 81.04
+- ref: R528
+  x: 191.18
+  y: 78.25
+- ref: R529
+  x: 191.18
+  y: 73.67
+- ref: R530
+  x: 191.18
+  y: 70.88
+- ref: R531
+  x: 191.18
+  y: 66.31
+- ref: R532
+  x: 191.18
+  y: 63.51
+- ref: R533
+  x: 192.96
+  y: 118.5
+  rot: 180.0
+  side: back
+- ref: R534
+  x: 192.96
+  y: 115.96
+  rot: 180.0
+  side: back
+- ref: R535
+  x: 192.96
+  y: 113.42
+  rot: 180.0
+  side: back
+- ref: R536
+  x: 192.96
+  y: 110.88
+  rot: 180.0
+  side: back
+- ref: R537
+  x: 192.96
+  y: 108.34
+  rot: 180.0
+  side: back
+- ref: R538
+  x: 192.96
+  y: 105.8
+  rot: 180.0
+  side: back
+- ref: R539
+  x: 192.96
+  y: 103.26
+  rot: 180.0
+  side: back
+- ref: R540
+  x: 192.96
+  y: 100.72
+  rot: 180.0
+  side: back
+- ref: R541
+  x: 192.96
+  y: 84.85
+  rot: 180.0
+  side: back
+- ref: R542
+  x: 192.96
+  y: 82.31
+  rot: 180.0
+  side: back
+- ref: R543
+  x: 192.96
+  y: 79.77
+  rot: 180.0
+  side: back
+- ref: R544
+  x: 192.96
+  y: 77.23
+  rot: 180.0
+  side: back
+- ref: R545
+  x: 192.96
+  y: 74.69
+  rot: 180.0
+  side: back
+- ref: R546
+  x: 192.96
+  y: 72.15
+  rot: 180.0
+  side: back
+- ref: R547
+  x: 192.96
+  y: 69.61
+  rot: 180.0
+  side: back
+- ref: R548
+  x: 192.96
+  y: 67.07
+  rot: 180.0
+  side: back
+- ref: R549
+  x: 173.91
+  y: 71.01
+  rot: 90.0
+- ref: R550
+  x: 171.12
+  y: 71.01
+  rot: 90.0
+- ref: R551
+  x: 166.54
+  y: 71.01
+  rot: 90.0
+- ref: R552
+  x: 163.75
+  y: 71.01
+  rot: 90.0
+- ref: R553
+  x: 159.18
+  y: 71.01
+  rot: 90.0
+- ref: R554
+  x: 156.38
+  y: 71.01
+  rot: 90.0
+- ref: R555
+  x: 151.81
+  y: 71.01
+  rot: 90.0
+- ref: R556
+  x: 149.02
+  y: 71.01
+  rot: 90.0
+- ref: R557
+  x: 143.43
+  y: 71.01
+  rot: 90.0
+- ref: R558
+  x: 140.64
+  y: 71.01
+  rot: 90.0
+- ref: R559
+  x: 136.06
+  y: 71.01
+  rot: 90.0
+- ref: R560
+  x: 133.27
+  y: 71.01
+  rot: 90.0
+- ref: R561
+  x: 128.7
+  y: 71.01
+  rot: 90.0
+- ref: R562
+  x: 125.9
+  y: 71.01
+  rot: 90.0
+- ref: R563
+  x: 121.33
+  y: 71.01
+  rot: 90.0
+- ref: R564
+  x: 118.54
+  y: 71.01
+  rot: 90.0
+- ref: R565
+  x: 173.91
+  y: 62.88
+  rot: 90.0
+- ref: R566
+  x: 171.12
+  y: 62.88
+  rot: 90.0
+- ref: R567
+  x: 166.54
+  y: 62.88
+  rot: 90.0
+- ref: R568
+  x: 163.75
+  y: 62.88
+  rot: 90.0
+- ref: R569
+  x: 159.18
+  y: 62.88
+  rot: 90.0
+- ref: R570
+  x: 156.38
+  y: 62.88
+  rot: 90.0
+- ref: R571
+  x: 151.81
+  y: 62.88
+  rot: 90.0
+- ref: R572
+  x: 149.02
+  y: 62.88
+  rot: 90.0
+- ref: R573
+  x: 143.43
+  y: 62.88
+  rot: 90.0
+- ref: R574
+  x: 140.64
+  y: 62.88
+  rot: 90.0
+- ref: R575
+  x: 136.06
+  y: 62.88
+  rot: 90.0
+- ref: R576
+  x: 133.27
+  y: 62.88
+  rot: 90.0
+- ref: R577
+  x: 128.7
+  y: 62.88
+  rot: 90.0
+- ref: R578
+  x: 125.9
+  y: 62.88
+  rot: 90.0
+- ref: R579
+  x: 121.33
+  y: 62.88
+  rot: 90.0
+- ref: R580
+  x: 118.54
+  y: 62.88
+  rot: 90.0
+- ref: R581
+  x: 173.53
+  y: 61.1
+  rot: 270.0
+  side: back
+- ref: R582
+  x: 170.99
+  y: 61.1
+  rot: 270.0
+  side: back
+- ref: R583
+  x: 168.45
+  y: 61.1
+  rot: 270.0
+  side: back
+- ref: R584
+  x: 165.91
+  y: 61.1
+  rot: 270.0
+  side: back
+- ref: R585
+  x: 163.37
+  y: 61.1
+  rot: 270.0
+  side: back
+- ref: R586
+  x: 160.83
+  y: 61.1
+  rot: 270.0
+  side: back
+- ref: R587
+  x: 158.29
+  y: 61.1
+  rot: 270.0
+  side: back
+- ref: R588
+  x: 155.75
+  y: 61.1
+  rot: 270.0
+  side: back
+- ref: R589
+  x: 139.87
+  y: 61.1
+  rot: 270.0
+  side: back
+- ref: R590
+  x: 137.33
+  y: 61.1
+  rot: 270.0
+  side: back
+- ref: R591
+  x: 134.79
+  y: 61.1
+  rot: 270.0
+  side: back
+- ref: R592
+  x: 132.25
+  y: 61.1
+  rot: 270.0
+  side: back
+- ref: R593
+  x: 129.71
+  y: 61.1
+  rot: 270.0
+  side: back
+- ref: R594
+  x: 127.17
+  y: 61.1
+  rot: 270.0
+  side: back
+- ref: R595
+  x: 124.63
+  y: 61.1
+  rot: 270.0
+  side: back
+- ref: R596
+  x: 122.09
+  y: 61.1
+  rot: 270.0
+  side: back
+- ref: U301
+  x: 152.12
+  y: 142.0
+- ref: U302
+  x: 167.23
+  y: 135.01
+- ref: U303
+  x: 180.95
+  y: 133.9
+  rot: 180.0
+- ref: U401
+  x: 141.26
+  y: 130.83
+  rot: 180.0
+- ref: U402
+  x: 153.59
+  y: 95.39
+  rot: 315.0
+copper_pours:
+- net: /ADAU1966/AVDD
+  layers: [In2.Cu]
+- net: /ADAU1966/DVDD
+  layers: [In2.Cu]
+- net: /ADAU1966/IOVDD
+  layers: [In2.Cu]
+- net: GNDA
+  layers: [B.Cu, F.Cu, In1.Cu, In2.Cu]
+- net: VAA
+  layers: [F.Cu]
+- net: VDD
+  layers: [F.Cu, In2.Cu]
+- net: VPP
+  layers: [F.Cu, In2.Cu]

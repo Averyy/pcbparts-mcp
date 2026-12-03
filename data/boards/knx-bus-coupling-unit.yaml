@@ -1,0 +1,149 @@
+name: KNX Bus Coupling Unit
+slug: knx-bus-coupling-unit
+source: ArduinoSmarthomeDe/pcb-knx-bcu
+format: kicad_legacy
+description: Small KNX bus coupling unit with Siemens TP-UART transceiver (EIB-TP-UART), bus TVS diode
+tags: [esd-protection]
+key_ics: [EIB-TP-UART]
+outline:
+  width_mm: 34.04
+  height_mm: 19.43
+design_rules:
+  layers: 2
+  min_trace: 0.2mm
+  min_clearance: 0.2mm
+  min_drill: 0.3mm
+  min_via: 0.4mm
+components:
+- ref: C1
+  value: 47nF
+  footprint: 0805
+- ref: C2
+  value: 100uF
+  footprint: Electrolytic-6.3x7.7
+  voltage: 35V
+- ref: C3
+  value: 47nF
+  footprint: 0805
+- ref: C4
+  value: 6.8uF
+  footprint: EIA-7343
+  voltage: 35V
+- ref: D2
+  value: P4SMAJ43A
+  footprint: SMA
+- ref: D3
+  value: S1M
+  footprint: SMA
+- ref: J1
+  value: 1x6 2.54mm header
+  footprint: 1X6_P2.54mm
+  pin_count: 6
+  nc_pins: {'3': '3', '4': '4'}
+- ref: J2
+  value: 1x6 2.54mm header
+  footprint: 1X6_P2.54mm
+  pin_count: 6
+- ref: R1
+  value: 68ohm
+  footprint: '2512'
+  power: 1W
+- ref: U1
+  value: EIB-TP-UART
+  footprint: SOIC-20W_7.5x12.8
+  pin_count: 20
+  nc_pins: {'2': '2', '5': '5', '19': '19'}
+- ref: Y1
+  value: 4.915MHz
+  footprint: Crystal_SMD_HC49-SD
+nets:
+- name: KNX+
+  pins: [D2.1, D3.2, J1.1, J1.2]
+- name: KNX-
+  pins:
+  - C2.2
+  - C4.2
+  - D2.2
+  - J1.5
+  - J1.6
+  - J2.5
+  - J2.6
+  - U1.11
+  - U1.16
+  - U1.4
+- name: Net-(C1-Pad1)
+  pins: [C1.1, D3.1, R1.1, U1.10]
+- name: Net-(C1-Pad2)
+  pins: [C1.2, U1.13]
+- name: Net-(C2-Pad1)
+  pins: [C2.1, C3.1, U1.9]
+- name: Net-(C3-Pad2)
+  pins: [C3.2, U1.8]
+- name: Net-(R1-Pad2)
+  pins: [R1.2, U1.12]
+- name: Net-(U1-Pad17)
+  pins: [U1.17, Y1.2]
+- name: Net-(U1-Pad18)
+  pins: [U1.18, Y1.1]
+- name: RXD
+  pins: [J2.3, U1.1]
+- name: TXD
+  pins: [J2.4, U1.20]
+- name: VCC
+  pins:
+  - C4.1
+  - J2.1
+  - J2.2
+  - U1.14
+  - U1.15
+  - U1.3
+  - U1.6
+  - U1.7
+positions:
+- ref: C1
+  x: 158.93
+  y: 84.58
+- ref: C2
+  x: 148.08
+  y: 93.34
+  rot: 270.0
+- ref: C3
+  x: 164.47
+  y: 84.58
+  rot: 180.0
+- ref: C4
+  x: 154.43
+  y: 97.92
+  rot: 90.0
+- ref: D2
+  x: 147.96
+  y: 100.58
+- ref: D3
+  x: 148.21
+  y: 85.98
+  rot: 180.0
+- ref: J1
+  x: 142.24
+  y: 86.87
+  rot: 180.0
+  side: back
+- ref: J2
+  x: 172.72
+  y: 86.87
+  rot: 180.0
+  side: back
+- ref: R1
+  x: 154.31
+  y: 88.01
+  rot: 270.0
+- ref: U1
+  x: 163.96
+  y: 91.69
+  rot: 270.0
+- ref: Y1
+  x: 163.96
+  y: 100.33
+  rot: 180.0
+copper_pours:
+- net: KNX-
+  layers: [B.Cu, F.Cu]

@@ -117,10 +117,11 @@ class TestEsp32Rule:
 
 class TestThinConsensus:
     """0.8.9: the DevKitM-1 made ESP32-S3-MINI-1 a two-board consensus, which replaced the 33-board
-    ESP32 one a partial "ESP32" focus used (CI's board quality gate caught it)."""
+    ESP32 one a partial "ESP32" focus used (CI's board quality gate caught it). Three boards share
+    ESP32-S3-MINI-1 since 0.10.18, so the test uses a module only one board carries."""
 
     async def test_partial_focus_keeps_the_family_consensus(self):
-        board = await server.board_get(slug="adafruit-esp32-s3-feather", focus="ESP32")
+        board = await server.board_get(slug="esp32-s3-devkit-lipo", focus="ESP32")
         assert board["focus"]["value"].startswith("ESP32-S3") and board["consensus"]["board_count"] >= 10
 
     async def test_exact_focus_keeps_its_own(self):

@@ -144,7 +144,7 @@ nets:
 - name: Net-(Q2B-C)
   pins: [C2.1, Q2.C@4, R2.2]
 - name: Net-(Q2B-E)
-  pins: [Q2.E@5, R6.1, SW1.3]
+  pins: [Q2.E@5, R6.1, SW1.3@2]
 - name: Net-(SW1-4)
   pins: [C6.2, SW1.4]
 - name: OUT

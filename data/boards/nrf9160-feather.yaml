@@ -1,0 +1,1095 @@
+name: nRF9160 Feather
+slug: nrf9160-feather
+source: circuitdojo/nrf9160-feather
+format: eagle
+description: LTE-M/NB-IoT and GPS cellular module (NRF9160-SICA-R) with nano-SIM
+tags:
+- battery-charging
+- cellular
+- gps-gnss
+- power-supply
+- rtc
+- sensors
+- usb
+key_ics:
+- NRF9160-SICA-R
+- BQ25170JDSGR
+- CP2102N
+- TPS62840
+- LIS2DH12
+- PCF85063A
+- W25Q32JV
+outline:
+  width_mm: 50.8
+  height_mm: 22.86
+design_rules:
+  layers: 4
+  min_trace: 5mil
+  min_clearance: 5mil
+  min_drill: 10mil
+  min_via: 4mil
+components:
+- ref: C10
+  value: 4.7uF
+  footprint: '0603'
+  description: CAP CER 4.7UF 6.3V X7R 0603
+  mpn: JMK107BB7475MA-T
+  decouples: U6
+- ref: C11
+  value: 1uF
+  footprint: CAPC1005X55N
+  description: CAP CER 1UF 25V X5R 0402
+  manufacturer: TDK
+  mpn: C1005X5R1E105M050BC
+  decouples: U5
+- ref: C12
+  value: 56pF
+  footprint: CAPC1005X55N
+  description: CAP CER 56PF 50V C0G/NPO 0402
+  manufacturer: Yageo
+  mpn: CC0402GRNPO9BN560
+- ref: C13
+  value: 4.7uF
+  footprint: '0603'
+  description: CAP CER 4.7UF 6.3V X7R 0603
+  mpn: JMK107BB7475MA-T
+  decouples: U2
+- ref: C14
+  value: 100nF
+  footprint: CAPC1005X55N
+  description: CAP CER 0.1UF 50V X5R 0402
+  manufacturer: Taiyo Yuden
+  mpn: UMK105BJ104KV-F
+  decouples: U2
+- ref: C15
+  value: 4.7uF
+  footprint: '0603'
+  description: CAP CER 4.7UF 6.3V X7R 0603
+  mpn: JMK107BB7475MA-T
+- ref: C16
+  value: 100nF
+  footprint: CAPC1005X55N
+  description: CAP CER 0.1UF 50V X5R 0402
+  manufacturer: Taiyo Yuden
+  mpn: UMK105BJ104KV-F
+- ref: C17
+  value: 100nF
+  footprint: CAPC1005X55N
+  description: CAP CER 0.1UF 50V X5R 0402
+  manufacturer: Taiyo Yuden
+  mpn: UMK105BJ104KV-F
+  decouples: U8
+- ref: C18
+  value: 100nF
+  footprint: CAPC1005X55N
+  description: CAP CER 0.1UF 50V X5R 0402
+  manufacturer: Taiyo Yuden
+  mpn: UMK105BJ104KV-F
+  decouples: U10
+- ref: C19
+  value: 56pF
+  footprint: CAPC1005X55N
+  description: CAP CER 56PF 50V C0G/NPO 0402
+  manufacturer: Yageo
+  mpn: CC0402GRNPO9BN560
+- ref: C20
+  value: 100nF
+  footprint: CAPC1005X55N
+  description: CAP CER 0.1UF 50V X5R 0402
+  manufacturer: Taiyo Yuden
+  mpn: UMK105BJ104KV-F
+  decouples: U1
+- ref: C21
+  value: 47uF
+  footprint: 0805
+  description: CAP CER 47UF 6.3V X5R 0805
+  mpn: JMK212BJ476MG-T
+  decouples: U6
+- ref: C22
+  value: 100nF
+  footprint: CAPC1005X55N
+  description: CAP CER 0.1UF 50V X5R 0402
+  manufacturer: Taiyo Yuden
+  mpn: UMK105BJ104KV-F
+  decouples: U6
+- ref: C3
+  value: 47uF
+  footprint: 0805
+  description: CAP CER 47UF 6.3V X5R 0805
+  mpn: JMK212BJ476MG-T
+  decouples: U6
+- ref: C4
+  value: 10uF
+  footprint: '0603'
+  description: CAP CER 10UF 6.3V X5R 0603
+  mpn: JMK107ABJ106MA-T
+  decouples: U3
+- ref: C5
+  value: 4.7uF
+  footprint: '0603'
+  description: CAP CER 4.7UF 6.3V X7R 0603
+  mpn: JMK107BB7475MA-T
+  decouples: U3
+- ref: C6
+  value: 1uF
+  footprint: CAPC1005X55N
+  description: CAP CER 1UF 25V X5R 0402
+  manufacturer: TDK
+  mpn: C1005X5R1E105M050BC
+  decouples: U5
+- ref: C8
+  value: 4.7uF
+  footprint: '0603'
+  description: CAP CER 4.7UF 6.3V X7R 0603
+  mpn: JMK107BB7475MA-T
+  decouples: U6
+- ref: C9
+  value: 4.7uF
+  footprint: '0603'
+  description: CAP CER 4.7UF 6.3V X7R 0603
+  mpn: JMK107BB7475MA-T
+- ref: D1
+  value: SS13MHRSG
+  footprint: SMA-MICRO
+  description: DIODE SCHOTTKY 30V 1A MICRO SMA
+  mpn: SS13MHRSG
+- ref: D3
+  value: LED
+  footprint: LED_EAST1005
+  description: LED BLUE CLEAR 2SMD
+  manufacturer: Everlight Electronics Co Ltd
+  mpn: EAST10052BA0
+- ref: D4
+  value: LED-ORANGE-0402
+  footprint: LED_EAST1005
+  description: EAST1005GA1
+  manufacturer: Everlight Electronics Co Ltd
+  mpn: EAST1005GA1
+- ref: FB1
+  value: 120ohm
+  footprint: R0402-M
+  description: FERRITE BEAD 120 OHM 0402 1LN
+  manufacturer: Murata Electronics
+  mpn: BLM15AX121SN1D
+- ref: J2
+  value: 1x12 header
+  footprint: CON-HEADER-1X12-MALE-PIN
+  pin_count: 12
+- ref: J3
+  value: 1x16 header
+  footprint: CON-HEADER-1X16-MALE-PIN
+  pin_count: 16
+- ref: J4
+  value: 1909763-1
+  footprint: TE_1909763-1
+  description: CONN UMCC JACK STR 50OHM SMD
+  manufacturer: TE Connectivity
+  mpn: 1909763-1
+  pin_count: 3
+- ref: J5
+  value: 104224-0820
+  footprint: MOLEX_104224-0820
+  description: 6 Position Card Connector NANO SIM Surface Mount, Right Angle Gold
+  manufacturer: Molex
+  mpn: 104224-0820
+  pin_count: 10
+- ref: J6
+  value: JST PH 2-pin
+  footprint: JST_S2B-PH-SM4-TB(LF)(SN)
+  description: CONN HEADER SMD R/A 2POS 2MM
+  manufacturer: JST Sales
+  mpn: S2B-PH-SM4-TB(LF)(SN)
+  pin_count: 4
+- ref: J7
+  value: 1909763-1
+  footprint: TE_1909763-1
+  description: CONN UMCC JACK STR 50OHM SMD
+  manufacturer: TE Connectivity
+  mpn: 1909763-1
+  pin_count: 3
+- ref: J8
+  value: DX07S016JA1R1500
+  footprint: JAE_DX07S016JA1R1500
+  description: USB-C (USB TYPE-C) USB 2.0 Receptacle Connector 24 (16+8 Dummy) Position Surface Mount, Right Angle; Through
+    Hole
+  digikey: 670-DX07S016JA1R1500CT-ND
+  manufacturer: JAE Electronics
+  mpn: DX07S016JA1R1500
+  pin_count: 18
+  nc_pins: {SBU2: '4', SBU1: '10'}
+- ref: J9
+  value: TC2030-MCP-NL
+  footprint: TC2030-MCP-NL
+  description: TC2030-MCP-NL
+  mpn: TC2030-MCP-NL
+  pin_count: 6
+  nc_pins: {'!RST': '3', SWO: '6'}
+- ref: JMP1
+  value: solder jumper (NC)
+  footprint: JUMPER-ROUND-NC
+- ref: JMP2
+  value: solder jumper (NO)
+  footprint: JUMPER-ROUND-N0
+  description: 'Different jumper types: cutable, solderable'
+- ref: JMP3
+  value: solder jumper (NO)
+  footprint: JUMPER-ROUND-N0
+  description: 'Different jumper types: cutable, solderable'
+- ref: JMP4
+  value: solder jumper (NO)
+  footprint: JUMPER-ROUND-N0
+  description: 'Different jumper types: cutable, solderable'
+- ref: L2
+  value: 2.2uH
+  footprint: IND-2P0X2P0X1P2
+  description: FIXED IND 2.2UH 1.37A 107MOHM SM
+  mpn: NRS2012T2R2MGJ
+- ref: L4
+  value: 68nH
+  footprint: IND0402_22N_TAI
+  current: 200mA
+  description: FIXED IND 68NH 200MA 1.25 OHM
+  mpn: LQG15HN68NH02D
+- ref: NTC1
+  value: 10k
+  footprint: R0402-M
+  manufacturer: Murata Electronics
+  mpn: NCU15XH103F60RC
+  tolerance: 1%
+  description: THERMISTOR NTC 10KOHM 3380K 0402
+- ref: Q1
+  value: RE1C002UNTCL
+  footprint: DIO_RB558WMF-L
+  description: MOSFET N-CH 20V 0.2A EMT3
+  manufacturer: Rohm Semiconductor
+  mpn: RE1C002UNTCL
+  pin_count: 3
+- ref: Q2
+  value: NX1029X
+  footprint: SOT50P160X60-6N
+  description: MOSFET N/P-CH 60V/50V SOT666
+  mpn: NX1029X,115
+  pin_count: 6
+- ref: Q3
+  value: TSM500P02CX
+  footprint: SOT23
+  description: MOSFET P-CHANNEL 20V 4.7A SOT23
+  mpn: TSM500P02CX RFG
+  pin_count: 3
+- ref: Q4
+  value: RE1C002UNTCL
+  footprint: DIO_RB558WMF-L
+  description: MOSFET N-CH 20V 0.2A EMT3
+  manufacturer: Rohm Semiconductor
+  mpn: RE1C002UNTCL
+  pin_count: 3
+- ref: R1
+  value: 100kohm
+  footprint: R0402-M
+  power: 1/16W
+  description: RES SMD 100K OHM 1% 1/16W 0402
+  mpn: RC0402FR07100KL
+  tolerance: 1%
+  pulldown: COEX0/GPS_EN
+- ref: R10
+  value: 100kohm
+  footprint: R0402-M
+  power: 1/16W
+  description: RES SMD 100K OHM 1% 1/16W 0402
+  mpn: RC0402FR07100KL
+  tolerance: 1%
+  pullup: Q2.A.D
+- ref: R11
+  value: 330ohm
+  footprint: R0402-M
+  description: RES SMD 330 OHM 5% 1/16W 0402
+  manufacturer: Yageo
+  mpn: RC0402JR-07330RL
+  tolerance: 5%
+- ref: R12
+  value: 1kohm
+  footprint: R0402-M
+  power: 1/16W
+  description: RES SMD 1K OHM 5% 1/16W 0402
+  mpn: RC0402JR-071KL
+  tolerance: 5%
+  pulldown: CHG_ISET
+- ref: R13
+  value: 100kohm
+  footprint: R0402-M
+  power: 1/16W
+  description: RES SMD 100K OHM 1% 1/16W 0402
+  mpn: RC0402FR07100KL
+  tolerance: 1%
+  pulldown: MODE/WAKE
+- ref: R14
+  value: 1kohm
+  footprint: R0402-M
+  power: 1/16W
+  description: RES SMD 1K OHM 5% 1/16W 0402
+  mpn: RC0402JR-071KL
+  tolerance: 5%
+- ref: R15
+  value: 22.1kohm
+  footprint: R0402-M
+  power: 1/16W
+  description: RES SMD 22.1K OHM 1% 1/16W 0402
+  manufacturer: Yageo
+  mpn: RC0402FR-0722K1L
+  tolerance: 1%
+  pullup: U2.VBUS
+- ref: R16
+  value: 47.5kohm
+  footprint: R0402-M
+  power: 1/16W
+  description: RES SMD 47.5K OHM 1% 1/16W 0402
+  manufacturer: Yageo
+  mpn: RC0402FR-0747K5L
+  tolerance: 1%
+  pulldown: U2.VBUS
+- ref: R17
+  value: 20kohm
+  footprint: R0402-M
+  power: 1/16W
+  description: RES SMD 20K OHM 1% 1/16W 0402
+  manufacturer: Yageo
+  mpn: RC0402FR-0720KL
+  tolerance: 1%
+  pullup: P0.26/SDA
+- ref: R18
+  value: 20kohm
+  footprint: R0402-M
+  power: 1/16W
+  description: RES SMD 20K OHM 1% 1/16W 0402
+  manufacturer: Yageo
+  mpn: RC0402FR-0720KL
+  tolerance: 1%
+  pullup: P0.27/SCL
+- ref: R19
+  value: 100kohm
+  footprint: R0402-M
+  power: 1/16W
+  description: RES SMD 100K OHM 1% 1/16W 0402
+  mpn: RC0402FR07100KL
+  tolerance: 1%
+  pullup: EN
+- ref: R2
+  value: 267kohm
+  footprint: R0402-M
+  power: 1/16W
+  description: RES 267K OHM 1% 1/16W 0402
+  mpn: RC0402FR-07267KL
+  tolerance: 1%
+  pulldown: U3.VSET
+- ref: R20
+  value: 100kohm
+  footprint: R0402-M
+  power: 1/16W
+  description: RES SMD 100K OHM 1% 1/16W 0402
+  mpn: RC0402FR07100KL
+  tolerance: 1%
+  pullup: U10.CS
+- ref: R21
+  value: 5.1kohm
+  footprint: R0402-M
+  power: 1/16W
+  description: RES 5.1K OHM 1% 1/16W 0402
+  mpn: RC0402FR-075K1L
+  tolerance: 1%
+  pulldown: USB_CC2
+- ref: R24
+  value: 100kohm
+  footprint: R0402-M
+  power: 1/16W
+  description: RES SMD 100K OHM 1% 1/16W 0402
+  mpn: RC0402FR07100KL
+  tolerance: 1%
+  pulldown: P0.03/D7
+- ref: R3
+  value: 100kohm
+  footprint: R0402-M
+  power: 1/16W
+  description: RES SMD 100K OHM 1% 1/16W 0402
+  mpn: RC0402FR07100KL
+  tolerance: 1%
+- ref: R4
+  value: 1kohm
+  footprint: R0402-M
+  power: 1/16W
+  description: RES SMD 1K OHM 5% 1/16W 0402
+  mpn: RC0402JR-071KL
+  tolerance: 5%
+  pullup: CP2102N-!RST
+- ref: R5
+  value: 100kohm
+  footprint: R0402-M
+  power: 1/16W
+  description: RES SMD 100K OHM 1% 1/16W 0402
+  mpn: RC0402FR07100KL
+  tolerance: 1%
+  pulldown: P0.25/VBAT_MEAS_EN
+- ref: R6
+  value: 5.1kohm
+  footprint: R0402-M
+  power: 1/16W
+  description: RES 5.1K OHM 1% 1/16W 0402
+  mpn: RC0402FR-075K1L
+  tolerance: 1%
+  pulldown: USB_CC1
+- ref: R7
+  value: 27kohm
+  footprint: R0402-M
+  power: 1/16W
+  description: RES SMD 27K OHM 1% 1/16W 0402
+  manufacturer: Yageo
+  tolerance: 1%
+  pulldown: CHG_VSET
+- ref: R8
+  value: 100kohm
+  footprint: R0402-M
+  power: 1/16W
+  description: RES SMD 100K OHM 1% 1/16W 0402
+  mpn: RC0402FR07100KL
+  tolerance: 1%
+  pulldown: P0.20/VBAT_MEAS
+- ref: R9
+  value: 1kohm
+  footprint: R0402-M
+  power: 1/16W
+  description: RES SMD 1K OHM 5% 1/16W 0402
+  mpn: RC0402JR-071KL
+  tolerance: 5%
+- ref: SW1
+  value: EVP-AA402W
+  footprint: SW-EVP-AA402W
+  description: SWITCH TACTILE SPST-NO 0.02A 15V
+  mpn: EVP-AA402W
+  pin_count: 4
+- ref: SW2
+  value: EVP-AA402W
+  footprint: SW-EVP-AA402W
+  description: SWITCH TACTILE SPST-NO 0.02A 15V
+  mpn: EVP-AA402W
+  pin_count: 4
+- ref: U1
+  value: NRF9160-SICA-R
+  footprint: NORDIC_NRF9160-SICA-R
+  description: IC RF TXRX+MCU CELL LTE-M/NB-IOT
+  manufacturer: Nordic Semiconductor
+  mpn: NRF9160-SICA-R
+  pin_count: 132
+  nc_pins: {SIM_DET: '45', MAGPIO2: '53', MAGPIO1: '54', MAGPIO0: '55', SCLK: '58', SDATA: '59', AUX: '64', COEX2: '91', COEX1: '92'}
+- ref: U10
+  value: LIS2DH12TR
+  footprint: PQFN50P200X200100-12N
+  description: 'MEMS digital output motion sensor: ultra low-power high performance 3-axes femto accelerometer'
+  manufacturer: STMicroelectronics
+  mpn: LIS2DH12TR
+  pin_count: 12
+- ref: U2
+  value: CP2102N-A02-GQFN20R
+  footprint: SILABS_CP2102N-A02-GQFN20R
+  description: IC USB TO UART BRIDGE QFN20
+  manufacturer: Silicon Labs
+  mpn: CP2102N-A02-GQFN20R
+  pin_count: 20
+  nc_pins: {'!SUSPEND': '11', WAKEUP: '13', SUSPEND: '14', CTS: '15', RTS: '16', GPIO.3/RXT: '19', GPIO.2/TXT: '20'}
+- ref: U3
+  value: TPS62840DLCR
+  footprint: SON50P200X150X100-8N
+  description: 60-nA quiescent current (IQ), 1.8-V to 6.5-VIN, high-efficiency 750-mA step-down converter
+  manufacturer: Texas Instruments
+  mpn: TPS62840DLCR
+  pin_count: 8
+  nc_pins: {STOP: '6'}
+- ref: U4
+  value: SIP32409DNP-T1-GE4
+  footprint: SON50P160X120X60-5N
+  description: IC PWR SWITCH N-CHAN 1:1 4TDFN
+  manufacturer: Vishay Siliconix
+  mpn: SIP32409DNP-T1-GE4
+  pin_count: 5
+- ref: U5
+  value: BQ25170JDSGR
+  footprint: WSON8_BQ2517_TEX-L
+  description: IC BATTERY MANAGEMENT
+  manufacturer: Texas Instruments
+  mpn: BQ25170JDSGR
+  pin_count: 9
+  nc_pins: {PG: '6'}
+- ref: U6
+  value: W25Q32JVZPIQ
+  footprint: WIN_ZP-8-L
+  description: IC FLASH 32M SPI 133MHZ 8WSON
+  mpn: W25Q32JVZPIQ
+  pin_count: 8
+- ref: U8
+  value: PCF85063ATL/1
+  footprint: DFN10_2P7X2P7-L
+  description: IC RTC CLK/CALENDAR I2C 10-SON
+  manufacturer: NXP
+  mpn: PCF85063ATL/1,118
+  pin_count: 10
+  nc_pins: {CLKOUT: '9'}
+- ref: Y1
+  value: 32.768kHz
+  footprint: XTAL320X150X90
+  description: CRYSTAL 32.768KHZ 7PF SMD
+  manufacturer: Abracon
+  mpn: ABS07AIG-32.768KHZ-7-T
+nets:
+- name: '!RESET'
+  pins: [J3.1, SW1.1, U1.NRESET, U2.GPIO.0/CLK]
+- name: +3V3
+  pins:
+  - C10.1
+  - C17.1
+  - C18.1
+  - C20.1
+  - C21.1
+  - C22.1
+  - C3.1
+  - C4.1
+  - C8.1
+  - FB1.1
+  - J3.2
+  - J9.VCC
+  - L2.2
+  - R11.2
+  - R17.2
+  - R18.2
+  - R20.2
+  - U1.VDD2
+  - U1.VDD_GPIO
+  - U10.VDD
+  - U10.VDD_IO
+  - U3.VOS
+  - U4.VIN
+  - U6.VCC
+  - U8.VDD
+- name: ANT
+  pins: [J4.SIG, U1.ANT]
+  class: rf
+  trace_width: '0.3'
+- name: A_D
+  pins: [Q2.A.D, Q2.B.G, R10.1]
+- name: B_D
+  pins: [Q2.B.D, R3.2]
+- name: CHG_ISET
+  pins: [R12.2, U5.ISET]
+- name: CHG_STAT
+  pins: [D4.C, U5.STAT]
+- name: CHG_TS
+  pins: [JMP2.1, NTC1.2, U5.TS]
+- name: CHG_VSET
+  pins: [R7.2, U5.VSET]
+- name: COEX0/GPS_EN
+  pins: [R1.2, U1.COEX0, U4.EN]
+- name: CP2102N-!RST
+  pins: [R4.1, U2.!RST]
+- name: CP2102N-VDD
+  pins: [C15.1, C16.1, U2.VDD]
+- name: CS
+  pins: [R20.1, U10.CS]
+- name: DEC0
+  pins: [C9.1, U1.DEC0]
+- name: DIFF_N
+  pins: [J8.D-, U2.D-]
+  class: usb
+  trace_width: '0.15'
+- name: DIFF_P
+  pins: [J8.D+, U2.D+]
+  class: usb
+  trace_width: '0.15'
+- name: EN
+  pins: [J2.2, R19.2, U3.EN]
+- name: ENABLE
+  pins: [R9.1, U1.ENABLE]
+- name: FLASH_CS
+  pins: [U1.P0.07, U6.!CS]
+- name: FLASH_HOLD
+  pins: [U1.P0.10, U6.!HOLD]
+- name: FLASH_SCK
+  pins: [U1.P0.11, U6.SCLK]
+- name: FLASH_SI
+  pins: [U1.P0.09, U6.SI]
+- name: FLASH_SO
+  pins: [U1.P0.28, U6.SO]
+- name: FLASH_WP
+  pins: [U1.P0.08, U6.!WP]
+- name: GND
+  pins:
+  - C10.2
+  - C11.2
+  - C13.2
+  - C14.2
+  - C15.2
+  - C16.2
+  - C17.2
+  - C18.2
+  - C19.2
+  - C20.2
+  - C21.2
+  - C22.2
+  - C3.2
+  - C4.2
+  - C5.2
+  - C6.2
+  - C8.2
+  - C9.2
+  - J3.4
+  - J4.GND
+  - J5.GND
+  - J6.2
+  - J6.SHIELD
+  - J7.GND
+  - J8.GND
+  - J8.SHIELD
+  - J9.GND
+  - JMP2.2
+  - NTC1.1
+  - Q1.S
+  - Q2.A.S
+  - Q4.S
+  - R1.1
+  - R12.1
+  - R13.1
+  - R16.1
+  - R2.1
+  - R21.2
+  - R24.1
+  - R5.1
+  - R6.2
+  - R7.1
+  - R8.1
+  - SW1.2
+  - U1.GND_SHIELD
+  - U1.VSS
+  - U10.GND
+  - U10.RES
+  - U10.SDO/SAO
+  - U2.GND
+  - U3.GND
+  - U3.MODE
+  - U4.GND
+  - U5.EPAD
+  - U5.GND
+  - U6.GND
+  - U8.CLKOE
+  - U8.VSS
+- name: GPS
+  pins: [C12.1, U1.GPS]
+  class: rf
+  trace_width: '0.3'
+- name: GPS_ANT
+  pins: [C12.2, J7.SIG, L4.2]
+  class: rf
+  trace_width: '0.3'
+- name: LIS2DH_INT1
+  pins: [JMP1.1, U10.INT1]
+- name: LIS2DH_INT2
+  pins: [JMP3.1, U10.INT2]
+- name: LNA_SW_OUT
+  pins: [C19.1, L4.1, U4.VOUT]
+- name: MODE/WAKE
+  pins: [J3.3, Q4.G, R13.2, SW2.2]
+- name: N$12
+  pins: [D3.C, Q1.D]
+- name: N$13
+  pins: [D4.A, R14.1]
+- name: N$8
+  pins: [D3.A, R11.1]
+- name: OSCI
+  pins: [U8.OSCI, Y1.2]
+- name: OSCO
+  pins: [U8.OSCO, Y1.1]
+- name: P0.00/D4
+  pins: [J2.8, U1.P0.00]
+- name: P0.01/D5
+  pins: [J2.7, U1.P0.01]
+- name: P0.02/D6
+  pins: [J2.6, U1.P0.02]
+- name: P0.03/D7
+  pins: [J2.5, Q1.G, R24.2, U1.P0.03]
+- name: P0.04/D8
+  pins: [J2.4, JMP4.2, U1.P0.04]
+- name: P0.05/USB_UART_RX
+  pins: [U1.P0.05, U2.TXD]
+- name: P0.06/USB_UART_TX
+  pins: [U1.P0.06, U2.RXD]
+- name: P0.12/MD
+  pins: [Q4.D, U1.P0.12, U2.GPIO.1/RS485]
+- name: P0.13/A0
+  pins: [J3.5, U1.P0.13/AIN0]
+- name: P0.14/A1
+  pins: [J3.6, U1.P0.14/AIN1]
+- name: P0.15/A2
+  pins: [J3.7, U1.P0.15/AIN2]
+- name: P0.16/A3
+  pins: [J3.8, U1.P0.16/AIN3]
+- name: P0.17/A4
+  pins: [J3.9, U1.P0.17/AIN4]
+- name: P0.18/A5
+  pins: [J3.10, U1.P0.18/AIN5]
+- name: P0.19/SCK
+  pins: [J3.11, U1.P0.19/AIN6]
+- name: P0.20/VBAT_MEAS
+  pins: [R3.1, R8.2, U1.P0.20/AIN7]
+- name: P0.21/COPI
+  pins: [J3.12, U1.P0.21/TRACECLK]
+- name: P0.22/CIPO
+  pins: [J3.13, U1.P0.22/TRACEDATA0]
+- name: P0.23/RX
+  pins: [J3.14, U1.P0.23/TRACEDATA1]
+- name: P0.24/TX
+  pins: [J3.15, U1.P0.24/TRACEDATA2]
+- name: P0.25/VBAT_MEAS_EN
+  pins: [Q2.A.G, R5.2, U1.P0.25/TRACEDATA3]
+- name: P0.26/SDA
+  pins: [J2.12, R17.1, U1.P0.26, U10.SDA/SDI/SDO, U8.SDA]
+- name: P0.27/SCL
+  pins: [J2.11, R18.1, U1.P0.27, U10.SCL/SPC, U8.SCL]
+- name: P0.29/D2
+  pins: [J2.10, JMP3.2, U1.P0.29]
+- name: P0.30/D3
+  pins: [J2.9, JMP1.2, U1.P0.30]
+- name: P0.31
+  pins: [J3.16, U1.P0.31]
+- name: RTC_INT
+  pins: [JMP4.1, U8.!INT]
+- name: SIM_CLK
+  pins: [J5.CLK, U1.SIM_CLK]
+- name: SIM_IO
+  pins: [J5.I/O, U1.SIM_IO]
+- name: SIM_RST
+  pins: [J5.RST, U1.SIM_RST]
+- name: SIM_VCC
+  pins: [J5.VCC, U1.SIM_1V8]
+- name: SW
+  pins: [L2.1, U3.SW]
+- name: SWCLK
+  pins: [J9.SWCLK, U1.SWDCLK]
+- name: SWDIO
+  pins: [J9.SWDIO, U1.SWDIO]
+- name: USB_CC1
+  pins: [J8.CC1, R6.1]
+- name: USB_CC2
+  pins: [J8.CC2, R21.1]
+- name: VBAT
+  pins:
+  - C6.1
+  - J2.1
+  - J6.1
+  - Q2.B.S
+  - Q3.D
+  - R10.2
+  - U5.OUT
+- name: VBUS
+  pins:
+  - C11.1
+  - C13.1
+  - C14.1
+  - D1.1
+  - J2.3
+  - J8.VBUS
+  - Q3.G
+  - R14.2
+  - R15.2
+  - R4.2
+  - U2.VREGIN
+  - U5.IN
+- name: VBUS_2
+  pins: [R15.1, R16.2, U2.VBUS]
+- name: VDD1
+  pins: [FB1.2, R9.2, U1.VDD1]
+- name: VSET
+  pins: [R2.2, U3.VSET]
+- name: VSYS
+  pins: [C5.1, D1.2, Q3.S, R19.1, SW2.1, U3.VIN]
+positions:
+- ref: C10
+  x: 19.7
+  y: 12.1
+  rot: 90.0
+- ref: C11
+  x: 14.79
+  y: 12.46
+  rot: 180.0
+- ref: C12
+  x: 46.45
+  y: 14.1
+- ref: C13
+  x: 9.4
+  y: 3.6
+  rot: 270.0
+- ref: C14
+  x: 9.35
+  y: 5.65
+  rot: 180.0
+- ref: C15
+  x: 7.55
+  y: 3.6
+  rot: 270.0
+- ref: C16
+  x: 7.5
+  y: 5.65
+  rot: 180.0
+- ref: C17
+  x: 22.55
+  y: 19.5
+  rot: 270.0
+- ref: C18
+  x: 36.05
+  y: 14.45
+  rot: 270.0
+- ref: C19
+  x: 49.13
+  y: 12.35
+  rot: 270.0
+- ref: C20
+  x: 28.75
+  y: 4.8
+  rot: 270.0
+- ref: C21
+  x: 26.1
+  y: 17.85
+  rot: 270.0
+- ref: C22
+  x: 28.2
+  y: 18.95
+- ref: C3
+  x: 27.15
+  y: 3.8
+  rot: 270.0
+- ref: C4
+  x: 17.8
+  y: 7.7
+  rot: 180.0
+- ref: C5
+  x: 15.15
+  y: 7.7
+- ref: C6
+  x: 17.65
+  y: 12.45
+- ref: C8
+  x: 25.9
+  y: 9.7
+  rot: 180.0
+- ref: C9
+  x: 25.9
+  y: 8.1
+  rot: 180.0
+- ref: D1
+  x: 9.5
+  y: 11.8
+  rot: 180.0
+- ref: D3
+  x: 2.54
+  y: 17.3
+  rot: 180.0
+- ref: D4
+  x: 2.54
+  y: 5.56
+  rot: 180.0
+- ref: FB1
+  x: 28.15
+  y: 17.75
+- ref: J2
+  x: 16.51
+  y: 21.59
+- ref: J3
+  x: 6.35
+  y: 1.27
+- ref: J4
+  x: 47.55
+  y: 6.0
+  rot: 180.0
+- ref: J5
+  x: 7.3
+  y: 11.43
+  rot: 90.0
+- ref: J6
+  x: 11.23
+  y: 15.0
+  rot: 180.0
+- ref: J7
+  x: 48.2
+  y: 16.9
+- ref: J8
+  x: 5.0
+  y: 11.43
+  rot: 270.0
+- ref: J9
+  x: 22.1
+  y: 8.3
+  rot: 270.0
+- ref: JMP1
+  x: 35.8
+  y: 16.1
+- ref: JMP2
+  x: 24.88
+  y: 10.21
+  rot: 180.0
+- ref: JMP3
+  x: 34.15
+  y: 16.05
+  rot: 90.0
+- ref: JMP4
+  x: 19.3
+  y: 16.7
+- ref: L2
+  x: 19.0
+  y: 5.8
+  rot: 90.0
+- ref: L4
+  x: 48.45
+  y: 14.1
+  rot: 180.0
+- ref: NTC1
+  x: 22.68
+  y: 10.4
+- ref: Q1
+  x: 5.65
+  y: 19.05
+  rot: 90.0
+- ref: Q2
+  x: 30.55
+  y: 12.9
+- ref: Q3
+  x: 17.08
+  y: 14.95
+- ref: Q4
+  x: 45.0
+  y: 18.3
+  rot: 270.0
+- ref: R1
+  x: 33.95
+  y: 19.15
+  rot: 180.0
+- ref: R10
+  x: 28.55
+  y: 12.95
+  rot: 270.0
+- ref: R11
+  x: 4.85
+  y: 17.3
+- ref: R12
+  x: 22.68
+  y: 12.66
+- ref: R13
+  x: 44.95
+  y: 19.95
+  rot: 180.0
+- ref: R14
+  x: 4.85
+  y: 5.56
+- ref: R15
+  x: 10.85
+  y: 5.15
+  rot: 270.0
+- ref: R16
+  x: 12.05
+  y: 5.15
+  rot: 90.0
+- ref: R17
+  x: 38.35
+  y: 19.25
+  rot: 90.0
+- ref: R18
+  x: 37.15
+  y: 19.25
+  rot: 90.0
+- ref: R19
+  x: 14.4
+  y: 4.65
+  rot: 270.0
+- ref: R2
+  x: 18.65
+  y: 3.9
+  rot: 180.0
+- ref: R20
+  x: 32.75
+  y: 18.7
+- ref: R21
+  x: 8.8
+  y: 19.35
+  rot: 180.0
+- ref: R24
+  x: 14.8
+  y: 20.75
+  rot: 270.0
+- ref: R3
+  x: 31.05
+  y: 11.2
+  rot: 180.0
+- ref: R4
+  x: 12.6
+  y: 3.45
+  rot: 180.0
+- ref: R5
+  x: 32.65
+  y: 10.05
+- ref: R6
+  x: 8.8
+  y: 18.15
+  rot: 180.0
+- ref: R7
+  x: 22.68
+  y: 11.53
+- ref: R8
+  x: 28.95
+  y: 11.2
+  rot: 180.0
+- ref: R9
+  x: 29.7
+  y: 18.2
+  rot: 90.0
+- ref: SW1
+  x: 41.4
+  y: 3.8
+  rot: 180.0
+- ref: SW2
+  x: 41.4
+  y: 19.06
+  rot: 180.0
+- ref: U1
+  x: 36.0
+  y: 11.43
+- ref: U10
+  x: 38.1
+  y: 15.8
+  rot: 270.0
+- ref: U2
+  x: 10.7
+  y: 8.55
+- ref: U3
+  x: 16.25
+  y: 5.5
+- ref: U4
+  x: 47.14
+  y: 12.57
+- ref: U5
+  x: 16.35
+  y: 10.75
+- ref: U6
+  x: 23.8
+  y: 13.35
+  rot: 180.0
+- ref: U8
+  x: 20.25
+  y: 19.1
+- ref: Y1
+  x: 17.45
+  y: 18.8
+  rot: 90.0
+copper_pours:
+- net: +3V3
+  layers: [F.Cu, In14.Cu]
+- net: GND
+  layers: [B.Cu, F.Cu, In1.Cu]
+- net: VBAT
+  layers: [F.Cu]
+- net: VBUS
+  layers: [F.Cu, In1.Cu]
+- net: VSYS
+  layers: [F.Cu]

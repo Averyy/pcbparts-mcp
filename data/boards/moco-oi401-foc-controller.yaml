@@ -249,6 +249,9 @@ components:
   lcsc: C375569
   mpn: E6C0606RGBC3UDA
   pin_count: 4
+- ref: NT1
+  value: net tie
+  footprint: NetTie-2_SMD_Pad0.5mm
 - ref: R1
   value: 1kohm
   footprint: '0402'
@@ -477,6 +480,7 @@ nets:
   - J1.Pin_7
   - J1.Pin_8
   - J2.Pin_3
+  - NT1.2
   - R2.2
   - SW1.1
   - U1.GND
@@ -506,6 +510,7 @@ nets:
   - C32.2
   - C33.2
   - J4.Pin_1@1
+  - NT1.1
   - U3.PGND@12
   - U3.PGND@15
   - U3.PGND@18
@@ -725,6 +730,10 @@ positions:
   x: 135.5
   y: 111.23
   rot: -145.0
+- ref: NT1
+  x: 159.75
+  y: 89.07
+  rot: 180.0
 - ref: R1
   x: 136.97
   y: 108.97

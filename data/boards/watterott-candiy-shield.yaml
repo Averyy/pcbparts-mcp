@@ -1,0 +1,293 @@
+name: Watterott CANdiy-Shield
+slug: watterott-candiy-shield
+source: watterott/CANdiy-Shield
+format: eagle
+description: 'Arduino CAN shield: SPI CAN controller (MCP2515) with transceiver (MCP2562), 16MHz crystal'
+tags: [can-bus]
+key_ics: [MCP2515, MCP2562]
+outline:
+  width_mm: 77.03
+  height_mm: 58.85
+design_rules:
+  layers: 2
+  min_trace: 0.15mm
+  min_clearance: 0.15mm
+  min_drill: 0.3mm
+  min_via: 0.16mm
+components:
+- ref: C1
+  value: 100nF
+  footprint: '0603'
+  decouples: IC3
+- ref: C2
+  value: 2uF
+  footprint: '0603'
+- ref: C3
+  value: 100nF
+  footprint: '0603'
+- ref: C4
+  value: 2uF
+  footprint: '0603'
+- ref: CAN1
+  value: RJ45
+  footprint: RJ45-NO-SHIELD
+  mpn: RJ45-6L-B
+  newark: 16R6090
+  description: CORCOM Modular RJ Jacks
+  pin_count: 8
+- ref: CAN2
+  value: RJ45
+  footprint: RJ45-NO-SHIELD
+  mpn: RJ45-6L-B
+  newark: 16R6090
+  description: CORCOM Modular RJ Jacks
+  pin_count: 8
+- ref: D1
+  value: CGRM4001-G
+  footprint: SOD-123_MINI-SMA
+  description: Molded plasitc,JEDEC SOD-123/Mini SMA
+- ref: D2
+  value: LED
+  footprint: CHIPLED_0603
+- ref: D3
+  value: LED
+  footprint: CHIPLED_0603
+- ref: IC3
+  value: MCP2562
+  footprint: SOIC-8
+  description: Microchip MCP2562/MCP2562FD CAN Transceiver
+  pin_count: 8
+- ref: IC4
+  value: MCP2515
+  footprint: TSSOP20
+  description: Microchip MCP2515 CAN Controller
+  pin_count: 18
+  nc_pins: {CLKO/SOF: '3', TX0RTS: '4', TX1RTS: '5', TX2RTS: '7', RX1BF: '11', RX0BF: '12'}
+- ref: JP1
+  value: JP1E
+  footprint: JP1
+- ref: JP2
+  value: JP1E
+  footprint: JP1
+- ref: JP3
+  value: JP1E
+  footprint: JP1
+- ref: JP4
+  value: SJ2W
+  footprint: SJ-2
+  description: SMD solder JUMPER
+  pin_count: 3
+- ref: PWR
+  value: LED
+  footprint: CHIPLED_0603
+- ref: Q1
+  value: 16MHz
+  footprint: CRYSTAL_32X13
+  pin_count: 3
+- ref: R1
+  value: 120ohm
+  footprint: '0603'
+- ref: R2
+  value: 100kohm
+  footprint: '0603'
+  pulldown: IC3.STBY
+- ref: R3
+  value: 1kohm
+  footprint: '0603'
+- ref: R4
+  value: 1kohm
+  footprint: '0603'
+- ref: R5
+  value: 1kohm
+  footprint: '0603'
+- ref: R6
+  value: 1kohm
+  footprint: '0603'
+- ref: RESET
+  value: switch
+  footprint: SW_SMD4
+  pin_count: 4
+- ref: U1
+  value: UNO_ISP
+  footprint: UNO_ISP
+  pin_count: 36
+  nc_pins: {5V@2: VCC}
+nets:
+- name: 3V3
+  pins: [JP4.1, U1.3V3]
+- name: 5V
+  pins: [C1.1, C2.1, IC3.VCC, JP4.3, R6.1, U1.5V@1]
+- name: '7'
+  pins: [R5.1, U1.7]
+- name: '8'
+  pins: [R4.1, U1.8]
+- name: CANH
+  pins: [CAN1.1, CAN2.1, IC3.CANH, R1.2]
+- name: CANL
+  pins: [CAN1.2, CAN2.2, IC3.CANL, JP1.1]
+- name: CAN_RST
+  pins: [IC4.RESET, R3.2]
+- name: CAN_RX
+  pins: [IC3.RXD, IC4.RXCAN]
+- name: CAN_TX
+  pins: [IC3.TXD, IC4.TXCAN]
+- name: CS
+  pins: [IC4.CS, U1.PWM/SS/10]
+- name: GND
+  pins:
+  - C1.2
+  - C2.2
+  - C3.2
+  - C4.2
+  - D2.C
+  - D3.C
+  - IC3.GND
+  - IC4.GND
+  - JP3.2
+  - PWR.C
+  - Q1.GND
+  - R2.2
+  - RESET.S
+  - RESET.S1
+  - U1.GND@1
+  - U1.GND@2
+  - U1.GND@3
+  - U1.GND@4
+- name: INT
+  pins: [IC4.INT, U1.2]
+- name: N$121
+  pins: [D1.A, JP2.2]
+- name: N$199
+  pins: [CAN1.4, CAN2.4]
+- name: N$200
+  pins: [CAN1.5, CAN2.5]
+- name: N$201
+  pins: [CAN1.6, CAN2.6]
+- name: N$21
+  pins: [D3.A, R4.2]
+- name: N$22
+  pins: [PWR.A, R6.2]
+- name: N$23
+  pins: [D2.A, R5.2]
+- name: N$6
+  pins: [CAN1.8, CAN2.8, JP2.1]
+- name: N$8
+  pins: [CAN1.3, CAN1.7, CAN2.3, CAN2.7, JP3.1]
+- name: N$9
+  pins: [JP1.2, R1.1]
+- name: OSC1
+  pins: [IC4.OSC1, Q1.2]
+- name: OSC2
+  pins: [IC4.OSC2, Q1.1]
+- name: RESET
+  pins: [R3.1, RESET.P, RESET.P1, U1.RESET]
+- name: SCK
+  pins: [IC4.SCK, U1.SCK]
+- name: SI
+  pins: [IC4.SDI, U1.MOSI]
+- name: SO
+  pins: [IC4.SDO, U1.MISO]
+- name: STBY
+  pins: [IC3.STBY, R2.1]
+- name: VIN
+  pins: [D1.C, U1.VIN]
+- name: VIO
+  pins: [C3.1, C4.1, IC3.VIO, IC4.VCC, JP4.2]
+positions:
+- ref: C1
+  x: 24.51
+  y: 31.5
+  rot: 90.0
+- ref: C2
+  x: 22.86
+  y: 12.83
+- ref: C3
+  x: 18.41
+  y: 35.18
+- ref: C4
+  x: 19.18
+  y: 12.83
+  rot: 180.0
+- ref: CAN1
+  x: 4.28
+  y: 38.23
+  rot: 270.0
+- ref: CAN2
+  x: 4.28
+  y: 15.11
+  rot: 270.0
+- ref: D1
+  x: 8.64
+  y: 3.68
+  rot: 270.0
+- ref: D2
+  x: 29.84
+  y: 42.07
+  rot: 90.0
+- ref: D3
+  x: 26.51
+  y: 42.07
+  rot: 270.0
+- ref: IC3
+  x: 20.95
+  y: 28.83
+  rot: 270.0
+- ref: IC4
+  x: 20.95
+  y: 39.24
+  rot: 180.0
+- ref: JP1
+  x: 22.8
+  y: 20.32
+  rot: 270.0
+- ref: JP2
+  x: 5.08
+  y: 3.81
+  rot: 180.0
+- ref: JP3
+  x: 5.08
+  y: 49.53
+- ref: JP4
+  x: 20.32
+  y: 10.79
+- ref: PWR
+  x: 25.34
+  y: 13.78
+  rot: 180.0
+- ref: Q1
+  x: 22.7
+  y: 43.66
+  rot: 270.0
+- ref: R1
+  x: 22.61
+  y: 23.24
+  rot: 180.0
+- ref: R2
+  x: 24.64
+  y: 26.16
+  rot: 270.0
+- ref: R3
+  x: 17.02
+  y: 25.91
+  rot: 90.0
+- ref: R4
+  x: 26.42
+  y: 43.75
+  rot: 180.0
+- ref: R5
+  x: 29.84
+  y: 43.75
+  rot: 180.0
+- ref: R6
+  x: 22.86
+  y: 14.54
+- ref: RESET
+  x: 22.86
+  y: 3.17
+  rot: 270.0
+- ref: U1
+  x: 0.0
+  y: 0.0
+copper_pours:
+- net: GND
+  layers: [B.Cu, F.Cu]

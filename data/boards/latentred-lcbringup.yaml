@@ -1,0 +1,2371 @@
+name: LatentRed lcbringup
+slug: latentred-lcbringup
+source: azonenberg/latentred
+format: kicad8
+description: 'Artix-7 FPGA (XC7A35T) with supervisor MCU (STM32H735): five MUN12AD03-SE buck modules for PSU sequencing from
+  a 12V ATX input'
+tags: [fpga, power-supply]
+key_ics: [XC7A35T, STM32H735]
+outline:
+  width_mm: 93.0
+  height_mm: 69.0
+design_rules:
+  layers: 4
+  min_trace: 0.075mm
+  min_clearance: 0.075mm
+  min_drill: 0.15mm
+  min_via: 0.35mm
+components:
+- ref: C1
+  value: 100uF
+  footprint: '1210'
+- ref: C10
+  value: 4.7uF
+  footprint: '0603'
+- ref: C100
+  value: 470nF
+  footprint: '0402'
+- ref: C101
+  value: 470nF
+  footprint: '0402'
+- ref: C11
+  value: 4.7uF
+  footprint: '0603'
+- ref: C12
+  value: 47uF
+  footprint: '1210'
+- ref: C13
+  value: 470nF
+  footprint: '0402'
+- ref: C14
+  value: 470nF
+  footprint: '0402'
+- ref: C15
+  value: 4.7uF
+  footprint: '0603'
+- ref: C16
+  value: 4.7uF
+  footprint: '0603'
+- ref: C17
+  value: 470nF
+  footprint: '0402'
+- ref: C18
+  value: 470nF
+  footprint: '0402'
+- ref: C19
+  value: 470nF
+  footprint: '0402'
+- ref: C2
+  value: 470nF
+  footprint: '0402'
+- ref: C20
+  value: 4.7uF
+  footprint: '0603'
+- ref: C21
+  value: 470nF
+  footprint: '0402'
+- ref: C22
+  value: 470nF
+  footprint: '0402'
+- ref: C23
+  value: 470nF
+  footprint: '0402'
+- ref: C24
+  value: 470nF
+  footprint: '0402'
+- ref: C25
+  value: 470nF
+  footprint: '0402'
+- ref: C26
+  value: 470nF
+  footprint: '0402'
+- ref: C27
+  value: 470nF
+  footprint: '0402'
+- ref: C28
+  value: 470nF
+  footprint: '0402'
+- ref: C29
+  value: 470nF
+  footprint: '0402'
+- ref: C3
+  value: 100uF
+  footprint: '1210'
+- ref: C30
+  value: 470nF
+  footprint: '0402'
+- ref: C31
+  value: 4.7uF
+  footprint: '0603'
+- ref: C32
+  value: 4.7uF
+  footprint: '0603'
+- ref: C33
+  value: 470nF
+  footprint: '0402'
+- ref: C34
+  value: 470nF
+  footprint: '0402'
+- ref: C35
+  value: 470nF
+  footprint: '0402'
+- ref: C36
+  value: 470nF
+  footprint: '0402'
+- ref: C37
+  value: 4.7uF
+  footprint: '0603'
+- ref: C38
+  value: 4.7uF
+  footprint: '0603'
+- ref: C39
+  value: 10uF
+  footprint: 0805
+- ref: C4
+  value: 100uF
+  footprint: '1210'
+- ref: C40
+  value: 4.7uF
+  footprint: '0603'
+- ref: C41
+  value: 4.7uF
+  footprint: '0603'
+- ref: C42
+  value: 470nF
+  footprint: '0402'
+- ref: C43
+  value: 4.7uF
+  footprint: '0603'
+- ref: C44
+  value: 4.7uF
+  footprint: '0603'
+- ref: C45
+  value: 4.7uF
+  footprint: '0603'
+- ref: C46
+  value: 470nF
+  footprint: '0402'
+- ref: C47
+  value: 470nF
+  footprint: '0402'
+- ref: C48
+  value: 470nF
+  footprint: '0402'
+- ref: C49
+  value: 470nF
+  footprint: '0402'
+- ref: C5
+  value: 4.7uF
+  footprint: '0603'
+- ref: C50
+  value: 22uF
+  footprint: 0805
+- ref: C51
+  value: 470nF
+  footprint: '0402'
+- ref: C52
+  value: 470nF
+  footprint: '0402'
+- ref: C53
+  value: 470nF
+  footprint: '0402'
+- ref: C54
+  value: 470nF
+  footprint: '0402'
+- ref: C55
+  value: 470nF
+  footprint: '0402'
+- ref: C56
+  value: 470nF
+  footprint: '0402'
+- ref: C57
+  value: 470nF
+  footprint: '0402'
+- ref: C58
+  value: 470nF
+  footprint: '0402'
+- ref: C59
+  value: 470nF
+  footprint: '0402'
+- ref: C6
+  value: 4.7uF
+  footprint: '0603'
+- ref: C60
+  value: 4.7uF
+  footprint: '0603'
+- ref: C61
+  value: 4.7uF
+  footprint: '0603'
+- ref: C62
+  value: 470nF
+  footprint: '0402'
+- ref: C63
+  value: 470nF
+  footprint: '0402'
+- ref: C64
+  value: 10uF
+  footprint: 0805
+- ref: C65
+  value: 220pF
+  footprint: '0402'
+- ref: C66
+  value: 10uF
+  footprint: 0805
+- ref: C67
+  value: 470nF
+  footprint: '0402'
+- ref: C68
+  value: 470nF
+  footprint: '0402'
+- ref: C69
+  value: 470nF
+  footprint: '0402'
+- ref: C7
+  value: 470nF
+  footprint: '0402'
+- ref: C70
+  value: 100nF
+  footprint: '0402'
+- ref: C71
+  value: 100nF
+  footprint: '0402'
+- ref: C72
+  value: 100nF
+  footprint: '0402'
+- ref: C73
+  value: 100nF
+  footprint: '0402'
+- ref: C74
+  value: 22uF
+  footprint: 0805
+- ref: C75
+  value: 22uF
+  footprint: 0805
+- ref: C76
+  value: 100nF
+  footprint: '0402'
+- ref: C77
+  value: 100nF
+  footprint: '0402'
+- ref: C78
+  value: 100nF
+  footprint: '0402'
+- ref: C79
+  value: 22uF
+  footprint: '1812'
+- ref: C8
+  value: 470nF
+  footprint: '0402'
+- ref: C80
+  value: 22uF
+  footprint: '1812'
+- ref: C81
+  value: 22uF
+  footprint: '1812'
+- ref: C82
+  value: 22uF
+  footprint: '1210'
+- ref: C83
+  value: 22uF
+  footprint: '1210'
+- ref: C84
+  value: 22uF
+  footprint: '1210'
+- ref: C85
+  value: 22uF
+  footprint: '1210'
+- ref: C86
+  value: 22uF
+  footprint: '1210'
+- ref: C87
+  value: 22uF
+  footprint: '1210'
+- ref: C89
+  value: 22uF
+  footprint: '1812'
+- ref: C9
+  value: 4.7uF
+  footprint: '0603'
+- ref: C90
+  value: 22uF
+  footprint: '1210'
+- ref: C91
+  value: 22uF
+  footprint: '1210'
+- ref: C92
+  value: 470nF
+  footprint: '0402'
+- ref: C93
+  value: 22uF
+  footprint: '1812'
+- ref: C94
+  value: 22uF
+  footprint: '1210'
+- ref: C95
+  value: 22uF
+  footprint: '1210'
+- ref: C96
+  value: 4.7uF
+  footprint: '0603'
+- ref: C97
+  value: 4.7uF
+  footprint: '0603'
+- ref: C98
+  value: 470nF
+  footprint: '0402'
+- ref: C99
+  value: 470nF
+  footprint: '0402'
+- ref: D1
+  value: green LED
+  footprint: '0402'
+- ref: D10
+  value: green LED
+  footprint: '0402'
+  description: LED generic
+- ref: D11
+  value: green LED
+  footprint: '0402'
+  description: LED generic
+- ref: D12
+  value: green LED
+  footprint: '0402'
+  description: LED generic
+- ref: D13
+  value: green LED
+  footprint: '0402'
+  description: LED generic
+- ref: D2
+  value: green LED
+  footprint: '0402'
+- ref: D3
+  value: green LED
+  footprint: '0402'
+- ref: D4
+  value: green LED
+  footprint: '0402'
+- ref: D5
+  value: green LED
+  footprint: '0402'
+- ref: F1
+  value: 1A
+  footprint: '0402'
+- ref: FB1
+  value: MI0603J601R-10
+  footprint: '0603'
+- ref: FB2
+  value: 270ohm
+  footprint: '1206'
+  mpn: BLM31KN271SN1L
+- ref: J1
+  value: XILINX_JTAG
+  footprint: XILINX_JTAG_PTH_MOLEX_0878311420
+  pin_count: 14
+  nc_pins: {NC@1: '1', NC@12: '12', PGND: '13', HALT: '14'}
+- ref: J10
+  value: SMPM
+  footprint: CONN_SMPM_AMPHENOL_C925-197J-51PT
+- ref: J11
+  value: ARF6-08-S-D-A-K-TR
+  footprint: CONN_SAMTEC_ARF6-08-S-D-A-K-TR
+  pin_count: 27
+  nc_pins: {SPARE2_P: '21', SPARE_P: '22', SPARE2_N: '23', SPARE_N: '24'}
+- ref: J12
+  value: SMPM
+  footprint: CONN_SMPM_AMPHENOL_C925-197J-51PT
+- ref: J13
+  value: SMPM
+  footprint: CONN_SMPM_AMPHENOL_C925-197J-51PT
+- ref: J14
+  value: SMPM
+  footprint: CONN_SMPM_AMPHENOL_C925-197J-51PT
+- ref: J15
+  value: SMPM
+  footprint: CONN_SMPM_AMPHENOL_C925-197J-51PT
+- ref: J16
+  value: SMPM
+  footprint: CONN_SMPM_AMPHENOL_C925-197J-51PT
+- ref: J17
+  value: SMPM
+  footprint: CONN_SMPM_AMPHENOL_C925-197J-51PT
+- ref: J18
+  value: SMPM
+  footprint: CONN_SMPM_AMPHENOL_C925-197J-51PT
+- ref: J19
+  value: SMPM
+  footprint: CONN_SMPM_AMPHENOL_C925-197J-51PT
+- ref: J2
+  value: 1x10 header
+  footprint: CONN_MOLEX_PICOBLADE_10POS_0532611071
+  description: Connector, single row, 01x10, pin header
+  pin_count: 10
+- ref: J20
+  value: SMPM
+  footprint: CONN_SMPM_AMPHENOL_C925-197J-51PT
+- ref: J21
+  value: SMPM
+  footprint: CONN_SMPM_AMPHENOL_C925-197J-51PT
+- ref: J22
+  value: SMPM
+  footprint: CONN_SMPM_AMPHENOL_C925-197J-51PT
+- ref: J23
+  value: CONN_IBC_MGMT_HOST
+  footprint: CONN_MOLEX_PICOBLADE_5POS_0532610571
+  pin_count: 5
+- ref: J3
+  value: CONN_SFP_HOST
+  footprint: CONN_SFP+_AMPHENOL_UE76_A10_2000T
+  pin_count: 20
+- ref: J4
+  value: 2x10 1.27mm header
+  footprint: CONN_HEADER_1.27MM_2x10
+  pin_count: 19
+  nc_pins: {TRACECLK: '12', TRACED0: '14', TRACED1: '16', TRACED2: '18', TRACED3: '20'}
+- ref: J5
+  value: 1x3 2.54mm header
+  footprint: CONN_HEADER_2.54MM_1x3
+  pin_count: 3
+- ref: J7
+  value: SFP_CAGE
+  footprint: CONN_SFP_CAGE_TE_2007194-1
+- ref: J8
+  value: CONN_IBC_MGMT
+  footprint: CONN_MOLEX_PICOBLADE_5POS_0532610571
+  pin_count: 5
+- ref: J9
+  value: CONN_ATX12V
+  footprint: CONN_MOLEX_MINIFITJR_4POS_0039291048
+  pin_count: 4
+- ref: L1
+  value: 2.2uH
+  footprint: '1210'
+- ref: L2
+  value: 4.7uH
+  footprint: 0805
+- ref: L3
+  value: 4.7uH
+  footprint: 0805
+- ref: R1
+  value: 33kohm
+  footprint: '0402'
+- ref: R10
+  value: 33kohm
+  footprint: '0402'
+- ref: R11
+  value: 10kohm
+  footprint: '0402'
+- ref: R12
+  value: 10kohm
+  footprint: '0402'
+- ref: R13
+  value: 294kohm
+  footprint: '0402'
+- ref: R14
+  value: 93.1kohm
+  footprint: '0402'
+  pulldown: /Power supply/2V5_FB
+- ref: R16
+  value: 33kohm
+  footprint: '0402'
+- ref: R17
+  value: 33kohm
+  footprint: '0402'
+- ref: R18
+  value: 33kohm
+  footprint: '0402'
+- ref: R19
+  value: 33kohm
+  footprint: '0402'
+- ref: R2
+  value: 33ohm
+  footprint: '0402'
+- ref: R20
+  value: 33ohm
+  footprint: '0402'
+- ref: R21
+  value: 33ohm
+  footprint: '0402'
+- ref: R22
+  value: 100ohm
+  footprint: '0402'
+- ref: R23
+  value: 1kohm
+  footprint: '0402'
+- ref: R24
+  value: 10kohm
+  footprint: '0402'
+  pulldown: /MCU/MCU_BOOT0
+- ref: R26
+  value: 4.7kohm
+  footprint: '0402'
+- ref: R27
+  value: 4.7kohm
+  footprint: '0402'
+- ref: R28
+  value: 1kohm
+  footprint: '0402'
+- ref: R29
+  value: 100mohm
+  footprint: '0402'
+- ref: R3
+  value: 4.7kohm
+  footprint: '0402'
+- ref: R30
+  value: 500mohm
+  footprint: '0402'
+- ref: R31
+  value: 500mohm
+  footprint: '0402'
+- ref: R32
+  value: 4.7kohm
+  footprint: '0402'
+- ref: R33
+  value: 4.7kohm
+  footprint: '0402'
+- ref: R35
+  value: 10kohm
+  footprint: '0402'
+- ref: R36
+  value: 10kohm
+  footprint: '0402'
+- ref: R37
+  value: 10kohm
+  footprint: '0402'
+- ref: R38
+  value: 200kohm
+  footprint: '0402'
+- ref: R39
+  value: 100kohm
+  footprint: '0402'
+  pulldown: /Power supply/1V8_FB
+- ref: R4
+  value: 4.7kohm
+  footprint: '0402'
+- ref: R40
+  value: 100kohm
+  footprint: '0402'
+- ref: R41
+  value: 100kohm
+  footprint: '0402'
+  pulldown: /Power supply/1V2_FB
+- ref: R42
+  value: 187kohm
+  footprint: '0402'
+- ref: R43
+  value: 280kohm
+  footprint: '0402'
+  pulldown: /Power supply/1V0_FB
+- ref: R44
+  value: 1kohm
+  footprint: '0402'
+- ref: R45
+  value: 10kohm
+  footprint: '0402'
+- ref: R46
+  value: 100kohm
+  footprint: '0402'
+- ref: R47
+  value: 22.1kohm
+  footprint: '0402'
+  pulldown: /Power supply/3V3_FB
+- ref: R5
+  value: 0ohm
+  footprint: '0402'
+- ref: R6
+  value: 33ohm
+  footprint: '0402'
+- ref: R7
+  value: 33kohm
+  footprint: '0402'
+- ref: R8
+  value: 33kohm
+  footprint: '0402'
+- ref: R9
+  value: 33kohm
+  footprint: '0402'
+- ref: U1
+  value: XC7A35T-2FGG484C
+  footprint: BGA_484_22x22
+  pin_count: 484
+  nc_pins: {IO_L1N_T0_AD4N_35: A1, GTP_TX_2_N: A6, GTP_RX_2_N: A10, IO_L10P_T1_16: A13, IO_L10N_T1_16: A14, IO_L9P_T1_DQS_16: A15,
+    IO_L7P_T1_34: AA1, IO_L9N_T1_DQS_34: AA3, IO_L11N_T1_SRCC_34: AA4, IO_L10P_T1_34: AA5, IO_L18N_T2_34: AA6, IO_L22P_T3_34: AA8,
+    IO_L8P_T1_13: AA9, IO_L9P_T1_DQS_13: AA10, IO_L9N_T1_DQS_13: AA11, IO_L3P_T0_DQS_13: AA13, IO_L5N_T0_13: AA14, IO_L4P_T0_13: AA15,
+    IO_L1N_T0_13: AA16, IO_L17P_T2_A14_D30_14: AA18, IO_L15P_T2_DQS_RDWR_B_14: AA19, IO_L8P_T1_D11_14: AA20, IO_L7N_T1_34: AB1,
+    IO_L8N_T1_34: AB2, IO_L8P_T1_34: AB3, IO_L10N_T1_34: AB5, IO_L20N_T3_34: AB6, IO_L20P_T3_34: AB7, IO_L22N_T3_34: AB8,
+    IO_L8N_T1_13: AB10, IO_L7P_T1_13: AB11, IO_L7N_T1_13: AB12, IO_L3N_T0_DQS_13: AB13, IO_L4N_T0_13: AB15, IO_L17N_T2_A13_D29_14: AB18,
+    IO_L1P_T0_AD4P_35: B1, IO_L2N_T0_AD12N_35: B2, GTP_TX_2_P: B6, GTP_RX_2_P: B10, IO_L8N_T1_16: B13, IO_L7P_T1_16: B15,
+    IO_L2P_T0_AD12P_35: C2, GTP_TX_1_N: C5, GTP_TX_3_N: C7, GTP_RX_3_N: C9, GTP_RX_1_N: C11, IO_L8P_T1_16: C13, IO_L3P_T0_DQS_16: C14,
+    IO_L3N_T0_DQS_16: C15, IO_L12N_T1_MRCC_16: C17, IO_L13P_T2_MRCC_16: C18, IO_L13N_T2_MRCC_16: C19, IO_L19N_T3_VREF_16: C20,
+    IO_L3N_T0_DQS_AD5N_35: D1, IO_L4N_T0_35: D2, GTP_TX_1_P: D5, GTP_TX_3_P: D7, GTP_RX_3_P: D9, GTP_RX_1_P: D11, IO_L6P_T0_16: D14,
+    IO_L6N_T0_VREF_16: D15, IO_L12P_T1_MRCC_16: D17, IO_L14N_T2_SRCC_16: D19, IO_L19P_T3_16: D20, IO_L3P_T0_DQS_AD5P_35: E1,
+    IO_L4P_T0_35: E2, IO_L6N_T0_VREF_35: E3, GTP_REFCLK_1_N: E10, IO_L4P_T0_16: E13, IO_L4N_T0_16: E14, IO_L2N_T0_16: E17,
+    IO_L15N_T2_DQS_16: E18, IO_L14P_T2_SRCC_16: E19, IO_L5N_T0_AD13N_35: F1, IO_L6P_T0_35: F3, IO_0_35: F4, GTP_REFCLK_1_P: F10,
+    IO_L1P_T0_16: F13, IO_L1N_T0_16: F14, IO_0_16: F15, IO_L2P_T0_16: F16, IO_L15P_T2_DQS_16: F18, IO_L18P_T2_16: F19, IO_L18N_T2_16: F20,
+    IO_25_16: F21, IO_L5P_T0_AD13P_35: G1, IO_L8N_T1_AD14N_35: G2, IO_L11N_T1_SRCC_35: G3, IO_L12N_T1_MRCC_35: G4, IO_L1N_T0_AD0N_15: G13,
+    IO_L2P_T0_AD8P_15: G15, IO_L2N_T0_AD8N_15: G16, IO_L4P_T0_AD9P_15: G17, IO_L4N_T0_AD9N_15: G18, IO_L24P_T3_16: G21, IO_L24N_T3_16: G22,
+    IO_L8P_T1_AD14P_35: H2, IO_L11P_T1_SRCC_35: H3, IO_L12P_T1_MRCC_35: H4, IO_L10N_T1_AD15N_35: H5, IO_L1P_T0_AD0P_15: H13,
+    IO_L3N_T0_DQS_AD1N_15: H14, IO_L5N_T0_AD9N_15: H15, IO_L6P_T0_15: H17, IO_L6N_T0_VREF_15: H18, IO_L7N_T1_AD6N_35: J1,
+    IO_L9N_T1_DQS_AD7N_35: J2, IO_L13N_T2_MRCC_35: J4, IO_L10P_T1_AD15P_35: J5, IO_L17N_T2_35: J6, IO_L3P_T0_DQS_AD1P_15: J14,
+    IO_L5P_T0_AD9P_15: J15, IO_0_15: J16, IO_L21N_T3_DQS_A18_15: J17, IO_L7P_T1_AD6P_35: K1, IO_L9P_T1_DQS_AD7P_35: K2, IO_L14N_T2_SRCC_35: K3,
+    IO_L13P_T2_MRCC_35: K4, IO_L17P_T2_35: K6, IO_L19P_T3_A22_15: K13, IO_L19N_T3_A21_VREF_15: K14, IO_L23N_T3_FWE_B_15: K16,
+    IO_L21P_T3_DQS_15: K17, IO_L13P_T2_MRCC_15: K18, IO_L15N_T2_DQS_35: L1, IO_L14P_T2_SRCC_35: L3, IO_L18N_T2_35: L4, IO_L18P_T2_35: L5,
+    IO_25_35: L6, CCLK: L12, IO_L20N_T3_A19_15: L13, IO_L22P_T3_A17_15: L14, IO_L22N_T3_A16_15: L15, IO_L23P_T3_FOE_B_15: L16,
+    IO_L16N_T2_A27_15: L18, IO_L15P_T2_DQS_35: M1, IO_L16N_T2_35: M2, IO_L16P_T2_35: M3, IO_L23N_T3_35: M5, IO_L23P_T3_35: M6,
+    IO_L20P_T3_A20_15: M13, IO_L24P_T3_RS1_15: M15, IO_L24N_T3_RS0_15: M16, IO_25_15: M17, IO_L16P_T2_A28_15: M18, IO_L18N_T2_A23_15: M20,
+    IO_L22N_T3_35: N2, IO_L19N_T3_VREF_35: N3, IO_L19P_T3_35: N4, IO_L24N_T3_35: N5, IO_L23P_T3_A03_D19_14: N13, IO_L23N_T3_A02_D18_14: N14,
+    IO_25_14: N15, IO_L21P_T3_DQS_14: N17, IO_L17P_T2_A26_15: N18, IO_L17N_T2_A25_15: N19, IO_L20N_T3_35: P1, IO_L22P_T3_35: P2,
+    IO_L21N_T3_DQS_35: P4, IO_L21P_T3_DQS_35: P5, IO_L24P_T3_35: P6, IO_L19P_T3_A10_D26_14: P14, IO_L22P_T3_A05_D21_14: P15,
+    IO_L24P_T3_A01_D17_14: P16, IO_L21N_T3_DQS_A06_D22_14: P17, IO_L5P_T0_D06_14: P19, IO_0_14: P20, IO_L2P_T0_D02_14: P21,
+    IO_L1P_T0_D00_MOSI_14: P22, IO_L20P_T3_35: R1, IO_L3N_T0_DQS_34: R2, IO_L3P_T0_DQS_34: R3, IO_L13P_T2_MRCC_34: R4, IO_L17P_T2_34: R6,
+    IO_L19N_T3_A09_D25_VREF_14: R14, IO_L22N_T3_A04_D20_14: R16, IO_L24N_T3_A00_D16_14: R17, IO_L20P_T3_A08_D24_14: R18, IO_L5N_T0_D07_14: R19,
+    IO_L2N_T0_D03_14: R21, IO_L1P_T0_34: T1, IO_0_34: T3, IO_L13N_T2_MRCC_34: T4, IO_L14P_T2_SRCC_34: T5, IO_L17N_T2_34: T6,
+    IO_L15P_T2_DQS_13: T14, IO_L15N_T2_DQS_13: T15, IO_L17P_T2_13: T16, IO_L20N_T3_A07_D23_14: T18, IO_L6P_T0_FCS_B_14: T19,
+    IO_L6N_T0_D08_VREF_14: T20, IO_L4P_T0_D04_14: T21, IO_L1N_T0_34: U1, IO_L2P_T0_34: U2, IO_L6P_T0_34: U3, IO_L14N_T2_SRCC_34: U5,
+    IO_L16P_T2_34: U6, IO_25_34: U7, IO_L14P_T2_SRCC_13: U15, IO_L17N_T2_13: U16, IO_L18P_T2_A12_D28_14: U17, IO_L18N_T2_A11_D27_14: U18,
+    IO_L11P_T1_SRCC_14: U20, IO_L4N_T0_D05_14: U21, IO_L2N_T0_34: V2, IO_L6N_T0_VREF_34: V3, IO_L12P_T1_MRCC_34: V4, IO_L16N_T2_34: V5,
+    IO_L19P_T3_34: V7, IO_L21N_T3_DQS_34: V8, IO_L21P_T3_DQS_34: V9, IO_L10_PT1_13: V10, IO_L13P_T2_MRCC_13: V13, IO_L13N_T2_MRCC_13: V14,
+    IO_L14N_T2_SRCC_13: V15, IO_L16P_T2_CSI_B_14: V17, IO_L14P_T2_SRCC_14: V18, IO_L14N_T2_SRCC_14: V19, IO_L11N_T1_SRCC_14: V20,
+    IO_L5P_T0_34: W1, IO_L4P_T0_34: W2, IO_L12N_T1_MRCC_34: W4, IO_L15N_T2_DQS_34: W5, IO_L15P_T2_DQS_34: W6, IO_L19N_T3_VREF_34: W7,
+    IO_L24P_T3_34: W9, IO_L10N_T1_13: W10, IO_L12P_T1_MRCC_13: W11, IO_12N_T1_MRCC_13: W12, IO_L6P_T0_13: W14, IO_L16P_T2_13: W15,
+    IO_L16N_T2_13: W16, IO_L16N_T2_A15_D31_14: W17, IO_L12N_T1_MRCC_14: W20, IO_L7P_T1_D09_14: W21, IO_L5N_T0_34: Y1, IO_L4N_T0_34: Y2,
+    IO_L9P_T1_DQS_34: Y3, IO_L11P_T1_SRCC_34: Y4, IO_L18P_T2_34: Y6, IO_L23N_T3_34: Y7, IO_L23P_T3_34: Y8, IO_L24N_T3_34: Y9,
+    IO_L11P_T1_SRCC_13: Y11, IO_L11N_T1_SRCC_13: Y12, IO_L5P_T0_13: Y13, IO_L6N_T0_VREF_13: Y14, IO_L1P_T0_13: Y16, IO_0_13: Y17,
+    IO_L13P_T2_MRCC_14: Y18, IO_L13N_T2_MRCC_14: Y19, IO_L9P_T1_DQS_14: Y21}
+- ref: U10
+  value: MUN12AD03-SE
+  footprint: MODULE_CYNTEC_MUN12AD03-SE
+  pin_count: 9
+  nc_pins: {SS: '8'}
+- ref: U11
+  value: MUN12AD03-SE
+  footprint: MODULE_CYNTEC_MUN12AD03-SE
+  pin_count: 9
+  nc_pins: {SS: '8'}
+- ref: U2
+  value: STM32H735-UFBGA176-25
+  footprint: BGA_201_10x10
+  pin_count: 201
+  nc_pins: {PB8: A2, PB6: A5, PG11: A7, PB9: B3, PD7: B8, PD2: B10, PC12: B11, PA8: B14, PC13: C1, PB5: C6, PG10: C8, PC11: C11,
+    PH13: C13, PA10: C14, PC15: D1, PC14: D2, PG15: D7, PG12: D8, PD6: D9, PH15: D12, PA9: D13, PC8: D14, PC9: E13, PG5: F15,
+    PF2: G3, PG8: G12, PG7: G13, PG4: G14, PG2: G15, SPI5_NSS: H1, PF4: H2, PF5: H3, PF3: H4, PG3: H13, SPI5_MISO: J2, SPI5_SCK: J3,
+    SPI5_MOSI: J4, PH1: K1, PF10: K3, PB15: K14, PC0: L2, PC1: L3, PB13: L15, PC5: M7, PB1: M8, PH7: M11, PH11: M13, PH9: M14,
+    PB12: M15, PC2_C: N1, PC3_C: N2, PH2: N4, PA3: N5, PA7: N6, PF11: N7, PG1: N9, PF13: N11, PB10: N12, PH8: N13, PH10: N14,
+    PH12: N15, PA1_C: P3, PA4: P5, PB11: P10, PF12: P11, PE12: P12, PE13: P13, PH6: P15, PA2: R2, PA0_C: R3, PH3: R4, PC4: R6}
+- ref: U3
+  value: ECS-1612MV-250-CN
+  footprint: OSCILLATOR_1.6x1.2
+  pin_count: 4
+- ref: U4
+  value: ECS-1612MV-250-CN
+  footprint: OSCILLATOR_1.6x1.2
+  pin_count: 4
+- ref: U5
+  value: MUN12AD03-SE
+  footprint: MODULE_CYNTEC_MUN12AD03-SE
+  pin_count: 9
+  nc_pins: {SS: '8'}
+- ref: U6
+  value: MUN12AD03-SE
+  footprint: MODULE_CYNTEC_MUN12AD03-SE
+  pin_count: 9
+  nc_pins: {SS: '8'}
+- ref: U7
+  value: AT24MAC402
+  footprint: DFN_8_0.5MM_2x3MM_TALL
+  pin_count: 8
+- ref: U8
+  value: SIT9121AI-2BF-XXS156.250000G
+  footprint: OSCILLATOR_LVDS_3.2x2.5
+  pin_count: 5
+- ref: U9
+  value: MUN12AD03-SE
+  footprint: MODULE_CYNTEC_MUN12AD03-SE
+  pin_count: 9
+  nc_pins: {SS: '8'}
+nets:
+- name: /1V0
+  pins:
+  - C1.1
+  - C12.1
+  - C13.1
+  - C15.1
+  - C18.1
+  - C2.1
+  - C21.1
+  - C24.1
+  - C5.1
+  - C7.1
+  - C84.1
+  - C87.1
+  - C9.1
+  - R42.1
+  - U1.MGTAVCC@D10
+  - U1.MGTAVCC@D6
+  - U1.MGTAVCC@E8
+  - U1.MGTAVCC@F7
+  - U1.MGTAVCC@F9
+  - U1.VCCBRAM@J11
+  - U1.VCCBRAM@L11
+  - U1.VCCBRAM@N11
+  - U1.VCCINT@H10
+  - U1.VCCINT@H8
+  - U1.VCCINT@J7
+  - U1.VCCINT@J9
+  - U1.VCCINT@K8
+  - U1.VCCINT@L7
+  - U1.VCCINT@M8
+  - U1.VCCINT@N7
+  - U1.VCCINT@P10
+  - U1.VCCINT@P8
+  - U1.VCCINT@R7
+  - U1.VCCINT@R9
+  - U1.VCCINT@T10
+  - U1.VCCINT@T8
+  - U10.VOUT@4
+  - U10.VOUT@5
+- name: /1V2
+  pins:
+  - C14.1
+  - C6.1
+  - C8.1
+  - C83.1
+  - C86.1
+  - R22.1
+  - R40.1
+  - U1.MGTAVTT@B11
+  - U1.MGTAVTT@B5
+  - U1.MGTAVTT@B7
+  - U1.MGTAVTT@B9
+  - U1.MGTAVTT@C4
+  - U1.MGTAVTT@C8
+  - U9.VOUT@4
+  - U9.VOUT@5
+- name: /1V8
+  pins:
+  - C10.1
+  - C16.1
+  - C19.1
+  - C22.1
+  - C25.1
+  - C26.1
+  - C28.1
+  - C3.1
+  - C82.1
+  - C85.1
+  - R38.1
+  - U1.VCCADC
+  - U1.VCCAUX@H12
+  - U1.VCCAUX@K12
+  - U1.VCCAUX@M12
+  - U1.VCCAUX@P12
+  - U1.VCCAUX@R11
+  - U1.VCCBATT
+  - U5.VOUT@4
+  - U5.VOUT@5
+- name: /2V5
+  pins:
+  - C100.1
+  - C101.1
+  - C94.1
+  - C95.1
+  - C96.1
+  - C97.1
+  - C98.1
+  - C99.1
+  - R13.1
+  - U1.VCCO_13@AA17
+  - U1.VCCO_13@AB14
+  - U1.VCCO_13@V16
+  - U1.VCCO_13@W13
+  - U1.VCCO_13@Y10
+  - U6.VOUT@4
+  - U6.VOUT@5
+- name: /3V3
+  pins:
+  - C11.1
+  - C17.1
+  - C20.1
+  - C23.1
+  - C27.1
+  - C29.1
+  - C30.1
+  - C31.1
+  - C32.1
+  - C33.1
+  - C34.1
+  - C35.1
+  - C36.1
+  - C37.1
+  - C39.1
+  - C4.1
+  - C41.1
+  - C43.1
+  - C46.1
+  - C47.1
+  - C48.2
+  - C50.1
+  - C51.1
+  - C52.2
+  - C53.1
+  - C54.1
+  - C55.2
+  - C56.1
+  - C57.2
+  - C58.1
+  - C59.2
+  - C60.1
+  - C61.1
+  - C62.1
+  - C63.1
+  - C67.1
+  - C68.1
+  - C69.1
+  - C90.1
+  - C91.1
+  - C92.1
+  - FB1.1
+  - J1.Vccaux
+  - J4.VCC
+  - R11.1
+  - R12.2
+  - R23.1
+  - R26.2
+  - R27.2
+  - R28.1
+  - R29.2
+  - R3.1
+  - R32.2
+  - R33.2
+  - R35.2
+  - R36.2
+  - R37.2
+  - R4.1
+  - R45.2
+  - R46.1
+  - R5.1
+  - U1.CFGBVS
+  - U1.M0
+  - U1.M2@U9
+  - U1.VCCO_0@F12
+  - U1.VCCO_0@T12
+  - U1.VCCO_14@M14
+  - U1.VCCO_14@P18
+  - U1.VCCO_14@R15
+  - U1.VCCO_14@T22
+  - U1.VCCO_14@U19
+  - U1.VCCO_14@Y20
+  - U1.VCCO_15@G19
+  - U1.VCCO_15@H16
+  - U1.VCCO_15@J13
+  - U1.VCCO_15@K20
+  - U1.VCCO_15@L17
+  - U1.VCCO_15@N21
+  - U1.VCCO_16@A17
+  - U1.VCCO_16@B14
+  - U1.VCCO_16@C21
+  - U1.VCCO_16@D18
+  - U1.VCCO_16@E15
+  - U1.VCCO_16@F22
+  - U1.VCCO_34@AA7
+  - U1.VCCO_34@AB4
+  - U1.VCCO_34@R5
+  - U1.VCCO_34@T2
+  - U1.VCCO_34@V6
+  - U1.VCCO_34@W3
+  - U1.VCCO_35@C1
+  - U1.VCCO_35@F2
+  - U1.VCCO_35@H6
+  - U1.VCCO_35@J3
+  - U1.VCCO_35@M4
+  - U1.VCCO_35@N1
+  - U11.VOUT@4
+  - U11.VOUT@5
+  - U2.PDR_ON
+  - U2.VDD33USB
+  - U2.VDD50USB
+  - U2.VDD@D11
+  - U2.VDD@D5
+  - U2.VDD@E12
+  - U2.VDD@E4
+  - U2.VDD@G4
+  - U2.VDD@H12
+  - U2.VDD@K4
+  - U2.VDD@L12
+  - U2.VDD@M5
+  - U2.VDD@M9
+  - U2.VDDSMPS
+  - U2.VREF+
+  - U3.E/D#
+  - U3.Vdd
+  - U4.E/D#
+  - U4.Vdd
+  - U7.VDD
+  - U7.WP_N
+  - U8.EN
+  - U8.VDD
+- name: /3V3_SB
+  pins: [C42.1, J23.3V3_SB, J8.3V3_SB, R44.1, U2.VBAT]
+- name: /ARF6 breakout/QSGMII_RX0_N
+  pins: [J11.RX0_N, J18.In]
+- name: /ARF6 breakout/QSGMII_RX0_P
+  pins: [J11.RX0_P, J17.In]
+- name: /ARF6 breakout/QSGMII_RX1_N
+  pins: [J11.RX1_N, J20.In]
+- name: /ARF6 breakout/QSGMII_RX1_P
+  pins: [J11.RX1_P, J19.In]
+- name: /ARF6 breakout/QSGMII_RX2_N
+  pins: [J11.RX2_N, J22.In]
+- name: /ARF6 breakout/QSGMII_RX2_P
+  pins: [J11.RX2_P, J21.In]
+- name: /ARF6 breakout/QSGMII_TX0_N
+  pins: [J11.TX0_N, J12.In]
+- name: /ARF6 breakout/QSGMII_TX0_P
+  pins: [J10.In, J11.TX0_P]
+- name: /ARF6 breakout/QSGMII_TX1_N
+  pins: [J11.TX1_N, J14.In]
+- name: /ARF6 breakout/QSGMII_TX1_P
+  pins: [J11.TX1_P, J13.In]
+- name: /ARF6 breakout/QSGMII_TX2_N
+  pins: [J11.TX2_N, J16.In]
+- name: /ARF6 breakout/QSGMII_TX2_P
+  pins: [J11.TX2_P, J15.In]
+- name: /FPGA support/ARTIX_TCK
+  pins: [J1.TCK, U1.TCK]
+- name: /FPGA support/ARTIX_TDI
+  pins: [J1.TDI_OUT, U1.TDI]
+- name: /FPGA support/ARTIX_TDO
+  pins: [J1.TDO_IN, R2.1]
+- name: /FPGA support/ARTIX_TMS
+  pins: [J1.TMS, U1.TMS]
+- name: /GND
+  pins:
+  - C1.2
+  - C10.2
+  - C100.2
+  - C101.2
+  - C11.2
+  - C12.2
+  - C13.2
+  - C14.2
+  - C15.2
+  - C16.2
+  - C17.2
+  - C18.2
+  - C19.2
+  - C2.2
+  - C20.2
+  - C21.2
+  - C22.2
+  - C23.2
+  - C24.2
+  - C25.2
+  - C26.2
+  - C27.2
+  - C28.2
+  - C29.2
+  - C3.2
+  - C30.2
+  - C31.2
+  - C32.2
+  - C33.2
+  - C34.2
+  - C35.2
+  - C36.2
+  - C37.2
+  - C38.2
+  - C39.2
+  - C4.2
+  - C40.2
+  - C41.2
+  - C42.2
+  - C43.2
+  - C44.2
+  - C45.2
+  - C46.2
+  - C47.2
+  - C48.1
+  - C49.2
+  - C5.2
+  - C50.2
+  - C51.2
+  - C52.1
+  - C53.2
+  - C54.2
+  - C55.1
+  - C56.2
+  - C57.1
+  - C58.2
+  - C59.1
+  - C6.2
+  - C60.2
+  - C61.2
+  - C62.2
+  - C63.2
+  - C64.2
+  - C65.2
+  - C66.2
+  - C67.2
+  - C68.2
+  - C69.2
+  - C7.2
+  - C72.2
+  - C73.2
+  - C76.2
+  - C77.2
+  - C78.2
+  - C79.2
+  - C8.2
+  - C80.2
+  - C81.2
+  - C82.2
+  - C83.2
+  - C84.2
+  - C85.2
+  - C86.2
+  - C87.2
+  - C89.2
+  - C9.2
+  - C90.2
+  - C91.2
+  - C92.2
+  - C93.2
+  - C94.2
+  - C95.2
+  - C96.2
+  - C97.2
+  - C98.2
+  - C99.2
+  - D1.K
+  - D10.K
+  - D11.K
+  - D12.K
+  - D13.K
+  - D2.K
+  - D3.K
+  - D4.K
+  - D5.K
+  - J1.Vss@11
+  - J1.Vss@3
+  - J1.Vss@5
+  - J1.Vss@7
+  - J1.Vss@9
+  - J10.Ext@2
+  - J11.GND@1
+  - J11.GND@13
+  - J11.GND@14
+  - J11.GND@19
+  - J11.GND@2
+  - J11.GND@20
+  - J11.GND@25
+  - J11.GND@26
+  - J11.GND@7
+  - J11.GND@8
+  - J11.SHLD@27
+  - J12.Ext@2
+  - J13.Ext@2
+  - J14.Ext@2
+  - J15.Ext@2
+  - J16.Ext@2
+  - J17.Ext@2
+  - J18.Ext@2
+  - J19.Ext@2
+  - J2.P1
+  - J2.P10
+  - J20.Ext@2
+  - J21.Ext@2
+  - J22.Ext@2
+  - J23.GND
+  - J3.GND_RX@10
+  - J3.GND_RX@11
+  - J3.GND_RX@14
+  - J3.GND_TX@1
+  - J3.GND_TX@17
+  - J3.GND_TX@20
+  - J4.GND@11
+  - J4.GND@13
+  - J4.GND@15
+  - J4.GND@17
+  - J4.GND@19
+  - J4.GND@3
+  - J4.GND@5
+  - J4.GNDdet
+  - J5.P3
+  - J7.P1@1
+  - J8.GND
+  - J9.GND@1
+  - J9.GND@2
+  - R14.2
+  - R24.2
+  - R30.1
+  - R31.1
+  - R39.2
+  - R41.2
+  - R43.2
+  - R47.2
+  - U1.GND@A11
+  - U1.GND@A12
+  - U1.GND@A2
+  - U1.GND@A22
+  - U1.GND@A3
+  - U1.GND@A5
+  - U1.GND@A7
+  - U1.GND@A9
+  - U1.GND@AA12
+  - U1.GND@AA2
+  - U1.GND@AA22
+  - U1.GND@AB19
+  - U1.GND@AB9
+  - U1.GND@B12
+  - U1.GND@B19
+  - U1.GND@B3
+  - U1.GND@C10
+  - U1.GND@C12
+  - U1.GND@C16
+  - U1.GND@C3
+  - U1.GND@C6
+  - U1.GND@D12
+  - U1.GND@D13
+  - U1.GND@D3
+  - U1.GND@D4
+  - U1.GND@D8
+  - U1.GND@E11
+  - U1.GND@E20
+  - U1.GND@E4
+  - U1.GND@E5
+  - U1.GND@E7
+  - U1.GND@E9
+  - U1.GND@F11
+  - U1.GND@F17
+  - U1.GND@F5
+  - U1.GND@G10
+  - U1.GND@G12
+  - U1.GND@G14
+  - U1.GND@G5
+  - U1.GND@G6
+  - U1.GND@G7
+  - U1.GND@G8
+  - U1.GND@G9
+  - U1.GND@H1
+  - U1.GND@H11
+  - U1.GND@H21
+  - U1.GND@H7
+  - U1.GND@H9
+  - U1.GND@J10
+  - U1.GND@J12
+  - U1.GND@J18
+  - U1.GND@J8
+  - U1.GND@K11
+  - U1.GND@K15
+  - U1.GND@K5
+  - U1.GND@K7
+  - U1.GND@L2
+  - U1.GND@L22
+  - U1.GND@L8
+  - U1.GND@M11
+  - U1.GND@M19
+  - U1.GND@M7
+  - U1.GND@N16
+  - U1.GND@N6
+  - U1.GND@N8
+  - U1.GND@P11
+  - U1.GND@P13
+  - U1.GND@P3
+  - U1.GND@P7
+  - U1.GND@P9
+  - U1.GND@R10
+  - U1.GND@R12
+  - U1.GND@R20
+  - U1.GND@R8
+  - U1.GND@T11
+  - U1.GND@T17
+  - U1.GND@T7
+  - U1.GND@T9
+  - U1.GND@U14
+  - U1.GND@U4
+  - U1.GND@V1
+  - U1.GND@V11
+  - U1.GND@V21
+  - U1.GND@W18
+  - U1.GND@W8
+  - U1.GND@Y15
+  - U1.GND@Y5
+  - U1.GNDADC
+  - U1.M1@U10
+  - U1.THERMAL_D_N
+  - U1.THERMAL_D_P
+  - U1.XADC_VN
+  - U1.XADC_VP
+  - U1.XADC_VREF_N
+  - U1.XADC_VREF_P
+  - U10.GND@3
+  - U10.GND@PAD
+  - U11.GND@3
+  - U11.GND@PAD
+  - U2.VREF-
+  - U2.VSS@A1
+  - U2.VSS@A15
+  - U2.VSS@C2
+  - U2.VSS@D10
+  - U2.VSS@D6
+  - U2.VSS@E1
+  - U2.VSS@F10
+  - U2.VSS@F12
+  - U2.VSS@F6
+  - U2.VSS@F7
+  - U2.VSS@F8
+  - U2.VSS@F9
+  - U2.VSS@G10
+  - U2.VSS@G6
+  - U2.VSS@G7
+  - U2.VSS@G8
+  - U2.VSS@G9
+  - U2.VSS@H10
+  - U2.VSS@H6
+  - U2.VSS@H7
+  - U2.VSS@H8
+  - U2.VSS@H9
+  - U2.VSS@J10
+  - U2.VSS@J14
+  - U2.VSS@J6
+  - U2.VSS@J7
+  - U2.VSS@J8
+  - U2.VSS@J9
+  - U2.VSS@K10
+  - U2.VSS@K12
+  - U2.VSS@K2
+  - U2.VSS@K6
+  - U2.VSS@K7
+  - U2.VSS@K8
+  - U2.VSS@K9
+  - U2.VSS@M10
+  - U2.VSS@M6
+  - U2.VSS@R1
+  - U2.VSS@R15
+  - U2.VSSA
+  - U2.VSSSMPS
+  - U3.Vss
+  - U4.Vss
+  - U5.GND@3
+  - U5.GND@PAD
+  - U6.GND@3
+  - U6.GND@PAD
+  - U7.A0
+  - U7.A1
+  - U7.A2
+  - U7.VSS
+  - U8.GND
+  - U9.GND@3
+  - U9.GND@PAD
+- name: /MCU/FMC_A16
+  pins: [U1.IO_L20P_T3_16, U2.FMC_A16]
+- name: /MCU/FMC_A17
+  pins: [U1.IO_L20N_T3_16, U2.FMC_A17]
+- name: /MCU/FMC_A18
+  pins: [U1.IO_L23N_T3_16, U2.FMC_A18]
+- name: /MCU/FMC_A19
+  pins: [U1.IO_L15N_T2_DQS_ADV_B_15, U2.FMC_A19]
+- name: /MCU/FMC_A20
+  pins: [U1.IO_L15P_T2_DQS_15, U2.FMC_A20]
+- name: /MCU/FMC_A21
+  pins: [U1.IO_L18P_T2_A24_15, U2.FMC_A21]
+- name: /MCU/FMC_A22
+  pins: [U1.IO_L14P_T2_SRCC_15, U2.FMC_A22]
+- name: /MCU/FMC_A23
+  pins: [U1.IO_L10P_T1_AD11P_15, U2.FMC_A23]
+- name: /MCU/FMC_A24
+  pins: [U1.IO_L9P_T1_DQS_AD3P_15, U2.FMC_A24]
+- name: /MCU/FMC_A25
+  pins: [U1.IO_L7P_T1_AD2P_15, U2.FMC_A25]
+- name: /MCU/FMC_AD0
+  pins: [U1.IO_L22N_T3_16, U2.FMC_AD0]
+- name: /MCU/FMC_AD1
+  pins: [U1.IO_L5P_T0_16, U2.FMC_AD1]
+- name: /MCU/FMC_AD10
+  pins: [U1.IO_L21P_T3_DQS_16, U2.FMC_AD10]
+- name: /MCU/FMC_AD11
+  pins: [U1.IO_L17N_T2_16, U2.FMC_AD11]
+- name: /MCU/FMC_AD12
+  pins: [U1.IO_L11N_T1_SRCC_16, U2.FMC_AD12]
+- name: /MCU/FMC_AD13
+  pins: [U1.IO_L16P_T2_16, U2.FMC_AD13]
+- name: /MCU/FMC_AD14
+  pins: [U1.IO_L21N_T3_DQS_16, U2.FMC_AD14]
+- name: /MCU/FMC_AD15
+  pins: [U1.IO_L16N_T2_16, U2.FMC_AD15]
+- name: /MCU/FMC_AD2
+  pins: [U1.IO_L12N_T1_MRCC_15, U2.FMC_AD2]
+- name: /MCU/FMC_AD3
+  pins: [U1.IO_L8P_T1_AD10P_15, U2.FMC_AD3]
+- name: /MCU/FMC_AD4
+  pins: [U1.IO_L9N_T1_DQS_16, U2.FMC_AD4]
+- name: /MCU/FMC_AD5
+  pins: [U1.IO_L5N_T0_16, U2.FMC_AD5]
+- name: /MCU/FMC_AD6
+  pins: [U1.IO_L11P_T1_SRCC_16, U2.FMC_AD6]
+- name: /MCU/FMC_AD7
+  pins: [U1.IO_L7N_T1_16, U2.FMC_AD7]
+- name: /MCU/FMC_AD8
+  pins: [U1.IO_L17P_T2_16, U2.FMC_AD8]
+- name: /MCU/FMC_AD9
+  pins: [U1.IO_L14N_T2_SRCC_15, U2.FMC_AD9]
+- name: /MCU/FMC_CLK
+  pins: [U1.IO_L12P_T1_MRCC_15, U2.FMC_CLK]
+- name: /MCU/FMC_NBL0
+  pins: [U1.IO_L10N_T1_AD11N_15, U2.FMC_NBL0]
+- name: /MCU/FMC_NBL1
+  pins: [U1.IO_L13N_T2_MRCC_15, U2.FMC_NBL1]
+- name: /MCU/FMC_NE1
+  pins: [U1.IO_L22P_T3_16, U2.FMC_NE1]
+- name: /MCU/FMC_NE2
+  pins: [U1.IO_L11N_T1_SRCC_15, U2.FMC_NE2]
+- name: /MCU/FMC_NE3
+  pins: [U1.IO_L23P_T3_16, U2.FMC_NE3]
+- name: /MCU/FMC_NL_NADV
+  pins: [U1.IO_L9N_T1_DQS_AD3N_15, U2.FMC_NL]
+- name: /MCU/FMC_NOE
+  pins: [U1.IO_L11P_T1_SRCC_15, U2.FMC_NOE]
+- name: /MCU/FMC_NWAIT
+  pins: [U1.IO_L8N_T1_AD10N_15, U2.FMC_NWAIT]
+- name: /MCU/FMC_NWE
+  pins: [U1.IO_L7N_T1_AD2N_15, U2.FMC_NWE]
+- name: /MCU/I2C_SCL
+  pins: [J2.P4, R26.1, U2.I2C2_SCL, U7.SCL]
+- name: /MCU/I2C_SDA
+  pins: [J2.P5, R27.1, U2.I2C2_SDA, U7.SDA]
+- name: /MCU/MCU_BOOT0
+  pins: [R24.1, U2.BOOT0]
+- name: /MCU/MCU_CLK_25MHZ
+  pins: [R21.1, U2.OSC_IN]
+- name: /MCU/MCU_JTAG_TCK
+  pins: [J4.TCK, U2.JTCK]
+- name: /MCU/MCU_JTAG_TDI
+  pins: [J4.TDI, U2.JTDI]
+- name: /MCU/MCU_JTAG_TDO
+  pins: [J4.TDO, R20.1]
+- name: /MCU/MCU_JTAG_TMS
+  pins: [J4.TMS, U2.JTMS]
+- name: /MCU/MCU_JTAG_TRST
+  pins: [R11.2, U2.NJTRST]
+- name: /MCU/MCU_LED_0
+  pins: [R16.1, U2.PC2]
+- name: /MCU/MCU_LED_1
+  pins: [R17.1, U2.PC3]
+- name: /MCU/MCU_LED_2
+  pins: [R18.1, U2.PA0]
+- name: /MCU/MCU_LED_3
+  pins: [R19.1, U2.PA1]
+- name: /MCU/MCU_RST_N
+  pins: [C78.1, J4.nRST, U2.NRST]
+- name: /MCU/MCU_UART_RX
+  pins: [J5.P1, U2.UART4_RX]
+- name: /MCU/MCU_UART_TX
+  pins: [J5.P2, U2.UART4_TX]
+- name: /MCU/MCU_VDDA
+  pins: [C45.1, C49.1, FB1.2, U2.VDDA]
+- name: /MCU/SFP_MOD_ABS
+  pins: [J3.MOD_ABS, U2.PA6]
+- name: /MCU/SFP_RS0
+  pins: [J3.RS0, R23.2, U2.PH14]
+- name: /MCU/SFP_RS1
+  pins: [J3.RS1, R28.2, U2.PC10]
+- name: /MCU/SFP_RX_LOS
+  pins: [J3.RX_LOS, U2.PG0]
+- name: /MCU/SFP_TX_DISABLE
+  pins: [J3.TX_DISABLE, U2.PB0]
+- name: /MCU/SFP_TX_FAULT
+  pins: [J3.TX_FAULT, U2.PB2]
+- name: /MCU/VCORE
+  pins: [C40.1, C44.1, U2.VCAP@A14, U2.VCAP@A4, U2.VCAP@R13]
+- name: /MCU/VLXSMPS
+  pins: [C65.1, L1.2, U2.VLXSMPS]
+- name: /MCU/VSMPS
+  pins:
+  - C38.1
+  - C64.1
+  - C66.1
+  - L1.1
+  - U2.VDDLDO@A13
+  - U2.VDDLDO@A3
+  - U2.VDDLDO@R14
+  - U2.VFBSMPS
+- name: /MDIO and GPIO/ARTIX_CLK_25MHZ
+  pins: [R6.1, U1.IO_L12P_T1_MRCC_14]
+- name: /MDIO and GPIO/ARTIX_LED_0
+  pins: [R7.1, U1.IO_L10N_T1_D15_14]
+- name: /MDIO and GPIO/ARTIX_LED_1
+  pins: [R8.1, U1.IO_L10P_T1_D14_14]
+- name: /MDIO and GPIO/ARTIX_LED_2
+  pins: [R9.1, U1.IO_L8N_T1_D12_14]
+- name: /MDIO and GPIO/ARTIX_LED_3
+  pins: [R10.1, U1.IO_L15N_T2_DQS_DOUT_CSO_B_14]
+- name: /MDIO and GPIO/MDC
+  pins: [J2.P2, U1.IO_L2N_T0_13]
+- name: /MDIO and GPIO/MDIO
+  pins: [J2.P3, U1.IO_L2P_T0_13]
+- name: /MDIO and GPIO/SPI_CS_N
+  pins: [J2.P6, U1.IO_L1N_T0_D01_DIN_14]
+- name: /MDIO and GPIO/SPI_MISO
+  pins: [J2.P8, U1.IO_L3N_T0_DQS_EMCCLK_14]
+- name: /MDIO and GPIO/SPI_MOSI
+  pins: [J2.P9, U1.IO_L9N_T1_DQS_D13_14]
+- name: /MDIO and GPIO/SPI_SCK
+  pins: [J2.P7, U1.IO_L7N_T1_D10_14]
+- name: /Power supply/12V0
+  pins:
+  - C79.1
+  - C80.1
+  - C81.1
+  - C89.1
+  - C93.1
+  - FB2.1
+  - U10.EN
+  - U10.VIN
+  - U11.EN
+  - U11.VIN
+  - U5.EN
+  - U5.VIN
+  - U6.EN
+  - U6.VIN
+  - U9.EN
+  - U9.VIN
+- name: /Power supply/12V0_EN
+  pins: [J23.12V0_OUT_EN, J8.12V0_OUT_EN, R44.2]
+- name: /Power supply/1V0_FB
+  pins: [R42.2, R43.1, U10.FB]
+- name: /Power supply/1V0_PGOOD
+  pins: [R37.1, U10.PGOOD]
+- name: /Power supply/1V2_FB
+  pins: [R40.2, R41.1, U9.FB]
+- name: /Power supply/1V2_PGOOD
+  pins: [R36.1, U9.PGOOD]
+- name: /Power supply/1V8_FB
+  pins: [R38.2, R39.1, U5.FB]
+- name: /Power supply/1V8_PGOOD
+  pins: [R35.1, U5.PGOOD]
+- name: /Power supply/2V5_FB
+  pins: [R13.2, R14.1, U6.FB]
+- name: /Power supply/2V5_PGOOD
+  pins: [R12.1, U6.PGOOD]
+- name: /Power supply/3V3_FB
+  pins: [R46.2, R47.1, U11.FB]
+- name: /Power supply/3V3_PGOOD
+  pins: [R45.1, U11.PGOOD]
+- name: /Power supply/SUPER_I2C_SCL
+  pins: [J23.I2C_SCL, J8.I2C_SCL, U2.I2C4_SCL]
+- name: /Power supply/SUPER_I2C_SDA
+  pins: [J23.I2C_SDA, J8.I2C_SDA, U2.I2C4_SDA]
+- name: /SFP/GTP_REF_AC_N
+  pins: [C71.1, U8.OUT_N]
+- name: /SFP/GTP_REF_AC_P
+  pins: [C70.1, U8.OUT_P]
+- name: /SFP/GTP_REF_N
+  pins: [C70.2, U1.GTP_REFCLK_0_N]
+- name: /SFP/GTP_REF_P
+  pins: [C71.2, U1.GTP_REFCLK_0_P]
+- name: /SFP/SFP_3V3
+  pins: [C72.1, C73.1, L2.2, L3.2, R29.1]
+- name: /SFP/SFP_I2C_SCL
+  pins: [J3.SCL, R33.1, U2.I2C5_SCL]
+- name: /SFP/SFP_I2C_SDA
+  pins: [J3.SDA, R32.1, U2.I2C5_SDA]
+- name: /SFP/SFP_RX_N
+  pins: [J3.RX_N, U1.GTP_RX_0_N]
+- name: /SFP/SFP_RX_P
+  pins: [J3.RX_P, U1.GTP_RX_0_P]
+- name: /SFP/SFP_TX_N
+  pins: [J3.TX_N, U1.GTP_TX_0_N]
+- name: /SFP/SFP_TX_P
+  pins: [J3.TX_P, U1.GTP_TX_0_P]
+- name: /SFP/SFP_VDD_RX
+  pins: [C74.1, C76.1, J3.VDD_RX, L2.1]
+- name: /SFP/SFP_VDD_TX
+  pins: [C75.1, C77.1, J3.VDD_TX, L3.1]
+- name: Net-(C74-Pad2)
+  pins: [C74.2, R30.2]
+- name: Net-(C75-Pad2)
+  pins: [C75.2, R31.2]
+- name: Net-(D1-A)
+  pins: [D1.A, R1.1]
+- name: Net-(D10-A)
+  pins: [D10.A, R16.2]
+- name: Net-(D11-A)
+  pins: [D11.A, R17.2]
+- name: Net-(D12-A)
+  pins: [D12.A, R18.2]
+- name: Net-(D13-A)
+  pins: [D13.A, R19.2]
+- name: Net-(D2-A)
+  pins: [D2.A, R7.2]
+- name: Net-(D3-A)
+  pins: [D3.A, R8.2]
+- name: Net-(D4-A)
+  pins: [D4.A, R9.2]
+- name: Net-(D5-A)
+  pins: [D5.A, R10.2]
+- name: Net-(F1-Pad1)
+  pins: [F1.1, J9.12V0@3, J9.12V0@4]
+- name: Net-(F1-Pad2)
+  pins: [F1.2, FB2.2]
+- name: Net-(U1A-DONE)
+  pins: [R1.2, U1.DONE]
+- name: Net-(U1A-INIT_B)
+  pins: [R3.2, U1.INIT_B]
+- name: Net-(U1A-PROG_B)
+  pins: [R4.2, U1.PROG_B]
+- name: Net-(U1A-TDO)
+  pins: [R2.2, U1.TDO]
+- name: Net-(U1D-IO_L3P_T0_DQS_PUDC_B_14)
+  pins: [R5.2, U1.IO_L3P_T0_DQS_PUDC_B_14]
+- name: Net-(U1I-GTP_RREF)
+  pins: [R22.2, U1.GTP_RREF]
+- name: Net-(U2B-PB3)
+  pins: [R20.2, U2.JTDO]
+- name: Net-(U3-CLK)
+  pins: [R6.2, U3.CLK]
+- name: Net-(U4-CLK)
+  pins: [R21.2, U4.CLK]
+positions:
+- ref: C1
+  x: 55.39
+  y: 55.0
+- ref: C10
+  x: 80.0
+  y: 65.5
+  rot: 180.0
+  side: back
+- ref: C100
+  x: 86.0
+  y: 77.5
+  rot: 90.0
+  side: back
+- ref: C101
+  x: 88.0
+  y: 73.5
+  rot: 90.0
+  side: back
+- ref: C11
+  x: 84.0
+  y: 62.0
+  rot: -90.0
+  side: back
+- ref: C12
+  x: 60.64
+  y: 55.0
+- ref: C13
+  x: 78.0
+  y: 60.5
+  rot: 90.0
+  side: back
+- ref: C14
+  x: 76.0
+  y: 57.0
+  rot: 90.0
+  side: back
+- ref: C15
+  x: 82.0
+  y: 69.0
+  rot: 90.0
+  side: back
+- ref: C16
+  x: 85.0
+  y: 67.0
+  side: back
+- ref: C17
+  x: 89.0
+  y: 65.5
+  rot: 90.0
+  side: back
+- ref: C18
+  x: 78.0
+  y: 67.0
+  side: back
+- ref: C19
+  x: 83.0
+  y: 63.0
+  rot: 90.0
+  side: back
+- ref: C2
+  x: 77.0
+  y: 65.0
+  rot: -90.0
+  side: back
+- ref: C20
+  x: 94.75
+  y: 61.5
+  side: back
+- ref: C21
+  x: 78.0
+  y: 68.0
+  rot: 180.0
+  side: back
+- ref: C22
+  x: 82.0
+  y: 72.0
+  rot: -90.0
+  side: back
+- ref: C23
+  x: 85.5
+  y: 65.0
+  side: back
+- ref: C24
+  x: 82.0
+  y: 66.0
+  rot: 90.0
+  side: back
+- ref: C25
+  x: 83.0
+  y: 60.0
+  rot: 90.0
+  side: back
+- ref: C26
+  x: 83.0
+  y: 71.0
+  rot: -90.0
+  side: back
+- ref: C27
+  x: 90.5
+  y: 60.0
+  side: back
+- ref: C28
+  x: 83.0
+  y: 65.0
+  rot: 90.0
+  side: back
+- ref: C29
+  x: 93.0
+  y: 57.5
+  rot: 90.0
+  side: back
+- ref: C3
+  x: 83.25
+  y: 53.5
+- ref: C30
+  x: 97.0
+  y: 84.75
+  rot: 90.0
+- ref: C31
+  x: 90.5
+  y: 76.0
+  rot: 180.0
+  side: back
+- ref: C32
+  x: 92.5
+  y: 72.0
+  rot: 180.0
+  side: back
+- ref: C33
+  x: 74.5
+  y: 71.0
+  rot: 180.0
+  side: back
+- ref: C34
+  x: 74.0
+  y: 74.5
+  rot: 90.0
+  side: back
+- ref: C35
+  x: 75.0
+  y: 77.5
+  rot: 90.0
+  side: back
+- ref: C36
+  x: 78.0
+  y: 76.5
+  rot: 90.0
+  side: back
+- ref: C37
+  x: 118.25
+  y: 61.75
+  rot: -90.0
+- ref: C38
+  x: 102.5
+  y: 68.75
+  rot: 180.0
+  side: back
+- ref: C39
+  x: 108.25
+  y: 73.5
+- ref: C4
+  x: 65.0
+  y: 66.5
+- ref: C40
+  x: 112.5
+  y: 61.1
+  rot: 90.0
+  side: back
+- ref: C41
+  x: 108.1
+  y: 71.47
+- ref: C42
+  x: 105.75
+  y: 69.6
+  rot: -90.0
+  side: back
+- ref: C43
+  x: 99.75
+  y: 60.0
+  rot: -90.0
+  side: back
+- ref: C44
+  x: 103.0
+  y: 60.25
+  rot: 90.0
+  side: back
+- ref: C45
+  x: 113.7
+  y: 68.95
+  rot: -90.0
+- ref: C46
+  x: 107.85
+  y: 70.55
+- ref: C47
+  x: 107.0
+  y: 67.3
+  rot: 90.0
+  side: back
+- ref: C48
+  x: 111.2
+  y: 68.85
+  rot: 180.0
+  side: back
+- ref: C49
+  x: 109.95
+  y: 68.15
+  rot: 180.0
+  side: back
+- ref: C5
+  x: 81.0
+  y: 59.0
+  rot: 90.0
+  side: back
+- ref: C50
+  x: 118.5
+  y: 57.5
+  rot: 90.0
+- ref: C51
+  x: 109.0
+  y: 66.95
+  rot: 90.0
+  side: back
+- ref: C52
+  x: 110.9
+  y: 66.95
+  rot: -90.0
+  side: back
+- ref: C53
+  x: 108.4
+  y: 79.2
+- ref: C54
+  x: 105.1
+  y: 66.95
+  rot: 90.0
+  side: back
+- ref: C55
+  x: 110.9
+  y: 63.8
+  rot: -90.0
+  side: back
+- ref: C56
+  x: 106.4
+  y: 61.8
+  rot: -90.0
+  side: back
+- ref: C57
+  x: 107.7
+  y: 62.75
+  rot: 90.0
+  side: back
+- ref: C58
+  x: 110.0
+  y: 61.75
+  rot: 180.0
+  side: back
+- ref: C59
+  x: 105.1
+  y: 63.05
+  rot: 90.0
+  side: back
+- ref: C6
+  x: 77.5
+  y: 56.75
+  rot: 90.0
+  side: back
+- ref: C60
+  x: 91.5
+  y: 69.0
+  rot: 180.0
+  side: back
+- ref: C61
+  x: 87.0
+  y: 70.5
+  rot: 90.0
+  side: back
+- ref: C62
+  x: 89.5
+  y: 57.0
+  side: back
+- ref: C63
+  x: 85.0
+  y: 58.5
+  rot: -90.0
+  side: back
+- ref: C64
+  x: 105.0
+  y: 76.5
+- ref: C65
+  x: 102.5
+  y: 71.5
+  rot: 180.0
+- ref: C66
+  x: 105.0
+  y: 78.5
+- ref: C67
+  x: 86.0
+  y: 61.5
+  rot: -90.0
+  side: back
+- ref: C68
+  x: 123.0
+  y: 63.25
+  rot: 90.0
+  side: back
+- ref: C69
+  x: 66.0
+  y: 64.25
+  rot: 180.0
+  side: back
+- ref: C7
+  x: 77.0
+  y: 59.0
+  rot: 90.0
+  side: back
+- ref: C70
+  x: 69.0
+  y: 60.5
+  side: back
+- ref: C71
+  x: 69.0
+  y: 61.5
+  side: back
+- ref: C72
+  x: 96.8
+  y: 41.2
+  rot: 180.0
+  side: back
+- ref: C73
+  x: 96.7
+  y: 45.0
+  rot: 180.0
+  side: back
+- ref: C74
+  x: 94.0
+  y: 41.7
+  rot: 90.0
+  side: back
+- ref: C75
+  x: 94.0
+  y: 44.6
+  rot: -90.0
+  side: back
+- ref: C76
+  x: 92.6
+  y: 42.3
+  rot: 90.0
+  side: back
+- ref: C77
+  x: 92.6
+  y: 44.1
+  rot: -90.0
+  side: back
+- ref: C78
+  x: 111.0
+  y: 80.75
+  side: back
+- ref: C79
+  x: 38.48
+  y: 55.0
+  rot: 90.0
+- ref: C8
+  x: 80.0
+  y: 57.0
+  rot: 90.0
+  side: back
+- ref: C80
+  x: 38.48
+  y: 68.0
+  rot: 90.0
+- ref: C81
+  x: 38.48
+  y: 61.5
+  rot: 90.0
+- ref: C82
+  x: 46.25
+  y: 55.0
+  rot: -90.0
+- ref: C83
+  x: 46.25
+  y: 68.0
+  rot: -90.0
+- ref: C84
+  x: 46.25
+  y: 61.5
+  rot: -90.0
+- ref: C85
+  x: 49.75
+  y: 55.0
+  rot: -90.0
+- ref: C86
+  x: 49.75
+  y: 68.0
+  rot: -90.0
+- ref: C87
+  x: 49.75
+  y: 61.5
+  rot: -90.0
+- ref: C89
+  x: 38.48
+  y: 74.75
+  rot: 90.0
+- ref: C9
+  x: 77.0
+  y: 71.0
+  rot: 90.0
+  side: back
+- ref: C90
+  x: 46.25
+  y: 74.75
+  rot: -90.0
+- ref: C91
+  x: 49.75
+  y: 74.75
+  rot: -90.0
+- ref: C92
+  x: 88.0
+  y: 62.5
+  rot: 90.0
+  side: back
+- ref: C93
+  x: 58.25
+  y: 67.25
+  rot: 180.0
+- ref: C94
+  x: 60.75
+  y: 60.0
+- ref: C95
+  x: 55.5
+  y: 60.0
+  rot: 180.0
+- ref: C96
+  x: 89.25
+  y: 78.0
+  side: back
+- ref: C97
+  x: 81.5
+  y: 80.0
+  rot: -90.0
+  side: back
+- ref: C98
+  x: 80.0
+  y: 77.5
+  rot: -90.0
+  side: back
+- ref: C99
+  x: 83.5
+  y: 76.5
+  rot: -90.0
+  side: back
+- ref: D1
+  x: 65.0
+  y: 52.2
+- ref: D10
+  x: 111.75
+  y: 75.75
+  rot: 90.0
+- ref: D11
+  x: 112.75
+  y: 75.75
+  rot: 90.0
+- ref: D12
+  x: 113.75
+  y: 75.75
+  rot: 90.0
+- ref: D13
+  x: 114.75
+  y: 75.75
+  rot: 90.0
+- ref: D2
+  x: 97.75
+  y: 77.0
+  rot: 180.0
+- ref: D3
+  x: 97.75
+  y: 78.0
+  rot: 180.0
+- ref: D4
+  x: 97.75
+  y: 79.0
+  rot: 180.0
+- ref: D5
+  x: 97.75
+  y: 80.0
+  rot: 180.0
+- ref: F1
+  x: 62.25
+  y: 73.0
+  rot: 90.0
+- ref: FB1
+  x: 115.75
+  y: 68.2
+  rot: 180.0
+- ref: FB2
+  x: 60.7
+  y: 70.49
+- ref: J1
+  x: 84.0
+  y: 85.0
+- ref: J10
+  x: 44.0
+  y: 35.5
+- ref: J11
+  x: 81.0
+  y: 39.0
+  rot: 90.0
+- ref: J12
+  x: 50.0
+  y: 35.5
+- ref: J13
+  x: 56.0
+  y: 35.5
+- ref: J14
+  x: 62.0
+  y: 35.5
+- ref: J15
+  x: 68.0
+  y: 35.5
+- ref: J16
+  x: 74.0
+  y: 35.5
+- ref: J17
+  x: 71.0
+  y: 45.75
+  rot: 180.0
+- ref: J18
+  x: 65.0
+  y: 45.75
+  rot: 180.0
+- ref: J19
+  x: 59.0
+  y: 45.75
+  rot: 180.0
+- ref: J2
+  x: 122.1
+  y: 64.0
+  rot: -90.0
+- ref: J20
+  x: 53.0
+  y: 45.75
+  rot: 180.0
+- ref: J21
+  x: 47.0
+  y: 45.75
+  rot: 180.0
+- ref: J22
+  x: 41.0
+  y: 45.75
+  rot: 180.0
+- ref: J23
+  x: 81.5
+  y: 29.4
+- ref: J3
+  x: 96.0
+  y: 43.0
+  rot: 180.0
+- ref: J4
+  x: 108.0
+  y: 85.0
+- ref: J5
+  x: 110.5
+  y: 27.0
+  rot: 180.0
+- ref: J7
+  x: 96.0
+  y: 43.0
+  rot: 180.0
+- ref: J8
+  x: 67.0
+  y: 29.4
+- ref: J9
+  x: 58.0
+  y: 79.0
+- ref: L1
+  x: 105.0
+  y: 73.1
+  rot: 90.0
+- ref: L2
+  x: 96.35
+  y: 42.35
+  side: back
+- ref: L3
+  x: 96.35
+  y: 43.9
+  side: back
+- ref: R1
+  x: 66.8
+  y: 52.2
+- ref: R10
+  x: 95.75
+  y: 80.0
+- ref: R11
+  x: 104.35
+  y: 65.7
+  rot: -90.0
+  side: back
+- ref: R12
+  x: 55.7
+  y: 63.8
+  rot: 180.0
+  side: back
+- ref: R13
+  x: 56.7
+  y: 62.3
+  rot: -90.0
+  side: back
+- ref: R14
+  x: 58.0
+  y: 62.4
+  side: back
+- ref: R16
+  x: 111.75
+  y: 73.75
+  rot: -90.0
+- ref: R17
+  x: 112.75
+  y: 73.75
+  rot: -90.0
+- ref: R18
+  x: 113.75
+  y: 73.75
+  rot: -90.0
+- ref: R19
+  x: 114.75
+  y: 73.75
+  rot: -90.0
+- ref: R2
+  x: 84.5
+  y: 74.5
+  rot: 90.0
+  side: back
+- ref: R20
+  x: 101.7
+  y: 66.3
+- ref: R21
+  x: 109.0
+  y: 76.0
+  rot: -90.0
+- ref: R22
+  x: 79.0
+  y: 60.5
+  rot: -90.0
+  side: back
+- ref: R23
+  x: 98.9
+  y: 41.5
+  rot: 180.0
+  side: back
+- ref: R24
+  x: 103.5
+  y: 65.7
+  rot: 90.0
+  side: back
+- ref: R26
+  x: 124.75
+  y: 66.0
+  side: back
+- ref: R27
+  x: 125.75
+  y: 64.5
+  rot: -90.0
+  side: back
+- ref: R28
+  x: 97.0
+  y: 40.0
+  side: back
+- ref: R29
+  x: 97.2
+  y: 46.3
+  rot: -90.0
+  side: back
+- ref: R3
+  x: 83.0
+  y: 73.0
+  rot: -90.0
+  side: back
+- ref: R30
+  x: 92.9
+  y: 39.95
+  side: back
+- ref: R31
+  x: 92.7
+  y: 46.15
+  rot: 90.0
+  side: back
+- ref: R32
+  x: 102.1
+  y: 44.0
+  side: back
+- ref: R33
+  x: 100.3
+  y: 38.2
+  rot: 180.0
+  side: back
+- ref: R35
+  x: 42.5
+  y: 51.75
+- ref: R36
+  x: 41.9
+  y: 65.6
+  rot: 90.0
+  side: back
+- ref: R37
+  x: 41.9
+  y: 59.1
+  rot: 90.0
+  side: back
+- ref: R38
+  x: 43.5
+  y: 52.75
+  rot: 180.0
+  side: back
+- ref: R39
+  x: 43.0
+  y: 54.0
+  rot: -90.0
+  side: back
+- ref: R4
+  x: 84.5
+  y: 69.0
+  rot: 180.0
+  side: back
+- ref: R40
+  x: 44.2
+  y: 66.1
+  rot: 180.0
+  side: back
+- ref: R41
+  x: 43.0
+  y: 67.1
+  rot: -90.0
+  side: back
+- ref: R42
+  x: 43.7
+  y: 59.8
+  rot: 180.0
+  side: back
+- ref: R43
+  x: 42.6
+  y: 61.0
+  rot: -90.0
+  side: back
+- ref: R44
+  x: 74.35
+  y: 29.85
+  rot: 90.0
+  side: back
+- ref: R45
+  x: 41.9
+  y: 72.4
+  rot: 90.0
+  side: back
+- ref: R46
+  x: 43.6
+  y: 73.3
+  rot: 180.0
+  side: back
+- ref: R47
+  x: 43.6
+  y: 72.5
+  side: back
+- ref: R5
+  x: 95.25
+  y: 73.0
+  rot: 180.0
+- ref: R6
+  x: 95.0
+  y: 82.5
+  rot: -90.0
+- ref: R7
+  x: 95.75
+  y: 77.0
+- ref: R8
+  x: 95.75
+  y: 78.0
+- ref: R9
+  x: 95.75
+  y: 79.0
+- ref: U1
+  x: 82.5
+  y: 67.5
+- ref: U10
+  x: 42.25
+  y: 61.5
+  rot: 90.0
+- ref: U11
+  x: 42.25
+  y: 74.75
+  rot: 90.0
+- ref: U2
+  x: 108.0
+  y: 65.0
+  rot: 90.0
+- ref: U3
+  x: 95.5
+  y: 84.75
+  rot: 90.0
+- ref: U4
+  x: 108.4
+  y: 77.8
+- ref: U5
+  x: 42.25
+  y: 55.0
+  rot: 90.0
+- ref: U6
+  x: 58.25
+  y: 63.5
+  rot: 180.0
+- ref: U7
+  x: 124.5
+  y: 61.75
+  side: back
+- ref: U8
+  x: 65.5
+  y: 61.75
+  rot: 90.0
+  side: back
+- ref: U9
+  x: 42.25
+  y: 68.0
+  rot: 90.0
+copper_pours:
+- net: /1V0
+  layers: [F.Cu, In2.Cu]
+- net: /1V2
+  layers: [F.Cu, In2.Cu]
+- net: /1V8
+  layers: [F.Cu, In2.Cu]
+- net: /2V5
+  layers: [F.Cu, In2.Cu]
+- net: /3V3
+  layers: [F.Cu, In2.Cu]
+- net: /3V3_SB
+  layers: [In2.Cu]
+- net: /GND
+  layers: [F.Cu, In1.Cu, In2.Cu]
+- net: /MCU/VCORE
+  layers: [In2.Cu]
+- net: /MCU/VSMPS
+  layers: [In2.Cu]
+- net: /Power supply/12V0
+  layers: [F.Cu]
+- net: ''
+  layers: [In1.Cu, In2.Cu]
+  keepout: true

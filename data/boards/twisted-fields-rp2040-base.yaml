@@ -100,6 +100,7 @@ components:
   value: 1uF
   footprint: '0603'
   lcsc: C15849
+  decouples: U26
 - ref: C19
   value: 20pF
   footprint: '0603'
@@ -113,6 +114,7 @@ components:
   value: 1uF
   footprint: '0603'
   lcsc: C15849
+  decouples: U9
 - ref: C21
   value: 100nF
   footprint: '0603'
@@ -121,6 +123,7 @@ components:
 - ref: C22
   value: 100nF
   footprint: '0603'
+  decouples: U26
 - ref: C23
   value: 47pF
   footprint: '0603'
@@ -129,6 +132,7 @@ components:
   value: 10uF
   footprint: 0805
   lcsc: C15850
+  decouples: U11
 - ref: C27
   value: 20pF
   footprint: '0603'
@@ -176,6 +180,7 @@ components:
   value: 1uF
   footprint: '0603'
   lcsc: C15849
+  decouples: U22
 - ref: C36
   value: 100nF
   footprint: '0603'
@@ -210,6 +215,7 @@ components:
   value: 100nF
   footprint: '0603'
   lcsc: C14663
+  decouples: U15
 - ref: C42
   value: 20pF
   footprint: '0603'
@@ -261,6 +267,7 @@ components:
   value: 100nF
   footprint: '0603'
   lcsc: C14663
+  decouples: U26
 - ref: C53
   value: 1uF
   footprint: '0603'
@@ -591,6 +598,30 @@ components:
   footprint: CONN-TH_3P-P2.54_HCTL_HC-2510-3AW
   lcsc: C2982042
   pin_count: 3
+- ref: JP1
+  value: solder jumper (NO)
+  footprint: SJ-2
+- ref: JP2
+  value: solder jumper (NO)
+  footprint: SJ-2
+- ref: JP4
+  value: solder jumper (NO)
+  footprint: SJ-2
+- ref: JP5
+  value: solder jumper (NO)
+  footprint: SJ-2
+- ref: JP6
+  value: solder jumper (NO)
+  footprint: SJ-2
+- ref: JP7
+  value: solder jumper (NO)
+  footprint: SJ-2
+- ref: JP8
+  value: solder jumper (NO)
+  footprint: SJ-2
+- ref: JP9
+  value: solder jumper (NO)
+  footprint: SJ-2
 - ref: L1
   value: 68uH
   footprint: L_Sunlord_SWPA6045S
@@ -692,11 +723,13 @@ components:
   value: 110kohm
   footprint: '0603'
   lcsc: C100721
+  tolerance: 0.1%
   pullup: U24.FB
 - ref: R16
   value: 15kohm
   footprint: '0603'
   lcsc: C22809
+  tolerance: 0.1%
   pulldown: U24.FB
 - ref: R17
   value: 10kohm
@@ -717,6 +750,7 @@ components:
   value: 50kohm
   footprint: '0603'
   lcsc: C304067
+  tolerance: 0.1%
 - ref: R20
   value: 47kohm
   footprint: '0603'
@@ -734,6 +768,7 @@ components:
   value: 50kohm
   footprint: '0603'
   lcsc: C304067
+  tolerance: 0.1%
   pullup: U35.IO3
 - ref: R40
   value: 5.1kohm
@@ -828,10 +863,12 @@ components:
   value: 50kohm
   footprint: '0603'
   lcsc: C304067
+  tolerance: 0.1%
 - ref: R65
   value: 5.1kohm
   footprint: '0603'
   lcsc: C122969
+  tolerance: 0.1%
   pulldown: U22.IN+
 - ref: R66
   value: 1.1kohm
@@ -1512,6 +1549,12 @@ nets:
   - J6.GND@B12
   - J6.SHIELD@S1
   - J9.Pin_3
+  - JP1.A
+  - JP2.A
+  - JP4.A
+  - JP5.A
+  - JP8.A
+  - JP9.A
   - Q1.S
   - Q11.S
   - Q2.S
@@ -1592,6 +1635,8 @@ nets:
   - J11.Pin_4
   - J17.Pin_4
   - J2.Pin_4
+  - JP6.A
+  - JP7.A
   - Q7.S
   - R10.2
   - U16.2
@@ -1643,10 +1688,22 @@ nets:
   pins: [J6.CC1, R40.2]
 - name: Net-(J6-CC2)
   pins: [J6.CC2, R46.1]
+- name: Net-(JP1-B)
+  pins: [C92.1, JP1.B]
+- name: Net-(JP2-B)
+  pins: [C89.2, JP2.B]
+- name: Net-(JP4-B)
+  pins: [C90.1, JP4.B]
+- name: Net-(JP5-B)
+  pins: [C91.1, JP5.B]
 - name: Net-(JP6-B)
-  pins: [C123.1, J17.9]
+  pins: [C123.1, J17.9, JP6.B]
 - name: Net-(JP7-B)
-  pins: [C124.1, J2.9]
+  pins: [C124.1, J2.9, JP7.B]
+- name: Net-(JP8-B)
+  pins: [C88.2, JP8.B]
+- name: Net-(JP9-B)
+  pins: [C87.1, JP9.B]
 - name: Net-(Q11-G)
   pins: [Q11.G, R138.1, U25.Y]
 - name: Net-(Q3-G)
@@ -2159,6 +2216,43 @@ positions:
 - ref: J9
   x: 126.35
   y: 126.01
+- ref: JP1
+  x: 112.62
+  y: 114.28
+  side: back
+- ref: JP2
+  x: 116.78
+  y: 72.72
+  rot: -90.0
+  side: back
+- ref: JP4
+  x: 112.62
+  y: 119.38
+  side: back
+- ref: JP5
+  x: 112.62
+  y: 116.83
+  side: back
+- ref: JP6
+  x: 78.79
+  y: 114.88
+  rot: -90.0
+  side: back
+- ref: JP7
+  x: 78.82
+  y: 96.14
+  rot: -90.0
+  side: back
+- ref: JP8
+  x: 114.28
+  y: 72.72
+  rot: -90.0
+  side: back
+- ref: JP9
+  x: 111.72
+  y: 72.72
+  rot: -90.0
+  side: back
 - ref: L1
   x: 149.93
   y: 75.96

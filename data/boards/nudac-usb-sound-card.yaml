@@ -1,0 +1,644 @@
+name: NuDAC USB Sound Card
+slug: nudac-usb-sound-card
+source: danchouzhou/NuDAC
+format: kicad_legacy
+description: 'USB sound card: Nuvoton MCU (M482ZGCAE), audio codec (NAU88L25YGB) with headphone jack'
+tags: [audio, level-shifting, power-supply]
+key_ics: [M482ZGCAE, NAU88L25YGB, TPS2065CDBVR-2, SN74LV1T34DCK, MCP1812]
+outline:
+  width_mm: 63.5
+  height_mm: 22.86
+design_rules:
+  layers: 4
+components:
+- ref: C1
+  value: 100nF
+  footprint: '0603'
+  decouples: U1
+- ref: C10
+  value: 4.7uF
+  footprint: '0603'
+- ref: C11
+  value: 4.7uF
+  footprint: '0603'
+- ref: C12
+  value: 4.7uF
+  footprint: '0603'
+- ref: C13
+  value: 4.7uF
+  footprint: '0603'
+- ref: C14
+  value: 100nF
+  footprint: '0603'
+- ref: C15
+  value: 100nF
+  footprint: '0603'
+- ref: C16
+  value: 100nF
+  footprint: '0603'
+- ref: C17
+  value: 100nF
+  footprint: '0603'
+- ref: C18
+  value: 2.2uF
+  footprint: '0603'
+- ref: C19
+  value: 2.2uF
+  footprint: '0603'
+  decouples: U4
+- ref: C2
+  value: 100uF
+  footprint: '0603'
+  decouples: U1
+- ref: C20
+  value: 2.2uF
+  footprint: '0603'
+- ref: C21
+  value: 2.2uF
+  footprint: '0603'
+- ref: C22
+  value: 4.7uF
+  footprint: '0603'
+- ref: C23
+  value: 2.2uF
+  footprint: '0603'
+  decouples: U4
+- ref: C24
+  value: 4.7uF
+  footprint: '0603'
+- ref: C25
+  value: 4.7uF
+  footprint: '0603'
+- ref: C26
+  value: 4.7uF
+  footprint: '0603'
+- ref: C27
+  value: 1nF
+  footprint: '0603'
+- ref: C28
+  value: 1nF
+  footprint: '0603'
+- ref: C3
+  value: 2.2uF
+  footprint: '0603'
+  decouples: U2
+- ref: C4
+  value: 2.2uF
+  footprint: '0603'
+  decouples: U2
+- ref: C5
+  value: 1uF
+  footprint: '0603'
+- ref: C6
+  value: 100nF
+  footprint: '0603'
+- ref: C7
+  value: 10uF
+  footprint: '0603'
+- ref: C8
+  value: 10uF
+  footprint: '0603'
+  decouples: U3
+- ref: C9
+  value: 2.2uF
+  footprint: '0603'
+- ref: CN1
+  value: 2SJ3080-000111F
+  footprint: 2SJ3080-000111F
+  pin_count: 7
+- ref: D1
+  value: APA-104-2020-5mA
+  footprint: APA-104-2020-5mA
+  pin_count: 4
+  nc_pins: {'3': '3'}
+- ref: FB1
+  value: bead
+  footprint: '0603'
+- ref: FB2
+  value: bead
+  footprint: '0603'
+- ref: FB3
+  value: bead
+  footprint: '0603'
+- ref: FB4
+  value: bead
+  footprint: '0603'
+- ref: FB5
+  value: bead
+  footprint: '0603'
+- ref: FB6
+  value: bead
+  footprint: '0603'
+- ref: J1
+  value: '2137160001'
+  footprint: '2137160001'
+  pin_count: 17
+  nc_pins: {A8: A8, B8: B8}
+- ref: J2
+  value: 1x14 2.54mm header
+  footprint: 1X14_P2.54mm
+  pin_count: 14
+- ref: J3
+  value: 1x14 2.54mm header
+  footprint: 1X14_P2.54mm
+  pin_count: 14
+- ref: JP1
+  value: solder jumper (NO)
+  footprint: SJ-2
+- ref: R1
+  value: 5.1kohm
+  footprint: '0603'
+  pulldown: J1.A5
+- ref: R10
+  value: 68ohm
+  footprint: '0603'
+- ref: R11
+  value: 1Mohm
+  footprint: '0603'
+- ref: R2
+  value: 5.1kohm
+  footprint: '0603'
+  pulldown: J1.B5
+- ref: R3
+  value: 33ohm
+  footprint: '0603'
+- ref: R4
+  value: 33ohm
+  footprint: '0603'
+- ref: R5
+  value: 100kohm
+  footprint: '0603'
+  pullup: ICE_DAT
+- ref: R6
+  value: 100kohm
+  footprint: '0603'
+  pullup: ICE_CLK
+- ref: R7
+  value: 4.7kohm
+  footprint: '0603'
+  pullup: I2C0_SDA
+- ref: R8
+  value: 4.7kohm
+  footprint: '0603'
+  pullup: I2C0_SCL
+- ref: R9
+  value: 10kohm
+  footprint: '0603'
+  pullup: nRESET
+- ref: SW1
+  value: PTS820
+  footprint: PTS820
+  mpn: PTS820J25MSMTRLFS
+- ref: U1
+  value: TPS2065CDBVR-2
+  footprint: SOT-23-5
+  pin_count: 5
+  nc_pins: {'3': '3'}
+- ref: U2
+  value: MCP1812BT-033_OT
+  footprint: SOT-23-5
+  pin_count: 5
+  nc_pins: {'4': '4'}
+- ref: U3
+  value: M482ZGCAE
+  footprint: VQFN-32-1EP_5x5
+  pin_count: 33
+  nc_pins: {'9': '9', '10': '10'}
+- ref: U4
+  value: MCP1812AT-018_OT
+  footprint: SOT-23-5
+  pin_count: 5
+  nc_pins: {'4': '4'}
+- ref: U5
+  value: NAU88L25YGB
+  footprint: VQFN-32-1EP_5x5
+  pin_count: 33
+- ref: U6
+  value: SN74LV1T34DCK
+  footprint: SOT-353_SC-70-5
+  pin_count: 5
+  nc_pins: {'1': '1'}
+nets:
+- name: +1V8
+  pins: [C23.1, FB3.2, FB4.2, U4.5]
+- name: +3V3
+  pins:
+  - C4.1
+  - C8.1
+  - FB2.2
+  - FB5.2
+  - FB6.2
+  - J3.14
+  - JP1.1
+  - R5.2
+  - R6.2
+  - R7.2
+  - R8.2
+  - R9.2
+  - U2.5
+  - U3.27
+- name: +5V
+  pins:
+  - C19.1
+  - C2.1
+  - C3.1
+  - D1.2
+  - J2.3
+  - U1.1
+  - U2.1
+  - U2.3
+  - U4.1
+  - U4.3
+  - U6.5
+- name: /Codec/HPL
+  pins: [CN1.1, U5.12]
+- name: /Codec/HPR
+  pins: [CN1.2, U5.13]
+- name: /Codec/JKDET
+  pins: [CN1.6, R11.1, U5.27]
+- name: /Codec/JKR2
+  pins: [C26.1, C28.1, CN1.3, U5.30]
+- name: /Codec/JKSLV
+  pins: [C25.1, C27.1, CN1.4, U5.28]
+- name: /Codec/MIC+
+  pins: [C25.2, U5.31]
+- name: /Codec/MIC-
+  pins: [C26.2, U5.32]
+- name: /Codec/VDDA
+  pins: [C10.1, C14.1, FB3.1, R11.2, U5.1, U5.6]
+- name: /Codec/VDDB
+  pins: [C13.1, C17.1, FB6.1, U5.20]
+- name: /Codec/VDDC
+  pins: [C11.1, C15.1, FB4.1, U5.22]
+- name: /Codec/VDDMIC
+  pins: [C12.1, C16.1, FB5.1, U5.3]
+- name: /MCU/AVDD
+  pins: [C5.1, C6.1, FB2.1, U3.32]
+- name: GND
+  pins:
+  - C1.2
+  - C10.2
+  - C11.2
+  - C12.2
+  - C13.2
+  - C14.2
+  - C15.2
+  - C16.2
+  - C17.2
+  - C19.2
+  - C2.2
+  - C20.2
+  - C21.2
+  - C22.2
+  - C23.2
+  - C24.2
+  - C27.2
+  - C28.2
+  - C3.2
+  - C4.2
+  - C5.2
+  - C6.2
+  - C7.2
+  - C8.2
+  - C9.2
+  - CN1.5
+  - CN1.MS
+  - D1.4
+  - FB1.1
+  - J1.A1
+  - J1.A12
+  - J1.B1
+  - J1.B12
+  - J2.4
+  - J2.5
+  - J3.10
+  - R1.1
+  - R2.1
+  - SW1.2
+  - U1.2
+  - U2.2
+  - U3.25
+  - U3.33
+  - U4.2
+  - U5.16
+  - U5.21
+  - U5.29
+  - U5.33
+  - U5.5
+  - U5.8
+  - U6.3
+- name: I2C0_SCL
+  pins: [J2.1, R8.1, U3.19, U5.18]
+- name: I2C0_SDA
+  pins: [J2.2, R7.1, U3.20, U5.17]
+- name: I2S_BCLK
+  pins: [J2.11, U3.1, U5.26]
+- name: I2S_DI
+  pins: [J2.13, U3.3, U5.24]
+- name: I2S_DO
+  pins: [J2.14, U3.4, U5.25]
+- name: I2S_LRCK
+  pins: [J3.1, U3.5, U5.23]
+- name: I2S_MCLK
+  pins: [J2.12, U3.2, U5.19]
+- name: ICE_CLK
+  pins: [J3.12, R6.1, U3.18]
+- name: ICE_DAT
+  pins: [J3.13, R5.1, U3.17]
+- name: Net-(C18-Pad1)
+  pins: [C18.1, U5.10]
+- name: Net-(C18-Pad2)
+  pins: [C18.2, U5.11]
+- name: Net-(C20-Pad1)
+  pins: [C20.1, U5.14, U5.9]
+- name: Net-(C21-Pad1)
+  pins: [C21.1, U5.7]
+- name: Net-(C22-Pad1)
+  pins: [C22.1, U5.4]
+- name: Net-(C24-Pad1)
+  pins: [C24.1, U5.2]
+- name: Net-(C9-Pad1)
+  pins: [C9.1, U3.26]
+- name: Net-(D1-Pad1)
+  pins: [D1.1, U6.4]
+- name: Net-(FB1-Pad2)
+  pins: [FB1.2, J1.S1]
+- name: Net-(J1-PadA5)
+  pins: [J1.A5, R1.2]
+- name: Net-(J1-PadA6)
+  pins: [J1.A6, J1.B6, R4.2]
+- name: Net-(J1-PadA7)
+  pins: [J1.A7, J1.B7, R3.2]
+- name: Net-(J1-PadB5)
+  pins: [J1.B5, R2.2]
+- name: Net-(R10-Pad2)
+  pins: [R10.2, SW1.1]
+- name: PA0
+  pins: [J3.8, U3.14]
+- name: PA1
+  pins: [J3.7, U3.13]
+- name: PA15
+  pins: [J2.6, U3.24, U6.2]
+- name: PA2
+  pins: [J3.6, U3.12]
+- name: PA3
+  pins: [J3.5, U3.11]
+- name: PB0
+  pins: [J3.2, U3.6, U5.15]
+- name: PB12
+  pins: [J2.10, U3.31]
+- name: PB13
+  pins: [J2.9, U3.30]
+- name: PB14
+  pins: [J2.8, U3.29]
+- name: PB15
+  pins: [J2.7, U3.28]
+- name: PF4
+  pins: [J3.4, U3.8]
+- name: PF5
+  pins: [J3.3, U3.7]
+- name: USB_DN
+  pins: [R3.1, U3.22]
+- name: USB_DP
+  pins: [R4.1, U3.23]
+- name: VBUS
+  pins:
+  - C1.1
+  - J1.A4
+  - J1.A9
+  - J1.B4
+  - J1.B9
+  - U1.4
+  - U1.5
+  - U3.21
+- name: VDDIO
+  pins: [J3.9, JP1.2, U3.15]
+- name: nRESET
+  pins: [C7.1, J3.11, R10.1, R9.1, U3.16]
+positions:
+- ref: C1
+  x: 12.45
+  y: 12.45
+- ref: C10
+  x: 43.69
+  y: 15.24
+  rot: 180.0
+- ref: C11
+  x: 36.07
+  y: 12.19
+  rot: 180.0
+- ref: C12
+  x: 47.24
+  y: 9.14
+- ref: C13
+  x: 36.07
+  y: 7.62
+  rot: 180.0
+- ref: C14
+  x: 47.24
+  y: 15.24
+- ref: C15
+  x: 36.07
+  y: 10.67
+  rot: 180.0
+- ref: C16
+  x: 47.24
+  y: 10.67
+- ref: C17
+  x: 36.07
+  y: 9.14
+  rot: 180.0
+- ref: C18
+  x: 42.93
+  y: 5.08
+  rot: 180.0
+- ref: C19
+  x: 36.58
+  y: 16.76
+  rot: -90.0
+- ref: C2
+  x: 12.45
+  y: 18.03
+  rot: 180.0
+- ref: C20
+  x: 47.24
+  y: 4.57
+- ref: C21
+  x: 47.24
+  y: 6.1
+- ref: C22
+  x: 47.24
+  y: 7.62
+- ref: C23
+  x: 43.69
+  y: 18.29
+- ref: C24
+  x: 47.24
+  y: 13.72
+- ref: C25
+  x: 53.09
+  y: 3.3
+  rot: 180.0
+- ref: C26
+  x: 52.32
+  y: 18.8
+  rot: 180.0
+- ref: C27
+  x: 53.09
+  y: 1.52
+  rot: 180.0
+- ref: C28
+  x: 52.32
+  y: 20.57
+  rot: 180.0
+- ref: C3
+  x: 17.02
+  y: 16.0
+  rot: -90.0
+- ref: C4
+  x: 23.11
+  y: 16.0
+  rot: -90.0
+- ref: C5
+  x: 33.78
+  y: 16.0
+  rot: -90.0
+- ref: C6
+  x: 30.73
+  y: 16.0
+  rot: -90.0
+- ref: C7
+  x: 17.27
+  y: 6.35
+  rot: 180.0
+- ref: C8
+  x: 26.16
+  y: 16.0
+  rot: -90.0
+- ref: C9
+  x: 24.64
+  y: 16.0
+  rot: -90.0
+- ref: CN1
+  x: 63.5
+  y: 7.58
+  rot: -90.0
+- ref: D1
+  x: 17.02
+  y: 12.95
+  rot: 90.0
+- ref: FB1
+  x: 8.89
+  y: 18.03
+  rot: 180.0
+- ref: FB2
+  x: 32.26
+  y: 16.0
+  rot: -90.0
+- ref: FB3
+  x: 43.69
+  y: 16.76
+  rot: 180.0
+- ref: FB4
+  x: 36.07
+  y: 13.72
+  rot: 180.0
+- ref: FB5
+  x: 47.24
+  y: 12.19
+- ref: FB6
+  x: 36.07
+  y: 6.1
+  rot: 180.0
+- ref: J1
+  x: 0.0
+  y: 11.43
+  rot: -90.0
+- ref: J2
+  x: 15.24
+  y: 21.59
+  rot: -90.0
+  side: back
+- ref: J3
+  x: 48.26
+  y: 1.27
+  rot: 90.0
+  side: back
+- ref: JP1
+  x: 25.91
+  y: 5.08
+- ref: R1
+  x: 12.45
+  y: 7.87
+  rot: 180.0
+- ref: R10
+  x: 17.27
+  y: 4.83
+  rot: 180.0
+- ref: R11
+  x: 53.09
+  y: 5.08
+  rot: 180.0
+- ref: R2
+  x: 8.89
+  y: 19.81
+  rot: 180.0
+- ref: R3
+  x: 12.45
+  y: 9.4
+  rot: 180.0
+- ref: R4
+  x: 12.45
+  y: 10.92
+  rot: 180.0
+- ref: R5
+  x: 22.1
+  y: 9.4
+  rot: 180.0
+- ref: R6
+  x: 22.1
+  y: 7.87
+  rot: 180.0
+- ref: R7
+  x: 22.1
+  y: 12.45
+  rot: 180.0
+- ref: R8
+  x: 22.1
+  y: 10.92
+  rot: 180.0
+- ref: R9
+  x: 22.1
+  y: 6.35
+  rot: 180.0
+- ref: SW1
+  x: 10.16
+  y: 3.17
+  rot: 180.0
+- ref: U1
+  x: 12.7
+  y: 15.24
+  rot: 180.0
+- ref: U2
+  x: 20.07
+  y: 16.51
+- ref: U3
+  x: 28.19
+  y: 10.41
+  rot: 180.0
+- ref: U4
+  x: 39.62
+  y: 17.27
+- ref: U5
+  x: 41.66
+  y: 9.91
+  rot: 180.0
+- ref: U6
+  x: 17.27
+  y: 9.91
+  rot: 180.0
+copper_pours:
+- net: +3V3
+  layers: [F.Cu, In2.Cu]
+- net: GND
+  layers: [B.Cu, F.Cu, In1.Cu]

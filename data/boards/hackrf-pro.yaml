@@ -39,7 +39,7 @@ components:
   footprint: '0201'
   manufacturer: Murata
   mpn: GRM0335C1ER70WA01D
-  tolerance: "\xB10.05"
+  tolerance: 0.05pF
   description: CAP CER 0.7PF 25V C0G/NP0 0201
 - ref: C102
   value: 22pF
@@ -52,7 +52,7 @@ components:
   footprint: '0201'
   manufacturer: Murata
   mpn: GRM0335C1ER70WA01D
-  tolerance: "\xB10.05"
+  tolerance: 0.05pF
   description: CAP CER 0.7PF 25V C0G/NP0 0201
 - ref: C104
   value: 4.3pF
@@ -949,7 +949,7 @@ components:
   footprint: '0201'
   manufacturer: Murata
   mpn: GRM0335C1ER70WA01D
-  tolerance: "\xB10.05"
+  tolerance: 0.05pF
   description: CAP CER 0.7PF 25V C0G/NP0 0201
 - ref: C52
   value: 1uF
@@ -968,7 +968,7 @@ components:
   footprint: '0201'
   manufacturer: Murata
   mpn: GRM0335C1E1R8WA01D
-  tolerance: "\xB10.05"
+  tolerance: 0.05pF
   description: CAP CER 1.8PF 25V C0G/NP0 0201
 - ref: C55
   value: 3.3nF
@@ -981,7 +981,7 @@ components:
   footprint: '0201'
   manufacturer: Murata
   mpn: GRM0335C1E1R8WA01D
-  tolerance: "\xB10.05"
+  tolerance: 0.05pF
   description: CAP CER 1.8PF 25V C0G/NP0 0201
 - ref: C57
   value: 3.3nF
@@ -1018,7 +1018,7 @@ components:
   footprint: '0201'
   manufacturer: Murata
   mpn: GRM0335C1ER70WA01D
-  tolerance: "\xB10.05"
+  tolerance: 0.05pF
   description: CAP CER 0.7PF 25V C0G/NP0 0201
 - ref: C62
   value: 1uF
@@ -1217,7 +1217,7 @@ components:
   footprint: '0201'
   manufacturer: Murata
   mpn: GRM0335C1E1R6WA01D
-  tolerance: "\xB10.05"
+  tolerance: 0.05pF
   description: CAP CER 1.6PF 25V C0G/NP0 0201
 - ref: C92
   value: 1uF
@@ -1248,7 +1248,7 @@ components:
   footprint: '0201'
   manufacturer: Murata
   mpn: GRM0335C1E1R6WA01D
-  tolerance: "\xB10.05"
+  tolerance: 0.05pF
   description: CAP CER 1.6PF 25V C0G/NP0 0201
 - ref: C97
   value: 1uF
@@ -1273,7 +1273,6 @@ components:
   footprint: TSSLP-2-1
   manufacturer: Nexperia
   mpn: PESD5V0H1BSFYL
-  description: Bidirectional transient-voltage-suppression diode
 - ref: D10
   value: Schottky
   footprint: TSLP-2-19
@@ -1286,7 +1285,7 @@ components:
   mpn: BZX884-B6V2,315
   tolerance: "\xB12%"
 - ref: D12
-  value: D
+  value: U1D
   footprint: SOD-123FL
   manufacturer: Yangzhou Yangjie
   mpn: U1D
@@ -1457,6 +1456,10 @@ components:
   manufacturer: TE Connectivity
   mpn: 2118732-2
   description: BOARD SHIELD 2INX1.5IN FRAME
+- ref: JP1
+  value: solder jumper (NC)
+  footprint: SJ-2
+  description: Solder Jumper, 2-pole, closed/bridged
 - ref: L10
   value: 4.7uH
   footprint: L_Taiyo-Yuden_NR-40xx
@@ -1500,21 +1503,21 @@ components:
   footprint: '0201'
   manufacturer: Murata
   mpn: LQP03HQ1N8W02D
-  tolerance: "\xB10.05"
+  tolerance: 0.05nH
   description: FIXED IND 1.8NH 800MA 0201 0.05
 - ref: L17
   value: 1.8nH
   footprint: '0201'
   manufacturer: Murata
   mpn: LQP03HQ1N8W02D
-  tolerance: "\xB10.05"
+  tolerance: 0.05nH
   description: FIXED IND 1.8NH 800MA 0201 0.05
 - ref: L18
   value: 1.6nH
   footprint: '0201'
   manufacturer: Murata
   mpn: LQP03HQ1N6W02D
-  tolerance: "\xB10.05"
+  tolerance: 0.05nH
   description: FIXED IND 1.6NH 1000MA 0201 0.05
 - ref: L19
   value: 47uH
@@ -2300,7 +2303,6 @@ components:
   manufacturer: Yageo
   mpn: RC0402JR-0710KL
   description: RES 10K OHM 1/16W 5% 0402 SMD
-  tolerance: 10k
 - ref: R51
   value: 4.7kohm
   footprint: '0201'
@@ -2717,12 +2719,14 @@ components:
   footprint: SW_Tactile_SPST_Angled_PTS645Vx58-2LFS
   manufacturer: TE Connectivity
   mpn: FSMRA3JH
+  description: SWITCH TACTILE SPST-NO 0.05A 24V
   pin_count: 3
 - ref: SW2
   value: switch
   footprint: SW_Tactile_SPST_Angled_PTS645Vx58-2LFS
   manufacturer: TE Connectivity
   mpn: FSMRA3JH
+  description: SWITCH TACTILE SPST-NO 0.05A 24V
   pin_count: 3
 - ref: T1
   value: RF_BALUN
@@ -3540,7 +3544,7 @@ nets:
 - name: /Microcontroller/TDO
   pins: [R63.1, U23.TDO/SWO]
 - name: /Microcontroller/TX_EN
-  pins: [R24.1, U39.2]
+  pins: [JP1.B, R24.1, U39.2]
 - name: /Microcontroller/U0_RXD
   pins: [P22.Pin_19, U23.P2_1]
 - name: /Microcontroller/U0_TXD
@@ -4193,6 +4197,8 @@ nets:
   pins: [FL2.IN, U2.RF3]
 - name: Net-(FL3-IN)
   pins: [FL3.IN, U2.RF4]
+- name: Net-(JP1-A)
+  pins: [JP1.A, U23.P6_5]
 - name: Net-(L21-Pad1)
   pins: [L21.1, R110.2]
 - name: Net-(L22-Pad1)
@@ -5388,6 +5394,10 @@ positions:
 - ref: J3
   x: 93.0
   y: 152.0
+- ref: JP1
+  x: 143.45
+  y: 171.5
+  rot: 180.0
 - ref: L10
   x: 163.1
   y: 105.7

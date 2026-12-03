@@ -4,7 +4,7 @@ source: waterclear1/BeehiveMonitor_Hardware
 format: kicad9
 description: 'IoT beehive monitor: ESP32-S3, weight scale (HX711)'
 tags: [adc-dac, sensors]
-key_ics: [HX711, ADXL362, BME280, ESP32-S3]
+key_ics: [HX711, ADXL362, ESP32-S3]
 design_rules:
   layers: 2
   min_trace: 0.2mm

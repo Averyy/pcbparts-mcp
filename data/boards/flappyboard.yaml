@@ -126,7 +126,7 @@ components:
   lcsc: C5142280
   pin_count: 29
 - ref: Y1
-  value: Crystal_GND24_Small
+  value: crystal
   footprint: SMD3225
   pin_count: 4
 nets:

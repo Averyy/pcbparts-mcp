@@ -109,18 +109,21 @@ components:
   manufacturer: TDK
   mpn: C1608X7R1H104K
   description: Multilayer Ceramic Capacitors (MLCC) - SMD/SMT 0603 0.1uF 50volts X7R 10%
+  decouples: U4
 - ref: C27
   value: 100nF
   footprint: '0603'
   manufacturer: TDK
   mpn: C1608X7R1H104K
   description: Multilayer Ceramic Capacitors (MLCC) - SMD/SMT 0603 0.1uF 50volts X7R 10%
+  decouples: U4
 - ref: C28
   value: 100nF
   footprint: '0603'
   manufacturer: TDK
   mpn: C1608X7R1H104K
   description: Multilayer Ceramic Capacitors (MLCC) - SMD/SMT 0603 0.1uF 50volts X7R 10%
+  decouples: U4
 - ref: C29
   value: 220pF
   footprint: '0603'
@@ -139,6 +142,7 @@ components:
   manufacturer: TDK
   mpn: C1608X7R1H104K
   description: Multilayer Ceramic Capacitors (MLCC) - SMD/SMT 0603 0.1uF 50volts X7R 10%
+  decouples: U4
 - ref: C31
   value: 100pF
   footprint: '0603'
@@ -157,12 +161,14 @@ components:
   manufacturer: TDK
   mpn: C1608X7R1H104K
   description: Multilayer Ceramic Capacitors (MLCC) - SMD/SMT 0603 0.1uF 50volts X7R 10%
+  decouples: U4
 - ref: C34
   value: 100nF
   footprint: '0603'
   manufacturer: TDK
   mpn: C1608X7R1H104K
   description: Multilayer Ceramic Capacitors (MLCC) - SMD/SMT 0603 0.1uF 50volts X7R 10%
+  decouples: U4
 - ref: C35
   value: 10nF
   footprint: '0603'
@@ -346,6 +352,7 @@ components:
   manufacturer: Bourns
   mpn: CR0603-JW-103ELF
   description: Thick Film Resistors - SMD 0603 10KOHMS 5% 1/10WATT
+  pullup: /ISP
 - ref: R11
   value: 2.2kohm
   footprint: '0603'
@@ -370,6 +377,7 @@ components:
   manufacturer: Bourns
   mpn: CR0603-JW-103ELF
   description: Thick Film Resistors - SMD 0603 10KOHMS 5% 1/10WATT
+  pullup: N-000067
 - ref: R15
   value: 330ohm
   footprint: '0603'
@@ -453,6 +461,7 @@ components:
   manufacturer: Bourns
   mpn: CR0603-JW-103ELF
   description: Thick Film Resistors - SMD 0603 10KOHMS 5% 1/10WATT
+  pullup: N-000092
 - ref: U1
   value: CC2591
   footprint: VQFN16

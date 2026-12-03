@@ -2,9 +2,10 @@ name: Particle Tracker Eval
 slug: particle-tracker-eval
 source: particle-iot/tracker-hardware
 format: eagle
-description: nRF52840 Tracker SoM, BQ24195 charger
-tags: [battery-charging, cellular, gps-gnss]
-key_ics: [nRF52840, BQ24195, MCP2542FD]
+description: 'Evaluation board for the Particle Tracker SoM (nRF52840, cellular modem, GNSS, BQ24195 charger and MCP25625
+  CAN controller on the module): CAN bus screw terminal with ESD diodes'
+tags: [battery-charging, can-bus, cellular, esd-protection, gps-gnss]
+key_ics: [nRF52840, BQ24195, MCP25625]
 outline:
   width_mm: 116.5
   height_mm: 162.5
@@ -16,8 +17,9 @@ design_rules:
   min_via: 4mil
 components:
 - ref: C10
-  value: 4700pF,100V
+  value: 4.7nF
   footprint: 0805
+  voltage: 100V
   mpn: C2012X7R2A472K
 - ref: C11
   value: rechargeable battery
@@ -57,8 +59,9 @@ components:
   footprint: '0402'
   voltage: 25V
 - ref: C2
-  value: 47pF,200V
+  value: 47pF
   footprint: 0805
+  voltage: 200V
   mpn: C0805C470J2GACTU
 - ref: C21
   value: 100nF
@@ -97,8 +100,9 @@ components:
   footprint: 0805
   voltage: 16V
 - ref: C3
-  value: 47pF,200V
+  value: 47pF
   footprint: 0805
+  voltage: 200V
   mpn: C0805C470J2GACTU
 - ref: C30
   value: 10uF

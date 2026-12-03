@@ -1,0 +1,441 @@
+name: TROPIC01 USB Devkit
+slug: tropic01-usb-devkit
+source: tropicsquare/devboards
+format: kicad9
+description: TROPIC01 secure element USB dev kit (TROPIC01) with host MCU (STM32U535CCTx), load switch (TPS22917)
+tags: [esd-protection, power-supply]
+key_ics: [TROPIC01, STM32U535CCTx, TPS22917]
+outline:
+  width_mm: 20.0
+  height_mm: 46.0
+design_rules:
+  layers: 2
+  min_trace: 0.2mm
+  min_clearance: 0.1mm
+  min_drill: 0.3mm
+  min_via: 0.5mm
+components:
+- ref: C1
+  value: 100nF
+  footprint: '0603'
+  description: Unpolarized capacitor X7R
+- ref: C10
+  value: 10nF
+  footprint: '0402'
+- ref: C11
+  value: 10pF
+  footprint: '0402'
+- ref: C12
+  value: 10pF
+  footprint: '0402'
+- ref: C13
+  value: 100nF
+  footprint: '0402'
+  decouples: IC4
+- ref: C14
+  value: 4.7uF
+  footprint: 0805
+  voltage: 16V
+- ref: C2
+  value: 100nF
+  footprint: '0603'
+  description: Unpolarized capacitor X7R
+- ref: C3
+  value: 100nF
+  footprint: '0603'
+  description: Unpolarized capacitor X7R
+- ref: C4
+  value: 4.7uF
+  footprint: 0805
+  voltage: 16V
+- ref: C5
+  value: 100nF
+  footprint: '0402'
+- ref: C6
+  value: 100nF
+  footprint: '0402'
+  decouples: IC3
+- ref: C7
+  value: 4.7uF
+  footprint: 0805
+  voltage: 16V
+  decouples: IC3
+- ref: C8
+  value: 10nF
+  footprint: '0402'
+  decouples: IC2
+- ref: C9
+  value: 100nF
+  footprint: '0402'
+  decouples: IC2
+- ref: D1
+  value: red LED
+  footprint: 0805
+- ref: D2
+  value: green LED
+  footprint: 0805
+- ref: D3
+  value: PRTR5V0U2X
+  footprint: SOT-143
+  pin_count: 4
+- ref: F1
+  value: Fuse 500mA
+  footprint: 0805
+- ref: IC1
+  value: TROPIC01
+  footprint: QFN-32-1EP_4x4
+  description: Cryptographic coprocessor and MAC
+  pin_count: 29
+  nc_pins: {DNC@13: '13', DNC@14: '14', DNC@17: '17', DNC@18: '18', DNC@19: '19', DNC@20: '20', DNC@21: '21', DNC@26: '26',
+    DNC@27: '27', DNC@28: '28', DNC@29: '29'}
+- ref: IC2
+  value: STM32U535CCTx
+  footprint: LQFP-48
+  description: STMicroelectronics Arm Cortex-M33 MCU, 256KB flash, 274KB RAM, 37 GPIO, LQFP48
+  pin_count: 48
+  nc_pins: {PC13: '2', PC14: '3', PC15: '4', PA1: '11', PB1: '19', PB10: '21', PB12: '25', PB13: '26', PB14: '27', PB15: '28',
+    PA10: '31', PA15: '38', PB5: '41', PB6: '42', PB7: '43', PB8: '45', PB9: '46'}
+- ref: IC3
+  value: TPS7A0533PDBZR
+  footprint: SOT-23-3
+  pin_count: 3
+- ref: IC4
+  value: TPS22917DBV
+  footprint: SOT-23-6
+  manufacturer: Texas Instruments
+  lcsc: C2681320
+  pin_count: 6
+  nc_pins: {CT: '4'}
+- ref: J1
+  value: USB-C
+  footprint: USB-C
+  description: USB 2.0-only Type-C Plug connector
+  pin_count: 9
+- ref: R1
+  value: 33kohm
+  footprint: '0402'
+  pullup: /NRST
+- ref: R10
+  value: 10ohm
+  footprint: '0402'
+- ref: R11
+  value: 1.5kohm
+  footprint: '0402'
+  pullup: /USB_P
+- ref: R12
+  value: 220ohm
+  footprint: '0402'
+- ref: R13
+  value: 1kohm
+  footprint: '0402'
+- ref: R14
+  value: 1kohm
+  footprint: '0402'
+- ref: R2
+  value: 1kohm
+  footprint: '0402'
+- ref: R3
+  value: 1kohm
+  footprint: '0402'
+- ref: R4
+  value: 1kohm
+  footprint: '0402'
+- ref: R5
+  value: 1kohm
+  footprint: '0402'
+- ref: R6
+  value: 1kohm
+  footprint: '0402'
+  pulldown: /BOOT0
+- ref: R7
+  value: 1kohm
+  footprint: '0402'
+- ref: R8
+  value: 5.1kohm
+  footprint: '0402'
+  pulldown: J1.CC
+- ref: R9
+  value: 10ohm
+  footprint: '0402'
+- ref: SW1
+  value: tact switch
+  footprint: button_PTS636_M25SMTR
+- ref: X1
+  value: 8MHz
+  footprint: SMD3225
+  description: Four pin crystal, GND on pins 2 and 4
+  pin_count: 4
+nets:
+- name: /BOOT0
+  pins: [IC2.PH3, R6.1, SW1.2]
+- name: /GPO
+  pins: [IC2.PB0, R2.2]
+- name: /LED_G
+  pins: [IC2.PA8, R14.2]
+- name: /LED_R
+  pins: [IC2.PA9, R13.2]
+- name: /NRST
+  pins: [C10.1, IC2.NRST, R1.2]
+- name: /SPI_CS
+  pins: [IC2.PA4, R7.2]
+- name: /SPI_MISO
+  pins: [IC2.PA6, R4.2]
+- name: /SPI_MOSI
+  pins: [IC2.PA7, R3.2]
+- name: /SPI_SCK
+  pins: [IC2.PA5, R5.2]
+- name: /T_PWR_ON
+  pins: [IC2.PA0, IC4.ON]
+- name: /USB_N
+  pins: [D3.I/O1, IC2.PA11, R9.2]
+- name: /USB_P
+  pins: [D3.I/O2, IC2.PA12, R10.2, R11.2]
+- name: /USB_PWR_5V
+  pins: [C4.1, C5.1, D3.VCC, F1.1, IC3.VI]
+- name: GND
+  pins:
+  - C1.1
+  - C10.2
+  - C11.2
+  - C12.2
+  - C13.1
+  - C14.2
+  - C2.1
+  - C3.1
+  - C4.2
+  - C5.2
+  - C6.2
+  - C7.2
+  - C8.1
+  - C9.1
+  - D1.K
+  - D2.K
+  - D3.GND
+  - IC1.GND@12
+  - IC1.GND@2
+  - IC1.GND@23
+  - IC1.PULLDN@10
+  - IC1.PULLDN@3
+  - IC1.PULLDN@30
+  - IC1.PULLDN@31
+  - IC1.PULLDN@9
+  - IC1.TP
+  - IC2.VSS@23
+  - IC2.VSS@35
+  - IC2.VSS@47
+  - IC2.VSSA
+  - IC3.GND
+  - IC4.GND
+  - J1.GND@A1
+  - J1.GND@A12
+  - J1.GND@B12
+  - J1.SHIELD@S1
+  - R6.2
+  - R8.2
+  - X1.2
+  - X1.4
+- name: Net-(D1-A)
+  pins: [D1.A, R13.1]
+- name: Net-(D2-A)
+  pins: [D2.A, R14.1]
+- name: Net-(F1-Pad2)
+  pins: [F1.2, J1.VBUS@A4, J1.VBUS@B9]
+- name: Net-(IC1-CSN)
+  pins: [IC1.CSN, R7.1]
+- name: Net-(IC1-GPO)
+  pins: [IC1.GPO, R2.1]
+- name: Net-(IC1-SCK)
+  pins: [IC1.SCK, R5.1]
+- name: Net-(IC1-SDI)
+  pins: [IC1.SDI, R3.1]
+- name: Net-(IC1-SDO)
+  pins: [IC1.SDO, R4.1]
+- name: Net-(IC2-PH0)
+  pins: [C11.1, IC2.PH0, X1.1]
+- name: Net-(IC2-PH1)
+  pins: [C12.1, IC2.PH1, X1.3]
+- name: Net-(IC2-VCAP)
+  pins: [C14.1, IC2.VCAP]
+- name: Net-(IC4-QOD)
+  pins: [IC4.QOD, R12.1]
+- name: Net-(J1-CC)
+  pins: [J1.CC, R8.1]
+- name: Net-(J1-D+)
+  pins: [J1.D+, R10.1]
+- name: Net-(J1-D-)
+  pins: [J1.D-, R9.1]
+- name: T_VCC
+  pins:
+  - C1.2
+  - C2.2
+  - C3.2
+  - IC1.PULLUP
+  - IC1.VCC@1
+  - IC1.VCC@11
+  - IC1.VCC@24
+  - IC4.VOUT
+  - R12.2
+- name: VCC
+  pins:
+  - C13.2
+  - C6.1
+  - C7.1
+  - C8.2
+  - C9.2
+  - IC2.VBAT
+  - IC2.VDD@24
+  - IC2.VDD@36
+  - IC2.VDD@48
+  - IC2.VDDA
+  - IC3.VO
+  - IC4.VIN
+  - R1.1
+  - R11.1
+  - SW1.1
+positions:
+- ref: C1
+  x: 133.5
+  y: 51.5
+  rot: 180.0
+- ref: C10
+  x: 137.5
+  y: 71.25
+- ref: C11
+  x: 137.5
+  y: 78.5
+  rot: 180.0
+- ref: C12
+  x: 137.5
+  y: 72.5
+- ref: C13
+  x: 126.25
+  y: 67.5
+  rot: -90.0
+- ref: C14
+  x: 128.5
+  y: 67.5
+- ref: C2
+  x: 134.5
+  y: 58.5
+- ref: C3
+  x: 138.0
+  y: 54.0
+  rot: 90.0
+- ref: C4
+  x: 129.5
+  y: 88.5
+  rot: 180.0
+- ref: C5
+  x: 131.75
+  y: 88.5
+  rot: -90.0
+- ref: C6
+  x: 131.75
+  y: 86.25
+  rot: -90.0
+- ref: C7
+  x: 129.5
+  y: 86.25
+  rot: 180.0
+- ref: C8
+  x: 137.5
+  y: 68.0
+  rot: 180.0
+- ref: C9
+  x: 135.0
+  y: 79.25
+  rot: 180.0
+- ref: D1
+  x: 122.8
+  y: 76.8
+- ref: D2
+  x: 122.8
+  y: 73.5
+- ref: D3
+  x: 126.0
+  y: 87.25
+- ref: F1
+  x: 132.96
+  y: 91.21
+- ref: IC1
+  x: 134.5
+  y: 55.0
+- ref: IC2
+  x: 130.0
+  y: 74.5
+  rot: 180.0
+- ref: IC3
+  x: 134.0
+  y: 87.25
+  rot: -90.0
+- ref: IC4
+  x: 123.0
+  y: 68.5
+  rot: 90.0
+- ref: J1
+  x: 130.0
+  y: 96.0
+- ref: R1
+  x: 137.5
+  y: 69.25
+- ref: R10
+  x: 126.5
+  y: 91.25
+  rot: 90.0
+- ref: R11
+  x: 127.75
+  y: 91.25
+  rot: -90.0
+- ref: R12
+  x: 125.25
+  y: 67.5
+  rot: 90.0
+- ref: R13
+  x: 122.9
+  y: 75.2
+- ref: R14
+  x: 122.9
+  y: 71.9
+- ref: R2
+  x: 130.75
+  y: 67.45
+  rot: -90.0
+- ref: R3
+  x: 131.75
+  y: 67.45
+  rot: -90.0
+- ref: R4
+  x: 132.75
+  y: 67.45
+  rot: -90.0
+- ref: R5
+  x: 133.75
+  y: 67.45
+  rot: -90.0
+- ref: R6
+  x: 123.0
+  y: 79.0
+  rot: 180.0
+- ref: R7
+  x: 134.75
+  y: 67.45
+  rot: -90.0
+- ref: R8
+  x: 129.0
+  y: 91.25
+  rot: 90.0
+- ref: R9
+  x: 125.25
+  y: 91.25
+  rot: 90.0
+- ref: SW1
+  x: 130.0
+  y: 82.25
+  rot: 180.0
+- ref: X1
+  x: 137.5
+  y: 75.5
+  rot: 90.0
+copper_pours:
+- net: GND
+  layers: [B.Cu, F.Cu]

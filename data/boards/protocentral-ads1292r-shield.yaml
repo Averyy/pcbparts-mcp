@@ -50,7 +50,7 @@ components:
 - ref: C2
   value: 1uF
   footprint: '0402'
-  dielectric: C0G
+  dielectric: NP0
 - ref: C20
   value: 1uF
   footprint: '0402'
@@ -70,7 +70,7 @@ components:
 - ref: C3
   value: 1uF
   footprint: '0402'
-  dielectric: C0G
+  dielectric: NP0
 - ref: C4
   value: 100nF
   footprint: '0402'
@@ -151,9 +151,6 @@ components:
   value: solder jumper
   footprint: SJ-2
   pin_count: 3
-- ref: U$1
-  value: CERT
-  footprint: CERT-SMALL-SILK
 - ref: U$3
   value: ADS1292R
   footprint: SQFP-S-5X5-32
@@ -444,10 +441,6 @@ positions:
 - ref: SJ1
   x: 44.93
   y: 39.71
-  rot: 90.0
-- ref: U$1
-  x: 40.7
-  y: 41.4
   rot: 90.0
 - ref: U$3
   x: 26.66

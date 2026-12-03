@@ -2,9 +2,10 @@ name: moteus c1
 slug: moteus-c1
 source: mjbots/moteus
 format: kicad7
-description: STM32G474 FOC robot servo controller, DRV8323S gate driver
-tags: [can-bus, inverter, motor-control, pwm-servo, robotics]
-key_ics: [STM32G474, DRV8323S]
+description: 'Brushless FOC robot servo controller (STM32G474CEU6): three-phase gate driver (DRV8323S) with six TPN19008QM
+  MOSFETs and 2 mOhm low-side shunts'
+tags: [can-bus, inverter, motor-control, power-supply, robotics]
+key_ics: [STM32G474CEU6, DRV8323S, AS5047P, TCAN1057AEV-Q1, MAX15062, TLV70233]
 outline:
   width_mm: 38.0
   height_mm: 38.0
@@ -77,6 +78,12 @@ components:
   footprint: '0603'
   mpn: MF-CAP-0603-1uF
   decouples: U4
+- ref: C19
+  value: 100nF
+  footprint: '1206'
+  mpn: 12061C104KAT2A
+  manufacturer: KYOCERA AVX
+  voltage: 100V
 - ref: C2
   value: 22uF
   footprint: '1206'
@@ -84,6 +91,12 @@ components:
   manufacturer: MURATA
   decouples: U2
 - ref: C20
+  value: 100nF
+  footprint: '1206'
+  mpn: 12061C104KAT2A
+  manufacturer: KYOCERA AVX
+  voltage: 100V
+- ref: C21
   value: 100nF
   footprint: '1206'
   mpn: 12061C104KAT2A
@@ -263,6 +276,11 @@ components:
   footprint: SMB
   mpn: SMBJ48D-M3/I
   manufacturer: VISHAY
+- ref: D10
+  value: BAT41KFILM
+  footprint: SOD-523_STM
+  mpn: BAT41KFILM
+  manufacturer: ST
 - ref: D11
   value: BAT41KFILM
   footprint: SOD-523_STM
@@ -281,6 +299,11 @@ components:
   value: LED
   footprint: '0603'
   mpn: MF-LED-0603-GREEN
+- ref: D4
+  value: BAT41KFILM
+  footprint: SOD-523_STM
+  mpn: BAT41KFILM
+  manufacturer: ST
 - ref: D7
   value: BAT41KFILM
   footprint: SOD-523_STM
@@ -296,6 +319,39 @@ components:
   footprint: IND_4018-WE-LQS_WRE
   mpn: '74404042470'
   manufacturer: Wurth Electronics
+- ref: NT1
+  value: net tie
+  footprint: NetTie-2_SMD_Pad0.254mm
+- ref: NT2
+  value: net tie
+  footprint: NetTie-2_SMD_Pad0.2
+- ref: NT3
+  value: net tie
+  footprint: NetTie-2_SMD_Pad0.2
+- ref: NT4
+  value: net tie
+  footprint: NetTie-2_SMD_Pad0.2
+- ref: NT5
+  value: net tie
+  footprint: NetTie-2_SMD_Pad0.2
+- ref: NT6
+  value: net tie
+  footprint: NetTie-2_SMD_Pad0.2
+- ref: NT7
+  value: net tie
+  footprint: NetTie-2_SMD_Pad0.2
+- ref: Q1
+  value: TPN19008QM_LQ
+  footprint: TSON Advance_TOS
+  mpn: TPN19008QM,LQ
+  manufacturer: TOSHIBA
+  pin_count: 8
+- ref: Q2
+  value: TPN19008QM_LQ
+  footprint: TSON Advance_TOS
+  mpn: TPN19008QM,LQ
+  manufacturer: TOSHIBA
+  pin_count: 8
 - ref: Q3
   value: TPN19008QM_LQ
   footprint: TSON Advance_TOS
@@ -308,10 +364,27 @@ components:
   mpn: TPN19008QM,LQ
   manufacturer: TOSHIBA
   pin_count: 8
+- ref: Q5
+  value: TPN19008QM_LQ
+  footprint: TSON Advance_TOS
+  mpn: TPN19008QM,LQ
+  manufacturer: TOSHIBA
+  pin_count: 8
+- ref: Q6
+  value: TPN19008QM_LQ
+  footprint: TSON Advance_TOS
+  mpn: TPN19008QM,LQ
+  manufacturer: TOSHIBA
+  pin_count: 8
 - ref: R1
   value: 0ohm
   footprint: '0402'
   mpn: MF-RES-0402-0
+- ref: R12
+  value: 2mohm
+  footprint: 0805
+  mpn: CSSH0805FT2L00
+  manufacturer: STACKPOLE
 - ref: R13
   value: 22ohm
   footprint: '0402'
@@ -422,6 +495,11 @@ components:
   value: 100ohm
   footprint: '0402'
   mpn: MF-RES-0402-100
+- ref: R6
+  value: 2mohm
+  footprint: 0805
+  mpn: CSSH0805FT2L00
+  manufacturer: STACKPOLE
 - ref: R9
   value: 2mohm
   footprint: 0805
@@ -550,10 +628,18 @@ nets:
   pins: [U3.PC13, U4.IDRIVE_SDI]
 - name: /Gate Driver/DRV8323_SCLK
   pins: [U3.PC10, U4.VDS_SCLK]
+- name: /Gate Driver/GHA
+  pins: [Q1.GATE, U4.GHA]
 - name: /Gate Driver/GHB
   pins: [Q3.GATE, U4.GHB]
+- name: /Gate Driver/GHC
+  pins: [Q5.GATE, U4.GHC]
+- name: /Gate Driver/GLA
+  pins: [D4.1, Q2.GATE, U4.GLA]
 - name: /Gate Driver/GLB
   pins: [D7.1, Q4.GATE, U4.GLB]
+- name: /Gate Driver/GLC
+  pins: [D10.1, Q6.GATE, U4.GLC]
 - name: /Gate Driver/MOTOR1
   pins: [U3.PA0, U4.INHA]
 - name: /Gate Driver/MOTOR2
@@ -564,6 +650,22 @@ nets:
   pins: [U3.PC14-OSC32_IN, U4.ENABLE]
 - name: /Gate Driver/MOTOR_HIZ
   pins: [U3.PC15-OSC32_OUT, U4.INLA, U4.INLB, U4.INLC]
+- name: /H Bridge A/OUTX
+  pins:
+  - Q1.SOURCE@1
+  - Q1.SOURCE@2
+  - Q1.SOURCE@3
+  - Q2.DRAIN@5
+  - Q2.DRAIN@6
+  - Q2.DRAIN@7
+  - Q2.DRAIN@8
+  - U4.SHA
+- name: /H Bridge A/SPX_Q
+  pins: [C19.2, NT2.2, Q2.SOURCE@1, Q2.SOURCE@2, Q2.SOURCE@3, R6.1]
+- name: /H Bridge A/SXX_N
+  pins: [NT3.1, U4.SNA]
+- name: /H Bridge A/SXX_P
+  pins: [NT2.1, U4.SPA]
 - name: /H Bridge B/OUTX
   pins:
   - Q3.SOURCE@1
@@ -575,7 +677,27 @@ nets:
   - Q4.DRAIN@8
   - U4.SHB
 - name: /H Bridge B/SPX_Q
-  pins: [C20.2, Q4.SOURCE@1, Q4.SOURCE@2, Q4.SOURCE@3, R9.1]
+  pins: [C20.2, NT4.2, Q4.SOURCE@1, Q4.SOURCE@2, Q4.SOURCE@3, R9.1]
+- name: /H Bridge B/SXX_N
+  pins: [NT5.1, U4.SNB]
+- name: /H Bridge B/SXX_P
+  pins: [NT4.1, U4.SPB]
+- name: /H Bridge C/OUTX
+  pins:
+  - Q5.SOURCE@1
+  - Q5.SOURCE@2
+  - Q5.SOURCE@3
+  - Q6.DRAIN@5
+  - Q6.DRAIN@6
+  - Q6.DRAIN@7
+  - Q6.DRAIN@8
+  - U4.SHC
+- name: /H Bridge C/SPX_Q
+  pins: [C21.2, NT6.2, Q6.SOURCE@1, Q6.SOURCE@2, Q6.SOURCE@3, R12.1]
+- name: /H Bridge C/SXX_N
+  pins: [NT7.1, U4.SNC]
+- name: /H Bridge C/SXX_P
+  pins: [NT6.1, U4.SPC]
 - name: /LED Sense/DAC
   pins: [R33.1, U3.PA4]
 - name: /LED Sense/LED1
@@ -652,6 +774,7 @@ nets:
   - C8.2
   - C9.2
   - CAN1.3
+  - NT1.2
   - R1.2
   - R18.2
   - R19.2
@@ -685,8 +808,16 @@ nets:
   - C49.2
   - C5.2
   - D1.A2
+  - D10.2
+  - D4.2
   - D7.2
   - J1.N
+  - NT1.1
+  - NT3.2
+  - NT5.2
+  - NT7.2
+  - R12.2
+  - R6.2
   - R9.2
   - U4.PAD
   - U4.PGND
@@ -721,7 +852,9 @@ nets:
   - C1.1
   - C14.1
   - C15.2
+  - C19.1
   - C20.1
+  - C21.1
   - C38.1
   - C39.1
   - C40.1
@@ -736,10 +869,18 @@ nets:
   - C49.1
   - D1.A1
   - J1.P
+  - Q1.DRAIN@5
+  - Q1.DRAIN@6
+  - Q1.DRAIN@7
+  - Q1.DRAIN@8
   - Q3.DRAIN@5
   - Q3.DRAIN@6
   - Q3.DRAIN@7
   - Q3.DRAIN@8
+  - Q5.DRAIN@5
+  - Q5.DRAIN@6
+  - Q5.DRAIN@7
+  - Q5.DRAIN@8
   - R17.1
   - U1.EN/UVLO
   - U1.VIN
@@ -792,6 +933,10 @@ positions:
   y: 104.4
   rot: 135.0
   side: back
+- ref: C19
+  x: 159.77
+  y: 91.93
+  rot: 180.0
 - ref: C2
   x: 138.6
   y: 102.7
@@ -800,6 +945,10 @@ positions:
 - ref: C20
   x: 149.6
   y: 91.95
+- ref: C21
+  x: 141.05
+  y: 92.2
+  rot: 180.0
 - ref: C23
   x: 145.35
   y: 102.35
@@ -943,6 +1092,10 @@ positions:
   y: 100.25
   rot: -90.0
   side: back
+- ref: D10
+  x: 144.85
+  y: 97.4
+  rot: 135.0
 - ref: D11
   x: 167.78
   y: 106.0
@@ -960,6 +1113,10 @@ positions:
 - ref: D14
   x: 136.8
   y: 111.9
+- ref: D4
+  x: 157.8
+  y: 94.6
+  rot: 45.0
 - ref: D7
   x: 148.5
   y: 94.55
@@ -973,6 +1130,42 @@ positions:
   y: 102.4
   rot: 90.0
   side: back
+- ref: NT1
+  x: 134.83
+  y: 98.1
+  side: back
+- ref: NT2
+  x: 156.18
+  y: 91.92
+  rot: 90.0
+- ref: NT3
+  x: 156.18
+  y: 93.06
+  rot: -90.0
+- ref: NT4
+  x: 153.25
+  y: 91.93
+  rot: 90.0
+- ref: NT5
+  x: 153.2
+  y: 93.04
+  rot: -90.0
+- ref: NT6
+  x: 137.53
+  y: 91.96
+  rot: 90.0
+- ref: NT7
+  x: 137.53
+  y: 93.04
+  rot: -90.0
+- ref: Q1
+  x: 162.0
+  y: 88.5
+  rot: -90.0
+- ref: Q2
+  x: 157.8
+  y: 88.5
+  rot: 90.0
 - ref: Q3
   x: 148.47
   y: 88.5
@@ -981,11 +1174,23 @@ positions:
   x: 152.3
   y: 88.5
   rot: 90.0
+- ref: Q5
+  x: 142.88
+  y: 88.53
+  rot: -90.0
+- ref: Q6
+  x: 138.77
+  y: 88.5
+  rot: 90.0
 - ref: R1
   x: 137.4
   y: 98.7
   rot: 90.0
   side: back
+- ref: R12
+  x: 137.55
+  y: 92.5
+  rot: -90.0
 - ref: R13
   x: 146.8
   y: 103.7
@@ -1088,6 +1293,10 @@ positions:
   y: 100.81
   rot: -90.0
   side: back
+- ref: R6
+  x: 156.18
+  y: 92.49
+  rot: -90.0
 - ref: R9
   x: 153.25
   y: 92.49

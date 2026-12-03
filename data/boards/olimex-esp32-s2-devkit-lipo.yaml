@@ -24,8 +24,6 @@ components:
 - ref: BUT1
   value: IT-1185AU2-160G-G-TR
   footprint: IT1185AU2_V2
-  pin_count: 3
-  nc_pins: {cream: cream}
 - ref: C1
   value: 10uF
   footprint: '0603'
@@ -134,9 +132,6 @@ components:
   value: WPM2015-3/TR
   footprint: SOT23
   pin_count: 3
-- ref: GND1
-  value: TESTPAD
-  footprint: TESTPAD_40-ROUND
 - ref: LED_ENABLE1
   value: Soldered
   footprint: SJ-1
@@ -218,8 +213,6 @@ components:
 - ref: RST1
   value: IT-1185AU2-160G-G-TR
   footprint: IT1185AU2_V2
-  pin_count: 3
-  nc_pins: {cream: cream}
 - ref: U1
   value: BL4054B
   footprint: SOT-23-5
@@ -231,8 +224,9 @@ components:
   pin_count: 20
   nc_pins: {'1': '1', '2': '2', '11': '11', '12': '12', '13': '13', '14': '14', '17': '17', '18': '18', '20': '20'}
 - ref: U4
-  value: ESP32-S2-WROVER_and_WROOM(PCB,-I(IPEX))-Universal
+  value: ESP32-S2-WROOM
   footprint: ESP32-S2-WROVER_MODULE
+  description: ESP32-S2-WROOM module, 4 MB flash (ESP32-S2-WROVER with 2 MB PSRAM on the WROVER variant)
   pin_count: 43
 - ref: USB1
   value: MISB-SWMM-5B-LF
@@ -371,7 +365,6 @@ nets:
   - C6.2
   - EXT1.21
   - EXT2.1
-  - GND1.1
   - Q1.3
   - R1.2
   - R13.2
@@ -519,9 +512,6 @@ positions:
 - ref: FET1
   x: 150.94
   y: 108.08
-- ref: GND1
-  x: 132.59
-  y: 87.63
 - ref: LED_ENABLE1
   x: 150.88
   y: 96.52

@@ -40,10 +40,10 @@ components:
   value: 10pF
   footprint: '0402'
 - ref: C106
-  value: 2,2u
+  value: 2.2uF
   footprint: '0603'
 - ref: C107
-  value: 2,2u
+  value: 2.2uF
   footprint: '0603'
 - ref: C108
   value: 100nF
@@ -576,30 +576,6 @@ components:
 - ref: J11
   value: UFL coaxial
   footprint: UFL-MOLEX-73412-0114
-- ref: J12
-  value: 1x1 1.00mm header
-  footprint: Fiducial_1mm_Dia_2.54mm_Outer_CopperTop
-- ref: J13
-  value: 1x1 1.00mm header
-  footprint: Fiducial_1mm_Dia_2.54mm_Outer_CopperTop
-- ref: J14
-  value: 1x1 1.00mm header
-  footprint: Fiducial_1mm_Dia_2.54mm_Outer_CopperTop
-- ref: J15
-  value: 1x1 1.00mm header
-  footprint: Fiducial_1mm_Dia_2.54mm_Outer_CopperTop
-- ref: J16
-  value: 1x1 3.20mm header
-  footprint: MountingHole_3.2mm_M3_ISO14580_Pad
-- ref: J17
-  value: 1x1 3.20mm header
-  footprint: MountingHole_3.2mm_M3_ISO14580_Pad
-- ref: J18
-  value: 1x1 3.20mm header
-  footprint: MountingHole_3.2mm_M3_ISO14580_Pad
-- ref: J19
-  value: 1x1 3.20mm header
-  footprint: MountingHole_3.2mm_M3_ISO14580_Pad
 - ref: J2
   value: 105017-0001
   footprint: USB-micro
@@ -1061,16 +1037,16 @@ components:
   value: 1kohm
   footprint: '0402'
 - ref: R65
-  value: R22
+  value: 220mohm
   footprint: '1206'
 - ref: R66
-  value: R22
+  value: 220mohm
   footprint: '1206'
 - ref: R67
-  value: R22
+  value: 220mohm
   footprint: '1206'
 - ref: R68
-  value: R22
+  value: 220mohm
   footprint: '1206'
 - ref: R69
   value: 100ohm
@@ -1088,16 +1064,16 @@ components:
   value: 10k*
   footprint: '0402'
 - ref: R73
-  value: R22
+  value: 220mohm
   footprint: '1206'
 - ref: R74
-  value: R22
+  value: 220mohm
   footprint: '1206'
 - ref: R75
-  value: R22
+  value: 220mohm
   footprint: '1206'
 - ref: R76
-  value: R22
+  value: 220mohm
   footprint: '1206'
 - ref: R77
   value: 4.7kohm
@@ -1258,7 +1234,7 @@ components:
   footprint: Oscillator_SMD_EuroQuartz_XO53-4Pin_5.0x3.2
   pin_count: 4
 - ref: Y2
-  value: Crystal
+  value: crystal
   footprint: Crystal-3.2x2.5mm
   pin_count: 4
 - ref: Y4
@@ -1747,10 +1723,6 @@ nets:
   - D9.1
   - J1.3
   - J10.7
-  - J16.1
-  - J17.1
-  - J18.1
-  - J19.1
   - J2.5
   - J20.4
   - J21.2
@@ -2825,30 +2797,6 @@ positions:
   x: 153.92
   y: 120.78
   rot: 90.0
-- ref: J12
-  x: 98.7
-  y: 66.28
-- ref: J13
-  x: 107.7
-  y: 126.0
-- ref: J14
-  x: 185.0
-  y: 62.0
-- ref: J15
-  x: 192.0
-  y: 127.28
-- ref: J16
-  x: 179.78
-  y: 81.28
-- ref: J17
-  x: 100.7
-  y: 71.28
-- ref: J18
-  x: 112.7
-  y: 124.28
-- ref: J19
-  x: 195.7
-  y: 124.28
 - ref: J2
   x: 132.43
   y: 129.31

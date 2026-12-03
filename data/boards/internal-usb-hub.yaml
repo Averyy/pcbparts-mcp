@@ -2,18 +2,26 @@ name: Internal USB Hub
 slug: internal-usb-hub
 source: wozniak-works/Internal-USB-Hub
 format: kicad9
-description: 7-port USB 3.2 Gen1 hub (USB7206C), TPS25983 smart power switch
-tags: [usb]
-key_ics: [USB7206C, TPS25983]
+description: 'Internally mounted USB 3.2 Gen1 hub (USB7206C) powered from an 8-pin ATX connector: eFuse (TPS25983)'
+tags: [esd-protection, power-supply, usb, usb-pd]
+key_ics:
+- USB7206C
+- TPS25983
+- MP8795
+- GL3224
+- HD3SS3220IRNHR
+- TPS25762CQRQLRQ1
+- TUSB1142IRNQR
+- UCS2113
 outline:
-  width_mm: 108.94
-  height_mm: 104.29
+  width_mm: 109.35
+  height_mm: 102.0
 design_rules:
   layers: 6
   min_trace: 0.152mm
   min_clearance: 0.102mm
-  min_drill: 0.3mm
-  min_via: 0.5mm
+  min_drill: 0.15mm
+  min_via: 0.25mm
 components:
 - ref: C1
   value: 100nF
@@ -21,8 +29,9 @@ components:
   lcsc: C181043
 - ref: C10
   value: 4.7uF
-  footprint: 0805
-  lcsc: C6119944
+  footprint: '0402'
+  lcsc: C318563
+  voltage: 10V
 - ref: C100
   value: 1uF
   footprint: '0603'
@@ -34,8 +43,9 @@ components:
   lcsc: C5199872
 - ref: C102
   value: 4.7uF
-  footprint: 0805
-  lcsc: C6119944
+  footprint: '0402'
+  lcsc: C318563
+  voltage: 10V
   decouples: U23
 - ref: C103
   value: 100nF
@@ -54,22 +64,18 @@ components:
   value: 47uF
   footprint: Radial
   lcsc: C721300
-  description: Unpolarized capacitor, small symbol
 - ref: C107
   value: 47uF
   footprint: Radial
   lcsc: C721300
-  description: Unpolarized capacitor, small symbol
 - ref: C108
   value: 47uF
   footprint: Radial
   lcsc: C721300
-  description: Unpolarized capacitor, small symbol
 - ref: C109
   value: 47uF
   footprint: Radial
   lcsc: C721300
-  description: Unpolarized capacitor, small symbol
 - ref: C11
   value: 100nF
   footprint: '0201'
@@ -79,12 +85,10 @@ components:
   value: 47uF
   footprint: Radial
   lcsc: C721300
-  description: Unpolarized capacitor, small symbol
 - ref: C111
   value: 47uF
   footprint: Radial
   lcsc: C721300
-  description: Unpolarized capacitor, small symbol
 - ref: C112
   value: 100nF
   footprint: '0201'
@@ -95,7 +99,8 @@ components:
   lcsc: C77023
 - ref: C114
   value: 22uF
-  footprint: '1812'
+  footprint: '1206'
+  voltage: 40V
 - ref: C115
   value: 100nF
   footprint: '0201'
@@ -106,7 +111,8 @@ components:
   lcsc: C181043
 - ref: C117
   value: 22uF
-  footprint: '1812'
+  footprint: '1206'
+  voltage: 40V
 - ref: C118
   value: 100nF
   footprint: '0201'
@@ -128,6 +134,7 @@ components:
   value: 100uF
   footprint: 0805
   lcsc: C141660
+  voltage: 6.3V
 - ref: C122
   value: 100nF
   footprint: '0201'
@@ -136,39 +143,30 @@ components:
   value: 100nF
   footprint: '0201'
   lcsc: C181043
-  description: Unpolarized capacitor, small symbol
-  pin_count: 2
-  nc_pins: {'2': '2'}
 - ref: C124
   value: 100nF
   footprint: '0201'
   lcsc: C181043
-  description: Unpolarized capacitor, small symbol
 - ref: C125
   value: 100nF
   footprint: '0201'
   lcsc: C181043
-  description: Unpolarized capacitor, small symbol
 - ref: C126
   value: 100nF
   footprint: '0201'
   lcsc: C181043
-  description: Unpolarized capacitor, small symbol
 - ref: C127
   value: 100nF
   footprint: '0201'
   lcsc: C181043
-  description: Unpolarized capacitor, small symbol
 - ref: C128
   value: 100nF
   footprint: '0201'
   lcsc: C181043
-  description: Unpolarized capacitor, small symbol
 - ref: C129
   value: 100nF
   footprint: '0201'
   lcsc: C181043
-  description: Unpolarized capacitor, small symbol
 - ref: C13
   value: 100nF
   footprint: '0201'
@@ -178,7 +176,27 @@ components:
   value: 100nF
   footprint: '0201'
   lcsc: C181043
-  description: Unpolarized capacitor, small symbol
+- ref: C131
+  value: 22uF
+  footprint: '1206'
+  lcsc: C309062
+  voltage: 40V
+- ref: C132
+  value: 100nF
+  footprint: '0201'
+  lcsc: C181043
+- ref: C133
+  value: 100nF
+  footprint: '0201'
+  lcsc: C181043
+- ref: C134
+  value: 1uF
+  footprint: '0603'
+  lcsc: C5199872
+- ref: C135
+  value: 1uF
+  footprint: '0603'
+  lcsc: C5199872
 - ref: C14
   value: 100nF
   footprint: '0201'
@@ -206,8 +224,9 @@ components:
   decouples: U1
 - ref: C19
   value: 4.7uF
-  footprint: 0805
-  lcsc: C6119944
+  footprint: '0402'
+  lcsc: C318563
+  voltage: 10V
   decouples: U1
 - ref: C2
   value: 100nF
@@ -229,6 +248,7 @@ components:
   value: 100uF
   footprint: 0805
   lcsc: C141660
+  voltage: 6.3V
 - ref: C24
   value: 100nF
   footprint: '0201'
@@ -237,27 +257,22 @@ components:
   value: 100nF
   footprint: '0201'
   lcsc: C181043
-  description: Unpolarized capacitor, small symbol
 - ref: C26
   value: 100nF
   footprint: '0201'
   lcsc: C181043
-  description: Unpolarized capacitor, small symbol
 - ref: C27
   value: 100nF
   footprint: '0201'
   lcsc: C181043
-  description: Unpolarized capacitor, small symbol
 - ref: C28
   value: 100nF
   footprint: '0201'
   lcsc: C181043
-  description: Unpolarized capacitor, small symbol
 - ref: C29
   value: 150uF
   footprint: Radial
   lcsc: C338186
-  description: Unpolarized capacitor, small symbol
 - ref: C3
   value: 100nF
   footprint: '0201'
@@ -266,18 +281,16 @@ components:
   value: 100nF
   footprint: '0201'
   lcsc: C181043
-  description: Unpolarized capacitor, small symbol
 - ref: C31
   value: 120uF
   footprint: Radial
   lcsc: C442816
-  description: Unpolarized capacitor, small symbol
   decouples: U4
 - ref: C32
   value: 4.7uF
   footprint: '0402'
-  lcsc: C6119944
-  voltage: 6.3V
+  lcsc: C318563
+  voltage: 10V
 - ref: C33
   value: 100nF
   footprint: '0201'
@@ -285,8 +298,8 @@ components:
 - ref: C34
   value: 4.7uF
   footprint: '0402'
-  lcsc: C6119944
-  voltage: 6.3V
+  lcsc: C318563
+  voltage: 10V
 - ref: C35
   value: 100nF
   footprint: '0201'
@@ -294,7 +307,7 @@ components:
 - ref: C36
   value: 4.7uF
   footprint: '0402'
-  lcsc: C6119944
+  lcsc: C318563
   voltage: 10V
 - ref: C37
   value: 100nF
@@ -302,7 +315,7 @@ components:
   lcsc: C181043
 - ref: C38
   value: 22uF
-  footprint: '1812'
+  footprint: '1206'
   voltage: 40V
   decouples: U9
 - ref: C39
@@ -322,25 +335,30 @@ components:
 - ref: C41
   value: 220nF
   footprint: '0402'
+  voltage: 50V
 - ref: C42
   value: 100nF
   footprint: '0402'
   lcsc: C5182432
+  voltage: 50V
 - ref: C43
   value: 220nF
   footprint: '0402'
+  voltage: 50V
 - ref: C44
   value: 100nF
   footprint: '0402'
   lcsc: C5182432
+  voltage: 50V
 - ref: C45
   value: 100nF
   footprint: '0402'
   lcsc: C5182432
-  voltage: 40V
+  voltage: 50V
 - ref: C46
   value: 220nF
   footprint: '0402'
+  voltage: 50V
 - ref: C47
   value: 470nF
   footprint: '0603'
@@ -350,10 +368,12 @@ components:
   value: 100nF
   footprint: '0402'
   lcsc: C5182432
+  voltage: 50V
 - ref: C49
   value: 100nF
   footprint: '0402'
   lcsc: C5182432
+  voltage: 50V
 - ref: C5
   value: 100nF
   footprint: '0201'
@@ -362,20 +382,24 @@ components:
   value: 33uF
   footprint: '2220'
   mouser: 710-865080645010
+  voltage: 50V
 - ref: C51
   value: 100uF
-  footprint: Radial
-  lcsc: C109392
+  footprint: Electrolytic-6.3x7.7
+  lcsc: C311622
+  voltage: 50V
   decouples: U8
 - ref: C52
   value: 100nF
   footprint: '0402'
   lcsc: C5182432
+  voltage: 50V
   decouples: U8
 - ref: C53
   value: 100nF
   footprint: '0402'
   lcsc: C5182432
+  voltage: 50V
   decouples: U8
 - ref: C54
   value: 330pF
@@ -394,17 +418,14 @@ components:
   value: 220nF
   footprint: '0201'
   lcsc: C701263
-  description: Unpolarized capacitor, small symbol
 - ref: C58
   value: 220nF
   footprint: '0201'
   lcsc: C701263
-  description: Unpolarized capacitor, small symbol
 - ref: C59
   value: 220nF
   footprint: '0201'
   lcsc: C701263
-  description: Unpolarized capacitor, small symbol
 - ref: C6
   value: 100nF
   footprint: '0201'
@@ -413,7 +434,6 @@ components:
   value: 220nF
   footprint: '0201'
   lcsc: C701263
-  description: Unpolarized capacitor, small symbol
 - ref: C61
   value: 220nF
   footprint: '0201'
@@ -434,7 +454,7 @@ components:
   value: 10uF
   footprint: 0805
   lcsc: C3039694
-  decouples: U10
+  decouples: U14
 - ref: C66
   value: 100nF
   footprint: '0201'
@@ -479,12 +499,10 @@ components:
   value: 330nF
   footprint: '0201'
   lcsc: C2980695
-  description: Unpolarized capacitor, small symbol
 - ref: C75
   value: 330nF
   footprint: '0201'
   lcsc: C2980695
-  description: Unpolarized capacitor, small symbol
 - ref: C76
   value: 100nF
   footprint: '0201'
@@ -657,31 +675,24 @@ components:
 - ref: FB1
   value: '7427934'
   footprint: '7427934'
-  lcsc: C5429469
   mouser: 710-7427934
   mpn: '7427934'
 - ref: FB2
   value: '7427934'
   footprint: '7427934'
-  lcsc: C5429469
   mouser: 710-7427934
   mpn: '7427934'
 - ref: FB3
   value: '7427934'
   footprint: '7427934'
-  lcsc: C5429469
   mouser: 710-7427934
   mpn: '7427934'
-- ref: J1
-  value: USB_SPI_
-  footprint: 1X3_P1.00mm
-  pin_count: 3
 - ref: J10
   value: USB3_A
   footprint: GSB4116344HR
-  lcsc: C5119948
+  lcsc: C5429469
   description: USB 3.0 A connector
-  pin_count: 9
+  pin_count: 11
 - ref: J11
   value: 8-pin ATX connector
   footprint: 45586-000Y
@@ -693,56 +704,37 @@ components:
   pin_count: 8
 - ref: J12
   value: USB-C
-  footprint: USB-C
+  footprint: DX07S024XJ1R1100
+  lcsc: C134113
   description: USB Full-Featured Type-C Receptacle connector
-  pin_count: 25
+  pin_count: 28
   nc_pins: {SBU1: A8, SBU2: B8}
-- ref: J13
-  value: 1x3 1.00mm header
-  footprint: 1X3_P1.00mm
-  pin_count: 3
 - ref: J2
   value: USB-C
   footprint: USB420003A
   mouser: 640-USB4200-03-A
   description: USB Full-Featured Type-C Receptacle connector
-  pin_count: 24
+  pin_count: 28
   nc_pins: {SBU1: A8, SBU2: B8}
-- ref: J3
-  value: 1x4 1.00mm header
-  footprint: 1X4_P1.00mm
-  pin_count: 4
 - ref: J4
   value: USB-C
   footprint: USB420003A
   mouser: 640-USB4200-03-A
   description: USB Full-Featured Type-C Receptacle connector
-  pin_count: 24
+  pin_count: 28
   nc_pins: {SBU1: A8, SBU2: B8}
-- ref: J5
-  value: 1x3 1.00mm header
-  footprint: 1X3_P1.00mm
-  pin_count: 3
-- ref: J6
-  value: 1x3 1.00mm header
-  footprint: 1X3_P1.00mm
-  pin_count: 3
-- ref: J7
-  value: 1x3 1.00mm header
-  footprint: 1X3_P1.00mm
-  pin_count: 3
 - ref: J8
   value: SD_Card_Receptacle
   footprint: SD2A
   mouser: 179-SD-2-A
   description: SD card receptacle
-  pin_count: 9
+  pin_count: 11
 - ref: J9
   value: USB3_A
   footprint: GSB4116344HR
-  lcsc: C5119948
+  lcsc: C5429469
   description: USB 3.0 A connector
-  pin_count: 9
+  pin_count: 13
 - ref: JP1
   value: Connect to I2C mode
   footprint: SJ-2
@@ -779,6 +771,31 @@ components:
   footprint: '0402'
   lcsc: C25764
   pulldown: /USB7206C/CFG_STRAP3
+- ref: R100
+  value: 10kohm
+  footprint: '0402'
+  lcsc: C2906974
+- ref: R101
+  value: 10kohm
+  footprint: '0402'
+  lcsc: C2906974
+- ref: R102
+  value: 0ohm
+  footprint: '0603'
+  lcsc: C2906974
+- ref: R103
+  value: 200kohm
+  footprint: '0402'
+  lcsc: C25764
+  pulldown: /USB7206C/CFG_NON_REM
+- ref: R104
+  value: 10ohm
+  footprint: '0603'
+  lcsc: C25764
+- ref: R105
+  value: 1kohm
+  footprint: '0402'
+  pulldown: /USB-C2/EQCFG
 - ref: R11
   value: 900kohm
   footprint: '1206'
@@ -806,7 +823,6 @@ components:
   value: 10kohm
   footprint: '0402'
   lcsc: C25744
-  description: Resistor, small symbol
 - ref: R17
   value: 5kohm
   footprint: '0402'
@@ -865,15 +881,16 @@ components:
   value: 10ohm
   footprint: '0603'
   lcsc: C510088
+  power: 0.25W
 - ref: R28
   value: 6.65ohm
   footprint: '0402'
-  lcsc: C332644
-  mouser: 71-CRCW04026R65FKEDH
+  lcsc: C407669
 - ref: R29
   value: 10ohm
   footprint: '0603'
   lcsc: C510088
+  power: 0.25W
 - ref: R3
   value: 10kohm
   footprint: '0402'
@@ -888,10 +905,12 @@ components:
   value: 10ohm
   footprint: '0603'
   lcsc: C510088
+  power: 0.25W
 - ref: R32
   value: 10mohm
   footprint: '2010'
   lcsc: C844898
+  tolerance: 1%
 - ref: R33
   value: 20kohm
   footprint: '0402'
@@ -932,13 +951,11 @@ components:
 - ref: R41
   value: 1ohm
   footprint: '0201'
-  lcsc: C469665
-  description: Resistor, small symbol
+  lcsc: C166074
 - ref: R42
   value: 1ohm
   footprint: '0201'
-  lcsc: C469665
-  description: Resistor, small symbol
+  lcsc: C166074
 - ref: R43
   value: 1kohm
   footprint: '0402'
@@ -947,26 +964,19 @@ components:
 - ref: R44
   value: 1ohm
   footprint: '0201'
-  lcsc: C469665
-  description: Resistor, small symbol
-- ref: R46
-  value: R
-  footprint: '0402'
+  lcsc: C166074
 - ref: R47
   value: 1ohm
   footprint: '0201'
-  lcsc: C469665
-  description: Resistor, small symbol
+  lcsc: C166074
 - ref: R48
   value: 1ohm
   footprint: '0201'
-  lcsc: C469665
-  description: Resistor, small symbol
+  lcsc: C166074
 - ref: R49
   value: 1ohm
   footprint: '0201'
-  lcsc: C469665
-  description: Resistor, small symbol
+  lcsc: C166074
 - ref: R5
   value: 33kohm
   footprint: '0402'
@@ -978,30 +988,25 @@ components:
   lcsc: C11702
   pulldown: /USB-C2/AEQCFG
 - ref: R51
-  value: R
+  value: 1kohm
   footprint: '0402'
+  pulldown: /USB-C2/AEQENZ
 - ref: R52
   value: 1ohm
   footprint: '0201'
-  lcsc: C469665
-  description: Resistor, small symbol
+  lcsc: C166074
 - ref: R53
   value: 1ohm
   footprint: '0201'
-  lcsc: C469665
-  description: Resistor, small symbol
-- ref: R54
-  value: R
-  footprint: '0402'
-- ref: R55
-  value: R
-  footprint: '0402'
+  lcsc: C166074
 - ref: R56
-  value: R
+  value: 20kohm
   footprint: '0402'
+  pulldown: /USB-C2/SSEQ0
 - ref: R57
-  value: R
+  value: 1kohm
   footprint: '0402'
+  pulldown: /USB-C2/SSEQ1
 - ref: R58
   value: 680ohm
   footprint: '0402'
@@ -1090,13 +1095,11 @@ components:
 - ref: R76
   value: 290kohm
   footprint: '0402'
-  description: Resistor, small symbol
   pullup: U24.EN
 - ref: R77
   value: 10kohm
   footprint: '0402'
   lcsc: C25744
-  description: Resistor, small symbol
 - ref: R78
   value: 5kohm
   footprint: '0402'
@@ -1105,7 +1108,7 @@ components:
   value: 680ohm
   footprint: '0402'
   lcsc: C25130
-  description: Resistor, small symbol
+  tolerance: 1%
 - ref: R8
   value: 100kohm
   footprint: '0402'
@@ -1166,7 +1169,6 @@ components:
   value: 10kohm
   footprint: '0402'
   lcsc: C25744
-  pullup: U25.PG
 - ref: R92
   value: 900kohm
   footprint: '1206'
@@ -1216,8 +1218,8 @@ components:
   pin_count: 101
   nc_pins: {PF31: '3', NC@4: '4', NC@12: '12', NC@13: '13', USB2DN_DM6/PRT_DIS_M6: '41', USB2DN_DP6/PRT_DIS_P6: '42', PF3: '44',
     PF4: '45', PF5: '46', PF6: '47', PF7: '48', PF8: '49', PF9: '50', PF10: '51', PF11: '52', PF12: '54', PRT_CTL5/PF13: '56',
-    PRT_CTL4/PF14: '57', PRT_CTL1/PF17: '60', PF18: '61', PF19: '66', SPI_D1/PF23: '71', SPI_D2/PF24: '72', SPI_D3/PF25: '73',
-    PF29: '74', PF26: '75', PF27: '76', PRT_CTL6/PF28: '77', NC@80: '80', ATEST: '96'}
+    PRT_CTL4/PF14: '57', PRT_CTL1/PF17: '60', PF18: '61', PF19: '66', PF29: '74', PF26: '75', PF27: '76', PRT_CTL6/PF28: '77',
+    NC@80: '80', ATEST: '96'}
 - ref: U10
   value: 24LC256
   footprint: SO-8_L4.9-W3.9-P1.27-LS5.9-BL
@@ -1246,8 +1248,8 @@ components:
   footprint: WQFN-40_L6.0-W4.0-P0.40-TL
   lcsc: C5216209
   pin_count: 41
-  nc_pins: {EQCFG: '3', NC@5: '5', TESTOUT1: '7', TESTOUT2: '8', RSVD1: '9', RSVD2: '10', NC@11: '11', RSVD3: '12', RSVD4: '13',
-    NC@24: '24', NC@25: '25', CEQ1: '29', NC@32: '32', CEQ0: '38'}
+  nc_pins: {NC@5: '5', TESTOUT1: '7', TESTOUT2: '8', RSVD1: '9', RSVD2: '10', NC@11: '11', RSVD3: '12', RSVD4: '13', NC@24: '24',
+    NC@25: '25', CEQ1: '29', NC@32: '32', CEQ0: '38'}
 - ref: U15
   value: GL3224
   footprint: HQFN-32_L5.0-W5.0-P0.50-BL-EP3.0
@@ -1268,10 +1270,9 @@ components:
   description: 4-Channel ESD Protection Diode for USB Type-C and HDMI 2.0, USON-10
   pin_count: 10
 - ref: U18
-  value: UCS2114-1-V/G4
+  value: UCS2113
   footprint: QFN-20_L4.0-W4.0-P0.50-BL-EP2.7
   lcsc: C638222
-  mouser: 579-UCS2114-1-V/LX
   pin_count: 21
 - ref: U19
   value: TPD4E02B04DQA
@@ -1295,31 +1296,29 @@ components:
   value: SiRA80DP
   footprint: PowerPAK_SO-8L_Single
   lcsc: C3289458
-  mouser: 78-SIRA80DP-T1-RE3
   description: "12A Id, 30V Vds, N-Channel MOSFET, Rds 18m\u03A9 PowerPAK, SC70-6"
   pin_count: 5
 - ref: U22
   value: TPS25983
   footprint: TPS259830ONRGER
   lcsc: C20611808
-  pin_count: 25
+  pin_count: 26
 - ref: U23
   value: AP7361C-33
   footprint: SOT-223-3_TabPin2
   lcsc: C500795
   description: 1A Low Dropout regulator, positive, 3.3V fixed output, SOT-223
-  mpn: AP7361C-33E
+  mpn: AP7361C-33E-13
   pin_count: 3
 - ref: U24
   value: MP8795
   footprint: MPS-QFN-21_3x4
-  lcsc: C3188708
+  mouser: 946-MP8795GLE-Z
   pin_count: 14
 - ref: U25
   value: MIC23201YML
   footprint: TDFN-10_L3.0-W3.0-P0.50-TL
   lcsc: C621769
-  mouser: 998-MIC23201YMLTR
   mpn: MIC23201YML-TR
   pin_count: 11
 - ref: U26
@@ -1351,7 +1350,6 @@ components:
   footprint: RNH0030A
   lcsc: C165155
   pin_count: 31
-  nc_pins: {TXN: '7'}
 - ref: U30
   value: TPD4E02B04DQA
   footprint: USON-10
@@ -1363,6 +1361,12 @@ components:
   lcsc: C106794
   description: 4-Channel ESD Protection Diode for USB Type-C and HDMI 2.0, USON-10
 - ref: U32
+  value: TPD4E02B04DQA
+  footprint: USON-10
+  lcsc: C106794
+  description: 4-Channel ESD Protection Diode for USB Type-C and HDMI 2.0, USON-10
+  pin_count: 10
+- ref: U33
   value: TPD4E02B04DQA
   footprint: USON-10
   lcsc: C106794
@@ -1401,11 +1405,10 @@ components:
   value: TPS25762CQRQLRQ1
   footprint: VQFN-HR-29_L6.0-W5.0-P0.50_TPS25762CQRQLRQ1
   lcsc: C5986888
-  mouser: 595-TPS25762CQRQLRQ1
   pin_count: 29
   nc_pins: {GPIO6|SYNC: '1', nGPIO9|IRQ: '2', PA_LSGD: '9', PA_DM|GPIO7: '17', PA_DP|GPIO8: '18'}
 - ref: Y1
-  value: 25MHz
+  value: 25MHz +-0.03%
   footprint: SMD3225
   lcsc: C179643
   description: Four pin crystal, GND on pins 2 and 3
@@ -1468,14 +1471,10 @@ nets:
   - R36.1
   - R4.1
   - R43.1
-  - R46.1
-  - R54.1
-  - R55.1
   - R66.1
   - R8.1
   - R82.1
   - R86.1
-  - R91.2
   - R93.2
   - R94.2
   - R96.1
@@ -1534,7 +1533,9 @@ nets:
   - C85.1
   - C86.1
   - FB1.2
-  - U18.COMM_ILIM
+  - R100.2
+  - R101.2
+  - R102.1
   - U18.VDD
   - U18.VS@10
   - U18.VS@6
@@ -1569,6 +1570,11 @@ nets:
   - C109.1
   - C110.1
   - C111.1
+  - C131.1
+  - C132.1
+  - C133.1
+  - C134.1
+  - C135.1
   - FB1.1
   - FB2.1
   - FB3.1
@@ -1580,7 +1586,7 @@ nets:
 - name: /SD-interface/RTERM
   pins: [R58.1, U15.RTERM]
 - name: /SD-interface/SD_CD
-  pins: [U15.SD_CDZ, U16.IO1, U16.NC@10]
+  pins: [J8.CARD_DETECT, U15.SD_CDZ, U16.IO1, U16.NC@10]
 - name: /SD-interface/SD_CK
   pins: [J8.CLK, U15.SD_CK, U17.IO4, U17.NC@6]
 - name: /SD-interface/SD_CM
@@ -1594,7 +1600,7 @@ nets:
 - name: /SD-interface/SD_D3
   pins: [J8.CD/DAT3, U15.SD_D3, U16.IO3, U16.NC@7]
 - name: /SD-interface/SD_WP
-  pins: [U15.SD_WP, U17.IO1, U17.NC@10]
+  pins: [J8.WRITE_PROTECT, U15.SD_WP, U17.IO1, U17.NC@10]
 - name: /SD-interface/TX1+
   pins: [C75.2, U15.TXP]
 - name: /SD-interface/TX1-
@@ -1615,14 +1621,16 @@ nets:
   pins: [C78.2, U15.X1, Y2.1]
 - name: /SD-interface/XOUT
   pins: [C79.2, U15.X2, Y2.3]
+- name: /USB-A1/COMM_ILIM
+  pins: [R102.2, U18.COMM_ILIM]
 - name: /USB-A1/PRT_EN1
   pins: [R63.1, U1.PRT_CTL3/PF15]
 - name: /USB-A1/PRT_EN2
   pins: [R60.2, U1.PRT_CTL2/PF16]
 - name: /USB-A1/USB-A1.D+
-  pins: [J9.D+, U1.USB2DN_DP2/PRT_DIS_P2, U32.IO1, U32.NC@10]
+  pins: [J9.D+, U1.USB2DN_DP2/PRT_DIS_P2, U32.IO4, U32.NC@6]
 - name: /USB-A1/USB-A1.D-
-  pins: [J9.D-, U1.USB2DN_DM2/PRT_DIS_M2, U32.IO2, U32.NC@9]
+  pins: [J9.D-, U1.USB2DN_DM2/PRT_DIS_M2, U32.IO3, U32.NC@7]
 - name: /USB-A1/USB-A1.RX1+
   pins: [J9.SSRX+, U1.USB3DN_RXDP2, U19.IO2, U19.NC@9]
 - name: /USB-A1/USB-A1.RX1-
@@ -1632,9 +1640,9 @@ nets:
 - name: /USB-A1/USB-A1.TX1-
   pins: [C130.2, J9.SSTX-, U19.IO3, U19.NC@7]
 - name: /USB-A1/USB-A2.D+
-  pins: [J10.D+, U1.USB2DN_DP3/PRT_DIS_P3, U32.IO4, U32.NC@6]
+  pins: [J10.D+, U1.USB2DN_DP3/PRT_DIS_P3, U33.IO3, U33.NC@7]
 - name: /USB-A1/USB-A2.D-
-  pins: [J10.D-, U1.USB2N_DM3/PRT_DIS_M3, U32.IO3, U32.NC@7]
+  pins: [J10.D-, U1.USB2N_DM3/PRT_DIS_M3, U33.IO4, U33.NC@6]
 - name: /USB-A1/USB-A2.RX1+
   pins: [J10.SSRX+, U1.USB3DN_RXDP3, U20.IO2, U20.NC@9]
 - name: /USB-A1/USB-A2.RX1-
@@ -1645,12 +1653,10 @@ nets:
   pins: [C128.2, J10.SSTX-, U20.IO3, U20.NC@7]
 - name: /USB-C1/ADDR
   pins: [JP1.B, U3.ADDR]
-- name: /USB-C1/I2C_HD3SS3220.INT_N
-  pins: [J3.Pin_4, U3.INT_OUT3_N]
 - name: /USB-C1/I2C_HD3SS3220.SCL
-  pins: [J3.Pin_2, R20.2, U3.SCL_OUT2]
+  pins: [R20.2, U3.SCL_OUT2]
 - name: /USB-C1/I2C_HD3SS3220.SDA
-  pins: [J3.Pin_3, R18.2, U3.SDA_OUT1]
+  pins: [R18.2, U3.SDA_OUT1]
 - name: /USB-C1/ID
   pins: [R13.2, U3.ID, U4.EN/nEN]
 - name: /USB-C1/TX1+
@@ -1686,17 +1692,19 @@ nets:
 - name: /USB-C1/USB3_IN.D-
   pins: [J2.D-@A7, J2.D-@B7, U1.USB2DN_DP1/PRT_DIS_P1, U6.IO3, U6.NC@7]
 - name: /USB-C1/USB3_IN.RX1+
-  pins: [U1.USB3DN_RXDP1, U3.RXP]
+  pins: [U1.USB3DN_RXDP1, U3.RXN]
 - name: /USB-C1/USB3_IN.RX1-
-  pins: [U1.USB3DN_RXDM1, U3.RXN]
+  pins: [U1.USB3DN_RXDM1, U3.RXP]
 - name: /USB-C1/USB3_IN.TX1+
-  pins: [U1.USB3DN_TXDM1, U1.USB3DN_TXDP1, U3.TXP]
+  pins: [U1.USB3DN_TXDP1, U3.TXN]
+- name: /USB-C1/USB3_IN.TX1-
+  pins: [U1.USB3DN_TXDM1, U3.TXP]
 - name: /USB-C1/nFLT
   pins: [D3.K, R16.2, U4.nFLT]
 - name: /USB-C2/AEQCFG
   pins: [R50.2, U14.AEQCFG]
 - name: /USB-C2/AEQENZ
-  pins: [J6.Pin_1, R46.2, R51.2, U14.AEQENZ/SDA]
+  pins: [R51.2, U14.AEQENZ/SDA]
 - name: /USB-C2/CRX1+
   pins: [R52.1, U14.CRX1n]
 - name: /USB-C2/CRX1-
@@ -1705,26 +1713,42 @@ nets:
   pins: [R44.1, U14.CRX2p]
 - name: /USB-C2/CRX2-
   pins: [R47.1, U14.CRX2n]
+- name: /USB-C2/CSN
+  pins: [C46.1, R27.1, U9.CSN/BUS]
+- name: /USB-C2/CSP
+  pins: [C46.2, R31.1, U9.CSP]
+- name: /USB-C2/CS_1P
+  pins: [C48.1, C49.1, C50.1, R31.2, R32.2, U9.OUT]
 - name: /USB-C2/CTX1+
   pins: [C59.1, U14.CTX1p]
 - name: /USB-C2/CTX1-
   pins: [C60.1, U14.CTX1n]
+- name: /USB-C2/CTX1_R+
+  pins: [C59.2, R48.1]
+- name: /USB-C2/CTX1_R-
+  pins: [C60.2, R49.1]
 - name: /USB-C2/CTX2+
   pins: [C57.1, U14.CTX2n]
 - name: /USB-C2/CTX2-
   pins: [C58.1, U14.CTX2p]
+- name: /USB-C2/CTX2_R+
+  pins: [C57.2, R41.1]
+- name: /USB-C2/CTX2_R-
+  pins: [C58.2, R42.1]
 - name: /USB-C2/EEPROM_TPS.SCL
-  pins: [J7.Pin_2, R35.2, U10.SCL, U9.I2C_SCL1]
+  pins: [R35.2, U10.SCL, U9.I2C_SCL1]
 - name: /USB-C2/EEPROM_TPS.SDA
-  pins: [J7.Pin_1, R36.2, U10.SDA, U9.I2C_SDA1]
+  pins: [R36.2, U10.SDA, U9.I2C_SDA1]
 - name: /USB-C2/EN
   pins: [U14.EN, U9.GPIO1|IRQ2#(o)]
+- name: /USB-C2/EQCFG
+  pins: [R105.2, U14.EQCFG]
 - name: /USB-C2/FLIP
-  pins: [J6.Pin_2, U14.FLIP/SCL, U9.GPIO0]
+  pins: [U14.FLIP/SCL, U9.GPIO0]
 - name: /USB-C2/I2C2_TPS.SCL
-  pins: [J5.Pin_2, R37.2, U9.GPIO2|I2C_SCL2]
+  pins: [R37.2, U9.GPIO2|I2C_SCL2]
 - name: /USB-C2/I2C2_TPS.SDA
-  pins: [J5.Pin_1, R38.2, U9.GPIO3|I2C_SDA2]
+  pins: [R38.2, U9.GPIO3|I2C_SDA2]
 - name: /USB-C2/MODE
   pins: [R40.1, U14.MODE]
 - name: /USB-C2/RX1+
@@ -1732,9 +1756,9 @@ nets:
 - name: /USB-C2/RX1-
   pins: [C63.2, U14.SSRXn]
 - name: /USB-C2/SSEQ0
-  pins: [R54.2, R56.2, U14.SSEQ0/A0]
+  pins: [R56.2, U14.SSEQ0/A0]
 - name: /USB-C2/SSEQ1
-  pins: [R55.2, R57.2, U14.SSEQ1/A1]
+  pins: [R57.2, U14.SSEQ1/A1]
 - name: /USB-C2/TVSP
   pins: [C45.1, R28.1, R29.1, U9.TVSP]
 - name: /USB-C2/TX1+
@@ -1776,27 +1800,35 @@ nets:
 - name: /USB-C_UP1/ADDR
   pins: [JP2.B, U26.ADDR]
 - name: /USB-C_UP1/I2C_HD3SS3220.INT_N
-  pins: [J13.Pin_3, R94.1, U26.INT_OUT3_N]
+  pins: [R94.1, U26.INT_OUT3_N]
 - name: /USB-C_UP1/I2C_HD3SS3220.SCL
-  pins: [J13.Pin_2, R97.2, U26.SCL_OUT2]
+  pins: [R97.2, U26.SCL_OUT2]
 - name: /USB-C_UP1/I2C_HD3SS3220.SDA
-  pins: [J13.Pin_1, R96.2, U26.SDA_OUT1]
+  pins: [R96.2, U26.SDA_OUT1]
+- name: /USB-C_UP1/TX1+
+  pins: [C124.1, U26.TX1N]
+- name: /USB-C_UP1/TX1-
+  pins: [C123.1, U26.TX1P]
+- name: /USB-C_UP1/TX2+
+  pins: [C126.1, U26.TX2N]
+- name: /USB-C_UP1/TX2-
+  pins: [C125.1, U26.TX2P]
 - name: /USB-C_UP1/USB-C1.CC1
-  pins: [J12.CC1, U26.CC1, U27.IO1, U27.NC@10]
+  pins: [J12.CC1, U26.CC1, U27.IO3, U27.NC@7]
 - name: /USB-C_UP1/USB-C1.CC2
-  pins: [J12.CC2, U26.CC2, U27.IO2, U27.NC@9]
+  pins: [J12.CC2, U26.CC2, U27.IO4, U27.NC@6]
 - name: /USB-C_UP1/USB-C1.RX1+
-  pins: [J12.RX1+, U26.RX1P, U29.IO1, U29.NC@10]
+  pins: [J12.RX1+, U26.RX1N, U29.IO1, U29.NC@10]
 - name: /USB-C_UP1/USB-C1.RX1-
-  pins: [J12.RX1-, U26.RX1N, U29.IO2, U29.NC@9]
+  pins: [J12.RX1-, U26.RX1P, U29.IO2, U29.NC@9]
 - name: /USB-C_UP1/USB-C1.RX2+
   pins: [J12.RX2+, U26.RX2P, U28.IO1, U28.NC@10]
 - name: /USB-C_UP1/USB-C1.RX2-
   pins: [J12.RX2-, U26.RX2N, U28.IO2, U28.NC@9]
 - name: /USB-C_UP1/USB-C1.TX1+
-  pins: [C124.2, J12.TX1+, U27.IO4, U27.NC@6]
+  pins: [C124.2, J12.TX1+, U27.IO2, U27.NC@9]
 - name: /USB-C_UP1/USB-C1.TX1-
-  pins: [J12.TX1-, U27.IO3, U27.NC@7]
+  pins: [C123.2, J12.TX1-, U27.IO1, U27.NC@10]
 - name: /USB-C_UP1/USB-C1.TX2+
   pins: [C125.2, J12.TX2+, U29.IO4, U29.NC@6]
 - name: /USB-C_UP1/USB-C1.TX2-
@@ -1814,9 +1846,9 @@ nets:
 - name: /USB-C_UP1/USB3_IN.TX1-
   pins: [U1.USB3UP_TXDP, U26.TXN]
 - name: /USB7206C/CFG_BC_EN
-  pins: [J1.Pin_3, U1.SPI_D0/CFG_BC_EN/PF22]
+  pins: [R104.1, U1.SPI_D0/CFG_BC_EN/PF22]
 - name: /USB7206C/CFG_NON_REM
-  pins: [J1.Pin_2, U1.SPI_CE_N/CFG_NON_REM/PF20]
+  pins: [R103.1, U1.SPI_CE_N/CFG_NON_REM/PF20]
 - name: /USB7206C/CFG_STRAP1
   pins: [R7.1, U1.CFG_STRAP1]
 - name: /USB7206C/CFG_STRAP2
@@ -1869,6 +1901,11 @@ nets:
   - C121.2
   - C122.2
   - C13.2
+  - C131.2
+  - C132.2
+  - C133.2
+  - C134.2
+  - C135.2
   - C14.2
   - C15.2
   - C16.2
@@ -1889,11 +1926,23 @@ nets:
   - C33.2
   - C34.2
   - C35.2
+  - C36.2
+  - C37.2
   - C38.2
   - C39.2
   - C4.2
   - C40.2
+  - C41.2
+  - C43.2
+  - C45.2
+  - C47.2
+  - C48.2
+  - C49.2
   - C5.2
+  - C50.2
+  - C51.2
+  - C52.2
+  - C53.2
   - C54.2
   - C55.2
   - C56.2
@@ -1945,6 +1994,8 @@ nets:
   - D8.A
   - J10.DRAIN
   - J10.GND
+  - J10.SHIELD@MH1
+  - J10.SHIELD@MH4
   - J11.4
   - J11.5
   - J11.6
@@ -1954,23 +2005,41 @@ nets:
   - J12.GND@A12
   - J12.GND@B1
   - J12.GND@B12
-  - J12.SHIELD@S1
+  - J12.SHIELD@MH1
+  - J12.SHIELD@MH2
+  - J12.SHIELD@MH3
+  - J12.SHIELD@MH4
   - J2.GND@A1
   - J2.GND@A12
   - J2.GND@B1
   - J2.GND@B12
-  - J3.Pin_1
-  - J5.Pin_3
-  - J6.Pin_3
-  - J7.Pin_3
+  - J2.SHIELD@MH1
+  - J2.SHIELD@MH2
+  - J2.SHIELD@MH3
+  - J2.SHIELD@MH4
+  - J4.GND@A1
+  - J4.GND@A12
+  - J4.GND@B1
+  - J4.GND@B12
+  - J4.SHIELD@MH1
+  - J4.SHIELD@MH2
+  - J4.SHIELD@MH3
+  - J4.SHIELD@MH4
   - J8.VSS@3
   - J8.VSS@6
   - J9.DRAIN
   - J9.GND
+  - J9.SHIELD@MH1
+  - J9.SHIELD@MH2
+  - J9.SHIELD@MH3
+  - J9.SHIELD@MH4
   - JP1.A
   - Q1.E
   - R1.2
   - R10.2
+  - R103.2
+  - R104.2
+  - R105.1
   - R33.2
   - R40.2
   - R50.1
@@ -1992,6 +2061,7 @@ nets:
   - R90.2
   - R95.1
   - SW1.2@2
+  - SW2.1@1
   - TH1.2
   - U1.TESTEN
   - U1.VSS
@@ -2041,7 +2111,7 @@ nets:
   - U26.EN_MUX_N
   - U26.GND@13
   - U26.GND@28
-  - U26.PAD
+  - U26.PAD@31
   - U27.G@3
   - U27.G@8
   - U28.G@3
@@ -2052,9 +2122,11 @@ nets:
   - U3.EN_MUX_N
   - U3.GND@13
   - U3.GND@28
-  - U3.PAD
+  - U3.PAD@31
   - U32.G@3
   - U32.G@8
+  - U33.G@3
+  - U33.G@8
   - U4.GND
   - U5.G@3
   - U5.G@8
@@ -2062,7 +2134,12 @@ nets:
   - U6.G@8
   - U7.G@3
   - U7.G@8
+  - U8.GND@1
+  - U8.GND@2
+  - U8.GND@3
+  - U8.GND@7
   - U9.AGND
+  - U9.PGND
   - Y1.2
   - Y1.4
   - Y2.2
@@ -2077,14 +2154,6 @@ nets:
   pins: [C44.1, R23.2]
 - name: Net-(C47-Pad1)
   pins: [C47.1, R29.2]
-- name: Net-(C57-Pad2)
-  pins: [C57.2, R41.1]
-- name: Net-(C58-Pad2)
-  pins: [C58.2, R42.1]
-- name: Net-(C59-Pad2)
-  pins: [C59.2, R48.1]
-- name: Net-(C60-Pad2)
-  pins: [C60.2, R49.1]
 - name: Net-(C85-Pad2)
   pins: [C85.2, R68.1]
 - name: Net-(C91-Pad2)
@@ -2099,7 +2168,9 @@ nets:
   - J11.3
   - R67.1
   - U22.IN@1
+  - U22.IN@16
   - U22.IN@2
+  - U22.IN@25
   - U22.IN@3
 - name: Net-(D14-A)
   pins: [D14.A, R82.2]
@@ -2121,8 +2192,6 @@ nets:
   pins: [D6.A, R64.2]
 - name: Net-(D7-A)
   pins: [D7.A, R65.2]
-- name: Net-(J1-Pin_1)
-  pins: [J1.Pin_1, U1.SPI_CLK/PF21]
 - name: Net-(Q1-B)
   pins: [Q1.B, R83.2, R87.2]
 - name: Net-(R28-Pad2)
@@ -2138,9 +2207,9 @@ nets:
 - name: Net-(U14-nSLP_S0)
   pins: [R43.2, U14.nSLP_S0]
 - name: Net-(U18-ALERT#1)
-  pins: [R61.1, U18.ALERT#1]
+  pins: [R100.1, R61.1, U18.ALERT#1]
 - name: Net-(U18-ALERT#2)
-  pins: [R62.1, U18.ALERT#2]
+  pins: [R101.1, R62.1, U18.ALERT#2]
 - name: Net-(U18-PWR_EN1)
   pins: [R60.1, R61.2, U18.PWR_EN1]
 - name: Net-(U18-PWR_EN2)
@@ -2197,14 +2266,6 @@ nets:
   pins: [R93.1, U26.DIR]
 - name: Net-(U26-PORT)
   pins: [R95.2, U26.PORT]
-- name: Net-(U26-TX1N)
-  pins: [C124.1, U26.TX1N]
-- name: Net-(U26-TX1P)
-  pins: [C123.1, U26.TX1P]
-- name: Net-(U26-TX2N)
-  pins: [C126.1, U26.TX2N]
-- name: Net-(U26-TX2P)
-  pins: [C125.1, U26.TX2P]
 - name: Net-(U26-VBUS_DET)
   pins: [R92.1, U26.VBUS_DET]
 - name: Net-(U3-CURRENT_MODE)
@@ -2215,48 +2276,26 @@ nets:
   pins: [R14.2, U3.PORT]
 - name: Net-(U3-VBUS_DET)
   pins: [R11.1, U3.VBUS_DET]
+- name: Net-(U32-IO1)
+  pins: [U32.IO1, U32.NC@10]
+- name: Net-(U32-IO2)
+  pins: [U32.IO2, U32.NC@9]
+- name: Net-(U33-IO1)
+  pins: [U33.IO1, U33.NC@10]
+- name: Net-(U33-IO2)
+  pins: [U33.IO2, U33.NC@9]
 - name: Net-(U9-BOOT1)
   pins: [C44.2, U9.BOOT1]
 - name: Net-(U9-BOOT2)
   pins: [C42.2, U9.BOOT2]
-- name: Net-(U9-CSN/BUS)
-  pins: [C46.1, R27.1, U9.CSN/BUS]
-- name: Net-(U9-CSP)
-  pins: [C46.2, R31.1, U9.CSP]
 - name: Net-(U9-EN/UVLO)
   pins: [R30.2, R33.1, U9.EN/UVLO]
 - name: Net-(U9-GPIO5|NTC)
   pins: [R34.2, TH1.1, U9.GPIO5|NTC]
-- name: Net-(U9-OUT)
-  pins: [C48.1, C49.1, C50.1, R31.2, R32.2, U9.OUT]
 - name: Net-(U9-SW1)
   pins: [L1.1, R21.1, R22.1, R23.1, U9.SW1]
 - name: Net-(U9-SW2)
   pins: [L1.2, R24.1, R25.1, R26.1, U9.SW2]
-- name: PGND
-  pins:
-  - C36.2
-  - C37.2
-  - C41.2
-  - C43.2
-  - C45.2
-  - C47.2
-  - C48.2
-  - C49.2
-  - C50.2
-  - C51.2
-  - C52.2
-  - C53.2
-  - J4.GND@A1
-  - J4.GND@A12
-  - J4.GND@B1
-  - J4.GND@B12
-  - SW2.1@1
-  - U8.GND@1
-  - U8.GND@2
-  - U8.GND@3
-  - U8.GND@7
-  - U9.PGND
 - name: S
   pins:
   - U21.S@1
@@ -2270,7 +2309,6 @@ nets:
   - U22.OUT@22
   - U22.OUT@23
   - U22.OUT@24
-  - U22.OUT@25
 - name: SD_VDD
   pins: [J8.VDD, U15.SD_VCC]
 - name: VBUS
@@ -2301,7 +2339,6 @@ nets:
   - J2.VBUS@B9
   - R11.2
   - R19.1
-  - R92.2
   - U4.OUT
 - name: VBUS_UP
   pins:
@@ -2312,6 +2349,7 @@ nets:
   - J12.VBUS@B4
   - J12.VBUS@B9
   - R5.1
+  - R92.2
 - name: VCORE
   pins:
   - C1.1
@@ -2329,6 +2367,7 @@ nets:
   - L3.2
   - R83.1
   - R89.1
+  - R91.2
   - U1.VCORE@18
   - U1.VCORE@25
   - U1.VCORE@31
@@ -2342,173 +2381,195 @@ nets:
   - U25.SNS
 positions:
 - ref: C1
-  x: 91.34
+  x: 91.29
   y: 74.12
 - ref: C10
   x: 90.54
   y: 71.46
 - ref: C100
   x: 97.27
-  y: 117.24
+  y: 114.95
   rot: 90.0
 - ref: C101
-  x: 73.23
-  y: 100.07
+  x: 77.11
+  y: 95.45
   rot: 180.0
 - ref: C102
-  x: 80.26
-  y: 94.4
+  x: 83.9
+  y: 89.74
   rot: -90.0
 - ref: C103
-  x: 78.41
-  y: 94.15
+  x: 82.3
+  y: 89.56
   rot: -90.0
 - ref: C104
   x: 89.66
-  y: 126.46
+  y: 124.17
   rot: -90.0
 - ref: C105
   x: 87.06
-  y: 118.05
+  y: 115.75
 - ref: C106
   x: 63.85
-  y: 114.42
+  y: 112.13
   rot: 180.0
 - ref: C107
   x: 69.0
-  y: 124.72
+  y: 122.43
   rot: -90.0
 - ref: C108
   x: 74.24
-  y: 111.88
+  y: 109.59
 - ref: C109
   x: 63.85
-  y: 120.06
+  y: 117.77
   rot: 180.0
 - ref: C11
-  x: 88.02
-  y: 84.23
-  rot: -90.0
+  x: 89.18
+  y: 85.01
+  rot: 90.0
 - ref: C110
   x: 63.85
-  y: 108.68
+  y: 106.39
   rot: 180.0
 - ref: C111
   x: 63.85
-  y: 124.99
+  y: 122.7
   rot: -135.0
 - ref: C112
   x: 88.6
-  y: 125.67
+  y: 123.37
   rot: -90.0
 - ref: C113
   x: 87.06
-  y: 126.3
+  y: 124.01
   rot: 180.0
 - ref: C114
-  x: 82.73
-  y: 102.31
+  x: 83.68
+  y: 101.95
   rot: 90.0
 - ref: C115
-  x: 85.47
-  y: 104.7
+  x: 86.42
+  y: 104.34
   rot: -90.0
 - ref: C116
-  x: 82.68
-  y: 106.42
+  x: 83.62
+  y: 106.07
   rot: -90.0
 - ref: C117
-  x: 97.28
-  y: 98.19
+  x: 98.5
+  y: 97.84
 - ref: C118
-  x: 88.87
-  y: 106.12
-  rot: 180.0
+  x: 92.0
+  y: 101.8
+  rot: 90.0
+  side: back
 - ref: C119
-  x: 84.0
-  y: 106.42
+  x: 84.95
+  y: 106.07
   rot: -90.0
 - ref: C12
-  x: 86.67
-  y: 84.23
-  rot: -90.0
+  x: 88.01
+  y: 85.01
+  rot: 90.0
 - ref: C120
-  x: 85.47
-  y: 102.66
+  x: 86.42
+  y: 102.31
   rot: -90.0
 - ref: C121
-  x: 124.68
-  y: 88.63
+  x: 121.02
+  y: 88.66
 - ref: C122
-  x: 125.39
-  y: 90.38
+  x: 121.73
+  y: 90.4
 - ref: C123
-  x: 131.36
-  y: 99.27
+  x: 129.84
+  y: 99.17
 - ref: C124
-  x: 131.36
-  y: 100.82
+  x: 129.84
+  y: 99.96
 - ref: C125
-  x: 131.36
-  y: 95.39
+  x: 129.28
+  y: 94.87
+  rot: -45.0
   side: back
 - ref: C126
-  x: 131.36
-  y: 96.92
+  x: 128.7
+  y: 95.45
+  rot: -45.0
   side: back
 - ref: C127
-  x: 74.52
-  y: 43.36
-  rot: 90.0
+  x: 77.9
+  y: 66.73
+  rot: 135.0
   side: back
 - ref: C128
-  x: 73.64
-  y: 43.36
-  rot: 90.0
+  x: 77.34
+  y: 67.28
+  rot: 135.0
   side: back
 - ref: C129
-  x: 92.15
-  y: 42.23
+  x: 98.09
+  y: 60.35
   rot: 90.0
   side: back
 - ref: C13
-  x: 85.42
-  y: 84.23
-  rot: -90.0
+  x: 86.74
+  y: 85.01
+  rot: 90.0
 - ref: C130
-  x: 91.27
-  y: 42.23
+  x: 97.28
+  y: 60.35
   rot: 90.0
   side: back
+- ref: C131
+  x: 74.42
+  y: 96.77
+  rot: 45.0
+  side: back
+- ref: C132
+  x: 60.39
+  y: 103.38
+  rot: 180.0
+- ref: C133
+  x: 72.39
+  y: 125.48
+  rot: 180.0
+- ref: C134
+  x: 74.42
+  y: 97.54
+- ref: C135
+  x: 75.18
+  y: 105.79
 - ref: C14
   x: 96.5
   y: 90.58
   rot: -90.0
 - ref: C15
-  x: 107.05
-  y: 75.32
-  rot: 90.0
+  x: 104.75
+  y: 75.34
 - ref: C16
-  x: 108.98
-  y: 81.06
+  x: 109.42
+  y: 81.23
 - ref: C17
   x: 105.53
-  y: 85.66
+  y: 87.22
+  rot: -90.0
 - ref: C18
   x: 92.51
   y: 90.58
   rot: -90.0
 - ref: C19
-  x: 88.89
-  y: 74.78
-  rot: 90.0
+  x: 88.7
+  y: 73.76
+  rot: 180.0
 - ref: C2
   x: 93.61
   y: 90.58
   rot: -90.0
 - ref: C20
-  x: 141.33
-  y: 85.47
+  x: 138.29
+  y: 88.39
 - ref: C21
   x: 105.94
   y: 72.39
@@ -2518,41 +2579,41 @@ positions:
   y: 72.65
   rot: 90.0
 - ref: C23
-  x: 114.99
-  y: 47.68
+  x: 115.06
+  y: 47.6
   rot: 90.0
 - ref: C24
   x: 116.54
   y: 47.09
   rot: 90.0
 - ref: C25
-  x: 121.55
-  y: 37.8
-  rot: -90.0
-- ref: C26
-  x: 120.67
-  y: 37.8
-  rot: -90.0
-- ref: C27
-  x: 126.77
-  y: 40.43
-  rot: 90.0
-- ref: C28
-  x: 127.64
-  y: 40.43
-  rot: 90.0
-- ref: C29
-  x: 109.66
-  y: 50.09
+  x: 118.42
+  y: 38.21
   rot: 180.0
+- ref: C26
+  x: 118.42
+  y: 37.42
+  rot: 180.0
+- ref: C27
+  x: 123.06
+  y: 42.34
+  rot: -45.0
+  side: back
+- ref: C28
+  x: 122.5
+  y: 42.9
+  rot: -45.0
+  side: back
+- ref: C29
+  x: 105.94
+  y: 51.69
 - ref: C3
-  x: 88.08
-  y: 81.66
+  x: 87.25
+  y: 82.12
   rot: 180.0
 - ref: C30
-  x: 110.64
-  y: 45.62
-  rot: 90.0
+  x: 109.98
+  y: 47.24
 - ref: C31
   x: 109.54
   y: 39.12
@@ -2596,8 +2657,8 @@ positions:
   y: 59.46
   side: back
 - ref: C4
-  x: 98.72
-  y: 72.32
+  x: 99.06
+  y: 71.32
   rot: 90.0
 - ref: C40
   x: 130.13
@@ -2628,8 +2689,8 @@ positions:
   rot: 180.0
   side: back
 - ref: C46
-  x: 136.6
-  y: 60.2
+  x: 135.59
+  y: 60.35
   rot: 90.0
   side: back
 - ref: C47
@@ -2648,8 +2709,8 @@ positions:
   rot: 180.0
   side: back
 - ref: C5
-  x: 95.24
-  y: 72.88
+  x: 94.95
+  y: 71.42
   rot: 90.0
 - ref: C50
   x: 134.82
@@ -2657,18 +2718,17 @@ positions:
   rot: 180.0
   side: back
 - ref: C51
-  x: 138.5
-  y: 39.8
+  x: 134.14
+  y: 39.83
+  rot: 180.0
   side: back
 - ref: C52
-  x: 135.43
-  y: 42.79
-  rot: 180.0
+  x: 140.0
+  y: 41.49
   side: back
 - ref: C53
-  x: 135.43
-  y: 41.63
-  rot: 180.0
+  x: 140.0
+  y: 42.65
   side: back
 - ref: C54
   x: 125.21
@@ -2681,84 +2741,86 @@ positions:
   rot: -90.0
   side: back
 - ref: C56
-  x: 145.34
-  y: 64.5
-  rot: 90.0
+  x: 144.48
+  y: 62.99
+  rot: 180.0
   side: back
 - ref: C57
-  x: 145.47
-  y: 42.39
-  rot: 90.0
+  x: 136.88
+  y: 42.88
 - ref: C58
-  x: 144.59
-  y: 42.39
-  rot: 90.0
+  x: 136.88
+  y: 42.09
 - ref: C59
-  x: 131.52
-  y: 38.96
+  x: 131.03
+  y: 39.51
   rot: 90.0
 - ref: C6
-  x: 105.53
-  y: 86.67
+  x: 104.39
+  y: 87.91
+  rot: -90.0
 - ref: C60
-  x: 130.64
-  y: 38.96
+  x: 130.24
+  y: 39.51
   rot: 90.0
 - ref: C61
-  x: 133.25
-  y: 56.53
+  x: 117.47
+  y: 75.06
+  rot: 45.0
 - ref: C62
-  x: 133.25
-  y: 57.4
+  x: 118.01
+  y: 75.59
+  rot: 45.0
 - ref: C63
-  x: 133.25
-  y: 59.29
+  x: 122.35
+  y: 76.91
+  rot: 45.0
 - ref: C64
-  x: 133.25
-  y: 60.17
+  x: 122.89
+  y: 77.44
+  rot: 45.0
 - ref: C65
-  x: 139.19
-  y: 63.22
-  rot: -90.0
-  side: back
+  x: 141.4
+  y: 56.08
 - ref: C66
   x: 140.06
   y: 49.73
   rot: -90.0
 - ref: C67
-  x: 140.11
-  y: 54.36
+  x: 140.28
+  y: 54.58
 - ref: C68
-  x: 131.18
-  y: 49.13
+  x: 131.55
+  y: 49.33
   rot: 180.0
 - ref: C69
-  x: 131.39
-  y: 52.4
+  x: 130.94
+  y: 52.32
   rot: 180.0
 - ref: C7
-  x: 108.07
-  y: 78.77
+  x: 106.98
+  y: 78.84
 - ref: C70
-  x: 60.58
-  y: 59.23
+  x: 60.07
+  y: 58.93
+  rot: 90.0
 - ref: C71
   x: 49.68
   y: 59.23
   rot: 180.0
 - ref: C72
-  x: 57.7
-  y: 64.09
+  x: 58.14
+  y: 64.06
 - ref: C73
-  x: 49.2
+  x: 47.96
   y: 61.94
   rot: 180.0
 - ref: C74
-  x: 50.19
+  x: 50.67
   y: 68.94
   rot: 90.0
 - ref: C75
-  x: 51.92
+  x: 51.44
   y: 68.94
   rot: 90.0
 - ref: C76
@@ -2776,8 +2838,8 @@ positions:
   x: 57.63
   y: 71.04
 - ref: C8
-  x: 106.8
-  y: 82.91
+  x: 107.26
+  y: 82.96
 - ref: C80
   x: 83.59
   y: 59.04
@@ -2794,140 +2856,136 @@ positions:
   y: 61.74
   rot: -90.0
 - ref: C84
-  x: 85.27
-  y: 51.52
+  x: 85.34
+  y: 51.16
   rot: -90.0
 - ref: C85
-  x: 78.69
-  y: 58.18
-  rot: 90.0
+  x: 71.63
+  y: 86.39
 - ref: C86
-  x: 80.09
-  y: 58.3
-  rot: 90.0
+  x: 71.75
+  y: 85.22
 - ref: C87
   x: 109.29
-  y: 112.72
+  y: 110.42
   rot: 90.0
 - ref: C88
   x: 110.43
-  y: 112.72
+  y: 110.42
   rot: 90.0
 - ref: C89
   x: 107.25
-  y: 116.91
+  y: 114.61
   rot: 180.0
 - ref: C9
-  x: 88.08
-  y: 78.86
-  rot: 180.0
+  x: 86.21
+  y: 77.55
+  rot: 135.0
 - ref: C90
   x: 113.86
-  y: 112.72
+  y: 110.42
   rot: 90.0
 - ref: C91
-  x: 79.93
-  y: 106.93
+  x: 80.88
+  y: 106.58
   rot: -90.0
 - ref: C92
-  x: 81.36
-  y: 106.42
+  x: 82.3
+  y: 106.07
   rot: -90.0
 - ref: C93
-  x: 68.71
-  y: 56.62
-  rot: 90.0
+  x: 64.9
+  y: 82.17
 - ref: C94
-  x: 70.46
-  y: 57.65
+  x: 64.82
+  y: 86.6
 - ref: C95
   x: 84.14
-  y: 123.03
+  y: 120.73
   rot: 90.0
 - ref: C96
   x: 96.0
-  y: 122.05
+  y: 119.76
   rot: -90.0
 - ref: C97
   x: 93.77
-  y: 117.19
+  y: 114.9
   rot: 90.0
 - ref: C98
   x: 93.87
-  y: 122.05
+  y: 119.76
   rot: -90.0
 - ref: C99
   x: 95.65
-  y: 117.24
+  y: 114.95
   rot: 90.0
 - ref: D1
-  x: 141.33
-  y: 87.0
+  x: 138.29
+  y: 89.91
 - ref: D10
-  x: 84.18
+  x: 82.7
   y: 47.24
+  rot: 180.0
 - ref: D12
   x: 103.51
-  y: 111.29
+  y: 108.99
 - ref: D13
   x: 120.98
-  y: 115.73
+  y: 113.44
   rot: 90.0
 - ref: D14
-  x: 102.24
-  y: 100.99
+  x: 103.19
+  y: 100.63
   rot: 180.0
 - ref: D15
-  x: 95.12
-  y: 108.68
-- ref: D16
-  x: 80.75
-  y: 110.28
+  x: 95.1
+  y: 109.82
   rot: 90.0
+- ref: D16
+  x: 86.23
+  y: 109.73
+  rot: 180.0
 - ref: D17
-  x: 70.46
-  y: 90.75
+  x: 78.23
+  y: 84.91
 - ref: D2
-  x: 116.36
-  y: 31.27
+  x: 109.09
+  y: 32.77
   rot: 180.0
 - ref: D3
   x: 102.51
   y: 47.98
   rot: -90.0
 - ref: D4
-  x: 112.62
-  y: 40.54
+  x: 105.79
+  y: 33.91
   rot: -90.0
 - ref: D5
   x: 59.89
   y: 62.81
   rot: 90.0
 - ref: D6
-  x: 109.96
-  y: 26.42
-  rot: -90.0
+  x: 100.81
+  y: 55.58
+  rot: 90.0
 - ref: D7
-  x: 91.29
-  y: 26.42
+  x: 77.22
+  y: 48.77
   rot: -90.0
 - ref: D8
-  x: 101.42
-  y: 50.37
+  x: 99.67
+  y: 46.94
+  rot: 180.0
 - ref: FB1
-  x: 74.55
-  y: 63.58
+  x: 69.29
+  y: 92.56
   rot: 90.0
 - ref: FB2
-  x: 73.69
-  y: 104.08
+  x: 76.1
+  y: 101.75
 - ref: FB3
-  x: 68.25
-  y: 63.58
-  rot: 90.0
-- ref: J1
-  x: 99.25
-  y: 90.48
+  x: 62.61
+  y: 92.53
   rot: 90.0
 - ref: J10
   x: 83.56
@@ -2935,39 +2993,21 @@ positions:
   rot: -90.0
 - ref: J11
   x: 129.37
-  y: 117.1
+  y: 114.81
   rot: 180.0
   side: back
 - ref: J12
   x: 142.52
   y: 97.18
   rot: 90.0
-- ref: J13
-  x: 136.21
-  y: 84.53
 - ref: J2
   x: 120.76
   y: 28.57
   rot: 180.0
-- ref: J3
-  x: 114.88
-  y: 39.88
 - ref: J4
   x: 137.64
   y: 28.57
   rot: 180.0
-- ref: J5
-  x: 121.6
-  y: 60.3
-  rot: 90.0
-  side: back
-- ref: J6
-  x: 144.68
-  y: 53.74
-- ref: J7
-  x: 141.5
-  y: 65.42
-  rot: 90.0
 - ref: J8
   x: 53.87
   y: 36.68
@@ -2977,75 +3017,100 @@ positions:
   y: 41.78
   rot: -90.0
 - ref: JP1
-  x: 116.42
-  y: 48.67
+  x: 118.52
+  y: 38.76
+  rot: 180.0
   side: back
 - ref: JP2
-  x: 127.36
-  y: 85.58
+  x: 132.13
+  y: 90.81
+  rot: -90.0
 - ref: L1
   x: 131.22
   y: 77.06
   side: back
 - ref: L2
   x: 77.58
-  y: 121.15
+  y: 118.85
   rot: 180.0
 - ref: L3
-  x: 95.12
-  y: 103.27
+  x: 95.89
+  y: 102.92
   rot: 90.0
 - ref: Q1
-  x: 106.43
-  y: 101.81
+  x: 107.37
+  y: 101.46
 - ref: R1
-  x: 104.87
-  y: 75.62
+  x: 103.89
+  y: 74.35
 - ref: R10
-  x: 92.07
-  y: 69.83
+  x: 91.29
+  y: 69.85
   rot: 180.0
-- ref: R11
-  x: 119.56
-  y: 52.27
+- ref: R100
+  x: 88.27
+  y: 48.01
+  rot: 90.0
+- ref: R101
+  x: 90.68
+  y: 48.01
+  rot: 90.0
+- ref: R102
+  x: 88.77
+  y: 54.99
+  rot: 90.0
+  side: back
+- ref: R103
+  x: 106.43
+  y: 96.27
+- ref: R104
+  x: 106.87
+  y: 94.74
+- ref: R105
+  x: 126.75
+  y: 49.91
   rot: -90.0
+- ref: R11
+  x: 115.21
+  y: 50.65
+  rot: 180.0
+  side: back
 - ref: R12
-  x: 123.8
-  y: 47.9
+  x: 123.65
+  y: 48.01
   rot: 180.0
 - ref: R13
   x: 114.88
   y: 45.29
 - ref: R14
-  x: 117.86
-  y: 50.95
+  x: 117.96
+  y: 50.27
   rot: 90.0
 - ref: R15
-  x: 116.41
-  y: 51.4
-  rot: 90.0
+  x: 115.77
+  y: 50.29
 - ref: R16
-  x: 105.92
-  y: 44.65
+  x: 106.3
+  y: 46.86
   rot: 90.0
 - ref: R17
-  x: 103.91
-  y: 48.26
-  rot: 90.0
+  x: 105.28
+  y: 46.86
+  rot: -90.0
 - ref: R18
-  x: 111.96
-  y: 57.71
+  x: 111.4
+  y: 42.21
 - ref: R19
-  x: 112.62
-  y: 43.23
-  rot: 90.0
+  x: 108.0
+  y: 34.8
+  rot: 180.0
 - ref: R2
   x: 97.42
   y: 94.77
   rot: 180.0
 - ref: R20
-  x: 111.96
-  y: 59.12
+  x: 111.4
+  y: 43.63
 - ref: R21
   x: 124.16
   y: 73.78
@@ -3113,13 +3178,13 @@ positions:
   rot: -90.0
   side: back
 - ref: R34
-  x: 123.24
-  y: 57.28
+  x: 123.55
+  y: 58.83
   rot: 90.0
   side: back
 - ref: R35
   x: 135.8
-  y: 62.59
+  y: 62.64
   rot: -90.0
   side: back
 - ref: R36
@@ -3142,42 +3207,38 @@ positions:
   y: 92.48
   rot: 180.0
 - ref: R40
-  x: 144.5
-  y: 57.43
+  x: 141.53
+  y: 58.93
 - ref: R41
-  x: 145.47
-  y: 40.84
+  x: 145.62
+  y: 37.29
   rot: 90.0
 - ref: R42
-  x: 144.59
-  y: 40.84
+  x: 144.83
+  y: 37.29
   rot: 90.0
 - ref: R43
   x: 131.16
   y: 51.49
 - ref: R44
-  x: 128.43
+  x: 128.27
   y: 30.4
   rot: 90.0
-- ref: R46
-  x: 141.69
-  y: 52.75
-  rot: -90.0
 - ref: R47
-  x: 129.31
+  x: 129.06
   y: 30.4
   rot: 90.0
 - ref: R48
-  x: 131.52
+  x: 131.03
   y: 36.4
   rot: 90.0
 - ref: R49
-  x: 130.64
+  x: 130.24
   y: 36.4
   rot: 90.0
 - ref: R5
-  x: 140.37
-  y: 83.31
+  x: 137.34
+  y: 86.23
   rot: 90.0
 - ref: R50
   x: 142.92
@@ -3188,27 +3249,20 @@ positions:
   y: 52.75
   rot: -90.0
 - ref: R52
-  x: 142.53
-  y: 41.61
+  x: 142.9
+  y: 39.32
   rot: 90.0
 - ref: R53
-  x: 143.41
-  y: 41.61
+  x: 143.69
+  y: 39.32
   rot: 90.0
-- ref: R54
-  x: 135.51
-  y: 45.82
-  rot: -45.0
-- ref: R55
-  x: 129.02
-  y: 49.89
-  rot: -90.0
 - ref: R56
-  x: 135.05
-  y: 46.89
-  rot: -45.0
+  x: 127.89
+  y: 47.93
+  rot: 90.0
+  side: back
 - ref: R57
-  x: 127.83
+  x: 127.89
   y: 49.89
   rot: -90.0
 - ref: R58
@@ -3219,8 +3273,8 @@ positions:
   y: 61.42
   rot: -90.0
 - ref: R6
-  x: 142.28
-  y: 83.31
+  x: 139.24
+  y: 86.23
   rot: 90.0
 - ref: R60
   x: 86.17
@@ -3230,157 +3284,156 @@ positions:
   y: 48.99
   rot: 180.0
 - ref: R62
-  x: 90.94
+  x: 92.84
   y: 48.99
 - ref: R63
-  x: 90.94
+  x: 92.84
   y: 47.29
 - ref: R64
-  x: 109.96
-  y: 29.46
-  rot: 90.0
+  x: 100.81
+  y: 52.98
+  rot: -90.0
 - ref: R65
-  x: 91.29
-  y: 29.46
-  rot: 90.0
+  x: 79.32
+  y: 49.58
+  rot: 180.0
 - ref: R66
   x: 107.25
-  y: 115.76
+  y: 113.47
 - ref: R67
   x: 116.4
-  y: 117.05
+  y: 114.76
   rot: 180.0
 - ref: R68
-  x: 79.5
-  y: 55.86
+  x: 74.73
+  y: 86.39
 - ref: R69
   x: 107.27
-  y: 118.05
+  y: 115.76
 - ref: R7
-  x: 87.22
-  y: 68.43
-  rot: 180.0
+  x: 89.77
+  y: 68.34
+  rot: -90.0
 - ref: R70
   x: 116.39
-  y: 115.85
+  y: 113.56
   rot: 180.0
 - ref: R71
   x: 116.4
-  y: 114.64
+  y: 112.34
   rot: 180.0
 - ref: R72
   x: 112.72
-  y: 112.72
+  y: 110.42
   rot: 90.0
 - ref: R73
   x: 111.58
-  y: 112.72
+  y: 110.42
   rot: 90.0
 - ref: R74
-  x: 77.5
-  y: 108.1
+  x: 80.04
+  y: 109.07
   rot: 180.0
 - ref: R75
-  x: 71.02
-  y: 55.87
+  x: 65.79
+  y: 84.58
+  rot: -90.0
 - ref: R76
   x: 85.51
-  y: 121.86
+  y: 119.56
   rot: -90.0
 - ref: R77
   x: 91.85
-  y: 122.96
+  y: 120.66
   rot: 90.0
 - ref: R78
   x: 90.73
-  y: 126.46
+  y: 124.17
   rot: -90.0
 - ref: R79
   x: 91.24
-  y: 124.89
+  y: 122.6
 - ref: R8
   x: 110.15
   y: 64.85
 - ref: R80
   x: 87.06
-  y: 125.16
+  y: 122.87
   rot: 180.0
 - ref: R81
   x: 86.93
-  y: 123.89
+  y: 121.6
   rot: 180.0
 - ref: R82
-  x: 101.99
-  y: 99.21
+  x: 102.93
+  y: 98.86
   rot: 180.0
 - ref: R83
-  x: 102.88
-  y: 102.77
+  x: 103.82
+  y: 102.41
 - ref: R84
-  x: 97.43
-  y: 109.47
-  rot: 90.0
+  x: 97.13
+  y: 109.01
+  rot: 180.0
 - ref: R85
-  x: 78.97
-  y: 109.5
+  x: 83.54
+  y: 109.73
 - ref: R86
-  x: 72.26
-  y: 89.25
+  x: 79.81
+  y: 86.49
   rot: 180.0
 - ref: R87
-  x: 106.81
-  y: 104.54
+  x: 107.24
+  y: 103.78
   rot: 180.0
 - ref: R88
-  x: 91.26
-  y: 104.34
+  x: 92.2
+  y: 104.19
   rot: 180.0
   side: back
 - ref: R89
-  x: 91.52
-  y: 101.14
+  x: 92.46
+  y: 100.78
   rot: -90.0
 - ref: R9
-  x: 92.07
-  y: 68.76
+  x: 91.29
+  y: 68.78
   rot: 180.0
 - ref: R90
-  x: 90.4
-  y: 101.14
+  x: 91.35
+  y: 100.78
   rot: 90.0
 - ref: R91
-  x: 89.18
-  y: 100.99
+  x: 90.13
+  y: 100.63
   rot: 90.0
 - ref: R92
-  x: 111.35
-  y: 94.51
-  rot: 180.0
+  x: 122.99
+  y: 83.49
 - ref: R93
-  x: 123.31
-  y: 96.76
+  x: 119.65
+  y: 96.78
   rot: 180.0
 - ref: R94
-  x: 129.58
-  y: 92.41
+  x: 130.9
+  y: 88.37
 - ref: R95
-  x: 122.85
-  y: 91.27
+  x: 119.68
+  y: 90.7
+  rot: -90.0
 - ref: R96
-  x: 128.49
-  y: 89.62
-  rot: -90.0
+  x: 127.88
+  y: 89.48
 - ref: R97
-  x: 127.35
-  y: 89.62
-  rot: -90.0
+  x: 128.39
+  y: 88.37
 - ref: SW1
   x: 113.0
   y: 67.24
   rot: -90.0
 - ref: SW2
-  x: 117.4
-  y: 64.49
+  x: 117.37
+  y: 64.36
   rot: -90.0
   side: back
 - ref: TH1
@@ -3398,8 +3451,8 @@ positions:
   rot: 180.0
   side: back
 - ref: U11
-  x: 144.28
-  y: 37.83
+  x: 144.48
+  y: 34.54
   rot: 90.0
 - ref: U12
   x: 131.24
@@ -3426,7 +3479,7 @@ positions:
   y: 52.42
   rot: -90.0
 - ref: U19
-  x: 93.32
+  x: 93.73
   y: 38.28
   rot: 180.0
   side: back
@@ -3440,63 +3493,69 @@ positions:
   side: back
 - ref: U21
   x: 102.32
-  y: 120.19
+  y: 117.89
   rot: 180.0
 - ref: U22
   x: 111.83
-  y: 117.64
+  y: 115.35
   rot: 180.0
 - ref: U23
-  x: 73.36
-  y: 95.5
+  x: 77.42
+  y: 90.89
   rot: 180.0
 - ref: U24
   x: 88.68
-  y: 120.92
+  y: 118.63
   rot: 90.0
 - ref: U25
-  x: 87.92
-  y: 103.85
+  x: 88.87
+  y: 103.49
   rot: 180.0
 - ref: U26
-  x: 126.28
-  y: 93.78
+  x: 122.62
+  y: 93.8
 - ref: U27
-  x: 134.97
-  y: 99.13
+  x: 132.61
+  y: 100.31
 - ref: U28
-  x: 134.97
-  y: 95.92
+  x: 132.9
+  y: 95.66
 - ref: U29
-  x: 134.97
-  y: 97.26
+  x: 132.25
+  y: 97.04
   side: back
 - ref: U3
   x: 119.74
   y: 46.41
   rot: 90.0
 - ref: U32
-  x: 92.79
-  y: 65.26
+  x: 101.59
+  y: 60.12
   rot: -90.0
+  side: back
+- ref: U33
+  x: 91.31
+  y: 65.66
+  rot: 45.0
+  side: back
 - ref: U4
   x: 108.25
   y: 44.7
   rot: 90.0
 - ref: U5
-  x: 113.79
-  y: 34.75
-  rot: 90.0
+  x: 114.3
+  y: 32.26
 - ref: U6
-  x: 113.86
-  y: 29.27
+  x: 114.3
+  y: 28.83
 - ref: U7
   x: 126.45
   y: 38.28
   rot: 90.0
 - ref: U8
-  x: 134.92
-  y: 39.8
+  x: 140.41
+  y: 39.7
+  rot: 180.0
   side: back
 - ref: U9
   x: 131.22
@@ -3511,13 +3570,35 @@ positions:
   y: 68.25
   rot: -90.0
 copper_pours:
+- net: +12V
+  layers: [B.Cu, F.Cu, In2.Cu, In3.Cu]
+- net: +1V2_SD
+  layers: [In3.Cu]
+- net: +3V3
+  layers: [F.Cu, In2.Cu]
+- net: +3V3_SD
+  layers: [In2.Cu]
 - net: +5V_Power
   layers: [F.Cu]
 - net: +5V_USB_A
+  layers: [F.Cu, In2.Cu]
+- net: +5V_USB_C_SD
+  layers: [F.Cu, In2.Cu, In3.Cu]
+- net: +5V_prefiltered
+  layers: [B.Cu, F.Cu, In2.Cu, In3.Cu]
+- net: /USB-C2/CS_1P
+  layers: [B.Cu]
+- net: AGND
   layers: [F.Cu]
 - net: GND
-  layers: [In1.Cu, In4.Cu]
+  layers: [B.Cu, F.Cu, In1.Cu, In4.Cu]
 - net: VBUS
   layers: [B.Cu]
+- net: VBUS-A1
+  layers: [F.Cu]
+- net: VBUS-A2
+  layers: [F.Cu]
+- net: VBUS_C1
+  layers: [In2.Cu, In3.Cu]
 - net: VCORE
-  layers: [In2.Cu]
+  layers: [F.Cu, In3.Cu]

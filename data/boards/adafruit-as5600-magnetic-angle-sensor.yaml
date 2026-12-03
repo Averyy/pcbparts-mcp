@@ -1,0 +1,203 @@
+name: Adafruit AS5600 Magnetic Angle Sensor
+slug: adafruit-as5600-magnetic-angle-sensor
+source: adafruit/Adafruit-AS5600-Magnetic-Angle-Sensor-PCB
+format: eagle
+description: 12-bit magnetic angle sensor (AS5600) on I2C with analog/PWM OUT pin and DIR jumper, 3.3 V LDO
+tags: [level-shifting, power-supply, sensors]
+key_ics: [AS5600]
+outline:
+  width_mm: 25.4
+  height_mm: 17.78
+design_rules:
+  layers: 2
+  min_trace: 8mil
+  min_clearance: 8mil
+  min_drill: 15.5mil
+  min_via: 8mil
+components:
+- ref: C1
+  value: 100nF
+  footprint: '0603'
+  decouples: U2
+- ref: C2
+  value: 10uF
+  footprint: 0805
+  decouples: U2
+- ref: C3
+  value: 10uF
+  footprint: 0805
+  decouples: U2
+- ref: CONN3
+  value: STEMMA QT
+  footprint: JST_SH4
+  lcsc: C2845363
+  pin_count: 6
+- ref: CONN4
+  value: STEMMA QT
+  footprint: JST_SH4
+  lcsc: C2845363
+  pin_count: 6
+- ref: D1
+  value: green LED
+  footprint: '0603'
+- ref: DIR
+  value: solder jumper (NC)
+  footprint: SJ-2
+  description: SMD Solder JUMPER
+- ref: JP1
+  value: 1x6 header
+  footprint: 1X06
+  pin_count: 6
+- ref: LED
+  value: solder jumper (NC)
+  footprint: SJ-2
+  description: SMD Solder JUMPER
+- ref: Q2
+  value: BSS138
+  footprint: SOT363
+  description: Dual N-Channel MOSFET
+  pin_count: 6
+- ref: R1
+  value: 10kohm
+  footprint: '0603'
+- ref: R2
+  value: 10kohm
+  footprint: '0603'
+  pullup: DIR
+- ref: R3
+  value: 10kohm
+  footprint: RESPACK_4X0603
+  pin_count: 8
+- ref: U2
+  value: AP2127K-3.3
+  footprint: SOT-23-5
+  description: SOT23-5 Fixed Voltage Regulators
+  pin_count: 5
+  nc_pins: {P4: '4'}
+- ref: X1
+  value: AS5600
+  footprint: SOIC8_150MIL
+  pin_count: 8
+nets:
+- name: 3.3V
+  pins:
+  - C1.1
+  - C3.1
+  - JP1.2
+  - LED.2
+  - Q2.1.G
+  - Q2.2.G
+  - R2.2
+  - R3.G$2.1
+  - R3.G$4.1
+  - U2.OUT
+  - X1.VDD3
+  - X1.VDD5
+  class: lowpower
+  trace_width: '0.3048'
+- name: DIR
+  pins: [DIR.2, R2.1, X1.DIR]
+- name: GND
+  pins:
+  - C1.2
+  - C2.2
+  - C3.2
+  - CONN3.G$1.GND
+  - CONN3.G$2.MT
+  - CONN3.G$3.MT
+  - CONN4.G$1.GND
+  - CONN4.G$2.MT
+  - CONN4.G$3.MT
+  - D1.C
+  - DIR.1
+  - JP1.3
+  - U2.GND
+  - X1.GND
+  class: highpower
+  trace_width: '0.3048'
+- name: N$1
+  pins: [D1.A, R1.1]
+- name: N$3
+  pins: [LED.1, R1.2]
+  class: lowpower
+  trace_width: '0.3048'
+- name: PWMOUT
+  pins: [JP1.6, X1.PWM]
+- name: SCL
+  pins: [CONN3.G$1.SCL, CONN4.G$1.SCL, JP1.4, Q2.1.D, R3.G$1.2]
+- name: SCL_3V
+  pins: [Q2.1.S, R3.G$2.2, X1.SCL]
+- name: SDA
+  pins: [CONN3.G$1.SDA, CONN4.G$1.SDA, JP1.5, Q2.2.D, R3.G$3.2]
+- name: SDA_3V
+  pins: [Q2.2.S, R3.G$4.2, X1.SDA]
+- name: VCC
+  pins:
+  - C2.1
+  - CONN3.G$1.V+
+  - CONN4.G$1.V+
+  - JP1.1
+  - R3.G$1.1
+  - R3.G$3.1
+  - U2.EN
+  - U2.IN
+  class: lowpower
+  trace_width: '0.3048'
+positions:
+- ref: C1
+  x: 17.08
+  y: 12.26
+  rot: 180.0
+- ref: C2
+  x: 8.0
+  y: 5.91
+- ref: C3
+  x: 8.06
+  y: 12.19
+- ref: CONN3
+  x: 22.35
+  y: 8.89
+  rot: 90.0
+- ref: CONN4
+  x: 3.05
+  y: 8.89
+  rot: 270.0
+- ref: D1
+  x: 3.56
+  y: 12.57
+  rot: 90.0
+- ref: DIR
+  x: 9.08
+  y: 11.56
+  rot: 90.0
+- ref: JP1
+  x: 12.7
+  y: 2.54
+- ref: LED
+  x: 5.02
+  y: 11.43
+  rot: 270.0
+- ref: Q2
+  x: 16.89
+  y: 6.1
+  rot: 90.0
+- ref: R1
+  x: 5.52
+  y: 12.64
+  rot: 90.0
+- ref: R2
+  x: 11.94
+  y: 13.46
+- ref: R3
+  x: 17.46
+  y: 9.65
+  rot: 180.0
+- ref: U2
+  x: 8.38
+  y: 9.14
+- ref: X1
+  x: 12.7
+  y: 8.89
+copper_pours:
+- net: GND
+  layers: [B.Cu, F.Cu]

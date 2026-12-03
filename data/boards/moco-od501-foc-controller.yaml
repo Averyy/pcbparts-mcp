@@ -274,6 +274,27 @@ components:
   lcsc: C375569
   mpn: E6C0606RGBC3UDA
   pin_count: 4
+- ref: NT1
+  value: net tie
+  footprint: NetTie-2_SMD_Pad0.5mm
+- ref: NT2
+  value: net tie
+  footprint: NetTie-2_SMD_Pad0.5mm
+- ref: NT3
+  value: net tie
+  footprint: NetTie-2_SMD_Pad0.5mm
+- ref: NT4
+  value: net tie
+  footprint: NetTie-2_SMD_Pad0.5mm
+- ref: NT5
+  value: net tie
+  footprint: NetTie-2_SMD_Pad0.5mm
+- ref: NT6
+  value: net tie
+  footprint: NetTie-2_SMD_Pad0.5mm
+- ref: NT7
+  value: net tie
+  footprint: NetTie-2_SMD_Pad0.5mm
 - ref: Q1
   value: CSD18540Q5B
   footprint: TDSON-8-1
@@ -523,6 +544,18 @@ nets:
   pins: [J6.Pin_1@1, Q2.S@1, Q2.S@2, Q2.S@3, Q5.D, U3.SHB]
 - name: /Motor Driver/OUTC
   pins: [J7.Pin_1@1, Q3.S@1, Q3.S@2, Q3.S@3, Q6.D, U3.SHC]
+- name: /Motor Driver/SNA
+  pins: [NT4.1, U3.SNA]
+- name: /Motor Driver/SNB
+  pins: [NT5.1, U3.SNB]
+- name: /Motor Driver/SNC
+  pins: [NT6.1, U3.SNC]
+- name: /Motor Driver/SPA
+  pins: [NT1.1, U3.SPA]
+- name: /Motor Driver/SPB
+  pins: [NT2.1, U3.SPB]
+- name: /Motor Driver/SPC
+  pins: [NT3.1, U3.SPC]
 - name: /Motor Driver/VDS
   pins: [R16.2, U3.VDS]
 - name: /SPI_MISO
@@ -601,6 +634,9 @@ nets:
   - J2.Pin_7
   - J2.Pin_8
   - J4.Pin_1@1
+  - NT4.2
+  - NT5.2
+  - NT6.2
   - R13.2
   - R17.2
   - R2.1
@@ -642,12 +678,14 @@ nets:
   pins: [C8.2, U3.CPL]
 - name: Net-(U3-VCP)
   pins: [C11.1, U3.VCP]
+- name: Net-(U3-VDRAIN)
+  pins: [NT7.2, U3.VDRAIN]
 - name: S
-  pins: [Q5.S@1, Q5.S@2, Q5.S@3, R8.1]
+  pins: [NT2.2, Q5.S@1, Q5.S@2, Q5.S@3, R8.1]
 - name: S_2
-  pins: [Q6.S@1, Q6.S@2, Q6.S@3, R9.1]
+  pins: [NT3.2, Q6.S@1, Q6.S@2, Q6.S@3, R9.1]
 - name: S_3
-  pins: [Q4.S@1, Q4.S@2, Q4.S@3, R7.1]
+  pins: [NT1.2, Q4.S@1, Q4.S@2, Q4.S@3, R7.1]
 - name: VDD
   pins: [C6.2, R12.1, R16.1, U3.DVDD]
 - name: Vdrive
@@ -675,6 +713,7 @@ nets:
   - C45.1
   - C9.2
   - J3.Pin_1@1
+  - NT7.1
   - Q1.D
   - Q2.D
   - Q3.D
@@ -909,6 +948,31 @@ positions:
   x: 122.0
   y: 95.0
   rot: 180.0
+- ref: NT1
+  x: 162.0
+  y: 108.0
+- ref: NT2
+  x: 162.0
+  y: 103.9
+- ref: NT3
+  x: 162.0
+  y: 84.0
+- ref: NT4
+  x: 158.0
+  y: 108.0
+  rot: 180.0
+- ref: NT5
+  x: 158.0
+  y: 103.9
+  rot: 180.0
+- ref: NT6
+  x: 158.0
+  y: 84.0
+  rot: 180.0
+- ref: NT7
+  x: 164.75
+  y: 117.75
+  rot: -90.0
 - ref: Q1
   x: 167.8
   y: 115.0

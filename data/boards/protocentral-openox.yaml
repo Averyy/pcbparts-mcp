@@ -316,9 +316,6 @@ components:
 - ref: U$35
   value: FUDCIALPOINTS
   footprint: FIDUCIALPOINTS
-- ref: U$7
-  value: CERT
-  footprint: CERT-SMALL-SILK
 - ref: U1
   value: AP2112K-3.3
   footprint: SOT-23-5
@@ -400,14 +397,14 @@ nets:
   pins: [C2.1, U$2.BG]
 - name: CHIP_PU
   pins: [C42.1, Q1.Q1.C, R8.1, U4.EN]
-- name: D
-  pins: [R17.2, U3.D+]
 - name: DIAG_END
   pins: [U$2.DIAG_END, U4.IO35]
+- name: DN
+  pins: [R19.2, U3.D-]
+- name: DP
+  pins: [R17.2, U3.D+]
 - name: DTR
   pins: [Q1.Q2.E, R9.1, U3.DTR]
-- name: D_2
-  pins: [R19.2, U3.D-]
 - name: EN
   pins: [U$24.P2, U1.EN]
 - name: GND
@@ -875,9 +872,6 @@ positions:
 - ref: U$35
   x: 4.0
   y: 4.0
-- ref: U$7
-  x: 57.55
-  y: 9.16
 - ref: U1
   x: 34.11
   y: 10.15

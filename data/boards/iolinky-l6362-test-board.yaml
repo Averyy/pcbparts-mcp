@@ -1,0 +1,120 @@
+name: IOLinky L6362 Test Board
+slug: iolinky-l6362-test-board
+source: TiNredmc/IOLinky
+format: eagle
+description: IO-Link device-side transceiver (L6362ATR) test board with supply and line resistors, decoupling
+key_ics: [L6362ATR]
+outline:
+  width_mm: 19.03
+  height_mm: 16.18
+design_rules:
+  layers: 2
+  min_trace: 6mil
+  min_clearance: 6mil
+  min_drill: 10mil
+  min_via: 5mil
+components:
+- ref: C1
+  value: 1uF
+  footprint: '0603'
+- ref: C2
+  value: 1pF
+  footprint: '0603'
+- ref: C3
+  value: 100nF
+  footprint: '0603'
+- ref: J1
+  value: '61300311121'
+  footprint: '61300311121'
+  mpn: '61300311121'
+  description: WR-PHD 2.54 mm THT Pin Header
+  pin_count: 3
+- ref: J2
+  value: '61300611121'
+  footprint: '61300611121'
+  mpn: '61300611121'
+  description: WR-PHD 2.54 mm THT Pin Header
+  pin_count: 6
+- ref: R1
+  value: 2kohm
+  footprint: '0603'
+- ref: R2
+  value: 10ohm
+  footprint: '0603'
+- ref: R3
+  value: 100ohm
+  footprint: '0603'
+- ref: U101
+  value: L6362ATR
+  footprint: VFDFPN12L_3X3X0P9_STM
+  mpn: L6362ATR
+  manufacturer: STMicroelectronics
+  pin_count: 13
+  nc_pins: {NC: '13'}
+nets:
+- name: C/Q
+  pins: [J1.2, R3.2, U101.OUTH, U101.OUTL]
+- name: EN/DIAG
+  pins: [J2.3, U101.EN/DIAG]
+- name: GND
+  pins: [J2.6, R2.1]
+- name: GNDIO
+  pins: [C1.2, C2.2, C3.2, J1.3, R2.2, U101.GND]
+- name: I/Q
+  pins: [C2.1, R3.1, U101.I/Q]
+- name: OL
+  pins: [J2.5, R1.1, U101.OL]
+- name: UART_RX
+  pins: [J2.2, U101.IN2]
+- name: UART_TX
+  pins: [J2.4, U101.OUTI/Q]
+- name: VIOL
+  pins: [C1.1, J1.1, U101.VCC]
+- name: VREG
+  pins: [C3.1, J2.1, R1.2, U101.IN1, U101.SEL, U101.VDD]
+positions:
+- ref: C1
+  x: 9.63
+  y: 10.78
+  rot: 180.0
+- ref: C2
+  x: 12.41
+  y: 7.6
+  rot: 270.0
+- ref: C3
+  x: 6.67
+  y: 10.79
+- ref: J1
+  x: 17.49
+  y: 8.55
+  rot: 270.0
+- ref: J2
+  x: 1.84
+  y: 8.19
+  rot: 270.0
+- ref: R1
+  x: 5.9
+  y: 5.77
+  rot: 270.0
+- ref: R2
+  x: 5.08
+  y: 1.98
+- ref: R3
+  x: 14.58
+  y: 8.48
+- ref: U101
+  x: 8.92
+  y: 8.24
+copper_pours:
+- net: C/Q
+  layers: [B.Cu, F.Cu]
+- net: GND
+  layers: [B.Cu, F.Cu]
+- net: GNDIO
+  layers: [B.Cu, F.Cu]
+- net: I/Q
+  layers: [F.Cu]
+- net: VIOL
+  layers: [F.Cu]
+- net: VREG
+  layers: [F.Cu]

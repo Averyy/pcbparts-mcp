@@ -1,0 +1,1166 @@
+name: Olimex USB-4SERIAL
+slug: olimex-usb-4serial
+source: OLIMEX/USB-4SERIAL
+format: kicad_legacy
+description: Quad USB-UART bridge (CH9344L) with RS-232 transceivers (ST3232) on four DB9 ports
+tags: [power-supply, rs232, rs485, usb]
+key_ics: [CH9344L, ST3232, YD3082E]
+outline:
+  width_mm: 149.86
+  height_mm: 35.56
+design_rules:
+  layers: 2
+  min_trace: 0.254mm
+  min_clearance: 0.229mm
+  min_drill: 0.6mm
+  min_via: 1mm
+components:
+- ref: C1
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  tolerance: 10%
+  dielectric: X7R
+  decouples: U1
+- ref: C10
+  value: 20pF
+  footprint: '0603'
+  voltage: 50V
+  tolerance: 5%
+  dielectric: C0G
+- ref: C11
+  value: 39pF
+  footprint: '0402'
+  voltage: 50V
+  tolerance: 5%
+  dielectric: C0G
+- ref: C12
+  value: 39pF
+  footprint: '0402'
+  voltage: 50V
+  tolerance: 5%
+  dielectric: C0G
+- ref: C14
+  value: 22uF
+  footprint: '0603'
+  voltage: 6.3V
+  tolerance: 20%
+  dielectric: X5R
+- ref: C15
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  tolerance: 10%
+  dielectric: X7R
+- ref: C16
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  tolerance: 10%
+  dielectric: X7R
+- ref: C17
+  value: 22uF
+  footprint: '0603'
+  voltage: 6.3V
+  tolerance: 20%
+  dielectric: X5R
+- ref: C18
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  tolerance: 20%
+  dielectric: Y5V
+- ref: C19
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  tolerance: 20%
+  dielectric: Y5V
+- ref: C2
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  tolerance: 10%
+  dielectric: X7R
+  decouples: U1
+- ref: C20
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  tolerance: 20%
+  dielectric: Y5V
+- ref: C21
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  tolerance: 20%
+  dielectric: Y5V
+- ref: C22
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  tolerance: 20%
+  dielectric: Y5V
+- ref: C23
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  tolerance: 20%
+  dielectric: Y5V
+- ref: C24
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  tolerance: 20%
+  dielectric: Y5V
+- ref: C25
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  tolerance: 20%
+  dielectric: Y5V
+- ref: C26
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  tolerance: 20%
+  dielectric: Y5V
+- ref: C27
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  tolerance: 20%
+  dielectric: Y5V
+- ref: C28
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  tolerance: 10%
+  dielectric: X7R
+  decouples: U2
+- ref: C29
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  tolerance: 20%
+  dielectric: Y5V
+- ref: C3
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  tolerance: 10%
+  dielectric: X7R
+  decouples: U1
+- ref: C30
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  tolerance: 20%
+  dielectric: Y5V
+- ref: C31
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  tolerance: 10%
+  dielectric: X7R
+  decouples: U3
+- ref: C32
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  tolerance: 20%
+  dielectric: Y5V
+- ref: C33
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  tolerance: 20%
+  dielectric: Y5V
+- ref: C34
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  tolerance: 10%
+  dielectric: X7R
+  decouples: U4
+- ref: C35
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  tolerance: 20%
+  dielectric: Y5V
+- ref: C36
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  tolerance: 20%
+  dielectric: Y5V
+- ref: C37
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  tolerance: 10%
+  dielectric: X7R
+  decouples: U5
+- ref: C38
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  tolerance: 20%
+  dielectric: Y5V
+- ref: C39
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  tolerance: 20%
+  dielectric: Y5V
+- ref: C4
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  tolerance: 10%
+  dielectric: X7R
+  decouples: U1
+- ref: C40
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  tolerance: 10%
+  dielectric: X7R
+  decouples: U6
+- ref: C41
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  tolerance: 20%
+  dielectric: Y5V
+- ref: C42
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  tolerance: 20%
+  dielectric: Y5V
+- ref: C43
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  tolerance: 10%
+  dielectric: X7R
+  decouples: U7
+- ref: C5
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  tolerance: 10%
+  dielectric: X7R
+  decouples: U1
+- ref: C6
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  tolerance: 10%
+  dielectric: X7R
+- ref: C7
+  value: 1uF
+  footprint: '0603'
+  voltage: 10V
+  tolerance: 10%
+  dielectric: X5R
+- ref: C8
+  value: 2.2uF
+  footprint: '0402'
+  voltage: 6.3V
+  tolerance: 20%
+  dielectric: X5R
+- ref: C9
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  tolerance: 10%
+  dielectric: X7R
+- ref: D1
+  value: 1N5819S4
+  footprint: SOD-123_1C-2A_KA
+- ref: GPIO11\RTS3
+  value: HN1x3
+  footprint: JP2
+  pin_count: 3
+- ref: JUMPERS1
+  value: HN2x3
+  footprint: HN2x3
+  pin_count: 6
+- ref: PWR_LED1
+  value: LED/Red/0603
+  footprint: '0603'
+- ref: Q1
+  value: 30MHz 20pF
+  footprint: Q_49U3HMS
+  tolerance: 30ppm
+- ref: R1
+  value: 120ohm
+  footprint: '1206'
+- ref: R10
+  value: 330ohm
+  footprint: '0402'
+- ref: R11
+  value: 120ohm
+  footprint: '1206'
+- ref: R12
+  value: 120ohm
+  footprint: '1206'
+- ref: R13
+  value: 12kohm
+  footprint: '0402'
+  pullup: /RI0#
+- ref: R14
+  value: 4.7kohm
+  footprint: '0603'
+  pulldown: JUMPERS1.2
+- ref: R15
+  value: 4.7kohm
+  footprint: '0603'
+  pullup: JUMPERS1.4
+- ref: R16
+  value: 4.7kohm
+  footprint: '0603'
+- ref: R2
+  value: 12kohm
+  footprint: '0402'
+  pulldown: /RSVD1
+- ref: R3
+  value: 5.1kohm
+  footprint: '0603'
+  pulldown: /CC2
+- ref: R4
+  value: 5.1kohm
+  footprint: '0603'
+  pulldown: /CC1
+- ref: R6
+  value: 330ohm
+  footprint: '0402'
+- ref: R7
+  value: 330ohm
+  footprint: '0402'
+- ref: R8
+  value: 330ohm
+  footprint: '0402'
+- ref: R9
+  value: 330ohm
+  footprint: '0402'
+- ref: RS232_1
+  value: DB9_BMR
+  footprint: DB9_BMR(MALE)
+  pin_count: 11
+- ref: RS232_2
+  value: DB9_BMR
+  footprint: DB9_BMR(MALE)
+  pin_count: 11
+  nc_pins: {'1': '1', '4': '4', '6': '6', '9': '9'}
+- ref: RS232_3
+  value: DB9_BMR
+  footprint: DB9_BMR(MALE)
+  pin_count: 11
+  nc_pins: {'1': '1', '4': '4', '6': '6', '9': '9'}
+- ref: RS232_4
+  value: DB9_BMR
+  footprint: DB9_BMR(MALE)
+  pin_count: 11
+  nc_pins: {'1': '1', '4': '4', '6': '6', '9': '9'}
+- ref: RS232_4\RS485
+  value: HN1x3
+  footprint: JP2
+  pin_count: 3
+- ref: RS485
+  value: TB3-5MM
+  footprint: TB3-5mm
+  pin_count: 3
+- ref: RST_BUT1
+  value: YTS-A016-X
+  footprint: YTS-A016-X
+- ref: Serial1
+  value: MK-D-03-LF
+  footprint: MK-D-03-LF(WF3S)_(CI3103P1V00_CVILUX)
+  pin_count: 3
+- ref: Serial2
+  value: MK-D-03-LF
+  footprint: MK-D-03-LF(WF3S)_(CI3103P1V00_CVILUX)
+  pin_count: 3
+- ref: Serial3
+  value: MK-D-03-LF
+  footprint: MK-D-03-LF(WF3S)_(CI3103P1V00_CVILUX)
+  pin_count: 3
+- ref: Serial4
+  value: MK-D-03-LF
+  footprint: MK-D-03-LF(WF3S)_(CI3103P1V00_CVILUX)
+  pin_count: 3
+- ref: T1
+  value: LMUN2211LT1G
+  footprint: SOT23
+  pin_count: 3
+- ref: TVS1
+  value: ESD5302F-3/TR
+  footprint: SOT-23-3
+  pin_count: 3
+- ref: U1
+  value: CH9344L
+  footprint: LQFP48
+  pin_count: 48
+  nc_pins: {'4': '4', '5': '5', '6': '6', '7': '7', '8': '8', '9': '9', '10': '10', '17': '17'}
+- ref: U2
+  value: ST3232BDR
+  footprint: SO-16
+  description: 3 to 5.5 V, low-power, up to 400 kbs RS-232 drivers and receivers
+  manufacturer: STMicroelectronics
+  pin_count: 16
+- ref: U3
+  value: ST3232BDR
+  footprint: SO-16
+  description: 3 to 5.5 V, low-power, up to 400 kbs RS-232 drivers and receivers
+  manufacturer: STMicroelectronics
+  pin_count: 16
+- ref: U4
+  value: ST3232BDR
+  footprint: SO-16
+  description: 3 to 5.5 V, low-power, up to 400 kbs RS-232 drivers and receivers
+  manufacturer: STMicroelectronics
+  pin_count: 16
+- ref: U5
+  value: ST3232BDR
+  footprint: SO-16
+  description: 3 to 5.5 V, low-power, up to 400 kbs RS-232 drivers and receivers
+  manufacturer: STMicroelectronics
+  pin_count: 16
+- ref: U6
+  value: ST3232BDR
+  footprint: SO-16
+  description: 3 to 5.5 V, low-power, up to 400 kbs RS-232 drivers and receivers
+  manufacturer: STMicroelectronics
+  pin_count: 16
+- ref: U7
+  value: YD3082EESA
+  footprint: SOIC-8_150mil
+  pin_count: 8
+- ref: USB-C1
+  value: USB-C
+  footprint: USB2.0_TYPE-C(A40-00119-A52-12)
+  mpn: A40-00119-A52-12
+  pin_count: 17
+  nc_pins: {A8: A8, B8: B8}
+- ref: VR1
+  value: AMS1117-3.3
+  footprint: SOT223
+  pin_count: 3
+nets:
+- name: +3V3
+  pins:
+  - C1.1
+  - C16.2
+  - C17.1
+  - C2.1
+  - C28.2
+  - C3.1
+  - C31.2
+  - C34.2
+  - C37.2
+  - C4.1
+  - C40.2
+  - C43.2
+  - C5.1
+  - R1.2
+  - R13.2
+  - R15.1
+  - R6.1
+  - U1.18
+  - U1.2
+  - U1.27
+  - U1.33
+  - U1.48
+  - U2.16
+  - U3.16
+  - U4.16
+  - U5.16
+  - U6.16
+  - U7.8
+  - VR1.2
+- name: +5V_USB
+  pins:
+  - C14.1
+  - C15.2
+  - USB-C1.A4
+  - USB-C1.A9
+  - USB-C1.B4
+  - USB-C1.B9
+  - VR1.3
+- name: /CC1
+  pins: [R4.2, USB-C1.A5]
+- name: /CC2
+  pins: [R3.2, USB-C1.B5]
+- name: /CTS0
+  pins: [U1.26, U2.9]
+- name: /CTS1
+  pins: [U1.11, U4.9]
+- name: /CTS2
+  pins: [U1.13, U5.9]
+- name: /CTS3
+  pins: [U1.15, U6.9]
+- name: /DCD0
+  pins: [U1.23, U3.9]
+- name: /DSR0
+  pins: [U1.25, U3.12]
+- name: /DTE0_CD
+  pins: [RS232_1.1, U3.8]
+- name: /DTE0_CTS
+  pins: [RS232_1.8, U2.8]
+- name: /DTE0_DSR
+  pins: [RS232_1.6, U3.13]
+- name: /DTE0_DTR
+  pins: [RS232_1.4, U3.14]
+- name: /DTE0_RD
+  pins: [RS232_1.2, U2.13]
+- name: /DTE0_RI
+  pins: [R16.1, RS232_1.9]
+- name: /DTE0_RTS
+  pins: [RS232_1.7, U2.7]
+- name: /DTE0_TD
+  pins: [RS232_1.3, U2.14]
+- name: /DTE1_CTS
+  pins: [RS232_2.8, U4.8]
+- name: /DTE1_RD
+  pins: [RS232_2.2, U4.13]
+- name: /DTE1_RTS
+  pins: [RS232_2.7, U4.7]
+- name: /DTE1_TD
+  pins: [RS232_2.3, U4.14]
+- name: /DTE2_CTS
+  pins: [RS232_3.8, U5.8]
+- name: /DTE2_RD
+  pins: [RS232_3.2, U5.13]
+- name: /DTE2_RTS
+  pins: [RS232_3.7, U5.7]
+- name: /DTE2_TD
+  pins: [RS232_3.3, U5.14]
+- name: /DTE3_CTS
+  pins: [RS232_4.8, U6.8]
+- name: /DTE3_RD
+  pins: [RS232_4.2, U6.13]
+- name: /DTE3_RTS
+  pins: [RS232_4.7, U6.7]
+- name: /DTE3_TD
+  pins: [RS232_4.3, U6.14]
+- name: /DTR0
+  pins: [U1.21, U3.11]
+- name: /GPIO11
+  pins: [GPIO11\RTS3.1, U1.47]
+- name: /RI0#
+  pins: [R13.1, T1.3, U1.24]
+- name: /RS485_A
+  pins: [JUMPERS1.3, JUMPERS1.5, RS485.2, TVS1.2, U7.6]
+- name: /RS485_B
+  pins: [JUMPERS1.1, R11.2, RS485.1, TVS1.1, U7.7]
+- name: /RS485_GND
+  pins: [R12.2, RS485.3]
+- name: /RST#
+  pins: [C9.1, RST_BUT1.2, U1.38]
+- name: /RSVD1
+  pins: [C10.1, R2.2, U1.30]
+- name: /RTS0
+  pins: [U1.20, U2.10]
+- name: /RTS1
+  pins: [U1.12, U4.10]
+- name: /RTS2
+  pins: [U1.14, U5.10]
+- name: /RTS3
+  pins: [GPIO11\RTS3.3, U1.16, U6.10]
+- name: /RXD0
+  pins: [R7.1, Serial1.2, U1.22]
+- name: /RXD1
+  pins: [R8.1, Serial2.2, U1.44]
+- name: /RXD2
+  pins: [R9.1, Serial3.2, U1.42]
+- name: /RXD3
+  pins: [RS232_4\RS485.2, U1.40]
+- name: /RXD3_RS232
+  pins: [R10.1, RS232_4\RS485.1, Serial4.2]
+- name: /RXD3_RS485
+  pins: [RS232_4\RS485.3, U7.1]
+- name: /TXD0
+  pins: [Serial1.1, U1.19, U2.11]
+- name: /TXD1
+  pins: [Serial2.1, U1.45, U4.11]
+- name: /TXD2
+  pins: [Serial3.1, U1.43, U5.11]
+- name: /TXD3
+  pins: [Serial4.1, U1.41, U6.11, U7.4]
+- name: /V12O
+  pins: [C6.1, C7.1, C8.1, U1.3, U1.35]
+- name: GND
+  pins:
+  - C1.2
+  - C10.2
+  - C11.2
+  - C12.2
+  - C14.2
+  - C15.1
+  - C16.1
+  - C17.2
+  - C2.2
+  - C28.1
+  - C29.1
+  - C3.2
+  - C30.1
+  - C31.1
+  - C32.1
+  - C33.1
+  - C34.1
+  - C35.1
+  - C36.1
+  - C37.1
+  - C38.1
+  - C39.1
+  - C4.2
+  - C40.1
+  - C41.1
+  - C42.1
+  - C43.1
+  - C5.2
+  - C6.2
+  - C7.2
+  - C8.2
+  - C9.2
+  - D1.2
+  - PWR_LED1.1
+  - R1.1
+  - R12.1
+  - R14.1
+  - R2.1
+  - R3.1
+  - R4.1
+  - RS232_1.5
+  - RS232_1.G1
+  - RS232_1.G2
+  - RS232_2.5
+  - RS232_2.G1
+  - RS232_2.G2
+  - RS232_3.5
+  - RS232_3.G1
+  - RS232_3.G2
+  - RS232_4.5
+  - RS232_4.G1
+  - RS232_4.G2
+  - RST_BUT1.1
+  - Serial1.3
+  - Serial2.3
+  - Serial3.3
+  - Serial4.3
+  - T1.2
+  - TVS1.3
+  - U1.1
+  - U1.34
+  - U2.15
+  - U3.15
+  - U4.15
+  - U5.15
+  - U6.15
+  - U7.5
+  - USB-C1.0
+  - USB-C1.A1
+  - USB-C1.A12
+  - USB-C1.B1
+  - USB-C1.B12
+  - VR1.1
+- name: Net-(C11-Pad1)
+  pins: [C11.1, Q1.1, U1.29]
+- name: Net-(C12-Pad1)
+  pins: [C12.1, Q1.2, U1.28]
+- name: Net-(C18-Pad1)
+  pins: [C18.1, U2.1]
+- name: Net-(C18-Pad2)
+  pins: [C18.2, U2.3]
+- name: Net-(C19-Pad1)
+  pins: [C19.1, U2.4]
+- name: Net-(C19-Pad2)
+  pins: [C19.2, U2.5]
+- name: Net-(C20-Pad1)
+  pins: [C20.1, U3.1]
+- name: Net-(C20-Pad2)
+  pins: [C20.2, U3.3]
+- name: Net-(C21-Pad1)
+  pins: [C21.1, U3.4]
+- name: Net-(C21-Pad2)
+  pins: [C21.2, U3.5]
+- name: Net-(C22-Pad1)
+  pins: [C22.1, U4.1]
+- name: Net-(C22-Pad2)
+  pins: [C22.2, U4.3]
+- name: Net-(C23-Pad1)
+  pins: [C23.1, U4.4]
+- name: Net-(C23-Pad2)
+  pins: [C23.2, U4.5]
+- name: Net-(C24-Pad1)
+  pins: [C24.1, U5.1]
+- name: Net-(C24-Pad2)
+  pins: [C24.2, U5.3]
+- name: Net-(C25-Pad1)
+  pins: [C25.1, U5.4]
+- name: Net-(C25-Pad2)
+  pins: [C25.2, U5.5]
+- name: Net-(C26-Pad1)
+  pins: [C26.1, U6.1]
+- name: Net-(C26-Pad2)
+  pins: [C26.2, U6.3]
+- name: Net-(C27-Pad1)
+  pins: [C27.1, U6.4]
+- name: Net-(C27-Pad2)
+  pins: [C27.2, U6.5]
+- name: Net-(C29-Pad2)
+  pins: [C29.2, U2.2]
+- name: Net-(C30-Pad2)
+  pins: [C30.2, U2.6]
+- name: Net-(C32-Pad2)
+  pins: [C32.2, U3.2]
+- name: Net-(C33-Pad2)
+  pins: [C33.2, U3.6]
+- name: Net-(C35-Pad2)
+  pins: [C35.2, U4.2]
+- name: Net-(C36-Pad2)
+  pins: [C36.2, U4.6]
+- name: Net-(C38-Pad2)
+  pins: [C38.2, U5.2]
+- name: Net-(C39-Pad2)
+  pins: [C39.2, U5.6]
+- name: Net-(C41-Pad2)
+  pins: [C41.2, U6.2]
+- name: Net-(C42-Pad2)
+  pins: [C42.2, U6.6]
+- name: Net-(D1-Pad1)
+  pins: [D1.1, R16.2, T1.1]
+- name: Net-(GPIO11\RTS3-Pad2)
+  pins: [GPIO11\RTS3.2, U7.2, U7.3]
+- name: Net-(JUMPERS1-Pad2)
+  pins: [JUMPERS1.2, R14.2]
+- name: Net-(JUMPERS1-Pad4)
+  pins: [JUMPERS1.4, R15.2]
+- name: Net-(JUMPERS1-Pad6)
+  pins: [JUMPERS1.6, R11.1]
+- name: Net-(PWR_LED1-Pad2)
+  pins: [PWR_LED1.2, R6.2]
+- name: Net-(R10-Pad2)
+  pins: [R10.2, U6.12]
+- name: Net-(R7-Pad2)
+  pins: [R7.2, U2.12]
+- name: Net-(R8-Pad2)
+  pins: [R8.2, U4.12]
+- name: Net-(R9-Pad2)
+  pins: [R9.2, U5.12]
+- name: USB_D+
+  pins: [U1.31, USB-C1.A6, USB-C1.B6]
+- name: USB_D-
+  pins: [U1.32, USB-C1.A7, USB-C1.B7]
+positions:
+- ref: C1
+  x: 119.25
+  y: 91.57
+- ref: C10
+  x: 107.31
+  y: 78.61
+  rot: 180.0
+- ref: C11
+  x: 112.01
+  y: 73.03
+- ref: C12
+  x: 120.4
+  y: 73.03
+  rot: 180.0
+- ref: C14
+  x: 92.71
+  y: 80.01
+  rot: 90.0
+- ref: C15
+  x: 90.42
+  y: 82.68
+- ref: C16
+  x: 95.63
+  y: 79.38
+  rot: 180.0
+- ref: C17
+  x: 96.01
+  y: 80.9
+- ref: C18
+  x: 131.32
+  y: 84.07
+- ref: C19
+  x: 134.87
+  y: 84.07
+- ref: C2
+  x: 113.41
+  y: 79.5
+- ref: C20
+  x: 147.96
+  y: 84.07
+- ref: C21
+  x: 151.51
+  y: 84.07
+- ref: C22
+  x: 163.19
+  y: 84.09
+- ref: C23
+  x: 166.75
+  y: 84.09
+- ref: C24
+  x: 178.44
+  y: 84.07
+- ref: C25
+  x: 181.99
+  y: 84.07
+- ref: C26
+  x: 193.68
+  y: 84.07
+- ref: C27
+  x: 197.23
+  y: 84.07
+- ref: C28
+  x: 128.27
+  y: 75.06
+  rot: 90.0
+- ref: C29
+  x: 128.27
+  y: 77.85
+  rot: 270.0
+- ref: C3
+  x: 107.31
+  y: 81.92
+  rot: 180.0
+- ref: C30
+  x: 138.43
+  y: 84.07
+  rot: 180.0
+- ref: C31
+  x: 144.91
+  y: 75.06
+  rot: 90.0
+- ref: C32
+  x: 144.91
+  y: 77.85
+  rot: 270.0
+- ref: C33
+  x: 155.07
+  y: 84.07
+  rot: 180.0
+- ref: C34
+  x: 160.15
+  y: 75.06
+  rot: 90.0
+- ref: C35
+  x: 160.15
+  y: 77.85
+  rot: 270.0
+- ref: C36
+  x: 170.31
+  y: 84.07
+  rot: 180.0
+- ref: C37
+  x: 175.39
+  y: 75.06
+  rot: 90.0
+- ref: C38
+  x: 175.39
+  y: 77.85
+  rot: 270.0
+- ref: C39
+  x: 188.09
+  y: 84.07
+  rot: 180.0
+- ref: C4
+  x: 122.05
+  y: 81.15
+- ref: C40
+  x: 190.63
+  y: 75.06
+  rot: 90.0
+- ref: C41
+  x: 190.63
+  y: 77.85
+  rot: 270.0
+- ref: C42
+  x: 200.79
+  y: 84.07
+  rot: 180.0
+- ref: C43
+  x: 204.98
+  y: 75.95
+  rot: 90.0
+- ref: C5
+  x: 113.41
+  y: 91.57
+  rot: 180.0
+- ref: C6
+  x: 107.31
+  y: 83.44
+  rot: 180.0
+- ref: C7
+  x: 121.54
+  y: 90.17
+- ref: C8
+  x: 121.54
+  y: 91.57
+- ref: C9
+  x: 88.77
+  y: 84.2
+  rot: 180.0
+- ref: D1
+  x: 102.36
+  y: 77.09
+  rot: 270.0
+- ref: GPIO11\RTS3
+  x: 214.63
+  y: 90.17
+- ref: JUMPERS1
+  x: 205.1
+  y: 91.44
+- ref: PWR_LED1
+  x: 90.81
+  y: 71.88
+  rot: 270.0
+- ref: Q1
+  x: 116.2
+  y: 76.2
+- ref: R1
+  x: 99.82
+  y: 84.58
+  rot: 270.0
+- ref: R10
+  x: 186.69
+  y: 90.17
+  rot: 90.0
+- ref: R11
+  x: 214.63
+  y: 73.03
+  rot: 90.0
+- ref: R12
+  x: 214.63
+  y: 79.38
+  rot: 270.0
+- ref: R13
+  x: 95.63
+  y: 77.47
+  rot: 90.0
+- ref: R14
+  x: 205.49
+  y: 85.09
+  rot: 270.0
+- ref: R15
+  x: 207.01
+  y: 85.09
+  rot: 270.0
+- ref: R16
+  x: 100.33
+  y: 76.07
+  rot: 90.0
+- ref: R2
+  x: 107.31
+  y: 80.39
+- ref: R3
+  x: 87.5
+  y: 80.01
+  rot: 90.0
+- ref: R4
+  x: 87.5
+  y: 72.39
+  rot: 270.0
+- ref: R6
+  x: 92.33
+  y: 72.14
+  rot: 270.0
+- ref: R7
+  x: 128.52
+  y: 84.07
+  rot: 180.0
+- ref: R8
+  x: 143.51
+  y: 84.07
+- ref: R9
+  x: 159.26
+  y: 84.07
+- ref: RS232_1
+  x: 99.69
+  y: 66.04
+- ref: RS232_2
+  x: 133.99
+  y: 66.04
+- ref: RS232_3
+  x: 168.28
+  y: 66.04
+- ref: RS232_4
+  x: 202.56
+  y: 66.04
+- ref: RS232_4\RS485
+  x: 191.77
+  y: 90.17
+- ref: RS485
+  x: 222.88
+  y: 76.2
+  rot: 270.0
+- ref: RST_BUT1
+  x: 88.77
+  y: 88.14
+  rot: 90.0
+- ref: Serial1
+  x: 130.81
+  y: 90.17
+- ref: Serial2
+  x: 140.97
+  y: 90.17
+- ref: Serial3
+  x: 151.13
+  y: 90.17
+- ref: Serial4
+  x: 161.29
+  y: 90.17
+- ref: T1
+  x: 97.79
+  y: 76.45
+  rot: 90.0
+- ref: TVS1
+  x: 208.28
+  y: 72.39
+  rot: 270.0
+- ref: U1
+  x: 116.2
+  y: 85.72
+  rot: 45.0
+- ref: U2
+  x: 134.5
+  y: 77.85
+- ref: U3
+  x: 151.13
+  y: 77.85
+- ref: U4
+  x: 166.37
+  y: 77.85
+- ref: U5
+  x: 181.61
+  y: 77.85
+- ref: U6
+  x: 196.85
+  y: 77.85
+- ref: U7
+  x: 208.28
+  y: 78.74
+- ref: USB-C1
+  x: 80.01
+  y: 76.2
+  rot: 180.0
+- ref: VR1
+  x: 94.87
+  y: 86.61
+  rot: 90.0
+copper_pours:
+- net: +3V3
+  layers: [B.Cu, F.Cu]
+- net: +5V_USB
+  layers: [B.Cu, F.Cu]
+- net: /CTS1
+  layers: [B.Cu]
+- net: /CTS2
+  layers: [B.Cu, F.Cu]
+- net: /CTS3
+  layers: [B.Cu, F.Cu]
+- net: /DSR0
+  layers: [F.Cu]
+- net: /DTE0_CD
+  layers: [F.Cu]
+- net: /DTE0_CTS
+  layers: [B.Cu, F.Cu]
+- net: /DTE0_DSR
+  layers: [F.Cu]
+- net: /DTE0_DTR
+  layers: [F.Cu]
+- net: /DTE0_RD
+  layers: [B.Cu, F.Cu]
+- net: /DTE0_RI
+  layers: [B.Cu]
+- net: /DTE0_RTS
+  layers: [B.Cu, F.Cu]
+- net: /DTE0_TD
+  layers: [B.Cu, F.Cu]
+- net: /DTE1_CTS
+  layers: [B.Cu, F.Cu]
+- net: /DTE1_RD
+  layers: [F.Cu]
+- net: /DTE1_RTS
+  layers: [B.Cu, F.Cu]
+- net: /DTE1_TD
+  layers: [F.Cu]
+- net: /DTE2_CTS
+  layers: [F.Cu]
+- net: /DTE2_RD
+  layers: [F.Cu]
+- net: /DTE2_RTS
+  layers: [F.Cu]
+- net: /DTE2_TD
+  layers: [F.Cu]
+- net: /DTE3_CTS
+  layers: [F.Cu]
+- net: /DTE3_RD
+  layers: [F.Cu]
+- net: /DTE3_RTS
+  layers: [F.Cu]
+- net: /DTE3_TD
+  layers: [F.Cu]
+- net: /DTR0
+  layers: [B.Cu, F.Cu]
+- net: /GPIO11
+  layers: [B.Cu, F.Cu]
+- net: /GPIO2
+  layers: [B.Cu, F.Cu]
+- net: /GPIO5
+  layers: [B.Cu, F.Cu]
+- net: /GPIO8
+  layers: [F.Cu]
+- net: /RI0#
+  layers: [B.Cu, F.Cu]
+- net: /RS485_A
+  layers: [B.Cu, F.Cu]
+- net: /RS485_B
+  layers: [B.Cu, F.Cu]
+- net: /RS485_GND
+  layers: [F.Cu]
+- net: /RST#
+  layers: [B.Cu, F.Cu]
+- net: /RSVD1
+  layers: [B.Cu, F.Cu]
+- net: /RTS0
+  layers: [B.Cu, F.Cu]
+- net: /RTS1
+  layers: [B.Cu, F.Cu]
+- net: /RTS2
+  layers: [B.Cu, F.Cu]
+- net: /RTS3
+  layers: [B.Cu, F.Cu]
+- net: /RXD0
+  layers: [B.Cu, F.Cu]
+- net: /RXD1
+  layers: [B.Cu, F.Cu]
+- net: /RXD2
+  layers: [B.Cu, F.Cu]
+- net: /RXD3
+  layers: [B.Cu, F.Cu]
+- net: /RXD3_RS232
+  layers: [F.Cu]
+- net: /RXD3_RS485
+  layers: [B.Cu, F.Cu]
+- net: /TXD0
+  layers: [B.Cu, F.Cu]
+- net: /TXD1
+  layers: [B.Cu, F.Cu]
+- net: /TXD2
+  layers: [B.Cu, F.Cu]
+- net: /TXD3
+  layers: [B.Cu, F.Cu]
+- net: GND
+  layers: [B.Cu, F.Cu]
+- net: USB_D-
+  layers: [B.Cu, F.Cu]
+- net: ''
+  layers: [F&B.Cu]
+  keepout: true

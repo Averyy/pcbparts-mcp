@@ -2,7 +2,7 @@ name: Olimex LoRa-868-915
 slug: olimex-lora-868-915
 source: OLIMEX/LoRa-868-915
 format: kicad_legacy
-description: SX1276 LoRa transceiver, RF matching network
+description: LoRa transceiver module (SX1276), RF matching network fitted for 868 MHz (915 MHz values noted on the schematic)
 tags: [lora]
 key_ics: [SX1276]
 outline:
@@ -18,48 +18,86 @@ components:
 - ref: C1
   value: 15pF
   footprint: '0402'
+  voltage: 50V
+  tolerance: 5%
+  dielectric: C0G
 - ref: C10
   value: 22uF
   footprint: '0603'
+  voltage: 6.3V
+  tolerance: 20%
+  dielectric: X5R
 - ref: C11
   value: 4.7pF
   footprint: '0402'
-- ref: C12
-  value: n.a.
-  footprint: '0402'
+  dielectric: C0G
+  voltage: 50V
+  tolerance: 0.1pF
 - ref: C13
-  value: see table
+  value: 4.2pF
   footprint: '0402'
+  dielectric: NP0
+  voltage: 25V
+  tolerance: 0.25pF
 - ref: C19
   value: 2.2pF
   footprint: '0402'
+  dielectric: C0G
+  tolerance: 0.1pF
 - ref: C2
   value: 15pF
   footprint: '0402'
+  voltage: 50V
+  tolerance: 5%
+  dielectric: C0G
 - ref: C20
   value: 100nF
   footprint: '0402'
+  voltage: 10V
+  dielectric: X5R
+  tolerance: 20%
 - ref: C3
   value: 100nF
   footprint: '0402'
+  voltage: 10V
+  dielectric: X5R
+  tolerance: 20%
 - ref: C4
   value: 100nF
   footprint: '0402'
+  voltage: 10V
+  dielectric: X5R
+  tolerance: 20%
 - ref: C5
   value: 100nF
   footprint: '0402'
+  voltage: 10V
+  dielectric: X5R
+  tolerance: 20%
 - ref: C6
   value: 100nF
   footprint: '0402'
+  voltage: 10V
+  dielectric: X5R
+  tolerance: 20%
 - ref: C7
   value: 10nF
   footprint: '0402'
+  dielectric: X7R
+  voltage: 50V
+  tolerance: 10%
 - ref: C8
   value: 47pF
   footprint: '0402'
+  dielectric: C0G
+  voltage: 50V
+  tolerance: 5%
 - ref: C9
   value: 33pF
   footprint: '0402'
+  voltage: 50V
+  tolerance: 5%
+  dielectric: C0G
 - ref: CON1
   value: 1x8 header
   footprint: HN1x8_EDGE
@@ -69,33 +107,30 @@ components:
   footprint: HN1x8_EDGE
   pin_count: 8
 - ref: EXT_ANT1
-  value: U.FL
+  value: U.FL-R-SMT-1
   footprint: U.FL-R-SMT-1
-- ref: JANT1
-  value: TESTPAD
-  footprint: TP_SMD
 - ref: L2
   value: 33nH
   footprint: '0402'
+  tolerance: 5%
 - ref: L3
   value: 6.8nH
   footprint: '0402'
+  tolerance: 5%
 - ref: L4
   value: 10nH
   footprint: '0402'
 - ref: L5
-  value: see table
+  value: 8.2nH
   footprint: '0402'
-- ref: SHIELD1
-  value: TESTPAD
-  footprint: Shield1620
+  tolerance: 0.3nH
 - ref: U1
-  value: SX1276
+  value: SX1276IMLTRT
   footprint: QFN-28_EP_6x6
   pin_count: 29
   nc_pins: {'1': '1', '20': '20', '27': '27', '28': '28'}
 - ref: X1
-  value: 32.000MHz_10ppm
+  value: 32.000MHz/10ppm/10pF/4P/2016
   footprint: SMD2016_4p
   pin_count: 4
 nets:
@@ -141,7 +176,6 @@ nets:
   - CON2.8
   - EXT_ANT1.2
   - L3.1
-  - SHIELD1.1
   - U1.15
   - U1.23
   - U1.26
@@ -151,9 +185,9 @@ nets:
 - name: Net-(C1-Pad1)
   pins: [C1.1, U1.6, X1.1]
 - name: Net-(C11-Pad1)
-  pins: [C11.1, C12.2, L4.2, L5.1]
+  pins: [C11.1, L4.2, L5.1]
 - name: Net-(C12-Pad1)
-  pins: [C12.1, C13.1, EXT_ANT1.1, JANT1.1, L5.2]
+  pins: [C13.1, EXT_ANT1.1, L5.2]
 - name: Net-(C19-Pad1)
   pins: [C19.1, L3.2, U1.21]
 - name: Net-(C19-Pad2)
@@ -180,57 +214,54 @@ nets:
   - U1.3
 positions:
 - ref: C1
-  x: 90.47
-  y: 56.15
+  x: 90.93
+  y: 57.4
 - ref: C10
-  x: 79.47
-  y: 70.14
+  x: 80.14
+  y: 69.22
   rot: 270.0
 - ref: C11
-  x: 84.3
-  y: 70.26
-- ref: C12
-  x: 83.8
-  y: 71.76
-  rot: 90.0
-- ref: C13
-  x: 81.2
-  y: 72.26
+  x: 82.17
+  y: 71.69
   rot: 180.0
+- ref: C13
+  x: 85.34
+  y: 73.66
 - ref: C19
-  x: 82.04
-  y: 66.04
+  x: 82.17
+  y: 65.79
 - ref: C2
   x: 90.93
-  y: 60.6
+  y: 61.34
 - ref: C20
-  x: 84.05
-  y: 65.58
-  rot: 270.0
+  x: 84.2
+  y: 65.15
+  rot: 180.0
 - ref: C3
   x: 90.93
-  y: 63.12
+  y: 63.37
 - ref: C4
-  x: 90.93
-  y: 64.39
+  x: 89.15
+  y: 64.14
+  rot: 270.0
 - ref: C5
   x: 90.93
-  y: 61.85
+  y: 62.36
 - ref: C6
-  x: 82.25
-  y: 56.24
+  x: 81.41
+  y: 56.26
   rot: 180.0
 - ref: C7
-  x: 86.7
-  y: 66.0
+  x: 86.36
+  y: 65.53
   rot: 180.0
 - ref: C8
-  x: 86.7
-  y: 67.2
+  x: 86.36
+  y: 66.8
   rot: 180.0
 - ref: C9
-  x: 82.73
-  y: 67.76
+  x: 82.68
+  y: 68.33
   rot: 90.0
 - ref: CON1
   x: 73.66
@@ -244,34 +275,27 @@ positions:
   x: 81.83
   y: 77.98
   rot: 180.0
-- ref: JANT1
-  x: 81.83
-  y: 73.55
 - ref: L2
-  x: 84.35
-  y: 67.23
+  x: 83.19
+  y: 66.8
 - ref: L3
-  x: 80.26
-  y: 65.02
+  x: 81.15
+  y: 64.77
 - ref: L4
-  x: 82.7
-  y: 69.76
+  x: 82.68
+  y: 70.23
   rot: 270.0
 - ref: L5
-  x: 82.7
-  y: 71.76
+  x: 82.68
+  y: 73.15
   rot: 270.0
-- ref: SHIELD1
-  x: 85.09
-  y: 64.77
-  rot: 90.0
 - ref: U1
   x: 84.7
   y: 60.6
   rot: 180.0
 - ref: X1
-  x: 90.55
-  y: 58.4
+  x: 90.93
+  y: 59.31
   rot: 270.0
 copper_pours:
 - net: GND

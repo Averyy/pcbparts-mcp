@@ -1,0 +1,804 @@
+name: Homething C6 Remote
+slug: homething-c6-remote
+source: landonr/homething-c6
+format: kicad10
+description: 'Home Assistant ESPHome remote (XIAO-ESP32-C6): button expander (PCF8575DBR), IR receiver (TSOP6136) with IR
+  LED drive'
+tags: [audio, led-driver]
+key_ics: [XIAO-ESP32-C6, PCF8575DBR, TSOP6136, DMM-4026-B-I2S-R]
+outline:
+  width_mm: 37.0
+  height_mm: 130.0
+design_rules:
+  layers: 2
+  min_trace: 0.2mm
+  min_clearance: 0.203mm
+  min_drill: 0.3mm
+  min_via: 0.5mm
+components:
+- ref: C1
+  value: 1uF
+  footprint: 0805
+  digikey: https://www.digikey.com/en/products/detail/yageo/CC0805KKX7R9BB105/5195292
+  mouser: https://www.mouser.com/ProductDetail/YAGEO/CC0805KKX7R9BB105
+  mpn: CC0805KKX7R9BB105
+  manufacturer: Yageo
+  description: 'Capacitor: 1uF 50V X7R 0805 (decoupling)'
+  decouples: U3
+- ref: C3
+  value: 100nF
+  footprint: '0603'
+  digikey: https://www.digikey.com/en/products/detail/yageo/CC0603KRX7R9BB104/2103082
+  mouser: https://www.mouser.com/ProductDetail/YAGEO/CC0603KRX7R9BB104
+  mpn: CC0603KRX7R9BB104
+  manufacturer: Yageo
+  description: 'Capacitor: 100nF 50V X7R 0603 (U2 TSOP Vs filter)'
+- ref: C4
+  value: 1uF
+  footprint: 0805
+  manufacturer: Yageo
+  mpn: CC0805KKX7R9BB105
+  digikey: https://www.digikey.com/en/products/detail/yageo/CC0805KKX7R9BB105/5195292
+  mouser: https://www.mouser.com/ProductDetail/YAGEO/CC0805KKX7R9BB105
+  description: 'Capacitor: 1uF 50V X7R 0805 (led_vdd bulk, local charge for D2-D7)'
+- ref: C5
+  value: 100nF
+  footprint: '0603'
+  digikey: https://www.digikey.com/en/products/detail/yageo/CC0603KRX7R9BB104/2103082
+  mouser: https://www.mouser.com/ProductDetail/YAGEO/CC0603KRX7R9BB104
+  mpn: CC0603KRX7R9BB104
+  manufacturer: Yageo
+  description: 'Capacitor: 100nF 50V X7R 0603 (MK1 VDD decoupling)'
+- ref: D1
+  value: INL-3AHIR30
+  footprint: LED_D3.0mm_Horizontal_O1.27mm_Z2.0mm_IRBlack
+  digikey: https://www.digikey.com/en/products/detail/inolux/INL-3AHIR30/10384806
+  mouser: https://www.mouser.com/ProductDetail/Inolux/INL-3AHIR30
+  mpn: INL-3AHIR30
+  manufacturer: Inolux
+  description: 'IR Emitter: 940nm 3mm THT LED (leads bent 90 deg to top-edge notch = IR'
+- ref: D2
+  value: XL-2020RGBC-WS2812B
+  footprint: LED_XL-2020RGBC-WS2812B_PLCC4_2.0x2.0
+  manufacturer: XINGLIGHT
+  mpn: XL-2020RGBC-WS2812B
+  lcsc: C5349955
+  digikey: https://www.digikey.com/en/products/detail/xinglight/XL-2020RGBC-WS2812B/25672933
+  description: 'RGB LED: XL-2020RGBC-WS2812B addressable, integrated controller, 5mA/ch, VDD'
+  pin_count: 4
+- ref: D3
+  value: XL-2020RGBC-WS2812B
+  footprint: LED_XL-2020RGBC-WS2812B_PLCC4_2.0x2.0
+  manufacturer: XINGLIGHT
+  mpn: XL-2020RGBC-WS2812B
+  lcsc: C5349955
+  digikey: https://www.digikey.com/en/products/detail/xinglight/XL-2020RGBC-WS2812B/25672933
+  description: 'RGB LED: XL-2020RGBC-WS2812B addressable, integrated controller, 5mA/ch, VDD'
+  pin_count: 4
+- ref: D4
+  value: XL-2020RGBC-WS2812B
+  footprint: LED_XL-2020RGBC-WS2812B_PLCC4_2.0x2.0
+  manufacturer: XINGLIGHT
+  mpn: XL-2020RGBC-WS2812B
+  lcsc: C5349955
+  digikey: https://www.digikey.com/en/products/detail/xinglight/XL-2020RGBC-WS2812B/25672933
+  description: 'RGB LED: XL-2020RGBC-WS2812B addressable, integrated controller, 5mA/ch, VDD'
+  pin_count: 4
+- ref: D5
+  value: XL-2020RGBC-WS2812B
+  footprint: LED_XL-2020RGBC-WS2812B_PLCC4_2.0x2.0
+  manufacturer: XINGLIGHT
+  mpn: XL-2020RGBC-WS2812B
+  lcsc: C5349955
+  digikey: https://www.digikey.com/en/products/detail/xinglight/XL-2020RGBC-WS2812B/25672933
+  description: 'RGB LED: XL-2020RGBC-WS2812B addressable, integrated controller, 5mA/ch, VDD'
+  pin_count: 4
+- ref: D6
+  value: XL-2020RGBC-WS2812B
+  footprint: LED_XL-2020RGBC-WS2812B_PLCC4_2.0x2.0
+  manufacturer: XINGLIGHT
+  mpn: XL-2020RGBC-WS2812B
+  lcsc: C5349955
+  digikey: https://www.digikey.com/en/products/detail/xinglight/XL-2020RGBC-WS2812B/25672933
+  description: 'RGB LED: XL-2020RGBC-WS2812B addressable, integrated controller, 5mA/ch, VDD'
+  pin_count: 4
+- ref: D7
+  value: XL-2020RGBC-WS2812B
+  footprint: LED_XL-2020RGBC-WS2812B_PLCC4_2.0x2.0
+  manufacturer: XINGLIGHT
+  mpn: XL-2020RGBC-WS2812B
+  lcsc: C5349955
+  digikey: https://www.digikey.com/en/products/detail/xinglight/XL-2020RGBC-WS2812B/25672933
+  description: 'RGB LED: XL-2020RGBC-WS2812B addressable, integrated controller, 5mA/ch, VDD'
+  pin_count: 4
+  nc_pins: {DOUT: '1'}
+- ref: ENC1
+  value: ANO-Rotary-Encoder
+  footprint: ANO-Rotary-Encoder
+  manufacturer: Adafruit
+  mpn: Adafruit 5001
+  prod_id: '5001'
+  digikey: https://www.digikey.com/en/products/detail/adafruit-industries-llc/5001/15277532
+  mouser: https://www.mouser.com/ProductDetail/Adafruit/5001
+  description: 'Rotary Encoder: ANO directional navigation + scroll wheel'
+  pin_count: 9
+- ref: J1
+  value: 1x2 1.25mm header
+  footprint: Molex_PicoBlade_53261-0271
+  manufacturer: Molex
+  mpn: 53261-0271
+  digikey: https://www.digikey.com/en/products/detail/molex/0532610271/699107
+  mouser: https://www.mouser.com/ProductDetail/Molex/53261-0271
+  lcsc: C177225
+  description: Battery connector, Molex PicoBlade 1.25 mm 2-pin right-angle SMD. Pin 1 BAT
+  pin_count: 3
+  nc_pins: {MountPin@MP: MP}
+- ref: J2
+  value: Qwiic connector
+  footprint: JST_SH_SM04B-SRSS-TB_1x04
+  manufacturer: JST
+  mpn: SM04B-SRSS-TB(LF)(SN)
+  lcsc: C160404
+  digikey: https://www.digikey.com/en/products/detail/jst-sales-america-inc/SM04B-SRSS-TB/926710
+  mouser: https://www.mouser.com/ProductDetail/JST-Commercial/SM04B-SRSS-TBLFSN
+  description: 'Qwiic I2C connector, JST SH 1.0 mm 4-pin right-angle: 1 GND, 2 +3.3V, 3 SDA, 4'
+  pin_count: 5
+  nc_pins: {MountPin@MP: MP}
+- ref: MK1
+  value: DMM-4026-B-I2S-R
+  footprint: MIC_DMM-4026-B-I2S-R
+  digikey: https://www.digikey.com/en/products/detail/pui-audio-inc/DMM-4026-B-I2S-R/11587483
+  mouser: https://www.mouser.com/ProductDetail/PUI-Audio/DMM-4026-B-I2S-R
+  mpn: DMM-4026-B-I2S-R
+  manufacturer: PUI Audio
+  description: 'Microphone: I2S MEMS, 24-bit, omnidirectional bottom port, 4.0x3.0mm'
+  pin_count: 7
+- ref: Q1
+  value: MMBT2222A
+  footprint: SOT-23
+  digikey: https://www.digikey.com/en/products/detail/nexperia-usa-inc/MMBT2222A-215/1156598
+  mouser: https://www.mouser.com/ProductDetail/Nexperia/MMBT2222A215
+  mpn: MMBT2222A,215
+  manufacturer: Nexperia
+  description: 'Transistor: NPN 40V 600mA SOT-23 (IR LED driver)'
+  pin_count: 3
+- ref: Q2
+  value: AO3401A
+  footprint: SOT-23
+  manufacturer: Alpha & Omega Semiconductor
+  mpn: AO3401A
+  digikey: https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AO3401A/1855773
+  lcsc: C15127
+  description: 'Transistor: P-channel MOSFET -30V -4A SOT-23 (led_vdd high-side switch)'
+  pin_count: 3
+- ref: Q3
+  value: AO3401A
+  footprint: SOT-23
+  manufacturer: Alpha & Omega Semiconductor
+  mpn: AO3401A
+  digikey: https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AO3401A/1855773
+  lcsc: C15127
+  description: 'Transistor: P-channel MOSFET -30V -4A SOT-23 (ir_vdd high-side switch)'
+  pin_count: 3
+- ref: Q4
+  value: MMBT2222A
+  footprint: SOT-23
+  digikey: https://www.digikey.com/en/products/detail/nexperia-usa-inc/MMBT2222A-215/1156598
+  mouser: https://www.mouser.com/ProductDetail/Nexperia/MMBT2222A215
+  mpn: MMBT2222A,215
+  manufacturer: Nexperia
+  description: 'Transistor: NPN 40V 600mA SOT-23 (USB detection)'
+  pin_count: 3
+- ref: R1
+  value: 470ohm
+  footprint: '0603'
+  digikey: https://www.digikey.com/en/products/detail/yageo/RC0603FR-07470RL/727256
+  mouser: https://www.mouser.com/ProductDetail/YAGEO/RC0603FR-07470RL
+  mpn: RC0603FR-07470RL
+  manufacturer: Yageo
+  description: 'Resistor: 470R 1% 0.1W 0603 (Q1 base)'
+- ref: R10
+  value: 1Mohm
+  footprint: '0603'
+  manufacturer: Yageo
+  mpn: RC0603FR-071ML
+  digikey: https://www.digikey.com/en/products/detail/yageo/RC0603FR-071ML/726844
+  mouser: https://www.mouser.com/ProductDetail/YAGEO/RC0603FR-071ML
+  description: 'Resistor: 1M 1% 0.1W 0603 (Q2 gate pull-up, holds led_vdd off by default)'
+- ref: R11
+  value: 1Mohm
+  footprint: '0603'
+  manufacturer: Yageo
+  mpn: RC0603FR-071ML
+  digikey: https://www.digikey.com/en/products/detail/yageo/RC0603FR-071ML/726844
+  mouser: https://www.mouser.com/ProductDetail/YAGEO/RC0603FR-071ML
+  description: 'Resistor: 1M 1% 0.1W 0603 (Q3 gate pull-up, holds ir_vdd off by default)'
+- ref: R12
+  value: 100kohm
+  footprint: '0603'
+  manufacturer: Yageo
+  mpn: RC0603FR-07100KL
+  digikey: https://www.digikey.com/en/products/detail/yageo/RC0603FR-07100KL/726889
+  mouser: https://www.mouser.com/ProductDetail/YAGEO/RC0603FR-07100KL
+  description: 'Resistor: 100k 1% 0.1W 0603 (MK1 SD pull-down)'
+  pulldown: sd
+- ref: R13
+  value: 100kohm
+  footprint: '0603'
+  manufacturer: Yageo
+  mpn: RC0603FR-07100KL
+  digikey: https://www.digikey.com/en/products/detail/yageo/RC0603FR-07100KL/726889
+  mouser: https://www.mouser.com/ProductDetail/YAGEO/RC0603FR-07100KL
+  description: 'Resistor: 100k 1% 0.1W 0603 (USB detection base resistor)'
+- ref: R14
+  value: 100kohm
+  footprint: '0603'
+  manufacturer: Yageo
+  mpn: RC0603FR-07100KL
+  digikey: https://www.digikey.com/en/products/detail/yageo/RC0603FR-07100KL/726889
+  mouser: https://www.mouser.com/ProductDetail/YAGEO/RC0603FR-07100KL
+  description: 'Resistor: 100k 1% 0.1W 0603 (USB detection collector pull-up)'
+  pullup: usb_present_n
+- ref: R15
+  value: 1Mohm
+  footprint: '0603'
+  manufacturer: Yageo
+  mpn: RC0603FR-071ML
+  digikey: https://www.digikey.com/en/products/detail/yageo/RC0603FR-071ML/726844
+  mouser: https://www.mouser.com/ProductDetail/YAGEO/RC0603FR-071ML
+  description: 'Resistor: 1M 1% 0.1W 0603 (USB detection base pull-down)'
+- ref: R3
+  value: 10ohm
+  footprint: '0603'
+  digikey: https://www.digikey.com/en/products/detail/yageo/RC0603FR-0710RL/726879
+  mouser: https://www.mouser.com/ProductDetail/YAGEO/RC0603FR-0710RL
+  mpn: RC0603FR-0710RL
+  manufacturer: Yageo
+  description: 'Resistor: 10R 1% 0.1W 0603 (D1 IR LED current limit)'
+- ref: R4
+  value: 4.7kohm
+  footprint: '0603'
+  digikey: https://www.digikey.com/en/products/detail/yageo/RC0603FR-074K7L/727212
+  mouser: https://www.mouser.com/ProductDetail/YAGEO/RC0603FR-074K7L
+  mpn: RC0603FR-074K7L
+  manufacturer: Yageo
+  description: 'Resistor: 4.7k 1% 0.1W 0603 (I2C SDA/SCL pull-up)'
+  pullup: sda
+- ref: R5
+  value: 4.7kohm
+  footprint: '0603'
+  digikey: https://www.digikey.com/en/products/detail/yageo/RC0603FR-074K7L/727212
+  mouser: https://www.mouser.com/ProductDetail/YAGEO/RC0603FR-074K7L
+  mpn: RC0603FR-074K7L
+  manufacturer: Yageo
+  description: 'Resistor: 4.7k 1% 0.1W 0603 (I2C SDA/SCL pull-up)'
+  pullup: scl
+- ref: R6
+  value: 100ohm
+  footprint: '0603'
+  digikey: https://www.digikey.com/en/products/detail/yageo/RC0603FR-07100RL/726888
+  mouser: https://www.mouser.com/ProductDetail/YAGEO/RC0603FR-07100RL
+  mpn: RC0603FR-07100RL
+  manufacturer: Yageo
+  description: 'Resistor: 100R 1% 0.1W 0603 (U2 TSOP Vs filter)'
+- ref: R7
+  value: 100kohm
+  footprint: '0603'
+  digikey: https://www.digikey.com/en/products/detail/yageo/RC0603FR-07100KL/726889
+  mouser: https://www.mouser.com/ProductDetail/YAGEO/RC0603FR-07100KL
+  mpn: RC0603FR-07100KL
+  manufacturer: Yageo
+  description: 'Resistor: 100k 1% 0.1W 0603 (batt sense divider / INT pull-up)'
+- ref: R8
+  value: 100kohm
+  footprint: '0603'
+  digikey: https://www.digikey.com/en/products/detail/yageo/RC0603FR-07100KL/726889
+  mouser: https://www.mouser.com/ProductDetail/YAGEO/RC0603FR-07100KL
+  mpn: RC0603FR-07100KL
+  manufacturer: Yageo
+  description: 'Resistor: 100k 1% 0.1W 0603 (batt sense divider / INT pull-up)'
+  pulldown: bat_sense
+- ref: R9
+  value: 100kohm
+  footprint: '0603'
+  digikey: https://www.digikey.com/en/products/detail/yageo/RC0603FR-07100KL/726889
+  mouser: https://www.mouser.com/ProductDetail/YAGEO/RC0603FR-07100KL
+  mpn: RC0603FR-07100KL
+  manufacturer: Yageo
+  description: 'Resistor: 100k 1% 0.1W 0603 (batt sense divider / INT pull-up)'
+  pullup: exp_int
+- ref: SW1
+  value: tactile switch
+  footprint: SW_TL3315NF160Q
+  digikey: https://www.digikey.com/en/products/detail/e-switch/TL3315NF160Q/1870395
+  mouser: https://www.mouser.com/ProductDetail/E-Switch/TL3315NF160Q
+  mpn: TL3315NF160Q
+  manufacturer: E-Switch
+  description: 'Switch: tactile pushbutton SPST-NO SMD'
+  pin_count: 4
+- ref: SW10
+  value: tactile switch
+  footprint: SW_TL3315NF160Q
+  digikey: https://www.digikey.com/en/products/detail/e-switch/TL3315NF160Q/1870395
+  mouser: https://www.mouser.com/ProductDetail/E-Switch/TL3315NF160Q
+  mpn: TL3315NF160Q
+  manufacturer: E-Switch
+  description: 'Switch: tactile pushbutton SPST-NO SMD'
+  pin_count: 4
+- ref: SW11
+  value: tactile switch
+  footprint: SW_TL3315NF160Q
+  digikey: https://www.digikey.com/en/products/detail/e-switch/TL3315NF160Q/1870395
+  mouser: https://www.mouser.com/ProductDetail/E-Switch/TL3315NF160Q
+  mpn: TL3315NF160Q
+  manufacturer: E-Switch
+  description: 'Switch: tactile pushbutton SPST-NO SMD'
+  pin_count: 4
+- ref: SW2
+  value: tactile switch
+  footprint: SW_TL3315NF160Q
+  digikey: https://www.digikey.com/en/products/detail/e-switch/TL3315NF160Q/1870395
+  mouser: https://www.mouser.com/ProductDetail/E-Switch/TL3315NF160Q
+  mpn: TL3315NF160Q
+  manufacturer: E-Switch
+  description: 'Switch: tactile pushbutton SPST-NO SMD'
+  pin_count: 4
+- ref: SW3
+  value: tactile switch
+  footprint: SW_TL3315NF160Q
+  digikey: https://www.digikey.com/en/products/detail/e-switch/TL3315NF160Q/1870395
+  mouser: https://www.mouser.com/ProductDetail/E-Switch/TL3315NF160Q
+  mpn: TL3315NF160Q
+  manufacturer: E-Switch
+  description: 'Switch: tactile pushbutton SPST-NO SMD'
+  pin_count: 4
+- ref: SW4
+  value: tactile switch
+  footprint: SW_TL3315NF160Q
+  digikey: https://www.digikey.com/en/products/detail/e-switch/TL3315NF160Q/1870395
+  mouser: https://www.mouser.com/ProductDetail/E-Switch/TL3315NF160Q
+  mpn: TL3315NF160Q
+  manufacturer: E-Switch
+  description: 'Switch: tactile pushbutton SPST-NO SMD'
+  pin_count: 4
+- ref: SW5
+  value: tactile switch
+  footprint: SW_TL3315NF160Q
+  digikey: https://www.digikey.com/en/products/detail/e-switch/TL3315NF160Q/1870395
+  mouser: https://www.mouser.com/ProductDetail/E-Switch/TL3315NF160Q
+  mpn: TL3315NF160Q
+  manufacturer: E-Switch
+  description: 'Switch: tactile pushbutton SPST-NO SMD'
+  pin_count: 4
+- ref: SW6
+  value: tactile switch
+  footprint: SW_TL3315NF160Q
+  digikey: https://www.digikey.com/en/products/detail/e-switch/TL3315NF160Q/1870395
+  mouser: https://www.mouser.com/ProductDetail/E-Switch/TL3315NF160Q
+  mpn: TL3315NF160Q
+  manufacturer: E-Switch
+  description: 'Switch: tactile pushbutton SPST-NO SMD'
+  pin_count: 4
+- ref: SW7
+  value: tactile switch
+  footprint: SW_TL3315NF160Q
+  digikey: https://www.digikey.com/en/products/detail/e-switch/TL3315NF160Q/1870395
+  mouser: https://www.mouser.com/ProductDetail/E-Switch/TL3315NF160Q
+  mpn: TL3315NF160Q
+  manufacturer: E-Switch
+  description: 'Switch: tactile pushbutton SPST-NO SMD'
+  pin_count: 4
+- ref: SW8
+  value: tactile switch
+  footprint: SW_TL3315NF160Q
+  digikey: https://www.digikey.com/en/products/detail/e-switch/TL3315NF160Q/1870395
+  mouser: https://www.mouser.com/ProductDetail/E-Switch/TL3315NF160Q
+  mpn: TL3315NF160Q
+  manufacturer: E-Switch
+  description: 'Switch: tactile pushbutton SPST-NO SMD'
+  pin_count: 4
+- ref: SW9
+  value: tactile switch
+  footprint: SW_TL3315NF160Q
+  digikey: https://www.digikey.com/en/products/detail/e-switch/TL3315NF160Q/1870395
+  mouser: https://www.mouser.com/ProductDetail/E-Switch/TL3315NF160Q
+  mpn: TL3315NF160Q
+  manufacturer: E-Switch
+  description: 'Switch: tactile pushbutton SPST-NO SMD'
+  pin_count: 4
+- ref: U1
+  value: XIAO-ESP32-C6
+  footprint: XIAO-ESP32-C6-SMD
+  manufacturer: Seeed Studio
+  mpn: '113991254'
+  prod_id: XIAO-DIP
+  digikey: https://www.digikey.com/en/products/detail/seeed-technology-co-ltd/113991254/24613066
+  mouser: https://www.mouser.com/ProductDetail/Seeed-Studio/113991254
+  description: 'MCU Module: Seeed XIAO ESP32-C6, Wi-Fi 6 / BLE 5 / Zigbee / Thread'
+  pin_count: 24
+  nc_pins: {CHIP_EN: '26', GPIO9_BOOT: '30'}
+- ref: U2
+  value: TSOP6136
+  footprint: Vishay_PANHEAD-4Pin_TopView
+  digikey: https://www.digikey.com/en/products/detail/vishay-semiconductor-opto-division/TSOP6136TT/4075852
+  mouser: https://www.mouser.com/ProductDetail/Vishay-Semiconductors/TSOP6136TT
+  mpn: TSOP6136TT
+  manufacturer: Vishay
+  description: 'IR Receiver: remote control module, 36kHz'
+  pin_count: 4
+  nc_pins: {NC: '2'}
+- ref: U3
+  value: PCF8575DBR
+  footprint: SSOP-24
+  digikey: https://www.digikey.com/en/products/detail/texas-instruments/PCF8575DBR/754551
+  mouser: https://www.mouser.com/ProductDetail/Texas-Instruments/PCF8575DBR
+  mpn: PCF8575DBR
+  manufacturer: Texas Instruments
+  description: 'GPIO Expander: 16-bit I2C, SSOP-24'
+  pin_count: 24
+nets:
+- name: +3.3V
+  pins:
+  - C1.1
+  - C5.1
+  - J2.Pin_2
+  - MK1.VDD
+  - Q2.S
+  - Q3.S
+  - R10.1
+  - R11.1
+  - R14.1
+  - R3.1
+  - R4.1
+  - R5.1
+  - R9.1
+  - U1.3V3@12
+  - U1.3V3@31
+  - U3.VCC
+- name: BAT
+  pins: [J1.Pin_1, R7.1, U1.BAT]
+- name: GND
+  pins:
+  - C1.2
+  - C3.2
+  - C4.2
+  - C5.2
+  - D2.VSS
+  - D3.VSS
+  - D4.VSS
+  - D5.VSS
+  - D6.VSS
+  - D7.VSS
+  - ENC1.COM_A
+  - ENC1.COM_B
+  - J1.Pin_2
+  - J2.Pin_1
+  - MK1.CONFIG
+  - MK1.GND
+  - MK1.L/R
+  - Q1.E
+  - Q4.E
+  - R12.2
+  - R15.2
+  - R8.2
+  - SW1.1
+  - SW1.2
+  - SW10.1
+  - SW10.2
+  - SW11.1
+  - SW11.2
+  - SW2.1
+  - SW2.2
+  - SW3.1
+  - SW3.2
+  - SW4.1
+  - SW4.2
+  - SW5.1
+  - SW5.2
+  - SW6.1
+  - SW6.2
+  - SW7.1
+  - SW7.2
+  - SW8.1
+  - SW8.2
+  - SW9.1
+  - SW9.2
+  - U1.GND@13
+  - U1.GND@27
+  - U1.GND@33
+  - U2.GND
+  - U3.A0
+  - U3.A1
+  - U3.A2
+  - U3.GND
+- name: IR EMIT
+  pins: [R1.1, U1.GPIO1_A1_D1]
+- name: IR REC
+  pins: [U1.GPIO16_D6_TX, U2.OUT]
+- name: Net-(D1-A)
+  pins: [D1.A, R3.2]
+- name: Net-(D1-K)
+  pins: [D1.K, Q1.C]
+- name: Net-(Q1-B)
+  pins: [Q1.B, R1.2]
+- name: Net-(Q4-B)
+  pins: [Q4.B, R13.2, R15.1]
+- name: Net-(U2-Vs)
+  pins: [C3.1, R6.2, U2.Vs]
+- name: ano_enc1
+  pins: [ENC1.ENCB, U1.GPIO20_D9_MISO]
+- name: ano_enc2
+  pins: [ENC1.ENCA, U1.GPIO19_D8_SCK]
+- name: ano_sw1
+  pins: [ENC1.S3_RIGHT, U3.P13]
+- name: ano_sw2
+  pins: [ENC1.S4_UP, U3.P14]
+- name: ano_sw3
+  pins: [ENC1.S1_CENTER, U3.P15]
+- name: ano_sw4
+  pins: [ENC1.S2_DOWN, U3.P16]
+- name: ano_sw5
+  pins: [ENC1.S5_LEFT, U3.P17]
+- name: bat_sense
+  pins: [R7.2, R8.1, U1.GPIO4_MTMS]
+- name: exp_int
+  pins: [R9.2, U1.GPIO5_MTDI, U3.nINT]
+- name: ir_en
+  pins: [Q3.G, R11.2, U1.GPIO6_MTCK]
+- name: ir_vdd
+  pins: [Q3.D, R6.1]
+- name: led_1
+  pins: [D2.DIN, U1.GPIO17_D7_RX]
+- name: led_2
+  pins: [D2.DOUT, D3.DIN]
+- name: led_3
+  pins: [D3.DOUT, D6.DIN]
+- name: led_4
+  pins: [D4.DIN, D6.DOUT]
+- name: led_5
+  pins: [D4.DOUT, D5.DIN]
+- name: led_6
+  pins: [D5.DOUT, D7.DIN]
+- name: led_en
+  pins: [Q2.G, R10.2, U1.GPIO18_D10_MOSI]
+- name: led_vdd
+  pins:
+  - C4.1
+  - D2.VDD
+  - D3.VDD
+  - D4.VDD
+  - D5.VDD
+  - D6.VDD
+  - D7.VDD
+  - Q2.D
+- name: sck
+  pins: [MK1.SCK, U1.GPIO2_A2_D2]
+- name: scl
+  pins: [J2.Pin_4, R5.2, U1.GPIO23_D5_SCL, U3.SCL]
+- name: sd
+  pins: [MK1.SD, R12.1, U1.GPIO21_D3]
+- name: sda
+  pins: [J2.Pin_3, R4.2, U1.GPIO22_D4_SDA, U3.SDA]
+- name: sw1
+  pins: [SW1.3, SW1.4, U3.P0]
+- name: sw10
+  pins: [SW10.3, SW10.4, U3.P10]
+- name: sw11
+  pins: [SW11.3, SW11.4, U3.P12]
+- name: sw2
+  pins: [SW2.3, SW2.4, U3.P1]
+- name: sw3
+  pins: [SW3.3, SW3.4, U3.P2]
+- name: sw4
+  pins: [SW4.3, SW4.4, U3.P3]
+- name: sw5
+  pins: [SW5.3, SW5.4, U3.P4]
+- name: sw6
+  pins: [SW6.3, SW6.4, U3.P5]
+- name: sw7
+  pins: [SW7.3, SW7.4, U3.P6]
+- name: sw8
+  pins: [SW8.3, SW8.4, U3.P7]
+- name: sw9
+  pins: [SW9.3, SW9.4, U3.P11]
+- name: usb_present_n
+  pins: [Q4.C, R14.2, U1.GPIO7_MTDO]
+- name: usb_vbus
+  pins: [R13.1, U1.VBUS]
+- name: ws
+  pins: [MK1.WS, U1.GPIO0_A0_D0]
+positions:
+- ref: C1
+  x: 59.0
+  y: 126.5
+  rot: 90.0
+- ref: C3
+  x: 42.02
+  y: 33.75
+  rot: 180.0
+- ref: C4
+  x: 46.75
+  y: 67.3
+  rot: 90.0
+  side: back
+- ref: C5
+  x: 49.98
+  y: 32.75
+  rot: 180.0
+  side: back
+- ref: D1
+  x: 61.98
+  y: 31.3
+  side: back
+- ref: D2
+  x: 39.91
+  y: 81.15
+  rot: -45.0
+- ref: D3
+  x: 39.91
+  y: 54.28
+  rot: -135.0
+- ref: D4
+  x: 66.77
+  y: 54.28
+  rot: 135.0
+- ref: D5
+  x: 66.77
+  y: 81.15
+  rot: 45.0
+- ref: D6
+  x: 53.34
+  y: 48.72
+  rot: 180.0
+- ref: D7
+  x: 53.34
+  y: 86.71
+- ref: ENC1
+  x: 52.23
+  y: 68.82
+- ref: J1
+  x: 38.55
+  y: 149.62
+  rot: -90.0
+  side: back
+- ref: J2
+  x: 38.12
+  y: 135.25
+  rot: 90.0
+  side: back
+- ref: MK1
+  x: 53.35
+  y: 32.58
+  side: back
+- ref: Q1
+  x: 68.31
+  y: 31.8
+  rot: 180.0
+- ref: Q2
+  x: 42.0
+  y: 84.44
+  rot: 90.0
+- ref: Q3
+  x: 62.67
+  y: 145.9
+  rot: 180.0
+- ref: Q4
+  x: 44.0
+  y: 150.5
+- ref: R1
+  x: 68.75
+  y: 34.4
+  rot: 180.0
+- ref: R10
+  x: 41.0
+  y: 89.58
+  rot: 90.0
+  side: back
+- ref: R11
+  x: 64.75
+  y: 150.26
+  rot: 90.0
+- ref: R12
+  x: 58.17
+  y: 34.0
+- ref: R13
+  x: 43.0
+  y: 146.5
+  rot: 180.0
+- ref: R14
+  x: 46.0
+  y: 153.75
+- ref: R15
+  x: 41.0
+  y: 150.0
+  rot: -90.0
+- ref: R3
+  x: 58.42
+  y: 31.25
+  side: back
+- ref: R4
+  x: 53.0
+  y: 131.57
+  rot: -90.0
+  side: back
+- ref: R5
+  x: 55.3
+  y: 133.43
+  rot: -90.0
+  side: back
+- ref: R6
+  x: 42.75
+  y: 40.42
+  rot: 90.0
+  side: back
+- ref: R7
+  x: 57.75
+  y: 143.0
+  rot: -90.0
+- ref: R8
+  x: 57.5
+  y: 151.2
+  rot: 180.0
+- ref: R9
+  x: 69.42
+  y: 155.0
+  rot: 180.0
+- ref: SW1
+  x: 65.75
+  y: 40.69
+  rot: -90.0
+- ref: SW10
+  x: 65.79
+  y: 107.19
+  rot: 90.0
+- ref: SW11
+  x: 65.79
+  y: 94.74
+  rot: 90.0
+- ref: SW2
+  x: 40.89
+  y: 40.69
+  rot: -90.0
+- ref: SW3
+  x: 40.89
+  y: 94.74
+  rot: 90.0
+- ref: SW4
+  x: 40.84
+  y: 107.21
+  rot: 90.0
+- ref: SW5
+  x: 40.89
+  y: 119.63
+  rot: 90.0
+- ref: SW6
+  x: 53.34
+  y: 94.74
+  rot: 90.0
+- ref: SW7
+  x: 53.34
+  y: 107.19
+  rot: 90.0
+- ref: SW8
+  x: 53.34
+  y: 119.63
+  rot: 90.0
+- ref: SW9
+  x: 65.79
+  y: 119.63
+  rot: 90.0
+- ref: U1
+  x: 52.85
+  y: 137.12
+  side: back
+- ref: U2
+  x: 42.84
+  y: 31.86
+  side: back
+- ref: U3
+  x: 53.28
+  y: 130.66
+copper_pours:
+- net: ''
+  layers: [B.Cu, F.Cu]
+  keepout: true

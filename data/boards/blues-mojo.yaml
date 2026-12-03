@@ -1,0 +1,185 @@
+name: Blues Mojo
+slug: blues-mojo
+source: blues/note-hardware
+format: kicad9
+description: Battery monitor (LTC2959) coulomb counter on I2C with a 250 mohm current sense resistor, battery and Qwiic connectors
+tags: [battery-management, current-sensing]
+key_ics: [LTC2959]
+outline:
+  width_mm: 25.4
+  height_mm: 25.4
+design_rules:
+  layers: 2
+  min_trace: 0.2mm
+  min_clearance: 0.178mm
+  min_drill: 0.3mm
+  min_via: 0.5mm
+components:
+- ref: C1
+  value: 1uF
+  footprint: CAPC2013X70X45NL10T25
+  manufacturer: Murata
+  mpn: GRM216R61E105KA12D
+  voltage: 25V
+  digikey: 490-1700-1-ND
+  tolerance: 10%
+  decouples: IC1
+- ref: C2
+  value: 1uF
+  footprint: CAPC2013X70X45NL10T25
+  manufacturer: Murata
+  mpn: GRM216R61E105KA12D
+  voltage: 25V
+  digikey: 490-1700-1-ND
+  tolerance: 10%
+- ref: C3
+  value: 470nF
+  footprint: FP-C0805C-DN-MFG
+  manufacturer: KEMET
+  description: CAP CER 0.47UF 50V 10% X7R 0805
+  temp_range: "-55\xB0C to +125\xB0C"
+  mpn: C0805C474K5RACTU
+  height: 0.88mm
+  voltage: 50V
+  tolerance: 10%
+- ref: IC1
+  value: LTC2959IDDB#TRMPBF
+  footprint: SON50P200X300X80-11N-D
+  height: 0.8mm
+  manufacturer: Analog Devices
+  mpn: LTC2959IDDB#TRMPBF
+  mouser: 584-LTC2959IDDBTRMPB
+  digikey: 505-LTC2959IDDB#TRMPBFCT-ND
+  description: Ultra-low-power Battery Gas Gaug
+  pin_count: 11
+- ref: J1
+  value: '20404'
+  footprint: BAT-AF-S2B-PH-SM4
+  manufacturer: 4UCON
+  mpn: '20404'
+  description: Battery Connector PH-2POS wired for Adafruit style packs. SMD RA 4UCON 20404
+- ref: J4
+  value: '20404'
+  footprint: BAT-AF-S2B-PH-SM4
+  manufacturer: 4UCON
+  mpn: '20404'
+  description: Battery Connector PH-2POS wired for Adafruit style packs. SMD RA 4UCON 20404
+- ref: J5
+  value: Qwiic connector
+  footprint: QWIIC_SM04B-SRSS
+  manufacturer: JST
+  mpn: SM04B-SRSS-TB(LF)(SN)
+  digikey: 455-1804-1-ND
+  description: CONN HEADER SH 4POS SIDE 1MM TIN QWIIC pinout
+  pin_count: 4
+- ref: J6
+  value: Qwiic connector
+  footprint: QWIIC_SM04B-SRSS
+  manufacturer: JST
+  mpn: SM04B-SRSS-TB(LF)(SN)
+  digikey: 455-1804-1-ND
+  description: CONN HEADER SH 4POS SIDE 1MM TIN QWIIC pinout
+  pin_count: 4
+- ref: R1
+  value: 250mohm
+  footprint: FP-WSL2010-0_508-MFG
+  power: 500mW
+  height: "635\xB5m"
+  tolerance: 1%
+  voltage: 150mV
+  mpn: WSL2010R2500FEA
+  manufacturer: Vishay Dale
+  description: 0R250 Metal Strp 2010 1% 1/2W 75Ppm/ C WSL2010R2500FEA
+- ref: R2
+  value: 22kohm
+  footprint: RESC1608X55X25LL10T15
+  mpn: RC0603FR-0722KL
+  tolerance: 1%
+  description: Chip Resistor, 22 KOhm, +/- 1%, 0.1 W, -55 to 155 degC, 0603 (1608 Metric)
+  pullup: /SDA
+- ref: R3
+  value: 22kohm
+  footprint: RESC1608X55X25LL10T15
+  mpn: RC0603FR-0722KL
+  tolerance: 1%
+  description: Chip Resistor, 22 KOhm, +/- 1%, 0.1 W, -55 to 155 degC, 0603 (1608 Metric)
+  pullup: /SCL
+nets:
+- name: /SCL
+  pins: [IC1.SCL, J5.SCL, J6.SCL, R3.1]
+- name: /SDA
+  pins: [IC1.SDA, J5.SDA, J6.SDA, R2.1]
+- name: /VBAT
+  pins: [IC1.SENSEP, J1.+, R1.2]
+- name: /VLOAD
+  pins: [IC1.SENSEN, J4.+, R1.1]
+- name: 3V3
+  pins: [C1.2, IC1.VDD, J5.3V3, J6.3V3, R2.2, R3.2]
+- name: GND
+  pins:
+  - C1.1
+  - C2.1
+  - IC1.GND_1
+  - IC1.GND_2
+  - J1.-
+  - J4.-
+  - J5.GND
+  - J6.GND
+- name: Net-(IC1-CFN)
+  pins: [C3.2, IC1.CFN]
+- name: Net-(IC1-CFP)
+  pins: [C3.1, IC1.CFP]
+- name: Net-(IC1-VREG)
+  pins: [C2.2, IC1.VREG]
+positions:
+- ref: C1
+  x: 146.0
+  y: 101.74
+  rot: -90.0
+- ref: C2
+  x: 151.0
+  y: 101.74
+  rot: 90.0
+- ref: C3
+  x: 148.5
+  y: 105.05
+- ref: IC1
+  x: 148.5
+  y: 101.74
+  rot: 90.0
+- ref: J1
+  x: 140.08
+  y: 105.0
+  rot: -90.0
+- ref: J4
+  x: 156.89
+  y: 105.0
+  rot: 90.0
+- ref: J5
+  x: 148.5
+  y: 114.28
+  rot: 180.0
+- ref: J6
+  x: 148.5
+  y: 95.73
+- ref: R1
+  x: 148.5
+  y: 108.69
+  rot: 180.0
+- ref: R2
+  x: 153.96
+  y: 95.22
+  rot: 90.0
+- ref: R3
+  x: 155.23
+  y: 95.22
+  rot: 90.0
+copper_pours:
+- net: /VBAT
+  layers: [F.Cu]
+- net: /VLOAD
+  layers: [F.Cu]
+- net: 3V3
+  layers: [F.Cu]
+- net: GND
+  layers: [B.Cu, F.Cu]

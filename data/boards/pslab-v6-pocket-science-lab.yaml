@@ -1,0 +1,2014 @@
+name: PSLab v6 Pocket Science Lab
+slug: pslab-v6-pocket-science-lab
+source: fossasia/pslab-hardware
+format: kicad7
+description: Oscilloscope, waveform generator
+tags:
+- adc-dac
+- battery-charging
+- debug-tool
+- rtc
+- signal-conditioning
+- usb
+- wifi
+key_ics:
+- V6.0-beta
+- PIC24EP256GP204
+- MCP6S21
+- MCP4822
+- TL082
+- LM324
+- CP2102N
+- DS1307
+- IP5189T
+outline:
+  width_mm: 99.03
+  height_mm: 53.31
+design_rules:
+  layers: 4
+  min_trace: 0.15mm
+  min_clearance: 0.15mm
+  min_drill: 0.3mm
+  min_via: 0.5mm
+components:
+- ref: C1
+  value: 100nF
+  footprint: '0603'
+  mpn: C0603C104J4RACTU
+  decouples: U2
+- ref: C10
+  value: 12pF
+  footprint: '0603'
+- ref: C11
+  value: 2.2uF
+  footprint: '0603'
+- ref: C12
+  value: 10uF
+  footprint: '0603'
+- ref: C13
+  value: 100nF
+  footprint: '0603'
+  mpn: C0603C104J4RACTU
+  decouples: U3
+- ref: C14
+  value: 10uF
+  footprint: '0603'
+- ref: C15
+  value: 10uF
+  footprint: '0603'
+  mpn: EMK107BC6106MA-T
+  description: 16V 20%
+  decouples: U6
+- ref: C17
+  value: 100nF
+  footprint: '0603'
+  mpn: C0603C104J4RACTU
+  decouples: U3
+- ref: C18
+  value: 100nF
+  footprint: '0603'
+- ref: C2
+  value: 100nF
+  footprint: '0603'
+  mpn: C0603C104J4RACTU
+- ref: C20
+  value: 1uF
+  footprint: '0603'
+  mpn: 0603YD105KAT2A
+  description: 16V 20%
+  decouples: U6
+- ref: C21
+  value: 10uF
+  footprint: '0603'
+  mpn: EMK107BC6106MA-T
+  description: 16V 20%
+- ref: C23
+  value: 10nF
+  footprint: '0603'
+- ref: C24
+  value: 100nF
+  footprint: '0603'
+  mpn: C0603C104J4RACTU
+  decouples: U20
+- ref: C25
+  value: 100nF
+  footprint: '0603'
+  mpn: C0603C104J4RACTU
+- ref: C27
+  value: 100nF
+  footprint: '0603'
+  mpn: C0603C104J4RACTU
+  decouples: U7
+- ref: C3
+  value: 100nF
+  footprint: '0603'
+  mpn: C0603C104J4RACTU
+- ref: C30
+  value: 1nF
+  footprint: '0603'
+  mpn: C0603C102J5RACAUTO
+- ref: C32
+  value: 100nF
+  footprint: '0603'
+  mpn: C0603C104J4RACTU
+- ref: C33
+  value: 10uF
+  footprint: '0603'
+  mpn: EMK107BC6106MA-T
+  description: 16V 20%
+- ref: C34
+  value: 100nF
+  footprint: '0603'
+  mpn: C0603C104J4RACTU
+- ref: C35
+  value: 100nF
+  footprint: '0603'
+  mpn: C0603C104J4RACTU
+  decouples: U10
+- ref: C36
+  value: 1nF
+  footprint: '0603'
+  mpn: C0603C102J5RACAUTO
+- ref: C37
+  value: 100nF
+  footprint: '0603'
+  mpn: C0603C104J4RACTU
+  decouples: U11
+- ref: C38
+  value: 100nF
+  footprint: '0603'
+  mpn: C0603C104J4RACTU
+- ref: C39
+  value: 100nF
+  footprint: '0603'
+  mpn: C0603C104J4RACTU
+  decouples: U18
+- ref: C4
+  value: 100nF
+  footprint: '0603'
+  mpn: C0603C104J4RACTU
+  decouples: U3
+- ref: C40
+  value: 10nF
+  footprint: '0603'
+  mpn: VJ0603Y103JXJPW1BC
+  description: 16V 5%
+- ref: C42
+  value: 1uF
+  footprint: '0603'
+  mpn: 0603YD105KAT2A
+  description: 16V 20%
+- ref: C43
+  value: 100nF
+  footprint: '0603'
+- ref: C44
+  value: 10uF
+  footprint: '0603'
+- ref: C45
+  value: 22uF
+  footprint: '0603'
+- ref: C46
+  value: 22uF
+  footprint: '0603'
+  decouples: U21
+- ref: C47
+  value: 22uF
+  footprint: '0603'
+- ref: C48
+  value: 22uF
+  footprint: '0603'
+  decouples: U20
+- ref: C49
+  value: 22uF
+  footprint: '0603'
+- ref: C5
+  value: 10nF
+  footprint: '0603'
+- ref: C50
+  value: 22uF
+  footprint: '0603'
+  decouples: U17
+- ref: C51
+  value: 22uF
+  footprint: '0603'
+- ref: C52
+  value: 1uF
+  footprint: '0603'
+- ref: C53
+  value: 12pF
+  footprint: '0603'
+- ref: C54
+  value: 22uF
+  footprint: '0603'
+- ref: C6
+  value: 10uF
+  footprint: '0603'
+  mpn: EMK107BC6106MA-T
+  description: 16V 20%
+- ref: C7
+  value: 10nF
+  footprint: '0603'
+  mpn: VJ0603Y103JXJPW1BC
+  description: 16V 5%
+- ref: C8
+  value: 12pF
+  footprint: '0603'
+- ref: C9
+  value: 100nF
+  footprint: '0603'
+  mpn: C0603C104J4RACTU
+  decouples: U2
+- ref: D1
+  value: 6.8V
+  footprint: MiniMELF
+  mpn: BZV55B6V8 L1
+  description: 6.8V Zener
+- ref: D10
+  value: white LED
+  footprint: '0603'
+- ref: D11
+  value: white LED
+  footprint: '0603'
+- ref: D12
+  value: white LED
+  footprint: '0603'
+- ref: D13
+  value: white LED
+  footprint: '0603'
+- ref: D2
+  value: 6.8V
+  footprint: MiniMELF
+  mpn: BZV55B6V8 L1
+  description: 6.8V Zener
+- ref: D3
+  value: green LED
+  footprint: 0805
+  mpn: HSMQ-C170-T0000
+  description: Green 0805
+- ref: D4
+  value: blue LED
+  footprint: 0805
+  mpn: HSMR-C170-R0000
+  description: Blue 0805
+- ref: D5
+  value: WS2812B
+  footprint: LED_WS2812B_PLCC4_5.0x5.0
+  mpn: WS2812B
+  description: RGB LED with integrated controller
+  pin_count: 4
+  nc_pins: {DOUT: '2'}
+- ref: D7
+  value: K1N5817HW-7-F
+  footprint: SOD-123
+- ref: D8
+  value: 1N4148W
+  footprint: MiniMELF
+- ref: D9
+  value: 1N4148W
+  footprint: SOD-123
+- ref: F1
+  value: 1A
+  footprint: '1206'
+- ref: J1
+  value: 2x14 2.54mm header
+  footprint: 2X14_P2.54mm
+  mpn: SSW-114-01-T-D
+  description: Straight female 2.54 mm 2row
+  pin_count: 28
+- ref: J10
+  value: 1x5 2.54mm header
+  footprint: 1X5_P2.54mm
+  pin_count: 5
+- ref: J11
+  value: 2-pin 2.0 mm battery connector
+  footprint: 2.0mm_connector_edge
+- ref: J12
+  value: USB-C
+  footprint: USB-C
+  mpn: U262-161N-4BVC11
+  description: USB - Type C Female 16 SMT
+  pin_count: 17
+  nc_pins: {SBU1: A8, SBU2: B8}
+- ref: J13
+  value: CR1225
+  footprint: BatteryHolder_A359
+  mpn: BAT-HLD-012-SMT
+  description: Coin cell battery holder (CR1225/1216)
+- ref: J2
+  value: 1x25 2.54mm header
+  footprint: 1X25_P2.54mm
+  pin_count: 25
+  nc_pins: {Pin_7: '7', Pin_12: '12', Pin_17: '17'}
+- ref: J3
+  value: 1x13 2.54mm header
+  footprint: 1X13_P2.54mm
+  pin_count: 13
+  nc_pins: {Pin_5: '5'}
+- ref: J6
+  value: ESP01
+  footprint: ESP-01
+  mpn: SSW-104-01-T-D
+  description: Straight female 2.54 mm 2row
+  pin_count: 8
+  nc_pins: {GPIO2: '3', GPIO0: '5', RST: '6'}
+- ref: J8
+  value: Micro_SD_Card_Det_9_pin
+  footprint: TF-015
+  pin_count: 10
+  nc_pins: {DAT2: '1', DAT1: '8', DET: '9'}
+- ref: L1
+  value: 3.3uH
+  footprint: L_Taiyo-Yuden_MD-2020
+  mpn: SMNR201610-3R3MT
+- ref: L2
+  value: 4.7uH
+  footprint: L_Taiyo-Yuden_MD-2020
+  mpn: SMNR201610-4R7MT
+- ref: L3
+  value: 3.3uH
+  footprint: L_Taiyo-Yuden_MD-2020
+- ref: L4
+  value: 3.3uH
+  footprint: L_Taiyo-Yuden_MD-2020
+  mpn: SMNR201610-3R3MT
+- ref: Q1
+  value: MMBT3906
+  footprint: SOT-23
+  mpn: MMBT3906-7-F
+  description: 45V Vce, 0.8A Ic, PNP, SOT-23
+  pin_count: 3
+- ref: Q2
+  value: MMBT3904
+  footprint: SOT-23
+  mpn: MMBT3904,215
+  description: 45V Vce, 0.8A Ic, NPN, SOT-23
+  pin_count: 3
+- ref: Q3
+  value: MMBT3906
+  footprint: SOT-23
+  mpn: MMBT3906-7-F
+  description: 45V Vce, 0.8A Ic, PNP, SOT-23
+  pin_count: 3
+- ref: R1
+  value: 10kohm
+  footprint: '0603'
+  mpn: RR0816P-103-D
+  description: 1/16W 5%
+  pullup: MCLR
+- ref: R10
+  value: 10kohm
+  footprint: '0603'
+  mpn: RR0816P-103-D
+  description: 1/16W 5%
+- ref: R11
+  value: 1kohm
+  footprint: '0603'
+  mpn: RR0816P-102-D
+  description: 1/16W 5%
+- ref: R12
+  value: 5.1kohm
+  footprint: '0603'
+  mpn: RR0816P-512-D
+  description: 1/16W 5%
+  pullup: /RES
+- ref: R13
+  value: 200ohm
+  footprint: '0603'
+- ref: R14
+  value: 10kohm
+  footprint: '0603'
+  mpn: RR0816P-103-D
+  description: 1/16W 5%
+- ref: R15
+  value: 5.1kohm
+  footprint: '0603'
+  mpn: RR0816P-512-D
+  description: 1/16W 5%
+- ref: R16
+  value: 10kohm
+  footprint: '0603'
+  mpn: RR0816P-103-D
+  description: 1/16W 1%
+  pullup: U13.+@3
+- ref: R17
+  value: 10kohm
+  footprint: '0603'
+  mpn: RR0816P-103-D
+  description: 1/16W 1%
+  pulldown: U13.+@3
+- ref: R18
+  value: 10kohm
+  footprint: '0603'
+  mpn: RR0816P-103-D
+  description: 1/16W 5%
+  pullup: U7.-@2
+- ref: R19
+  value: 10kohm
+  footprint: '0603'
+  mpn: RR0816P-103-D
+  description: 1/16W 5%
+- ref: R2
+  value: 5.1kohm
+  footprint: '0603'
+  mpn: RR0816P-512-D
+  description: 1/16W 5%
+  pullup: SCL
+- ref: R20
+  value: 200kohm
+  footprint: '0603'
+  mpn: RR0816P-204-D
+  description: 1/16W 5%
+- ref: R21
+  value: 10kohm
+  footprint: '0603'
+  mpn: RR0816P-103-D
+  description: 1/16W 5%
+- ref: R22
+  value: 12kohm
+  footprint: '0603'
+  description: 1/16W 1%
+  pullup: /OSC_REF2
+- ref: R23
+  value: 10kohm
+  footprint: '0603'
+  pullup: U18.CHA
+- ref: R24
+  value: 1Mohm
+  footprint: '0603'
+  mpn: RT0603FRE071ML
+- ref: R25
+  value: 10kohm
+  footprint: '0603'
+  mpn: RR0816P-103-D
+  description: 1/16W 5%
+  pulldown: U7.-@13
+- ref: R26
+  value: 5.1kohm
+  footprint: '0603'
+  mpn: RR0816P-512-D
+  description: 1/16W 5%
+- ref: R27
+  value: 200ohm
+  footprint: '0603'
+- ref: R28
+  value: 200ohm
+  footprint: '0603'
+- ref: R29
+  value: 10kohm
+  footprint: '0603'
+  mpn: RR0816P-103-D
+  description: 1/16W 1%
+  pulldown: /OSC_REF2
+- ref: R3
+  value: 5.1kohm
+  footprint: '0603'
+  mpn: RR0816P-512-D
+  description: 1/16W 5%
+  pullup: SDA
+- ref: R30
+  value: 200kohm
+  footprint: '0603'
+  mpn: RR0816P-204-D
+  description: 1/16W 5%
+- ref: R31
+  value: 10kohm
+  footprint: '0603'
+  mpn: RR0816P-103-D
+  description: 1/16W 5%
+  pullup: MIC_IN
+- ref: R32
+  value: 10kohm
+  footprint: '0603'
+  mpn: RR0816P-103-D
+  description: 1/16W 5%
+  pullup: CH3_IN
+- ref: R33
+  value: 10kohm
+  footprint: '0603'
+  mpn: RR0816P-103-D
+  description: 1/16W 5%
+- ref: R34
+  value: 1Mohm
+  footprint: '0603'
+  mpn: RT0603FRE071ML
+- ref: R35
+  value: 10kohm
+  footprint: '0603'
+  mpn: RR0816P-103-D
+  description: 1/16W 5%
+  pullup: U7.-@6
+- ref: R36
+  value: 1kohm
+  footprint: '0603'
+  mpn: RR0816P-102-D
+  description: 1/16W 5%
+  pullup: U7.-@9
+- ref: R37
+  value: 10kohm
+  footprint: '0603'
+  mpn: RR0816P-103-D
+  description: 1/16W 5%
+- ref: R38
+  value: 10kohm
+  footprint: '0603'
+  mpn: RR0816P-103-D
+  description: 1/16W 5%
+- ref: R39
+  value: 10kohm
+  footprint: '0603'
+  mpn: RR0816P-103-D
+  description: 1/16W 5%
+  pullup: MIC
+- ref: R4
+  value: 10kohm
+  footprint: '0603'
+  pullup: U14.CHA
+- ref: R40
+  value: 200kohm
+  footprint: '0603'
+  mpn: RR0816P-204-D
+  description: 1/16W 5%
+  pulldown: C33.2
+- ref: R41
+  value: 5.1kohm
+  footprint: '0603'
+  mpn: RR0816P-512-D
+  description: 1/16W 5%
+- ref: R42
+  value: 10kohm
+  footprint: '0603'
+  mpn: RR0816P-103-D
+  description: 1/16W 5%
+- ref: R43
+  value: 5.1kohm
+  footprint: '0603'
+  mpn: RR0816P-512-D
+  description: 1/16W 5%
+- ref: R44
+  value: 5.1kohm
+  footprint: '0603'
+  mpn: RR0816P-512-D
+  description: 1/16W 5%
+- ref: R45
+  value: 1Mohm
+  footprint: '0603'
+  mpn: RT0603FRE071ML
+- ref: R46
+  value: 200kohm
+  footprint: '0603'
+  mpn: RR0816P-204-D
+  description: 1/16W 5%
+- ref: R47
+  value: 1kohm
+  footprint: '0603'
+  mpn: RR0816P-102-D
+  description: 1/16W 5%
+- ref: R48
+  value: 5.1kohm
+  footprint: '0603'
+  mpn: RR0816P-512-D
+  description: 1/16W 5%
+- ref: R49
+  value: 200ohm
+  footprint: '0603'
+  mpn: RR0816P-201-D
+  description: 1/16W 5%
+- ref: R5
+  value: 1kohm
+  footprint: '0603'
+  mpn: RR0816P-102-D
+  description: 1/16W 5%
+  pullup: D8.A
+- ref: R50
+  value: 200kohm
+  footprint: '0603'
+  mpn: RR0816P-204-D
+  description: 1/16W 5%
+  pulldown: C6.2
+- ref: R51
+  value: 1kohm
+  footprint: '0603'
+  mpn: RR0816P-102-D
+  description: 1/16W 5%
+- ref: R52
+  value: 5.1kohm
+  footprint: '0603'
+  mpn: RR0816P-512-D
+  description: 1/16W 5%
+- ref: R53
+  value: 5.1kohm
+  footprint: '0603'
+  mpn: RR0816P-512-D
+  description: 1/16W 5%
+- ref: R54
+  value: 18ohm
+  footprint: '0603'
+  mpn: RR0816Q-180-D
+  description: 1/16W 5%
+- ref: R55
+  value: 18ohm
+  footprint: '0603'
+  mpn: RR0816Q-180-D
+  description: 1/16W 5%
+- ref: R56
+  value: 18ohm
+  footprint: '0603'
+  mpn: RR0816Q-180-D
+  description: 1/16W 5%
+- ref: R57
+  value: 18ohm
+  footprint: '0603'
+  mpn: RR0816Q-180-D
+  description: 1/16W 5%
+- ref: R58
+  value: 10kohm
+  footprint: '0603'
+  mpn: RR0816P-103-D
+  description: 1/16W 5%
+  pulldown: /VBusSense
+- ref: R59
+  value: 5.1kohm
+  footprint: '0603'
+  mpn: RR0816P-512-D
+  description: 1/16W 5%
+  pulldown: /CC2
+- ref: R6
+  value: 200ohm
+  footprint: '0603'
+  mpn: RR0816P-201-D
+  description: 1/16W 5%
+- ref: R60
+  value: 5.1kohm
+  footprint: '0603'
+  mpn: RR0816P-512-D
+  description: 1/16W 5%
+  pulldown: /CC1
+- ref: R61
+  value: 51kohm
+  footprint: '0603'
+  pulldown: U21.NTC
+- ref: R62
+  value: 200ohm
+  footprint: '0603'
+- ref: R63
+  value: 200kohm
+  footprint: '0603'
+  pulldown: U21.ICHG
+- ref: R64
+  value: 10kohm
+  footprint: '0603'
+  pullup: CS1
+- ref: R66
+  value: 10kohm
+  footprint: '0603'
+  pullup: CS2
+- ref: R67
+  value: 10kohm
+  footprint: '0603'
+  mpn: RR0816P-103-D
+  description: 1/16W 5%
+  pullup: BOOT
+- ref: R68
+  value: 180kohm
+  footprint: '0603'
+  pullup: U1.FB
+- ref: R69
+  value: 30kohm
+  footprint: '0603'
+  pulldown: U1.FB
+- ref: R7
+  value: 200ohm
+  footprint: '0603'
+  mpn: RR0816P-201-D
+  description: 1/16W 5%
+- ref: R70
+  value: 10kohm
+  footprint: '0603'
+  pulldown: U20.nLDAC
+- ref: R71
+  value: 10kohm
+  footprint: '0603'
+  pullup: CS3
+- ref: R72
+  value: 10kohm
+  footprint: '0603'
+  pullup: SD.CS
+- ref: R73
+  value: 10kohm
+  footprint: '0603'
+  pullup: SPI.CS
+- ref: R75
+  value: 100kohm
+  footprint: '0603'
+  pulldown: U17.FB
+- ref: R76
+  value: 10kohm
+  footprint: '0603'
+- ref: R77
+  value: 200kohm
+  footprint: '0603'
+  pullup: U17.EN
+- ref: R78
+  value: 10kohm
+  footprint: '0603'
+  mpn: RR0816P-103-D
+  description: 1/16W 1%
+- ref: R79
+  value: 10kohm
+  footprint: '0603'
+  mpn: RR0816P-103-D
+  description: 1/16W 1%
+- ref: R8
+  value: 200ohm
+  footprint: '0603'
+  mpn: RR0816P-201-D
+  description: 1/16W 5%
+- ref: R9
+  value: 200ohm
+  footprint: '0603'
+  mpn: RR0816P-201-D
+  description: 1/16W 5%
+- ref: SW1
+  value: switch
+  footprint: button_SPST_3x4x2.5
+  pin_count: 4
+- ref: SW2
+  value: switch
+  footprint: button_SPST_3x4x2.5
+  pin_count: 4
+- ref: SW3
+  value: switch
+  footprint: button_SPST_3x4x2.5
+  pin_count: 4
+- ref: U1
+  value: AP3015A
+  footprint: SOT-23-5
+  pin_count: 5
+- ref: U10
+  value: TL082
+  footprint: SOIC-8
+  mpn: TL082CDR
+  description: SOIC 8
+  pin_count: 8
+- ref: U11
+  value: TL082
+  footprint: SOIC-8
+  mpn: TL082CDR
+  description: SOIC 8
+  pin_count: 8
+- ref: U12
+  value: 74HC4051
+  footprint: TSSOP-16
+  pin_count: 16
+  nc_pins: {A6: '2', A7: '4', A3: '12'}
+- ref: U13
+  value: TL082
+  footprint: SOIC-8
+  pin_count: 8
+- ref: U14
+  value: MCP6S21
+  footprint: SOIC-8
+  mpn: MCP6S21-I/SN
+  pin_count: 8
+- ref: U15
+  value: CP2102N
+  footprint: QFN-20_EP_3x3
+  pin_count: 21
+  nc_pins: {GPIO.1/RS485: '1', GPIO.0/CLK: '2', NC: '10', SUSPENDb: '11', WAKEUP: '13', SUSPEND: '14', CTS: '15', RTS: '16',
+    GPIO.3/RXT: '19', GPIO.2/TXT: '20'}
+- ref: U16
+  value: SP0503BAHT
+  footprint: SOT-143
+  mpn: SP0503BAHTG
+  pin_count: 4
+- ref: U17
+  value: MT1470
+  footprint: SOT-23-6
+  pin_count: 6
+- ref: U18
+  value: MCP6S21
+  footprint: SOIC-8
+  mpn: MCP6S21-I/SN
+  pin_count: 8
+- ref: U2
+  value: 74HC126
+  footprint: TSSOP-14
+  mpn: SN74HC126PW
+  pin_count: 14
+- ref: U20
+  value: MCP4822
+  footprint: SOIC-8
+  pin_count: 8
+- ref: U21
+  value: IP5189T
+  footprint: QFN-24-1EP_4x4
+  pin_count: 25
+  nc_pins: {RSET: '5', NC: '10', DP: '18', DM: '19', LIGHT: '22', VSET: '23'}
+- ref: U3
+  value: PIC24EP256GP204
+  footprint: TQFP-44
+  mpn: PIC24EP256GP204-I/PT
+  description: 24bit Microcontroller
+  pin_count: 44
+  nc_pins: {SDA1|RPI52|RC4: '37'}
+- ref: U4
+  value: DS1307Z+T&R
+  footprint: SOIC-8
+  mpn: DS1307Z+
+  description: Real Time Clock IC
+  pin_count: 8
+  nc_pins: {SQW/OUT: '7'}
+- ref: U6
+  value: AMS1117-3.3
+  footprint: SOT-223-3_TabPin2
+  pin_count: 3
+- ref: U7
+  value: LM324
+  footprint: TSSOP-14
+  mpn: LM324APT
+  pin_count: 14
+- ref: U9
+  value: TL082
+  footprint: SOIC-8
+  mpn: TL082CDR
+  description: SOIC 8
+  pin_count: 8
+- ref: X1
+  value: 12MHz
+  footprint: SMD5032
+- ref: X2
+  value: 32.768 kHz
+  footprint: SMD3215
+  mpn: ABS07-166-32.768KHZ-T
+  description: RTC Crystal 32.768 kHz
+- ref: Z1
+  value: CR1225
+  footprint: Battery_CR1225
+  mpn: IEC-CR1225
+  description: 3V 12.5mm x 2.5 mm 48 mAh
+nets:
+- name: +3.3V
+  pins:
+  - C13.1
+  - C15.2
+  - C2.1
+  - C4.1
+  - J10.Pin_2
+  - J2.Pin_13
+  - J2.Pin_6
+  - J2.Pin_9
+  - J6.CH_PD
+  - J6.VCC
+  - J8.VDD
+  - L1.2
+  - R1.1
+  - R2.2
+  - R3.2
+  - R64.2
+  - R66.2
+  - R67.2
+  - R71.2
+  - R72.2
+  - R73.2
+  - U12.VCC
+  - U3.VDD@28
+  - U3.VDD@40
+  - U6.VO@2
+- name: +5V
+  pins:
+  - C1.1
+  - C20.2
+  - C46.1
+  - C50.1
+  - C9.1
+  - D5.VDD
+  - J3.Pin_1
+  - L3.1
+  - R77.1
+  - U1.EN
+  - U1.VIN
+  - U17.IN
+  - U2.1
+  - U2.10
+  - U2.13
+  - U2.4
+  - U2.VCC
+  - U21.VOUT@16
+  - U21.VOUT@17
+  - U4.VCC
+  - U6.VI
+- name: +6V
+  pins:
+  - C27.1
+  - C35.1
+  - C37.1
+  - Q2.E
+  - U10.V+
+  - U11.V+
+  - U13.V+
+  - U7.V+
+  - U9.V+
+- name: +9V
+  pins:
+  - C12.1
+  - C18.1
+  - C47.1
+  - D7.K
+  - Q2.C
+  - R5.2
+  - R68.1
+- name: -6V
+  pins:
+  - C32.1
+  - C34.1
+  - C38.1
+  - Q3.E
+  - U10.V-
+  - U11.V-
+  - U13.V-
+  - U7.V-
+  - U9.V-
+- name: -9V
+  pins: [C51.2, C54.2, Q3.C, R11.2, R76.2, U17.GND]
+- name: /BAT+
+  pins: [C14.1, C45.1, J11.+, L2.2, U21.VBAT]
+- name: /CAP
+  pins: [J1.Pin_6, R10.2, U3.PGED1|AN5|C1IN1-|RP35|RB3]
+- name: /CC1
+  pins: [J12.CC1, R60.2]
+- name: /CC2
+  pins: [J12.CC2, R59.2]
+- name: /CP2102_Vreg
+  pins: [C43.1, C44.1, R51.2, U15.VDD]
+- name: /D+
+  pins: [J12.D+@A6, J12.D+@B6, U15.D+, U16.K@3]
+- name: /D-
+  pins: [J12.D-@A7, J12.D-@B7, U15.D-, U16.K@2]
+- name: /DAC.2
+  pins: [U20.VB, U7.+@10, U7.+@5]
+- name: /LA1_
+  pins: [R6.2, U3.RP42|RB10]
+- name: /LA2_
+  pins: [R7.2, U3.RP43|RB11]
+- name: /LA3_
+  pins: [R8.2, U3.RPI44|RB12]
+- name: /LA4_
+  pins: [R9.2, U3.RPI45|CTPLS|RB13]
+- name: /LD1
+  pins: [R28.2, R62.2, U21.L1]
+- name: /LD2
+  pins: [R13.2, R27.2, U21.L2]
+- name: /LD3
+  pins: [D10.K, D11.A, D12.K, D13.A, U21.L3]
+- name: /OSC_IN
+  pins: [C10.1, U3.OSC1|CLKI|RA2, X1.2]
+- name: /OSC_OUT
+  pins: [C8.1, U3.OSC2|CLKO|RA3, X1.1]
+- name: /OSC_REF1
+  pins: [U13.-@6, U13.7, U14.VREF, U18.VREF]
+- name: /OSC_REF2
+  pins: [C23.1, R22.1, R29.1]
+- name: /RES
+  pins: [J1.Pin_4, R12.1, U3.AN7|C3IN1-|C4IN1-|RC1]
+- name: /RxD
+  pins: [R54.2, U3.RP39|INT0|RB7]
+- name: /SQR1_
+  pins: [U2.5, U3.RP54|RC6]
+- name: /SQR2_
+  pins: [U2.2, U3.RP55|RC7]
+- name: /TxD
+  pins: [R55.2, U3.TCK|ASCL1|RP40|T4CK|RB8]
+- name: /VBusSense
+  pins: [R48.2, R58.2, U15.VBUS]
+- name: /VINPUT
+  pins:
+  - C3.2
+  - C49.1
+  - F1.2
+  - R48.1
+  - R53.1
+  - U15.VregIn
+  - U21.VIN@20
+  - U21.VIN@21
+  - U21.VTHS
+- name: /VOL
+  pins: [J1.Pin_2, U3.AN8|C3IN1+|RC2]
+- name: /VUSBIN
+  pins: [F1.1, J12.VBUS@A4, J12.VBUS@A9, J12.VBUS@B4, J12.VBUS@B9, U16.K@4]
+- name: ACH1
+  pins: [C25.2, J1.Pin_20]
+- name: BOOT
+  pins: [R67.1, SW1.1, SW1.2, U3.SCL1|RPI53|RC5]
+- name: CH1
+  pins: [C25.1, J1.Pin_18, R24.2]
+- name: CH1_IN
+  pins: [U14.OUT, U3.PGEC3|AN3|OA1OUT|RPI33|RB1]
+- name: CH2
+  pins: [J1.Pin_16, R34.1]
+- name: CH2_IN
+  pins: [U18.OUT, U3.AN0|OA2OUT|RA0]
+- name: CH3
+  pins: [J1.Pin_14, R45.2, U11.+@3]
+- name: CH3.GAIN
+  pins: [J1.Pin_12, R38.1, U11.-@2]
+- name: CH3_IN
+  pins: [R32.1, R33.1, U3.AN1|C2IN1+|RA1]
+- name: CS.CH1
+  pins: [U12.S0, U3.TDO|RA10]
+- name: CS.CH2
+  pins: [U12.S1, U3.TDI|RA7]
+- name: CS.CH3
+  pins: [U12.S2, U3.TMS|ASDA1|RP41|RB9]
+- name: CS1
+  pins: [R64.1, U12.A0, U14.CS]
+- name: CS2
+  pins: [R66.1, U12.A1, U18.CS]
+- name: CS3
+  pins: [R71.1, U12.A2, U20.nCS]
+- name: FQy
+  pins: [J1.Pin_8, R49.2]
+- name: GND
+  pins:
+  - C1.2
+  - C10.2
+  - C11.2
+  - C12.2
+  - C13.2
+  - C14.2
+  - C15.1
+  - C17.2
+  - C18.2
+  - C2.2
+  - C20.1
+  - C21.2
+  - C23.2
+  - C24.1
+  - C27.2
+  - C3.1
+  - C32.2
+  - C34.2
+  - C35.2
+  - C37.2
+  - C38.2
+  - C39.2
+  - C4.2
+  - C40.2
+  - C43.2
+  - C44.2
+  - C45.2
+  - C46.2
+  - C47.2
+  - C48.2
+  - C49.2
+  - C5.2
+  - C50.2
+  - C51.1
+  - C53.1
+  - C54.1
+  - C7.2
+  - C8.2
+  - C9.2
+  - D1.A
+  - D2.K
+  - D3.K
+  - D4.K
+  - D5.VSS
+  - J1.Pin_1
+  - J1.Pin_11
+  - J1.Pin_13
+  - J1.Pin_15
+  - J1.Pin_17
+  - J1.Pin_19
+  - J1.Pin_21
+  - J1.Pin_23
+  - J1.Pin_25
+  - J1.Pin_27
+  - J1.Pin_3
+  - J1.Pin_5
+  - J1.Pin_7
+  - J1.Pin_9
+  - J10.Pin_3
+  - J11.-
+  - J12.GND@A1
+  - J12.GND@A12
+  - J12.GND@B1
+  - J12.GND@B12
+  - J12.SHIELD@S1
+  - J13.-
+  - J2.Pin_14
+  - J2.Pin_18
+  - J2.Pin_20
+  - J2.Pin_22
+  - J2.Pin_24
+  - J2.Pin_5
+  - J2.Pin_8
+  - J3.Pin_13
+  - J3.Pin_2
+  - J3.Pin_8
+  - J6.GND
+  - J8.SHIELD@10
+  - J8.VSS
+  - L4.2
+  - R17.2
+  - R25.1
+  - R29.2
+  - R40.1
+  - R45.1
+  - R50.1
+  - R58.1
+  - R59.1
+  - R60.1
+  - R61.2
+  - R63.2
+  - R69.2
+  - R70.1
+  - R75.1
+  - SW1.A
+  - SW1.K
+  - SW2.A
+  - SW2.K
+  - SW3.1
+  - SW3.2
+  - U1.GND
+  - U10.+@3
+  - U10.+@5
+  - U11.+@5
+  - U12.A
+  - U12.GND
+  - U12.VEE
+  - U12.nE
+  - U14.GND
+  - U15.GND@12
+  - U15.GND@21
+  - U15.GND@3
+  - U16.A
+  - U18.GND
+  - U2.GND
+  - U20.Vss
+  - U21.AGND
+  - U21.GND
+  - U21.PGND
+  - U3.GND@16
+  - U3.GND@29
+  - U3.GND@39
+  - U3.GND@6
+  - U4.GND
+  - U6.GND
+  - U9.+@3
+  - U9.+@5
+- name: LA1
+  pins: [J1.Pin_28, R6.1]
+- name: LA2
+  pins: [J1.Pin_26, R7.1]
+- name: LA3
+  pins: [J1.Pin_24, R8.1]
+- name: LA4
+  pins: [J1.Pin_22, R9.1]
+- name: LX
+  pins: [L2.1, U21.LX@13, U21.LX@14, U21.LX@15]
+- name: MCLR
+  pins: [J10.Pin_1, R1.2, SW2.1, SW2.2, U3.nMCLR]
+- name: MIC
+  pins: [C42.2, J1.Pin_10, R39.1]
+- name: MIC_IN
+  pins: [R14.1, R31.2, U3.PGED3|AN2|C2IN1-|RPI32|RB0]
+- name: Net-(C33-Pad2)
+  pins: [C33.2, R40.2, R44.2]
+- name: Net-(C40-Pad1)
+  pins: [C40.1, R15.1, R21.1, R44.1]
+- name: Net-(C42-Pad1)
+  pins: [C42.1, R47.1]
+- name: Net-(C6-Pad2)
+  pins: [C6.2, R43.1, R50.2]
+- name: Net-(C7-Pad1)
+  pins: [C7.1, R41.1, R42.1, R43.2]
+- name: Net-(D1-K)
+  pins: [D1.K, D8.K]
+- name: Net-(D10-A)
+  pins: [D10.A, R13.1]
+- name: Net-(D11-K)
+  pins: [D11.K, R27.1]
+- name: Net-(D12-A)
+  pins: [D12.A, R28.1]
+- name: Net-(D13-K)
+  pins: [D13.K, R62.1]
+- name: Net-(D2-A)
+  pins: [D2.A, D9.A]
+- name: Net-(D3-A)
+  pins: [D3.A, R52.2]
+- name: Net-(D4-A)
+  pins: [D4.A, R53.2]
+- name: Net-(D7-A)
+  pins: [D7.A, L3.2, U1.SW]
+- name: Net-(D8-A)
+  pins: [D8.A, Q2.B, R5.1]
+- name: Net-(D9-K)
+  pins: [D9.K, Q3.B, R11.1]
+- name: Net-(J13-+)
+  pins: [J13.+@1, U4.VBAT]
+- name: Net-(Q1-B)
+  pins: [Q1.B, U7.8]
+- name: Net-(Q1-E)
+  pins: [Q1.E, R36.1, U7.-@9]
+- name: Net-(R14-Pad2)
+  pins: [R14.2, R46.2, U11.7]
+- name: Net-(R20-Pad2)
+  pins: [R20.2, R78.1, U9.1]
+- name: Net-(R30-Pad1)
+  pins: [R30.1, R79.1, U9.7]
+- name: Net-(R33-Pad2)
+  pins: [R33.2, R38.2, U11.1]
+- name: Net-(SW3-A)
+  pins: [SW3.A, SW3.K, U21.KEY]
+- name: Net-(U1-FB)
+  pins: [R68.2, R69.1, U1.FB]
+- name: Net-(U10A--)
+  pins: [C36.2, R15.2, U10.-@2]
+- name: Net-(U10B--)
+  pins: [C30.2, R41.2, U10.-@6]
+- name: Net-(U11B--)
+  pins: [R46.1, R47.2, U11.-@6]
+- name: Net-(U13A-+)
+  pins: [C5.1, R16.1, R17.1, U13.+@3, U13.+@5]
+- name: Net-(U13A--)
+  pins: [U13.-@2, U13.1]
+- name: Net-(U14-CHA)
+  pins: [R4.2, R78.2, U14.CHA]
+- name: Net-(U15-RSTb)
+  pins: [R51.1, U15.RSTb]
+- name: Net-(U15-RXD)
+  pins: [R54.1, U15.RXD]
+- name: Net-(U15-TXD)
+  pins: [R55.1, U15.TXD]
+- name: Net-(U17-BST)
+  pins: [C52.2, U17.BST]
+- name: Net-(U17-EN)
+  pins: [R77.2, U17.EN]
+- name: Net-(U17-FB)
+  pins: [C53.2, R75.2, R76.1, U17.FB]
+- name: Net-(U17-SW)
+  pins: [C52.1, L4.1, U17.SW]
+- name: Net-(U18-CHA)
+  pins: [R23.2, R79.2, U18.CHA]
+- name: Net-(U20-nLDAC)
+  pins: [R70.2, U20.nLDAC]
+- name: Net-(U21-ICHG)
+  pins: [R63.1, U21.ICHG]
+- name: Net-(U21-NTC)
+  pins: [R61.1, U21.NTC]
+- name: Net-(U21-VDD)
+  pins: [C11.1, U21.VDD]
+- name: Net-(U3-AN6|OA3OUT|C4IN1+|RC0)
+  pins: [R10.1, U3.AN6|OA3OUT|C4IN1+|RC0]
+- name: Net-(U3-RPI46|T3CK|RB14)
+  pins: [R49.1, U3.RPI46|T3CK|RB14]
+- name: Net-(U3-VCAP)
+  pins: [C21.1, U3.VCAP]
+- name: Net-(U4-X1)
+  pins: [U4.X1, X2.1]
+- name: Net-(U4-X2)
+  pins: [U4.X2, X2.2]
+- name: Net-(U7A--)
+  pins: [R18.2, R19.2, U7.-@2]
+- name: Net-(U7B--)
+  pins: [R35.2, R37.1, U7.-@6]
+- name: Net-(U7D-+)
+  pins: [R19.1, U7.+@12, U7.1]
+- name: Net-(U7D--)
+  pins: [R25.2, R26.2, U7.-@13]
+- name: Net-(U9A--)
+  pins: [R20.1, R24.1, U9.-@2]
+- name: Net-(U9B--)
+  pins: [R30.2, R34.2, U9.-@6]
+- name: PCS
+  pins: [J2.Pin_25, Q1.C]
+- name: PGC2
+  pins: [J10.Pin_5, R56.1, U3.PGEC2|ASCL2|RP38|RB6]
+- name: PGD2
+  pins: [J10.Pin_4, R57.1, U3.PGED2|ASDA2|RP37|RB5]
+- name: PVS1
+  pins: [J2.Pin_23, R26.1, U7.14]
+- name: PVS2
+  pins: [J2.Pin_21, R37.2, U7.7]
+- name: PVS3
+  pins: [J2.Pin_19, U20.VA, U7.+@3]
+- name: RGB
+  pins: [D5.DIN, U3.PGEC1|AN4|C1IN1+|RPI34|RB2]
+- name: RxD2
+  pins: [J3.Pin_4, J6.TXD, R56.2]
+- name: SCK
+  pins: [J2.Pin_3, J8.CLK, U14.SCK, U18.SCK, U20.SCK, U3.SCK1|RPI51|RC3]
+- name: SCL
+  pins: [J2.Pin_11, J2.Pin_15, R2.1, U3.SCL2|RP36|RB4, U4.SCL]
+- name: SD.CS
+  pins: [J8.DAT3/CD, R72.1, U12.A5]
+- name: SDA
+  pins: [J2.Pin_10, J2.Pin_16, R3.1, U3.SDA2|RPI24|RA8, U4.SDA]
+- name: SDI
+  pins: [J2.Pin_2, J8.DAT0, U3.SDI1|RPI25|RA9]
+- name: SDO
+  pins: [J2.Pin_4, J8.CMD, U14.SDI, U18.SDI, U20.SDI, U3.SDO1|RP20|T1CK|RA4]
+- name: SINE1
+  pins: [C30.1, J3.Pin_6, R42.2, U10.7]
+- name: SINE2
+  pins: [C36.1, J3.Pin_7, R21.2, U10.1]
+- name: SPI.CS
+  pins: [J2.Pin_1, R73.1, U12.A4]
+- name: SQR1
+  pins: [J3.Pin_9, U2.6]
+- name: SQR2
+  pins: [J3.Pin_10, U2.3]
+- name: SQR3
+  pins: [J3.Pin_11, U2.8]
+- name: SQR3_
+  pins: [C33.1, U2.9, U3.RP56|RC8]
+- name: SQR4
+  pins: [J3.Pin_12, U2.11]
+- name: SQR4_
+  pins: [C6.1, U2.12, U3.RP57|RC9]
+- name: STAT
+  pins: [R52.1, U3.RPI47|T5CK|RB15]
+- name: TxD2
+  pins: [J3.Pin_3, J6.RXD, R57.2]
+- name: VDDA
+  pins:
+  - C17.1
+  - C24.2
+  - C39.1
+  - C48.1
+  - L1.1
+  - R12.2
+  - R16.2
+  - R18.1
+  - R22.2
+  - R23.1
+  - R31.1
+  - R32.2
+  - R35.1
+  - R36.2
+  - R39.2
+  - R4.1
+  - U14.VDD
+  - U18.VDD
+  - U20.Vdd
+  - U3.AVDD
+positions:
+- ref: C1
+  x: 162.6
+  y: 87.87
+- ref: C10
+  x: 153.3
+  y: 58.8
+  rot: 180.0
+- ref: C11
+  x: 127.0
+  y: 92.3
+  rot: -90.0
+- ref: C12
+  x: 128.55
+  y: 67.4
+  rot: 90.0
+- ref: C13
+  x: 157.66
+  y: 64.19
+  rot: 90.0
+- ref: C14
+  x: 128.5
+  y: 98.0
+  rot: 180.0
+- ref: C15
+  x: 125.75
+  y: 77.95
+  rot: 180.0
+- ref: C17
+  x: 165.6
+  y: 75.0
+  rot: -90.0
+- ref: C18
+  x: 130.1
+  y: 67.4
+  rot: 90.0
+- ref: C2
+  x: 114.7
+  y: 93.4
+- ref: C20
+  x: 130.1
+  y: 85.5
+  rot: 180.0
+- ref: C21
+  x: 158.04
+  y: 83.74
+  rot: -90.0
+- ref: C23
+  x: 180.53
+  y: 84.2
+- ref: C24
+  x: 160.5
+  y: 54.8
+- ref: C25
+  x: 189.9
+  y: 75.6
+  rot: -90.0
+- ref: C27
+  x: 166.7
+  y: 54.0
+- ref: C3
+  x: 113.2
+  y: 59.0
+- ref: C30
+  x: 139.24
+  y: 89.2
+  rot: 90.0
+- ref: C32
+  x: 169.85
+  y: 54.0
+- ref: C33
+  x: 151.7
+  y: 87.3
+  rot: 180.0
+- ref: C34
+  x: 181.8
+  y: 62.2
+  rot: 90.0
+- ref: C35
+  x: 142.54
+  y: 88.37
+  rot: 180.0
+- ref: C36
+  x: 150.86
+  y: 92.95
+  rot: 90.0
+- ref: C37
+  x: 181.8
+  y: 59.1
+  rot: -90.0
+- ref: C38
+  x: 146.99
+  y: 88.37
+- ref: C39
+  x: 178.5
+  y: 63.85
+- ref: C4
+  x: 148.13
+  y: 74.09
+  rot: 90.0
+- ref: C40
+  x: 151.7
+  y: 85.7
+- ref: C42
+  x: 188.9
+  y: 54.03
+- ref: C43
+  x: 117.8
+  y: 55.4
+  rot: 180.0
+- ref: C44
+  x: 117.8
+  y: 56.95
+  rot: 180.0
+- ref: C45
+  x: 126.96
+  y: 95.42
+  rot: 90.0
+- ref: C46
+  x: 135.0
+  y: 93.1
+  rot: -90.0
+- ref: C47
+  x: 127.05
+  y: 65.7
+  rot: 90.0
+- ref: C48
+  x: 162.0
+  y: 62.1
+  rot: 180.0
+- ref: C49
+  x: 130.1
+  y: 87.1
+- ref: C5
+  x: 185.05
+  y: 68.6
+  rot: -90.0
+- ref: C50
+  x: 131.68
+  y: 65.45
+  rot: -90.0
+- ref: C51
+  x: 131.3
+  y: 53.23
+  rot: 180.0
+- ref: C52
+  x: 135.6
+  y: 55.6
+  rot: -90.0
+- ref: C53
+  x: 137.9
+  y: 59.3
+  rot: -90.0
+- ref: C54
+  x: 131.4
+  y: 55.5
+  rot: -90.0
+- ref: C6
+  x: 138.16
+  y: 86.41
+  rot: 180.0
+- ref: C7
+  x: 139.24
+  y: 96.7
+  rot: -90.0
+- ref: C8
+  x: 150.9
+  y: 60.6
+  rot: 90.0
+- ref: C9
+  x: 159.55
+  y: 87.87
+  rot: 180.0
+- ref: D1
+  x: 135.0
+  y: 65.5
+  rot: 90.0
+- ref: D10
+  x: 113.8
+  y: 87.81
+  rot: 90.0
+- ref: D11
+  x: 115.4
+  y: 87.81
+  rot: -90.0
+- ref: D12
+  x: 117.0
+  y: 87.81
+  rot: 90.0
+- ref: D13
+  x: 118.65
+  y: 87.81
+  rot: -90.0
+- ref: D2
+  x: 138.8
+  y: 55.1
+  rot: -90.0
+- ref: D3
+  x: 173.1
+  y: 89.9
+  rot: 180.0
+- ref: D4
+  x: 102.86
+  y: 52.86
+  rot: 90.0
+- ref: D5
+  x: 123.55
+  y: 82.03
+- ref: D7
+  x: 128.5
+  y: 71.4
+  rot: -90.0
+- ref: D8
+  x: 135.7
+  y: 71.33
+  rot: -90.0
+- ref: D9
+  x: 141.3
+  y: 56.7
+  rot: -90.0
+- ref: F1
+  x: 112.85
+  y: 65.8
+- ref: J1
+  x: 196.52
+  y: 54.28
+- ref: J10
+  x: 144.66
+  y: 69.01
+- ref: J11
+  x: 121.4
+  y: 96.7
+- ref: J12
+  x: 103.1
+  y: 61.9
+  rot: -90.0
+- ref: J13
+  x: 184.6
+  y: 93.08
+- ref: J2
+  x: 122.86
+  y: 49.2
+  rot: 90.0
+- ref: J3
+  x: 143.18
+  y: 97.49
+  rot: 90.0
+- ref: J6
+  x: 103.37
+  y: 91.24
+  rot: 90.0
+- ref: J8
+  x: 115.7
+  y: 77.9
+  rot: -90.0
+- ref: L1
+  x: 161.98
+  y: 64.19
+  rot: -90.0
+- ref: L2
+  x: 133.2
+  y: 96.0
+  rot: 180.0
+- ref: L3
+  x: 125.7
+  y: 72.5
+- ref: L4
+  x: 133.5
+  y: 55.7
+  rot: 180.0
+- ref: Q1
+  x: 174.49
+  y: 59.49
+- ref: Q2
+  x: 132.53
+  y: 70.65
+  rot: 180.0
+- ref: Q3
+  x: 144.2
+  y: 55.7
+  rot: 90.0
+- ref: R1
+  x: 159.7
+  y: 64.19
+  rot: 90.0
+- ref: R10
+  x: 165.09
+  y: 64.95
+- ref: R11
+  x: 142.72
+  y: 52.98
+- ref: R12
+  x: 168.2
+  y: 64.9
+- ref: R13
+  x: 122.9
+  y: 87.6
+- ref: R14
+  x: 178.65
+  y: 62.25
+- ref: R15
+  x: 150.86
+  y: 89.7
+  rot: -90.0
+- ref: R16
+  x: 184.6
+  y: 64.5
+  rot: 180.0
+- ref: R17
+  x: 187.85
+  y: 64.5
+- ref: R18
+  x: 163.6
+  y: 54.8
+- ref: R19
+  x: 163.6
+  y: 53.2
+  rot: 180.0
+- ref: R2
+  x: 149.3
+  y: 64.19
+  rot: 90.0
+- ref: R20
+  x: 187.5
+  y: 76.2
+  rot: 180.0
+- ref: R21
+  x: 152.51
+  y: 92.95
+  rot: -90.0
+- ref: R22
+  x: 177.32
+  y: 84.13
+  rot: 180.0
+- ref: R23
+  x: 175.45
+  y: 63.85
+- ref: R24
+  x: 187.5
+  y: 74.6
+- ref: R25
+  x: 174.29
+  y: 54.03
+- ref: R26
+  x: 174.29
+  y: 56.25
+  rot: 180.0
+- ref: R27
+  x: 122.9
+  y: 86.0
+  rot: 180.0
+- ref: R28
+  x: 126.55
+  y: 88.75
+- ref: R29
+  x: 177.35
+  y: 85.7
+  rot: 180.0
+- ref: R3
+  x: 150.93
+  y: 64.19
+  rot: 90.0
+- ref: R30
+  x: 184.32
+  y: 76.2
+  rot: 180.0
+- ref: R31
+  x: 178.65
+  y: 60.57
+  rot: 180.0
+- ref: R32
+  x: 178.68
+  y: 58.41
+- ref: R33
+  x: 178.68
+  y: 56.25
+- ref: R34
+  x: 185.4
+  y: 83.9
+  rot: 180.0
+- ref: R35
+  x: 165.09
+  y: 62.79
+- ref: R36
+  x: 174.23
+  y: 62.05
+- ref: R37
+  x: 169.79
+  y: 62.79
+- ref: R38
+  x: 184.52
+  y: 56.25
+  rot: 180.0
+- ref: R39
+  x: 178.68
+  y: 54.03
+  rot: 180.0
+- ref: R4
+  x: 183.5
+  y: 66.95
+  rot: -90.0
+- ref: R40
+  x: 156.39
+  y: 87.87
+  rot: 180.0
+- ref: R41
+  x: 137.08
+  y: 89.2
+  rot: 90.0
+- ref: R42
+  x: 139.24
+  y: 92.95
+  rot: 90.0
+- ref: R43
+  x: 137.08
+  y: 92.95
+  rot: 90.0
+- ref: R44
+  x: 152.51
+  y: 89.7
+  rot: 90.0
+- ref: R45
+  x: 181.55
+  y: 64.5
+- ref: R46
+  x: 188.9
+  y: 56.25
+  rot: 180.0
+- ref: R47
+  x: 184.52
+  y: 54.03
+  rot: 180.0
+- ref: R48
+  x: 112.8
+  y: 56.05
+  rot: -90.0
+- ref: R49
+  x: 181.9
+  y: 55.33
+  rot: 90.0
+- ref: R5
+  x: 131.38
+  y: 73.2
+  rot: 180.0
+- ref: R50
+  x: 137.08
+  y: 96.76
+  rot: 90.0
+- ref: R51
+  x: 114.35
+  y: 56.06
+  rot: 90.0
+- ref: R52
+  x: 173.3
+  y: 88.0
+- ref: R53
+  x: 105.0
+  y: 53.1
+  rot: 90.0
+- ref: R54
+  x: 119.09
+  y: 67.76
+  rot: -90.0
+- ref: R55
+  x: 117.45
+  y: 67.76
+  rot: -90.0
+- ref: R56
+  x: 114.7
+  y: 90.2
+  rot: 180.0
+- ref: R57
+  x: 114.7
+  y: 91.8
+  rot: 180.0
+- ref: R58
+  x: 111.24
+  y: 56.06
+  rot: -90.0
+- ref: R59
+  x: 109.26
+  y: 52.42
+  rot: 180.0
+- ref: R6
+  x: 159.66
+  y: 83.74
+  rot: 90.0
+- ref: R60
+  x: 109.26
+  y: 50.52
+  rot: 180.0
+- ref: R61
+  x: 133.2
+  y: 87.1
+  rot: 180.0
+- ref: R62
+  x: 126.55
+  y: 87.1
+- ref: R63
+  x: 133.2
+  y: 85.5
+  rot: 180.0
+- ref: R64
+  x: 169.03
+  y: 77.31
+  rot: 90.0
+- ref: R66
+  x: 170.68
+  y: 77.31
+  rot: 90.0
+- ref: R67
+  x: 138.23
+  y: 82.03
+  rot: 180.0
+- ref: R68
+  x: 125.5
+  y: 65.7
+  rot: -90.0
+- ref: R69
+  x: 123.2
+  y: 66.5
+  rot: 180.0
+- ref: R7
+  x: 161.31
+  y: 83.74
+  rot: 90.0
+- ref: R70
+  x: 157.3
+  y: 54.8
+  rot: 180.0
+- ref: R71
+  x: 172.33
+  y: 77.31
+  rot: 90.0
+- ref: R72
+  x: 166.6
+  y: 88.0
+- ref: R73
+  x: 169.9
+  y: 88.0
+- ref: R75
+  x: 136.3
+  y: 59.1
+  rot: -90.0
+- ref: R76
+  x: 135.62
+  y: 61.5
+  rot: 180.0
+- ref: R77
+  x: 132.6
+  y: 61.5
+- ref: R78
+  x: 183.5
+  y: 70.0
+  rot: 90.0
+- ref: R79
+  x: 184.35
+  y: 74.6
+  rot: 180.0
+- ref: R8
+  x: 162.97
+  y: 83.74
+  rot: 90.0
+- ref: R9
+  x: 164.61
+  y: 83.74
+  rot: 90.0
+- ref: SW1
+  x: 144.87
+  y: 84.08
+  rot: -90.0
+- ref: SW2
+  x: 144.95
+  y: 64.2
+  rot: -90.0
+- ref: SW3
+  x: 139.7
+  y: 64.2
+  rot: -90.0
+- ref: U1
+  x: 125.2
+  y: 69.11
+  rot: 180.0
+- ref: U10
+  x: 144.77
+  y: 92.0
+  rot: 180.0
+- ref: U11
+  x: 186.68
+  y: 60.88
+- ref: U12
+  x: 170.54
+  y: 82.03
+  rot: 180.0
+- ref: U13
+  x: 188.55
+  y: 69.6
+  rot: 90.0
+- ref: U14
+  x: 178.7
+  y: 79.95
+- ref: U15
+  x: 118.3
+  y: 61.3
+  rot: 180.0
+- ref: U16
+  x: 113.3
+  y: 61.9
+  rot: -90.0
+- ref: U17
+  x: 133.5
+  y: 58.9
+- ref: U18
+  x: 178.9
+  y: 68.1
+- ref: U2
+  x: 158.74
+  y: 92.06
+- ref: U20
+  x: 159.38
+  y: 58.54
+- ref: U21
+  x: 131.0
+  y: 92.05
+- ref: U3
+  x: 157.15
+  y: 74.22
+  rot: 90.0
+- ref: U4
+  x: 167.63
+  y: 92.06
+  rot: 180.0
+- ref: U6
+  x: 131.7
+  y: 81.12
+- ref: U7
+  x: 167.44
+  y: 58.53
+- ref: U9
+  x: 186.68
+  y: 79.95
+- ref: X1
+  x: 153.7
+  y: 62.7
+  rot: 90.0
+- ref: X2
+  x: 172.6
+  y: 93.5
+  rot: -90.0
+- ref: Z1
+  x: 184.6
+  y: 93.08
+copper_pours:
+- net: GND
+  layers: [F.Cu, In1.Cu]
+- net: VDDA
+  layers: [In2.Cu]
+- net: ''
+  layers: [F&B.Cu]
+  keepout: true

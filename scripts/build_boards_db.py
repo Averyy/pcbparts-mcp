@@ -53,6 +53,25 @@ ORG_DISPLAY_NAMES = {
     "LibreSolar": "Libre Solar",
     "CircuitSetup": "CircuitSetup",
     "Protocentral": "ProtoCentral",
+    # Owners whose GitHub name isn't how the registry names them: org= matches this name or the owner
+    "GlasgowEmbedded": "Glasgow Embedded",
+    "Opulo-Inc": "Opulo",
+    "Twisted-Fields": "Twisted Fields",
+    "UnexpectedMaker": "Unexpected Maker",
+    "bluerobotics": "Blue Robotics",
+    "circuitdojo": "Circuit Dojo",
+    "hatlabs": "Hat Labs",
+    "keycard-tech": "Keycard",
+    "open-dynamic-robot-initiative": "Open Dynamic Robot Initiative",
+    "orangecrab-fpga": "OrangeCrab",
+    "septentrio-gnss": "Septentrio",
+    "sparkfunX": "SparkFun",
+    "starcat-io": "Starcat",
+    "techstudio-design": "TechStudio Design",
+    "tigard-tools": "Tigard Tools",
+    "tinyvision-ai-inc": "tinyVision.ai",
+    "tropicsquare": "Tropic Square",
+    "usbarmory": "USB Armory",
 }
 
 # Patterns to exclude from all_ics (passive values, power symbols, etc.)

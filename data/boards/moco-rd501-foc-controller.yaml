@@ -337,6 +337,18 @@ components:
   lcsc: C375569
   mpn: E6C0606RGBC3UDA
   pin_count: 4
+- ref: NT1
+  value: net tie
+  footprint: NetTie-2_SMD_Pad0.5mm
+- ref: NT2
+  value: net tie
+  footprint: NetTie-2_SMD_Pad0.5mm
+- ref: NT3
+  value: net tie
+  footprint: NetTie-2_SMD_Pad0.5mm
+- ref: NT4
+  value: net tie
+  footprint: NetTie-2_SMD_Pad0.5mm
 - ref: Q1
   value: CSD18540Q5B
   footprint: TDSON-8-1
@@ -578,6 +590,27 @@ components:
   footprint: '0402'
   lcsc: C25104
   mpn: 0402WGF3300TCE
+- ref: SB1
+  value: solder jumper (NC)
+  footprint: SJ-2
+- ref: SB2
+  value: solder jumper (NC)
+  footprint: SJ-2
+  pin_count: 3
+- ref: SB3
+  value: solder jumper (NC)
+  footprint: SJ-2
+  pin_count: 3
+- ref: SB4
+  value: solder jumper (NC)
+  footprint: SJ-2
+  pin_count: 3
+- ref: SB5
+  value: solder jumper (NC)
+  footprint: SJ-2
+- ref: SB6
+  value: solder jumper (NO)
+  footprint: SJ-2
 - ref: SW1
   value: tactile switch
   footprint: SW_SPST_CK_RS282G05A3
@@ -655,17 +688,23 @@ nets:
 - name: /CAN BUS/CAN_H
   pins: [J6.Pin_3, J7.Pin_3, R37.1, U4.CANH]
 - name: /CAN BUS/CAN_L
-  pins: [J6.Pin_1, J7.Pin_1, U4.CANL]
+  pins: [J6.Pin_1, J7.Pin_1, SB6.A, U4.CANL]
 - name: /CAN BUS/nINT
   pins: [U3.PA11, U4.nINT]
+- name: /ENC_A
+  pins: [SB2.C, U3.PB5]
+- name: /ENC_B
+  pins: [SB3.C, U3.PB6]
+- name: /ENC_I
+  pins: [SB4.C, U3.PB4]
 - name: /EN_GATE
   pins: [R19.2, U2.EN_GATE, U3.PB3]
 - name: /Ext_ENC_A
-  pins: [J4.Pin_2, R10.2]
+  pins: [J4.Pin_2, R10.2, SB2.B]
 - name: /Ext_ENC_B
-  pins: [J4.Pin_3, R11.2]
+  pins: [J4.Pin_3, R11.2, SB3.B]
 - name: /Ext_ENC_I
-  pins: [J4.Pin_4, R12.2]
+  pins: [J4.Pin_4, R12.2, SB4.B]
 - name: /GPIO_PB11
   pins: [J1.Pin_5, U3.PB11]
 - name: /GPIO_PB2
@@ -740,17 +779,27 @@ nets:
 - name: /Motor Driver/PWRGD
   pins: [R24.1, U2.PWRGD]
 - name: /Motor Driver/SL_B
-  pins: [Q4.S@1, Q4.S@2, Q4.S@3, R27.1, U2.SL_B]
+  pins: [NT1.2, Q4.S@1, Q4.S@2, Q4.S@3, R27.1, U2.SL_B]
 - name: /Motor Driver/SL_C
-  pins: [Q6.S@1, Q6.S@2, Q6.S@3, R32.1, U2.SL_C]
+  pins: [NT3.2, Q6.S@1, Q6.S@2, Q6.S@3, R32.1, U2.SL_C]
+- name: /Motor Driver/SN1
+  pins: [NT1.1, R30.2]
+- name: /Motor Driver/SN2
+  pins: [NT3.1, R31.2]
 - name: /Motor Driver/SP1
-  pins: [C20.2, U2.SP1]
+  pins: [C20.2, NT2.1, U2.SP1]
 - name: /Motor Driver/SP2
-  pins: [C21.2, U2.SP2]
+  pins: [C21.2, NT4.1, U2.SP2]
 - name: /Motor Driver/V_SENSE
   pins: [R33.1, R34.2, U2.VSENSE]
 - name: /Motor Driver/nOCTW
   pins: [R20.1, U2.nOCTW]
+- name: /OnBoard_ENC_A
+  pins: [SB2.A, U5.A]
+- name: /OnBoard_ENC_B
+  pins: [SB3.A, U5.B]
+- name: /OnBoard_ENC_I
+  pins: [SB4.A, U5.I/PWM]
 - name: /SPI_CAN_nCS
   pins: [U3.PB9, U4.nCS]
 - name: /SPI_CLK
@@ -853,6 +902,8 @@ nets:
   - J4.Pin_9
   - J6.Pin_2
   - J7.Pin_2
+  - NT2.2
+  - NT4.2
   - Q2.S@1
   - Q2.S@2
   - Q2.S@3
@@ -905,9 +956,11 @@ nets:
 - name: Net-(Q6-Pad4)
   pins: [Q6.G, R29.1]
 - name: Net-(R1-Pad1)
-  pins: [R1.1, R3.1]
+  pins: [R1.1, R3.1, SB1.B]
 - name: Net-(R10-Pad1)
-  pins: [R10.1, R11.1, R12.1]
+  pins: [R10.1, R11.1, R12.1, SB5.A]
+- name: Net-(R37-Pad2)
+  pins: [R37.2, SB6.B]
 - name: OSC1
   pins: [C48.2, U4.OSC1, Y2.1]
 - name: OSC2
@@ -956,6 +1009,8 @@ nets:
   - R36.1
   - R38.1
   - R6.1
+  - SB1.A
+  - SB5.B
   - SW1.2
   - TH1.1
   - U1.VOUT
@@ -1242,6 +1297,20 @@ positions:
   x: 106.6
   y: 98.4
   rot: 180.0
+- ref: NT1
+  x: 134.75
+  y: 80.1
+- ref: NT2
+  x: 130.05
+  y: 80.1
+  rot: 180.0
+- ref: NT3
+  x: 142.1
+  y: 91.75
+- ref: NT4
+  x: 137.4
+  y: 91.75
+  rot: 180.0
 - ref: Q1
   x: 145.8
   y: 62.75
@@ -1409,6 +1478,35 @@ positions:
 - ref: R9
   x: 109.0
   y: 99.2
+- ref: SB1
+  x: 109.5
+  y: 63.75
+  rot: 180.0
+  side: back
+- ref: SB2
+  x: 104.1
+  y: 73.8
+  rot: 90.0
+  side: back
+- ref: SB3
+  x: 101.5
+  y: 73.8
+  rot: 90.0
+  side: back
+- ref: SB4
+  x: 106.7
+  y: 73.8
+  rot: 90.0
+  side: back
+- ref: SB5
+  x: 109.5
+  y: 60.65
+  side: back
+- ref: SB6
+  x: 106.17
+  y: 83.5
+  rot: 180.0
+  side: back
 - ref: SW1
   x: 112.6
   y: 97.65

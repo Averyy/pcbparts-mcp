@@ -402,9 +402,9 @@ nets:
   - U6.GND
   - U7.AINM
   - U7.GND
-- name: IN
+- name: INN
   pins: [SJ13.3, U5.IN-, U5.OUT]
-- name: IN_2
+- name: INP
   pins: [SJ10.2, U5.IN+]
 - name: LBOOST
   pins: [L2.2, U3.LBOOST]

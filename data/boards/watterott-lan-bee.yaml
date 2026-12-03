@@ -1,0 +1,406 @@
+name: Watterott LAN-Bee
+slug: watterott-lan-bee
+source: watterott/LAN-Bee
+format: eagle
+description: 'XBee-form-factor Ethernet module: SPI Ethernet controller (W5500), RJ45 jack with integrated magnetics'
+tags: [ethernet]
+key_ics: [W5500]
+outline:
+  width_mm: 24.25
+  height_mm: 40.0
+design_rules:
+  layers: 2
+  min_trace: 0.15mm
+  min_clearance: 0.15mm
+  min_drill: 0.3mm
+  min_via: 0.16mm
+components:
+- ref: C1
+  value: 18pF
+  footprint: '0402'
+- ref: C10
+  value: 4.7uF
+  footprint: '0603'
+  decouples: IC1
+- ref: C11
+  value: 100nF
+  footprint: '0402'
+  decouples: IC1
+- ref: C12
+  value: 4.7uF
+  footprint: '0603'
+  decouples: IC1
+- ref: C13
+  value: 4.7uF
+  footprint: '0603'
+  decouples: IC1
+- ref: C14
+  value: 100nF
+  footprint: '0402'
+  decouples: IC1
+- ref: C15
+  value: 100nF
+  footprint: '0402'
+  decouples: IC1
+- ref: C16
+  value: 100nF
+  footprint: '0402'
+  decouples: IC1
+- ref: C17
+  value: 100nF
+  footprint: '0402'
+  decouples: IC1
+- ref: C18
+  value: 100nF
+  footprint: '0402'
+  decouples: IC1
+- ref: C19
+  value: 100nF
+  footprint: '0402'
+  decouples: IC1
+- ref: C2
+  value: 18pF
+  footprint: '0402'
+- ref: C20
+  value: 100nF
+  footprint: '0402'
+  decouples: IC1
+- ref: C21
+  value: 1nF
+  footprint: 0805
+- ref: C3
+  value: 10nF
+  footprint: '0402'
+- ref: C4
+  value: 4.7uF
+  footprint: '0603'
+- ref: C5
+  value: 6.8nF
+  footprint: '0402'
+- ref: C6
+  value: 6.8nF
+  footprint: '0402'
+- ref: C7
+  value: 10nF
+  footprint: '0402'
+- ref: C8
+  value: 22nF
+  footprint: '0402'
+- ref: C9
+  value: 4.7uF
+  footprint: '0603'
+  decouples: IC1
+- ref: IC1
+  value: W5500
+  footprint: TQFP48
+  description: WIZnet W5500 Ethernet Controller (5V tolerante IOs)
+  pin_count: 44
+  nc_pins: {DNC: '7', VBG: '18', RSVD23: '23', SPEED_LED: '24', DUPLEX_LED: '26', RSVD38: '38', RSVD39: '39', RSVD40: '40',
+    RSVD41: '41', RSVD42: '42'}
+- ref: J1
+  value: MAG-JACK-57-00013QL11-1
+  footprint: RJ45_57-00013QL11-1
+  description: RJ45 connector with integrated magnetics (MagJack) Wuerth 7499011222A (THT) UDE
+  pin_count: 12
+- ref: L1
+  value: 220ohm
+  footprint: '0603'
+  mpn: BLM18PG221SH1D
+- ref: Q1
+  value: 25MHz
+  footprint: CRYSTAL_CC2
+- ref: R1
+  value: 100kohm
+  footprint: '0402'
+  pullup: RST
+- ref: R10
+  value: 50ohm
+  footprint: '0402'
+- ref: R11
+  value: 50ohm
+  footprint: '0402'
+- ref: R12
+  value: 10ohm
+  footprint: '0402'
+- ref: R2
+  value: 100kohm
+  footprint: '0402'
+  pullup: CS
+- ref: R3
+  value: 100kohm
+  footprint: '0402'
+  pullup: INT
+- ref: R4
+  value: 1Mohm
+  footprint: '0402'
+- ref: R5
+  value: 12.4kohm
+  footprint: '0402'
+  pulldown: IC1.EXRES1
+- ref: R6
+  value: 1kohm
+  footprint: '0402'
+- ref: R7
+  value: 1kohm
+  footprint: '0402'
+- ref: R8
+  value: 50ohm
+  footprint: '0402'
+- ref: R9
+  value: 50ohm
+  footprint: '0402'
+- ref: XBEE
+  value: XBEE-N
+  footprint: XBEE_N
+  description: XBEE connector
+  pin_count: 20
+  nc_pins: {DOUT/TX: '2', DIN/RX/!CFG!: '3', RSSI/PWM0/DIO10: '6', PWM1/DIO11: '7', RES: '8', DTR/DIO8: '9', DIO9/ON_!SLEEP!: '13',
+    VREF: '14', DIO5/ASSC: '15', DIO6/RTS: '16', AD1/DIO1/SCL/ATTN: '19', AD0/DIO0/SDA/CB: '20'}
+nets:
+- name: +3V3
+  pins:
+  - C10.2
+  - C11.2
+  - C20.2
+  - C9.2
+  - IC1.PMODE0
+  - IC1.PMODE1
+  - IC1.PMODE2
+  - IC1.VCC
+  - J1.LEDL-A
+  - J1.LEDR-A
+  - L1.1
+  - R1.2
+  - R2.2
+  - R3.2
+  - XBEE.VCC
+- name: 1V2O
+  pins: [C3.2, IC1.1V2O]
+- name: ACT
+  pins: [IC1.ACT_LED, R6.2]
+- name: CS
+  pins: [IC1.!CS, R2.1, XBEE.AD3/DIO3/SS]
+- name: EXRES1
+  pins: [IC1.EXRES1, R5.1]
+- name: GND
+  pins:
+  - C1.1
+  - C10.1
+  - C11.1
+  - C12.1
+  - C13.1
+  - C14.1
+  - C15.1
+  - C16.1
+  - C17.1
+  - C18.1
+  - C19.1
+  - C2.1
+  - C20.1
+  - C21.1
+  - C3.1
+  - C4.1
+  - C7.1
+  - C8.2
+  - C9.1
+  - IC1.GND
+  - IC1.GNDA
+  - R5.2
+  - XBEE.GND
+- name: INT
+  pins: [IC1.!INT, R3.1, XBEE.DIO7/CTS]
+- name: LEDLC
+  pins: [J1.LEDL-C, R7.1]
+- name: LEDRC
+  pins: [J1.LEDR-C, R6.1]
+- name: LINK
+  pins: [IC1.LINK_LED, R7.2]
+- name: MISO
+  pins: [IC1.MISO, XBEE.MISO/DIO12]
+- name: MOSI
+  pins: [IC1.MOSI, XBEE.DIO4/MOSI]
+- name: RCT
+  pins: [C7.2, J1.RCT, R8.1, R9.1]
+- name: RD+
+  pins: [C5.2, J1.RD+]
+- name: RD-
+  pins: [C6.2, J1.RD-]
+- name: RST
+  pins: [IC1.!RST, R1.1, XBEE.!RESET!]
+- name: RXN
+  pins: [C6.1, IC1.RXN, R9.2]
+- name: RXP
+  pins: [C5.1, IC1.RXP, R8.2]
+- name: SCK
+  pins: [IC1.CLK, XBEE.AD2/DIO2/SCK]
+- name: SHLD
+  pins: [C21.2, J1.GND]
+- name: TCT
+  pins: [C8.1, J1.TCT, R12.2]
+- name: TD+
+  pins: [IC1.TXP, J1.TD+, R10.2]
+- name: TD-
+  pins: [IC1.TXN, J1.TD-, R11.2]
+- name: TOCAP
+  pins: [C4.2, IC1.TOCAP]
+- name: VDD
+  pins:
+  - C12.2
+  - C13.2
+  - C14.2
+  - C15.2
+  - C16.2
+  - C17.2
+  - C18.2
+  - C19.2
+  - IC1.VCCA
+  - L1.2
+  - R10.1
+  - R11.1
+  - R12.1
+- name: XI_CLKIN
+  pins: [C1.2, IC1.XI/CLKIN, Q1.1, R4.1]
+- name: XO
+  pins: [C2.2, IC1.XO, Q1.2, R4.2]
+positions:
+- ref: C1
+  x: -0.32
+  y: -14.45
+- ref: C10
+  x: 1.11
+  y: -13.34
+  rot: 180.0
+- ref: C11
+  x: -0.32
+  y: -12.54
+  rot: 180.0
+- ref: C12
+  x: 3.33
+  y: -2.38
+  rot: 90.0
+- ref: C13
+  x: 3.33
+  y: -0.64
+  rot: 90.0
+- ref: C14
+  x: -3.81
+  y: 0.0
+- ref: C15
+  x: -1.59
+  y: 0.0
+- ref: C16
+  x: 0.32
+  y: 0.0
+- ref: C17
+  x: 3.81
+  y: -4.13
+  rot: 90.0
+- ref: C18
+  x: 3.81
+  y: -5.24
+  rot: 90.0
+- ref: C19
+  x: 3.81
+  y: -7.46
+  rot: 90.0
+- ref: C2
+  x: -7.3
+  y: -14.13
+- ref: C20
+  x: -8.41
+  y: -4.45
+- ref: C21
+  x: -9.21
+  y: 6.99
+  rot: 180.0
+- ref: C3
+  x: 3.81
+  y: -8.57
+  rot: 90.0
+- ref: C4
+  x: 5.71
+  y: -5.56
+- ref: C5
+  x: -3.49
+  y: 3.17
+  rot: 180.0
+- ref: C6
+  x: 0.95
+  y: 3.17
+  rot: 180.0
+- ref: C7
+  x: -1.27
+  y: 3.17
+  rot: 180.0
+- ref: C8
+  x: 2.06
+  y: 3.17
+- ref: C9
+  x: 2.54
+  y: -13.34
+  rot: 180.0
+- ref: IC1
+  x: -2.54
+  y: -6.35
+  rot: 270.0
+- ref: J1
+  x: 0.0
+  y: 19.05
+- ref: L1
+  x: 5.24
+  y: -12.54
+  rot: 270.0
+- ref: Q1
+  x: -3.81
+  y: -13.18
+  rot: 90.0
+- ref: R1
+  x: -8.41
+  y: -8.41
+  rot: 180.0
+- ref: R10
+  x: 5.4
+  y: 3.17
+  rot: 180.0
+- ref: R11
+  x: 4.29
+  y: 3.17
+  rot: 180.0
+- ref: R12
+  x: 3.17
+  y: 3.17
+  rot: 180.0
+- ref: R2
+  x: -8.41
+  y: -11.11
+- ref: R3
+  x: -7.3
+  y: -11.11
+- ref: R4
+  x: -3.81
+  y: -15.24
+  rot: 90.0
+- ref: R5
+  x: 4.45
+  y: 0.79
+  rot: 270.0
+- ref: R6
+  x: 6.51
+  y: 3.17
+- ref: R7
+  x: 7.7
+  y: 3.17
+- ref: R8
+  x: -2.38
+  y: 3.17
+- ref: R9
+  x: -0.16
+  y: 3.17
+- ref: XBEE
+  x: 0.0
+  y: 0.0
+copper_pours:
+- net: GND
+  layers: [B.Cu, F.Cu]
+- net: SHLD
+  layers: [B.Cu, F.Cu]

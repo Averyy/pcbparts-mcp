@@ -357,8 +357,6 @@ nets:
   pins: [IC1.GPIO28/AD2, JP1.10]
 - name: A3
   pins: [IC1.GPIO29/AD3, JP1.9]
-- name: C
-  pins: [C21.1, U4.C-]
 - name: CAN_CS
   pins: [IC1.GPIO19, IC4.CS, R16.1]
 - name: CAN_H
@@ -375,7 +373,9 @@ nets:
   pins: [R13.2, X6.CC1]
 - name: CC2
   pins: [R12.2, X6.CC2]
-- name: C_2
+- name: CN
+  pins: [C21.1, U4.C-]
+- name: CP
   pins: [C21.2, U4.C+]
 - name: D+
   pins: [IC1.USB_D+, R10.2]

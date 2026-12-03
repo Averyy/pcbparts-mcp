@@ -199,6 +199,48 @@ def _add_problems(entry, delta):
                 into[label] = into.get(label, 0) + count
 
 
+# The counters behind the page's notices other than failed calls: per-address refusals, distributor
+# limits (held back, refused; both paths), error answers by service (2xx and our own cancellations are
+# fine), datasheet links and live stock lookups. Nested as in a day record.
+def _count_paths(record):
+    yield ("per_ip_refusals", "total")
+    for name, limits in (record.get("distributor_limits") or {}).items():
+        for part in ("held_back", "ext_held_back", "refusals", "ext_refusals"):
+            for cause in (_get(limits, (part,)) or {}) if isinstance(_get(limits, (part,)), dict) else ():
+                yield ("distributor_limits", name, part, cause)
+    for source, codes in (record.get("upstream_status") or {}).items():
+        for code in codes if isinstance(codes, dict) else ():
+            if code not in ("2xx", "cancelled"):
+                yield ("upstream_status", source, code)
+    yield ("datasheet_links", "refused")
+    yield ("datasheet_links", "failed")
+    for tool in record.get("lcsc_lookups") or {}:
+        yield ("lcsc_lookups", tool, "fallback")
+        yield ("lcsc_lookups", tool, "live_failed")
+
+
+def _count_delta(lo, hi):
+    """What those counters gained between two cumulative records of one UTC day, nested as in the
+    record; None where one went down (a restart that lost counts)."""
+    out = {}
+    for path in {*_count_paths(lo), *_count_paths(hi)}:
+        new, old = _get(hi, path), _get(lo, path)
+        change = (new if _number(new) else 0) - (old if _number(old) else 0)
+        if change < 0:
+            return None
+        if change:
+            _put(out, path, change)
+    return out
+
+
+def _add_counts(entry, delta):
+    for key, value in delta.items():
+        if isinstance(value, dict):
+            _add_counts(entry.setdefault(key, {}), value)
+        else:
+            entry[key] = entry.get(key, 0) + value
+
+
 def _put(record, path, value):
     for key in path[:-1]:
         if not isinstance(record.get(key), dict):
@@ -838,6 +880,14 @@ class EasternRecords:
         hours where a check was missed (the same entry on each of those bins). None for a bin
         without known points around it (a day rebuilt from daily totals), and None overall when no
         bin has any."""
+        return self._hour_bins(start, end, _problem_delta, _add_problems)
+
+    def hour_counts(self, start: datetime, end: datetime) -> list | None:
+        """As hour_problems, for the counters behind the other notices (_count_delta): when each
+        notice's events happened, for the page's hour traces."""
+        return self._hour_bins(start, end, _count_delta, _add_counts)
+
+    def _hour_bins(self, start, end, delta_of, add) -> list | None:
         first = start.replace(minute=0, second=0, microsecond=0)
         count = ceil((end - first) / HOUR) if end > first else 0
         bins = [None] * count
@@ -846,7 +896,7 @@ class EasternRecords:
             for (a, older), (b, newer) in zip(points, points[1:]):
                 if b <= lo or a >= hi or b - a > LONGEST_BREAKDOWN:
                     continue
-                delta = _problem_delta(older, newer)
+                delta = delta_of(older, newer)
                 if not delta:
                     continue
                 if b - a <= ONE_HOUR:
@@ -859,13 +909,13 @@ class EasternRecords:
                     span = range(max(0, int((max(a, start) + NEAR - first) / HOUR)),
                                  min(count, ceil((min(b, end) - NEAR - first) / HOUR)))
                 shared = {"from": timestamp(a), "to": timestamp(b)}
-                _add_problems(shared, delta)
+                add(shared, delta)
                 for index in span:
                     if bins[index] is None:
                         bins[index] = shared
                         continue
                     merged = deepcopy(bins[index])
-                    _add_problems(merged, delta)
+                    add(merged, delta)
                     merged["from"], merged["to"] = min(merged["from"], shared["from"]), max(merged["to"], shared["to"])
                     bins[index] = merged
         return bins if any(bins) else None
@@ -903,6 +953,8 @@ class EasternRecords:
                 result, fresh, upgrade_rules, kept_exact = (_without_stale(cached) if stale else cached.copy()), False, False, True
         if "hour_problems" not in result and (fresh or self.upgrade):
             result["hour_problems"] = self.hour_problems(start, end)
+        if "hour_counts" not in result and (fresh or self.upgrade):
+            result["hour_counts"] = self.hour_counts(start, end)
         first = parse_timestamp(min(self.days) + "T00:00:00Z") if self.days else start
         result.update(date=day, complete=full_end <= self.as_of,
                       partial_start=start < first, partial_end=full_end > self.as_of)
@@ -952,7 +1004,7 @@ class EasternRecords:
                 cached = saved.get(name)
                 needs_update, deferred = cached is None, False
                 if cached is not None:
-                    version, approx, saved_end, problem_start, problem_end, problem_approx, stale, hourly = cached
+                    version, approx, saved_end, problem_start, problem_end, problem_approx, stale, hourly, counted = cached
                     old_rules = version < RULES_VERSION or bool(stale)
                     cutoff = max(start, problems_since) if problems_since else start
                     expected = (timestamp(cutoff), timestamp(end)) if cutoff < end else (None, None)
@@ -964,7 +1016,7 @@ class EasternRecords:
                     if not needs_update and not old_rules and problem_approx:
                         baseline = self._problem_baseline(cutoff, end) if cutoff == problems_since else None
                         needs_update = self._exact_boundaries(cutoff, end, baseline)
-                    deferred = (old_rules and self._upgradable(start, end, approx)) or hourly is None or bool(stale)
+                    deferred = (old_rules and self._upgradable(start, end, approx)) or hourly is None or counted is None or bool(stale)
                 if needs_update:
                     self.eastern_day(name, problems_since)
                 elif deferred:

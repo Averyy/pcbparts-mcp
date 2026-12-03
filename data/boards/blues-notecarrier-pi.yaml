@@ -1,7 +1,7 @@
 name: Blues Notecarrier-Pi
 slug: blues-notecarrier-pi
 source: blues/note-hardware
-format: kicad7
+format: kicad9
 description: Raspberry Pi HAT design pattern, M.2 Notecard + NanoSIM
 outline:
   width_mm: 65.0
@@ -14,41 +14,52 @@ design_rules:
   min_via: 0.508mm
 components:
 - ref: C1
-  value: 22u 25V-X5R
+  value: 22uF
   footprint: '1206'
   temp_range: "-55\xB0..+85\xB0"
   description: CHIP CAP.CER. 22uF 25V 10% X5R 1206
+  voltage: 25V
+  dielectric: X5R
 - ref: C2
-  value: 22u 25V-X5R
+  value: 22uF
   footprint: '1206'
   temp_range: "-55\xB0..+85\xB0"
   description: CHIP CAP.CER. 22uF 25V 10% X5R 1206
+  voltage: 25V
+  dielectric: X5R
 - ref: C3
   value: 100nF
   footprint: '0402'
   description: CHIP CAP.CER. 100nF 16V 10% X7R 0402
   voltage: 16V
 - ref: C4
-  value: 33p 50V-C0G
+  value: 33pF
   footprint: '0402'
   description: CHIP CAP.CER. 33pF 50V 5% C0G 0402
+  voltage: 50V
+  dielectric: C0G
 - ref: C5
-  value: 33p 50V-C0G
+  value: 33pF
   footprint: '0402'
   description: CHIP CAP.CER. 33pF 50V 5% C0G 0402
+  voltage: 50V
+  dielectric: C0G
 - ref: C6
-  value: 33p 50V-C0G
+  value: 33pF
   footprint: '0402'
   description: CHIP CAP.CER. 33pF 50V 5% C0G 0402
+  voltage: 50V
+  dielectric: C0G
 - ref: C7
   value: 100nF
   footprint: '0402'
   description: CHIP CAP.CER. 100nF 16V 10% X7R 0402
   voltage: 16V
 - ref: C8
-  value: 10n 1kV
+  value: 10nF
   footprint: '1206'
   description: CHIP CAP.CER. 10nF 1000V 10% X7R 1206
+  voltage: 1000V
 - ref: DS1
   value: STPS3H100U
   footprint: SMB
@@ -77,11 +88,13 @@ components:
   footprint: '0603'
   temp_range: "-40\xB0..+105\xB0"
   mpn: SF-0603F150-2
+  description: FUSE FAST 1.5A 32V 0603 SF-0603F150-2 BOURNS SMT
 - ref: F2
   value: 3.5A/32V
   footprint: '0603'
   mpn: 0603SFV350F/32-2
   temp_range: "-55\xB0..+125\xB0"
+  description: FUSE FAST 3.5A 32V 0603 0603SFV350F/32-2 LITTELFUSE SMT
 - ref: J1
   value: '2223'
   footprint: J-20x2-0254-FDT-SSQX03

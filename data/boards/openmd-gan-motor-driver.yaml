@@ -2,9 +2,9 @@ name: OpenMD GaN Motor Driver
 slug: openmd-gan-motor-driver
 source: CrabLabsLLC/OpenMD
 format: kicad8
-description: GaN 3-phase half-bridge motor driver (80V/70A), EPC2361 GaN FETs
-tags: [inverter, motor-control]
-key_ics: [LM1205, LM5164DDA, OPA310xDCK, INA241A2]
+description: 'GaN three-phase motor inverter (7-80 V, 70 A): six GaN FETs (EPC2361), half-bridge GaN gate drivers (LM1205)'
+tags: [current-sensing, inverter, motor-control, power-supply, signal-conditioning]
+key_ics: [EPC2361, LM1205, INA241A2, OPA310, LM5164]
 outline:
   width_mm: 72.0
   height_mm: 50.0
@@ -19,6 +19,11 @@ components:
   value: 10uF
   footprint: '1210'
   voltage: 100V
+- ref: C10
+  value: 100nF
+  footprint: '0603'
+  voltage: 100V
+  mpn: CGA0603X7R104K101JT
 - ref: C100
   value: 10uF
   footprint: '1210'
@@ -55,11 +60,30 @@ components:
   value: 10uF
   footprint: '1210'
   voltage: 100V
+- ref: C109
+  value: 100nF
+  footprint: '0603'
+  voltage: 100V
+  mpn: CGA0603X7R104K101JT
 - ref: C11
   value: 100nF
   footprint: '0402'
-  description: Unpolarized capacitor, small symbol
+- ref: C110
+  value: 100nF
+  footprint: '0603'
+  voltage: 100V
+  mpn: CGA0603X7R104K101JT
 - ref: C111
+  value: 100nF
+  footprint: '0603'
+  voltage: 100V
+  mpn: CGA0603X7R104K101JT
+- ref: C112
+  value: 100nF
+  footprint: '0603'
+  voltage: 100V
+  mpn: CGA0603X7R104K101JT
+- ref: C113
   value: 100nF
   footprint: '0603'
   voltage: 100V
@@ -69,7 +93,27 @@ components:
   footprint: '0603'
   voltage: 100V
   mpn: CGA0603X7R104K101JT
+- ref: C115
+  value: 100nF
+  footprint: '0603'
+  voltage: 100V
+  mpn: CGA0603X7R104K101JT
+- ref: C116
+  value: 100nF
+  footprint: '0603'
+  voltage: 100V
+  mpn: CGA0603X7R104K101JT
 - ref: C117
+  value: 100nF
+  footprint: '0603'
+  voltage: 100V
+  mpn: CGA0603X7R104K101JT
+- ref: C118
+  value: 100nF
+  footprint: '0603'
+  voltage: 100V
+  mpn: CGA0603X7R104K101JT
+- ref: C119
   value: 100nF
   footprint: '0603'
   voltage: 100V
@@ -79,6 +123,16 @@ components:
   footprint: '1210'
   voltage: 100V
 - ref: C120
+  value: 100nF
+  footprint: '0603'
+  voltage: 100V
+  mpn: CGA0603X7R104K101JT
+- ref: C121
+  value: 100nF
+  footprint: '0603'
+  voltage: 100V
+  mpn: CGA0603X7R104K101JT
+- ref: C122
   value: 100nF
   footprint: '0603'
   voltage: 100V
@@ -93,10 +147,20 @@ components:
   footprint: '0603'
   voltage: 100V
   mpn: CGA0603X7R104K101JT
+- ref: C14
+  value: 100nF
+  footprint: '0603'
+  voltage: 100V
+  mpn: CGA0603X7R104K101JT
 - ref: C15
   value: 10uF
   footprint: '1210'
   voltage: 100V
+- ref: C16
+  value: 100nF
+  footprint: '0603'
+  voltage: 100V
+  mpn: CGA0603X7R104K101JT
 - ref: C17
   value: 100nF
   footprint: '0603'
@@ -114,10 +178,20 @@ components:
   value: 10uF
   footprint: '1210'
   voltage: 100V
+- ref: C20
+  value: 100nF
+  footprint: '0603'
+  voltage: 100V
+  mpn: CGA0603X7R104K101JT
 - ref: C21
   value: 10uF
   footprint: '1210'
   voltage: 100V
+- ref: C22
+  value: 100nF
+  footprint: '0603'
+  voltage: 100V
+  mpn: CGA0603X7R104K101JT
 - ref: C23
   value: 10uF
   footprint: '1210'
@@ -126,6 +200,11 @@ components:
   value: 10uF
   footprint: '1210'
   voltage: 100V
+- ref: C25
+  value: 100nF
+  footprint: '0603'
+  voltage: 100V
+  mpn: CGA0603X7R104K101JT
 - ref: C26
   value: 10uF
   footprint: '1210'
@@ -134,11 +213,37 @@ components:
   value: 10uF
   footprint: '1210'
   voltage: 100V
+- ref: C28
+  value: 10uF
+  footprint: '1210'
+  voltage: 100V
+- ref: C29
+  value: 10uF
+  footprint: '1210'
+  voltage: 100V
 - ref: C3
   value: 10uF
   footprint: '1210'
   voltage: 100V
+- ref: C30
+  value: 100nF
+  footprint: '0603'
+  voltage: 100V
+  mpn: CGA0603X7R104K101JT
 - ref: C31
+  value: 10uF
+  footprint: '1210'
+  voltage: 100V
+- ref: C32
+  value: 10uF
+  footprint: '1210'
+  voltage: 100V
+- ref: C33
+  value: 100nF
+  footprint: '0603'
+  voltage: 100V
+  mpn: CGA0603X7R104K101JT
+- ref: C34
   value: 10uF
   footprint: '1210'
   voltage: 100V
@@ -147,6 +252,26 @@ components:
   footprint: '1210'
   voltage: 100V
 - ref: C36
+  value: 100nF
+  footprint: '0603'
+  voltage: 100V
+  mpn: CGA0603X7R104K101JT
+- ref: C37
+  value: 4.7uF
+  footprint: '0402'
+  voltage: 6.3V
+  mpn: V475M0603X5R6R3NDT
+- ref: C38
+  value: 100nF
+  footprint: '0402'
+  voltage: 6.3V
+  mpn: CGA0603X7R104K500JT
+- ref: C39
+  value: 100nF
+  footprint: '0402'
+  voltage: 6.3V
+  mpn: CGA0603X7R104K500JT
+- ref: C4
   value: 100nF
   footprint: '0603'
   voltage: 100V
@@ -166,28 +291,91 @@ components:
   footprint: '0402'
   voltage: 6.3V
   mpn: CGA0603X7R104K500JT
+- ref: C43
+  value: 4.7uF
+  footprint: '0402'
+  voltage: 6.3V
+  mpn: V475M0603X5R6R3NDT
+- ref: C44
+  value: 100nF
+  footprint: '0402'
+  voltage: 6.3V
+  mpn: CGA0603X7R104K500JT
+- ref: C45
+  value: 100nF
+  footprint: '0402'
+  voltage: 6.3V
+  mpn: CGA0603X7R104K500JT
+- ref: C46
+  value: 100nF
+  footprint: '0603'
+  voltage: 100V
+  mpn: CGA0603X7R104K101JT
 - ref: C47
   value: 100nF
   footprint: '0402'
   voltage: 6.3V
   mpn: CGA0603X7R104K500JT
-  description: Unpolarized capacitor, small symbol
+- ref: C48
+  value: 100nF
+  footprint: '0603'
+  voltage: 100V
+  mpn: CGA0603X7R104K101JT
 - ref: C49
   value: 10nF
   footprint: '0402'
   voltage: 5V
   mpn: CSA0603X7R103K500JT
-  description: Unpolarized capacitor, small symbol
+- ref: C5
+  value: 100nF
+  footprint: '0603'
+  voltage: 100V
+  mpn: CGA0603X7R104K101JT
+- ref: C50
+  value: 100nF
+  footprint: '0603'
+  voltage: 100V
+  mpn: CGA0603X7R104K101JT
+- ref: C51
+  value: 100nF
+  footprint: '0603'
+  voltage: 100V
+  mpn: CGA0603X7R104K101JT
+- ref: C52
+  value: 100nF
+  footprint: '0402'
+  voltage: 6.3V
+  mpn: CGA0603X7R104K500JT
+- ref: C53
+  value: 100nF
+  footprint: '0603'
+  voltage: 100V
+  mpn: CGA0603X7R104K101JT
+- ref: C54
+  value: 10nF
+  footprint: '0402'
+  voltage: 5V
+  mpn: CSA0603X7R103K500JT
 - ref: C55
   value: 100nF
   footprint: '0603'
   voltage: 100V
   mpn: CGA0603X7R104K101JT
+- ref: C57
+  value: 100nF
+  footprint: '0402'
+  voltage: 6.3V
+  mpn: CGA0603X7R104K500JT
 - ref: C58
   value: 100nF
   footprint: '0603'
   voltage: 100V
   mpn: CGA0603X7R104K101JT
+- ref: C59
+  value: 10nF
+  footprint: '0402'
+  voltage: 5V
+  mpn: CSA0603X7R103K500JT
 - ref: C6
   value: 10uF
   footprint: '1210'
@@ -221,29 +409,41 @@ components:
   footprint: '0402'
   voltage: 5V
   mpn: CSA0603X7R103K500JT
-  description: Unpolarized capacitor, small symbol
 - ref: C68
   value: 10nF
   footprint: '0402'
   voltage: 5V
   mpn: CSA0603X7R103K500JT
-  description: Unpolarized capacitor, small symbol
 - ref: C69
   value: 10nF
   footprint: '0402'
   voltage: 5V
   mpn: CSA0603X7R103K500JT
-  description: Unpolarized capacitor, small symbol
 - ref: C7
   value: 10uF
   footprint: '1210'
   voltage: 100V
+- ref: C70
+  value: 100nF
+  footprint: '0603'
+  voltage: 100V
+  mpn: CGA0603X7R104K101JT
 - ref: C71
   value: 100nF
   footprint: '0603'
   voltage: 100V
   mpn: CGA0603X7R104K101JT
 - ref: C72
+  value: 100nF
+  footprint: '0603'
+  voltage: 100V
+  mpn: CGA0603X7R104K101JT
+- ref: C73
+  value: 100nF
+  footprint: '0603'
+  voltage: 100V
+  mpn: CGA0603X7R104K101JT
+- ref: C74
   value: 100nF
   footprint: '0603'
   voltage: 100V
@@ -256,7 +456,6 @@ components:
 - ref: C76
   value: 2.2nF
   footprint: '0402'
-  description: Unpolarized capacitor, small symbol
 - ref: C77
   value: 100nF
   footprint: '0402'
@@ -317,7 +516,6 @@ components:
 - ref: C92
   value: 20pF
   footprint: '0402'
-  description: Unpolarized capacitor, small symbol
 - ref: C93
   value: 10uF
   footprint: '1210'
@@ -331,19 +529,16 @@ components:
   footprint: '0402'
   voltage: 5V
   mpn: CSA0603X7R103K500JT
-  description: Unpolarized capacitor, small symbol
 - ref: C96
   value: 10nF
   footprint: '0402'
   voltage: 5V
   mpn: CSA0603X7R103K500JT
-  description: Unpolarized capacitor, small symbol
 - ref: C97
   value: 10nF
   footprint: '0402'
   voltage: 5V
   mpn: CSA0603X7R103K500JT
-  description: Unpolarized capacitor, small symbol
 - ref: C98
   value: 10uF
   footprint: '1210'
@@ -352,46 +547,85 @@ components:
   value: 10uF
   footprint: '1210'
   voltage: 100V
+- ref: D12
+  value: 5V
+  footprint: '0402'
+  current: 1A
+  mpn: 0603ESDA-05N
 - ref: D13
   value: 5V
   footprint: '0402'
   current: 1A
   mpn: 0603ESDA-05N
-  description: Bidirectional transient-voltage-suppression diode, small symbol
+- ref: D14
+  value: 5V
+  footprint: '0402'
+  current: 1A
+  mpn: 0603ESDA-05N
+- ref: D15
+  value: 5V
+  footprint: '0402'
+  current: 1A
+  mpn: 0603ESDA-05N
 - ref: D16
   value: 5V
   footprint: '0402'
   current: 1A
   mpn: 0603ESDA-05N
-  description: Bidirectional transient-voltage-suppression diode, small symbol
+- ref: D17
+  value: 5V
+  footprint: '0402'
+  current: 1A
+  mpn: 0603ESDA-05N
 - ref: D18
   value: 6V
   footprint: SOD-882
   current: 1A
   mpn: MMSZ5233BS-7-F
-  description: Zener diode, filled shape
 - ref: D19
   value: 100V
   footprint: SOD-123F
   current: 1A
   mpn: SZ4582
-  description: Zener diode, filled shape
+- ref: D27
+  value: 6V
+  footprint: SOD-882
+  current: 1A
+  mpn: MMSZ5233BS-7-F
+- ref: D28
+  value: 6V
+  footprint: SOD-882
+  current: 1A
+  mpn: MMSZ5233BS-7-F
 - ref: D29
   value: 6V
   footprint: SOD-882
   current: 1A
   mpn: MMSZ5233BS-7-F
-  description: Zener diode, small symbol, filled shape
+- ref: D30
+  value: 6V
+  footprint: SOD-882
+  current: 1A
+  mpn: MMSZ5233BS-7-F
+- ref: D31
+  value: 6V
+  footprint: SOD-882
+  current: 1A
+  mpn: MMSZ5233BS-7-F
 - ref: D32
   value: 6V
   footprint: SOD-882
   current: 1A
   mpn: MMSZ5233BS-7-F
-  description: Zener diode, small symbol, filled shape
 - ref: D7
   value: 100V
   footprint: SOD-123F
-  description: Zener diode, small symbol, filled shape
+- ref: D8
+  value: 100V
+  footprint: SOD-123F
+- ref: D9
+  value: 100V
+  footprint: SOD-123F
 - ref: J1
   value: GND
   footprint: DIP-4
@@ -401,14 +635,12 @@ components:
   value: JST SH 8-pin
   footprint: JST_SH_SM08B-SRSS-TB_1x08
   mpn: SM08B-SRSS-TB(LF)(SN)
-  description: Generic connectable mounting pin connector, single row, 01x08, script generated
   pin_count: 9
 - ref: J3
   value: JST SH 12-pin
   footprint: JST_SH_SM12B-SRSS-TB_1x12
   current: 1A
   mpn: SM12B-SRSS-TB(LF)(SN)
-  description: Generic connectable mounting pin connector, single row, 01x12, script generated
   pin_count: 13
   nc_pins: {Pin_11: '11'}
 - ref: J5
@@ -435,9 +667,29 @@ components:
   value: 68uH
   footprint: L_Abracon_ASPI-4030S
   current: 1A
+- ref: Q1
+  value: EPC2361
+  footprint: D0606F_100V
+  pin_count: 7
+- ref: Q2
+  value: EPC2361
+  footprint: D0606F_100V
+  pin_count: 7
 - ref: Q3
   value: EPC2361
   footprint: D0606F_100V
+  pin_count: 7
+- ref: Q4
+  value: EPC2361
+  footprint: D0606F_100V
+  mpn: EPC2361
+  description: 100V 101A 1.0mE
+  pin_count: 7
+- ref: Q5
+  value: EPC2361
+  footprint: D0606F_100V
+  mpn: EPC2361
+  description: 100V 101A 1.0mE
   pin_count: 7
 - ref: Q6
   value: EPC2361
@@ -445,126 +697,194 @@ components:
   mpn: EPC2361
   description: 100V 101A 1.0mE
   pin_count: 7
+- ref: R1
+  value: 1ohm
+  footprint: '0402'
+  power: 100mW
+  mpn: FRC0603J1R0 TS
 - ref: R10
   value: 72kohm
   footprint: '0402'
-  description: Resistor, small US symbol
   power: 100mW
   pulldown: /Predriver Voltage Supply/FB
+- ref: R11
+  value: 1ohm
+  footprint: '0402'
+  power: 100mW
+  mpn: FRC0603J1R0 TS
+- ref: R12
+  value: 0ohm
+  footprint: '0402'
+  power: 100mW
+  mpn: SCR0603J0R
+- ref: R13
+  value: 0ohm
+  footprint: '0402'
+  power: 100mW
+  mpn: SCR0603J0R
+- ref: R14
+  value: 1ohm
+  footprint: '0402'
+  power: 100mW
+  mpn: FRC0603J1R0 TS
 - ref: R15
   value: 27kohm
   footprint: '0402'
-  description: Resistor, small US symbol
   power: 100mW
   pulldown: U4.RON
 - ref: R16
   value: 240kohm
   footprint: '0402'
   power: 100mW
-  description: Resistor, US symbol
 - ref: R17
   value: 10kohm
   footprint: '0402'
   power: 100mW
   mpn: SCR0603J10K
-  description: Resistor, US symbol
   pulldown: U5.+
 - ref: R18
   value: 240kohm
   footprint: '0402'
   power: 100mW
-  description: Resistor, US symbol
 - ref: R19
   value: 10kohm
   footprint: '0402'
   power: 100mW
   mpn: SCR0603J10K
-  description: Resistor, US symbol
   pulldown: U6.+
+- ref: R2
+  value: 0ohm
+  footprint: '0402'
+  power: 100mW
+  mpn: SCR0603J0R
 - ref: R20
   value: 240kohm
   footprint: '0402'
   power: 100mW
-  description: Resistor, US symbol
 - ref: R21
   value: 10kohm
   footprint: '0402'
   power: 100mW
   mpn: SCR0603J10K
-  description: Resistor, US symbol
   pulldown: U7.+
 - ref: R22
   value: 10ohm
   footprint: '0402'
   power: 100mW
   mpn: RTT0310R0FTP
-  description: Resistor, small US symbol
 - ref: R23
   value: 0.5mohm
   footprint: '2512'
   power: 3W
   mpn: ASR-M-3-0.5F
-  description: Resistor, US symbol
 - ref: R24
   value: 10ohm
   footprint: '0402'
   power: 100mW
   mpn: RTT0310R0FTP
-  description: Resistor, small US symbol
+- ref: R25
+  value: 10ohm
+  footprint: '0402'
+  power: 100mW
+  mpn: RTT0310R0FTP
+- ref: R26
+  value: 0.5mohm
+  footprint: '2512'
+  power: 3W
+  mpn: ASR-M-3-0.5F
+- ref: R27
+  value: 10ohm
+  footprint: '0402'
+  power: 100mW
+  mpn: RTT0310R0FTP
+- ref: R28
+  value: 10ohm
+  footprint: '0402'
+  power: 100mW
+  mpn: RTT0310R0FTP
+- ref: R29
+  value: 0.5mohm
+  footprint: '2512'
+  power: 3W
+  mpn: ASR-M-3-0.5F
+- ref: R3
+  value: 0ohm
+  footprint: '0402'
+  power: 100mW
+  mpn: SCR0603J0R
+- ref: R30
+  value: 10ohm
+  footprint: '0402'
+  power: 100mW
+  mpn: RTT0310R0FTP
 - ref: R31
   value: 10kohm
   footprint: '0402'
   power: 100mW
   mpn: SCR0603J10K
-  description: Resistor, US symbol
   pulldown: /V_SENSE
 - ref: R32
   value: 240kohm
   footprint: '0402'
   power: 100mW
-  description: Resistor, US symbol
 - ref: R34
   value: 10kohm
   footprint: '0402'
   power: 100mW
   mpn: SCR0603J10K
-  description: Resistor, US symbol
+- ref: R4
+  value: 1ohm
+  footprint: '0402'
+  power: 100mW
+  mpn: FRC0603J1R0 TS
 - ref: R5
   value: 240kohm
   footprint: '0402'
-  description: Resistor, small US symbol
   power: 100mW
 - ref: R6
   value: 1ohm
   footprint: '0402'
   power: 100mW
   mpn: FRC0603J1R0 TS
-  description: Resistor, US symbol
 - ref: R7
   value: 0ohm
   footprint: '0402'
   power: 100mW
   mpn: SCR0603J0R
-  description: Resistor, US symbol
 - ref: R8
   value: 0ohm
   footprint: '0402'
   power: 100mW
   mpn: SCR0603J0R
-  description: Resistor, US symbol
 - ref: R9
   value: 1ohm
   footprint: '0402'
   power: 100mW
   mpn: FRC0603J1R0 TS
-  description: Resistor, US symbol
 - ref: TH1
   value: 10k NTC
   footprint: '0402'
   power: 100mW
   mpn: KNTC0603/10KJ3950
   description: Temperature dependent resistor, negative temperature coefficient, US symbol
+- ref: U1
+  value: LM1205
+  footprint: WLCSP1.6x1.6-12B_ECC
+  pin_count: 12
+  nc_pins: {NC: C4}
+- ref: U10
+  value: INA241A2
+  footprint: SOT-23-8
+  voltage: 110V
+  mpn: INA241A2DDFR
+  description: High- and Low-Side, Bidirectional, Zero-Drift, Current-Sense Amplifier With
+  pin_count: 8
 - ref: U2
+  value: LM1205
+  footprint: WLCSP1.6x1.6-12B_ECC
+  pin_count: 12
+  nc_pins: {NC: C4}
+- ref: U3
   value: LM1205
   footprint: WLCSP1.6x1.6-12B_ECC
   pin_count: 12
@@ -597,21 +917,32 @@ components:
   mpn: INA241A2DDFR
   description: High- and Low-Side, Bidirectional, Zero-Drift, Current-Sense Amplifier With
   pin_count: 8
+- ref: U9
+  value: INA241A2
+  footprint: SOT-23-8
+  voltage: 110V
+  mpn: INA241A2DDFR
+  description: High- and Low-Side, Bidirectional, Zero-Drift, Current-Sense Amplifier With
+  pin_count: 8
 nets:
 - name: /A
   pins: [D7.K, J5.Pin_1@1, R16.1, R23.2, R24.1]
+- name: /AH
+  pins: [D27.K, Q4.G, R3.2, R4.2]
+- name: /AL
+  pins: [D30.K, Q1.G, R1.2, R2.1]
 - name: /B
-  pins: [J6.Pin_1@1, R18.1]
+  pins: [D8.K, J6.Pin_1@1, R18.1, R26.2, R27.1]
 - name: /BH
-  pins: [R8.2, R9.2]
+  pins: [D28.K, Q5.G, R8.2, R9.2]
 - name: /BL
-  pins: [R6.2, R7.1]
+  pins: [D31.K, Q2.G, R6.2, R7.1]
 - name: /C
-  pins: [J7.Pin_1@1, R20.1]
+  pins: [D9.K, J7.Pin_1@1, R20.1, R29.2, R30.1]
 - name: /CH
-  pins: [D29.K, Q6.G]
+  pins: [D29.K, Q6.G, R13.2, R14.2]
 - name: /CL
-  pins: [D32.K, Q3.G]
+  pins: [D32.K, Q3.G, R11.2, R12.1]
 - name: /DRV_TEMP_SENSE
   pins: [C77.1, J3.Pin_6, R34.2, TH1.1]
 - name: /ENABLE
@@ -619,6 +950,7 @@ nets:
 - name: /GND
   pins:
   - C1.2
+  - C10.2
   - C100.2
   - C101.2
   - C102.2
@@ -628,32 +960,66 @@ nets:
   - C106.2
   - C107.2
   - C108.2
+  - C109.2
   - C11.2
+  - C110.2
   - C111.2
+  - C112.2
+  - C113.2
   - C114.2
+  - C115.2
+  - C116.2
   - C117.2
+  - C118.2
+  - C119.2
   - C12.2
   - C120.2
+  - C121.2
+  - C122.2
   - C123.2
   - C13.2
+  - C14.2
   - C15.2
+  - C16.2
   - C17.2
   - C18.2
   - C19.2
   - C2.2
+  - C20.2
   - C21.2
+  - C22.2
   - C23.2
   - C24.2
+  - C25.2
   - C26.2
   - C27.2
+  - C28.2
+  - C29.2
   - C3.2
+  - C30.2
   - C31.2
+  - C32.2
+  - C33.2
+  - C34.2
   - C35.2
   - C36.2
+  - C37.2
+  - C38.2
+  - C4.2
   - C40.2
   - C41.2
+  - C43.2
+  - C44.2
+  - C46.2
   - C47.2
+  - C48.2
+  - C5.2
+  - C50.2
+  - C51.2
+  - C52.2
+  - C53.2
   - C55.2
+  - C57.2
   - C58.2
   - C6.2
   - C60.2
@@ -665,8 +1031,11 @@ nets:
   - C68.2
   - C69.2
   - C7.2
+  - C70.2
   - C71.2
   - C72.2
+  - C73.2
+  - C74.2
   - C75.2
   - C77.2
   - C78.2
@@ -689,18 +1058,32 @@ nets:
   - C97.2
   - C98.2
   - C99.2
+  - D12.A1
   - D13.A1
+  - D14.A1
+  - D15.A1
   - D16.A1
+  - D17.A1
   - D18.A
   - D19.A
+  - D30.A
+  - D31.A
   - D32.A
   - D7.A
+  - D8.A
+  - D9.A
   - J1.Pin_1@1
   - J2.MountPin@MP
   - J2.Pin_8
   - J3.MountPin@MP
   - J3.Pin_12
   - J3.Pin_7
+  - Q1.S@2
+  - Q1.S@4
+  - Q1.S@6
+  - Q2.S@2
+  - Q2.S@4
+  - Q2.S@6
   - Q3.S@2
   - Q3.S@4
   - Q3.S@6
@@ -711,7 +1094,12 @@ nets:
   - R21.2
   - R31.2
   - TH1.2
+  - U1.GND
+  - U10.GND@2
+  - U10.GND@4
+  - U10.REF2
   - U2.GND
+  - U3.GND
   - U4.EP@9
   - U4.GND
   - U5.V-
@@ -720,20 +1108,53 @@ nets:
   - U8.GND@2
   - U8.GND@4
   - U8.REF2
+  - U9.GND@2
+  - U9.GND@4
+  - U9.REF2
+- name: /INPUT.AH
+  pins: [D12.A2, J2.Pin_3, U1.HI]
+- name: /INPUT.AL
+  pins: [D15.A2, J2.Pin_2, U1.LI]
 - name: /INPUT.BH
   pins: [D13.A2, J2.Pin_5, U2.HI]
 - name: /INPUT.BL
   pins: [D16.A2, J2.Pin_4, U2.LI]
+- name: /INPUT.CH
+  pins: [D14.A2, J2.Pin_7, U3.HI]
+- name: /INPUT.CL
+  pins: [D17.A2, J2.Pin_6, U3.LI]
 - name: /I_SENSE.A
   pins: [J3.Pin_3, U8.5]
+- name: /I_SENSE.B
+  pins: [J3.Pin_4, U9.5]
+- name: /I_SENSE.C
+  pins: [J3.Pin_5, U10.5]
 - name: /Phase Current Sensors/Current Sense A/V+
   pins: [C49.1, R22.2, U8.+]
 - name: /Phase Current Sensors/Current Sense A/V-
   pins: [C49.2, R24.2, U8.-]
+- name: /Phase Current Sensors/Current Sense B/V+
+  pins: [C54.1, R25.2, U9.+]
+- name: /Phase Current Sensors/Current Sense B/V-
+  pins: [C54.2, R27.2, U9.-]
+- name: /Phase Current Sensors/Current Sense C/V+
+  pins: [C59.1, R28.2, U10.+]
+- name: /Phase Current Sensors/Current Sense C/V-
+  pins: [C59.2, R30.2, U10.-]
 - name: /Predriver Voltage Supply/FB
   pins: [C92.2, R10.1, R5.2, U4.FB]
 - name: /Predriver Voltage Supply/SW
   pins: [C76.2, L1.1, U4.SW]
+- name: /Predrivers/Gate Driver A/BOOT
+  pins: [C39.1, U1.BOOT]
+- name: /Predrivers/Gate Driver A/LGH
+  pins: [R1.1, U1.LGH]
+- name: /Predrivers/Gate Driver A/LGL
+  pins: [R2.2, U1.LGL]
+- name: /Predrivers/Gate Driver A/UGH
+  pins: [R4.1, U1.UGH]
+- name: /Predrivers/Gate Driver A/UGL
+  pins: [R3.1, U1.UGL]
 - name: /Predrivers/Gate Driver B/BOOT
   pins: [C42.1, U2.BOOT]
 - name: /Predrivers/Gate Driver B/LGH
@@ -744,12 +1165,47 @@ nets:
   pins: [R9.1, U2.UGH]
 - name: /Predrivers/Gate Driver B/UGL
   pins: [R8.1, U2.UGL]
+- name: /Predrivers/Gate Driver C/BOOT
+  pins: [C45.1, U3.BOOT]
+- name: /Predrivers/Gate Driver C/LGH
+  pins: [R11.1, U3.LGH]
+- name: /Predrivers/Gate Driver C/LGL
+  pins: [R12.2, U3.LGL]
+- name: /Predrivers/Gate Driver C/UGH
+  pins: [R14.1, U3.UGH]
+- name: /Predrivers/Gate Driver C/UGL
+  pins: [R13.1, U3.UGL]
 - name: /SW.A
-  pins: [R22.1, R23.1]
+  pins:
+  - C39.2
+  - D27.A
+  - Q1.D@3
+  - Q1.D@5
+  - Q1.D@7
+  - Q4.S@2
+  - Q4.S@4
+  - Q4.S@6
+  - R22.1
+  - R23.1
+  - U1.PHASE@C1
+  - U1.PHASE@D4
 - name: /SW.B
-  pins: [C42.2, U2.PHASE@C1, U2.PHASE@D4]
+  pins:
+  - C42.2
+  - D28.A
+  - Q2.D@3
+  - Q2.D@5
+  - Q2.D@7
+  - Q5.S@2
+  - Q5.S@4
+  - Q5.S@6
+  - R25.1
+  - R26.1
+  - U2.PHASE@C1
+  - U2.PHASE@D4
 - name: /SW.C
   pins:
+  - C45.2
   - D29.A
   - Q3.D@3
   - Q3.D@5
@@ -757,24 +1213,38 @@ nets:
   - Q6.S@2
   - Q6.S@4
   - Q6.S@6
+  - R28.1
+  - R29.1
+  - U3.PHASE@C1
+  - U3.PHASE@D4
 - name: /VANA
   pins:
   - C47.1
+  - C52.1
+  - C57.1
   - C95.1
   - C96.1
   - C97.1
   - J3.Pin_1
   - R34.1
+  - U10.REF1
+  - U10.V+
   - U5.V+
   - U6.V+
   - U7.V+
   - U8.REF1
   - U8.V+
+  - U9.REF1
+  - U9.V+
 - name: /VDRV
   pins:
   - C11.1
+  - C37.1
+  - C38.1
   - C40.1
   - C41.1
+  - C43.1
+  - C44.1
   - C64.1
   - C65.1
   - C90.1
@@ -782,10 +1252,13 @@ nets:
   - D18.K
   - L1.2
   - R5.1
+  - U1.VCC
   - U2.VCC
+  - U3.VCC
 - name: /VMOTOR
   pins:
   - C1.1
+  - C10.1
   - C100.1
   - C101.1
   - C102.1
@@ -795,35 +1268,66 @@ nets:
   - C106.1
   - C107.1
   - C108.1
+  - C109.1
+  - C110.1
   - C111.1
+  - C112.1
+  - C113.1
   - C114.1
+  - C115.1
+  - C116.1
   - C117.1
+  - C118.1
+  - C119.1
   - C12.1
   - C120.1
+  - C121.1
+  - C122.1
   - C123.1
   - C13.1
+  - C14.1
   - C15.1
+  - C16.1
   - C17.1
   - C18.1
   - C19.1
   - C2.1
+  - C20.1
   - C21.1
+  - C22.1
   - C23.1
   - C24.1
+  - C25.1
   - C26.1
   - C27.1
+  - C28.1
+  - C29.1
   - C3.1
+  - C30.1
   - C31.1
+  - C32.1
+  - C33.1
+  - C34.1
   - C35.1
   - C36.1
+  - C4.1
+  - C46.1
+  - C48.1
+  - C5.1
+  - C50.1
+  - C51.1
+  - C53.1
   - C55.1
   - C58.1
   - C6.1
   - C60.1
   - C62.1
   - C7.1
+  - C70.1
   - C71.1
   - C72.1
+  - C73.1
+  - C74.1
   - C75.1
   - C78.1
   - C79.1
@@ -843,6 +1347,12 @@ nets:
   - C99.1
   - D19.K
   - J8.Pin_1@1
+  - Q4.D@3
+  - Q4.D@5
+  - Q4.D@7
+  - Q5.D@3
+  - Q5.D@5
+  - Q5.D@7
   - Q6.D@3
   - Q6.D@5
   - Q6.D@7
@@ -872,6 +1382,10 @@ positions:
   y: 97.57
   rot: -90.0
   side: back
+- ref: C10
+  x: 138.4
+  y: 96.07
+  rot: 90.0
 - ref: C100
   x: 111.65
   y: 97.57
@@ -917,22 +1431,54 @@ positions:
   y: 96.84
   rot: 90.0
   side: back
+- ref: C109
+  x: 131.1
+  y: 96.02
+  rot: 90.0
 - ref: C11
   x: 107.15
   y: 107.32
   rot: 180.0
   side: back
+- ref: C110
+  x: 136.0
+  y: 80.92
+  rot: 90.0
 - ref: C111
   x: 131.5
   y: 110.72
+  rot: 90.0
+- ref: C112
+  x: 131.2
+  y: 80.92
+  rot: 90.0
+- ref: C113
+  x: 136.0
+  y: 96.07
   rot: 90.0
 - ref: C114
   x: 133.9
   y: 110.75
   rot: 90.0
+- ref: C115
+  x: 132.4
+  y: 80.92
+  rot: 90.0
+- ref: C116
+  x: 133.5
+  y: 96.07
+  rot: 90.0
 - ref: C117
   x: 132.7
   y: 110.72
+  rot: 90.0
+- ref: C118
+  x: 133.6
+  y: 80.94
+  rot: 90.0
+- ref: C119
+  x: 132.3
+  y: 96.02
   rot: 90.0
 - ref: C12
   x: 124.0
@@ -943,6 +1489,14 @@ positions:
   x: 135.1
   y: 110.75
   rot: 90.0
+- ref: C121
+  x: 134.8
+  y: 80.92
+  rot: 90.0
+- ref: C122
+  x: 134.8
+  y: 96.07
+  rot: 90.0
 - ref: C123
   x: 136.3
   y: 110.72
@@ -951,11 +1505,19 @@ positions:
   x: 138.7
   y: 110.72
   rot: 90.0
+- ref: C14
+  x: 139.6
+  y: 80.92
+  rot: 90.0
 - ref: C15
   x: 123.93
   y: 85.72
   rot: 180.0
   side: back
+- ref: C16
+  x: 139.6
+  y: 96.07
+  rot: 90.0
 - ref: C17
   x: 139.9
   y: 110.72
@@ -975,11 +1537,19 @@ positions:
   y: 81.32
   rot: 90.0
   side: back
+- ref: C20
+  x: 143.2
+  y: 80.92
+  rot: 90.0
 - ref: C21
   x: 124.0
   y: 91.52
   rot: 180.0
   side: back
+- ref: C22
+  x: 140.8
+  y: 80.92
+  rot: 90.0
 - ref: C23
   x: 124.0
   y: 94.42
@@ -990,6 +1560,10 @@ positions:
   y: 88.62
   rot: 180.0
   side: back
+- ref: C25
+  x: 140.8
+  y: 96.07
+  rot: 90.0
 - ref: C26
   x: 123.98
   y: 117.62
@@ -1000,14 +1574,42 @@ positions:
   y: 100.22
   rot: 180.0
   side: back
+- ref: C28
+  x: 132.2
+  y: 87.89
+  rot: -90.0
+  side: back
+- ref: C29
+  x: 129.3
+  y: 103.32
+  rot: -90.0
+  side: back
 - ref: C3
   x: 124.0
   y: 114.72
   rot: 180.0
   side: back
+- ref: C30
+  x: 137.2
+  y: 80.92
+  rot: 90.0
 - ref: C31
   x: 129.3
   y: 118.09
+  rot: -90.0
+  side: back
+- ref: C32
+  x: 140.3
+  y: 81.32
+  rot: 90.0
+  side: back
+- ref: C33
+  x: 137.2
+  y: 96.07
+  rot: 90.0
+- ref: C34
+  x: 132.2
+  y: 103.32
   rot: -90.0
   side: back
 - ref: C35
@@ -1019,6 +1621,20 @@ positions:
   x: 137.5
   y: 110.72
   rot: 90.0
+- ref: C37
+  x: 130.7
+  y: 90.01
+- ref: C38
+  x: 130.68
+  y: 89.01
+- ref: C39
+  x: 130.5
+  y: 85.61
+  rot: 180.0
+- ref: C4
+  x: 142.0
+  y: 80.92
+  rot: 90.0
 - ref: C40
   x: 130.7
   y: 105.21
@@ -1029,22 +1645,72 @@ positions:
   x: 130.5
   y: 100.81
   rot: 180.0
+- ref: C43
+  x: 130.7
+  y: 119.81
+- ref: C44
+  x: 130.7
+  y: 118.81
+- ref: C45
+  x: 130.5
+  y: 115.42
+  rot: 180.0
+- ref: C46
+  x: 146.8
+  y: 80.92
+  rot: 90.0
 - ref: C47
   x: 149.5
   y: 92.92
   side: back
+- ref: C48
+  x: 145.6
+  y: 80.92
+  rot: 90.0
 - ref: C49
   x: 148.9
   y: 88.52
+  side: back
+- ref: C5
+  x: 138.4
+  y: 80.92
+  rot: 90.0
+- ref: C50
+  x: 144.4
+  y: 96.07
+  rot: 90.0
+- ref: C51
+  x: 146.8
+  y: 96.07
+  rot: 90.0
+- ref: C52
+  x: 149.7
+  y: 108.22
+  side: back
+- ref: C53
+  x: 145.6
+  y: 96.07
+  rot: 90.0
+- ref: C54
+  x: 149.1
+  y: 103.82
   side: back
 - ref: C55
   x: 141.1
   y: 110.72
   rot: 90.0
+- ref: C57
+  x: 149.5
+  y: 122.92
+  side: back
 - ref: C58
   x: 142.3
   y: 110.72
   rot: 90.0
+- ref: C59
+  x: 148.95
+  y: 118.52
+  side: back
 - ref: C6
   x: 123.93
   y: 82.82
@@ -1093,6 +1759,10 @@ positions:
   y: 111.32
   rot: 90.0
   side: back
+- ref: C70
+  x: 142.0
+  y: 96.07
+  rot: 90.0
 - ref: C71
   x: 145.9
   y: 110.72
@@ -1100,6 +1770,14 @@ positions:
 - ref: C72
   x: 143.5
   y: 110.72
+  rot: 90.0
+- ref: C73
+  x: 144.4
+  y: 80.92
+  rot: 90.0
+- ref: C74
+  x: 143.2
+  y: 96.07
   rot: 90.0
 - ref: C75
   x: 144.7
@@ -1215,12 +1893,24 @@ positions:
   y: 96.82
   rot: 90.0
   side: back
+- ref: D12
+  x: 128.3
+  y: 87.22
 - ref: D13
   x: 128.0
   y: 102.62
+- ref: D14
+  x: 128.3
+  y: 117.72
+- ref: D15
+  x: 128.3
+  y: 88.22
 - ref: D16
   x: 128.0
   y: 103.62
+- ref: D17
+  x: 128.3
+  y: 118.72
 - ref: D18
   x: 107.05
   y: 105.07
@@ -1231,9 +1921,25 @@ positions:
   y: 97.57
   rot: -90.0
   side: back
+- ref: D27
+  x: 132.3
+  y: 83.02
+  rot: 180.0
+- ref: D28
+  x: 132.5
+  y: 98.27
+  rot: 180.0
 - ref: D29
   x: 132.6
   y: 112.92
+  rot: 180.0
+- ref: D30
+  x: 132.6
+  y: 90.82
+  rot: 180.0
+- ref: D31
+  x: 132.55
+  y: 106.17
   rot: 180.0
 - ref: D32
   x: 132.55
@@ -1242,6 +1948,12 @@ positions:
 - ref: D7
   x: 166.65
   y: 94.07
+- ref: D8
+  x: 166.65
+  y: 96.82
+- ref: D9
+  x: 166.65
+  y: 111.82
 - ref: J1
   x: 112.89
   y: 117.62
@@ -1282,16 +1994,47 @@ positions:
   y: 107.57
   rot: 180.0
   side: back
+- ref: Q1
+  x: 136.92
+  y: 90.92
+- ref: Q2
+  x: 136.92
+  y: 106.12
 - ref: Q3
   x: 136.92
   y: 120.72
+- ref: Q4
+  x: 136.92
+  y: 85.52
+- ref: Q5
+  x: 136.9
+  y: 100.72
 - ref: Q6
   x: 136.92
   y: 115.32
+- ref: R1
+  x: 133.12
+  y: 88.21
+  rot: -90.0
 - ref: R10
   x: 119.04
   y: 109.42
   side: back
+- ref: R11
+  x: 133.1
+  y: 118.02
+  rot: -90.0
+- ref: R12
+  x: 132.6
+  y: 119.42
+  rot: 180.0
+- ref: R13
+  x: 133.1
+  y: 115.62
+  rot: 90.0
+- ref: R14
+  x: 132.6
+  y: 114.12
 - ref: R15
   x: 119.9
   y: 102.32
@@ -1317,6 +2060,10 @@ positions:
   y: 101.82
   rot: 180.0
   side: back
+- ref: R2
+  x: 132.6
+  y: 89.67
+  rot: 180.0
 - ref: R20
   x: 149.9
   y: 116.52
@@ -1339,6 +2086,34 @@ positions:
   y: 87.52
   rot: 180.0
   side: back
+- ref: R25
+  x: 148.1
+  y: 102.82
+  side: back
+- ref: R26
+  x: 148.95
+  y: 102.94
+- ref: R27
+  x: 150.0
+  y: 102.82
+  rot: 180.0
+  side: back
+- ref: R28
+  x: 148.0
+  y: 117.52
+  side: back
+- ref: R29
+  x: 148.95
+  y: 117.54
+- ref: R3
+  x: 133.12
+  y: 85.72
+  rot: 90.0
+- ref: R30
+  x: 149.9
+  y: 117.52
+  rot: 180.0
+  side: back
 - ref: R31
   x: 106.5
   y: 98.32
@@ -1352,6 +2127,9 @@ positions:
   x: 104.0
   y: 94.12
   rot: 180.0
+- ref: R4
+  x: 132.5
+  y: 84.21
 - ref: R5
   x: 117.14
   y: 109.42
@@ -1374,9 +2152,22 @@ positions:
 - ref: TH1
   x: 130.7
   y: 106.17
+- ref: U1
+  x: 131.42
+  y: 87.32
+  rot: 180.0
+- ref: U10
+  x: 148.93
+  y: 120.72
+  rot: 180.0
+  side: back
 - ref: U2
   x: 131.4
   y: 102.52
+  rot: 180.0
+- ref: U3
+  x: 131.4
+  y: 117.12
   rot: 180.0
 - ref: U4
   x: 116.6
@@ -1398,6 +2189,11 @@ positions:
 - ref: U8
   x: 149.0
   y: 90.72
+  rot: 180.0
+  side: back
+- ref: U9
+  x: 149.13
+  y: 106.0
   rot: 180.0
   side: back
 copper_pours:

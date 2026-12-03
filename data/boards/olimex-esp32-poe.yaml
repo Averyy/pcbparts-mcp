@@ -1,10 +1,10 @@
-name: Olimex ESP32-POE M1
-slug: olimex-esp32-poe-m1
+name: Olimex ESP32-PoE
+slug: olimex-esp32-poe
 source: OLIMEX/ESP32-POE
 format: kicad7
-description: ESP32-WROOM-32, LAN8710A Ethernet PHY
-tags: [ethernet]
-key_ics: [ESP32-WROOM-32, TPS2378]
+description: 'PoE-powered ESP32 board (hardware revision M2): module (ESP32-WROOM-32E), 10/100 Ethernet PHY (LAN8710A)'
+tags: [battery-charging, ethernet, power-supply, usb]
+key_ics: [ESP32-WROOM-32E, LAN8710A, TPS2378, CH340X]
 outline:
   width_mm: 28.0
   height_mm: 80.0
@@ -192,7 +192,7 @@ components:
   value: 1N5819S4
   footprint: SOD-123_1C-2A_KA
 - ref: D8
-  value: SMAJ58A/SMA
+  value: SMAJ58A
   footprint: SMA-KA
 - ref: D9
   value: 1N5819S4
@@ -314,6 +314,10 @@ components:
   value: 470kohm
   footprint: '0402'
   pulldown: BAT_SENS_E1.2
+- ref: R23
+  value: 10kohm
+  footprint: '1206'
+  pulldown: U1.RXD
 - ref: R24
   value: 220ohm
   footprint: '0402'
@@ -652,6 +656,7 @@ nets:
   - R1.2
   - R15.2
   - R22.2
+  - R23.2
   - R26.2
   - R30.2
   - R34.2
@@ -707,7 +712,7 @@ nets:
 - name: Net-(D6-K)
   pins: [D6.K, U1.TXD]
 - name: Net-(D7-A)
-  pins: [D7.A, R18.2, U1.RXD]
+  pins: [D7.A, R18.2, R23.1, U1.RXD]
 - name: Net-(D9-K)
   pins: [D9.K, Q2.C]
 - name: Net-(L3-Pad1)
@@ -1105,6 +1110,10 @@ positions:
 - ref: R22
   x: 91.31
   y: 168.28
+  side: back
+- ref: R23
+  x: 100.33
+  y: 143.76
   side: back
 - ref: R24
   x: 96.52

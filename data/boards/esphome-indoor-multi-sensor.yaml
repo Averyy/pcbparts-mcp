@@ -131,6 +131,7 @@ components:
   mpn: CL05B104KB54PNC
   description: Capacitor, 100nF, MLCC, 50V, X7R, 10%, 0402
   lcsc: C307331
+  decouples: U8
 - ref: C24
   value: 100nF
   footprint: '0402'
@@ -138,6 +139,7 @@ components:
   mpn: CL05B104KB54PNC
   description: Capacitor, 100nF, MLCC, 50V, X7R, 10%, 0402
   lcsc: C307331
+  decouples: U8
 - ref: C25
   value: 1uF
   footprint: '0402'
@@ -145,6 +147,7 @@ components:
   mpn: CL05A105KA5NQNC
   description: Capacitor, 1uF, MLCC, 25V, X5R, 10%, 0402
   lcsc: C52923
+  decouples: U10
 - ref: C26
   value: 1uF
   footprint: '0402'
@@ -152,6 +155,7 @@ components:
   mpn: CL05A105KA5NQNC
   description: Capacitor, 1uF, MLCC, 25V, X5R, 10%, 0402
   lcsc: C52923
+  decouples: U9
 - ref: C27
   value: 1uF
   footprint: '0402'
@@ -166,6 +170,7 @@ components:
   mpn: CL05B104KB54PNC
   description: Capacitor, 100nF, MLCC, 50V, X7R, 10%, 0402
   lcsc: C307331
+  decouples: U11
 - ref: C29
   value: 100nF
   footprint: '0402'
@@ -173,6 +178,7 @@ components:
   mpn: CL05B104KB54PNC
   description: Capacitor, 100nF, MLCC, 50V, X7R, 10%, 0402
   lcsc: C307331
+  decouples: U11
 - ref: C3
   value: 22uF
   footprint: '0603'
@@ -187,6 +193,7 @@ components:
   manufacturer: Murata
   description: Capacitor, 22uF, MLCC, 6.3V, X5R, 20%, 0603
   lcsc: C77042
+  decouples: U11
 - ref: C31
   value: 1uF
   footprint: '0402'
@@ -201,6 +208,7 @@ components:
   mpn: CL05B104KB54PNC
   description: Capacitor, 100nF, MLCC, 50V, X7R, 10%, 0402
   lcsc: C307331
+  decouples: U15
 - ref: C33
   value: 100nF
   footprint: '0402'
@@ -208,6 +216,7 @@ components:
   mpn: CL05B104KB54PNC
   description: Capacitor, 100nF, MLCC, 50V, X7R, 10%, 0402
   lcsc: C307331
+  decouples: U12
 - ref: C34
   value: 1uF
   footprint: '0402'
@@ -215,6 +224,7 @@ components:
   mpn: CL05A105KA5NQNC
   description: Capacitor, 1uF, MLCC, 25V, X5R, 10%, 0402
   lcsc: C52923
+  decouples: U11
 - ref: C35
   value: 100nF
   footprint: '0402'
@@ -222,6 +232,7 @@ components:
   mpn: CL05B104KB54PNC
   description: Capacitor, 100nF, MLCC, 50V, X7R, 10%, 0402
   lcsc: C307331
+  decouples: U13
 - ref: C36
   value: 1uF
   footprint: '0402'
@@ -229,6 +240,7 @@ components:
   mpn: CL05A105KA5NQNC
   description: Capacitor, 1uF, MLCC, 25V, X5R, 10%, 0402
   lcsc: C52923
+  decouples: U14
 - ref: C37
   value: 1uF
   footprint: '0402'
@@ -243,6 +255,7 @@ components:
   mpn: CL05B104KB54PNC
   description: Capacitor, 100nF, MLCC, 50V, X7R, 10%, 0402
   lcsc: C307331
+  decouples: U14
 - ref: C39
   value: 100nF
   footprint: '0402'
@@ -250,6 +263,7 @@ components:
   mpn: CL05B104KB54PNC
   description: Capacitor, 100nF, MLCC, 50V, X7R, 10%, 0402
   lcsc: C307331
+  decouples: U14
 - ref: C4
   value: 1uF
   footprint: '0402'
@@ -263,12 +277,14 @@ components:
   manufacturer: Samsung
   mpn: CL05B104KB54PNC
   description: Capacitor, 100nF, MLCC, 50V, X7R, 10%, 0402
+  decouples: U18
 - ref: C41
   value: 100nF
   footprint: '0402'
   manufacturer: Samsung
   mpn: CL05B104KB54PNC
   description: Capacitor, 100nF, MLCC, 50V, X7R, 10%, 0402
+  decouples: U19
 - ref: C5
   value: 1uF
   footprint: '0402'
@@ -451,6 +467,7 @@ components:
   manufacturer: Vishay / Dale
   mpn: CRCW040264K9FKED
   description: "Resistor, 64.9K\u03A9, 62.5mW, 1%, 0402"
+  pullup: U12.+@5
 - ref: R16
   value: 100Kohm
   footprint: '0402'

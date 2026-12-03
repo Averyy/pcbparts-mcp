@@ -1,0 +1,932 @@
+name: FanPico 0200
+slug: fanpico-0200
+source: tjko/fanpico
+format: kicad8
+description: 'Two-channel programmable 4-pin PC fan controller on a Pi Pico W: PWM outputs and tach inputs through a buffer
+  (SN74AHCT126) with TVS-protected fan headers'
+tags: [power-supply, sensors]
+key_ics: [SN74AHCT126, AP63301, LM4040]
+outline:
+  width_mm: 81.0
+  height_mm: 60.0
+design_rules:
+  layers: 4
+  min_trace: 0.2mm
+  min_clearance: 0.2mm
+  min_drill: 0.3mm
+  min_via: 0.4mm
+components:
+- ref: C1
+  value: 100nF
+  footprint: '0603'
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL10B104KB8NNNC
+  voltage: 50V
+  decouples: U1
+- ref: C10
+  value: 22uF
+  footprint: EIA-3216
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL31A226KAHNNNE
+  voltage: 25V
+- ref: C11
+  value: 22uF
+  footprint: EIA-3216
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL31A226KAHNNNE
+  voltage: 25V
+- ref: C2
+  value: 10uF
+  footprint: EIA-3216
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL31B106KBHNNNE
+  voltage: 50V
+- ref: C23
+  value: 1nF
+  footprint: '0603'
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL10B102KB8NNNC
+  voltage: 50V
+- ref: C24
+  value: 100nF
+  footprint: '0603'
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL10B104KB8NNNC
+  voltage: 50V
+- ref: C25
+  value: 1nF
+  footprint: '0603'
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL10B102KB8NNNC
+  voltage: 50V
+- ref: C26
+  value: 100nF
+  footprint: '0603'
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL10B104KB8NNNC
+  voltage: 50V
+- ref: C29
+  value: 100nF
+  footprint: '0603'
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL10B104KB8NNNC
+  voltage: 50V
+- ref: C3
+  value: 100nF
+  footprint: '0603'
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL10B104KB8NNNC
+  voltage: 50V
+- ref: C30
+  value: 10uF
+  footprint: EIA-3216
+  mouser: 80--T491A106K016
+  manufacturer: Kyocera AVX
+  mpn: TAJA106K016RNJ
+  voltage: 16V
+- ref: C4
+  value: 100nF
+  footprint: '0603'
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL10B104KB8NNNC
+  voltage: 50V
+- ref: C5
+  value: 10uF
+  footprint: EIA-3528
+  manufacturer: Kyocera AVX
+  mpn: TAJB106K025RNJ
+  voltage: 25V
+- ref: C6
+  value: 100nF
+  footprint: '0603'
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL10B104KB8NNNC
+  voltage: 50V
+- ref: C7
+  value: 10uF
+  footprint: EIA-3216
+  mouser: 80--T491A106K016
+  manufacturer: Kyocera AVX
+  mpn: TAJA106K016RNJ
+  voltage: 16V
+- ref: C8
+  value: 10uF
+  footprint: EIA-3216
+  mouser: 80--T491A106K016
+  manufacturer: Kyocera AVX
+  mpn: TAJA106K016RNJ
+  voltage: 16V
+- ref: C9
+  value: 12pF
+  footprint: '0603'
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL10C120JB8NNNC
+  voltage: 50V
+- ref: D1
+  value: SM5819PL 1A 40V
+  footprint: SMA
+  mouser: 833-SM5819PL-TP
+  manufacturer: MCC
+  mpn: SM5819PL-TP
+  description: Schottky diode
+- ref: D13
+  value: 3.3V TVS
+  footprint: SOD-323
+  manufacturer: Brightking
+  mpn: UDD32C03L01
+- ref: D14
+  value: 3.3V TVS
+  footprint: SOD-323
+  manufacturer: Brightking
+  mpn: UDD32C03L01
+- ref: D16
+  value: 3.3V TVS
+  footprint: SOD-323
+  manufacturer: Brightking
+  mpn: UDD32C03L01
+- ref: D17
+  value: 3.3V TVS
+  footprint: SOD-323
+  manufacturer: Brightking
+  mpn: UDD32C03L01
+- ref: D2
+  value: LED 0805
+  footprint: 0805
+  mouser: 710-150080GS75000
+  manufacturer: Yongyu Photoelectric
+  mpn: SZYY0805G
+- ref: D21
+  value: 12V TVS
+  footprint: SOD-323
+  manufacturer: ElecSuper
+  mpn: UDD32C12L01-ES
+- ref: D22
+  value: 12V TVS
+  footprint: SOD-323
+  manufacturer: ElecSuper
+  mpn: UDD32C12L01-ES
+- ref: D23
+  value: 3.3V TVS
+  footprint: SOD-323
+  manufacturer: Brightking
+  mpn: UDD32C03L01
+- ref: D26
+  value: 12V TVS
+  footprint: SOD-323
+  manufacturer: ElecSuper
+  mpn: UDD32C12L01-ES
+- ref: D27
+  value: BAT54
+  footprint: SOT-23_ANK
+  mouser: 241-BAT54C_R1_00001
+  manufacturer: FUXINSEMI
+  mpn: BAT54C
+- ref: D28
+  value: ES1D 1A 200V
+  footprint: SMA
+  mouser: 512-ES1D
+  manufacturer: MDD(Microdiode Semiconductor)
+  mpn: ES1D
+- ref: D3
+  value: ES1D 1A 200V
+  footprint: SMA
+  mouser: 512-ES1D
+  manufacturer: MDD(Microdiode Semiconductor)
+  mpn: ES1D
+- ref: D30
+  value: BAT54
+  footprint: SOT-23_ANK
+  mouser: 241-BAT54C_R1_00001
+  manufacturer: FUXINSEMI
+  mpn: BAT54C
+- ref: D31
+  value: ES1D 1A 200V
+  footprint: SMA
+  mouser: 512-ES1D
+  manufacturer: MDD(Microdiode Semiconductor)
+  mpn: ES1D
+- ref: D35
+  value: 5V TVS
+  footprint: SOD-323
+  manufacturer: ElecSuper
+  mpn: PESD5V0S1BA-ES
+- ref: D36
+  value: 5V TVS
+  footprint: SOD-323
+  manufacturer: ElecSuper
+  mpn: PESD5V0S1BA-ES
+- ref: D4
+  value: LED 0805
+  footprint: 0805
+  mouser: 710-150080GS75000
+  manufacturer: Yongyu Photoelectric
+  mpn: SZYY0805G
+- ref: D5
+  value: LED 0805
+  footprint: 0805
+  mouser: 710-150080GS75000
+  manufacturer: Yongyu Photoelectric
+  mpn: SZYY0805G
+- ref: D6
+  value: LED 0805
+  footprint: 0805
+  mouser: 710-150080GS75000
+  manufacturer: Yongyu Photoelectric
+  mpn: SZYY0805G
+- ref: D7
+  value: 3.3V TVS
+  footprint: SOD-323
+  manufacturer: Brightking
+  mpn: UDD32C03L01
+- ref: D8
+  value: 30V TVS
+  footprint: '0603'
+  manufacturer: MSKSEMI
+  mpn: PESD0603MS30-MS
+- ref: F1
+  value: Polyfuse 2A
+  footprint: '2920'
+  manufacturer: BHFUSE
+  mpn: BSMD2920-200-48V
+  description: Resettable fuse, polymeric positive temperature coefficient
+- ref: F2
+  value: Polyfuse 0.5A
+  footprint: '1206'
+  mouser: 530-0ZCJ0050AF2E
+  manufacturer: TECHFUSE
+  mpn: nSMD035-16V
+  description: Resettable fuse, polymeric positive temperature coefficient
+- ref: F3
+  value: Polyfuse 1A
+  footprint: '1206'
+  manufacturer: LUTE
+  mpn: 1206L100/30NR
+  description: Resettable fuse, polymeric positive temperature coefficient
+- ref: J1
+  value: 1x2 5.00mm screw terminal
+  footprint: TerminalBlock_Phoenix_MKDS-1,5-2_1x02
+  mouser: 651-1715022
+  manufacturer: JILN
+  mpn: JL301-50002U04
+- ref: J13
+  value: 1x4 2.54mm header
+  footprint: FanPinHeader_1x04
+  mouser: 538-47053-1000
+  manufacturer: MOLEX
+  mpn: '470531000'
+  pin_count: 4
+- ref: J14
+  value: 1x4 2.54mm header
+  footprint: FanPinHeader_1x04
+  mouser: 538-47053-1000
+  manufacturer: MOLEX
+  mpn: '470531000'
+  pin_count: 4
+- ref: J16
+  value: JST XH 2-pin
+  footprint: JST_XH_B2B-XH-A_1x02
+  manufacturer: BOOMELE(Boom Precision Elec)
+  mpn: XH-2A
+- ref: J17
+  value: JST XH 2-pin
+  footprint: JST_XH_B2B-XH-A_1x02
+  manufacturer: BOOMELE(Boom Precision Elec)
+  mpn: XH-2A
+- ref: J19
+  value: 1x3 2.54mm header
+  footprint: 1X3_P2.54mm
+  manufacturer: XFCN
+  mpn: PZ254V-11-03P
+  pin_count: 3
+- ref: J5
+  value: 1x3 2.54mm screw terminal
+  footprint: TerminalBlock_TE_282834-3
+  manufacturer: BOOMELE(Boom Precision Elec)
+  mpn: 2.54-3P
+  pin_count: 3
+- ref: J6
+  value: Qwiic connector
+  footprint: JST_SH_SM04B-SRSS-TB_1x04
+  manufacturer: JST
+  mpn: SM04B-SRSS-TB(LF)(SN)
+  pin_count: 4
+- ref: JP12
+  value: 1x2 2.54mm header
+  footprint: 1X2_P2.54mm
+  manufacturer: XFCN
+  mpn: PZ254V-11-02P
+  description: Jumper, 2-pole, open
+- ref: L1
+  value: 10uH
+  footprint: IND-SMD_L7.2-W6.6_GPSR07X0
+  manufacturer: SHOU HAN
+  mpn: CYA0630-10UH
+- ref: R1
+  value: 1kohm
+  footprint: '0603'
+  manufacturer: YAGEO
+  mpn: RC0603FR-071KL
+- ref: R10
+  value: 49.9kohm
+  footprint: '0603'
+  manufacturer: YAGEO
+  mpn: RC0603FR-0749K9L
+- ref: R2
+  value: 4.7kohm
+  footprint: '0603'
+  manufacturer: YAGEO
+  mpn: RC0603FR-074K7L
+  pullup: JP12.A
+- ref: R3
+  value: 330ohm
+  footprint: '0603'
+  manufacturer: YAGEO
+  mpn: RC0603FR-07330RL
+- ref: R4
+  value: 1kohm
+  footprint: '0603'
+  manufacturer: YAGEO
+  mpn: RC0603FR-071KL
+  pulldown: U5.ADJ
+- ref: R40
+  value: 10kohm
+  footprint: '0603'
+  manufacturer: YAGEO
+  mpn: RC0603FR-0710KL
+  pullup: FAN1_TACHO_READ
+- ref: R41
+  value: 680ohm
+  footprint: '0603'
+  manufacturer: YAGEO
+  mpn: RC0603JR-07680RL
+- ref: R43
+  value: 10kohm
+  footprint: '0603'
+  manufacturer: YAGEO
+  mpn: RC0603FR-0710KL
+  pullup: FAN2_TACHO_READ
+- ref: R44
+  value: 680ohm
+  footprint: '0603'
+  manufacturer: YAGEO
+  mpn: RC0603JR-07680RL
+- ref: R48
+  value: 330ohm
+  footprint: '0603'
+  manufacturer: YAGEO
+  mpn: RC0603FR-07330RL
+- ref: R49
+  value: 0ohm
+  footprint: '0603'
+  manufacturer: UNI-ROYAL
+  mpn: 0603WAF0000T5E
+- ref: R5
+  value: 10kohm
+  footprint: '0603'
+  manufacturer: YAGEO
+  mpn: RC0603FR-0710KL
+- ref: R50
+  value: 10kohm
+  footprint: '0603'
+  manufacturer: YAGEO
+  mpn: RC0603FR-0710KL
+- ref: R51
+  value: 10kohm
+  footprint: '0603'
+  manufacturer: YAGEO
+  mpn: RC0603FR-0710KL
+- ref: R55
+  value: 0ohm
+  footprint: '0603'
+  manufacturer: UNI-ROYAL
+  mpn: 0603WAF0000T5E
+- ref: R6
+  value: 4.99kohm
+  footprint: '0603'
+  manufacturer: YAGEO
+  mpn: RC0603FR-074K99L
+- ref: R7
+  value: 10kohm
+  footprint: '0603'
+  manufacturer: YAGEO
+  mpn: RC0603FR-0710KL
+- ref: R8
+  value: 422kohm
+  footprint: '0603'
+  manufacturer: YAGEO
+  mpn: RC0603FR-07422KL
+- ref: R9
+  value: 30.1kohm
+  footprint: '0603'
+  manufacturer: UNI-ROYAL
+  mpn: 0603WAF3012T5E
+  pulldown: U2.FB
+- ref: SW1
+  value: tactile switch
+  footprint: SW-SMD_L3.9-W3.0-P4.45
+  manufacturer: XUNPU
+  mpn: TS-1088-AR02016
+- ref: U1
+  value: SN74AHCT126
+  footprint: TSSOP-14
+  manufacturer: TI
+  mpn: SN74AHCT126PWR
+  pin_count: 14
+  nc_pins: {3Y: '8', 4Y: '11'}
+- ref: U2
+  value: AP63301
+  footprint: TSOT-26
+  manufacturer: DIODES
+  mpn: AP63301WU-7
+  description: 4A, 500kHz Buck DC/DC Converter, adjustable output voltage, TSOT26
+  pin_count: 6
+- ref: U4
+  value: Pico W
+  footprint: RPi_Pico_PicoW_SMD_TH
+  manufacturer: RaspberryPi
+  mpn: Pico W / Pico 2 W
+  pin_count: 40
+  nc_pins: {GPIO4@6: '6', GPIO5@7: '7', GPIO6@9: '9', GPIO7@10: '10', GPIO8@11: '11', GPIO9@12: '12', GND@13: '13', GPIO10@14: '14',
+    GPIO11@15: '15', GPIO12@16: '16', GPIO13@17: '17', GPIO14@19: '19', GPIO16@21: '21', GPIO17@22: '22', GPIO22@29: '29',
+    GPIO26_ADC0@31: '31', 3V3_EN@37: '37'}
+- ref: U5
+  value: SPX1117-ADJ
+  footprint: SOT-223-3_TabPin2
+  manufacturer: MaxLinear
+  mpn: SPX1117M3-L/TR
+  description: 1A Low Dropout regulator, positive, adjustable output, SOT-223
+  pin_count: 3
+- ref: U6
+  value: LM4040DBZ-3
+  footprint: SOT-23
+  manufacturer: MAXIM
+  mpn: LM4040AIM3-3.0+T
+  description: 3.000V Precision Micropower Shunt Voltage Reference, SOT-23
+  pin_count: 3
+  nc_pins: {NC: '3'}
+nets:
+- name: +5V
+  pins: [C1.1, D1.A, F2.2, R5.1, R55.1, U1.VCC]
+- name: /Fan Channels/Fan1/PWM_OUT
+  pins: [D35.A2, J13.Pin_4, R41.2]
+- name: /Fan Channels/Fan1/TACHO_IN
+  pins: [D21.A2, D27.K, J13.Pin_3]
+- name: /Fan Channels/Fan2/PWM_OUT
+  pins: [D36.A2, J14.Pin_4, R44.2]
+- name: /Fan Channels/Fan2/TACHO_IN
+  pins: [D22.A2, D30.K, J14.Pin_3]
+- name: /PWM2A
+  pins: [U1.1A, U4.GPIO20@26]
+- name: /PWM2B
+  pins: [U1.2A, U4.GPIO21@27]
+- name: /Power Rails/5V_REG_IN
+  pins: [C5.1, C6.1, D3.K, U5.VI]
+- name: /Power Rails/5V_REG_OUT
+  pins: [C8.1, F2.1, R3.1, U5.VO@2]
+- name: 3V3
+  pins:
+  - D23.A2
+  - J5.Pin_3
+  - J6.Pin_2
+  - R2.1
+  - R40.2
+  - R43.2
+  - R48.1
+  - R6.1
+  - U4.3V3@36
+- name: ADC_REF
+  pins:
+  - C29.1
+  - C30.1
+  - R48.2
+  - R50.2
+  - R51.2
+  - U4.ADC_VREF@35
+  - U6.K
+- name: AGND
+  pins:
+  - C29.2
+  - C30.2
+  - J16.Pin_1
+  - J17.Pin_1
+  - R49.1
+  - U4.AGND@33
+  - U6.A
+- name: DQ
+  pins: [D7.A2, J5.Pin_2, JP12.B, U4.GPIO15@20]
+- name: FAN1_PWM_GEN
+  pins: [R41.1, U1.1Y]
+- name: FAN1_TACHO_READ
+  pins: [C23.1, D27.A, R40.1, U4.GPIO18@24]
+- name: FAN2_PWM_GEN
+  pins: [R44.1, U1.2Y]
+- name: FAN2_TACHO_READ
+  pins: [C25.1, D30.A, R43.1, U4.GPIO19@25]
+- name: GND
+  pins:
+  - C1.2
+  - C10.2
+  - C11.2
+  - C2.2
+  - C23.2
+  - C24.2
+  - C25.2
+  - C26.2
+  - C4.2
+  - C5.2
+  - C6.2
+  - C7.2
+  - C8.2
+  - D13.A1
+  - D14.A1
+  - D16.A1
+  - D17.A1
+  - D2.K
+  - D21.A1
+  - D22.A1
+  - D23.A1
+  - D26.A1
+  - D28.A
+  - D31.A
+  - D35.A1
+  - D36.A1
+  - D4.K
+  - D5.K
+  - D6.K
+  - D7.A1
+  - D8.A1
+  - J1.Pin_2
+  - J13.Pin_1
+  - J14.Pin_1
+  - J19.Pin_1
+  - J5.Pin_1
+  - J6.Pin_1
+  - R4.2
+  - R49.2
+  - R9.2
+  - SW1.2
+  - U1.3A
+  - U1.4A
+  - U1.GND
+  - U2.GND
+  - U4.GND@18
+  - U4.GND@23
+  - U4.GND@28
+  - U4.GND@3
+  - U4.GND@38
+  - U4.GND@8
+- name: MAIN_PWR
+  pins:
+  - C24.1
+  - C26.1
+  - D26.A2
+  - D28.K
+  - D3.A
+  - D31.K
+  - J13.Pin_2
+  - J14.Pin_2
+  - R10.1
+- name: Net-(C10-Pad1)
+  pins: [C10.1, C11.1, C9.1, F3.1, L1.2, R8.1]
+- name: Net-(D2-A)
+  pins: [D2.A, R10.2]
+- name: Net-(D4-A)
+  pins: [D4.A, R5.2]
+- name: Net-(D5-A)
+  pins: [D5.A, R6.2]
+- name: Net-(D6-A)
+  pins: [D6.A, R7.2]
+- name: Net-(D8-A2)
+  pins: [D8.A2, F1.1, J1.Pin_1]
+- name: Net-(JP1-B)
+  pins: [C2.1, U2.EN, U2.IN]
+- name: Net-(JP12-A)
+  pins: [JP12.A, R2.2]
+- name: Net-(R1-Pad2)
+  pins: [R1.2, SW1.1]
+- name: Net-(U1-n1OE)
+  pins: [R55.2, U1.n1OE, U1.n2OE, U1.n3OE, U1.n4OE]
+- name: Net-(U2-BST)
+  pins: [C3.2, U2.BST]
+- name: Net-(U2-FB)
+  pins: [C9.2, R8.2, R9.1, U2.FB]
+- name: Net-(U2-SW)
+  pins: [C3.1, L1.1, U2.SW]
+- name: Net-(U5-ADJ)
+  pins: [C7.1, R3.2, R4.1, U5.ADJ]
+- name: RESET
+  pins: [R1.1, U4.RUN@30]
+- name: RX
+  pins: [D17.A2, J19.Pin_2, U4.GPIO1@2]
+- name: SCL
+  pins: [D14.A2, J6.Pin_4, U4.GPIO3@5]
+- name: SDA
+  pins: [D13.A2, J6.Pin_3, U4.GPIO2@4]
+- name: TEMP1_READ
+  pins: [J16.Pin_2, R50.1, U4.GPIO27_ADC1@32]
+- name: TEMP2_READ
+  pins: [J17.Pin_2, R51.1, U4.GPIO28_ADC2@34]
+- name: TX
+  pins: [D16.A2, J19.Pin_3, U4.GPIO0@1]
+- name: VBUS
+  pins: [R7.1, U4.VBUS@40]
+- name: VSYS
+  pins: [C4.1, D1.K, U4.VSYS@39]
+positions:
+- ref: C1
+  x: 152.68
+  y: 97.71
+  rot: -90.0
+- ref: C10
+  x: 175.73
+  y: 107.7
+  rot: 90.0
+- ref: C11
+  x: 173.0
+  y: 107.7
+  rot: 90.0
+- ref: C2
+  x: 177.93
+  y: 102.14
+  rot: -90.0
+- ref: C23
+  x: 159.78
+  y: 86.2
+  rot: -90.0
+- ref: C24
+  x: 167.05
+  y: 76.35
+  rot: -90.0
+- ref: C25
+  x: 148.63
+  y: 86.14
+  rot: -90.0
+- ref: C26
+  x: 155.78
+  y: 76.35
+  rot: -90.0
+- ref: C29
+  x: 154.03
+  y: 104.3
+  rot: -90.0
+- ref: C3
+  x: 183.53
+  y: 104.94
+  rot: 90.0
+- ref: C30
+  x: 155.96
+  y: 105.16
+  rot: -90.0
+- ref: C4
+  x: 146.33
+  y: 80.76
+  rot: 90.0
+- ref: C5
+  x: 165.73
+  y: 116.1
+  rot: 180.0
+- ref: C6
+  x: 166.73
+  y: 113.5
+  rot: 180.0
+- ref: C7
+  x: 171.28
+  y: 95.75
+- ref: C8
+  x: 171.28
+  y: 99.85
+- ref: C9
+  x: 182.63
+  y: 97.24
+- ref: D1
+  x: 163.43
+  y: 93.4
+  rot: -90.0
+- ref: D13
+  x: 115.6
+  y: 75.95
+  rot: -90.0
+- ref: D14
+  x: 115.63
+  y: 80.1
+  rot: 90.0
+- ref: D16
+  x: 110.68
+  y: 113.56
+  rot: 90.0
+- ref: D17
+  x: 112.7
+  y: 113.55
+  rot: 90.0
+- ref: D2
+  x: 184.65
+  y: 82.03
+  rot: -90.0
+- ref: D21
+  x: 165.4
+  y: 81.16
+  rot: 180.0
+- ref: D22
+  x: 153.8
+  y: 81.16
+  rot: 180.0
+- ref: D23
+  x: 112.75
+  y: 83.45
+  rot: 180.0
+- ref: D26
+  x: 174.43
+  y: 121.3
+  rot: 180.0
+- ref: D27
+  x: 163.79
+  y: 86.25
+  rot: 90.0
+- ref: D28
+  x: 161.75
+  y: 76.35
+- ref: D3
+  x: 167.73
+  y: 122.0
+- ref: D30
+  x: 152.54
+  y: 86.25
+  rot: 90.0
+- ref: D31
+  x: 150.49
+  y: 76.3
+- ref: D35
+  x: 159.36
+  y: 81.2
+  rot: -90.0
+- ref: D36
+  x: 148.11
+  y: 81.13
+  rot: -90.0
+- ref: D4
+  x: 184.65
+  y: 87.36
+  rot: -90.0
+- ref: D5
+  x: 184.65
+  y: 92.61
+  rot: -90.0
+- ref: D6
+  x: 184.65
+  y: 76.84
+  rot: -90.0
+- ref: D7
+  x: 111.38
+  y: 94.92
+- ref: D8
+  x: 174.28
+  y: 79.2
+- ref: F1
+  x: 174.23
+  y: 83.2
+  rot: 180.0
+- ref: F2
+  x: 167.43
+  y: 97.71
+  rot: 90.0
+- ref: F3
+  x: 173.5
+  y: 114.2
+  rot: 180.0
+- ref: J1
+  x: 175.93
+  y: 72.4
+  rot: 180.0
+- ref: J13
+  x: 166.05
+  y: 71.25
+  rot: 180.0
+- ref: J14
+  x: 154.85
+  y: 71.25
+  rot: 180.0
+- ref: J16
+  x: 148.48
+  y: 119.6
+- ref: J17
+  x: 157.18
+  y: 119.58
+- ref: J19
+  x: 111.48
+  y: 104.6
+- ref: J5
+  x: 113.16
+  y: 91.78
+  rot: 90.0
+- ref: J6
+  x: 109.85
+  y: 78.37
+  rot: -90.0
+- ref: JP12
+  x: 110.34
+  y: 98.0
+  rot: 90.0
+- ref: L1
+  x: 181.95
+  y: 111.0
+  rot: -90.0
+- ref: R1
+  x: 144.6
+  y: 118.7
+  rot: -90.0
+- ref: R10
+  x: 182.73
+  y: 82.1
+  rot: -90.0
+- ref: R2
+  x: 111.97
+  y: 100.6
+  rot: 180.0
+- ref: R3
+  x: 170.68
+  y: 97.75
+- ref: R4
+  x: 170.7
+  y: 93.65
+- ref: R40
+  x: 158.03
+  y: 86.2
+  rot: -90.0
+- ref: R41
+  x: 161.23
+  y: 82.76
+  rot: 90.0
+- ref: R43
+  x: 146.88
+  y: 86.14
+  rot: -90.0
+- ref: R44
+  x: 150.0
+  y: 82.76
+  rot: 90.0
+- ref: R48
+  x: 159.24
+  y: 108.13
+  rot: 180.0
+- ref: R49
+  x: 155.99
+  y: 109.48
+  rot: -90.0
+- ref: R5
+  x: 182.63
+  y: 87.3
+  rot: -90.0
+- ref: R50
+  x: 156.0
+  y: 114.3
+- ref: R51
+  x: 159.4
+  y: 114.3
+  rot: 180.0
+- ref: R55
+  x: 152.68
+  y: 94.31
+  rot: 90.0
+- ref: R6
+  x: 182.63
+  y: 92.6
+  rot: -90.0
+- ref: R7
+  x: 182.73
+  y: 76.79
+  rot: -90.0
+- ref: R8
+  x: 182.63
+  y: 98.84
+- ref: R9
+  x: 183.53
+  y: 101.54
+  rot: -90.0
+- ref: SW1
+  x: 141.3
+  y: 121.6
+  rot: 180.0
+- ref: U1
+  x: 148.98
+  y: 94.86
+  rot: -90.0
+- ref: U2
+  x: 180.93
+  y: 101.78
+  rot: -90.0
+- ref: U4
+  x: 130.7
+  y: 91.5
+- ref: U5
+  x: 165.83
+  y: 108.0
+  rot: 90.0
+- ref: U6
+  x: 158.99
+  y: 105.13
+copper_pours:
+- net: GND
+  layers: [B.Cu, F.Cu, In1.Cu, In2.Cu]
+- net: ''
+  layers: [F.Cu]
+  keepout: true

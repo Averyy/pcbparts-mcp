@@ -1,0 +1,559 @@
+name: LoRaPowerBox
+slug: lorapowerbox
+source: h0lad/LoRaPowerBox
+format: kicad10
+description: Solar/wind Li-ion charger 3.9-18V (BQ25628E) with pseudo-MPPT via VINDPM/IINDPM and I2C telemetry
+tags: [battery-charging, energy-harvesting, lora, power-supply]
+key_ics: [BQ25628E, TPS631000, HT-CT62, APX803L05]
+outline:
+  width_mm: 51.62
+  height_mm: 60.62
+design_rules:
+  layers: 4
+  min_trace: 0.089mm
+  min_clearance: 0.127mm
+  min_drill: 0.2mm
+  min_via: 0.4mm
+components:
+- ref: C1
+  value: 100nF
+  footprint: '0603'
+  decouples: U1
+- ref: C10
+  value: 1uF
+  footprint: '0603'
+- ref: C11
+  value: 47uF
+  footprint: '0603'
+  decouples: U3
+- ref: C12
+  value: 22uF
+  footprint: '0603'
+- ref: C13
+  value: 100nF
+  footprint: '0603'
+- ref: C2
+  value: 47uF
+  footprint: '1206'
+- ref: C3
+  value: 100nF
+  footprint: '0603'
+- ref: C4
+  value: 47nF
+  footprint: '0603'
+- ref: C5
+  value: 20uF
+  footprint: '0603'
+- ref: C6
+  value: 4.7uF
+  footprint: '0603'
+- ref: C7
+  value: 10uF
+  footprint: '0603'
+- ref: C8
+  value: 100nF
+  footprint: '0603'
+- ref: C9
+  value: 10uF
+  footprint: '0603'
+- ref: D1
+  value: diode
+  footprint: SOD-323
+- ref: D2
+  value: LED
+  footprint: 0805
+- ref: D3
+  value: LED
+  footprint: 0805
+- ref: J1
+  value: JST PH 4-pin
+  footprint: JST_PH_B4B-PH-K_1x04
+  pin_count: 4
+- ref: J10
+  value: JST PH 2-pin
+  footprint: JST_PH_B2B-PH-K_1x02
+- ref: J11
+  value: JST PH 2-pin
+  footprint: JST_PH_B2B-PH-K_1x02
+- ref: J12
+  value: JST PH 5-pin
+  footprint: JST_PH_B5B-PH-K_1x05
+  pin_count: 5
+- ref: J2
+  value: JST PH 4-pin
+  footprint: JST_PH_B4B-PH-K_1x04
+  pin_count: 4
+- ref: J3
+  value: JST PH 4-pin
+  footprint: JST_PH_B4B-PH-K_1x04
+  pin_count: 4
+- ref: J4
+  value: JST PH 6-pin
+  footprint: JST_PH_B6B-PH-K_1x06
+  pin_count: 6
+- ref: J5
+  value: JST PH 4-pin
+  footprint: JST_PH_B4B-PH-K_1x04
+  pin_count: 4
+- ref: J6
+  value: JST PH 4-pin
+  footprint: JST_PH_B4B-PH-K_1x04
+  pin_count: 4
+- ref: J7
+  value: JST PH 4-pin
+  footprint: JST_PH_B4B-PH-K_1x04
+  pin_count: 4
+- ref: J8
+  value: 1x2 2.54mm header
+  footprint: 1X2_P2.54mm
+- ref: J9
+  value: JST PH 2-pin
+  footprint: JST_PH_B2B-PH-K_1x02
+- ref: L1
+  value: 1uH
+  footprint: '1008'
+- ref: L2
+  value: 1uH
+  footprint: '1008'
+- ref: R1
+  value: 10kohm
+  footprint: '0603'
+- ref: R10
+  value: 511kohm
+  footprint: '0603'
+  pullup: U3.FB
+- ref: R11
+  value: 91kohm
+  footprint: '0603'
+  pulldown: U3.FB
+- ref: R12
+  value: 50ohm
+  footprint: '0603'
+- ref: R13
+  value: 100kohm
+  footprint: '0603'
+- ref: R14
+  value: 300ohm
+  footprint: '0603'
+- ref: R15
+  value: 300ohm
+  footprint: '0603'
+- ref: R2
+  value: 10kohm
+  footprint: '0603'
+  pullup: /ESP32_EN
+- ref: R3
+  value: pull-up resistor
+  footprint: '0603'
+- ref: R4
+  value: pull-up resistor
+  footprint: '0603'
+- ref: R5
+  value: 10kohm
+  footprint: '0603'
+  pullup: /USB_DP
+- ref: R6
+  value: 10kohm
+  footprint: '0603'
+  pullup: /USB_DN
+- ref: R7
+  value: 5.23kohm
+  footprint: '0603'
+- ref: R8
+  value: 30.1kohm
+  footprint: '0603'
+  pulldown: U2.TS
+- ref: R9
+  value: 1.5kohm
+  footprint: '0603'
+  pulldown: U2.ILIM
+- ref: SW1
+  value: SSSS811101
+  footprint: SW-SMD_SSSS811101
+  lcsc: C109335
+  pin_count: 7
+- ref: SW2
+  value: TS-1088-AR02016
+  footprint: SW-SMD_L3.9-W3.0-P4.45
+  lcsc: C720477
+- ref: SW3
+  value: SSSS811101
+  footprint: SW-SMD_SSSS811101
+  lcsc: C109335
+  pin_count: 7
+- ref: U1
+  value: HT-CT62
+  footprint: Heltec_HT-CT62
+  description: LoRa/LoRaWAN node module with ESP32-C3 and SX1262
+  pin_count: 22
+  nc_pins: {2.4G_Ant: '1', GPIO8: '16', LoRa_Ant: '22'}
+- ref: U2
+  value: BQ25628E
+  footprint: BQ25622ERYKR
+  pin_count: 18
+  nc_pins: {QONn: '7'}
+- ref: U3
+  value: TPS631000
+  footprint: SOT-583-8
+  pin_count: 8
+- ref: U4
+  value: APX803L05
+  footprint: SOT-23
+  pin_count: 3
+nets:
+- name: +3V3
+  pins:
+  - C1.2
+  - C11.1
+  - C2.2
+  - J1.Pin_3
+  - J12.Pin_4
+  - J3.Pin_3
+  - J4.Pin_6
+  - J5.Pin_3
+  - J6.Pin_3
+  - J7.Pin_3
+  - R10.1
+  - R2.1
+  - R3.1
+  - R4.2
+  - R5.2
+  - R6.1
+  - SW1.3
+  - SW3.3
+  - U1.VDD
+  - U3.VOUT
+- name: /BTST
+  pins: [C4.1, U2.BTST@1]
+- name: /ESP32_BL
+  pins: [R1.2, U1.GPIO9]
+- name: /ESP32_EN
+  pins: [C3.2, R2.2, SW2.2, U1.EN]
+- name: /GP10
+  pins: [J12.Pin_1, U1.GPIO10]
+- name: /GP6
+  pins: [J12.Pin_3, U1.GPIO6]
+- name: /GP7
+  pins: [J12.Pin_2, U1.GPIO7]
+- name: /I2C1_SCK
+  pins:
+  - J3.Pin_1
+  - J5.Pin_1
+  - J6.Pin_1
+  - J7.Pin_1
+  - R4.1
+  - U1.GPIO1
+  - U2.SCK
+- name: /I2C1_SCL
+  pins:
+  - J3.Pin_2
+  - J5.Pin_2
+  - J6.Pin_2
+  - J7.Pin_2
+  - R3.2
+  - U1.GPIO0
+  - U2.SDA
+- name: /SPI_CS
+  pins: [J4.Pin_4, U1.GPIO5]
+- name: /SPI_MISO
+  pins: [J4.Pin_1, U1.GPIO2]
+- name: /SPI_MOSI
+  pins: [J4.Pin_2, U1.GPIO3]
+- name: /SPI_SCK
+  pins: [J4.Pin_3, U1.GPIO4]
+- name: /SW
+  pins: [C4.2, L1.1, U2.SW]
+- name: /SYS
+  pins:
+  - C12.2
+  - C5.2
+  - D2.A
+  - D3.A
+  - L1.2
+  - U2.SYS
+  - U3.VIN
+- name: /USART1_RX
+  pins: [J1.Pin_2, U1.GPIO20_RXD]
+- name: /USART1_TX
+  pins: [J1.Pin_1, U1.GPIO21_TXD]
+- name: /USB_DN
+  pins: [J2.Pin_2, R6.2, U1.GPIO18_DN]
+- name: /USB_DP
+  pins: [J2.Pin_1, R5.1, U1.GPIO19_DP]
+- name: /VBAT
+  pins: [C13.2, C7.2, J10.Pin_2, R13.2, U2.BAT, U4.VCC]
+- name: /VBUS
+  pins: [D1.K, J11.Pin_2, J8.Pin_2]
+- name: /VSWITCH
+  pins: [J2.Pin_3, SW3.2]
+- name: GND
+  pins:
+  - C1.1
+  - C10.2
+  - C11.2
+  - C12.1
+  - C13.1
+  - C2.1
+  - C3.1
+  - C5.1
+  - C6.1
+  - C7.1
+  - C8.1
+  - C9.1
+  - J1.Pin_4
+  - J10.Pin_1
+  - J11.Pin_1
+  - J12.Pin_5
+  - J2.Pin_4
+  - J3.Pin_4
+  - J4.Pin_5
+  - J5.Pin_4
+  - J6.Pin_4
+  - J7.Pin_4
+  - J9.Pin_1
+  - R11.2
+  - R8.2
+  - R9.1
+  - SW1.1
+  - SW1.4
+  - SW1.5
+  - SW1.6
+  - SW1.7
+  - SW2.1
+  - SW3.4
+  - SW3.5
+  - SW3.6
+  - SW3.7
+  - U1.GND@13
+  - U1.GND@2
+  - U1.GND@21
+  - U2.CEn@14
+  - U2.GND
+  - U3.GND
+  - U3.MODE
+  - U4.GND
+- name: Net-(D1-A)
+  pins: [D1.A, R12.2]
+- name: Net-(D2-K)
+  pins: [D2.K, R14.1]
+- name: Net-(D3-K)
+  pins: [D3.K, R15.2]
+- name: Net-(J8-Pin_1)
+  pins: [C10.1, J8.Pin_1, U2.VBUS]
+- name: Net-(J9-Pin_2)
+  pins: [J9.Pin_2, R7.2, R8.1, U2.TS]
+- name: Net-(R1-Pad1)
+  pins: [R1.1, SW1.2]
+- name: Net-(R12-Pad1)
+  pins: [R12.1, SW3.1]
+- name: Net-(U2-ILIM)
+  pins: [R9.2, U2.ILIM]
+- name: Net-(U2-PGn)
+  pins: [R15.1, U2.PGn]
+- name: Net-(U2-PMID)
+  pins: [C8.2, C9.2, U2.PMID]
+- name: Net-(U2-REGN)
+  pins: [C6.2, U2.REGN]
+- name: Net-(U2-STAT)
+  pins: [R14.2, U2.STAT@10]
+- name: Net-(U2-TS_BIAS)
+  pins: [R7.1, U2.TS_BIAS@5]
+- name: Net-(U3-EN)
+  pins: [R13.1, U3.EN, U4.RESETn]
+- name: Net-(U3-FB)
+  pins: [R10.2, R11.1, U3.FB]
+- name: Net-(U3-LX1)
+  pins: [L2.1, U3.LX1]
+- name: Net-(U3-LX2)
+  pins: [L2.2, U3.LX2]
+positions:
+- ref: C1
+  x: 128.23
+  y: 51.63
+  rot: -90.0
+- ref: C10
+  x: 135.18
+  y: 81.66
+  rot: -90.0
+- ref: C11
+  x: 124.55
+  y: 72.02
+  rot: 90.0
+- ref: C12
+  x: 128.75
+  y: 71.51
+  rot: -90.0
+- ref: C13
+  x: 114.97
+  y: 82.23
+  rot: -90.0
+- ref: C2
+  x: 126.24
+  y: 50.86
+  rot: -90.0
+- ref: C3
+  x: 145.5
+  y: 71.06
+  rot: 180.0
+- ref: C4
+  x: 133.79
+  y: 77.94
+  rot: 90.0
+- ref: C5
+  x: 131.0
+  y: 74.56
+  rot: 90.0
+- ref: C6
+  x: 136.7
+  y: 81.65
+  rot: 90.0
+- ref: C7
+  x: 140.36
+  y: 75.17
+  rot: -90.0
+- ref: C8
+  x: 131.33
+  y: 78.72
+- ref: C9
+  x: 131.33
+  y: 77.2
+- ref: D1
+  x: 122.08
+  y: 50.36
+- ref: D2
+  x: 140.5
+  y: 69.5
+- ref: D3
+  x: 141.13
+  y: 82.48
+- ref: J1
+  x: 118.58
+  y: 73.13
+  rot: 90.0
+- ref: J10
+  x: 155.35
+  y: 80.53
+- ref: J11
+  x: 126.67
+  y: 83.66
+  rot: 180.0
+- ref: J12
+  x: 152.23
+  y: 46.51
+- ref: J2
+  x: 123.93
+  y: 61.92
+  rot: 90.0
+- ref: J3
+  x: 153.33
+  y: 52.25
+- ref: J4
+  x: 137.22
+  y: 46.03
+- ref: J5
+  x: 153.32
+  y: 57.86
+- ref: J6
+  x: 153.33
+  y: 63.44
+- ref: J7
+  x: 153.35
+  y: 69.06
+- ref: J8
+  x: 131.93
+  y: 81.84
+- ref: J9
+  x: 147.2
+  y: 87.26
+- ref: L1
+  x: 133.14
+  y: 74.09
+  rot: 90.0
+- ref: L2
+  x: 126.68
+  y: 75.08
+  rot: 180.0
+- ref: R1
+  x: 130.9
+  y: 47.69
+- ref: R10
+  x: 124.18
+  y: 67.96
+  rot: -90.0
+- ref: R11
+  x: 125.77
+  y: 67.96
+  rot: 90.0
+- ref: R12
+  x: 122.41
+  y: 48.59
+  rot: 180.0
+- ref: R13
+  x: 116.51
+  y: 82.23
+  rot: -90.0
+- ref: R14
+  x: 140.49
+  y: 71.29
+- ref: R15
+  x: 138.22
+  y: 81.65
+  rot: -90.0
+- ref: R2
+  x: 145.45
+  y: 69.44
+  rot: 180.0
+- ref: R3
+  x: 149.76
+  y: 65.66
+  rot: 90.0
+- ref: R4
+  x: 149.67
+  y: 60.33
+  rot: 90.0
+- ref: R5
+  x: 128.21
+  y: 60.18
+  rot: -90.0
+- ref: R6
+  x: 128.21
+  y: 56.82
+  rot: -90.0
+- ref: R7
+  x: 141.3
+  y: 79.17
+- ref: R8
+  x: 141.28
+  y: 77.63
+- ref: R9
+  x: 141.31
+  y: 80.69
+  rot: 180.0
+- ref: SW1
+  x: 130.4
+  y: 44.48
+  rot: 180.0
+- ref: SW2
+  x: 145.57
+  y: 73.45
+  rot: 180.0
+- ref: SW3
+  x: 119.33
+  y: 44.56
+  rot: 180.0
+- ref: U1
+  x: 138.96
+  y: 58.81
+  rot: -90.0
+- ref: U2
+  x: 137.08
+  y: 77.22
+  rot: 90.0
+- ref: U3
+  x: 126.65
+  y: 72.35
+  rot: 90.0
+- ref: U4
+  x: 119.06
+  y: 83.27
+  rot: -90.0

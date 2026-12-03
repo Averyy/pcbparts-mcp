@@ -1,0 +1,189 @@
+name: USB-PD Breakout
+slug: usb-pd-breakout
+source: ReclaimerLabs/USB-PD-Breakout
+format: kicad_legacy
+description: USB-C PD PHY breakout (FUSB302) with CC lines, I2C and INT_N on a 1x8 header for DIY PD sink/source firmware
+tags: [usb-pd]
+key_ics: [FUSB302]
+outline:
+  width_mm: 34.5
+  height_mm: 28.0
+design_rules:
+  layers: 2
+  min_trace: 0.124mm
+  min_clearance: 0.127mm
+  min_drill: 0.33mm
+  min_via: 0.762mm
+components:
+- ref: C1
+  value: 10uF
+  footprint: '1206'
+- ref: C2
+  value: 100nF
+  footprint: '0603'
+- ref: C3
+  value: 1uF
+  footprint: 0805
+  decouples: U1
+- ref: C4
+  value: 100nF
+  footprint: '0603'
+  decouples: U1
+- ref: C5
+  value: 470pF
+  footprint: '0603'
+  manufacturer: Yageo
+  mpn: CC0603KRX7R9BB471
+- ref: C6
+  value: 470pF
+  footprint: '0603'
+  manufacturer: Yageo
+  mpn: CC0603KRX7R9BB471
+- ref: J1
+  value: USB-C
+  footprint: USB-C
+  manufacturer: Molex
+  mpn: '1054500101'
+  pin_count: 25
+  nc_pins: {A2: A2, A3: A3, A8: A8, A10: A10, A11: A11, B2: B2, B3: B3, B8: B8, B10: B10, B11: B11, SHLD: SHLD}
+- ref: J2
+  value: USB_OTG
+  footprint: USB_Micro-B_10118193
+  pin_count: 10
+  nc_pins: {'4': '4', '6': '6', '7': '7', '8': '8', '9': '9', '10': '10'}
+- ref: J3
+  value: 2x3 header
+  footprint: Socket_Strip_Straight_2x03
+  pin_count: 6
+- ref: J4
+  value: 1x8 2.54mm header
+  footprint: Socket_Strip_Straight_1x08
+  pin_count: 8
+- ref: R1
+  value: 4.7kohm
+  footprint: '0603'
+  manufacturer: Yageo
+- ref: R2
+  value: 4.7kohm
+  footprint: '0603'
+  manufacturer: Yageo
+- ref: R3
+  value: 4.7kohm
+  footprint: '0603'
+  manufacturer: Yageo
+- ref: U1
+  value: FUSB302BMPX
+  footprint: MLP_14
+  manufacturer: Fairchild
+  mpn: FUSB302BMPX
+  pin_count: 15
+nets:
+- name: /SCL
+  pins: [J4.6, R2.2, U1.6]
+- name: /SDA
+  pins: [J4.7, R1.2, U1.7]
+- name: /USB20_D+
+  pins: [J1.A6, J1.B6, J2.3]
+- name: /USB20_D-
+  pins: [J1.A7, J1.B7, J2.2]
+- name: /USBC_CC1
+  pins: [C6.1, J1.A5, U1.10, U1.11]
+- name: /USBC_CC2
+  pins: [C5.1, J1.B5, U1.1, U1.14]
+- name: /~INT
+  pins: [J4.5, R3.2, U1.5]
+- name: GND
+  pins:
+  - C1.2
+  - C2.2
+  - C3.2
+  - C4.2
+  - C5.2
+  - C6.2
+  - J1.A1
+  - J1.A12
+  - J1.B1
+  - J1.B12
+  - J2.5
+  - J3.2
+  - J3.4
+  - J3.6
+  - J4.4
+  - J4.8
+  - U1.15
+  - U1.8
+  - U1.9
+- name: VBUS_A
+  pins: [J2.1, J4.1]
+- name: VBUS_C
+  pins:
+  - J1.A4
+  - J1.A9
+  - J1.B4
+  - J1.B9
+  - J3.1
+  - J3.3
+  - U1.2
+- name: VCONN
+  pins: [C1.1, C2.1, J3.5, U1.12, U1.13]
+- name: VDD
+  pins: [C3.1, C4.1, J4.3, U1.3, U1.4]
+- name: V_PULLUP
+  pins: [J4.2, R1.1, R2.1, R3.1]
+positions:
+- ref: C1
+  x: 126.75
+  y: 98.47
+- ref: C2
+  x: 126.11
+  y: 95.93
+- ref: C3
+  x: 126.24
+  y: 84.33
+  rot: 90.0
+- ref: C4
+  x: 124.21
+  y: 84.5
+  rot: 90.0
+- ref: C5
+  x: 126.11
+  y: 93.39
+- ref: C6
+  x: 122.3
+  y: 93.39
+  rot: 180.0
+- ref: J1
+  x: 105.72
+  y: 87.6
+  rot: 270.0
+- ref: J2
+  x: 115.57
+  y: 76.0
+  rot: 180.0
+- ref: J3
+  x: 113.03
+  y: 95.81
+- ref: J4
+  x: 134.62
+  y: 78.66
+- ref: R1
+  x: 124.46
+  y: 75.48
+  rot: 180.0
+- ref: R2
+  x: 124.46
+  y: 77.39
+  rot: 180.0
+- ref: R3
+  x: 124.46
+  y: 79.3
+  rot: 180.0
+- ref: U1
+  x: 124.21
+  y: 89.58
+  rot: 180.0
+copper_pours:
+- net: GND
+  layers: [B.Cu, F.Cu]
+- net: VBUS_C
+  layers: [F.Cu]

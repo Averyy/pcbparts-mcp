@@ -145,9 +145,6 @@ components:
   value: WPM2015-3/TR
   footprint: SOT23
   pin_count: 3
-- ref: GND1
-  value: TESTPAD
-  footprint: TESTPAD_40-ROUND
 - ref: GPIO17_E1
   value: Opened
   footprint: SJ
@@ -352,19 +349,19 @@ components:
 - ref: U1
   value: TPS62A02ADRLR
   footprint: SOT-563-6
-  pin_count: 7
-  nc_pins: {'6': '6', Paste: Paste}
+  pin_count: 6
+  nc_pins: {'6': '6'}
 - ref: U3
   value: ESP32-WROOM-32E
   footprint: ESP-WROOM-32_MODULE
   mpn: ESP32-WROOM-32E-N4
-  pin_count: 40
-  nc_pins: {'17': '17', '18': '18', '19': '19', '20': '20', '21': '21', '22': '22', '32': '32', Past: Past}
+  pin_count: 39
+  nc_pins: {'17': '17', '18': '18', '19': '19', '20': '20', '21': '21', '22': '22', '32': '32'}
 - ref: U4
   value: LAN8710A-EZC-ABC
   footprint: QFN32_EP(33)_5.00x5.00x0.90
-  pin_count: 34
-  nc_pins: {'4': '4', '14': '14', '18': '18', '20': '20', '26': '26', PAST: PAST}
+  pin_count: 33
+  nc_pins: {'4': '4', '14': '14', '18': '18', '20': '20', '26': '26'}
 - ref: U5
   value: CH340X
   footprint: MSOP-10_Pitch-0.5mm_3.00x3.00x1.00
@@ -520,7 +517,6 @@ nets:
   - C8.2
   - C9.2
   - D2.2
-  - GND1.1
   - MICRO_SD1.6
   - MICRO_SD1.SH1
   - MICRO_SD1.SH2
@@ -731,9 +727,6 @@ positions:
   x: 117.35
   y: 103.0
   rot: 270.0
-- ref: GND1
-  x: 118.87
-  y: 77.98
 - ref: GPIO17_E1
   x: 91.31
   y: 101.09

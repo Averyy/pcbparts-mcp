@@ -1,10 +1,11 @@
 name: ESPrinkler 8-Zone Sprinkler
 slug: esprinkler-8-zone-sprinkler
 source: slippery-carrot/ESPrinkler-Retic-Controller
-format: kicad9
-description: ESPHome 8-zone irrigation controller, 24VAC solenoid outputs via TRIAC
+format: kicad10
+description: 'ESPHome irrigation controller (rev 2.0): 8 zone and pump 24 VAC solenoid outputs through TRIACs (BTB16-600BWRG)
+  with zero-cross optotriac drivers (MOC3063S) switched by AO3400A MOSFETs'
 tags: [power-supply]
-key_ics: [TPS5430]
+key_ics: [BTB16-600BWRG, MOC3063S, MB10S, XL1509-5.0]
 outline:
   width_mm: 120.4
   height_mm: 85.72
@@ -16,31 +17,36 @@ design_rules:
   min_via: 0.25mm
 components:
 - ref: C1
-  value: 680uF
-  footprint: CP_Radial_D13.0mm_P5.00mm
-  lcsc: C26225
-  manufacturer: CX(Dongguan Chengxing Elec)
-  mpn: GR687M050J20RR0VH4FP0
-  decouples: U1
+  value: 470uF
+  footprint: CP_Radial_D10.0mm_P5.00mm
+  lcsc: C49232909
+  manufacturer: JIERR
+  mpn: PA63V470M10X17
+  description: "470uF 63V 18m\u03A9@100kHz 4.1A@100kHz \xB120% Through Hole,D10xL17mm Aluminum"
 - ref: C2
   value: 10uF
   footprint: '1206'
   manufacturer: Samsung Electro-Mechanics
   mpn: CL31A106KBHNNNE
   lcsc: C13585
+  description: CAP CER 10uF 50V X5R 1206
   decouples: U1
 - ref: C3
-  value: 10nF
+  value: 100nF
   footprint: 0805
   manufacturer: Samsung Electro-Mechanics
-  mpn: CL21B103KBANNNC
-  lcsc: C1710
+  mpn: CL21B104KCFNNNE
+  lcsc: C28233
+  description: CAP CER 100nF 100V X7R 0805
+  decouples: U1
 - ref: C4
-  value: 220uF
+  value: 180uF
   footprint: CP_Radial_D6.3mm_P2.50mm
-  lcsc: C2036
-  manufacturer: CX(Dongguan Chengxing Elec)
-  mpn: GR227M010E11RR0VH4FP0
+  lcsc: C49233043
+  manufacturer: JIERR
+  mpn: PA25V180M6X7
+  description: "CAP ALUM POLY 180uF \xB120% 25V TH"
+  decouples: U1
 - ref: D1
   value: MB10S
   footprint: OnSemi_751EP_SOIC-4
@@ -73,36 +79,36 @@ components:
   mpn: KT-0603R
   lcsc: C2286
 - ref: D14
-  value: Generic_Triac_A1A2G
+  value: BTB16-600BWRG
   footprint: TO-220
   manufacturer: STMicroelectronics
   mpn: BTB16-600BWRG
   lcsc: C669873
-  description: Triode for alternating current, anode1/anode2/gate
+  description: TRIAC 600V 16A TO-220AB
   pin_count: 3
 - ref: D15
-  value: Generic_Triac_A1A2G
+  value: BTB16-600BWRG
   footprint: TO-220
   manufacturer: STMicroelectronics
   mpn: BTB16-600BWRG
   lcsc: C669873
-  description: Triode for alternating current, anode1/anode2/gate
+  description: TRIAC 600V 16A TO-220AB
   pin_count: 3
 - ref: D16
-  value: Generic_Triac_A1A2G
+  value: BTB16-600BWRG
   footprint: TO-220
   manufacturer: STMicroelectronics
   mpn: BTB16-600BWRG
   lcsc: C669873
-  description: Triode for alternating current, anode1/anode2/gate
+  description: TRIAC 600V 16A TO-220AB
   pin_count: 3
 - ref: D17
-  value: Generic_Triac_A1A2G
+  value: BTB16-600BWRG
   footprint: TO-220
   manufacturer: STMicroelectronics
   mpn: BTB16-600BWRG
   lcsc: C669873
-  description: Triode for alternating current, anode1/anode2/gate
+  description: TRIAC 600V 16A TO-220AB
   pin_count: 3
 - ref: D18
   value: red LED
@@ -122,7 +128,6 @@ components:
   manufacturer: MDD(Microdiode Semiconductor)
   mpn: SS34
   lcsc: C8678
-  description: Schottky diode
 - ref: D20
   value: red LED
   footprint: '0603'
@@ -135,6 +140,13 @@ components:
   manufacturer: Hubei KENTO Elec
   mpn: KT-0603R
   lcsc: C2286
+- ref: D22
+  value: SMAJ33A
+  footprint: SMA
+  manufacturer: Littelfuse
+  mpn: SMAJ33A
+  lcsc: C223988
+  description: 400W unidirectional Transient Voltage Suppressor, 33.0Vr, SMA(DO-214AC)
 - ref: D3
   value: red LED
   footprint: '0603'
@@ -142,44 +154,44 @@ components:
   mpn: KT-0603R
   lcsc: C2286
 - ref: D4
-  value: Generic_Triac_A1A2G
+  value: BTB16-600BWRG
   footprint: TO-220
   manufacturer: STMicroelectronics
   mpn: BTB16-600BWRG
   lcsc: C669873
-  description: Triode for alternating current, anode1/anode2/gate
+  description: TRIAC 600V 16A TO-220AB
   pin_count: 3
 - ref: D5
-  value: Generic_Triac_A1A2G
+  value: BTB16-600BWRG
   footprint: TO-220
   manufacturer: STMicroelectronics
   mpn: BTB16-600BWRG
   lcsc: C669873
-  description: Triode for alternating current, anode1/anode2/gate
+  description: TRIAC 600V 16A TO-220AB
   pin_count: 3
 - ref: D6
-  value: Generic_Triac_A1A2G
+  value: BTB16-600BWRG
   footprint: TO-220
   manufacturer: STMicroelectronics
   mpn: BTB16-600BWRG
   lcsc: C669873
-  description: Triode for alternating current, anode1/anode2/gate
+  description: TRIAC 600V 16A TO-220AB
   pin_count: 3
 - ref: D7
-  value: Generic_Triac_A1A2G
+  value: BTB16-600BWRG
   footprint: TO-220
   manufacturer: STMicroelectronics
   mpn: BTB16-600BWRG
   lcsc: C669873
-  description: Triode for alternating current, anode1/anode2/gate
+  description: TRIAC 600V 16A TO-220AB
   pin_count: 3
 - ref: D8
-  value: Generic_Triac_A1A2G
+  value: BTB16-600BWRG
   footprint: TO-220
   manufacturer: STMicroelectronics
   mpn: BTB16-600BWRG
   lcsc: C669873
-  description: Triode for alternating current, anode1/anode2/gate
+  description: TRIAC 600V 16A TO-220AB
   pin_count: 3
 - ref: D9
   value: red LED
@@ -193,6 +205,7 @@ components:
   manufacturer: XFCN
   mpn: PTF-15
   lcsc: C842712
+  description: Cylindrical 6.3A 1 Through Hole,P=22.6mm Fuseholders RoHS
 - ref: F2
   value: 250mA
   footprint: BelFuse_0ZRE0033FF_L11.4mm_W3.8mm
@@ -201,55 +214,77 @@ components:
   mpn: RLVR240-025
   description: Resettable fuse, polymeric positive temperature coefficient
 - ref: J1
-  value: 1x12 7.62mm header
-  footprint: DBT30C-7.62-12P-BK-P
+  value: DB910-7.62-3P-GN-S
+  footprint: DORABO_DB910-7.62-3P-GN-S_1x03
   manufacturer: DORABO
-  mpn: DBT30C-7.62-12P-BK-P
-  lcsc: C395945
-  pin_count: 12
+  mpn: DB910-7.62-3P-GN-S
+  lcsc: C395877
+  description: TERM BLK 3POS 7.62mm TH
+  pin_count: 3
+- ref: J2
+  value: DB910-7.62-3P-GN-S
+  footprint: DORABO_DB910-7.62-3P-GN-S_1x03
+  manufacturer: DORABO
+  mpn: DB910-7.62-3P-GN-S
+  lcsc: C395877
+  description: TERM BLK 3POS 7.62mm TH
+  pin_count: 3
+- ref: J3
+  value: DB910-7.62-3P-GN-S
+  footprint: DORABO_DB910-7.62-3P-GN-S_1x03
+  manufacturer: DORABO
+  mpn: DB910-7.62-3P-GN-S
+  lcsc: C395877
+  description: TERM BLK 3POS 7.62mm TH
+  pin_count: 3
 - ref: J4
-  value: 1x19 2.54mm header
-  footprint: 1X19_P2.54mm
-  manufacturer: Shenzhen Kinghelm Elec
-  mpn: KH-2.54FH-1X19P-H8.5
-  lcsc: C2932678
-  pin_count: 19
-  nc_pins: {Pin_1: '1', Pin_2: '2', Pin_3: '3', Pin_4: '4', Pin_5: '5', Pin_6: '6', Pin_7: '7', Pin_8: '8', Pin_9: '9', Pin_10: '10',
-    Pin_13: '13', Pin_15: '15', Pin_16: '16', Pin_17: '17', Pin_18: '18'}
+  value: DB910-7.62-3P-GN-S
+  footprint: DORABO_DB910-7.62-3P-GN-S_1x03
+  manufacturer: DORABO
+  mpn: DB910-7.62-3P-GN-S
+  lcsc: C395877
+  description: TERM BLK 3POS 7.62mm TH
+  pin_count: 3
 - ref: J5
-  value: 1x19 2.54mm header
-  footprint: 1X19_P2.54mm
-  manufacturer: Shenzhen Kinghelm Elec
-  mpn: KH-2.54FH-1X19P-H8.5
-  lcsc: C2932678
-  pin_count: 19
-  nc_pins: {Pin_12: '12', Pin_13: '13', Pin_14: '14', Pin_15: '15', Pin_16: '16', Pin_17: '17', Pin_18: '18', Pin_19: '19'}
-- ref: J6
   value: 1x4 5.00mm screw terminal
   footprint: TerminalBlock_Phoenix_PT-1,5-4-5.0-H_1x04
   manufacturer: DORABO
   mpn: DB301V-5.0-4P-BU-S
   lcsc: C3034542
+  description: CONN SOCKET 19POS 2.54mm SINGLE ROW TH
   pin_count: 4
-- ref: L1
-  value: 33uH
-  footprint: L_APV_ANR5045
-  manufacturer: SXN(Shun Xiang Nuo Elec)
-  mpn: SMNR5040-330MT
-  lcsc: C9390
+- ref: J6
+  value: 1x19 2.54mm header
+  footprint: 1X19_P2.54mm
+  manufacturer: Shenzhen Kinghelm Elec
+  mpn: KH-2.54FH-1X19P-H8.5
+  lcsc: C2932678
+  description: TERM BLK 4POS 5mm TH
+  pin_count: 19
+  nc_pins: {Pin_1: '1', Pin_2: '2', Pin_3: '3', Pin_4: '4', Pin_5: '5', Pin_6: '6', Pin_7: '7', Pin_8: '8', Pin_9: '9', Pin_10: '10',
+    Pin_13: '13', Pin_15: '15', Pin_16: '16', Pin_17: '17', Pin_18: '18'}
+- ref: J7
+  value: 1x19 2.54mm header
+  footprint: 1X19_P2.54mm
+  manufacturer: Shenzhen Kinghelm Elec
+  mpn: KH-2.54FH-1X19P-H8.5
+  lcsc: C2932678
+  description: TERM BLK 4POS 5mm TH
+  pin_count: 19
+  nc_pins: {Pin_12: '12', Pin_13: '13', Pin_14: '14', Pin_15: '15', Pin_16: '16', Pin_17: '17', Pin_18: '18', Pin_19: '19'}
 - ref: L2
-  value: 33uH
+  value: 68uH
   footprint: L_APV_ANR5045
   manufacturer: SXN(Shun Xiang Nuo Elec)
-  mpn: SMNR5040-330MT
-  lcsc: C9390
+  mpn: SMNR5040-680MT
+  lcsc: C9393
+  description: "FIXED IND 68uH 700mA 520m\u03A9 SMD,5x5mm"
 - ref: Q1
   value: AO3400A
   footprint: SOT-23
   manufacturer: Alpha & Omega Semicon
   mpn: AO3400A
   lcsc: C20917
-  description: N-MOSFET transistor, gate/source/drain
   pin_count: 3
 - ref: Q10
   value: AO3400A
@@ -257,7 +292,6 @@ components:
   manufacturer: Alpha & Omega Semicon
   mpn: AO3400A
   lcsc: C20917
-  description: N-MOSFET transistor, gate/source/drain
   pin_count: 3
 - ref: Q11
   value: AO3400A
@@ -265,7 +299,6 @@ components:
   manufacturer: Alpha & Omega Semicon
   mpn: AO3400A
   lcsc: C20917
-  description: N-MOSFET transistor, gate/source/drain
   pin_count: 3
 - ref: Q2
   value: AO3400A
@@ -273,7 +306,6 @@ components:
   manufacturer: Alpha & Omega Semicon
   mpn: AO3400A
   lcsc: C20917
-  description: N-MOSFET transistor, gate/source/drain
   pin_count: 3
 - ref: Q3
   value: AO3400A
@@ -281,7 +313,6 @@ components:
   manufacturer: Alpha & Omega Semicon
   mpn: AO3400A
   lcsc: C20917
-  description: N-MOSFET transistor, gate/source/drain
   pin_count: 3
 - ref: Q4
   value: AO3400A
@@ -289,7 +320,6 @@ components:
   manufacturer: Alpha & Omega Semicon
   mpn: AO3400A
   lcsc: C20917
-  description: N-MOSFET transistor, gate/source/drain
   pin_count: 3
 - ref: Q5
   value: AO3400A
@@ -297,7 +327,6 @@ components:
   manufacturer: Alpha & Omega Semicon
   mpn: AO3400A
   lcsc: C20917
-  description: N-MOSFET transistor, gate/source/drain
   pin_count: 3
 - ref: Q6
   value: AO3400A
@@ -305,7 +334,6 @@ components:
   manufacturer: Alpha & Omega Semicon
   mpn: AO3400A
   lcsc: C20917
-  description: N-MOSFET transistor, gate/source/drain
   pin_count: 3
 - ref: Q7
   value: AO3400A
@@ -313,7 +341,6 @@ components:
   manufacturer: Alpha & Omega Semicon
   mpn: AO3400A
   lcsc: C20917
-  description: N-MOSFET transistor, gate/source/drain
   pin_count: 3
 - ref: Q8
   value: AO3400A
@@ -321,7 +348,6 @@ components:
   manufacturer: Alpha & Omega Semicon
   mpn: AO3400A
   lcsc: C20917
-  description: N-MOSFET transistor, gate/source/drain
   pin_count: 3
 - ref: Q9
   value: AO3400A
@@ -329,7 +355,6 @@ components:
   manufacturer: Alpha & Omega Semicon
   mpn: AO3400A
   lcsc: C20917
-  description: N-MOSFET transistor, gate/source/drain
   pin_count: 3
 - ref: R1
   value: 1.2kohm
@@ -337,82 +362,49 @@ components:
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1201T5E
   lcsc: C17379
+  description: "RES 1.2k\u03A9 \xB11% 125mW 0805"
 - ref: R10
   value: 120ohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1200T5E
   lcsc: C17437
-  description: Resistor, small symbol
+  description: "RES 120\u03A9 \xB11% 125mW 0805"
 - ref: R11
   value: 120ohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1200T5E
   lcsc: C17437
-  description: Resistor, small symbol
+  description: "RES 120\u03A9 \xB11% 125mW 0805"
 - ref: R12
   value: 120ohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1200T5E
   lcsc: C17437
-  description: Resistor, small symbol
+  description: "RES 120\u03A9 \xB11% 125mW 0805"
 - ref: R13
   value: 120ohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1200T5E
   lcsc: C17437
-  description: Resistor, small symbol
+  description: "RES 120\u03A9 \xB11% 125mW 0805"
 - ref: R14
   value: 120ohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1200T5E
   lcsc: C17437
-  description: Resistor, small symbol
-- ref: R15
-  value: 300ohm
-  footprint: 0805
-  lcsc: C17617
-  manufacturer: UNI-ROYAL(Uniroyal Elec)
-  mpn: 0805W8F3000T5E
-  description: Resistor, small symbol
-- ref: R16
-  value: 300ohm
-  footprint: 0805
-  lcsc: C17617
-  manufacturer: UNI-ROYAL(Uniroyal Elec)
-  mpn: 0805W8F3000T5E
-  description: Resistor, small symbol
-- ref: R17
-  value: 300ohm
-  footprint: 0805
-  lcsc: C17617
-  manufacturer: UNI-ROYAL(Uniroyal Elec)
-  mpn: 0805W8F3000T5E
-  description: Resistor, small symbol
-- ref: R18
-  value: 300ohm
-  footprint: 0805
-  lcsc: C17617
-  manufacturer: UNI-ROYAL(Uniroyal Elec)
-  mpn: 0805W8F3000T5E
-  description: Resistor, small symbol
-- ref: R19
-  value: 300ohm
-  footprint: 0805
-  lcsc: C17617
-  manufacturer: UNI-ROYAL(Uniroyal Elec)
-  mpn: 0805W8F3000T5E
-  description: Resistor, small symbol
+  description: "RES 120\u03A9 \xB11% 125mW 0805"
 - ref: R2
   value: 10kohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1002T5E
   lcsc: C17414
+  description: "RES 10k\u03A9 \xB11% 125mW 0805"
   pulldown: Q1.G
 - ref: R20
   value: 22ohm
@@ -420,107 +412,119 @@ components:
   lcsc: C17561
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F220JT5E
-  description: Resistor, small symbol
+  description: "RES 22\u03A9 \xB11% 125mW 0805"
 - ref: R21
   value: 22ohm
   footprint: 0805
   lcsc: C17561
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F220JT5E
-  description: Resistor, small symbol
+  description: "RES 22\u03A9 \xB11% 125mW 0805"
 - ref: R22
   value: 22ohm
   footprint: 0805
   lcsc: C17561
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F220JT5E
-  description: Resistor, small symbol
+  description: "RES 22\u03A9 \xB11% 125mW 0805"
 - ref: R23
   value: 22ohm
   footprint: 0805
   lcsc: C17561
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F220JT5E
-  description: Resistor, small symbol
+  description: "RES 22\u03A9 \xB11% 125mW 0805"
 - ref: R24
   value: 22ohm
   footprint: 0805
   lcsc: C17561
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F220JT5E
-  description: Resistor, small symbol
+  description: "RES 22\u03A9 \xB11% 125mW 0805"
 - ref: R25
   value: 1.2kohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1201T5E
   lcsc: C17379
+  description: "RES 1.2k\u03A9 \xB11% 125mW 0805"
 - ref: R26
   value: 120ohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1200T5E
   lcsc: C17437
+  description: "RES 120\u03A9 \xB11% 125mW 0805"
 - ref: R27
   value: 1.2kohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1201T5E
   lcsc: C17379
+  description: "RES 1.2k\u03A9 \xB11% 125mW 0805"
 - ref: R28
   value: 120ohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1200T5E
   lcsc: C17437
+  description: "RES 120\u03A9 \xB11% 125mW 0805"
 - ref: R29
   value: 1.2kohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1201T5E
   lcsc: C17379
+  description: "RES 1.2k\u03A9 \xB11% 125mW 0805"
 - ref: R3
   value: 1kohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1001T5E
   lcsc: C17513
+  description: "RES 1k\u03A9 \xB11% 125mW 0805"
 - ref: R30
   value: 120ohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1200T5E
   lcsc: C17437
+  description: "RES 120\u03A9 \xB11% 125mW 0805"
 - ref: R31
   value: 1.2kohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1201T5E
   lcsc: C17379
+  description: "RES 1.2k\u03A9 \xB11% 125mW 0805"
 - ref: R32
   value: 120ohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1200T5E
   lcsc: C17437
+  description: "RES 120\u03A9 \xB11% 125mW 0805"
 - ref: R33
   value: 1.2kohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1201T5E
   lcsc: C17379
+  description: "RES 1.2k\u03A9 \xB11% 125mW 0805"
 - ref: R34
   value: 120ohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1200T5E
   lcsc: C17437
+  description: "RES 120\u03A9 \xB11% 125mW 0805"
 - ref: R35
   value: 10kohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1002T5E
   lcsc: C17414
+  description: "RES 10k\u03A9 \xB11% 125mW 0805"
   pulldown: Q3.G
 - ref: R36
   value: 10kohm
@@ -528,6 +532,7 @@ components:
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1002T5E
   lcsc: C17414
+  description: "RES 10k\u03A9 \xB11% 125mW 0805"
   pulldown: Q4.G
 - ref: R37
   value: 10kohm
@@ -535,6 +540,7 @@ components:
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1002T5E
   lcsc: C17414
+  description: "RES 10k\u03A9 \xB11% 125mW 0805"
   pulldown: Q5.G
 - ref: R38
   value: 10kohm
@@ -542,6 +548,7 @@ components:
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1002T5E
   lcsc: C17414
+  description: "RES 10k\u03A9 \xB11% 125mW 0805"
   pulldown: Q6.G
 - ref: R39
   value: 10kohm
@@ -549,6 +556,7 @@ components:
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1002T5E
   lcsc: C17414
+  description: "RES 10k\u03A9 \xB11% 125mW 0805"
   pulldown: Q7.G
 - ref: R4
   value: 1.2kohm
@@ -556,189 +564,161 @@ components:
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1201T5E
   lcsc: C17379
+  description: "RES 1.2k\u03A9 \xB11% 125mW 0805"
 - ref: R40
   value: 1kohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1001T5E
   lcsc: C17513
+  description: "RES 1k\u03A9 \xB11% 125mW 0805"
 - ref: R41
   value: 1kohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1001T5E
   lcsc: C17513
+  description: "RES 1k\u03A9 \xB11% 125mW 0805"
 - ref: R42
   value: 1kohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1001T5E
   lcsc: C17513
+  description: "RES 1k\u03A9 \xB11% 125mW 0805"
 - ref: R43
   value: 1kohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1001T5E
   lcsc: C17513
+  description: "RES 1k\u03A9 \xB11% 125mW 0805"
 - ref: R44
   value: 1kohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1001T5E
   lcsc: C17513
+  description: "RES 1k\u03A9 \xB11% 125mW 0805"
 - ref: R45
   value: 120ohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1200T5E
   lcsc: C17437
-  description: Resistor, small symbol
+  description: "RES 120\u03A9 \xB11% 125mW 0805"
 - ref: R46
   value: 120ohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1200T5E
   lcsc: C17437
-  description: Resistor, small symbol
+  description: "RES 120\u03A9 \xB11% 125mW 0805"
 - ref: R47
   value: 120ohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1200T5E
   lcsc: C17437
-  description: Resistor, small symbol
+  description: "RES 120\u03A9 \xB11% 125mW 0805"
 - ref: R48
   value: 120ohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1200T5E
   lcsc: C17437
-  description: Resistor, small symbol
-- ref: R49
-  value: 300ohm
-  footprint: 0805
-  lcsc: C17617
-  manufacturer: UNI-ROYAL(Uniroyal Elec)
-  mpn: 0805W8F3000T5E
-  description: Resistor, small symbol
-- ref: R5
-  value: 10kohm
-  footprint: 0805
-  manufacturer: UNI-ROYAL(Uniroyal Elec)
-  mpn: 0805W8F1002T5E
-  lcsc: C17414
-  pullup: U1.VSENSE
-- ref: R50
-  value: 300ohm
-  footprint: 0805
-  lcsc: C17617
-  manufacturer: UNI-ROYAL(Uniroyal Elec)
-  mpn: 0805W8F3000T5E
-  description: Resistor, small symbol
-- ref: R51
-  value: 300ohm
-  footprint: 0805
-  lcsc: C17617
-  manufacturer: UNI-ROYAL(Uniroyal Elec)
-  mpn: 0805W8F3000T5E
-  description: Resistor, small symbol
-- ref: R52
-  value: 300ohm
-  footprint: 0805
-  lcsc: C17617
-  manufacturer: UNI-ROYAL(Uniroyal Elec)
-  mpn: 0805W8F3000T5E
-  description: Resistor, small symbol
+  description: "RES 120\u03A9 \xB11% 125mW 0805"
 - ref: R53
   value: 22ohm
   footprint: 0805
   lcsc: C17561
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F220JT5E
-  description: Resistor, small symbol
+  description: "RES 22\u03A9 \xB11% 125mW 0805"
 - ref: R54
   value: 22ohm
   footprint: 0805
   lcsc: C17561
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F220JT5E
-  description: Resistor, small symbol
+  description: "RES 22\u03A9 \xB11% 125mW 0805"
 - ref: R55
   value: 22ohm
   footprint: 0805
   lcsc: C17561
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F220JT5E
-  description: Resistor, small symbol
+  description: "RES 22\u03A9 \xB11% 125mW 0805"
 - ref: R56
   value: 22ohm
   footprint: 0805
   lcsc: C17561
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F220JT5E
-  description: Resistor, small symbol
+  description: "RES 22\u03A9 \xB11% 125mW 0805"
 - ref: R57
   value: 1.2kohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1201T5E
   lcsc: C17379
+  description: "RES 1.2k\u03A9 \xB11% 125mW 0805"
 - ref: R58
   value: 120ohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1200T5E
   lcsc: C17437
+  description: "RES 120\u03A9 \xB11% 125mW 0805"
 - ref: R59
   value: 1.2kohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1201T5E
   lcsc: C17379
-- ref: R6
-  value: 3.24kohm
-  footprint: 0805
-  manufacturer: UNI-ROYAL(Uniroyal Elec)
-  mpn: 0805W8F3241T5E
-  lcsc: C17609
-  description: "125mW Thick Film Resistor 150V \xB1100ppm/\u2103 \xB11% 3.24k\u03A9 0805 Chip Resistor"
-  pulldown: U1.VSENSE
+  description: "RES 1.2k\u03A9 \xB11% 125mW 0805"
 - ref: R60
   value: 120ohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1200T5E
   lcsc: C17437
+  description: "RES 120\u03A9 \xB11% 125mW 0805"
 - ref: R61
   value: 1.2kohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1201T5E
   lcsc: C17379
+  description: "RES 1.2k\u03A9 \xB11% 125mW 0805"
 - ref: R62
   value: 120ohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1200T5E
   lcsc: C17437
+  description: "RES 120\u03A9 \xB11% 125mW 0805"
 - ref: R63
   value: 1.2kohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1201T5E
   lcsc: C17379
+  description: "RES 1.2k\u03A9 \xB11% 125mW 0805"
 - ref: R64
   value: 120ohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1200T5E
   lcsc: C17437
+  description: "RES 120\u03A9 \xB11% 125mW 0805"
 - ref: R65
   value: 10kohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1002T5E
   lcsc: C17414
+  description: "RES 10k\u03A9 \xB11% 125mW 0805"
   pulldown: Q8.G
 - ref: R66
   value: 10kohm
@@ -746,6 +726,7 @@ components:
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1002T5E
   lcsc: C17414
+  description: "RES 10k\u03A9 \xB11% 125mW 0805"
   pulldown: Q9.G
 - ref: R67
   value: 10kohm
@@ -753,6 +734,7 @@ components:
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1002T5E
   lcsc: C17414
+  description: "RES 10k\u03A9 \xB11% 125mW 0805"
   pulldown: Q10.G
 - ref: R68
   value: 10kohm
@@ -760,6 +742,7 @@ components:
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1002T5E
   lcsc: C17414
+  description: "RES 10k\u03A9 \xB11% 125mW 0805"
   pulldown: Q11.G
 - ref: R69
   value: 1kohm
@@ -767,12 +750,14 @@ components:
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1001T5E
   lcsc: C17513
+  description: "RES 1k\u03A9 \xB11% 125mW 0805"
 - ref: R7
   value: 10kohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1002T5E
   lcsc: C17414
+  description: "RES 10k\u03A9 \xB11% 125mW 0805"
   pulldown: Q2.G
 - ref: R70
   value: 1kohm
@@ -780,39 +765,44 @@ components:
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1001T5E
   lcsc: C17513
+  description: "RES 1k\u03A9 \xB11% 125mW 0805"
 - ref: R71
   value: 1kohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1001T5E
   lcsc: C17513
+  description: "RES 1k\u03A9 \xB11% 125mW 0805"
 - ref: R72
   value: 1kohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1001T5E
   lcsc: C17513
+  description: "RES 1k\u03A9 \xB11% 125mW 0805"
 - ref: R8
   value: 1kohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1001T5E
   lcsc: C17513
+  description: "RES 1k\u03A9 \xB11% 125mW 0805"
 - ref: R9
   value: 1.2kohm
   footprint: 0805
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0805W8F1201T5E
   lcsc: C17379
+  description: "RES 1.2k\u03A9 \xB11% 125mW 0805"
 - ref: U1
-  value: TPS5430DDA
-  footprint: TI_SO-PowerPAD-8_ThermalVias
-  manufacturer: Texas Instruments
-  mpn: TPS5430DDAR
-  lcsc: C9864
-  description: 3A, Step Down Swift Converter, Adjustable Output Voltage, 5.5-36V Input
-  pin_count: 9
-  nc_pins: {NC@2: '2', NC@3: '3', EN: '5'}
+  value: XL1509-5.0
+  footprint: SOIC-8
+  manufacturer: XLSEMI
+  mpn: XL1509-5.0E1
+  lcsc: C61063
+  description: Buck DC/DC Converter, 2A, 5V Output Voltage, 7-40V Input Voltage
+  pin_count: 8
+  nc_pins: {nEN: '4'}
 - ref: U10
   value: MOC3063S
   footprint: MOC306XS_LTO
@@ -899,70 +889,72 @@ nets:
   pins:
   - C4.1
   - D3.A
-  - J4.Pin_19
-  - J6.Pin_1
-  - J6.Pin_3
+  - J5.Pin_1
+  - J5.Pin_3
+  - J6.Pin_19
   - L2.2
   - R26.1
   - R28.1
   - R30.1
   - R32.1
   - R34.1
-  - R5.1
   - R58.1
   - R60.1
   - R62.1
   - R64.1
-- name: /ESP32/Pump
-  pins: [J5.Pin_11, R40.1]
-- name: /ESP32/Status LED
-  pins: [J4.Pin_11, R3.1]
-- name: /ESP32/WIFI LED
-  pins: [J4.Pin_12, R8.1]
-- name: /ESP32/Zone 1
-  pins: [J5.Pin_10, R41.1]
-- name: /ESP32/Zone 2
-  pins: [J5.Pin_9, R42.1]
-- name: /ESP32/Zone 3
-  pins: [J5.Pin_8, R43.1]
-- name: /ESP32/Zone 4
-  pins: [J5.Pin_6, R44.1]
-- name: /ESP32/Zone 5
-  pins: [J5.Pin_5, R69.1]
-- name: /ESP32/Zone 6
-  pins: [J5.Pin_4, R70.1]
-- name: /ESP32/Zone 7
-  pins: [J5.Pin_3, R71.1]
-- name: /ESP32/Zone 8
-  pins: [J5.Pin_2, R72.1]
-- name: /Power & IO/To Pump
-  pins: [D4.A1, J1.Pin_4, R10.1, R25.1]
-- name: /Power & IO/To Zone 1
-  pins: [D5.A1, J1.Pin_5, R11.1, R27.1]
-- name: /Power & IO/To Zone 2
-  pins: [D6.A1, J1.Pin_6, R12.1, R29.1]
-- name: /Power & IO/To Zone 3
-  pins: [D7.A1, J1.Pin_7, R13.1, R31.1]
-- name: /Power & IO/To Zone 4
-  pins: [D8.A1, J1.Pin_8, R14.1, R33.1]
-- name: /Power & IO/To Zone 5
-  pins: [D14.A1, J1.Pin_9, R45.1, R57.1]
-- name: /Power & IO/To Zone 6
-  pins: [D15.A1, J1.Pin_10, R46.1, R59.2]
-- name: /Power & IO/To Zone 7
-  pins: [D16.A1, J1.Pin_11, R47.1, R61.1]
-- name: /Power & IO/To Zone 8
-  pins: [D17.A1, J1.Pin_12, R48.1, R63.1]
+  - U1.FB
+- name: /Control Outputs/Pump Input
+  pins: [J7.Pin_11, R40.1]
+- name: /Control Outputs/Pump Ouptput
+  pins: [D4.A1, J2.Pin_1, R10.1, R25.1]
+- name: /Control Outputs/Zone 1 Input
+  pins: [J7.Pin_10, R41.1]
+- name: /Control Outputs/Zone 1 Ouptput
+  pins: [D5.A1, J2.Pin_2, R11.1, R27.1]
+- name: /Control Outputs/Zone 2 Input
+  pins: [J7.Pin_9, R42.1]
+- name: /Control Outputs/Zone 2 Ouptput
+  pins: [D6.A1, J2.Pin_3, R12.1, R29.1]
+- name: /Control Outputs/Zone 3 Input
+  pins: [J7.Pin_8, R43.1]
+- name: /Control Outputs/Zone 3 Ouptput
+  pins: [D7.A1, J3.Pin_1, R13.1, R31.1]
+- name: /Control Outputs/Zone 4 Input
+  pins: [J7.Pin_6, R44.1]
+- name: /Control Outputs/Zone 4 Ouptput
+  pins: [D8.A1, J3.Pin_2, R14.1, R33.1]
+- name: /Control Outputs/Zone 5 Input
+  pins: [J7.Pin_5, R69.1]
+- name: /Control Outputs/Zone 5 Ouptput
+  pins: [D14.A1, J3.Pin_3, R45.1, R57.1]
+- name: /Control Outputs/Zone 6 Input
+  pins: [J7.Pin_4, R70.1]
+- name: /Control Outputs/Zone 6 Ouptput
+  pins: [D15.A1, J4.Pin_1, R46.1, R59.2]
+- name: /Control Outputs/Zone 7 Input
+  pins: [J7.Pin_3, R71.1]
+- name: /Control Outputs/Zone 7 Ouptput
+  pins: [D16.A1, J4.Pin_2, R47.1, R61.1]
+- name: /Control Outputs/Zone 8 Input
+  pins: [J7.Pin_2, R72.1]
+- name: /Control Outputs/Zone 8 Ouptput
+  pins: [D17.A1, J4.Pin_3, R48.1, R63.1]
+- name: /ESP32/Status LED CTRL
+  pins: [J6.Pin_11, R3.1]
+- name: /ESP32/WIFI LED CTRL
+  pins: [J6.Pin_12, R8.1]
 - name: GND
   pins:
   - C1.2
   - C2.2
+  - C3.1
   - C4.2
   - D1.-
   - D2.A
-  - J4.Pin_14
-  - J5.Pin_1
-  - J5.Pin_7
+  - D22.A2
+  - J6.Pin_14
+  - J7.Pin_1
+  - J7.Pin_7
   - Q1.S
   - Q10.S
   - Q11.S
@@ -980,15 +972,16 @@ nets:
   - R37.1
   - R38.1
   - R39.1
-  - R6.2
   - R65.1
   - R66.1
   - R67.1
   - R68.1
   - R7.1
   - R9.2
-  - U1.GND
-  - U1.GNDPAD@9
+  - U1.GND@5
+  - U1.GND@6
+  - U1.GND@7
+  - U1.GND@8
 - name: LIVE
   pins: [D1.3, F2.2]
 - name: LIVE_SOLENOID
@@ -1004,15 +997,15 @@ nets:
   - D8.A2
   - F1.2
   - F2.1
-  - R15.1
-  - R16.1
-  - R17.1
-  - R18.1
-  - R19.1
-  - R49.1
-  - R50.1
-  - R51.1
-  - R52.1
+  - R20.1
+  - R21.1
+  - R22.1
+  - R23.1
+  - R24.1
+  - R53.1
+  - R54.1
+  - R55.1
+  - R56.1
 - name: NEUT
   pins:
   - D1.4
@@ -1027,26 +1020,6 @@ nets:
   - D9.K
   - J1.Pin_2
   - J1.Pin_3
-- name: Net-(C10-Pad1)
-  pins: [R49.2, R53.1]
-- name: Net-(C11-Pad1)
-  pins: [R50.2, R54.1]
-- name: Net-(C12-Pad1)
-  pins: [R51.2, R55.1]
-- name: Net-(C13-Pad1)
-  pins: [R52.2, R56.1]
-- name: Net-(C5-Pad1)
-  pins: [R15.2, R20.1]
-- name: Net-(C6-Pad1)
-  pins: [R16.2, R21.1]
-- name: Net-(C7-Pad1)
-  pins: [R17.2, R22.1]
-- name: Net-(C8-Pad1)
-  pins: [R18.2, R23.1]
-- name: Net-(C9-Pad1)
-  pins: [R19.2, R24.1]
-- name: Net-(D1-+)
-  pins: [D1.+, L1.1]
 - name: Net-(D10-A)
   pins: [D10.A, R27.2]
 - name: Net-(D11-A)
@@ -1068,7 +1041,7 @@ nets:
 - name: Net-(D19-A)
   pins: [D19.A, R59.1]
 - name: Net-(D2-K)
-  pins: [C3.2, D2.K, L2.1, U1.PH]
+  pins: [D2.K, L2.1, U1.OUT]
 - name: Net-(D20-A)
   pins: [D20.A, R61.2]
 - name: Net-(D21-A)
@@ -1089,10 +1062,10 @@ nets:
   pins: [D9.A, R25.2]
 - name: Net-(J1-Pin_1)
   pins: [F1.1, J1.Pin_1]
-- name: Net-(J6-Pin_2)
-  pins: [J6.Pin_2, R4.2]
-- name: Net-(J6-Pin_4)
-  pins: [J6.Pin_4, R1.2]
+- name: Net-(J5-Pin_2)
+  pins: [J5.Pin_2, R4.2]
+- name: Net-(J5-Pin_4)
+  pins: [J5.Pin_4, R1.2]
 - name: Net-(Q1-D)
   pins: [Q1.D, R1.1]
 - name: Net-(Q1-G)
@@ -1173,28 +1146,24 @@ nets:
   pins: [R62.2, U9.1]
 - name: Net-(R64-Pad2)
   pins: [R64.2, U10.1]
-- name: Net-(U1-BOOT)
-  pins: [C3.1, U1.BOOT]
-- name: Net-(U1-VSENSE)
-  pins: [R5.2, R6.1, U1.VSENSE]
 - name: VCC
-  pins: [C1.1, C2.1, L1.2, U1.VIN]
+  pins: [C1.1, C2.1, C3.2, D1.+, D22.A1, U1.VIN]
 positions:
 - ref: C1
-  x: 140.72
-  y: 83.63
-  rot: 90.0
-- ref: C2
-  x: 137.41
-  y: 90.71
+  x: 143.46
+  y: 91.19
   rot: 180.0
+- ref: C2
+  x: 151.51
+  y: 72.64
+  rot: 90.0
 - ref: C3
-  x: 154.68
-  y: 91.32
+  x: 149.22
+  y: 73.15
   rot: -90.0
 - ref: C4
-  x: 158.97
-  y: 84.17
+  x: 161.93
+  y: 73.41
   rot: 90.0
 - ref: D1
   x: 143.13
@@ -1202,16 +1171,16 @@ positions:
   rot: -90.0
 - ref: D10
   x: 181.1
-  y: 145.03
+  y: 145.54
 - ref: D11
   x: 188.72
-  y: 145.03
+  y: 145.54
 - ref: D12
   x: 196.34
-  y: 145.03
+  y: 145.54
 - ref: D13
   x: 203.96
-  y: 145.03
+  y: 145.54
 - ref: D14
   x: 208.79
   y: 127.09
@@ -1234,23 +1203,27 @@ positions:
   side: back
 - ref: D18
   x: 211.58
-  y: 145.03
+  y: 145.54
 - ref: D19
   x: 219.2
-  y: 145.03
+  y: 145.54
 - ref: D2
-  x: 151.13
-  y: 93.25
-  rot: -90.0
+  x: 152.53
+  y: 77.72
+  rot: 180.0
 - ref: D20
   x: 226.82
-  y: 145.03
+  y: 145.54
 - ref: D21
   x: 234.44
-  y: 145.03
+  y: 145.54
+- ref: D22
+  x: 145.67
+  y: 71.88
+  rot: 90.0
 - ref: D3
-  x: 163.03
-  y: 91.35
+  x: 163.7
+  y: 81.28
   rot: -90.0
 - ref: D4
   x: 154.18
@@ -1279,7 +1252,7 @@ positions:
   side: back
 - ref: D9
   x: 173.48
-  y: 145.03
+  y: 145.54
 - ref: F1
   x: 138.43
   y: 138.94
@@ -1288,28 +1261,32 @@ positions:
   x: 136.65
   y: 109.6
 - ref: J1
-  x: 150.62
-  y: 136.65
+  x: 146.81
+  y: 143.46
+- ref: J2
+  x: 169.67
+  y: 143.46
+- ref: J3
+  x: 192.53
+  y: 143.46
 - ref: J4
+  x: 215.39
+  y: 143.46
+- ref: J5
+  x: 186.18
+  y: 72.64
+  rot: 180.0
+- ref: J6
   x: 240.03
   y: 68.07
   rot: -90.0
-- ref: J5
+- ref: J7
   x: 240.03
   y: 93.47
   rot: -90.0
-- ref: J6
-  x: 186.25
-  y: 72.64
-  rot: 180.0
-- ref: L1
-  x: 142.75
-  y: 93.0
-  rot: 90.0
 - ref: L2
-  x: 158.75
-  y: 90.31
-  rot: 90.0
+  x: 159.38
+  y: 78.74
 - ref: Q1
   x: 173.1
   y: 79.12
@@ -1378,26 +1355,6 @@ positions:
   x: 193.7
   y: 124.71
   rot: 180.0
-- ref: R15
-  x: 152.15
-  y: 121.92
-  rot: -90.0
-- ref: R16
-  x: 163.07
-  y: 121.92
-  rot: -90.0
-- ref: R17
-  x: 173.99
-  y: 121.92
-  rot: -90.0
-- ref: R18
-  x: 184.91
-  y: 121.92
-  rot: -90.0
-- ref: R19
-  x: 195.83
-  y: 121.92
-  rot: -90.0
 - ref: R2
   x: 170.56
   y: 82.17
@@ -1525,26 +1482,6 @@ positions:
   x: 237.39
   y: 124.71
   rot: 180.0
-- ref: R49
-  x: 206.76
-  y: 121.92
-  rot: -90.0
-- ref: R5
-  x: 153.41
-  y: 79.89
-  rot: 180.0
-- ref: R50
-  x: 217.68
-  y: 121.92
-  rot: -90.0
-- ref: R51
-  x: 228.6
-  y: 121.92
-  rot: -90.0
-- ref: R52
-  x: 239.52
-  y: 121.92
-  rot: -90.0
 - ref: R53
   x: 208.79
   y: 121.92
@@ -1573,10 +1510,6 @@ positions:
   x: 212.34
   y: 125.98
   rot: 90.0
-- ref: R6
-  x: 153.41
-  y: 82.18
-  rot: 180.0
 - ref: R60
   x: 220.22
   y: 106.17
@@ -1637,13 +1570,13 @@ positions:
   y: 82.17
   rot: 180.0
 - ref: R9
-  x: 163.03
-  y: 87.79
+  x: 163.7
+  y: 77.72
   rot: 90.0
 - ref: U1
-  x: 151.48
-  y: 86.12
-  rot: 180.0
+  x: 155.57
+  y: 72.14
+  rot: 90.0
 - ref: U10
   x: 239.01
   y: 114.3
@@ -1681,12 +1614,6 @@ positions:
   y: 114.3
   rot: -90.0
 copper_pours:
-- net: +5V
-  layers: [F.Cu]
-- net: GND
-  layers: [B.Cu, F.Cu]
-- net: VCC
-  layers: [F.Cu]
 - net: ''
   layers: [B.Cu, F.Cu]
   keepout: true

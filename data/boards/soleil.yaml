@@ -1,0 +1,922 @@
+name: Soleil
+slug: soleil
+source: protolux-electronics/soleil_hardware
+format: kicad9
+description: 'Raspberry Pi power and sleep/wake HAT: Li-ion charger (BQ25185)'
+tags: [battery-charging, battery-management, energy-harvesting, power-supply, rtc, sensors]
+key_ics: [BQ25185, MP3423, LM66200, XC6192, BQ27427, MCP7940N]
+outline:
+  width_mm: 65.0
+  height_mm: 30.0
+design_rules:
+  layers: 4
+  min_trace: 0.15mm
+  min_clearance: 0.15mm
+  min_drill: 0.2mm
+  min_via: 0.3mm
+components:
+- ref: C1
+  value: 6pF
+  footprint: '0402'
+  lcsc: C437444
+  digikey: 490-GCM1555C1H6R0DA16DCT-ND
+  mpn: GCM1555C1H6R0DA16D
+- ref: C10
+  value: 100nF
+  footprint: '0402'
+  lcsc: C71629
+  digikey: 490-6328-1-ND
+  mpn: GRM155R71C104KA88J
+  decouples: U1
+- ref: C11
+  value: 100nF
+  footprint: '0402'
+  lcsc: C71629
+  digikey: 490-6328-1-ND
+  mpn: GRM155R71C104KA88J
+  decouples: U5
+- ref: C12
+  value: 22uF
+  footprint: 0805
+  lcsc: C98190
+  digikey: 1276-2909-1-ND
+  mpn: CL21A226MOQNNNE
+  decouples: U6
+- ref: C13
+  value: 22uF
+  footprint: 0805
+  lcsc: C98190
+  digikey: 1276-2909-1-ND
+  mpn: CL21A226MOQNNNE
+  decouples: U2
+- ref: C14
+  value: 22uF
+  footprint: 0805
+  lcsc: C98190
+  digikey: 1276-2909-1-ND
+  mpn: CL21A226MOQNNNE
+- ref: C15
+  value: 22uF
+  footprint: 0805
+  lcsc: C98190
+  digikey: 1276-2909-1-ND
+  mpn: CL21A226MOQNNNE
+- ref: C16
+  value: 1uF
+  footprint: '0402'
+  lcsc: C29266
+  digikey: 1276-1067-1-ND
+  mpn: CL05A105KO5NNNC
+  decouples: U7
+- ref: C17
+  value: 1uF
+  footprint: '0402'
+  lcsc: C29266
+  digikey: 1276-1067-1-ND
+  mpn: CL05A105KO5NNNC
+- ref: C18
+  value: 1uF
+  footprint: '0402'
+  lcsc: C29266
+  digikey: 1276-1067-1-ND
+  mpn: CL05A105KO5NNNC
+- ref: C19
+  value: 2.2uF
+  footprint: '0402'
+  lcsc: C72203
+  digikey: 490-10457-1-ND
+  mpn: GRM155R61E225ME15D
+- ref: C2
+  value: 100nF
+  footprint: '0402'
+  lcsc: C71629
+  digikey: 490-6328-1-ND
+  mpn: GRM155R71C104KA88J
+- ref: C20
+  value: 2.2uF
+  footprint: '0402'
+  lcsc: C72203
+  digikey: 490-10457-1-ND
+  mpn: GRM155R61E225ME15D
+- ref: C21
+  value: 1uF
+  footprint: '0402'
+  lcsc: C29266
+  digikey: 1276-1067-1-ND
+  mpn: CL05A105KO5NNNC
+- ref: C23
+  value: 2.2uF
+  footprint: '0402'
+  lcsc: C72203
+  digikey: 490-10457-1-ND
+  mpn: GRM155R61E225ME15D
+- ref: C24
+  value: 1uF
+  footprint: '0402'
+  lcsc: C29266
+  digikey: 1276-1067-1-ND
+  mpn: CL05A105KO5NNNC
+- ref: C3
+  value: 100nF
+  footprint: '0402'
+  lcsc: C71629
+  digikey: 490-6328-1-ND
+  mpn: GRM155R71C104KA88J
+  decouples: U1
+- ref: C4
+  value: 6pF
+  footprint: '0402'
+  lcsc: C437444
+  digikey: 490-GCM1555C1H6R0DA16DCT-ND
+  mpn: GCM1555C1H6R0DA16D
+- ref: C5
+  value: 100nF
+  footprint: '0402'
+  lcsc: C71629
+  digikey: 490-6328-1-ND
+  mpn: GRM155R71C104KA88J
+  decouples: U2
+- ref: C6
+  value: 100nF
+  footprint: '0402'
+  lcsc: C71629
+  digikey: 490-6328-1-ND
+  mpn: GRM155R71C104KA88J
+- ref: C7
+  value: 100nF
+  footprint: '0402'
+  lcsc: C71629
+  digikey: 490-6328-1-ND
+  mpn: GRM155R71C104KA88J
+  decouples: U3
+- ref: C8
+  value: 100nF
+  footprint: '0402'
+  lcsc: C71629
+  digikey: 490-6328-1-ND
+  mpn: GRM155R71C104KA88J
+- ref: C9
+  value: 100nF
+  footprint: '0402'
+  lcsc: C71629
+  digikey: 490-6328-1-ND
+  mpn: GRM155R71C104KA88J
+- ref: D1
+  value: ESD5Z24
+  footprint: SOD-523
+  mpn: ESD5Z24
+  digikey: 4878-ESD5Z24CT-ND
+  lcsc: C23380859
+  description: generic ESD protection diode, SOD-523, 24V VWM
+- ref: D2
+  value: red LED
+  footprint: '0402'
+  lcsc: C779449
+  digikey: 1497-1174-1-ND
+  mpn: XZMDK68W-2
+- ref: D3
+  value: ESD5Z6.0
+  footprint: SOD-523
+  mpn: ESD5Z6.0T1G
+  digikey: ESD5Z6.0T1GOSCT-ND
+  lcsc: C2890110
+  description: generic ESD protection diode, SOD-523, 6V VWM
+- ref: D4
+  value: ESD5Z6.0
+  footprint: SOD-523
+  mpn: ESD5Z6.0T1G
+  digikey: ESD5Z6.0T1GOSCT-ND
+  lcsc: C2890110
+  description: generic ESD protection diode, SOD-523, 6V VWM
+- ref: D5
+  value: red LED
+  footprint: '0402'
+  lcsc: C779449
+  digikey: 1497-1174-1-ND
+  mpn: XZMDK68W-2
+- ref: D6
+  value: 500mV @ 2A
+  footprint: SOD-123F
+  mpn: S-LMBR340FT1G
+  lcsc: C2972823
+- ref: J1
+  value: JST PH 2-pin
+  footprint: JST_PH_01x02
+  lcsc: C295747
+  digikey: 455-S2B-PH-SM4-TBCT-ND
+  mpn: S2B-PH-SM4-TB
+  description: generic JST PH 2-pin horizontal connector
+- ref: J2
+  value: Raspberry_Pi
+  footprint: RaspberryPi_low_profile_HAT_connector
+  lcsc: C2685112
+  mpn: FH-00339
+  description: raspberry pi connector
+  pin_count: 40
+  nc_pins: {GCLK0/GPIO4: '7', GPIO14/TXD: '8', GPIO15/RXD: '10', GPIO17: '11', GPIO18/PWM0: '12', GPIO27: '13', GPIO22: '15',
+    GPIO23: '16', GPIO24: '18', MOSI0/GPIO10: '19', MISO0/GPIO9: '21', GPIO25: '22', SCLK0/GPIO11: '23', nCE0/GPIO8: '24',
+    nCE1/GPIO7: '26', ID_SD/GPIO0: '27', ID_SC/GPIO1: '28', GCLK1/GPIO5: '29', GCLK2/GPIO6: '31', PWM0/GPIO12: '32', PWM1/GPIO13: '33',
+    GPIO19/MISO1: '35', GPIO16: '36', GPIO20/MOSI1: '38', GPIO21/SCLK1: '40'}
+- ref: J3
+  value: USB4125-GF-A
+  footprint: USB-C
+  lcsc: C2874565
+  mpn: USB4125-GF-A
+  digikey: 2073-USB4125-GF-ACT-ND
+  description: USB Power-Only 6P Type-C Receptacle connector
+  pin_count: 7
+- ref: J4
+  value: JST PH 2-pin
+  footprint: JST_PH_01x02
+  lcsc: C295747
+  digikey: 455-S2B-PH-SM4-TBCT-ND
+  mpn: S2B-PH-SM4-TB
+  description: generic JST PH 2-pin horizontal connector
+- ref: J5
+  value: JST SH 4-pin
+  footprint: JST_SH_SM04B-SRSS-TB_1x04
+  mpn: SM04B-SRSS-TB
+  digikey: 455-SM04B-SRSS-TBCT-ND
+  lcsc: C160404
+  pin_count: 4
+- ref: JP1
+  value: solder jumper (NO)
+  footprint: SJ-2
+  description: Solder Jumper, 2-pole, open
+- ref: L1
+  value: 1.5uH
+  footprint: '2525'
+  mpn: IHLP2525CZER1R5M01
+  digikey: 541-1007-1-ND
+  lcsc: C845020
+  description: 1.5uH inductor, 9A, low DCR, 2525 footprint
+- ref: R1
+  value: 5.1kohm
+  footprint: '0402'
+  lcsc: C105872
+  digikey: 311-5.10KLRCT-ND
+  mpn: RC0402FR-075K1L
+  pullup: /Architecture/I2C_SDA
+- ref: R10
+  value: 133kohm
+  footprint: '0402'
+  lcsc: C327374
+  digikey: YAG2970CT-ND
+  mpn: RC0402FR-07133KL
+  pulldown: U6.FB
+- ref: R11
+  value: 10kohm
+  footprint: '0402'
+  lcsc: C60490
+  digikey: 311-10.0KLRCT-ND
+  mpn: RC0402FR-0710KL
+- ref: R13
+  value: 13kohm
+  footprint: '0402'
+  lcsc: C138057
+  digikey: 311-13.0KLRCT-ND
+  mpn: RC0402FR-0713KL
+  pulldown: U7.ILIM/VSET
+- ref: R14
+  value: 1.2Mohm
+  footprint: '0402'
+  digikey: YAG5649CT-ND
+  mpn: AC0402FR-071M2L
+  lcsc: C226867
+- ref: R15
+  value: 200kohm
+  footprint: '0402'
+  digikey: 311-200KLRCT-ND
+  mpn: RC0402FR-07200KL
+  lcsc: C114763
+  pulldown: U8.FB
+- ref: R16
+  value: 10kohm
+  footprint: '0402'
+  lcsc: C60490
+  digikey: 311-10.0KLRCT-ND
+  mpn: RC0402FR-0710KL
+  pullup: U9.GPOUT
+- ref: R18
+  value: 1kohm
+  footprint: '0402'
+  lcsc: C105637
+  digikey: 311-1.0KJRCT-ND
+  mpn: RC0402JR-071KL
+  pulldown: U7.ISET
+- ref: R19
+  value: 10kohm
+  footprint: '0402'
+  lcsc: C60490
+  digikey: 311-10.0KLRCT-ND
+  mpn: RC0402FR-0710KL
+  pulldown: U9.BIN
+- ref: R2
+  value: 5.1kohm
+  footprint: '0402'
+  lcsc: C105872
+  digikey: 311-5.10KLRCT-ND
+  mpn: RC0402FR-075K1L
+  pullup: /Architecture/I2C_SCL
+- ref: R20
+  value: 1.2Mohm
+  footprint: '0402'
+  lcsc: C226867
+  digikey: YAG5649CT-ND
+  mpn: AC0402FR-071M2L
+- ref: R21
+  value: 1.2Mohm
+  footprint: '0402'
+  lcsc: C226867
+  digikey: YAG5649CT-ND
+  mpn: AC0402FR-071M2L
+- ref: R3
+  value: 5.1kohm
+  footprint: '0402'
+  lcsc: C105872
+  digikey: 311-5.10KLRCT-ND
+  mpn: RC0402FR-075K1L
+  pulldown: J3.CC1
+- ref: R4
+  value: 5.1kohm
+  footprint: '0402'
+  lcsc: C105872
+  digikey: 311-5.10KLRCT-ND
+  mpn: RC0402FR-075K1L
+  pulldown: J3.CC2
+- ref: R5
+  value: 5.1kohm
+  footprint: '0402'
+  lcsc: C105872
+  digikey: 311-5.10KLRCT-ND
+  mpn: RC0402FR-075K1L
+  pullup: /Architecture/Load Switch/nPOWER_ON
+- ref: R6
+  value: 10kohm
+  footprint: '0402'
+  lcsc: C60490
+  digikey: 311-10.0KLRCT-ND
+  mpn: RC0402FR-0710KL
+- ref: R7
+  value: 10kohm
+  footprint: '0402'
+  lcsc: C60490
+  digikey: 311-10.0KLRCT-ND
+  mpn: RC0402FR-0710KL
+- ref: R8
+  value: 5.1kohm
+  footprint: '0402'
+  lcsc: C105872
+  digikey: 311-5.10KLRCT-ND
+  mpn: RC0402FR-075K1L
+  pulldown: /Architecture/Load Switch/POWER_OFF
+- ref: R9
+  value: 750kohm
+  footprint: '0402'
+  lcsc: C137937
+  digikey: YAG3228CT-ND
+  mpn: RC0402FR-07750KL
+- ref: SW1
+  value: tactile switch
+  footprint: SW_Push_1P1T_NO_CK_KMR2
+  lcsc: C221678
+  digikey: 401-1428-1-ND
+  mpn: KMR223GLFG
+- ref: TH1
+  value: 10k
+  footprint: '0402'
+  mpn: NCP15XH103F03RC
+  lcsc: C77131
+  description: Temperature dependent resistor, negative temperature coefficient
+- ref: U1
+  value: MCP7940N-xMNY
+  footprint: DFN-8-1EP_3x2
+  mpn: MCP7940NT-I/MNY
+  digikey: MCP7940NT-I/MNYCT-ND
+  lcsc: C623889
+  description: Real-Time Clock, I2C, Battery Backup, TDFN-8
+  pin_count: 9
+- ref: U2
+  value: XC6192B
+  footprint: USP-8B06
+  mpn: XC6192BANNER-G
+  digikey: 893-1413-1-ND
+  lcsc: C2442364
+  description: Push button load switch, integrated high-side switch, 400mA output current
+  pin_count: 9
+- ref: U3
+  value: LM66200
+  footprint: Texas_DRL0008A_SOT-583
+  mpn: LM66200DRLR
+  digikey: 296-LM66200DRLRCT-ND
+  lcsc: C3235556
+  description: Dual ideal diode, 1.6-5.5V, 2.5A/channel, low quiescent current
+  pin_count: 8
+  nc_pins: {ST: '8'}
+- ref: U4
+  value: ATECC608A
+  footprint: DFN-8-1EP_3x2
+  digikey: ATECC608A-MAHDA-SCT-ND
+  lcsc: C616908
+  mpn: ATECC608A-MAHDA-S
+  description: Cryptographic Co-Processor with Secure Hardware-based 16 Key Storage, ECDSA and
+  pin_count: 9
+  nc_pins: {NC@1: '1', NC@2: '2', NC@3: '3', NC@7: '7'}
+- ref: U5
+  value: DRV5032FC
+  footprint: TO-92Flat
+  mpn: DRV5032FCLPGM
+  digikey: 296-DRV5032FCLPGMCT-ND
+  lcsc: C2866256
+  description: Ultra-low-power Hall effect sensor, digital switch, multiple thresholds
+  pin_count: 3
+- ref: U6
+  value: MP3423
+  footprint: MPS_PowerQFN-14
+  mpn: MP3423GG-Z
+  digikey: 1589-1642-1-ND
+  lcsc: C2682483
+  description: High-efficiency step-up converter, 1.9-5.5V input, 5V output, 3.1A load, 98%
+  pin_count: 14
+- ref: U7
+  value: BQ25185
+  footprint: Texas_DLH0010A_WSON-10
+  mpn: BQ25185DLHR
+  digikey: 296-BQ25185DLHRCT-ND
+  lcsc: C19725033
+  description: Linear battery charger, 3-18V input, 1A charging, 3.125A load, dynamic power
+  pin_count: 11
+  nc_pins: {STAT1: '9'}
+- ref: U8
+  value: TLV76701DRVx
+  footprint: WSON-6-1EP_2x2
+  mpn: TLV76701DRVR
+  digikey: 296-TLV76701DRVRCT-ND
+  lcsc: C2863998
+  description: 1A, 16V Precision Linear Voltage Regulator, with enable pin, Adjustable Output
+  pin_count: 7
+- ref: U9
+  value: BQ27427
+  footprint: Texas_DSBGA-9
+  digikey: 296-BQ27427YZFRCT-ND
+  mpn: BQ27427YZFR
+  lcsc: C6075475
+  description: Single cell li-ion/li-poly battery fuel gauge with internal sense resistor
+  pin_count: 9
+- ref: Y1
+  value: 32.768kHz
+  footprint: SMD2012
+  mpn: ECS-.327-7-12-TR
+  digikey: XC1946CT-ND
+  lcsc: C3015107
+  description: generic 32.768kHz crystal, 3215 2pin
+nets:
+- name: +3V3
+  pins:
+  - C10.1
+  - C3.1
+  - J2.3V3@1
+  - J2.3V3@17
+  - J5.Pin_2
+  - R1.1
+  - R2.1
+  - U1.VCC
+  - U4.VCC
+- name: +4V
+  pins:
+  - C11.1
+  - C12.1
+  - C13.1
+  - C16.1
+  - C5.1
+  - L1.1
+  - R16.2
+  - R5.1
+  - U2.VIN
+  - U5.VCC
+  - U6.IN@10
+  - U6.IN@9
+  - U7.SYS
+- name: +BATT
+  pins: [C17.1, C2.1, U1.VBAT, U7.BAT, U9.SRX]
+- name: /Architecture/Battery Charger/V_CHARGE
+  pins: [C18.1, C9.1, U3.VOUT@2, U3.VOUT@7, U7.IN]
+- name: /Architecture/Battery Input/BATT_RAW
+  pins: [C21.1, D4.K, J4.Pin_1, U9.BAT]
+- name: /Architecture/Battery Input/nBATT_LOW
+  pins: [JP1.B, R6.1, U2.PG, U6.EN]
+- name: /Architecture/Boost Converter/5V
+  pins: [D6.K, J2.5V@2, J2.5V@4]
+- name: /Architecture/DC Input/6V_SOLAR
+  pins: [C19.1, C8.1, R14.1, U3.VIN1, U8.OUT]
+- name: /Architecture/DC Input/SOLAR_IN
+  pins: [C20.1, D1.K, J1.Pin_1, U8.EN, U8.IN]
+- name: /Architecture/I2C_SCL
+  pins:
+  - J2.SCL/GPIO3
+  - J5.Pin_4
+  - R2.2
+  - R21.1
+  - U1.SCL
+  - U4.SCL
+  - U9.SCL
+- name: /Architecture/I2C_SDA
+  pins:
+  - J2.SDA/GPIO2
+  - J5.Pin_3
+  - R1.2
+  - R20.1
+  - U1.SDA
+  - U4.SDA
+  - U9.SDA
+- name: /Architecture/Load Switch/POWER_OFF
+  pins: [J2.GPIO26, R8.1, U2.SHDN]
+- name: /Architecture/Load Switch/nPOWER_ON
+  pins: [R5.2, SW1.1@1, U1.MFP, U2.SW, U5.OUT]
+- name: GND
+  pins:
+  - C1.2
+  - C10.2
+  - C11.2
+  - C12.2
+  - C13.2
+  - C14.2
+  - C15.2
+  - C16.2
+  - C17.2
+  - C18.2
+  - C19.2
+  - C2.2
+  - C20.2
+  - C21.2
+  - C23.2
+  - C24.2
+  - C3.2
+  - C4.2
+  - C5.2
+  - C6.2
+  - C7.2
+  - C8.2
+  - C9.2
+  - D1.A
+  - D3.A
+  - D4.A
+  - J1.Pin_2
+  - J2.GND@14
+  - J2.GND@20
+  - J2.GND@25
+  - J2.GND@30
+  - J2.GND@34
+  - J2.GND@39
+  - J2.GND@6
+  - J2.GND@9
+  - J3.GND@A12
+  - J3.GND@B12
+  - J3.SHIELD@S1
+  - J4.Pin_2
+  - J5.Pin_1
+  - R10.2
+  - R13.2
+  - R15.2
+  - R18.2
+  - R19.1
+  - R20.2
+  - R21.2
+  - R3.2
+  - R4.2
+  - R7.1
+  - R8.2
+  - SW1.2@2
+  - TH1.2
+  - U1.EP
+  - U1.VSS
+  - U2.EP
+  - U2.GND
+  - U2.NC
+  - U2.TEST
+  - U3.GND@1
+  - U3.GND@5
+  - U3.nON
+  - U4.EP
+  - U4.GND
+  - U5.GND
+  - U6.AGND
+  - U6.NC
+  - U6.PGND@1
+  - U6.PGND@13
+  - U6.PGND@2
+  - U7.EP
+  - U7.GND
+  - U7.nCE
+  - U8.GND@3
+  - U8.GND@5
+  - U8.PAD@7
+  - U9.GND@B2
+  - U9.GND@C1
+- name: Net-(D2-A)
+  pins:
+  - C14.1
+  - C15.1
+  - C24.1
+  - D2.A
+  - D6.A
+  - R9.1
+  - U6.OUT@4
+  - U6.OUT@5
+  - U6.OUT@6
+- name: Net-(D2-K)
+  pins: [D2.K, R7.2]
+- name: Net-(D5-K)
+  pins: [D5.K, R11.2]
+- name: Net-(J3-CC1)
+  pins: [J3.CC1, R3.1]
+- name: Net-(J3-CC2)
+  pins: [J3.CC2, R4.1]
+- name: Net-(JP1-A)
+  pins: [JP1.A, R16.1, U9.GPOUT]
+- name: Net-(U1-X1)
+  pins: [C1.1, U1.X1, Y1.2]
+- name: Net-(U1-X2)
+  pins: [C4.1, U1.X2, Y1.1]
+- name: Net-(U2-VOUT)
+  pins: [C6.1, R6.2, U2.VOUT]
+- name: Net-(U6-FB)
+  pins: [R10.1, R9.2, U6.FB]
+- name: Net-(U7-ILIM/VSET)
+  pins: [R13.1, U7.ILIM/VSET]
+- name: Net-(U7-ISET)
+  pins: [R18.1, U7.ISET]
+- name: Net-(U7-STAT2)
+  pins: [R11.1, U7.STAT2]
+- name: Net-(U7-TS/MR)
+  pins: [TH1.1, U7.TS/MR]
+- name: Net-(U8-FB)
+  pins: [R14.2, R15.1, U8.FB]
+- name: Net-(U9-1V8)
+  pins: [C23.1, U9.1V8]
+- name: Net-(U9-BIN)
+  pins: [R19.2, U9.BIN]
+- name: SW
+  pins: [L1.2, U6.SW@14, U6.SW@3]
+- name: VBUS
+  pins: [C7.1, D3.K, D5.A, J3.VBUS@A9, J3.VBUS@B9, U3.VIN2]
+positions:
+- ref: C1
+  x: 129.18
+  y: 103.2
+  rot: -90.0
+- ref: C10
+  x: 133.2
+  y: 97.6
+  rot: -90.0
+- ref: C11
+  x: 121.0
+  y: 88.73
+  rot: -90.0
+- ref: C12
+  x: 126.6
+  y: 93.0
+  rot: 180.0
+- ref: C13
+  x: 126.6
+  y: 95.3
+  rot: 180.0
+- ref: C14
+  x: 126.6
+  y: 84.3
+- ref: C15
+  x: 126.6
+  y: 86.6
+- ref: C16
+  x: 137.08
+  y: 93.1
+- ref: C17
+  x: 139.4
+  y: 93.1
+- ref: C18
+  x: 137.1
+  y: 87.5
+- ref: C19
+  x: 141.4
+  y: 86.7
+  rot: -90.0
+- ref: C2
+  x: 133.18
+  y: 100.0
+  rot: 90.0
+- ref: C20
+  x: 144.2
+  y: 84.1
+  rot: -90.0
+- ref: C21
+  x: 144.2
+  y: 91.4
+  rot: 90.0
+- ref: C23
+  x: 144.2
+  y: 89.3
+  rot: 90.0
+- ref: C24
+  x: 124.4
+  y: 90.4
+  rot: -90.0
+- ref: C3
+  x: 129.2
+  y: 97.6
+  rot: -90.0
+- ref: C4
+  x: 133.18
+  y: 103.2
+  rot: -90.0
+- ref: C5
+  x: 127.8
+  y: 97.6
+  rot: -90.0
+- ref: C6
+  x: 126.6
+  y: 103.2
+  rot: -90.0
+- ref: C7
+  x: 139.9
+  y: 84.1
+  rot: -90.0
+- ref: C8
+  x: 139.4
+  y: 86.2
+- ref: C9
+  x: 137.1
+  y: 86.2
+- ref: D1
+  x: 156.7
+  y: 94.2
+- ref: D2
+  x: 119.7
+  y: 85.35
+  rot: 90.0
+- ref: D3
+  x: 163.7
+  y: 97.4
+  rot: 180.0
+- ref: D4
+  x: 144.2
+  y: 94.2
+- ref: D5
+  x: 119.7
+  y: 82.65
+  rot: -90.0
+- ref: D6
+  x: 122.8
+  y: 84.0
+  rot: -90.0
+- ref: J1
+  x: 157.0
+  y: 100.3
+- ref: J2
+  x: 150.0
+  y: 78.5
+- ref: J3
+  x: 169.0
+  y: 102.9
+- ref: J4
+  x: 144.5
+  y: 100.3
+- ref: J5
+  x: 179.62
+  y: 89.41
+  rot: 90.0
+- ref: JP1
+  x: 119.3
+  y: 95.09
+  rot: 90.0
+  side: back
+- ref: L1
+  x: 132.1
+  y: 90.3
+  rot: 90.0
+- ref: R1
+  x: 132.1
+  y: 83.8
+- ref: R10
+  x: 129.6
+  y: 85.1
+- ref: R11
+  x: 121.0
+  y: 82.65
+  rot: 90.0
+- ref: R13
+  x: 139.9
+  y: 89.25
+  rot: -90.0
+- ref: R14
+  x: 142.8
+  y: 86.7
+  rot: -90.0
+- ref: R15
+  x: 144.2
+  y: 86.69
+  rot: -90.0
+- ref: R16
+  x: 137.08
+  y: 94.3
+  rot: 180.0
+- ref: R18
+  x: 139.4
+  y: 87.5
+- ref: R19
+  x: 141.4
+  y: 89.3
+  rot: -90.0
+- ref: R2
+  x: 134.6
+  y: 83.8
+  rot: 180.0
+- ref: R20
+  x: 132.1
+  y: 85.1
+  rot: 180.0
+- ref: R21
+  x: 134.6
+  y: 85.1
+- ref: R3
+  x: 162.9
+  y: 99.5
+  rot: 90.0
+- ref: R4
+  x: 175.1
+  y: 99.5
+  rot: 90.0
+- ref: R5
+  x: 126.6
+  y: 97.6
+  rot: -90.0
+- ref: R6
+  x: 125.4
+  y: 97.6
+  rot: 90.0
+- ref: R7
+  x: 121.0
+  y: 85.35
+  rot: -90.0
+- ref: R8
+  x: 125.4
+  y: 103.2
+  rot: -90.0
+- ref: R9
+  x: 129.6
+  y: 83.8
+- ref: SW1
+  x: 120.1
+  y: 95.5
+  rot: 90.0
+- ref: TH1
+  x: 139.9
+  y: 91.35
+  rot: -90.0
+- ref: U1
+  x: 131.18
+  y: 98.78
+  rot: 90.0
+- ref: U2
+  x: 126.6
+  y: 100.4
+  rot: -90.0
+- ref: U3
+  x: 137.5
+  y: 84.1
+  rot: 90.0
+- ref: U4
+  x: 135.3
+  y: 98.8
+  rot: 90.0
+- ref: U5
+  x: 119.3
+  y: 88.23
+  rot: -90.0
+- ref: U6
+  x: 126.8
+  y: 89.8
+  rot: -90.0
+- ref: U7
+  x: 137.4
+  y: 90.3
+  rot: 90.0
+- ref: U8
+  x: 142.1
+  y: 84.1
+  rot: 90.0
+- ref: U9
+  x: 142.1
+  y: 91.7
+- ref: Y1
+  x: 131.18
+  y: 103.2
+  rot: 180.0
+copper_pours:
+- net: +3V3
+  layers: [In2.Cu]
+- net: +4V
+  layers: [F.Cu]
+- net: +BATT
+  layers: [F.Cu]
+- net: GND
+  layers: [B.Cu, F.Cu, In1.Cu]

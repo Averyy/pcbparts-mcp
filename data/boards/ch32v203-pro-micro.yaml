@@ -165,11 +165,11 @@ nets:
 - name: /4/A6
   pins: [J2.4/A6, U2.PB1/ADC9/UART4_RX]
 - name: /5
-  pins: [J2.5, U2.PB3/UART4_CTS]
+  pins: [J2.5@8, U2.PB3/UART4_CTS]
 - name: /6/A7
   pins: [J2.6/A7, U2.PB0/ADC8/UART4_TX]
 - name: /7
-  pins: [J2.7, U2.PB4/UART4_RTS]
+  pins: [J2.7@10, U2.PB4/UART4_RTS]
 - name: /8/A8
   pins: [J2.8/A8, U2.PB8]
 - name: /9/A9

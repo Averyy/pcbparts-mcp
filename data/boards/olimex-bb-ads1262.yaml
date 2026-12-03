@@ -26,6 +26,7 @@ components:
 - ref: C2
   value: 100nF
   footprint: '0603'
+  decouples: U1
 - ref: C21
   value: 1uF
   footprint: '0603'
@@ -35,6 +36,7 @@ components:
 - ref: C3
   value: 100nF
   footprint: '0603'
+  decouples: U1
 - ref: C4
   value: 1uF
   footprint: '0603'
@@ -73,20 +75,28 @@ components:
   value: 0ohm
   footprint: R_0603_5MIL_0R(Board_Mounted)
 - ref: R17
-  value: 9.1K_1%
+  value: 9.1kohm
   footprint: '0603'
+  tolerance: 1%
 - ref: R18
-  value: 1.05K_1%
+  value: 1.05kohm
   footprint: '0603'
+  tolerance: 1%
+  pulldown: U2.3
 - ref: R2
   value: 1kohm
   footprint: '0603'
+  pullup: /PWDN#
 - ref: R27
-  value: 5.6K_1%
+  value: 5.6kohm
   footprint: '0603'
+  tolerance: 1%
+  pullup: U3.4
 - ref: R28
-  value: 1.05K_1%
+  value: 1.05kohm
   footprint: '0603'
+  tolerance: 1%
+  pulldown: U3.4
 - ref: SJ1
   value: SJ_Closed
   footprint: SJ_Closed

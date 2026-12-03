@@ -64,6 +64,7 @@ class Fake:
     def __init__(self, replies, store_path=None):
         self.replies = list(replies)
         self.requests: list[httpx.Request] = []
+        self.sent = asyncio.Event()  # set by the first request
         self.now = NOW
 
         async def sleep(seconds):
@@ -74,6 +75,7 @@ class Fake:
 
     async def answer(self, request):
         self.requests.append(request)
+        self.sent.set()
         reply = self.replies.pop(0)
         if isinstance(reply, Hold):
             await reply.event.wait()
@@ -439,10 +441,12 @@ async def test_a_pause_over_before_the_restart_is_probed(make, tmp_path):
     held = Hold(ok())
     g = await restarted(make, f, held)
     probe = asyncio.create_task(g.client.search("P1"))
-    for _ in range(1000):  # the probe's request goes out within a few loop turns
-        if g.requests:
-            break
-        await asyncio.sleep(0)
+    # The probe reads the store in a worker thread before its request goes out, so no number of
+    # loop turns is sure to be enough (1,000 weren't on main's Ubuntu run): wait for the request
+    # itself, or for the probe to end without one.
+    sent = asyncio.create_task(g.sent.wait())
+    await asyncio.wait({sent, probe}, return_when=asyncio.FIRST_COMPLETED)
+    sent.cancel()
     assert g.requests
     with pytest.raises(CSEUnavailable):
         await g.client.search("P2")

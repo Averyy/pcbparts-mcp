@@ -1,0 +1,351 @@
+name: dAISy AIS Receiver BoosterPack
+slug: daisy-ais-receiver-boosterpack
+source: astuder/dAISy
+format: kicad9
+description: 'Marine AIS receiver BoosterPack for a TI LaunchPad: Si4362 receiver (Si446x footprint) hopping AIS channels
+  A and B'
+tags: [sub-ghz]
+key_ics: [Si4362]
+outline:
+  width_mm: 42.0
+  height_mm: 50.0
+design_rules:
+  layers: 2
+  min_trace: 0.254mm
+  min_clearance: 0.152mm
+  min_drill: 0.33mm
+  min_via: 0.686mm
+components:
+- ref: C1
+  value: 100pF
+  footprint: '0603'
+  decouples: U1
+- ref: C2
+  value: 100nF
+  footprint: '0603'
+  decouples: U1
+- ref: C3
+  value: 1uF
+  footprint: '0603'
+  decouples: U1
+- ref: CF1
+  value: 6.8pF
+  footprint: '0603'
+- ref: CF2
+  value: 11pF
+  footprint: '0603'
+- ref: CF3
+  value: 2.2pF
+  footprint: '0603'
+- ref: CF4
+  value: 11pF
+  footprint: '0603'
+- ref: CF5
+  value: 6.8pF
+  footprint: '0603'
+- ref: CR1
+  value: 11pF
+  footprint: '0603'
+- ref: CR2
+  value: 13pF
+  footprint: '0603'
+- ref: D1
+  value: RF PIN Diodes
+  footprint: SOT-323_SC-70
+  pin_count: 3
+- ref: J1
+  value: SIL10
+  footprint: SIL-10-W
+  pin_count: 10
+  nc_pins: {Pin_2: '2', Pin_3: '3', Pin_4: '4', Pin_5: '5'}
+- ref: J2
+  value: SIL10
+  footprint: SIL-10-W
+  pin_count: 10
+  nc_pins: {Pin_2: '2', Pin_3: '3', Pin_4: '4', Pin_5: '5'}
+- ref: J3
+  value: SIL10
+  footprint: SIL-10-W-no-silk
+  pin_count: 10
+  nc_pins: {Pin_1: '1', Pin_2: '2', Pin_3: '3', Pin_4: '4', Pin_5: '5', Pin_6: '6', Pin_7: '7', Pin_8: '8', Pin_9: '9', Pin_10: '10'}
+- ref: J4
+  value: SIL10
+  footprint: SIL-10-W-no-silk
+  pin_count: 10
+  nc_pins: {Pin_1: '1', Pin_2: '2', Pin_3: '3', Pin_4: '4', Pin_5: '5', Pin_6: '6', Pin_7: '7', Pin_8: '8', Pin_9: '9', Pin_10: '10'}
+- ref: LF1
+  value: 51nH
+  footprint: '0603'
+- ref: LF2
+  value: 51nH
+  footprint: '0603'
+- ref: LR1
+  value: 150nH
+  footprint: '0603'
+- ref: P1
+  value: ANTENNA 50R
+  footprint: '5033'
+- ref: R1
+  value: 10kohm
+  footprint: '0603'
+  pulldown: /SDN
+- ref: R10
+  value: 0ohm
+  footprint: '0603'
+- ref: R11
+  value: 0ohm
+  footprint: '0603'
+- ref: R12
+  value: 0ohm
+  footprint: '0603'
+- ref: R13
+  value: 0ohm
+  footprint: '0603'
+- ref: R3
+  value: 0ohm
+  footprint: '0603'
+- ref: R4
+  value: 0ohm
+  footprint: '0603'
+- ref: R5
+  value: 0ohm
+  footprint: '0603'
+- ref: R6
+  value: 0ohm
+  footprint: '0603'
+- ref: R7
+  value: 0ohm
+  footprint: '0603'
+- ref: R8
+  value: 0ohm
+  footprint: '0603'
+- ref: R9
+  value: 0ohm
+  footprint: '0603'
+- ref: U1
+  value: Si4362
+  footprint: QFN-20_long_pads
+  pin_count: 20
+  nc_pins: {TXramp: '7'}
+- ref: X1
+  value: 30 MHz
+  footprint: Crystal-32x25
+  pin_count: 3
+nets:
+- name: +3.3V
+  pins: [C1.1, C2.1, C3.1, R3.2, U1.VDD@6, U1.VDD@8]
+- name: /GPIO0
+  pins: [R13.2, U1.GPIO0]
+- name: /GPIO1
+  pins: [R12.2, U1.GPIO1]
+- name: /GPIO2
+  pins: [R6.2, U1.GPIO2]
+- name: /GPIO3
+  pins: [R7.2, U1.GPIO3]
+- name: /MISO
+  pins: [R10.2, U1.SDO]
+- name: /MOSI
+  pins: [R9.2, U1.SDI]
+- name: /NIRQ
+  pins: [R11.2, U1.nIRQ]
+- name: /RXn
+  pins: [CR2.2, LR1.2, U1.RXn]
+- name: /RXp
+  pins: [CR1.1, LR1.1, U1.RXp]
+- name: /SDN
+  pins: [R1.2, R8.2, U1.SDN]
+- name: /SPI_CLK
+  pins: [R5.2, U1.SCLK]
+- name: /SPI_CS
+  pins: [R4.2, U1.nSEL]
+- name: GND
+  pins:
+  - C1.2
+  - C2.2
+  - C3.2
+  - CF2.2
+  - CF4.2
+  - CR1.2
+  - D1.1
+  - D1.2
+  - J2.Pin_1
+  - LF1.1
+  - LF2.1
+  - P1.Ext
+  - R1.1
+  - U1.GND
+  - U1.GND_PAD@21
+  - X1.GND@2
+- name: Net-(CF1-Pad2)
+  pins: [CF1.2, CF2.1, CF3.1, LF1.2]
+- name: Net-(CF3-Pad2)
+  pins: [CF3.2, CF4.1, CF5.1, LF2.2]
+- name: Net-(CF5-Pad2)
+  pins: [CF5.2, CR2.1, D1.3]
+- name: Net-(J1-Pin_1)
+  pins: [J1.Pin_1, R3.1]
+- name: Net-(J1-Pin_10)
+  pins: [J1.Pin_10, R8.1]
+- name: Net-(J1-Pin_6)
+  pins: [J1.Pin_6, R4.1]
+- name: Net-(J1-Pin_7)
+  pins: [J1.Pin_7, R5.1]
+- name: Net-(J1-Pin_8)
+  pins: [J1.Pin_8, R6.1]
+- name: Net-(J1-Pin_9)
+  pins: [J1.Pin_9, R7.1]
+- name: Net-(J2-Pin_10)
+  pins: [J2.Pin_10, R13.1]
+- name: Net-(J2-Pin_6)
+  pins: [J2.Pin_6, R9.1]
+- name: Net-(J2-Pin_7)
+  pins: [J2.Pin_7, R10.1]
+- name: Net-(J2-Pin_8)
+  pins: [J2.Pin_8, R11.1]
+- name: Net-(J2-Pin_9)
+  pins: [J2.Pin_9, R12.1]
+- name: Net-(P1-In)
+  pins: [CF1.1, P1.In]
+- name: Net-(U1-XIN)
+  pins: [U1.XIN, X1.1]
+- name: Net-(U1-XOUT)
+  pins: [U1.XOUT, X1.3]
+positions:
+- ref: C1
+  x: 183.5
+  y: 105.25
+  rot: -90.0
+- ref: C2
+  x: 185.75
+  y: 105.25
+  rot: -90.0
+- ref: C3
+  x: 188.5
+  y: 105.34
+  rot: -90.0
+- ref: CF1
+  x: 166.0
+  y: 98.25
+  rot: 90.0
+- ref: CF2
+  x: 166.0
+  y: 94.0
+  rot: 90.0
+- ref: CF3
+  x: 168.0
+  y: 98.25
+  rot: -90.0
+- ref: CF4
+  x: 166.0
+  y: 102.5
+  rot: -90.0
+- ref: CF5
+  x: 170.0
+  y: 98.25
+  rot: 90.0
+- ref: CR1
+  x: 177.5
+  y: 94.0
+  rot: 90.0
+- ref: CR2
+  x: 174.25
+  y: 99.25
+- ref: D1
+  x: 171.75
+  y: 94.05
+  rot: -90.0
+- ref: J1
+  x: 177.8
+  y: 76.2
+  rot: 180.0
+  side: back
+- ref: J2
+  x: 177.8
+  y: 121.92
+  rot: 180.0
+  side: back
+- ref: J3
+  x: 177.8
+  y: 78.74
+  rot: 180.0
+  side: back
+- ref: J4
+  x: 177.8
+  y: 119.38
+  rot: 180.0
+  side: back
+- ref: LF1
+  x: 168.0
+  y: 94.0
+  rot: -90.0
+- ref: LF2
+  x: 168.0
+  y: 102.5
+  rot: 90.0
+- ref: LR1
+  x: 177.5
+  y: 98.25
+  rot: -90.0
+- ref: P1
+  x: 157.0
+  y: 99.0
+- ref: R1
+  x: 181.0
+  y: 92.65
+  rot: -90.0
+- ref: R10
+  x: 173.99
+  y: 115.82
+  rot: 90.0
+- ref: R11
+  x: 171.47
+  y: 115.82
+  rot: 90.0
+- ref: R12
+  x: 168.91
+  y: 115.82
+  rot: 90.0
+- ref: R13
+  x: 166.37
+  y: 115.82
+  rot: 90.0
+- ref: R3
+  x: 189.23
+  y: 82.3
+  rot: -90.0
+- ref: R4
+  x: 176.53
+  y: 82.3
+  rot: -90.0
+- ref: R5
+  x: 173.99
+  y: 82.3
+  rot: -90.0
+- ref: R6
+  x: 171.45
+  y: 82.3
+  rot: -90.0
+- ref: R7
+  x: 168.91
+  y: 82.3
+  rot: -90.0
+- ref: R8
+  x: 166.37
+  y: 82.3
+  rot: -90.0
+- ref: R9
+  x: 176.53
+  y: 115.82
+  rot: 90.0
+- ref: U1
+  x: 184.0
+  y: 99.25
+- ref: X1
+  x: 185.0
+  y: 92.75
+copper_pours:
+- net: GND
+  layers: [B.Cu, F.Cu]
+- net: ''
+  layers: [F.Cu]
+  keepout: true

@@ -34,19 +34,7 @@ components:
   manufacturer: Yageo
   mpn: CC0402KRX5R6BB334
   description: CAP CER 0.33UF 10V X5R 0402
-- ref: C101
-  value: 22pF
-  footprint: '0402'
-  manufacturer: Samsung
-  mpn: CL05C220JB5NNNC
-  description: CAP CER 22PF 50V C0G/NP0 0402
 - ref: C102
-  value: 22pF
-  footprint: '0402'
-  manufacturer: Samsung
-  mpn: CL05C220JB5NNNC
-  description: CAP CER 22PF 50V C0G/NP0 0402
-- ref: C103
   value: 22pF
   footprint: '0402'
   manufacturer: Samsung
@@ -70,36 +58,12 @@ components:
   manufacturer: Samsung
   mpn: CL05A105KP5NNNC
   description: CAP CER 1UF 10V X5R 0402
-- ref: C107
-  value: 22pF
-  footprint: '0402'
-  manufacturer: Samsung
-  mpn: CL05C220JB5NNNC
-  description: CAP CER 22PF 50V C0G/NP0 0402
-- ref: C108
-  value: 22pF
-  footprint: '0402'
-  manufacturer: Samsung
-  mpn: CL05C220JB5NNNC
-  description: CAP CER 22PF 50V C0G/NP0 0402
-- ref: C109
-  value: 22pF
-  footprint: '0402'
-  manufacturer: Samsung
-  mpn: CL05C220JB5NNNC
-  description: CAP CER 22PF 50V C0G/NP0 0402
 - ref: C11
   value: 33pF
   footprint: '0402'
   manufacturer: Samsung
   mpn: CL05C330JB5NNNC
   description: CAP CER 33PF 50V C0G/NP0 0402
-- ref: C110
-  value: 22pF
-  footprint: '0402'
-  manufacturer: Samsung
-  mpn: CL05C220JB5NNNC
-  description: CAP CER 22PF 50V C0G/NP0 0402
 - ref: C111
   value: 3pF
   footprint: '0402'
@@ -405,12 +369,6 @@ components:
   mpn: CL05A104KA5NNNC
   description: CAP CER 0.1UF 25V X5R 0402
   decouples: U24
-- ref: C156
-  value: 47pF
-  footprint: '0402'
-  manufacturer: Samsung
-  mpn: CL05C470JB5NNNC
-  description: CAP CER 47PF 50V C0G/NP0 0402
 - ref: C157
   value: 18pF
   footprint: '0402'
@@ -423,12 +381,6 @@ components:
   manufacturer: Samsung
   mpn: CL05C180JB5NNNC
   description: CAP CER 18PF 50V 5% C0G/NP0 0402
-- ref: C159
-  value: 100pF
-  footprint: '0402'
-  manufacturer: Samsung
-  mpn: CL05C101JB5NNNC
-  description: CAP CER 100PF 50V 5% C0G/NP0 0402
 - ref: C16
   value: 10nF
   footprint: '0402'
@@ -465,12 +417,6 @@ components:
   manufacturer: Samsung
   mpn: CL05C180JB5NNNC
   description: CAP CER 18PF 50V 5% C0G/NP0 0402
-- ref: C165
-  value: 100pF
-  footprint: '0402'
-  manufacturer: Samsung
-  mpn: CL05C101JB5NNNC
-  description: CAP CER 100PF 50V 5% C0G/NP0 0402
 - ref: C166
   value: 100nF
   footprint: '0402'
@@ -483,12 +429,6 @@ components:
   manufacturer: Samsung
   mpn: CL05A104KA5NNNC
   description: CAP CER 0.1UF 25V X5R 0402
-- ref: C168
-  value: 100pF
-  footprint: '0402'
-  manufacturer: Samsung
-  mpn: CL05C101JB5NNNC
-  description: CAP CER 100PF 50V 5% C0G/NP0 0402
 - ref: C169
   value: 1.8pF
   footprint: '0402'
@@ -844,18 +784,6 @@ components:
   manufacturer: Samsung
   mpn: CL05C330JB5NNNC
   description: CAP CER 33PF 50V C0G/NP0 0402
-- ref: C68
-  value: 100pF
-  footprint: '0402'
-  manufacturer: Samsung
-  mpn: CL05C101JB5NNNC
-  description: CAP CER 100PF 50V 5% C0G/NP0 0402
-- ref: C69
-  value: 100pF
-  footprint: '0402'
-  manufacturer: Samsung
-  mpn: CL05C101JB5NNNC
-  description: CAP CER 100PF 50V 5% C0G/NP0 0402
 - ref: C7
   value: 33pF
   footprint: '0402'
@@ -1025,18 +953,6 @@ components:
   manufacturer: Samsung
   mpn: CL05C220JB5NNNC
   description: CAP CER 22PF 50V C0G/NP0 0402
-- ref: C95
-  value: 22pF
-  footprint: '0402'
-  manufacturer: Samsung
-  mpn: CL05C220JB5NNNC
-  description: CAP CER 22PF 50V C0G/NP0 0402
-- ref: C96
-  value: 22pF
-  footprint: '0402'
-  manufacturer: Samsung
-  mpn: CL05C220JB5NNNC
-  description: CAP CER 22PF 50V C0G/NP0 0402
 - ref: C97
   value: 330nF
   footprint: '0402'
@@ -1133,18 +1049,6 @@ components:
   mpn: 10103592-0001LF
   description: CONN RCPT REV MICRO USB TYPE B
   pin_count: 6
-- ref: J10
-  value: GND_CLIP
-  footprint: GSG-TEST-POINT-S1751-46R
-  manufacturer: Harwin
-  mpn: S1751-46R
-  description: PC TEST POINT TIN SMD
-- ref: J2
-  value: RF-SHIELD-FRAME
-  footprint: GSG-SHIELD-BMI-S-230
-  manufacturer: Laird
-  mpn: BMI-S-230-F-R
-  description: BOARD SHIELD 2INX1.5IN FRAME
 - ref: L10
   value: 4.7uH
   footprint: NRG-4026
@@ -1193,15 +1097,6 @@ components:
   manufacturer: Murata
   mpn: LQG15HS6N2S02D
   description: FIXED IND 6.2NH 600MA 220MOHM SMD
-- ref: NT1
-  value: 1V8
-  footprint: HEADER-1x2-SHORTED
-- ref: NT2
-  value: VCC
-  footprint: HEADER-1x2-SHORTED
-- ref: NT3
-  value: VAA
-  footprint: HEADER-1x2-SHORTED
 - ref: P16
   value: CLKIN
   footprint: GSG-SMA-73251-2120
@@ -1228,19 +1123,6 @@ components:
   mpn: PPPC132LFBN-RC
   description: CONN HEADER FMAL 26PS.1" DL GOLD
   pin_count: 26
-- ref: P25
-  value: 1x6 header
-  footprint: GSG-HEADER-1x6
-  pin_count: 6
-  nc_pins: {Pin_3: '3'}
-- ref: P26
-  value: LPC_JTAG
-  footprint: GSG-50MIL-HEADER-2x5-TH
-  manufacturer: Sullins
-  mpn: GRPB052VWVN-RC
-  description: CONN HEADER .050" 10PS DL PCB AU
-  pin_count: 10
-  nc_pins: {Pin_7: '7'}
 - ref: P28
   value: 2x11 header
   footprint: GSG-HEADER-2x11
@@ -1248,29 +1130,12 @@ components:
   mpn: PPPC112LFBN-RC
   description: CONN HEADER FMAL 22PS.1" DL GOLD
   pin_count: 22
-- ref: P29
-  value: CPLD_JTAG
-  footprint: GSG-HEADER-1x2
-- ref: P3
-  value: 1x2 header
-  footprint: GSG-HEADER-NOMARK-1x2
-- ref: P30
-  value: 2x10 header
-  footprint: GSG-HEADER-2x10
-  pin_count: 20
 - ref: P4
   value: ANTENNA
   footprint: GSG-SMA-73251-2120
   manufacturer: Molex
   mpn: 73251-2121
   description: CONN SMA JACK 50 OHM EDGE MNT W/JAM NUT & LOCK WASHER
-- ref: P5
-  value: 2x3 header
-  footprint: GSG-HEADER-2x3
-  pin_count: 6
-- ref: P80
-  value: 1x2 header
-  footprint: GSG-HEADER-NOMARK-1x2
 - ref: P9
   value: 2x8 header
   footprint: GSG-HEADER-2x8
@@ -1861,12 +1726,14 @@ components:
   footprint: GSG-SWITCH-FSMRA
   manufacturer: TE Connectivity
   mpn: FSMRA3JH
+  description: SWITCH TACTILE SPST-NO 0.05A 12V
   pin_count: 3
 - ref: SW2
   value: RESET
   footprint: GSG-SWITCH-FSMRA
   manufacturer: TE Connectivity
   mpn: FSMRA3JH
+  description: SWITCH TACTILE SPST-NO 0.05A 12V
   pin_count: 3
 - ref: T1
   value: MIX_IN_BALUN
@@ -2095,9 +1962,9 @@ nets:
 - name: '!TX_AMP_PWR'
   pins: [Q2.G, R24.1, U23.P6_9]
 - name: '!VAA_ENABLE'
-  pins: [P5.Pin_5, Q3.G, R11.2, U23.P5_0]
+  pins: [Q3.G, R11.2, U23.P5_0]
 - name: +1V8
-  pins: [C151.1, C152.1, NT1.1, U24.VCC@26, U24.VCC@57]
+  pins: [C151.1, C152.1, U24.VCC@26, U24.VCC@57]
 - name: /baseband/CLK0
   pins: [R31.2, U19.CLK0]
 - name: /baseband/CLK1
@@ -2115,9 +1982,9 @@ nets:
 - name: /baseband/CPOUT-
   pins: [C112.1, R26.1, U17.CPOUT-]
 - name: /baseband/IA+
-  pins: [C101.1, C110.1, R20.1, U18.IA+]
+  pins: [R20.1, U18.IA+]
 - name: /baseband/IA-
-  pins: [C101.2, C109.1, R21.1, U18.IA-]
+  pins: [R21.1, U18.IA-]
 - name: /baseband/ID+
   pins: [R13.1, U18.ID+]
 - name: /baseband/ID-
@@ -2127,9 +1994,9 @@ nets:
 - name: /baseband/OEB
   pins: [R105.2, U19.OEB]
 - name: /baseband/QA+
-  pins: [C103.2, C107.1, R23.1, U18.QA+]
+  pins: [R23.1, U18.QA+]
 - name: /baseband/QA-
-  pins: [C103.1, C108.1, R22.1, U18.QA-]
+  pins: [R22.1, U18.QA-]
 - name: /baseband/QD+
   pins: [R8.1, U18.QD+]
 - name: /baseband/QD-
@@ -2147,13 +2014,13 @@ nets:
 - name: /baseband/RXBBQ-
   pins: [P9.Pin_4, R23.2, U17.RXBBQ-]
 - name: /baseband/TXBBI+
-  pins: [C96.1, P9.Pin_12, R10.2, R15.1, U17.TXBBI+]
+  pins: [P9.Pin_12, R10.2, R15.1, U17.TXBBI+]
 - name: /baseband/TXBBI-
-  pins: [C96.2, P9.Pin_10, R13.2, R14.1, U17.TXBBI-]
+  pins: [P9.Pin_10, R13.2, R14.1, U17.TXBBI-]
 - name: /baseband/TXBBQ+
-  pins: [C95.2, P9.Pin_11, R16.1, R9.2, U17.TXBBQ+]
+  pins: [P9.Pin_11, R16.1, R9.2, U17.TXBBQ+]
 - name: /baseband/TXBBQ-
-  pins: [C95.1, P9.Pin_13, R17.1, R8.2, U17.TXBBQ-]
+  pins: [P9.Pin_13, R17.1, R8.2, U17.TXBBQ-]
 - name: /baseband/XA
   pins: [C170.2, U19.XA, X1.3]
 - name: /baseband/XB
@@ -2186,38 +2053,6 @@ nets:
   pins: [P28.Pin_16, U24.BANK1F4M13]
 - name: /mcu/usb/power/B1AUX14
   pins: [P28.Pin_15, U24.BANK1F4M14]
-- name: /mcu/usb/power/B2AUX1
-  pins: [P30.Pin_18, U24.BANK2F1M1]
-- name: /mcu/usb/power/B2AUX10
-  pins: [P30.Pin_9, U24.BANK2F1M10]
-- name: /mcu/usb/power/B2AUX11
-  pins: [P30.Pin_8, U24.BANK2F1M11]
-- name: /mcu/usb/power/B2AUX12
-  pins: [P30.Pin_7, U24.BANK2F1M12]
-- name: /mcu/usb/power/B2AUX13
-  pins: [P30.Pin_6, U24.BANK2F1M13]
-- name: /mcu/usb/power/B2AUX14
-  pins: [P30.Pin_5, U24.BANK2F1M14]
-- name: /mcu/usb/power/B2AUX15
-  pins: [P30.Pin_4, U24.BANK2F1M15]
-- name: /mcu/usb/power/B2AUX16
-  pins: [P30.Pin_3, U24.BANK2F1M16]
-- name: /mcu/usb/power/B2AUX2
-  pins: [P30.Pin_17, U24.BANK2F1M2]
-- name: /mcu/usb/power/B2AUX3
-  pins: [P30.Pin_16, U24.BANK2F1M3]
-- name: /mcu/usb/power/B2AUX4
-  pins: [P30.Pin_15, U24.BANK2F1M4]
-- name: /mcu/usb/power/B2AUX5
-  pins: [P30.Pin_14, U24.BANK2F1M5]
-- name: /mcu/usb/power/B2AUX6
-  pins: [P30.Pin_13, U24.BANK2F1M6]
-- name: /mcu/usb/power/B2AUX7
-  pins: [P30.Pin_12, U24.BANK2F1M7]
-- name: /mcu/usb/power/B2AUX8
-  pins: [P30.Pin_11, U24.BANK2F1M8]
-- name: /mcu/usb/power/B2AUX9
-  pins: [P30.Pin_10, U24.BANK2F1M9]
 - name: /mcu/usb/power/BANK2F3M1
   pins: [R77.2, U24.BANK2F3M1]
 - name: /mcu/usb/power/BANK2F3M10
@@ -2253,9 +2088,9 @@ nets:
 - name: /mcu/usb/power/CPLD_TDI
   pins: [P28.Pin_19, U23.P6_2, U24.TDI]
 - name: /mcu/usb/power/CPLD_TDO
-  pins: [P29.Pin_2, U23.P9_5, U24.TDO]
+  pins: [U23.P9_5, U24.TDO]
 - name: /mcu/usb/power/CPLD_TMS
-  pins: [P29.Pin_1, U23.P6_5, U24.TMS]
+  pins: [U23.P6_5, U24.TMS]
 - name: /mcu/usb/power/DBGEN
   pins: [R64.1, U23.DBGEN]
 - name: /mcu/usb/power/DM
@@ -2264,8 +2099,6 @@ nets:
   pins: [R57.1, U23.USB0_DP]
 - name: /mcu/usb/power/EN1V8
   pins: [R54.2, R76.2, U21.EN2, U23.P6_10]
-- name: /mcu/usb/power/GCK0
-  pins: [P30.Pin_19, U24.BANK1F2M7]
 - name: /mcu/usb/power/GPIO3_10
   pins: [P20.Pin_7, U23.P7_2]
 - name: /mcu/usb/power/GPIO3_11
@@ -2283,7 +2116,7 @@ nets:
 - name: /mcu/usb/power/GPIO3_9
   pins: [P20.Pin_6, U23.P7_1]
 - name: /mcu/usb/power/GP_CLKIN
-  pins: [C156.1, R34.1, U23.P4_7]
+  pins: [R34.1, U23.P4_7]
 - name: /mcu/usb/power/I2C1_SCL
   pins: [P22.Pin_5, U23.P2_4]
 - name: /mcu/usb/power/I2C1_SDA
@@ -2301,13 +2134,13 @@ nets:
 - name: /mcu/usb/power/I2S0_TX_SCK
   pins: [P22.Pin_16, U23.P3_0]
 - name: /mcu/usb/power/ISP
-  pins: [P25.Pin_2, R59.2, U23.P2_7]
+  pins: [R59.2, U23.P2_7]
 - name: /mcu/usb/power/LED1
-  pins: [P5.Pin_3, R72.2, U23.P4_1]
+  pins: [R72.2, U23.P4_1]
 - name: /mcu/usb/power/LED2
-  pins: [P5.Pin_4, R73.2, U23.P4_2]
+  pins: [R73.2, U23.P4_2]
 - name: /mcu/usb/power/LED3
-  pins: [P5.Pin_6, R74.2, U23.P6_12]
+  pins: [R74.2, U23.P6_12]
 - name: /mcu/usb/power/P1_1
   pins: [R67.1, U23.P1_1]
 - name: /mcu/usb/power/P1_2
@@ -2319,11 +2152,11 @@ nets:
 - name: /mcu/usb/power/P2_9
   pins: [P22.Pin_21, R93.1, U23.P2_9]
 - name: /mcu/usb/power/REG_OUT1
-  pins: [C145.2, C146.2, L11.1, NT2.2, R56.1, U21.FB1]
+  pins: [C145.2, C146.2, L11.1, R56.1, U21.FB1]
 - name: /mcu/usb/power/REG_OUT2
-  pins: [C125.1, C126.1, C127.1, L10.2, NT1.2, R47.1]
+  pins: [C125.1, C126.1, C127.1, L10.2, R47.1]
 - name: /mcu/usb/power/RESET
-  pins: [P22.Pin_3, P25.Pin_6, P26.Pin_10, R19.1, U23.RESET]
+  pins: [P22.Pin_3, R19.1, U23.RESET]
 - name: /mcu/usb/power/RREF
   pins: [R69.1, U23.USB0_RREF]
 - name: /mcu/usb/power/RTCX1
@@ -2393,19 +2226,13 @@ nets:
 - name: /mcu/usb/power/SPIFI_SIO3
   pins: [U20.HOLD, U23.P3_4]
 - name: /mcu/usb/power/TCK
-  pins: [P26.Pin_4, R66.2, U23.TCK/SWDCLK]
-- name: /mcu/usb/power/TDI
-  pins: [P26.Pin_8, U23.TDI]
+  pins: [R66.2, U23.TCK/SWDCLK]
 - name: /mcu/usb/power/TDO
-  pins: [P26.Pin_6, R63.1, U23.TDO/SWO]
-- name: /mcu/usb/power/TMS
-  pins: [P26.Pin_2, U23.TMS/SWDIO]
+  pins: [R63.1, U23.TDO/SWO]
 - name: /mcu/usb/power/U0_RXD
-  pins: [P22.Pin_19, P25.Pin_4, U23.P2_1]
+  pins: [P22.Pin_19, U23.P2_1]
 - name: /mcu/usb/power/U0_TXD
-  pins: [P22.Pin_20, P25.Pin_5, U23.P2_0]
-- name: /mcu/usb/power/USB_SHIELD
-  pins: [J1.SHIELD@0, P80.Pin_1, P80.Pin_2]
+  pins: [P22.Pin_20, U23.P2_0]
 - name: /mcu/usb/power/VBAT
   pins: [C136.1, P20.Pin_1, U23.VBAT]
 - name: /mcu/usb/power/VBUS
@@ -2433,7 +2260,7 @@ nets:
 - name: CLKIN
   pins: [D3.K, P16.RF, P22.Pin_2, R85.1, U19.CLKIN]
 - name: CLKOUT
-  pins: [C165.1, D9.K, P2.RF, P22.Pin_1, R33.1]
+  pins: [D9.K, P2.RF, P22.Pin_1, R33.1]
 - name: CS_AD
   pins: [U18.CS, U23.P5_7]
 - name: CS_XCVR
@@ -2483,9 +2310,9 @@ nets:
 - name: ESD2
   pins: [J1.D-, R58.2, U15.ESD2]
 - name: GCK1
-  pins: [C68.1, P28.Pin_14, R31.1, U18.CLK, U24.BANK1F2M8]
+  pins: [P28.Pin_14, R31.1, U18.CLK, U24.BANK1F2M8]
 - name: GCK2
-  pins: [C69.1, P28.Pin_13, R32.1, U24.BANK1F2M10]
+  pins: [P28.Pin_13, R32.1, U24.BANK1F2M10]
 - name: GND
   pins:
   - C1.2
@@ -2493,11 +2320,7 @@ nets:
   - C100.2
   - C105.2
   - C106.2
-  - C107.2
-  - C108.2
-  - C109.2
   - C11.1
-  - C110.2
   - C113.2
   - C116.2
   - C118.2
@@ -2538,20 +2361,16 @@ nets:
   - C152.2
   - C153.2
   - C154.2
-  - C156.2
   - C157.2
   - C158.2
-  - C159.2
   - C16.2
   - C160.2
   - C161.2
   - C162.1
   - C163.1
   - C164.2
-  - C165.2
   - C166.2
   - C167.2
-  - C168.2
   - C169.1
   - C170.1
   - C171.2
@@ -2589,8 +2408,6 @@ nets:
   - C63.2
   - C65.1
   - C66.1
-  - C68.2
-  - C69.2
   - C7.1
   - C70.2
   - C71.2
@@ -2629,8 +2446,6 @@ nets:
   - D8.K
   - D9.A
   - FB3.2
-  - J10.Pin_1
-  - J2.SHIELD@0
   - P16.GND@2
   - P2.GND@2
   - P20.Pin_13
@@ -2639,18 +2454,9 @@ nets:
   - P22.Pin_10
   - P22.Pin_18
   - P22.Pin_4
-  - P25.Pin_1
-  - P26.Pin_3
-  - P26.Pin_5
-  - P26.Pin_9
   - P28.Pin_12
   - P28.Pin_2
-  - P3.Pin_1
-  - P3.Pin_2
-  - P30.Pin_2
-  - P30.Pin_20
   - P4.GND@2
-  - P5.Pin_1
   - P9.Pin_1
   - P9.Pin_14
   - P9.Pin_15
@@ -2788,7 +2594,7 @@ nets:
 - name: Net-(C104-Pad2)
   pins: [C104.2, T4.PR2]
 - name: Net-(C105-Pad1)
-  pins: [C105.1, FB2.2, NT3.2]
+  pins: [C105.1, FB2.2]
 - name: Net-(C111-Pad2)
   pins: [C111.2, T4.PR1]
 - name: Net-(C114-Pad1)
@@ -2918,10 +2724,10 @@ nets:
   - U7.VCTL
 - name: RXENABLE
   pins: [U17.RXENABLE, U23.P4_5]
-- name: RXRF
-  pins: [C99.1, L7.1, U17.RXRF+]
-- name: RXRF_2
+- name: RXRFN
   pins: [C102.1, L7.2, U17.RXRF-]
+- name: RXRFP
+  pins: [C99.1, L7.1, U17.RXRF+]
 - name: RX_AMP
   pins: [C60.2, C66.2, U12.V1, U14.V3, U23.P2_11]
 - name: RX_IF
@@ -2941,9 +2747,9 @@ nets:
 - name: SDA
   pins: [P22.Pin_24, R27.2, U19.SDA, U23.I2C0_SDA]
 - name: SGPIO_CLK
-  pins: [C159.1, R94.1, U23.P9_6]
+  pins: [R94.1, U23.P9_6]
 - name: SSP1_CIPO
-  pins: [C168.1, U17.DOUT, U23.P1_3]
+  pins: [U17.DOUT, U23.P1_3]
 - name: SSP1_COPI
   pins: [U17.DIN, U18.DIN, U23.P1_4]
 - name: SSP1_SCK
@@ -2954,10 +2760,10 @@ nets:
   pins: [L10.1, U21.SW2]
 - name: TXENABLE
   pins: [U17.TXENABLE, U23.P4_4]
-- name: TXRF
-  pins: [C104.1, U17.TXRF+]
-- name: TXRF_2
+- name: TXRFN
   pins: [C111.1, U17.TXRF-]
+- name: TXRFP
+  pins: [C104.1, U17.TXRF+]
 - name: TX_AMP
   pins: [C55.1, C63.1, U12.V3, U14.V1, U23.P5_6]
 - name: TX_IF
@@ -3012,7 +2818,6 @@ nets:
   - C94.1
   - L2.2
   - L3.2
-  - NT3.1
   - Q1.S
   - Q2.S
   - Q4.S
@@ -3078,13 +2883,9 @@ nets:
   - C167.1
   - C2.1
   - C88.1
-  - NT2.1
   - P20.Pin_3
   - P22.Pin_11
-  - P26.Pin_1
   - P28.Pin_1
-  - P30.Pin_1
-  - P5.Pin_2
   - Q3.S
   - R104.1
   - R105.1
@@ -3148,16 +2949,10 @@ positions:
   x: 98.45
   y: 118.56
   rot: -90.0
-- ref: C101
-  x: 100.65
-  y: 123.7
 - ref: C102
   x: 108.01
   y: 148.5
   rot: -90.0
-- ref: C103
-  x: 103.77
-  y: 123.7
 - ref: C104
   x: 110.05
   y: 148.5
@@ -3170,25 +2965,9 @@ positions:
   x: 111.95
   y: 136.31
   rot: 90.0
-- ref: C107
-  x: 104.47
-  y: 122.16
-  rot: 90.0
-- ref: C108
-  x: 103.2
-  y: 122.16
-  rot: 90.0
-- ref: C109
-  x: 101.35
-  y: 122.16
-  rot: 90.0
 - ref: C11
   x: 84.71
   y: 143.46
-  rot: 90.0
-- ref: C110
-  x: 100.08
-  y: 122.16
   rot: 90.0
 - ref: C111
   x: 111.06
@@ -3371,10 +3150,6 @@ positions:
   x: 118.5
   y: 126.69
   rot: 180.0
-- ref: C156
-  x: 122.76
-  y: 159.0
-  rot: 180.0
 - ref: C157
   x: 164.32
   y: 134.24
@@ -3383,10 +3158,6 @@ positions:
   x: 164.86
   y: 130.46
   rot: -45.0
-- ref: C159
-  x: 130.99
-  y: 150.97
-  rot: 180.0
 - ref: C16
   x: 106.5
   y: 164.16
@@ -3409,10 +3180,6 @@ positions:
 - ref: C164
   x: 162.0
   y: 151.9
-- ref: C165
-  x: 134.7
-  y: 166.8
-  rot: 180.0
 - ref: C166
   x: 119.72
   y: 166.14
@@ -3421,10 +3188,6 @@ positions:
   x: 81.79
   y: 120.11
   rot: -90.0
-- ref: C168
-  x: 139.76
-  y: 127.5
-  rot: 180.0
 - ref: C169
   x: 127.38
   y: 169.9
@@ -3642,13 +3405,6 @@ positions:
   x: 121.08
   y: 164.3
   rot: -90.0
-- ref: C68
-  x: 127.46
-  y: 155.72
-  rot: 90.0
-- ref: C69
-  x: 129.09
-  y: 154.27
 - ref: C7
   x: 107.08
   y: 168.58
@@ -3758,12 +3514,6 @@ positions:
   x: 103.06
   y: 143.55
   rot: 180.0
-- ref: C95
-  x: 92.46
-  y: 123.46
-- ref: C96
-  x: 95.58
-  y: 123.46
 - ref: C97
   x: 96.42
   y: 118.56
@@ -3832,13 +3582,6 @@ positions:
   x: 180.0
   y: 124.0
   rot: 180.0
-- ref: J10
-  x: 114.0
-  y: 129.5
-  rot: -90.0
-- ref: J2
-  x: 93.0
-  y: 152.0
 - ref: L10
   x: 165.21
   y: 115.76
@@ -3869,16 +3612,6 @@ positions:
 - ref: L7
   x: 107.51
   y: 146.98
-- ref: NT1
-  x: 146.36
-  y: 112.77
-- ref: NT2
-  x: 159.06
-  y: 112.77
-- ref: NT3
-  x: 84.13
-  y: 126.74
-  rot: 90.0
 - ref: P16
   x: 178.97
   y: 163.0
@@ -3895,39 +3628,13 @@ positions:
   x: 152.71
   y: 164.84
   rot: 180.0
-- ref: P25
-  x: 143.82
-  y: 158.49
-- ref: P26
-  x: 152.3
-  y: 117.01
-  rot: -90.0
 - ref: P28
   x: 123.5
   y: 143.25
   rot: 90.0
-- ref: P29
-  x: 131.12
-  y: 133.09
-- ref: P3
-  x: 145.09
-  y: 119.12
-  rot: -90.0
-- ref: P30
-  x: 148.9
-  y: 106.42
-  rot: 180.0
 - ref: P4
   x: 61.03
   y: 161.0
-- ref: P5
-  x: 89.21
-  y: 106.42
-  rot: 180.0
-- ref: P80
-  x: 178.11
-  y: 131.82
-  rot: -90.0
 - ref: P9
   x: 98.1
   y: 129.28

@@ -15,13 +15,13 @@ design_rules:
   min_via: 0.4mm
 components:
 - ref: C1
-  value: CP1
+  value: polarized capacitor
   footprint: CP_Radial_D8.0mm_P5.00mm
 - ref: C2
-  value: C
+  value: capacitor
   footprint: Axial
 - ref: C3
-  value: C
+  value: capacitor
   footprint: Axial
 - ref: J1
   value: 1x2 2.50mm header

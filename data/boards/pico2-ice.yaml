@@ -1,0 +1,1480 @@
+name: pico2-ice
+slug: pico2-ice
+source: tinyvision-ai-inc/pico2-ice
+format: kicad9
+description: 'Pico-style RP2350B microcontroller (RP2350B) with iCE40UP5K FPGA (iCE40UP5K): separate SPI flash for each'
+tags: [fpga, power-supply]
+key_ics: [RP2350B, iCE40UP5K]
+outline:
+  width_mm: 27.94
+  height_mm: 63.5
+design_rules:
+  layers: 4
+  min_trace: 0.152mm
+  min_clearance: 0.127mm
+  min_drill: 0.254mm
+  min_via: 0.508mm
+components:
+- ref: C1
+  value: 10pF
+  footprint: '0402'
+  mpn: GRM1555C1E100JA01D
+  manufacturer: Murata Electronics
+  description: CAP CER 10PF 25V COG 0402
+- ref: C10
+  value: 100nF
+  footprint: '0402'
+  mpn: GRM155R71C104KA88J
+  manufacturer: Murata Electronics
+  description: CAP CER 0.1UF 16V X7R 0402
+  decouples: U3
+- ref: C11
+  value: 4.7uF
+  footprint: '0402'
+  mpn: GRM155R60J475ME87D
+  manufacturer: Murata Electronics
+  description: CAP CER 4.7UF 6.3V X5R 0402
+  decouples: U3
+- ref: C12
+  value: 100nF
+  footprint: '0402'
+  mpn: GRM155R71C104KA88J
+  manufacturer: Murata Electronics
+  description: CAP CER 0.1UF 16V X7R 0402
+  decouples: U3
+- ref: C13
+  value: 4.7uF
+  footprint: '0402'
+  mpn: GRM155R60J475ME87D
+  manufacturer: Murata Electronics
+  description: CAP CER 4.7UF 6.3V X5R 0402
+- ref: C14
+  value: 100nF
+  footprint: '0402'
+  mpn: GRM155R71C104KA88J
+  manufacturer: Murata Electronics
+  description: CAP CER 0.1UF 16V X7R 0402
+- ref: C15
+  value: 100nF
+  footprint: '0402'
+  mpn: GRM155R71C104KA88J
+  manufacturer: Murata Electronics
+  description: CAP CER 0.1UF 16V X7R 0402
+  decouples: U3
+- ref: C16
+  value: 100nF
+  footprint: '0402'
+  mpn: GRM155R71C104KA88J
+  manufacturer: Murata Electronics
+  description: CAP CER 0.1UF 16V X7R 0402
+  decouples: U3
+- ref: C17
+  value: 100nF
+  footprint: '0402'
+  mpn: GRM155R71C104KA88J
+  manufacturer: Murata Electronics
+  description: CAP CER 0.1UF 16V X7R 0402
+  decouples: U3
+- ref: C18
+  value: 100nF
+  footprint: '0402'
+  mpn: GRM155R71C104KA88J
+  manufacturer: Murata Electronics
+  description: CAP CER 0.1UF 16V X7R 0402
+  decouples: U2
+- ref: C19
+  value: 100nF
+  footprint: '0402'
+  mpn: GRM155R71C104KA88J
+  manufacturer: Murata Electronics
+  description: CAP CER 0.1UF 16V X7R 0402
+  decouples: U3
+- ref: C2
+  value: 10pF
+  footprint: '0402'
+  mpn: GRM1555C1E100JA01D
+  manufacturer: Murata Electronics
+  description: CAP CER 10PF 25V COG 0402
+- ref: C20
+  value: 4.7uF
+  footprint: '0402'
+  mpn: GRM155R60J475ME87D
+  manufacturer: Murata Electronics
+  description: CAP CER 4.7UF 6.3V X5R 0402
+  decouples: U3
+- ref: C21
+  value: 100nF
+  footprint: '0402'
+  mpn: GRM155R71C104KA88J
+  manufacturer: Murata Electronics
+  description: CAP CER 0.1UF 16V X7R 0402
+- ref: C22
+  value: 4.7uF
+  footprint: '0402'
+  mpn: GRM155R60J475ME87D
+  manufacturer: Murata Electronics
+  description: CAP CER 4.7UF 6.3V X5R 0402
+- ref: C23
+  value: 4.7uF
+  footprint: '0402'
+  mpn: GRM155R60J475ME87D
+  manufacturer: Murata Electronics
+  description: CAP CER 4.7UF 6.3V X5R 0402
+- ref: C24
+  value: 100nF
+  footprint: '0402'
+  mpn: GRM155R71C104KA88J
+  manufacturer: Murata Electronics
+  description: CAP CER 0.1UF 16V X7R 0402
+- ref: C25
+  value: 4.7uF
+  footprint: '0402'
+  mpn: GRM155R60J475ME87D
+  manufacturer: Murata Electronics
+  description: CAP CER 4.7UF 6.3V X5R 0402
+- ref: C26
+  value: 100nF
+  footprint: '0402'
+  mpn: GRM155R71C104KA88J
+  manufacturer: Murata Electronics
+  description: CAP CER 0.1UF 16V X7R 0402
+- ref: C27
+  value: 100nF
+  footprint: '0402'
+  mpn: GRM155R71C104KA88J
+  manufacturer: Murata Electronics
+  description: CAP CER 0.1UF 16V X7R 0402
+- ref: C28
+  value: 100nF
+  footprint: '0402'
+  mpn: GRM155R71C104KA88J
+  manufacturer: Murata Electronics
+  description: CAP CER 0.1UF 16V X7R 0402
+- ref: C29
+  value: 100nF
+  footprint: '0402'
+  mpn: GRM155R71C104KA88J
+  manufacturer: Murata Electronics
+  description: CAP CER 0.1UF 16V X7R 0402
+- ref: C3
+  value: 4.7uF
+  footprint: '0402'
+  mpn: GRM155R60J475ME87D
+  manufacturer: Murata Electronics
+  description: CAP CER 4.7UF 6.3V X5R 0402
+  decouples: U9
+- ref: C30
+  value: 4.7uF
+  footprint: '0402'
+  mpn: GRM155R60J475ME87D
+  manufacturer: Murata Electronics
+  description: CAP CER 4.7UF 6.3V X5R 0402
+- ref: C31
+  value: 4.7uF
+  footprint: '0402'
+  mpn: GRM155R60J475ME87D
+  manufacturer: Murata Electronics
+  description: CAP CER 4.7UF 6.3V X5R 0402
+- ref: C32
+  value: 4.7uF
+  footprint: '0402'
+  mpn: GRM155R60J475ME87D
+  manufacturer: Murata Electronics
+  description: CAP CER 4.7UF 6.3V X5R 0402
+- ref: C33
+  value: 100nF
+  footprint: '0402'
+  mpn: GRM155R71C104KA88J
+  manufacturer: Murata Electronics
+  description: CAP CER 0.1UF 16V X7R 0402
+- ref: C34
+  value: 4.7uF
+  footprint: '0402'
+  mpn: GRM155R60J475ME87D
+  manufacturer: Murata Electronics
+  description: CAP CER 4.7UF 6.3V X5R 0402
+- ref: C35
+  value: 4.7uF
+  footprint: '0402'
+  mpn: GRM155R60J475ME87D
+  manufacturer: Murata Electronics
+  description: CAP CER 4.7UF 6.3V X5R 0402
+- ref: C36
+  value: 100nF
+  footprint: '0402'
+  mpn: GRM155R71C104KA88J
+  manufacturer: Murata Electronics
+  description: CAP CER 0.1UF 16V X7R 0402
+- ref: C37
+  value: 4.7uF
+  footprint: '0402'
+  mpn: GRM155R60J475ME87D
+  manufacturer: Murata Electronics
+  description: CAP CER 4.7UF 6.3V X5R 0402
+  decouples: U1
+- ref: C38
+  value: 4.7uF
+  footprint: '0402'
+  mpn: GRM155R60J475ME87D
+  manufacturer: Murata Electronics
+  description: CAP CER 4.7UF 6.3V X5R 0402
+  decouples: U3
+- ref: C39
+  value: 4.7uF
+  footprint: '0402'
+  mpn: GRM155R60J475ME87D
+  manufacturer: Murata Electronics
+  description: CAP CER 4.7UF 6.3V X5R 0402
+  decouples: U9
+- ref: C4
+  value: 100nF
+  footprint: '0402'
+  mpn: GRM155R71C104KA88J
+  manufacturer: Murata Electronics
+  description: CAP CER 0.1UF 16V X7R 0402
+  decouples: U3
+- ref: C40
+  value: 100nF
+  footprint: '0402'
+  mpn: GRM155R71C104KA88J
+  manufacturer: Murata Electronics
+  description: CAP CER 0.1UF 16V X7R 0402
+- ref: C41
+  value: 4.7uF
+  footprint: '0402'
+  mpn: GRM155R60J475ME87D
+  manufacturer: Murata Electronics
+  description: CAP CER 4.7UF 6.3V X5R 0402
+  decouples: U9
+- ref: C42
+  value: 100nF
+  footprint: '0402'
+  mpn: GRM155R71C104KA88J
+  manufacturer: Murata Electronics
+  description: CAP CER 0.1UF 16V X7R 0402
+  decouples: U2
+- ref: C5
+  value: 100nF
+  footprint: '0402'
+  mpn: GRM155R71C104KA88J
+  manufacturer: Murata Electronics
+  description: CAP CER 0.1UF 16V X7R 0402
+  decouples: U3
+- ref: C6
+  value: 4.7uF
+  footprint: '0402'
+  mpn: GRM155R60J475ME87D
+  manufacturer: Murata Electronics
+  description: CAP CER 4.7UF 6.3V X5R 0402
+  decouples: U3
+- ref: C7
+  value: 4.7uF
+  footprint: '0402'
+  mpn: GRM155R60J475ME87D
+  manufacturer: Murata Electronics
+  description: CAP CER 4.7UF 6.3V X5R 0402
+- ref: C8
+  value: 100nF
+  footprint: '0402'
+  mpn: GRM155R71C104KA88J
+  manufacturer: Murata Electronics
+  description: CAP CER 0.1UF 16V X7R 0402
+  decouples: U2
+- ref: C9
+  value: 100nF
+  footprint: '0402'
+  mpn: GRM155R71C104KA88J
+  manufacturer: Murata Electronics
+  description: CAP CER 0.1UF 16V X7R 0402
+- ref: D1
+  value: 1N4148WT-7
+  footprint: SOD-523
+  mpn: 1N4148WT-7
+  manufacturer: Micro Commercial Co
+- ref: D2
+  value: MHPA1010RGBDT
+  footprint: LED_Cree-PLCC4_1x1
+  mpn: MHPA1010RGBDT
+  manufacturer: MEIHUA
+  description: "Common anode RGB 120\xB0 SMD,1x1x0.6mm LED"
+  pin_count: 4
+- ref: D3
+  value: LTST-C191KGKT
+  footprint: '0603'
+  mpn: LTST-C191KGKT
+  manufacturer: Lite-On
+- ref: D4
+  value: MHPA1010RGBDT
+  footprint: LED_Cree-PLCC4_1x1
+  mpn: MHPA1010RGBDT
+  manufacturer: MEIHUA
+  description: "Common anode RGB 120\xB0 SMD,1x1x0.6mm LED"
+  pin_count: 4
+- ref: D5
+  value: 1N5819WS
+  footprint: SOD-323
+  mpn: 1N5819WS
+  manufacturer: Guangdong Hottech
+  description: 40V 600mV@1A 1A SOD-323 Schottky Barrier Diodes (SBD) ROHS
+- ref: D6
+  value: 1N5819WS
+  footprint: SOD-323
+  mpn: 1N5819WS
+  manufacturer: Guangdong Hottech
+  description: 40V 600mV@1A 1A SOD-323 Schottky Barrier Diodes (SBD) ROHS
+- ref: D7
+  value: 1N5819WS
+  footprint: SOD-323
+  mpn: 1N5819WS
+  manufacturer: Guangdong Hottech
+  description: 40V 600mV@1A 1A SOD-323 Schottky Barrier Diodes (SBD) ROHS
+- ref: J1
+  value: USB-C
+  footprint: USB-C
+  mpn: USB4105-GF-A
+  manufacturer: GCT
+  description: CONN RCP USB2.0 TYP C 24P SMD RA
+  pin_count: 17
+  nc_pins: {SBU1: A8, SBU2: B8}
+- ref: J5
+  value: JST SH 3-pin
+  footprint: JST_SH_BM03B-SRSS-TB_1x03
+  mpn: BM03B-SRSS-TB
+  manufacturer: JST Sales America Inc.
+  description: CONN HEADER SMD 3POS 1MM
+  pin_count: 4
+- ref: J6
+  value: 22-pin FFC
+  footprint: AMPHENOL_SFV22R-2STE1HLF
+  mpn: SFV22R-2STE1HLF
+  manufacturer: AMPHENOL
+  pin_count: 23
+- ref: JP1
+  value: solder jumper (NC)
+  footprint: SJ-2
+  description: 3-pole Solder Jumper, pins 1+2 closed/bridged
+  pin_count: 3
+- ref: JP2
+  value: solder jumper (NC)
+  footprint: SJ-2
+  description: 3-pole Solder Jumper, pins 1+2 closed/bridged
+  pin_count: 3
+- ref: L1
+  value: 3.3uH
+  footprint: L_pol_2016
+  mpn: MLP2016H3R3MT0S1
+  manufacturer: TDK Corporation
+  description: FIXED IND 3.3UH 1.2A 150MOHM SMD
+- ref: PTC1
+  value: MF-FSMF035X-2
+  footprint: '0603'
+  mpn: MF-FSMF035X-2
+  manufacturer: Bourns Inc.
+  description: PTC RESET FUSE 6V 350MA 0603
+- ref: R1
+  value: 1kohm
+  footprint: '0402'
+  mpn: RC0402FR-071KL
+  manufacturer: YAGEO
+  description: RES 1K OHM 1% 1/16W 0402
+- ref: R10
+  value: 5.1kohm
+  footprint: '0402'
+  mpn: RC0402FR-075K1L
+  manufacturer: YAGEO
+  description: RES 5.1K OHM 1% 1/16W 0402
+  pulldown: JP2.A
+- ref: R11
+  value: 100ohm
+  footprint: '0402'
+  mpn: RC0402FR-07100RL
+  manufacturer: YAGEO
+  description: RES 100 OHM 1% 1/16W 0402
+- ref: R12
+  value: 1kohm
+  footprint: '0402'
+  mpn: RC0402FR-071KL
+  manufacturer: YAGEO
+  description: RES 1K OHM 1% 1/16W 0402
+- ref: R13
+  value: 10kohm
+  footprint: '0402'
+  description: RES 10K OHM 1% 1/16W 0402
+  pullup: /SDA_GPIO2
+- ref: R14
+  value: 2.2kohm
+  footprint: '0402'
+  mpn: RC0402FR-072K2L
+  manufacturer: YAGEO
+  description: RES 2.2K OHM 1% 1/16W 0402
+- ref: R15
+  value: 10kohm
+  footprint: '0402'
+  description: RES 10K OHM 1% 1/16W 0402
+  pullup: /nSRAM_SS
+- ref: R16
+  value: 10kohm
+  footprint: '0402'
+  mpn: RC0402FR-0710KL
+  manufacturer: YAGEO
+  description: RES 10K OHM 1% 1/16W 0402
+  pullup: /nRESET
+- ref: R17
+  value: 1kohm
+  footprint: '0402'
+  mpn: RC0402FR-071KL
+  manufacturer: YAGEO
+  description: RES 1K OHM 1% 1/16W 0402
+- ref: R18
+  value: 1kohm
+  footprint: '0402'
+  mpn: RC0402FR-071KL
+  manufacturer: YAGEO
+  description: RES 1K OHM 1% 1/16W 0402
+- ref: R19
+  value: 1kohm
+  footprint: '0402'
+  mpn: RC0402FR-071KL
+  manufacturer: YAGEO
+  description: RES 1K OHM 1% 1/16W 0402
+- ref: R2
+  value: 1kohm
+  footprint: '0402'
+  mpn: RC0402FR-071KL
+  manufacturer: YAGEO
+  description: RES 1K OHM 1% 1/16W 0402
+- ref: R20
+  value: 56kohm
+  footprint: '0402'
+  mpn: RC0402FR-0756KL
+  manufacturer: YAGEO
+  description: RES 56K OHM 1% 1/16W 0402
+  pullup: JP1.B
+- ref: R21
+  value: 10kohm
+  footprint: '0402'
+  mpn: RC0402FR-0710KL
+  manufacturer: YAGEO
+  description: RES 10K OHM 1% 1/16W 0402
+- ref: R22
+  value: 56kohm
+  footprint: '0402'
+  mpn: RC0402FR-0756KL
+  manufacturer: YAGEO
+  description: RES 56K OHM 1% 1/16W 0402
+  pullup: JP2.B
+- ref: R23
+  value: 10kohm
+  footprint: '0402'
+  description: RES 10K OHM 1% 1/16W 0402
+  pullup: /SCL_GPIO3
+- ref: R24
+  value: 5.1kohm
+  footprint: '0402'
+  mpn: RC0402FR-075K1L
+  manufacturer: YAGEO
+  description: RES 5.1K OHM 1% 1/16W 0402
+  pulldown: JP1.A
+- ref: R25
+  value: 100ohm
+  footprint: '0402'
+  mpn: RC0402FR-07100RL
+  manufacturer: YAGEO
+  description: RES 100 OHM 1% 1/16W 0402
+- ref: R26
+  value: 27ohm
+  footprint: '0402'
+  mpn: RC0402FR-0727RL
+  manufacturer: YAGEO
+  description: RES 27 OHM 1% 1/16W 0402
+- ref: R28
+  value: 10kohm
+  footprint: '0402'
+  description: RES 10K OHM 1% 1/16W 0402
+  pulldown: U3.GPIO47_ADC7
+- ref: R29
+  value: 2.2kohm
+  footprint: '0402'
+  description: RES 2.2K OHM 1% 1/16W 0402
+- ref: R30
+  value: SHORT
+  footprint: SJ-2
+- ref: R31
+  value: SHORT
+  footprint: SJ-2
+- ref: R32
+  value: 10kohm
+  footprint: '0402'
+  description: RES 10K OHM 1% 1/16W 0402
+  pullup: /nUSB_BOOT
+- ref: R33
+  value: 5.1kohm
+  footprint: '0402'
+  mpn: RC0402FR-075K1L
+  manufacturer: YAGEO
+  description: RES 5.1K OHM 1% 1/16W 0402
+- ref: R34
+  value: 27ohm
+  footprint: '0402'
+  mpn: RC0402FR-0727RL
+  manufacturer: YAGEO
+  description: RES 27 OHM 1% 1/16W 0402
+- ref: R4
+  value: 27ohm
+  footprint: '0402'
+  mpn: RC0402FR-0727RL
+  manufacturer: YAGEO
+  description: RES 27 OHM 1% 1/16W 0402
+- ref: R5
+  value: 27ohm
+  footprint: '0402'
+  mpn: RC0402FR-0727RL
+  manufacturer: YAGEO
+  description: RES 27 OHM 1% 1/16W 0402
+- ref: R6
+  value: 27ohm
+  footprint: '0402'
+  mpn: RC0402FR-0727RL
+  manufacturer: YAGEO
+  description: RES 27 OHM 1% 1/16W 0402
+- ref: R7
+  value: 10kohm
+  footprint: '0402'
+  description: RES 10K OHM 1% 1/16W 0402
+  pulldown: /nICE_RST
+- ref: R8
+  value: 10kohm
+  footprint: '0402'
+  mpn: RC0402FR-0710KL
+  manufacturer: YAGEO
+  description: RES 10K OHM 1% 1/16W 0402
+- ref: R9
+  value: 27ohm
+  footprint: '0402'
+  mpn: RC0402FR-0727RL
+  manufacturer: YAGEO
+  description: RES 27 OHM 1% 1/16W 0402
+- ref: RN1
+  value: 10kohm
+  footprint: R_Array_Concave_4x0402
+  mpn: YC124-FR-0710KL
+  manufacturer: YAGEO
+  description: RESARRAY 10K OHM 1% 1/16W 0804
+  pin_count: 8
+- ref: SJ1
+  value: SHORT
+  footprint: SJ-2
+- ref: SJ2
+  value: SHORT
+  footprint: SJ-2
+- ref: SJ3
+  value: SHORT
+  footprint: SJ-2
+- ref: SJ4
+  value: SHORT
+  footprint: SJ-2
+- ref: SJ5
+  value: SHORT
+  footprint: SJ-2
+- ref: SJ6
+  value: SHORT
+  footprint: SJ-2
+- ref: SW1
+  value: CS1213AGF260
+  footprint: PTS820J25KSMTRLFS
+  mpn: CS1213AGF260
+  manufacturer: CIT Relay and Switch
+  description: SWITCH TACTILE SPST-NO 0.05A 50V
+  pin_count: 4
+- ref: SW2
+  value: CS1213AGF260
+  footprint: PTS820J25KSMTRLFS
+  mpn: CS1213AGF260
+  manufacturer: CIT Relay and Switch
+  description: SWITCH TACTILE SPST-NO 0.05A 50V
+  pin_count: 4
+- ref: U1
+  value: NCP115AMX120TCG
+  footprint: OnSemi_XDFN4-1EP_1.0x1.0
+  mpn: NCP115AMX120TCG
+  manufacturer: onsemi
+  description: IC REG LINEAR 1.2V 300MA 4XDFN
+  pin_count: 5
+- ref: U2
+  value: W25Q32JVSSIQ
+  footprint: SOIC-8
+  mpn: W25Q32JVSSIQ
+  manufacturer: Winbond Elec
+  description: IC FLASH 32MBIT SPI/QUAD 8SOIC
+  pin_count: 8
+- ref: U3
+  value: RP2350B
+  footprint: RP2350B_QFN-80_EP_10.573x10.573
+  mpn: RP2350B
+  manufacturer: Raspberry Pi
+  description: QFN-80-EP(10x10) Microcontrollers (MCU/MPU/SOC) ROHS
+  pin_count: 81
+- ref: U4
+  value: TL431DBZ
+  footprint: SOT-23
+  manufacturer: Texas Instruments
+  mpn: TL431BQDBZR
+  description: Shunt Regulator, SOT-23
+  pin_count: 3
+- ref: U5
+  value: APS6404L
+  footprint: SOIC-8
+  mpn: APS6404L-3SQN-SN
+  manufacturer: AP Memory
+  description: DRAM IoT RAM 64Mb SOP8
+  pin_count: 8
+- ref: U6
+  value: ICE40UP5K
+  footprint: QFN-48-1EP_7x7
+  mpn: ICE40UP5K-SG48I
+  manufacturer: Lattice
+  description: IC FPGA 39 I/O 48QFN
+  pin_count: 49
+- ref: U8
+  value: W25Q32JVSSIQ
+  footprint: SOIC-8
+  mpn: W25Q32JVSSIQ
+  manufacturer: Winbond Elec
+  description: IC FLASH 32MBIT SPI/QUAD 8SOIC
+  pin_count: 8
+- ref: U9
+  value: NCP115AMX330TCG
+  footprint: OnSemi_XDFN4-1EP_1.0x1.0
+  mpn: NCP115AMX330TCG
+  manufacturer: onsemi
+  description: IC REG LINEAR 3.3V 300MA 4XDFN
+  pin_count: 5
+- ref: Y1
+  value: ABM8-272-T3
+  footprint: SMD3225
+  mpn: ABM8-272-T3
+  manufacturer: Abracon
+  pin_count: 4
+nets:
+- name: +1V1
+  pins:
+  - C38.1
+  - C4.1
+  - C5.1
+  - C6.1
+  - L1.1
+  - U3.DVDD@10
+  - U3.DVDD@32
+  - U3.DVDD@51
+  - U3.VREG_FB
+- name: +1V2
+  pins: [C37.1, R11.2, SJ4.2, U1.OUT]
+- name: +3V3
+  pins:
+  - C10.1
+  - C11.1
+  - C12.1
+  - C15.1
+  - C16.1
+  - C17.1
+  - C18.1
+  - C19.1
+  - C41.1
+  - C42.1
+  - C8.1
+  - D7.K
+  - J6.Pin_22
+  - R13.1
+  - R15.1
+  - R16.2
+  - R23.1
+  - R25.2
+  - R26.2
+  - R32.1
+  - SJ1.2
+  - SJ6.2
+  - U2.VCC
+  - U3.IOVDD@15
+  - U3.IOVDD@24
+  - U3.IOVDD@29
+  - U3.IOVDD@41
+  - U3.IOVDD@5
+  - U3.IOVDD@50
+  - U3.IOVDD@60
+  - U3.IOVDD@76
+  - U3.QSPI_IOVDD
+  - U3.USB_OTP_VDD
+  - U5.VCC
+  - U9.OUT
+- name: +3V3_FPGA
+  pins:
+  - C21.1
+  - C22.1
+  - C24.1
+  - C25.1
+  - C26.1
+  - C28.1
+  - C7.1
+  - D1.A
+  - R14.2
+  - R21.1
+  - R8.2
+  - SJ2.2
+  - SJ5.1
+  - SJ6.1
+  - U1.EN
+  - U1.IN
+  - U6.SPI_VCCIO1
+  - U6.VCCIO_0
+  - U8.VCC
+- name: /+1.2V_CORE
+  pins: [C27.1, C40.1, SJ4.1, U6.VCC@30, U6.VCC@5]
+- name: /ADC2|PB
+  pins: [R33.2, U3.GPIO42_ADC2]
+- name: /ADC5|VREF
+  pins: [R30.2, U3.GPIO45_ADC5]
+- name: /ADC6
+  pins: [R31.2, U3.GPIO46_ADC6]
+- name: /Clock_N
+  pins: [J6.Pin_8, U3.GPIO16]
+- name: /Clock_P
+  pins: [J6.Pin_9, U3.GPIO17]
+- name: /GPIO10
+  pins: [J6.Pin_14, U3.GPIO10]
+- name: /GPIO11
+  pins: [J6.Pin_15, U3.GPIO11]
+- name: /ICE_10|PB
+  pins: [C14.1, R21.2, SW2.2, U6.IOB_18a]
+- name: /ICE_11
+  pins: [U3.GPIO29, U6.IOB_20a]
+- name: /ICE_12|IO2
+  pins: [RN1.R3.2, U6.IOB_22a, U8.IO2]
+- name: /ICE_13|IO3
+  pins: [RN1.R4.2, U6.IOB_24a, U8.IO3]
+- name: /ICE_18
+  pins: [U3.GPIO27, U6.IOB_31b]
+- name: /ICE_19
+  pins: [J6.Pin_18, U3.GPIO23, U6.IOB_29b]
+- name: /ICE_20_G3
+  pins: [R34.1, U6.IOB_25b_G3]
+- name: /ICE_21
+  pins: [U3.GPIO26, U6.IOB_23b]
+- name: /ICE_23
+  pins: [U3.GPIO25, U6.IOT_37a]
+- name: /ICE_25
+  pins: [U3.GPIO30, U6.IOT_36b]
+- name: /ICE_26
+  pins: [U3.GPIO24, U6.IOT_39a]
+- name: /ICE_27
+  pins: [J6.Pin_17, U3.GPIO20, U6.IOT_38b]
+- name: /ICE_35_G0
+  pins: [R6.1, U6.IOT_46b_G0]
+- name: /ICE_9
+  pins: [U3.GPIO28, U6.IOB_16a]
+- name: /ICE_DONE|ADC0
+  pins: [D3.A, R14.1, SJ3.1, U3.GPIO40_ADC0]
+- name: /ICE_LED_B
+  pins: [D4.BK, U6.RGB1]
+- name: /ICE_LED_G
+  pins: [D4.GK, U6.RGB0]
+- name: /ICE_LED_R
+  pins: [D4.RK, U6.RGB2]
+- name: /ICE_SCK
+  pins: [R9.1, RN1.R2.2, U6.IOB_34a_SPI_SCK, U8.CLK]
+- name: /ICE_SI
+  pins: [RN1.R1.2, U3.GPIO4, U6.IOB_33b_SPI_SI, U8.DO(IO1)]
+- name: /ICE_SO
+  pins: [U3.GPIO7, U6.IOB_32a_SPI_SO, U8.DI(IO0)]
+- name: /ICE_SSN
+  pins: [R8.1, U3.GPIO5, U6.IOB_35b_SPI_SS, U8.nCS]
+- name: /LED_B
+  pins: [R19.1, U3.GPIO9]
+- name: /LED_G
+  pins: [R18.1, U3.GPIO0]
+- name: /LED_R
+  pins: [R17.1, U3.GPIO1]
+- name: /Lane0_N
+  pins: [J6.Pin_2, U3.GPIO12]
+- name: /Lane0_P
+  pins: [J6.Pin_3, U3.GPIO13]
+- name: /Lane1_N
+  pins: [J6.Pin_5, U3.GPIO14]
+- name: /Lane1_P
+  pins: [J6.Pin_6, U3.GPIO15]
+- name: /Lane2_N
+  pins: [J6.Pin_11, U3.GPIO18]
+- name: /Lane2_P
+  pins: [J6.Pin_12, U3.GPIO19]
+- name: /QSPI_SCLK
+  pins: [U2.CLK, U3.QSPI_SCLK, U5.CLK]
+- name: /QSPI_SD0
+  pins: [U2.DI(IO0), U3.QSPI_SD0, U5.DI(IO0)]
+- name: /QSPI_SD1
+  pins: [U2.DO(IO1), U3.QSPI_SD1, U5.DO(IO1)]
+- name: /QSPI_SD2
+  pins: [U2.IO2, U3.QSPI_SD2, U5.IO2]
+- name: /QSPI_SD3
+  pins: [U2.IO3, U3.QSPI_SD3, U5.IO3]
+- name: /SCL_GPIO3
+  pins: [J6.Pin_20, R23.2, U3.GPIO3]
+- name: /SDA_GPIO2
+  pins: [J6.Pin_21, R13.2, U3.GPIO2]
+- name: /SWCLK
+  pins: [J5.Pin_1, U3.SWCLK]
+- name: /SWD
+  pins: [J5.Pin_3, U3.SWD]
+- name: /USB_D+
+  pins: [J1.D+@A6, J1.D+@B6, R4.1]
+- name: /USB_D-
+  pins: [J1.D-@A7, J1.D-@B7, R5.1]
+- name: /USB_N
+  pins: [R5.2, U3.USB_DM]
+- name: /USB_P
+  pins: [R4.2, U3.USB_DP]
+- name: /VCC_PLL
+  pins: [C33.1, C34.1, R11.1, U6.VCCPLL]
+- name: /VIO_BANK_2
+  pins: [C29.1, C30.1, SJ5.2, U6.VCCIO_2]
+- name: /VREG_AVDD
+  pins: [C23.1, R26.1, U3.VREG_AVDD]
+- name: /VREG_LX
+  pins: [L1.2, U3.VREG_LX]
+- name: /XIN
+  pins: [C2.1, U3.XIN, Y1.1]
+- name: /XOUT
+  pins: [R1.1, U3.XOUT]
+- name: /nICE_RST
+  pins: [R7.1, U3.GPIO31, U6.nCRESET]
+- name: /nQSPI_SS
+  pins: [R2.1, U2.nCS, U3.QSPI_SS]
+- name: /nRESET
+  pins: [R16.1, U3.RUN]
+- name: /nSRAM_SS
+  pins: [R15.2, U3.GPIO8, U5.nCS]
+- name: /nUSB_BOOT
+  pins: [D6.K, R32.2, R33.1, SW1.2]
+- name: GND
+  pins:
+  - C1.2
+  - C10.2
+  - C11.2
+  - C12.2
+  - C13.2
+  - C14.2
+  - C15.2
+  - C16.2
+  - C17.2
+  - C18.2
+  - C19.2
+  - C2.2
+  - C20.2
+  - C21.2
+  - C22.2
+  - C23.2
+  - C24.2
+  - C25.2
+  - C26.2
+  - C27.2
+  - C28.2
+  - C29.2
+  - C3.2
+  - C30.2
+  - C31.2
+  - C32.2
+  - C33.2
+  - C34.2
+  - C35.2
+  - C36.2
+  - C37.2
+  - C38.2
+  - C39.2
+  - C4.2
+  - C40.2
+  - C41.2
+  - C42.2
+  - C5.2
+  - C6.2
+  - C7.2
+  - C8.2
+  - C9.2
+  - D3.K
+  - J1.GND@A1
+  - J1.GND@A12
+  - J1.GND@B1
+  - J1.GND@B12
+  - J1.SHIELD@S1
+  - J5.MountPin@MP
+  - J5.Pin_2
+  - J6.MountPin@MP
+  - J6.Pin_1
+  - J6.Pin_10
+  - J6.Pin_13
+  - J6.Pin_16
+  - J6.Pin_19
+  - J6.Pin_4
+  - J6.Pin_7
+  - R10.2
+  - R24.2
+  - R28.2
+  - R7.2
+  - RN1.R1.1
+  - RN1.R2.1
+  - RN1.R3.1
+  - RN1.R4.1
+  - SW1.1
+  - SW1.SH1@SH1
+  - SW1.SH2@SH2
+  - SW2.1
+  - SW2.SH1@SH1
+  - SW2.SH2@SH2
+  - U1.GND@2
+  - U1.GND@5
+  - U2.GND
+  - U3.GND@81
+  - U3.VREG_PGND
+  - U4.A
+  - U5.GND
+  - U6.GND
+  - U8.GND
+  - U9.GND@2
+  - U9.GND@5
+  - Y1.2
+  - Y1.4
+- name: Net-(C1-Pad1)
+  pins: [C1.1, R1.2, Y1.3]
+- name: Net-(D1-K)
+  pins: [C31.1, D1.K, U6.VPP_2V5]
+- name: Net-(D2-A)
+  pins: [C32.1, D2.A, SJ1.1]
+- name: Net-(D2-BK)
+  pins: [D2.BK, R19.2]
+- name: Net-(D2-GK)
+  pins: [D2.GK, R18.2]
+- name: Net-(D2-RK)
+  pins: [D2.RK, R17.2]
+- name: Net-(D4-A)
+  pins: [C13.1, D4.A, SJ2.1]
+- name: Net-(D5-K)
+  pins: [D5.K, PTC1.2]
+- name: Net-(D6-A)
+  pins: [D6.A, R2.2]
+- name: Net-(D7-A)
+  pins: [D7.A, R28.1, R29.2, U3.GPIO47_ADC7]
+- name: Net-(J1-CC1)
+  pins: [J1.CC1, JP2.C]
+- name: Net-(J1-CC2)
+  pins: [J1.CC2, JP1.C]
+- name: Net-(JP1-A)
+  pins: [JP1.A, R24.1]
+- name: Net-(JP1-B)
+  pins: [JP1.B, R20.2]
+- name: Net-(JP2-A)
+  pins: [JP2.A, R10.1]
+- name: Net-(JP2-B)
+  pins: [JP2.B, R22.2]
+- name: Net-(R12-Pad1)
+  pins: [R12.1, R31.1]
+- name: Net-(U3-ADC_AVDD)
+  pins: [C35.1, C9.1, R25.1, U3.ADC_AVDD]
+- name: Net-(U3-GPIO21)
+  pins: [R6.2, U3.GPIO21]
+- name: Net-(U3-GPIO22)
+  pins: [R34.2, U3.GPIO22]
+- name: Net-(U3-GPIO6)
+  pins: [R9.2, U3.GPIO6]
+- name: Net-(U4-K)
+  pins: [C36.1, R12.2, R30.1, U4.K, U4.REF]
+- name: Net-(U6B-CDONE)
+  pins: [SJ3.2, U6.CDONE]
+- name: VBUS
+  pins:
+  - D5.A
+  - J1.VBUS@A4
+  - J1.VBUS@A9
+  - J1.VBUS@B4
+  - J1.VBUS@B9
+  - R20.1
+  - R22.1
+- name: Vin
+  pins:
+  - C20.1
+  - C3.1
+  - C39.1
+  - PTC1.1
+  - U3.VREG_VIN
+  - U9.EN
+  - U9.IN
+positions:
+- ref: C1
+  x: 65.06
+  y: 100.21
+- ref: C10
+  x: 71.94
+  y: 113.72
+  rot: -90.0
+- ref: C11
+  x: 79.64
+  y: 104.48
+- ref: C12
+  x: 67.8
+  y: 113.17
+  rot: 180.0
+- ref: C13
+  x: 75.32
+  y: 74.89
+  rot: 180.0
+- ref: C14
+  x: 65.77
+  y: 78.65
+  rot: 180.0
+- ref: C15
+  x: 74.58
+  y: 101.35
+  rot: -90.0
+  side: back
+- ref: C16
+  x: 70.52
+  y: 101.35
+  rot: 90.0
+  side: back
+- ref: C17
+  x: 67.52
+  y: 106.69
+  rot: -90.0
+  side: back
+- ref: C18
+  x: 77.3
+  y: 113.27
+- ref: C19
+  x: 79.64
+  y: 106.71
+- ref: C2
+  x: 66.96
+  y: 100.21
+- ref: C20
+  x: 77.3
+  y: 109.66
+  rot: -90.0
+  side: back
+- ref: C21
+  x: 77.84
+  y: 88.91
+  rot: -90.0
+  side: back
+- ref: C22
+  x: 78.78
+  y: 88.91
+  rot: -90.0
+  side: back
+- ref: C23
+  x: 79.44
+  y: 111.34
+- ref: C24
+  x: 73.94
+  y: 81.35
+  rot: 180.0
+  side: back
+- ref: C25
+  x: 73.94
+  y: 80.39
+  rot: 180.0
+  side: back
+- ref: C26
+  x: 73.92
+  y: 76.41
+  side: back
+- ref: C27
+  x: 67.09
+  y: 87.26
+  rot: 90.0
+  side: back
+- ref: C28
+  x: 78.11
+  y: 81.33
+  rot: -90.0
+  side: back
+- ref: C29
+  x: 68.03
+  y: 90.03
+  rot: -90.0
+  side: back
+- ref: C3
+  x: 66.33
+  y: 125.23
+  rot: -90.0
+  side: back
+- ref: C30
+  x: 67.07
+  y: 90.03
+  rot: -90.0
+  side: back
+- ref: C31
+  x: 76.21
+  y: 81.91
+  side: back
+- ref: C32
+  x: 71.92
+  y: 74.79
+  rot: 180.0
+- ref: C33
+  x: 78.14
+  y: 85.2
+  rot: 90.0
+  side: back
+- ref: C34
+  x: 79.08
+  y: 85.2
+  rot: 90.0
+  side: back
+- ref: C35
+  x: 75.47
+  y: 114.21
+  rot: 180.0
+- ref: C36
+  x: 66.96
+  y: 116.7
+  side: back
+- ref: C37
+  x: 64.75
+  y: 84.23
+  rot: 180.0
+  side: back
+- ref: C38
+  x: 79.64
+  y: 107.65
+  rot: 180.0
+- ref: C39
+  x: 64.81
+  y: 124.72
+  rot: 180.0
+  side: back
+- ref: C4
+  x: 72.88
+  y: 113.72
+  rot: -90.0
+- ref: C40
+  x: 75.64
+  y: 86.39
+  rot: 180.0
+- ref: C41
+  x: 64.81
+  y: 121.04
+  side: back
+- ref: C42
+  x: 78.39
+  y: 124.21
+- ref: C5
+  x: 65.26
+  y: 107.27
+  rot: 180.0
+- ref: C6
+  x: 73.06
+  y: 103.39
+  side: back
+- ref: C7
+  x: 64.75
+  y: 80.68
+  side: back
+- ref: C8
+  x: 72.3
+  y: 116.59
+  rot: 180.0
+  side: back
+- ref: C9
+  x: 75.47
+  y: 113.27
+  rot: 180.0
+- ref: D1
+  x: 76.44
+  y: 80.82
+  side: back
+- ref: D2
+  x: 71.92
+  y: 73.15
+  rot: -90.0
+- ref: D3
+  x: 78.57
+  y: 73.19
+  rot: 180.0
+- ref: D4
+  x: 75.35
+  y: 73.15
+  rot: -90.0
+- ref: D5
+  x: 69.38
+  y: 123.96
+  rot: -90.0
+  side: back
+- ref: D6
+  x: 79.79
+  y: 118.42
+  rot: 90.0
+- ref: D7
+  x: 76.21
+  y: 115.99
+  rot: 180.0
+  side: back
+- ref: J1
+  x: 72.39
+  y: 130.94
+- ref: J5
+  x: 67.75
+  y: 116.59
+- ref: J6
+  x: 72.41
+  y: 91.69
+  rot: 180.0
+- ref: JP1
+  x: 74.17
+  y: 131.06
+  rot: -90.0
+  side: back
+- ref: JP2
+  x: 70.61
+  y: 131.06
+  rot: -90.0
+  side: back
+- ref: L1
+  x: 79.66
+  y: 109.38
+  rot: -90.0
+- ref: PTC1
+  x: 67.6
+  y: 123.83
+  rot: 90.0
+  side: back
+- ref: R1
+  x: 65.06
+  y: 101.23
+  rot: 180.0
+- ref: R10
+  x: 65.92
+  y: 130.79
+  rot: -90.0
+  side: back
+- ref: R11
+  x: 79.08
+  y: 87.05
+  rot: -90.0
+  side: back
+- ref: R12
+  x: 69.28
+  y: 113.93
+  rot: -90.0
+  side: back
+- ref: R13
+  x: 78.46
+  y: 96.59
+  rot: 90.0
+- ref: R14
+  x: 78.65
+  y: 74.68
+- ref: R15
+  x: 77.38
+  y: 115.83
+- ref: R16
+  x: 67.47
+  y: 109.0
+  rot: -90.0
+  side: back
+- ref: R17
+  x: 71.92
+  y: 75.73
+  rot: 180.0
+- ref: R18
+  x: 71.92
+  y: 76.69
+  rot: 180.0
+- ref: R19
+  x: 71.92
+  y: 77.66
+  rot: 180.0
+- ref: R2
+  x: 80.2
+  y: 116.42
+  side: back
+- ref: R20
+  x: 79.89
+  y: 130.79
+  rot: -90.0
+  side: back
+- ref: R21
+  x: 65.77
+  y: 79.61
+- ref: R22
+  x: 64.81
+  y: 130.79
+  rot: -90.0
+  side: back
+- ref: R23
+  x: 77.36
+  y: 97.99
+  rot: -90.0
+- ref: R24
+  x: 78.83
+  y: 130.79
+  rot: -90.0
+  side: back
+- ref: R25
+  x: 75.47
+  y: 115.17
+  rot: 180.0
+- ref: R26
+  x: 79.46
+  y: 112.33
+- ref: R28
+  x: 75.47
+  y: 113.29
+  rot: 180.0
+  side: back
+- ref: R29
+  x: 75.47
+  y: 114.21
+  side: back
+- ref: R30
+  x: 70.01
+  y: 116.7
+  rot: -90.0
+  side: back
+- ref: R31
+  x: 71.94
+  y: 113.72
+  side: back
+- ref: R32
+  x: 68.16
+  y: 119.49
+  rot: -90.0
+  side: back
+- ref: R33
+  x: 69.12
+  y: 119.49
+  rot: 90.0
+  side: back
+- ref: R34
+  x: 67.42
+  y: 104.1
+  rot: 90.0
+  side: back
+- ref: R4
+  x: 74.56
+  y: 109.69
+  rot: 90.0
+  side: back
+- ref: R5
+  x: 75.52
+  y: 109.69
+  rot: 90.0
+  side: back
+- ref: R6
+  x: 67.42
+  y: 102.22
+  rot: -90.0
+  side: back
+- ref: R7
+  x: 67.47
+  y: 111.01
+  rot: -90.0
+  side: back
+- ref: R8
+  x: 63.1
+  y: 76.92
+  rot: -90.0
+  side: back
+- ref: R9
+  x: 75.88
+  y: 100.06
+  rot: 180.0
+- ref: RN1
+  x: 68.26
+  y: 79.08
+  rot: 90.0
+- ref: SJ1
+  x: 76.98
+  y: 75.4
+  side: back
+- ref: SJ2
+  x: 77.01
+  y: 73.16
+  side: back
+- ref: SJ3
+  x: 79.41
+  y: 99.7
+  rot: 90.0
+  side: back
+- ref: SJ4
+  x: 65.31
+  y: 86.88
+  rot: 90.0
+  side: back
+- ref: SJ5
+  x: 64.93
+  y: 90.15
+  rot: -90.0
+  side: back
+- ref: SJ6
+  x: 79.41
+  y: 96.39
+  rot: -90.0
+  side: back
+- ref: SW1
+  x: 67.63
+  y: 122.18
+  rot: 180.0
+- ref: SW2
+  x: 66.89
+  y: 74.58
+  rot: -90.0
+- ref: U1
+  x: 64.68
+  y: 82.43
+  rot: 180.0
+  side: back
+- ref: U2
+  x: 75.98
+  y: 120.02
+  rot: 180.0
+  side: back
+- ref: U3
+  x: 72.39
+  y: 106.68
+  rot: -90.0
+- ref: U4
+  x: 66.99
+  y: 114.28
+  rot: 90.0
+  side: back
+- ref: U5
+  x: 75.98
+  y: 120.02
+  rot: -90.0
+- ref: U6
+  x: 72.68
+  y: 86.75
+  side: back
+- ref: U8
+  x: 68.31
+  y: 74.51
+  side: back
+- ref: U9
+  x: 64.88
+  y: 122.97
+  side: back
+- ref: Y1
+  x: 65.82
+  y: 97.54
+  rot: 90.0
+copper_pours:
+- net: +1V1
+  layers: [In1.Cu]
+- net: +1V2
+  layers: [B.Cu]
+- net: +3V3
+  layers: [B.Cu, F.Cu, In2.Cu]
+- net: +3V3_FPGA
+  layers: [B.Cu, In2.Cu]
+- net: GND
+  layers: [B.Cu, F.Cu, In1.Cu]
+- net: V_{BUS}
+  layers: [B.Cu, In2.Cu]
+- net: V_{in}
+  layers: [B.Cu, In2.Cu]

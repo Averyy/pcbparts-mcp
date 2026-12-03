@@ -1,0 +1,193 @@
+name: SparkFun Buck Regulator AP63203
+slug: sparkfun-buck-regulator-ap63203
+source: sparkfun/Buck_Regulator_AP63203
+format: eagle
+description: 3.3V 2A synchronous buck breakout (AP63203), 3.8-32V input from a barrel jack
+tags: [power-supply]
+key_ics: [AP63203]
+outline:
+  width_mm: 25.4
+  height_mm: 25.4
+design_rules:
+  layers: 2
+  min_trace: 7mil
+  min_clearance: 7mil
+  min_drill: 0.3mm
+  min_via: 7mil
+components:
+- ref: C1
+  value: 10uF
+  footprint: '1210'
+  voltage: 50V
+  tolerance: 20%
+  prod_id: CAP-09824
+  decouples: U1
+- ref: C2
+  value: 100nF
+  footprint: '0603'
+  voltage: 25V
+  tolerance: 5%
+  prod_id: CAP-08604
+- ref: C3
+  value: 22uF
+  footprint: '0603'
+  voltage: 6.3V
+  tolerance: 20%
+  prod_id: CAP-14464
+  decouples: U1
+- ref: C4
+  value: 22uF
+  footprint: '0603'
+  voltage: 6.3V
+  tolerance: 20%
+  prod_id: CAP-14464
+  decouples: U1
+- ref: D1
+  value: red LED
+  footprint: '0603'
+  prod_id: DIO-00819
+  description: Red SMD LED
+- ref: J1
+  value: 1x4 3.50mm screw terminal
+  footprint: SCREWTERMINAL-3.5MM-4
+  prod_id: CONN-14485
+  pin_count: 4
+- ref: J2
+  value: 1x5 header
+  footprint: 1X05
+  pin_count: 5
+- ref: J3
+  value: POWER_JACK
+  footprint: POWER_JACK_PTH_SLOT
+  prod_id: CONN-08197
+  description: Power Jack Connector
+  pin_count: 3
+  nc_pins: {GNDBREAK: GNDBREAK}
+- ref: L1
+  value: 4.7uH
+  footprint: INDUCTOR_4X4MM
+  prod_id: NDUC-15245
+- ref: PWR
+  value: solder jumper (NC)
+  footprint: SJ-2
+  description: Normally closed trace jumper
+- ref: R1
+  value: 100kohm
+  footprint: '0603'
+  tolerance: 1%
+  prod_id: RES-07828
+  pullup: EN
+- ref: R2
+  value: 100kohm
+  footprint: '0603'
+  tolerance: 1%
+  prod_id: RES-07828
+  pulldown: EN
+- ref: R3
+  value: 1kohm
+  footprint: '0603'
+  tolerance: 1%
+  prod_id: RES-07856
+- ref: U1
+  value: AP63203
+  footprint: SOT-23-6
+  prod_id: VREG-15244
+  manufacturer: Diodes Incorporated
+  pin_count: 6
+nets:
+- name: 3.3V
+  pins:
+  - C3.1
+  - C4.1
+  - J1.4
+  - J2.5
+  - L1.2
+  - PWR.2
+  - U1.FB
+- name: BST
+  pins: [C2.1, U1.BST]
+- name: EN
+  pins: [J2.1, R1.1, R2.2, U1.EN]
+- name: GND
+  pins:
+  - C1.2
+  - C3.2
+  - C4.2
+  - D1.C
+  - J1.2
+  - J1.3
+  - J2.3
+  - J2.4
+  - J3.GND
+  - R2.1
+  - U1.GND
+- name: N$1
+  pins: [D1.A, R3.1]
+- name: N$2
+  pins: [PWR.1, R3.2]
+- name: SW
+  pins: [C2.2, L1.1, U1.SW]
+- name: VIN
+  pins: [C1.1, J1.1, J2.2, J3.PWR, R1.2, U1.VIN]
+positions:
+- ref: C1
+  x: 8.64
+  y: 13.08
+- ref: C2
+  x: 9.27
+  y: 18.54
+- ref: C3
+  x: 13.72
+  y: 12.32
+  rot: 180.0
+- ref: C4
+  x: 13.72
+  y: 13.84
+  rot: 180.0
+- ref: D1
+  x: 14.35
+  y: 10.54
+  rot: 180.0
+- ref: J1
+  x: 21.84
+  y: 7.49
+  rot: 90.0
+- ref: J2
+  x: 1.27
+  y: 7.62
+  rot: 90.0
+- ref: J3
+  x: 12.7
+  y: 1.4
+  rot: 270.0
+- ref: L1
+  x: 13.72
+  y: 16.89
+  rot: 90.0
+- ref: PWR
+  x: 15.49
+  y: 14.22
+  rot: 90.0
+- ref: R1
+  x: 7.62
+  y: 10.54
+  rot: 180.0
+- ref: R2
+  x: 10.92
+  y: 10.54
+  rot: 180.0
+- ref: R3
+  x: 17.02
+  y: 11.43
+  rot: 90.0
+- ref: U1
+  x: 8.13
+  y: 16.13
+  rot: 270.0
+copper_pours:
+- net: 3.3V
+  layers: [F.Cu]
+- net: GND
+  layers: [B.Cu, F.Cu]
+- net: VIN
+  layers: [F.Cu]

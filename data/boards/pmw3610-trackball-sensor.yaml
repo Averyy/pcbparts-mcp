@@ -1,0 +1,200 @@
+name: PMW3610 Trackball Sensor
+slug: pmw3610-trackball-sensor
+source: siderakb/pmw3610-pcb
+format: kicad9
+description: Low-power optical trackball sensor breakout (PMW3610) with 1.8 V LDO and FPC connector
+tags: [power-supply, sensors]
+key_ics: [PMW3610]
+outline:
+  width_mm: 23.5
+  height_mm: 31.5
+design_rules:
+  layers: 2
+  min_trace: 0.15mm
+  min_clearance: 0.15mm
+  min_drill: 0.3mm
+  min_via: 0.5mm
+components:
+- ref: C1
+  value: 3.3uF
+  footprint: 0805
+  lcsc: C7393948
+  voltage: 16V
+  decouples: U1
+- ref: C2
+  value: 100nF
+  footprint: '0603'
+  lcsc: C14663
+  decouples: U1
+- ref: C3
+  value: 100nF
+  footprint: '0603'
+  lcsc: C14663
+  decouples: U1
+- ref: C4
+  value: 100nF
+  footprint: '0603'
+  lcsc: C14663
+- ref: C5
+  value: 10nF
+  footprint: '0603'
+  lcsc: C57112
+- ref: C6
+  value: 10uF
+  footprint: 0805
+  lcsc: C15850
+- ref: C7
+  value: 10nF
+  footprint: '0603'
+  lcsc: C57112
+- ref: C8
+  value: 1uF
+  footprint: '0603'
+  lcsc: C15849
+  decouples: U2
+- ref: C9
+  value: 1uF
+  footprint: '0603'
+  lcsc: C15849
+  decouples: U2
+- ref: J1
+  value: 1x7 2.54mm header
+  footprint: 1X7_P2.54mm
+  pin_count: 7
+- ref: J2
+  value: Conn_FPC
+  footprint: FPC_8P_0.5mm_AFC01-S08FCA-00
+  lcsc: C262657
+  pin_count: 9
+  nc_pins: {Pin_4: '4', MountPin@MP: MP}
+- ref: JP1
+  value: solder jumper (NO)
+  footprint: SJ-2
+  pin_count: 3
+- ref: JP2
+  value: FPC_RST
+  footprint: SJ-2
+  description: Solder Jumper, 2-pole, open
+- ref: R1
+  value: 10kohm
+  footprint: '0603'
+  lcsc: C25804
+  pullup: nRESET
+- ref: U1
+  value: PMW3610
+  footprint: PMW3610DM-SUDU 16Pin
+  lcsc: C42442560
+  pin_count: 16
+  nc_pins: {NC: '4'}
+- ref: U2
+  value: TLV74318PDBVR
+  footprint: SOT-23-5
+  lcsc: C485152
+  pin_count: 5
+nets:
+- name: +1V8
+  pins: [C1.1, C2.1, C9.1, JP1.B, U1.VDD, U2.OUT]
+- name: GND
+  pins:
+  - C1.2
+  - C2.2
+  - C3.2
+  - C5.2
+  - C6.2
+  - C7.2
+  - C8.2
+  - C9.2
+  - J1.Pin_2
+  - J2.Pin_1
+  - U1.GND
+  - U2.GND
+- name: MOTION
+  pins: [J1.Pin_6, J2.Pin_7, U1.MOTION]
+- name: Net-(J2-Pin_8)
+  pins: [J2.Pin_8, JP2.B]
+- name: Net-(U1-+VCSEL)
+  pins: [C5.1, U1.+VCSEL, U1.PASS_T]
+- name: Net-(U1--VCSEL)
+  pins: [U1.-VCSEL, U1.XYLASER]
+- name: Net-(U1-CN)
+  pins: [C4.2, U1.CN]
+- name: Net-(U1-CP)
+  pins: [C4.1, U1.CP]
+- name: Net-(U1-VCP)
+  pins: [C6.1, C7.1, U1.VCP]
+- name: SCLK
+  pins: [J1.Pin_4, J2.Pin_6, U1.SCLK]
+- name: SDIO
+  pins: [J1.Pin_3, J2.Pin_5, U1.SDIO]
+- name: VDDIO
+  pins: [C3.1, JP1.C, R1.1, U1.VDDIO]
+- name: VIN
+  pins: [C8.1, J1.Pin_1, J2.Pin_2, JP1.A, U2.EN, U2.IN]
+- name: nCS
+  pins: [J1.Pin_5, J2.Pin_3, U1.NCS]
+- name: nRESET
+  pins: [J1.Pin_7, JP2.A, R1.2, U1.NRESET]
+positions:
+- ref: C1
+  x: 159.46
+  y: 100.25
+  rot: 90.0
+- ref: C2
+  x: 157.5
+  y: 100.25
+  rot: 90.0
+- ref: C3
+  x: 142.5
+  y: 104.5
+  rot: 90.0
+- ref: C4
+  x: 157.5
+  y: 104.0
+  rot: 90.0
+- ref: C5
+  x: 142.5
+  y: 96.0
+  rot: 90.0
+- ref: C6
+  x: 159.46
+  y: 107.81
+  rot: 90.0
+- ref: C7
+  x: 157.5
+  y: 108.0
+  rot: 90.0
+- ref: C8
+  x: 145.75
+  y: 113.85
+  rot: -90.0
+- ref: C9
+  x: 153.5
+  y: 113.1
+- ref: J1
+  x: 139.9
+  y: 92.76
+- ref: J2
+  x: 150.0
+  y: 87.35
+- ref: JP1
+  x: 150.75
+  y: 113.85
+  side: back
+- ref: JP2
+  x: 153.05
+  y: 86.25
+  side: back
+- ref: R1
+  x: 142.5
+  y: 107.75
+  rot: -90.0
+- ref: U1
+  x: 150.0
+  y: 102.99
+  rot: 90.0
+- ref: U2
+  x: 149.25
+  y: 113.85
+copper_pours:
+- net: GND
+  layers: [B.Cu, F.Cu]

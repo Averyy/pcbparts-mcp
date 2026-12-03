@@ -16,8 +16,9 @@ design_rules:
   min_via: 0.8mm
 components:
 - ref: C1
-  value: 10u,50V
+  value: 10uF
   footprint: '1206'
+  voltage: 50V
 - ref: C10
   value: 2.2uF
   footprint: '0603'
@@ -116,20 +117,23 @@ components:
   value: 2.2nF
   footprint: '0603'
 - ref: C37
-  value: 15u,100V
+  value: 15uF
   footprint: c_2220
+  voltage: 100V
 - ref: C38
   value: 15pF
   footprint: '0603'
 - ref: C39
-  value: 10u,50V
+  value: 10uF
   footprint: '1206'
+  voltage: 50V
 - ref: C4
   value: 4.7nF
   footprint: '0603'
 - ref: C40
-  value: 10u,50V
+  value: 10uF
   footprint: '1206'
+  voltage: 50V
 - ref: C401
   value: 2.2uF
   footprint: '0603'
@@ -138,14 +142,17 @@ components:
   value: 2.2uF
   footprint: '0603'
 - ref: C43
-  value: 10u,50V
+  value: 10uF
   footprint: '1206'
+  voltage: 50V
 - ref: C44
-  value: 10u,50V
+  value: 10uF
   footprint: '1206'
+  voltage: 50V
 - ref: C49
-  value: 10u,50V
+  value: 10uF
   footprint: '1206'
+  voltage: 50V
 - ref: C5
   value: 4.7nF
   footprint: '0603'
@@ -163,11 +170,13 @@ components:
   value: 4.7nF
   footprint: '0603'
 - ref: C8
-  value: 10u,50V
+  value: 10uF
   footprint: '1206'
+  voltage: 50V
 - ref: C9
-  value: 10u,50V
+  value: 10uF
   footprint: '1206'
+  voltage: 50V
 - ref: D1
   value: green LED
   footprint: '0603'

@@ -160,7 +160,7 @@ components:
   pin_count: 44
   nc_pins: {'8': '8', '12': '12', '20': '20', '21': '21', '22': '22', '26': '26', '30': '30', '32': '32', '40': '40', '41': '41'}
 - ref: Y1
-  value: Crystal
+  value: crystal
   footprint: SMD3225
   pin_count: 4
   nc_pins: {'3': '3', '4': '4'}

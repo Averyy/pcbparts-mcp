@@ -26,9 +26,6 @@ components:
 - ref: D1
   value: 1N4148
   footprint: DO35_1K_2A
-- ref: GND1
-  value: TESTPAD
-  footprint: TEST_PAD40x70_SQUARE
 - ref: GRN1
   value: Soldered
   footprint: SJ-1
@@ -126,7 +123,6 @@ nets:
 - name: GND
   pins:
   - C1.1
-  - GND1.Pad
   - PGM/DBG1.2
   - PS2_KBD1.3
   - PS2_KBD1.SHIELD1@9
@@ -174,10 +170,6 @@ positions:
 - ref: D1
   x: 141.5
   y: 94.0
-  rot: 90.0
-- ref: GND1
-  x: 159.5
-  y: 88.75
   rot: 90.0
 - ref: GRN1
   x: 144.0

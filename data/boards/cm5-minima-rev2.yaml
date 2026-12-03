@@ -2,8 +2,8 @@ name: CM5 Minima REV2
 slug: cm5-minima-rev2
 source: piecol/CM5_MINIMA_REV2
 format: kicad9
-description: 'Ultra-compact CM5 carrier (54x57mm): USB-C PD, GbE'
-tags: [sensors, usb-pd, video]
+description: 'Ultra-compact CM5 carrier (54x57mm): USB-C PD input, GbE magjack'
+tags: [power-supply, sensors, usb-pd, video]
 key_ics: [SHTC3]
 outline:
   width_mm: 54.55
@@ -202,7 +202,6 @@ components:
   value: USB-C
   footprint: USB-C
   description: USBC USB2 data and power connector
-  partno: USBF31-0171
   mpn: USBF31-0171
   pin_count: 17
   nc_pins: {SBU1: A8, SBU2: B8}
@@ -215,20 +214,17 @@ components:
 - ref: J502
   value: JST SH 4-pin
   footprint: JST_SH_BM04B-SRSS-TB_1x04
-  description: Generic connectable mounting pin connector, single row, 01x04, script generated
   pin_count: 5
   nc_pins: {MountPin@MP: MP}
 - ref: J503
   value: JST SUR 10-pin
   footprint: JST_SUR_BM10B-SURS-TF_1x10
-  description: Generic connectable mounting pin connector, single row, 01x10, script generated
   pin_count: 11
   nc_pins: {MountPin@MP: MP}
 - ref: J601
   value: JST_SHBM04B-SRSS-TB
   footprint: JST_SH_BM04B-SRSS-TB_1x04
   description: 4 pin vertical 1mm pitch connector
-  partno: SHBM04B-SRSS-TB
   mpn: SHBM04B-SRSS-TB
   manufacturer: JST
   pin_count: 4
@@ -236,7 +232,6 @@ components:
   value: M.2
   footprint: M.2 M Key socket 2230
   description: M.2 M Key connector
-  partno: MTSSD03-67MSW337
   mpn: MTSSD03-67MSW337
   manufacturer: MTCONN
   pin_count: 69
@@ -256,18 +251,12 @@ components:
   value: 2.2uH
   footprint: L_Bourns_SRP5030CC
   description: Inductor, SMT, 2520, 2u2, IRMS=7A, ISAT=8A, DCR=0.032R
-  partno: SRP5030CC-2R2M
   mpn: SRP5030CC-2R2M
   manufacturer: Bourns
-- ref: M701
-  value: M.2 Solder Nut
-  footprint: MountingHole_3.78mm_M2_Pad_TopOnly
-  description: Solder nut for M.2 slot
 - ref: Module301
   value: ComputeModule5-CM5
   footprint: Raspberry-Pi-5-Compute-Module_GPIO
   description: 100 Position Connector Receptacle, Center Strip Contacts Surface Mount Gold
-  partno: 2x 10164227-1001A1RLF
   mpn: 2x 10164227-1001A1RLF
   manufacturer: Hirose
   pin_count: 100
@@ -280,7 +269,6 @@ components:
   value: ComputeModule5-CM5
   footprint: Raspberry-Pi-5-Compute-Module_HSS
   description: 100 Position Connector Receptacle, Center Strip Contacts Surface Mount Gold
-  partno: 2x 10164227-1001A1RLF
   mpn: 2x 10164227-1001A1RLF
   manufacturer: Hirose
   pin_count: 100
@@ -390,8 +378,7 @@ components:
   footprint: 7498111120AR
   manufacturer: "W\xFCrth Elektronik"
   mpn: 7498111120AR
-  description: \n                        \n                            1 Port RJ45Board Edge, Surface Mount 10/100/1000 Base-T,
-    AutoMDIX\n                        \n
+  description: 1 Port RJ45Board Edge, Surface Mount 10/100/1000 Base-T, AutoMDIX
   pin_count: 16
 - ref: U401
   value: TPD4EUSB30
@@ -436,7 +423,6 @@ components:
   value: AP3441SHE-7B
   footprint: DFN-8-1EP_2x2
   description: 3A DC-DC converter
-  partno: AP3441SHE-7B
   mpn: AP3441SHE-7B
   manufacturer: Diodes
   pin_count: 9
@@ -445,7 +431,6 @@ components:
   value: ASEK-32.768KHZ-L-R-T
   footprint: SMD3225
   description: 32KHz Xtal oscilator
-  partno: ASEK-32.768KHZ-L-R-T
   mpn: ASEK-32.768KHZ-L-R-T
   manufacturer: abracon
   pin_count: 4
@@ -1000,9 +985,6 @@ positions:
   x: 114.62
   y: 70.05
   rot: 90.0
-- ref: M701
-  x: 113.61
-  y: 58.94
 - ref: Module301
   x: 127.25
   y: 77.6

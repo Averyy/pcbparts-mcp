@@ -1,0 +1,1498 @@
+name: ZSWatch DevKit
+slug: zswatch-devkit
+source: ZSWatch/Watch-DevKit-HW
+format: kicad10
+description: nRF5340-based u-blox BLE module (NORA-B106) with PMIC (nPM1300), 512 Mbit flash (MX25U51245GZ4I00)
+tags: [bluetooth, haptic, rtc, sensors]
+key_ics:
+- NORA-B106
+- MX25U51245GZ4I00
+- BMI270
+- BMP581
+- DRV2603RUNT
+- LIS2MDL
+- APDS-9306
+- nRF5340
+- nPM1300
+outline:
+  width_mm: 100.0
+  height_mm: 70.0
+design_rules:
+  layers: 4
+  min_trace: 0.125mm
+  min_clearance: 0.125mm
+  min_drill: 0.25mm
+  min_via: 0.45mm
+components:
+- ref: C401
+  value: 1uF
+  footprint: '0402'
+  manufacturer: KYOCERA AVX
+  mpn: 04023D105KAT2A
+  mouser: 581-04023D105KAT2A
+- ref: C402
+  value: 100nF
+  footprint: '0402'
+  manufacturer: KYOCERA AVX
+  mpn: 0402ZC104KAT4A
+  mouser: 581-0402ZC104KAT4A
+  decouples: IC401
+- ref: C403
+  value: 2.2uF
+  footprint: '0402'
+  manufacturer: KYOCERA AVX
+  mpn: 0402ZD225MAT2A
+  mouser: 581-0402ZD225MAT2A
+- ref: C404
+  value: 10uF
+  footprint: '0402'
+  manufacturer: Murata Electronics
+  mpn: GRJ155R60J106ME11D
+  mouser: 81-GRJ155R60J106ME11D
+- ref: C405
+  value: 1uF
+  footprint: '0402'
+  manufacturer: KYOCERA AVX
+  mpn: 04023D105KAT2A
+  mouser: 581-04023D105KAT2A
+- ref: C406
+  value: 10uF
+  footprint: '0402'
+  manufacturer: Murata Electronics
+  mpn: GRJ155R60J106ME11D
+  mouser: 81-GRJ155R60J106ME11D
+- ref: C407
+  value: 10uF
+  footprint: '0603'
+  manufacturer: KYOCERA AVX
+  mpn: KGM15CR50J106MT
+  mouser: 581-KGM15CR50J106MT
+- ref: C408
+  value: 10uF
+  footprint: '0402'
+  manufacturer: Murata Electronics
+  mpn: GRJ155R60J106ME11D
+  mouser: 81-GRJ155R60J106ME11D
+- ref: C409
+  value: 10uF
+  footprint: '0603'
+  manufacturer: KYOCERA AVX
+  mpn: KGM15CR50J106MT
+  mouser: 581-KGM15CR50J106MT
+- ref: C410
+  value: 10uF
+  footprint: '0603'
+  manufacturer: KYOCERA AVX
+  mpn: KGM15CR50J106MT
+  mouser: 581-KGM15CR50J106MT
+- ref: C501
+  value: 100nF
+  footprint: '0402'
+  manufacturer: KYOCERA AVX
+  mpn: 0402ZC104KAT4A
+  mouser: 581-0402ZC104KAT4A
+- ref: C502
+  value: 100nF
+  footprint: '0402'
+  manufacturer: KYOCERA AVX
+  mpn: 0402ZC104KAT4A
+  mouser: 581-0402ZC104KAT4A
+- ref: C503
+  value: 100nF
+  footprint: '0402'
+  manufacturer: KYOCERA AVX
+  mpn: 0402ZC104KAT4A
+  mouser: 581-0402ZC104KAT4A
+  decouples: IC502
+- ref: C504
+  value: 100nF
+  footprint: '0402'
+  manufacturer: KYOCERA AVX
+  mpn: 0402ZC104KAT4A
+  mouser: 581-0402ZC104KAT4A
+- ref: C505
+  value: 220nF
+  footprint: '0402'
+  manufacturer: KYOCERA AVX
+  mpn: 04023C224KAT2A
+  mouser: 581-04023C224KAT2A
+- ref: C506
+  value: 10uF
+  footprint: '0402'
+  manufacturer: Murata Electronics
+  mpn: GRJ155R60J106ME11D
+  mouser: 81-GRJ155R60J106ME11D
+  decouples: IC503
+- ref: C507
+  value: 100nF
+  footprint: '0402'
+  manufacturer: KYOCERA AVX
+  mpn: 0402ZC104KAT4A
+  mouser: 581-0402ZC104KAT4A
+- ref: C508
+  value: 100nF
+  footprint: '0402'
+  manufacturer: KYOCERA AVX
+  mpn: 0402ZC104KAT4A
+  mouser: 581-0402ZC104KAT4A
+  decouples: IC504
+- ref: C509
+  value: 100nF
+  footprint: '0402'
+  manufacturer: KYOCERA AVX
+  mpn: 0402ZC104KAT4A
+  mouser: 581-0402ZC104KAT4A
+- ref: C510
+  value: 100nF
+  footprint: '0402'
+  manufacturer: KYOCERA AVX
+  mpn: 0402ZC104KAT4A
+  mouser: 581-0402ZC104KAT4A
+- ref: C511
+  value: 100nF
+  footprint: '0402'
+  manufacturer: KYOCERA AVX
+  mpn: 0402ZC104KAT4A
+  mouser: 581-0402ZC104KAT4A
+- ref: C601
+  value: 1uF
+  footprint: '0402'
+  manufacturer: KYOCERA AVX
+  mpn: 04023D105KAT2A
+  mouser: 581-04023D105KAT2A
+- ref: C602
+  value: 100nF
+  footprint: '0402'
+  manufacturer: KYOCERA AVX
+  mpn: 0402ZC104KAT4A
+  mouser: 581-0402ZC104KAT4A
+- ref: C603
+  value: 100nF
+  footprint: '0402'
+  manufacturer: KYOCERA AVX
+  mpn: 0402ZC104KAT4A
+  mouser: 581-0402ZC104KAT4A
+- ref: C604
+  value: 100nF
+  footprint: '0402'
+  manufacturer: KYOCERA AVX
+  mpn: 0402ZC104KAT4A
+  mouser: 581-0402ZC104KAT4A
+- ref: D401
+  value: +3V0
+  footprint: '0402'
+  manufacturer: Lumex
+  mpn: SML-LX0402SUGC-TR
+  mouser: 696-SML-LX0402SUGCTR
+- ref: D402
+  value: VSYS
+  footprint: '0402'
+  manufacturer: Lumex
+  mpn: SML-LX0402SUGC-TR
+  mouser: 696-SML-LX0402SUGCTR
+- ref: D403
+  value: +1V8
+  footprint: '0402'
+  manufacturer: Lumex
+  mpn: SML-LX0402SUGC-TR
+  mouser: 696-SML-LX0402SUGCTR
+- ref: IC401
+  value: nPM1300-QEAA
+  footprint: QFN-32-1EP_5x5
+  manufacturer: Nordic Semiconductor
+  mpn: nPM1300-QEAA-R7
+  mouser: 949-NPM1300-QEAA-R7
+  pin_count: 33
+  nc_pins: {GPIO0: '7', GPIO1: '8', GPIO2: '9', GPIO3: '10', LED0: '25', LED1: '26', LED2: '27', LSIN2/VINLDO2: '30', LSOUT2/VOUTLDO2: '31'}
+- ref: IC501
+  value: APDS-9306-065
+  footprint: Broadcom_DFN-6
+  manufacturer: Broadcom / Avago
+  mpn: APDS-9306-065
+  mouser: 630-APDS-9306-065
+  description: Ambient Light Sensor, I2C interface, 1.7-3.6V, DFN-6
+  pin_count: 6
+  nc_pins: {INT: '4', NC: '5'}
+- ref: IC502
+  value: BMI270
+  footprint: Bosch_LGA-14
+  manufacturer: Bosch
+  mpn: BMI270
+  mouser: 262-BMI270
+  pin_count: 14
+  nc_pins: {ASDX: '2', ASCX: '3', INT1: '4', OCSB: '10', OSDO: '11'}
+- ref: IC503
+  value: LIS2MDLTR
+  footprint: LGA-12
+  manufacturer: STMicroelectronics
+  mpn: LIS2MDLTR
+  mouser: 511-LIS2MDLTR
+  pin_count: 12
+  nc_pins: {NC@2: '2', NC@11: '11', NC@12: '12'}
+- ref: IC504
+  value: BMP581
+  footprint: Bosch_LGA-10
+  manufacturer: Bosch
+  mpn: BMP581
+  mouser: 262-BMP581
+  pin_count: 10
+  nc_pins: {INT: '7'}
+- ref: IC505
+  value: DRV2603RUNT
+  footprint: WQFN-10
+  manufacturer: Texas Instruments
+  mpn: DRV2603RUNT
+  mouser: 595-DRV2603RUNT
+  pin_count: 10
+  nc_pins: {NC: '4'}
+- ref: IC506
+  value: PCA9306JK
+  footprint: XSON-8
+  manufacturer: NXP Semiconductors
+  mpn: PCA9306JKZ
+  mouser: 771-PCA9306JKZ
+  description: Dual bidirectional I2C Bus and SMBus voltage level translator
+  pin_count: 8
+- ref: IC507
+  value: RV-8263-C8
+  footprint: '8263'
+  manufacturer: Micro Crystal
+  mpn: RV-8263-C8 32.768kHz-20PPM-TA-QA
+  mouser: 428-204291-MC01
+  pin_count: 8
+  nc_pins: {NC: '6', CLKOUT: '7'}
+- ref: IC601
+  value: FAN5622SX
+  footprint: TSOT-23-6
+  manufacturer: onsemi / Fairchild
+  mpn: FAN5622SX
+  mouser: 512-FAN5622SX
+  pin_count: 6
+- ref: IC602
+  value: USBLC6-2
+  footprint: SOT-666
+  manufacturer: STMicroelectronics
+  mpn: USBLC6-2P6
+  mouser: 511-USBLC6-2P6
+  description: Very low capacitance ESD protection diode, 2 data-line, SOT-666
+  pin_count: 6
+- ref: IC603
+  value: MX25U51245GZ4I00
+  footprint: WSON-8-1EP_8x6
+  manufacturer: Macronix
+  mpn: MX25U51245GZ4I00
+  mouser: 95-25U51245GZ4I00T
+  pin_count: 9
+- ref: IC604
+  value: NTS0104GU12
+  footprint: XQFN-12-1.7x2mm_P0.4mm
+  manufacturer: NXP Semiconductors
+  mpn: NTS0104GU12,115
+  mouser: 771-NTS0104GU12115
+  pin_count: 12
+- ref: JP601
+  value: SWDIO
+  footprint: SJ-2
+  description: Jumper, 2-pole, closed/bridged
+- ref: JP602
+  value: SWDCLK
+  footprint: SJ-2
+  description: Jumper, 2-pole, closed/bridged
+- ref: JP603
+  value: Reset
+  footprint: SJ-2
+  description: Jumper, 2-pole, closed/bridged
+- ref: JP604
+  value: TxD
+  footprint: SJ-2
+  description: Jumper, 2-pole, closed/bridged
+- ref: JP605
+  value: RxD
+  footprint: SJ-2
+  description: Jumper, 2-pole, closed/bridged
+- ref: L401
+  value: 2.2uH
+  footprint: 0806
+  manufacturer: ABRACON
+  mpn: ASMPH-0806-2R2M-T
+  mouser: 815-ASMPH-0806-2R2M-T
+- ref: L402
+  value: 2.2uH
+  footprint: 0806
+  manufacturer: ABRACON
+  mpn: ASMPH-0806-2R2M-T
+  mouser: 815-ASMPH-0806-2R2M-T
+- ref: M601
+  value: NORA-B106
+  footprint: NORA-B106
+  manufacturer: u-blox
+  mpn: NORA-B106-00B
+  mouser: 377-NORA-B106-00B
+  pin_count: 82
+  nc_pins: {NC@A6: A6, P0.07/AIN3: D3, P1.06: G1, P1.04: G4, P1.08: G5, P0.29: H7, P0.30: H8, NC@J1: J1, NC@J4: J4, NC@J5: J5,
+    P0.28/AIN7: J8, P0.31: J9, NC@K1: K1, NC@K9: K9}
+- ref: MK501
+  value: SPK0641HT4H-1
+  footprint: SPK0641HT4H-1
+  manufacturer: Knowles
+  mpn: SPK0641HT4H-1
+  mouser: 721-SPK0641HT4H-1
+  description: Digital MEMS Microphone
+  pin_count: 8
+- ref: Q401
+  value: PMZ550UNEYL
+  footprint: '1006'
+  manufacturer: Nexperia
+  mpn: PMZ550UNEYL
+  mouser: 771-PMZ550UNEYL
+  description: 0.59A Id, 30V Vds, N-Channel MOSFET, DFN-1006-3
+  pin_count: 3
+- ref: Q402
+  value: PMZ550UNEYL
+  footprint: '1006'
+  manufacturer: Nexperia
+  mpn: PMZ550UNEYL
+  mouser: 771-PMZ550UNEYL
+  description: 0.59A Id, 30V Vds, N-Channel MOSFET, DFN-1006-3
+  pin_count: 3
+- ref: Q403
+  value: PMZ550UNEYL
+  footprint: '1006'
+  manufacturer: Nexperia
+  mpn: PMZ550UNEYL
+  mouser: 771-PMZ550UNEYL
+  description: 0.59A Id, 30V Vds, N-Channel MOSFET, DFN-1006-3
+  pin_count: 3
+- ref: Q404
+  value: PMZB320UPEYL
+  footprint: '1006'
+  manufacturer: Nexperia
+  mpn: PMZB320UPEYL
+  mouser: 771-PMZB320UPEYL
+  description: 1A Id, 30V Vds
+  pin_count: 3
+- ref: R401
+  value: 100kohm
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: RC0402FR-07100KL
+  mouser: 603-RC0402FR-07100KL
+  pulldown: /Project Architecture/MCU/USB-VBUS-In
+- ref: R402
+  value: 100kohm
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: RC0402FR-07100KL
+  mouser: 603-RC0402FR-07100KL
+  pulldown: /Project Architecture/MCU/USB-VBUS-In
+- ref: R403
+  value: 100kohm
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: RC0402FR-07100KL
+  mouser: 603-RC0402FR-07100KL
+- ref: R404
+  value: 560ohm
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: RC0402FR-07560RL
+  mouser: 603-RC0402FR-07560RL
+- ref: R405
+  value: 560ohm
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: RC0402FR-07560RL
+  mouser: 603-RC0402FR-07560RL
+- ref: R406
+  value: 560ohm
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: RC0402FR-07560RL
+  mouser: 603-RC0402FR-07560RL
+- ref: R407
+  value: 47kohm
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: RC0402FR-0747KL
+  mouser: 603-RC0402FR-0747KL
+  pulldown: IC401.VSET1
+- ref: R408
+  value: 100kohm
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: RC0402FR-07100KL
+  mouser: 603-RC0402FR-07100KL
+  pulldown: IC401.VSET2
+- ref: R409
+  value: 0ohm
+  footprint: 0805
+  manufacturer: Bourns
+  mpn: CR0805-J/-000ELF
+  mouser: 652-CR0805-J/-000ELF
+- ref: R410
+  value: 0ohm
+  footprint: 0805
+  manufacturer: Bourns
+  mpn: CR0805-J/-000ELF
+  mouser: 652-CR0805-J/-000ELF
+- ref: R411
+  value: 0ohm
+  footprint: 0805
+  manufacturer: Bourns
+  mpn: CR0805-J/-000ELF
+  mouser: 652-CR0805-J/-000ELF
+- ref: R412
+  value: 0ohm
+  footprint: 0805
+  manufacturer: Bourns
+  mpn: CR0805-J/-000ELF
+  mouser: 652-CR0805-J/-000ELF
+- ref: R501
+  value: 1.8kohm
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: RC0402FR-071K8L
+  mouser: 603-RC0402FR-071K8L
+  pullup: /Project Architecture/MCU/SCL
+- ref: R502
+  value: 1.8kohm
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: RC0402FR-071K8L
+  mouser: 603-RC0402FR-071K8L
+  pullup: /Project Architecture/MCU/SDA
+- ref: R503
+  value: 200kohm
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: RC0402FR-07200KL
+  mouser: 603-RC0402FR-07200KL
+- ref: R504
+  value: 3.3kohm
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: RC0402FR-073K3L
+  mouser: 603-RC0402FR-073K3L
+- ref: R505
+  value: 3.3kohm
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: RC0402FR-073K3L
+  mouser: 603-RC0402FR-073K3L
+- ref: R601
+  value: 12kohm
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: RC0402FR-0712KL
+  mouser: 603-RC0402FR-0712KL
+  pulldown: IC601.ISET
+- ref: R602
+  value: 0ohm
+  footprint: 0805
+  manufacturer: Bourns
+  mpn: CR0805-J/-000ELF
+  mouser: 652-CR0805-J/-000ELF
+- ref: R603
+  value: 0ohm
+  footprint: 0805
+  manufacturer: Bourns
+  mpn: CR0805-J/-000ELF
+  mouser: 652-CR0805-J/-000ELF
+- ref: R613
+  value: 100kohm
+  footprint: 0805
+  manufacturer: YAGEO
+  mpn: RC0805FR-07100KL
+  mouser: 603-RC0805FR-07100KL
+  pullup: TOUCH-EN
+- ref: R615
+  value: 0ohm
+  footprint: 0805
+  manufacturer: Bourns
+  mpn: CR0805-J/-000ELF
+  mouser: 652-CR0805-J/-000ELF
+- ref: R616
+  value: 0ohm
+  footprint: 0805
+  manufacturer: Bourns
+  mpn: CR0805-J/-000ELF
+  mouser: 652-CR0805-J/-000ELF
+- ref: S501
+  value: SW1
+  footprint: WS-TASV-6x6
+  manufacturer: Wurth Elektronik
+  mpn: '430182050816'
+  mouser: 710-430182050816
+- ref: S502
+  value: SW2
+  footprint: WS-TASV-6x6
+  manufacturer: Wurth Elektronik
+  mpn: '430182050816'
+  mouser: 710-430182050816
+- ref: S503
+  value: SW3
+  footprint: WS-TASV-6x6
+  manufacturer: Wurth Elektronik
+  mpn: '430182050816'
+  mouser: 710-430182050816
+- ref: S504
+  value: SW4
+  footprint: WS-TASV-6x6
+  manufacturer: Wurth Elektronik
+  mpn: '430182050816'
+  mouser: 710-430182050816
+- ref: S601
+  value: RESET
+  footprint: WS-TASV-6x6
+  manufacturer: Wurth Elektronik
+  mpn: '430182050816'
+  mouser: 710-430182050816
+- ref: X401
+  value: 1x2 2.54mm header
+  footprint: 1X2_P2.54mm
+  manufacturer: Amphenol FCI
+  mpn: 77311-818-02LF
+  mouser: 649-77311-818-02LF
+- ref: X402
+  value: Battery
+  footprint: 78171-0002
+  manufacturer: Molex
+  mpn: 78171-0002
+  mouser: 538-78171-0002
+- ref: X403
+  value: 1x4 2.54mm header
+  footprint: 1X4_P2.54mm
+  manufacturer: Amphenol FCI
+  mpn: 77311-818-04LF
+  mouser: 649-77311-818-04LF
+  pin_count: 4
+- ref: X404
+  value: 1x4 2.54mm header
+  footprint: 1X4_P2.54mm
+  manufacturer: Amphenol FCI
+  mpn: 77311-818-04LF
+  mouser: 649-77311-818-04LF
+  pin_count: 4
+- ref: X501
+  value: 1x2 2.54mm header
+  footprint: 1X2_P2.54mm
+  manufacturer: Amphenol FCI
+  mpn: 77311-818-02LF
+  mouser: 649-77311-818-02LF
+- ref: X502
+  value: 1x6 2.54mm header
+  footprint: 1X6_P2.54mm
+  manufacturer: Amphenol FCI
+  mpn: 77311-818-06LF
+  mouser: 649-77311-818-06LF
+  pin_count: 6
+- ref: X503
+  value: 1x2 2.54mm header
+  footprint: 1X2_P2.54mm
+  manufacturer: Amphenol FCI
+  mpn: 77311-818-02LF
+  mouser: 649-77311-818-02LF
+- ref: X504
+  value: 1x4 2.54mm header
+  footprint: 1X4_P2.54mm
+  manufacturer: Amphenol FCI
+  mpn: 77311-818-04LF
+  mouser: 649-77311-818-04LF
+  pin_count: 4
+- ref: X505
+  value: 1x2 2.54mm header
+  footprint: 1X2_P2.54mm
+  manufacturer: Amphenol FCI
+  mpn: 77311-818-02LF
+  mouser: 649-77311-818-02LF
+- ref: X506
+  value: 1x2 2.54mm header
+  footprint: 1X2_P2.54mm
+  manufacturer: Amphenol FCI
+  mpn: 77311-818-02LF
+  mouser: 649-77311-818-02LF
+- ref: X507
+  value: 1x2 2.54mm header
+  footprint: 1X2_P2.54mm
+  manufacturer: Amphenol FCI
+  mpn: 77311-818-02LF
+  mouser: 649-77311-818-02LF
+- ref: X508
+  value: 1x2 2.54mm header
+  footprint: 1X2_P2.54mm
+  manufacturer: Amphenol FCI
+  mpn: 77311-818-02LF
+  mouser: 649-77311-818-02LF
+- ref: X509
+  value: Motor
+  footprint: 78171-0002
+  manufacturer: Molex
+  mpn: 78171-0002
+  mouser: 538-78171-0002
+- ref: X510
+  value: 1x3 2.54mm header
+  footprint: 1X3_P2.54mm
+  manufacturer: Amphenol FCI
+  mpn: 77311-818-03LF
+  mouser: 649-77311-818-03LF
+  pin_count: 3
+- ref: X601
+  value: DEBUG
+  footprint: SHF-105-01-L-D-SM-TR
+  manufacturer: GCT
+  mpn: BD125-10-A-0305-0580-L-B
+  mouser: 640-BD12510A305580LB
+  description: Cortex Debug Connector, standard ARM Cortex-M SWD and JTAG interface
+  pin_count: 10
+  nc_pins: {SWO/TDO: '6', KEY: '7', NC/TDI: '8', GNDDetect: '9'}
+- ref: X602
+  value: 1x2 2.54mm header
+  footprint: 1X2_P2.54mm
+  manufacturer: Amphenol FCI
+  mpn: 77311-818-02LF
+  mouser: 649-77311-818-02LF
+- ref: X603
+  value: Device
+  footprint: USB-C
+  manufacturer: Amphenol Commercial Products
+  mpn: 12401610E4#2A
+  mouser: 523-12401610E4#2A
+  description: USB Full-Featured Type-C Receptacle connector
+  pin_count: 25
+- ref: X604
+  value: 1x3 2.54mm header
+  footprint: 1X3_P2.54mm
+  manufacturer: Amphenol FCI
+  mpn: 77311-818-03LF
+  mouser: 649-77311-818-03LF
+  pin_count: 3
+- ref: X605
+  value: 1x6 2.54mm header
+  footprint: 1X6_P2.54mm
+  manufacturer: Amphenol FCI
+  mpn: 77311-802-06LF
+  mouser: 649-77311-802-06LF
+  pin_count: 6
+- ref: X606
+  value: 1x2 2.54mm header
+  footprint: 1X2_P2.54mm
+  manufacturer: Amphenol FCI
+  mpn: 77311-818-02LF
+  mouser: 649-77311-818-02LF
+- ref: X607
+  value: 1x2 2.54mm header
+  footprint: 1X2_P2.54mm
+  manufacturer: Amphenol FCI
+  mpn: 77311-818-02LF
+  mouser: 649-77311-818-02LF
+- ref: X608
+  value: Display
+  footprint: ER-CON0.4-24P
+  manufacturer: EastRising
+  mpn: OK-24F024-04
+  pin_count: 23
+  nc_pins: {SDO: '7'}
+- ref: X609
+  value: 1x2 2.54mm header
+  footprint: 1X2_P2.54mm
+  manufacturer: Amphenol FCI
+  mpn: 77311-818-02LF
+  mouser: 649-77311-818-02LF
+- ref: X610
+  value: 1x2 2.54mm header
+  footprint: 1X2_P2.54mm
+  manufacturer: Amphenol FCI
+  mpn: 77311-818-02LF
+  mouser: 649-77311-818-02LF
+nets:
+- name: +1V8
+  pins:
+  - C402.1
+  - C503.1
+  - C506.1
+  - C508.2
+  - IC401.VIO
+  - IC502.CSB
+  - IC502.VDDIO
+  - IC503.CS
+  - IC503.VDDIO
+  - IC504.CSB
+  - IC504.SDO
+  - IC504.VDDIO
+  - IC506.VCC1
+  - MK501.SEL
+  - Q401.G
+  - R410.1
+  - R501.2
+  - R502.2
+  - R613.2
+  - R615.2
+  - X403.Pin_1
+  - X501.Pin_1
+  - X502.Pin_1
+  - X504.Pin_1
+  - X505.Pin_1
+  - X506.Pin_1
+  - X507.Pin_1
+  - X601.VTref
+  - X602.Pin_1
+  - X605.Pin_6
+  - X606.Pin_1
+  - X607.Pin_1
+- name: +3V0
+  pins:
+  - R404.2
+  - R411.1
+  - R602.1
+  - R616.2
+  - X403.Pin_2
+  - X609.Pin_1
+  - X610.Pin_1
+- name: /Project Architecture/MCU/BMI270-INT
+  pins: [IC502.INT2, M601.P1.00]
+- name: /Project Architecture/MCU/D+
+  pins: [IC602.I/O1@1, X603.D+@A6, X603.D+@B6]
+- name: /Project Architecture/MCU/D-
+  pins: [IC602.I/O2@3, X603.D-@A7, X603.D-@B7]
+- name: /Project Architecture/MCU/Data
+  pins: [M601.P1.10, X502.Pin_4]
+- name: /Project Architecture/MCU/GPIO
+  pins: ['M601.P0.10/TRACEDATA[1]', X502.Pin_5]
+- name: /Project Architecture/MCU/LIS2MDL-INT
+  pins: [IC503.INT/DRDY, M601.P0.21]
+- name: /Project Architecture/MCU/MCLK
+  pins: [M601.P1.07, X502.Pin_2]
+- name: /Project Architecture/MCU/MIC-CLK
+  pins: [M601.P0.00/XL1, MK501.CLK]
+- name: /Project Architecture/MCU/MIC-DATA
+  pins: [M601.P0.01/XL2, MK501.DATA]
+- name: /Project Architecture/MCU/PMIC-INT
+  pins: [IC401.GPIO4, M601.P1.13]
+- name: /Project Architecture/MCU/SCL
+  pins:
+  - IC401.SCL
+  - IC501.SCL
+  - IC502.SCK
+  - IC503.SCL/SPC
+  - IC504.SCK
+  - IC506.SCL1
+  - M601.P0.25/AIN4
+  - R501.1
+  - X504.Pin_3
+- name: /Project Architecture/MCU/SDA
+  pins:
+  - IC401.SDA
+  - IC501.SDA
+  - IC502.SDI
+  - IC503.SDA/SDI/SDO
+  - IC504.SDI
+  - IC506.SDA1
+  - M601.P0.27/AIN6
+  - R502.1
+  - X504.Pin_2
+- name: /Project Architecture/MCU/SW1
+  pins: [M601.P0.19, S501.1]
+- name: /Project Architecture/MCU/SW2
+  pins: [IC401.SHPHLD, S502.2]
+- name: /Project Architecture/MCU/SW3
+  pins: [M601.P0.24, S503.2]
+- name: /Project Architecture/MCU/SW4
+  pins: [M601.P0.26/AIN5, S504.1]
+- name: /Project Architecture/MCU/USB-CC1
+  pins: [IC401.CC1, X603.CC1]
+- name: /Project Architecture/MCU/USB-CC2
+  pins: [IC401.CC2, X603.CC2]
+- name: /Project Architecture/MCU/USB-VBUS-In
+  pins:
+  - IC602.VBUS
+  - Q402.G
+  - Q403.G
+  - Q404.S
+  - R401.1
+  - R402.1
+  - R403.1
+  - R409.1
+  - R603.2
+- name: /Project Architecture/MCU/USB-VBUS-Out
+  pins: [M601.VBUS, R412.2]
+- name: /Project Architecture/MCU/VIB-EN
+  pins: [IC505.EN, M601.P1.05]
+- name: /Project Architecture/MCU/VIB-PWM
+  pins: [IC505.PWM, M601.P1.15]
+- name: /Project Architecture/MCU/WS
+  pins: [M601.P1.09, X502.Pin_3]
+- name: /Project Architecture/MCU/nRTC-INT
+  pins: [IC507.nINT, M601.P1.03/I2C]
+- name: /Project Architecture/Peripherals/VBAT
+  pins: [C403.1, IC401.VBAT, X401.Pin_1, X402.Pin_1, X510.Pin_1]
+- name: /Project Architecture/Peripherals/VMIC
+  pins: [C404.1, IC401.LSOUT1/VOUTLDO1, X503.Pin_1]
+- name: /Project Architecture/Power Management/VBUS-In
+  pins: [C401.1, IC401.VBUS, R409.2]
+- name: /Project Architecture/Power Management/VSYS
+  pins:
+  - C407.1
+  - C409.1
+  - C410.1
+  - IC401.LSIN1/VINLDO1
+  - IC401.VDD
+  - IC401.VSYS
+  - R405.2
+  - X403.Pin_3
+  - X404.Pin_1
+  - X404.Pin_2
+  - X508.Pin_1
+  - X510.Pin_3
+- name: DISPLAY-BLK
+  pins: [IC601.CTRL, M601.P0.23]
+- name: DISPLAY-CLK
+  pins: ['M601.P0.08/TRACEDATA[3]', X608.SCL]
+- name: DISPLAY-CS
+  pins: ['M601.P0.11/TRACEDATA[0]', X608.CS]
+- name: DISPLAY-DATA
+  pins: ['M601.P0.09/TRACEDATA[2]', X608.SDI/SDA]
+- name: DISPLAY-DC
+  pins: [M601.P0.12/TRACECLK, X608.RS/DC]
+- name: DISPLAY-RST
+  pins: [M601.P0.03/NFC2, X608.RESET]
+- name: GND
+  pins:
+  - C401.2
+  - C402.2
+  - C403.2
+  - C404.2
+  - C405.2
+  - C406.2
+  - C407.2
+  - C408.2
+  - C409.2
+  - C410.2
+  - C501.2
+  - C502.2
+  - C503.2
+  - C504.1
+  - C505.2
+  - C506.2
+  - C507.2
+  - C508.1
+  - C509.2
+  - C510.2
+  - C511.2
+  - C601.1
+  - C602.1
+  - C603.2
+  - C604.2
+  - D403.K
+  - IC401.GND@33
+  - IC401.NTC
+  - IC401.PVSS1
+  - IC401.PVSS2
+  - IC501.GND
+  - IC502.GND@6
+  - IC502.GND@7
+  - IC502.SDO
+  - IC503.GND@6
+  - IC503.GND@8
+  - IC504.GND@3
+  - IC504.GND@8
+  - IC504.GND@9
+  - IC505.GND@10
+  - IC505.GND@5
+  - IC505.GND@8
+  - IC505.LRA/nERM
+  - IC506.GND
+  - IC507.CLKOE
+  - IC507.GND
+  - IC601.GND
+  - IC602.GND
+  - IC603.EP
+  - IC603.GND
+  - IC604.GND
+  - M601.GND@A1
+  - M601.GND@A9
+  - M601.GND@B2
+  - M601.GND@B8
+  - M601.GND@E4
+  - M601.GND@E5
+  - M601.GND@F4
+  - M601.GND@F5
+  - M601.GND@K2
+  - M601.GND@K3
+  - M601.GND@K5
+  - M601.GND@K7
+  - M601.GND@K8
+  - M601.GND@L1
+  - M601.GND@L9
+  - M601.GND@M1
+  - M601.GND@M2
+  - M601.GND@M8
+  - M601.GND@M9
+  - MK501.GND@5
+  - MK501.GND@6
+  - MK501.GND@7
+  - MK501.GND@8
+  - Q401.S
+  - Q402.S
+  - Q403.S
+  - R401.2
+  - R402.2
+  - R407.1
+  - R408.1
+  - R601.1
+  - S501.2
+  - S502.1
+  - S503.1
+  - S504.2
+  - S601.2
+  - X401.Pin_2
+  - X402.Pin_2
+  - X403.Pin_4
+  - X404.Pin_3
+  - X404.Pin_4
+  - X502.Pin_6
+  - X504.Pin_4
+  - X601.GND@3
+  - X601.GND@5
+  - X603.GND@A1
+  - X603.GND@A12
+  - X603.GND@B1
+  - X603.GND@B12
+  - X603.SHIELD@S1
+  - X604.Pin_3
+  - X605.Pin_5
+  - X608.GND@15
+  - X608.GND@16
+  - X608.GND@3
+  - X608.GND@4
+- name: LEDK1
+  pins: [IC601.LED1, X608.LEDK-1]
+- name: LEDK2
+  pins: [IC601.LED2, X608.LEDK-2]
+- name: Net-(D401-A)
+  pins: [D401.A, R404.1]
+- name: Net-(D401-K)
+  pins: [D401.K, Q402.D]
+- name: Net-(D402-A)
+  pins: [D402.A, R405.1]
+- name: Net-(D402-K)
+  pins: [D402.K, Q403.D]
+- name: Net-(D403-A)
+  pins: [D403.A, R406.1]
+- name: Net-(IC401-SW1)
+  pins: [IC401.SW1, L402.2]
+- name: Net-(IC401-SW2)
+  pins: [IC401.SW2, L401.2]
+- name: Net-(IC401-VBUSOUT)
+  pins: [C405.1, IC401.VBUSOUT, R412.1]
+- name: Net-(IC401-VOUT1)
+  pins: [C408.1, IC401.VOUT1, L402.1, R410.2]
+- name: Net-(IC401-VOUT2)
+  pins: [C406.1, IC401.VOUT2, L401.1, R411.2]
+- name: Net-(IC401-VSET1)
+  pins: [IC401.VSET1, R407.2]
+- name: Net-(IC401-VSET2)
+  pins: [IC401.VSET2, R408.2]
+- name: Net-(IC501-VDD)
+  pins: [C501.1, IC501.VDD, X501.Pin_2]
+- name: Net-(IC502-VDD)
+  pins: [C504.2, IC502.VDD, X505.Pin_2]
+- name: Net-(IC503-C1)
+  pins: [C505.1, IC503.C1]
+- name: Net-(IC503-VDD)
+  pins: [C507.1, IC503.VDD, X506.Pin_2]
+- name: Net-(IC504-VDD)
+  pins: [C509.1, IC504.VDD, X507.Pin_2]
+- name: Net-(IC505-OUT+)
+  pins: [IC505.OUT+, X509.Pin_2]
+- name: Net-(IC505-OUT-)
+  pins: [IC505.OUT-, X509.Pin_1]
+- name: Net-(IC505-VDD)
+  pins: [C510.1, IC505.VDD, X508.Pin_2]
+- name: Net-(IC506-EN)
+  pins: [IC506.EN, IC506.VCC2, R503.2]
+- name: Net-(IC506-SCL2)
+  pins: [IC506.SCL2, IC507.SCL, R504.1]
+- name: Net-(IC506-SDA2)
+  pins: [IC506.SDA2, IC507.SDA, R505.1]
+- name: Net-(IC507-VDD)
+  pins: [C511.1, IC507.VDD, R503.1, R504.2, R505.2, X510.Pin_2]
+- name: Net-(IC601-ISET)
+  pins: [IC601.ISET, R601.2]
+- name: Net-(IC601-VIN)
+  pins: [C601.2, IC601.VIN, R602.2]
+- name: Net-(IC603-VCC)
+  pins: [C602.2, IC603.VCC, X606.Pin_2]
+- name: Net-(IC604-B1)
+  pins: [IC604.B1, X608.CTP-INT]
+- name: Net-(IC604-B2)
+  pins: [IC604.B2, X608.CTP-SCL]
+- name: Net-(IC604-B3)
+  pins: [IC604.B3, X608.CTP-SDA]
+- name: Net-(IC604-B4)
+  pins: [IC604.B4, X608.CTP-RST]
+- name: Net-(IC604-VCCA)
+  pins: [C603.1, IC604.VCCA, R615.1]
+- name: Net-(IC604-VCCB)
+  pins: [C604.1, IC604.VCCB, R616.1]
+- name: Net-(JP601-A)
+  pins: [JP601.A, X603.RX1-, X603.RX2-]
+- name: Net-(JP602-A)
+  pins: [JP602.A, X603.RX1+, X603.RX2+]
+- name: Net-(JP603-A)
+  pins: [JP603.A, X603.SBU1, X603.SBU2]
+- name: Net-(JP604-A)
+  pins: [JP604.A, X603.TX1-, X603.TX2-]
+- name: Net-(JP605-A)
+  pins: [JP605.A, X603.TX1+, X603.TX2+]
+- name: Net-(M601A-VDDH)
+  pins: [M601.VDD@A7, M601.VDD@B7, M601.VDDH, X602.Pin_2]
+- name: Net-(M601B-P0.04/AIN0)
+  pins: [M601.P0.04/AIN0, X605.Pin_3]
+- name: Net-(M601B-P0.05/AIN1)
+  pins: [M601.P0.05/AIN1, X605.Pin_2]
+- name: Net-(M601B-P0.22)
+  pins: [M601.P0.22, X605.Pin_1]
+- name: Net-(M601C-P1.14)
+  pins: [M601.P1.14, X605.Pin_4]
+- name: Net-(MK501-VDD)
+  pins: [C502.1, MK501.VDD, X503.Pin_2]
+- name: Net-(Q401-PadD)
+  pins: [Q401.D, Q404.G, R403.2]
+- name: Net-(Q404-PadD)
+  pins: [Q404.D, R406.2]
+- name: Net-(R603-Pad1)
+  pins: [R603.1, X603.VBUS@A4, X603.VBUS@A9, X603.VBUS@B4, X603.VBUS@B9]
+- name: Net-(X607-Pin_2)
+  pins: [X607.Pin_2, X608.VDDIO@11, X608.VDDIO@12]
+- name: Net-(X608-CTP-VDD)
+  pins: [X608.CTP-VDD, X608.VDD@13, X608.VDD@14, X609.Pin_2]
+- name: Net-(X608-LEDA1)
+  pins: [X608.LEDA1, X608.LEDA2, X610.Pin_2]
+- name: QSPI-CLK
+  pins: [IC603.SCK, M601.P0.17/QSPI_CLK]
+- name: QSPI-CS
+  pins: [IC603.nCS, M601.P0.18/QSPI_CS]
+- name: QSPI-IO0
+  pins: [IC603.SI(I/O0), 'M601.P0.13/QSPI[0]']
+- name: QSPI-IO1
+  pins: [IC603.SO(I/O1), 'M601.P0.14/QSPI[1]']
+- name: QSPI-IO2
+  pins: [IC603.nWP(I/O2), 'M601.P0.15/QSPI[2]']
+- name: QSPI-IO3
+  pins: [IC603.nHOLD(I/O3), 'M601.P0.16/QSPI[3]']
+- name: RESETn
+  pins: [JP603.B, M601.nRESET, S601.1, X601.nRESET]
+- name: RxD
+  pins: [JP605.B, M601.P1.11, X604.Pin_2]
+- name: SWDCLK
+  pins: [JP602.B, M601.SWDCLK, X601.SWCLK/TCK]
+- name: SWDIO
+  pins: [JP601.B, M601.SWDIO, X601.SWDIO/TMS]
+- name: TOUCH-EN
+  pins: [IC604.OE, M601.P0.20, R613.1]
+- name: TOUCH-INT
+  pins: [IC604.A1, M601.P1.02/I2C]
+- name: TOUCH-RST
+  pins: [IC604.A4, M601.P0.06/AIN2]
+- name: TOUCH-SCL
+  pins: [IC604.A2, M601.P1.01]
+- name: TOUCH-SDA
+  pins: [IC604.A3, M601.P0.02/NFC1]
+- name: TxD
+  pins: [JP604.B, M601.P1.12, X604.Pin_1]
+- name: USB-D+
+  pins: [IC602.I/O1@6, M601.D+]
+- name: USB-D-
+  pins: [IC602.I/O2@4, M601.D-]
+positions:
+- ref: C401
+  x: 231.0
+  y: 123.3
+  rot: 90.0
+- ref: C402
+  x: 225.14
+  y: 127.9
+  rot: -90.0
+- ref: C403
+  x: 227.3
+  y: 119.8
+  rot: 180.0
+- ref: C404
+  x: 224.58
+  y: 120.2
+  rot: 180.0
+- ref: C405
+  x: 230.0
+  y: 121.3
+- ref: C406
+  x: 218.78
+  y: 126.14
+- ref: C407
+  x: 221.15
+  y: 122.37
+  rot: 90.0
+- ref: C408
+  x: 221.81
+  y: 120.2
+  rot: 180.0
+- ref: C409
+  x: 221.15
+  y: 125.41
+  rot: -90.0
+- ref: C410
+  x: 229.59
+  y: 123.27
+  rot: 90.0
+- ref: C501
+  x: 226.71
+  y: 174.2
+  rot: 180.0
+- ref: C502
+  x: 165.9
+  y: 174.02
+  rot: 90.0
+- ref: C503
+  x: 218.02
+  y: 175.33
+  rot: 180.0
+- ref: C504
+  x: 220.7
+  y: 175.3
+  rot: 180.0
+- ref: C505
+  x: 235.5
+  y: 173.28
+  rot: -90.0
+- ref: C506
+  x: 239.1
+  y: 173.97
+- ref: C507
+  x: 237.1
+  y: 174.78
+  rot: 180.0
+- ref: C508
+  x: 245.3
+  y: 173.7
+  rot: 180.0
+- ref: C509
+  x: 245.3
+  y: 174.7
+- ref: C510
+  x: 207.8
+  y: 120.7
+  rot: 180.0
+- ref: C511
+  x: 206.62
+  y: 176.22
+  rot: 180.0
+- ref: C601
+  x: 208.5
+  y: 144.19
+  rot: 180.0
+- ref: C602
+  x: 232.17
+  y: 154.4
+  rot: 90.0
+- ref: C603
+  x: 203.54
+  y: 136.7
+- ref: C604
+  x: 201.07
+  y: 136.7
+  rot: 180.0
+- ref: D401
+  x: 255.7
+  y: 174.9
+- ref: D402
+  x: 255.7
+  y: 171.4
+- ref: D403
+  x: 255.7
+  y: 178.2
+  rot: 180.0
+- ref: IC401
+  x: 225.39
+  y: 123.83
+- ref: IC501
+  x: 229.29
+  y: 173.55
+- ref: IC502
+  x: 219.1
+  y: 173.55
+- ref: IC503
+  x: 237.06
+  y: 173.22
+  rot: -90.0
+- ref: IC504
+  x: 243.3
+  y: 173.76
+  rot: -90.0
+- ref: IC505
+  x: 207.85
+  y: 122.35
+  rot: 90.0
+- ref: IC506
+  x: 210.65
+  y: 173.97
+  rot: 180.0
+- ref: IC507
+  x: 206.62
+  y: 174.53
+- ref: IC601
+  x: 205.5
+  y: 145.14
+  rot: 180.0
+- ref: IC602
+  x: 246.8
+  y: 127.79
+  rot: -90.0
+- ref: IC603
+  x: 236.0
+  y: 157.65
+  rot: 90.0
+- ref: IC604
+  x: 202.29
+  y: 134.95
+  rot: 180.0
+- ref: JP601
+  x: 247.4
+  y: 138.45
+  rot: -90.0
+  side: back
+- ref: JP602
+  x: 249.9
+  y: 138.45
+  rot: -90.0
+  side: back
+- ref: JP603
+  x: 252.4
+  y: 138.45
+  rot: -90.0
+  side: back
+- ref: JP604
+  x: 252.9
+  y: 125.5
+  side: back
+- ref: JP605
+  x: 252.9
+  y: 128.0
+  side: back
+- ref: L401
+  x: 218.74
+  y: 124.66
+- ref: L402
+  x: 219.25
+  y: 122.12
+  rot: -90.0
+- ref: M601
+  x: 251.0
+  y: 150.75
+- ref: MK501
+  x: 168.49
+  y: 173.57
+  rot: -90.0
+- ref: Q401
+  x: 252.0
+  y: 177.0
+  rot: 180.0
+- ref: Q402
+  x: 253.9
+  y: 174.9
+- ref: Q403
+  x: 253.9
+  y: 171.4
+- ref: Q404
+  x: 252.0
+  y: 178.2
+- ref: R401
+  x: 252.2
+  y: 174.3
+  rot: 180.0
+- ref: R402
+  x: 252.2
+  y: 170.8
+  rot: 180.0
+- ref: R403
+  x: 250.8
+  y: 178.2
+  rot: 90.0
+- ref: R404
+  x: 255.7
+  y: 173.9
+  rot: 180.0
+- ref: R405
+  x: 255.7
+  y: 170.4
+  rot: 180.0
+- ref: R406
+  x: 253.7
+  y: 178.2
+  rot: 180.0
+- ref: R407
+  x: 229.48
+  y: 125.58
+  rot: 180.0
+- ref: R408
+  x: 229.48
+  y: 126.54
+  rot: 180.0
+- ref: R409
+  x: 234.2
+  y: 121.8
+  rot: 180.0
+- ref: R410
+  x: 215.5
+  y: 120.9
+- ref: R411
+  x: 215.5
+  y: 122.9
+- ref: R412
+  x: 234.2
+  y: 119.8
+- ref: R501
+  x: 248.3
+  y: 173.2
+  rot: -90.0
+- ref: R502
+  x: 245.2
+  y: 170.6
+- ref: R503
+  x: 209.3
+  y: 175.0
+  rot: 90.0
+- ref: R504
+  x: 208.3
+  y: 175.0
+  rot: -90.0
+- ref: R505
+  x: 205.0
+  y: 172.7
+  rot: 180.0
+- ref: R601
+  x: 202.5
+  y: 145.14
+- ref: R602
+  x: 208.02
+  y: 141.69
+  rot: -90.0
+- ref: R603
+  x: 240.2
+  y: 119.69
+  rot: 90.0
+- ref: R613
+  x: 212.5
+  y: 144.6
+  rot: -90.0
+- ref: R615
+  x: 204.19
+  y: 138.2
+- ref: R616
+  x: 200.28
+  y: 138.2
+  rot: 180.0
+- ref: S501
+  x: 191.0
+  y: 120.0
+- ref: S502
+  x: 191.0
+  y: 166.0
+- ref: S503
+  x: 166.0
+  y: 166.0
+- ref: S504
+  x: 166.0
+  y: 120.0
+- ref: S601
+  x: 239.3
+  y: 135.7
+  rot: 180.0
+- ref: X401
+  x: 219.1
+  y: 116.0
+  rot: -90.0
+- ref: X402
+  x: 227.2
+  y: 116.7
+  rot: 180.0
+- ref: X403
+  x: 163.2
+  y: 172.22
+- ref: X404
+  x: 218.5
+  y: 136.5
+  rot: 90.0
+- ref: X501
+  x: 229.2
+  y: 179.5
+  rot: -90.0
+- ref: X502
+  x: 181.5
+  y: 167.46
+- ref: X503
+  x: 175.1
+  y: 175.4
+- ref: X504
+  x: 194.8
+  y: 172.49
+- ref: X505
+  x: 219.34
+  y: 179.5
+  rot: -90.0
+- ref: X506
+  x: 237.84
+  y: 179.5
+  rot: -90.0
+- ref: X507
+  x: 247.3
+  y: 179.5
+  rot: -90.0
+- ref: X508
+  x: 200.9
+  y: 120.7
+  rot: 180.0
+- ref: X509
+  x: 208.25
+  y: 116.7
+  rot: 180.0
+- ref: X510
+  x: 201.6
+  y: 175.02
+- ref: X601
+  x: 253.75
+  y: 162.68
+- ref: X602
+  x: 243.3
+  y: 141.9
+  rot: -90.0
+- ref: X603
+  x: 246.8
+  y: 118.2
+  rot: 180.0
+- ref: X604
+  x: 255.7
+  y: 132.27
+- ref: X605
+  x: 218.5
+  y: 149.05
+- ref: X606
+  x: 225.7
+  y: 159.64
+  rot: 180.0
+- ref: X607
+  x: 209.6
+  y: 130.53
+- ref: X608
+  x: 171.7
+  y: 142.1
+  rot: 90.0
+- ref: X609
+  x: 208.47
+  y: 148.7
+  rot: -90.0
+- ref: X610
+  x: 209.6
+  y: 156.6
+copper_pours:
+- net: ''
+  layers: [F.Cu]
+  keepout: true

@@ -1,0 +1,305 @@
+name: Adafruit PCM5122 I2S DAC
+slug: adafruit-pcm5122-i2s-dac
+source: adafruit/Adafruit-PCM5122-I2S-DAC-PCB
+format: eagle
+description: I2S stereo DAC (PCM5122) with 3.5mm TRRS jack, 3.3V LDO
+tags: [adc-dac, audio, power-supply]
+key_ics: [PCM5122]
+outline:
+  width_mm: 35.56
+  height_mm: 22.92
+design_rules:
+  layers: 2
+  min_trace: 8mil
+  min_clearance: 8mil
+  min_drill: 15.5mil
+  min_via: 8mil
+components:
+- ref: C1
+  value: 2.2uF
+  footprint: '0603'
+- ref: C11
+  value: 10uF
+  footprint: 0805
+  decouples: U2
+- ref: C12
+  value: 10uF
+  footprint: 0805
+  decouples: U2
+- ref: C13
+  value: 10uF
+  footprint: 0805
+- ref: C14
+  value: 100nF
+  footprint: '0603'
+- ref: C16
+  value: 100nF
+  footprint: '0603'
+  decouples: U1
+- ref: C19
+  value: 10uF
+  footprint: 0805
+  decouples: U1
+- ref: C2
+  value: 2.2uF
+  footprint: '0603'
+- ref: C21
+  value: 100nF
+  footprint: '0603'
+  decouples: U1
+- ref: C22
+  value: 10uF
+  footprint: 0805
+  decouples: U1
+- ref: C3
+  value: 10uF
+  footprint: 0805
+- ref: C7
+  value: 2.2nF
+  footprint: '0603'
+- ref: C8
+  value: 2.2nF
+  footprint: '0603'
+- ref: FB1
+  value: ferrite bead
+  footprint: '0603'
+- ref: JP2
+  value: 1x10 header
+  footprint: 1X10
+  pin_count: 10
+- ref: JP3
+  value: 1x10 header
+  footprint: 1X10
+  pin_count: 10
+- ref: R1
+  value: 10kohm
+  footprint: RESPACK_4X0603
+  pullup: MUTE
+  pin_count: 8
+- ref: R15
+  value: 10kohm
+  footprint: RESPACK_4X0603
+  pulldown: ADDR2/SDOUT
+  pin_count: 8
+- ref: R3
+  value: 10kohm
+  footprint: RESPACK_4X0603
+  pin_count: 8
+- ref: R4
+  value: 470ohm
+  footprint: '0603'
+- ref: R6
+  value: 470ohm
+  footprint: '0603'
+- ref: R8
+  value: 100kohm
+  footprint: '0603'
+  pulldown: DEMPH
+- ref: U1
+  value: PCM5122
+  footprint: SSOP-28N
+  pin_count: 28
+- ref: U2
+  value: AP2127K-3.3
+  footprint: SOT-23-5
+  description: SOT23-5 Fixed Voltage Regulators
+  pin_count: 5
+  nc_pins: {P4: '4'}
+- ref: X3
+  value: TRRS_2SWITCH
+  footprint: PJ-332A
+  pin_count: 6
+nets:
+- name: 3.3V
+  pins:
+  - C12.1
+  - C16.1
+  - FB1.P$2
+  - R1.G$4.1
+  - R3.G$1.1
+  - R3.G$2.1
+  - R3.G$3.1
+  - U1.CPVDD
+  - U1.DVDD
+  - U2.OUT
+- name: ADDR1/MISO/FMT
+  pins: [JP2.1, R1.G$3.2, U1.ADR1]
+- name: ADDR2/SDOUT
+  pins: [JP2.2, R15.G$2.2, U1.ADR2]
+- name: AGAIN
+  pins: [JP2.3, R15.G$1.2, U1.GPIO3]
+- name: AGND
+  pins:
+  - C1.2
+  - C11.2
+  - C12.2
+  - C13.2
+  - C14.2
+  - C16.2
+  - C19.2
+  - C21.2
+  - C22.2
+  - C3.2
+  - C7.2
+  - C8.2
+  - JP3.2
+  - JP3.9
+  - R1.G$1.1
+  - R1.G$2.1
+  - R1.G$3.1
+  - R15.G$1.1
+  - R15.G$2.1
+  - R15.G$3.1
+  - R15.G$4.1
+  - R3.G$4.1
+  - R8.1
+  - U1.AGND
+  - U1.CPGND
+  - U1.DGND
+  - U2.GND
+  - X3.RING
+  - X3.RING1
+- name: ATT0
+  pins: [JP2.8, R3.G$3.2, U1.GPIO5]
+- name: AVDD
+  pins: [C19.1, C21.1, C22.1, FB1.P$1, U1.AVDD]
+- name: BITCLK_IN
+  pins: [JP3.5, U1.BCK]
+- name: CAP+
+  pins: [C2.1, U1.CAPP]
+- name: CAP-
+  pins: [C2.2, U1.CAPM]
+- name: DATA_IN
+  pins: [JP3.4, U1.DIN]
+- name: DEMPH
+  pins: [C3.1, JP2.10, R8.2, U1.VCOM]
+- name: FILTER
+  pins: [JP2.9, R1.G$1.2, U1.GPIO6]
+- name: LDOO
+  pins: [C13.1, C14.1, U1.LDOO]
+- name: M/S
+  pins: [R3.G$4.2, U1.GPIO4]
+- name: MCLK
+  pins: [JP3.6, R1.G$2.2, U1.SCK]
+- name: MODE1
+  pins: [JP2.4, R15.G$3.2, U1.MODE1]
+- name: MODE2/CS
+  pins: [JP2.5, R15.G$4.2, U1.MODE2]
+- name: MUTE
+  pins: [JP3.7, R1.G$4.2, U1.XSMT]
+- name: OUTL
+  pins: [C7.1, JP3.8, R4.2, X3.TIP, X3.TIP_SW]
+- name: OUTL_2
+  pins: [R4.1, U1.OUTL]
+- name: OUTR
+  pins: [C8.1, JP3.10, R6.2, X3.R2_SW, X3.RING2]
+- name: OUTR_2
+  pins: [R6.1, U1.OUTR]
+- name: SCL/SCK
+  pins: [JP2.7, R3.G$2.2, U1.SCL]
+- name: SDA/MOSI
+  pins: [JP2.6, R3.G$1.2, U1.SDA]
+- name: VIN
+  pins: [C11.1, JP3.1, U2.EN, U2.IN]
+- name: VNEG
+  pins: [C1.1, U1.VNEG]
+- name: WORDSEL_IN
+  pins: [JP3.3, U1.LRCK]
+positions:
+- ref: C1
+  x: 19.56
+  y: 8.0
+  rot: 270.0
+- ref: C11
+  x: 2.86
+  y: 6.99
+- ref: C12
+  x: 2.73
+  y: 13.14
+  rot: 180.0
+- ref: C13
+  x: 5.97
+  y: 7.49
+  rot: 270.0
+- ref: C14
+  x: 7.68
+  y: 7.43
+  rot: 270.0
+- ref: C16
+  x: 14.86
+  y: 5.52
+  rot: 180.0
+- ref: C19
+  x: 19.37
+  y: 13.02
+- ref: C2
+  x: 17.78
+  y: 8.0
+  rot: 90.0
+- ref: C21
+  x: 19.43
+  y: 11.37
+- ref: C22
+  x: 1.91
+  y: 15.94
+  rot: 270.0
+- ref: C3
+  x: 22.48
+  y: 15.88
+  rot: 270.0
+- ref: C7
+  x: 27.3
+  y: 6.16
+- ref: C8
+  x: 29.15
+  y: 17.08
+  rot: 180.0
+- ref: FB1
+  x: 3.87
+  y: 15.88
+  rot: 270.0
+- ref: JP2
+  x: 17.78
+  y: 20.32
+- ref: JP3
+  x: 17.78
+  y: 2.54
+- ref: R1
+  x: 6.67
+  y: 11.24
+  rot: 270.0
+- ref: R15
+  x: 6.67
+  y: 15.37
+  rot: 270.0
+- ref: R3
+  x: 19.05
+  y: 15.81
+  rot: 90.0
+- ref: R4
+  x: 21.4
+  y: 8.0
+  rot: 270.0
+- ref: R6
+  x: 22.03
+  y: 11.43
+  rot: 90.0
+- ref: R8
+  x: 25.15
+  y: 16.95
+  rot: 180.0
+- ref: U1
+  x: 12.64
+  y: 11.43
+  rot: 180.0
+- ref: U2
+  x: 2.98
+  y: 9.84
+  rot: 270.0
+- ref: X3
+  x: 28.83
+  y: 11.43
+  rot: 180.0
+copper_pours:
+- net: AGND
+  layers: [B.Cu, F.Cu]

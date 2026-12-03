@@ -1,0 +1,218 @@
+name: Olimex UEXT-CH390
+slug: olimex-uext-ch390
+source: OLIMEX/UEXT-CH390
+format: kicad10
+description: 'UEXT SPI Ethernet module: Ethernet controller (CH390D), 25MHz crystal'
+tags: [ethernet]
+key_ics: [CH390D]
+outline:
+  width_mm: 21.0
+  height_mm: 50.0
+design_rules:
+  layers: 2
+  min_trace: 0.178mm
+  min_clearance: 0.178mm
+  min_drill: 0.3mm
+  min_via: 0.6mm
+components:
+- ref: C1
+  value: 1nF
+  footprint: '1206'
+  voltage: 2000V
+  tolerance: 10%
+  dielectric: X7R
+- ref: C2
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  tolerance: 20%
+  dielectric: X5R
+- ref: C3
+  value: 1uF
+  footprint: '0402'
+  voltage: 6.3V
+  tolerance: 10%
+  dielectric: X5R
+- ref: C5
+  value: 10uF
+  footprint: '0402'
+  voltage: 6.3V
+  tolerance: 20%
+  dielectric: X5R
+  decouples: U1
+- ref: C6
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  tolerance: 20%
+  dielectric: X5R
+  decouples: U1
+- ref: C7
+  value: 1uF
+  footprint: '0402'
+  voltage: 6.3V
+  tolerance: 10%
+  dielectric: X5R
+  decouples: U1
+- ref: LAN1
+  value: RJ45
+  footprint: RJLBC-060TC1
+  mpn: LPJ4013EDNL
+  pin_count: 12
+  nc_pins: {NC: '6'}
+- ref: Q1
+  value: ABM8-25.000MHZ-D2Y-T/3225
+  footprint: TSX-3.2x2.5mm_GND(3)
+  pin_count: 3
+- ref: R1
+  value: 2.2kohm
+  footprint: '0402'
+- ref: R2
+  value: 2.2kohm
+  footprint: '0402'
+- ref: R3
+  value: 10kohm
+  footprint: '0402'
+  pullup: U1.RSTB
+- ref: U1
+  value: CH390D
+  footprint: QFN-20
+  description: Industrial-grade Ethernet chip with its own 10/100M (MAC) and Physical Layer
+  pin_count: 21
+  nc_pins: {WOL: '7', INT: '14', GPIO3: '15'}
+- ref: UEXT1
+  value: P-B-V-10-LF
+  footprint: GBH-254-SMT-10
+  pin_count: 10
+- ref: pUEXT1
+  value: SH1.0-10P-180D
+  footprint: BM10B-SRSS-TB
+  pin_count: 11
+nets:
+- name: +3.3V
+  pins:
+  - C5.2
+  - C6.2
+  - C7.2
+  - LAN1.AG
+  - LAN1.AY
+  - R3.1
+  - U1.AVDD33@10
+  - U1.AVDD33@6
+  - UEXT1.1
+  - pUEXT1.P1
+- name: /I2C_SCL
+  pins: [UEXT1.5, pUEXT1.P5]
+- name: /I2C_SDA
+  pins: [UEXT1.6, pUEXT1.P6]
+- name: /LAN_Shield
+  pins: [C1.2, LAN1.GND1, LAN1.GND2]
+- name: /LED1SPD
+  pins: [R2.1, U1.LED1SPD]
+- name: /LED2ACT
+  pins: [R1.1, U1.LED2ACT]
+- name: /RD+
+  pins: [LAN1.RD+, U1.MDIRP]
+- name: /RD-
+  pins: [LAN1.RD-, U1.MDIRN]
+- name: /SPI_CLK
+  pins: [U1.SCK, UEXT1.9, pUEXT1.P9]
+- name: /SPI_CS
+  pins: [U1.CS, UEXT1.10, pUEXT1.P10]
+- name: /SPI_MISO
+  pins: [U1.MISO, UEXT1.7, pUEXT1.P7]
+- name: /SPI_MOSI
+  pins: [U1.MOSI, UEXT1.8, pUEXT1.P8]
+- name: /TD+
+  pins: [LAN1.TD+, U1.MDITP]
+- name: /TD-
+  pins: [LAN1.TD-, U1.MDITN]
+- name: /UART_RX
+  pins: [UEXT1.4, pUEXT1.P4]
+- name: /UART_TX
+  pins: [UEXT1.3, pUEXT1.P3]
+- name: /VDDK
+  pins: [C3.2, U1.RSVD, U1.VDDK]
+- name: GND
+  pins:
+  - C1.1
+  - C2.1
+  - C3.1
+  - C5.1
+  - C6.1
+  - C7.1
+  - Q1.case@3
+  - U1.GND@21
+  - UEXT1.2
+  - pUEXT1.P0@0
+  - pUEXT1.P2
+- name: Net-(LAN1-COM)
+  pins: [C2.2, LAN1.COM]
+- name: Net-(LAN1-KG)
+  pins: [LAN1.KG, R1.2]
+- name: Net-(LAN1-KY)
+  pins: [LAN1.KY, R2.2]
+- name: Net-(U1-RSTB)
+  pins: [R3.2, U1.RSTB]
+- name: Net-(U1-XI)
+  pins: [Q1.1, U1.XI]
+- name: Net-(U1-XO)
+  pins: [Q1.2, U1.XO]
+positions:
+- ref: C1
+  x: 125.73
+  y: 66.93
+  rot: 180.0
+- ref: C2
+  x: 140.72
+  y: 67.56
+  rot: 90.0
+- ref: C3
+  x: 133.6
+  y: 66.93
+  rot: -90.0
+- ref: C5
+  x: 130.43
+  y: 66.67
+  rot: -90.0
+- ref: C6
+  x: 129.41
+  y: 66.67
+  rot: -90.0
+- ref: C7
+  x: 130.18
+  y: 74.68
+  rot: 180.0
+- ref: LAN1
+  x: 133.0
+  y: 54.5
+  rot: 180.0
+- ref: Q1
+  x: 136.4
+  y: 67.56
+  rot: 180.0
+- ref: R1
+  x: 133.73
+  y: 74.68
+  rot: 180.0
+- ref: R2
+  x: 135.76
+  y: 74.68
+- ref: R3
+  x: 135.25
+  y: 72.64
+  rot: 90.0
+- ref: U1
+  x: 131.95
+  y: 71.5
+  rot: 180.0
+- ref: UEXT1
+  x: 133.0
+  y: 87.0
+- ref: pUEXT1
+  x: 133.0
+  y: 77.5
+copper_pours:
+- net: ''
+  layers: [F.Cu]
+  keepout: true

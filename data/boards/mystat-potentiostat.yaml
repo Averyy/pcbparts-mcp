@@ -226,7 +226,7 @@ components:
   mpn: C2012X7R1V475K125AC
   decouples: U4
 - ref: FB1
-  value: Ferrite_Bead
+  value: ILBB0805ER320V
   footprint: 0805
   manufacturer: Vishay Dale
   mpn: ILBB0805ER320V

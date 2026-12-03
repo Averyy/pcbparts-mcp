@@ -15,9 +15,6 @@ design_rules:
   min_drill: 0.2mm
   min_via: 0.45mm
 components:
-- ref: A1
-  value: '2022'
-  footprint: ahoi-mask
 - ref: C1
   value: 4.7uF
   footprint: 0805
@@ -262,10 +259,6 @@ nets:
 - name: VM
   pins: [C4.1, L2.2, U5.VM]
 positions:
-- ref: A1
-  x: 94.2
-  y: 76.75
-  rot: -11.0
 - ref: C1
   x: 152.45
   y: 69.29

@@ -104,7 +104,7 @@ components:
   footprint: TB3-DG306-5.0_3P
   pin_count: 3
 - ref: D1
-  value: SMAJ58A/SMA
+  value: SMAJ58A
   footprint: SMA-KA
 - ref: D10
   value: 1N4148W
@@ -125,7 +125,7 @@ components:
   value: 1N4148W
   footprint: SOD-123_1C-2A_KA
 - ref: D6
-  value: SS310/SMA
+  value: SS310
   footprint: SMA-KA
 - ref: D7
   value: 1N5822/SS34/SMA
@@ -140,9 +140,6 @@ components:
   value: WPM2015-3/TR
   footprint: SOT23
   pin_count: 3
-- ref: GND1
-  value: TESTPAD
-  footprint: TEST_PAD40x70_SQUARE
 - ref: IN1
   value: DG306-5.0-2P
   footprint: TB2-DG306-5.0_2P
@@ -368,13 +365,12 @@ components:
   value: ESP32-C6-WROOM-1
   footprint: ESP32-C6-WROOM-1-xx-UNIVERSAL_MODULE
   mpn: ESP32-C6-WROOM-1-N4
-  pin_count: 30
-  nc_pins: {'22': '22', Past: Past}
+  pin_count: 29
+  nc_pins: {'22': '22'}
 - ref: UEXT1
   value: P-B-V-10-LF
   footprint: GBH-254-SMT-10
-  pin_count: 11
-  nc_pins: {past: past}
+  pin_count: 10
 - ref: UEXT2
   value: JST SH 10-pin
   footprint: SM10B-SRSS-TB
@@ -502,7 +498,6 @@ nets:
   - C9.2
   - D1.2
   - D6.2
-  - GND1.1
   - OPT1.3
   - OPT2.3
   - OPT3.3
@@ -729,9 +724,6 @@ positions:
 - ref: FET1
   x: 109.73
   y: 93.22
-- ref: GND1
-  x: 176.53
-  y: 123.57
 - ref: IN1
   x: 116.0
   y: 120.5

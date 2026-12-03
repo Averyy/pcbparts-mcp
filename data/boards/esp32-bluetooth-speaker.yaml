@@ -22,43 +22,33 @@ components:
 - ref: C10
   value: 220nF
   footprint: 0805
-  description: Unpolarized capacitor, small symbol
 - ref: C11
   value: 680nF
   footprint: 0805
-  description: Unpolarized capacitor, small symbol
 - ref: C12
   value: 680nF
   footprint: 0805
-  description: Unpolarized capacitor, small symbol
 - ref: C13
   value: 680nF
   footprint: 0805
-  description: Unpolarized capacitor, small symbol
 - ref: C14
   value: 680nF
   footprint: 0805
-  description: Unpolarized capacitor, small symbol
 - ref: C15
   value: 1nF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
 - ref: C16
   value: 1nF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
 - ref: C17
   value: 1nF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
 - ref: C18
   value: 1nF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
 - ref: C19
   value: 10nF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
 - ref: C2
   value: 100nF
   footprint: 0805
@@ -66,70 +56,54 @@ components:
 - ref: C20
   value: 10nF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
 - ref: C21
   value: 10nF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
 - ref: C22
   value: 10nF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
 - ref: C23
   value: 1uF
   footprint: 0805
-  description: Unpolarized capacitor, small symbol
 - ref: C24
   value: 1uF
   footprint: 0805
-  description: Unpolarized capacitor, small symbol
 - ref: C25
   value: 1uF
   footprint: 0805
-  description: Unpolarized capacitor, small symbol
 - ref: C26
   value: 1uF
   footprint: 0805
-  description: Unpolarized capacitor, small symbol
 - ref: C27
   value: 1uF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C28
   value: 100nF
   footprint: 0805
-  description: Unpolarized capacitor, small symbol
   decouples: U2
 - ref: C29
   value: 10uF
   footprint: '1206'
-  description: capacitor, small US symbol
   decouples: U2
 - ref: C3
   value: 220uF
   footprint: '1210'
-  description: capacitor, US symbol
   decouples: U1
 - ref: C30
   value: 2.2uF
   footprint: 0805
-  description: Unpolarized capacitor, small symbol
 - ref: C31
   value: 2.2nF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
 - ref: C32
   value: 2.2nF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
 - ref: C33
   value: 100nF
   footprint: 0805
-  description: Unpolarized capacitor, small symbol
 - ref: C34
   value: 2.2uF
   footprint: 0805
-  description: Unpolarized capacitor, small symbol
 - ref: C35
   value: 1nF
   footprint: '0603'
@@ -143,12 +117,10 @@ components:
 - ref: C38
   value: 10uF
   footprint: '1210'
-  description: capacitor, small US symbol
   decouples: U4
 - ref: C39
   value: 100nF
   footprint: 0805
-  description: Unpolarized capacitor, small symbol
   decouples: U4
 - ref: C4
   value: 1nF
@@ -157,45 +129,35 @@ components:
 - ref: C40
   value: 10uF
   footprint: '1210'
-  description: Unpolarized capacitor, small symbol
 - ref: C41
   value: 100nF
   footprint: 0805
-  description: Unpolarized capacitor, small symbol
 - ref: C42
   value: 100nF
   footprint: 0805
-  description: Unpolarized capacitor, small symbol
   decouples: U5
 - ref: C43
   value: 1uF
   footprint: 0805
-  description: Unpolarized capacitor, small symbol
 - ref: C44
   value: 100nF
   footprint: 0805
-  description: Unpolarized capacitor, small symbol
   decouples: U5
 - ref: C45
   value: 100nF
   footprint: 0805
-  description: Unpolarized capacitor, small symbol
 - ref: C46
   value: 10uF
   footprint: '1210'
-  description: capacitor, small US symbol
 - ref: C47
   value: 100nF
   footprint: 0805
-  description: Unpolarized capacitor, small symbol
 - ref: C48
   value: 3.3uF
   footprint: 0805
-  description: Unpolarized capacitor, small symbol
 - ref: C49
   value: 100nF
   footprint: 0805
-  description: Unpolarized capacitor, small symbol
 - ref: C5
   value: 100nF
   footprint: 0805
@@ -203,38 +165,30 @@ components:
 - ref: C50
   value: 100nF
   footprint: 0805
-  description: Unpolarized capacitor, small symbol
 - ref: C51
   value: 100nF
   footprint: 0805
-  description: Unpolarized capacitor, small symbol
 - ref: C52
   value: 100nF
   footprint: 0805
-  description: Unpolarized capacitor, small symbol
   decouples: U7
 - ref: C53
   value: 100nF
   footprint: 0805
-  description: Unpolarized capacitor, small symbol
   decouples: U7
 - ref: C6
   value: 220uF
   footprint: '1210'
-  description: capacitor, US symbol
   decouples: U1
 - ref: C7
   value: 220nF
   footprint: 0805
-  description: Unpolarized capacitor, small symbol
 - ref: C8
   value: 220nF
   footprint: 0805
-  description: Unpolarized capacitor, small symbol
 - ref: C9
   value: 220nF
   footprint: 0805
-  description: Unpolarized capacitor, small symbol
 - ref: D1
   value: BAT60A
   footprint: SOD-323
@@ -365,11 +319,9 @@ components:
 - ref: R25
   value: 100kohm
   footprint: '0402'
-  description: Resistor, small symbol
 - ref: R26
   value: 20kohm
   footprint: '0402'
-  description: Resistor, small symbol
   pulldown: U1.GAIN/SLV
 - ref: R27
   value: 1kohm

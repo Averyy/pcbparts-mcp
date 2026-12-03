@@ -231,12 +231,6 @@ components:
 - ref: R8
   value: 10ohm
   footprint: '0402'
-- ref: SWIO8
-  value: TPTP11R
-  footprint: TestPoint_Pad_1.0x1.0
-- ref: SWIO9
-  value: TPTP11R
-  footprint: TestPoint_Pad_1.0x1.0
 - ref: U$10
   value: ECS-.327-12.5-34B
   footprint: ECX-31B
@@ -519,9 +513,9 @@ nets:
   - U6.GND
   - U7.GND
 - name: I2C2_SCL_1V8
-  pins: [R16.1, SWIO9.1, U$18.SCL, U2.SLAVE_SCL, U7.A1]
+  pins: [R16.1, U$18.SCL, U2.SLAVE_SCL, U7.A1]
 - name: I2C2_SDA_1V8
-  pins: [R15.1, SWIO8.1, U$18.SDA, U2.SLAVE_SDA, U7.A2]
+  pins: [R15.1, U$18.SDA, U2.SLAVE_SDA, U7.A2]
 - name: Net-(C11-P$1)
   pins: [C11.P$1, U2.VCORE]
 - name: Net-(C2-P$1)
@@ -804,16 +798,6 @@ positions:
   x: 166.55
   y: 103.55
   rot: 90.0
-- ref: SWIO8
-  x: 155.7
-  y: 105.25
-  rot: 180.0
-  side: back
-- ref: SWIO9
-  x: 158.0
-  y: 105.27
-  rot: 180.0
-  side: back
 - ref: U$10
   x: 163.95
   y: 103.65

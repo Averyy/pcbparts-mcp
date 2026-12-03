@@ -1,0 +1,207 @@
+name: Adafruit CP2105 Friend
+slug: adafruit-cp2105-friend
+source: adafruit/Adafruit-CP2105-Friend-PCB
+format: eagle
+description: Dual-UART USB bridge (CP2105) with USB-C, powered from the CP2105's internal 3.3V LDO
+tags: [usb]
+key_ics: [CP2105]
+outline:
+  width_mm: 17.78
+  height_mm: 27.94
+design_rules:
+  layers: 2
+  min_trace: 8mil
+  min_clearance: 8mil
+  min_drill: 15.5mil
+  min_via: 8mil
+components:
+- ref: C1
+  value: 100nF
+  footprint: '0603'
+- ref: C2
+  value: 10uF
+  footprint: 0805
+- ref: C3
+  value: 10uF
+  footprint: 0805
+- ref: C4
+  value: 10uF
+  footprint: 0805
+- ref: C5
+  value: 10uF
+  footprint: 0805
+- ref: JP1
+  value: 1x6 header
+  footprint: 1X06
+  pin_count: 6
+- ref: JP2
+  value: 1x8 header
+  footprint: 1X08
+  pin_count: 8
+- ref: JP4
+  value: 1x8 header
+  footprint: 1X08
+  pin_count: 8
+- ref: R3
+  value: 5.1kohm
+  footprint: '0603'
+  pulldown: CC2
+- ref: R4
+  value: 5.1kohm
+  footprint: '0603'
+  pulldown: CC1
+- ref: R5
+  value: 47kohm
+  footprint: '0603'
+- ref: R6
+  value: 24kohm
+  footprint: '0603'
+- ref: R7
+  value: 47kohm
+  footprint: '0603'
+  pullup: RST
+- ref: X1
+  value: CP2105
+  footprint: QFN24_4MM
+  pin_count: 25
+  nc_pins: {GPIO2_S/DSR2: '22', GPIO0_S/DCD2: '24'}
+- ref: X2
+  value: Type C
+  footprint: USB-C
+  lcsc: C165948
+  description: USB Type-C USB 2.0
+  pin_count: 16
+  nc_pins: {SBU1: A8, SBU2: B8, MT: M1 M2 M3 M4}
+nets:
+- name: 3.3V
+  pins: [C1.1, C3.1, JP4.1, R7.2, X1.VDD, X1.VIO]
+  class: Power
+  trace_width: '0.3048'
+- name: CC1
+  pins: [R4.2, X2.CC1]
+- name: CC2
+  pins: [R3.2, X2.CC2]
+- name: CTS1
+  pins: [JP4.3, X1.ECTS]
+- name: CTS2
+  pins: [JP2.8, X1.CTS2]
+- name: D+
+  pins: [X1.D+, X2.D+]
+- name: D-
+  pins: [X1.D-, X2.D-]
+- name: DSR1
+  pins: [JP4.2, X1.GPIO1_E/EDSR]
+- name: DTR1
+  pins: [JP4.7, X1.GPIO0_E/EDTR]
+- name: DTR2
+  pins: [JP2.4, X1.GPIO1_S/DTR2]
+- name: GND
+  pins:
+  - C1.2
+  - C2.2
+  - C3.2
+  - C4.2
+  - C5.2
+  - JP1.1
+  - JP2.2
+  - R3.1
+  - R4.1
+  - R5.1
+  - X1.GND
+  - X2.GND
+  class: Power
+  trace_width: '0.3048'
+- name: N$3
+  pins: [C5.1, X1.VPP/EDCD]
+- name: RI1
+  pins: [JP4.8, X1.ERI/!SUSPEND]
+- name: RI2
+  pins: [JP2.3, X1.RI2/!SUSPEND]
+- name: RST
+  pins: [R7.1, X1.#RST]
+- name: RTS1
+  pins: [JP4.4, X1.ERTS]
+- name: RTS2
+  pins: [JP2.7, X1.RTS2]
+- name: RX1
+  pins: [JP1.2, JP4.5, X1.ERXD]
+- name: RX2
+  pins: [JP1.4, JP2.6, X1.RXD2]
+- name: TX1
+  pins: [JP1.3, JP4.6, X1.ETXD]
+- name: TX2
+  pins: [JP1.5, JP2.5, X1.TXD2]
+- name: VBUS
+  pins:
+  - C2.1
+  - C4.1
+  - JP1.6
+  - JP2.1
+  - R6.2
+  - X1.REGIN
+  - X2.VBUS
+  class: Power
+  trace_width: '0.3048'
+- name: VBUS_DETECT
+  pins: [R5.2, R6.1, X1.VBUS]
+positions:
+- ref: C1
+  x: 6.99
+  y: 16.7
+  rot: 180.0
+- ref: C2
+  x: 11.75
+  y: 18.48
+  rot: 270.0
+- ref: C3
+  x: 6.73
+  y: 18.29
+  rot: 180.0
+- ref: C4
+  x: 11.18
+  y: 8.7
+  rot: 180.0
+- ref: C5
+  x: 6.67
+  y: 8.0
+  rot: 180.0
+- ref: JP1
+  x: 8.89
+  y: 2.54
+- ref: JP2
+  x: 15.24
+  y: 13.97
+  rot: 270.0
+- ref: JP4
+  x: 2.54
+  y: 13.97
+  rot: 270.0
+- ref: R3
+  x: 6.6
+  y: 19.94
+- ref: R4
+  x: 10.1
+  y: 18.99
+  rot: 90.0
+- ref: R5
+  x: 4.32
+  y: 17.97
+  rot: 270.0
+- ref: R6
+  x: 12.0
+  y: 15.68
+- ref: R7
+  x: 5.27
+  y: 13.78
+  rot: 90.0
+- ref: X1
+  x: 8.89
+  y: 12.7
+  rot: 270.0
+- ref: X2
+  x: 8.89
+  y: 23.75
+  rot: 180.0
+copper_pours:
+- net: GND
+  layers: [B.Cu, F.Cu]

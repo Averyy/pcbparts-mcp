@@ -59,11 +59,13 @@ components:
   value: 68ohm
   footprint: '0603'
 - ref: R2
-  value: 4,7K
+  value: 4.7kohm
   footprint: '0603'
+  pullup: U1.4
 - ref: R3
-  value: 4,7K
+  value: 4.7kohm
   footprint: '0603'
+  pullup: U1.3
 - ref: R4
   value: 2kohm
   footprint: '0603'

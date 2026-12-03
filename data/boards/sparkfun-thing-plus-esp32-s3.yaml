@@ -285,9 +285,10 @@ components:
   pin_count: 6
   nc_pins: {I/O1: '1', I/O2: '3'}
 - ref: U3
-  value: ESP32-S3-MINI
+  value: ESP32-S3-MINI-1
   footprint: ESP32-MINI
   prod_id: IC-20979
+  mpn: ESP32-S3-MINI-1-N4R2
   pin_count: 65
   nc_pins: {IOA3: '7', IO26: '26', IO36: '32', IO37: '33', IO41: '37'}
 - ref: U4

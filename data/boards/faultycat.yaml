@@ -2,9 +2,10 @@ name: FaultyCat
 slug: faultycat
 source: ElectronicCats/faultycat
 format: kicad9
-description: 'Electromagnetic fault injection: high-voltage pulse generation, coil driver for EMFI'
-tags: [security]
-key_ics: [RP2040, AP2112K-3.3, TXS0108EPW, TLV75718PDBV, SN74LVC1T45DBV]
+description: 'Fault-injection tool: MCU (RP2040), EMFI high-voltage pulser with IGBT switch (RGT16BM65D) into an SMA injection
+  coil'
+tags: [level-shifting, security]
+key_ics: [RP2040, RGT16BM65D, TXS0108E]
 outline:
   width_mm: 51.16
   height_mm: 124.17
@@ -90,6 +91,17 @@ components:
   value: 100nF
   footprint: '0603'
   lcsc: C14663
+- ref: C23
+  value: 10uF
+  footprint: '0402'
+  lcsc: C15525
+  mpn: CL05A106MQ5NUNC
+  decouples: U5
+- ref: C24
+  value: 10uF
+  footprint: '0402'
+  lcsc: C15525
+  mpn: CL05A106MQ5NUNC
 - ref: C3
   value: 4.7uF
   footprint: 0805
@@ -469,7 +481,7 @@ nets:
 - name: +1V2
   pins: [C11.1, C12.1, C9.1, U3.DVDD@23, U3.DVDD@50, U3.VREG_VOUT]
 - name: +1V8
-  pins: [SW7.1, U5.OUT]
+  pins: [C23.1, SW7.1, U5.OUT]
 - name: +3V3
   pins:
   - C13.1
@@ -577,7 +589,14 @@ nets:
 - name: /TRIGGER_VREF
   pins: [J10.Pin_1, J10.Pin_2, U6.VCCB]
 - name: /VIN
-  pins: [C5.1, SW2.B, U1.EN, U1.VIN, U5.EN, U5.IN]
+  pins:
+  - C24.1
+  - C5.1
+  - SW2.B
+  - U1.EN
+  - U1.VIN
+  - U5.EN
+  - U5.IN
 - name: /VREF
   pins: [J3.Pin_1, SW7.4]
 - name: /VREFOUT
@@ -601,6 +620,8 @@ nets:
   - C20.2
   - C21.1
   - C22.2
+  - C23.2
+  - C24.2
   - C3.2
   - C5.2
   - C6.2
@@ -778,6 +799,14 @@ positions:
   x: 93.13
   y: 47.72
   rot: 180.0
+- ref: C23
+  x: 121.44
+  y: 36.32
+  rot: 90.0
+- ref: C24
+  x: 116.81
+  y: 36.28
+  rot: -90.0
 - ref: C3
   x: 117.62
   y: 108.85

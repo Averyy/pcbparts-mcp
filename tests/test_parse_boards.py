@@ -991,6 +991,91 @@ class TestDimensionAttributes:
         from parsers.common import build_attributes
         assert build_attributes({"HEIGHT": height}) == {"height": height}
 
+    def test_lcsc_number_in_mpn_field_is_an_lcsc_number(self):
+        # The Daikin S21 adapter's MPN fields hold LCSC numbers (C5137770, C25744)
+        from parsers.common import build_attributes
+        assert build_attributes({"MPN": "C5137770"}) == {"lcsc": "C5137770"}
+        assert build_attributes({"MPN": "CL10A225KP8NNNC"}) == {"mpn": "CL10A225KP8NNNC"}
+
+
+class TestKicadStringEscapes:
+    """KiCad writes a line break in a quoted field as \\r or \\n: CANberry's DigiKey numbers ended
+    in the two characters "\\r", and CM5 Minima's RJ45 description held "\\n" and indents."""
+
+    def test_escapes_are_read_as_characters(self):
+        from parsers.kicad import _parse_sexpr
+        tree = _parse_sexpr(r'(property "DigiKey" "1276-1000-1-ND\r" "a\"b\\c\td")')
+        assert tree == [["property", "DigiKey", "1276-1000-1-ND\r", 'a"b\\c\td']]
+
+    def test_fields_become_one_line(self):
+        from parsers.common import build_attributes
+        attrs = build_attributes({
+            "DigiKey": "1276-1000-1-ND\r",
+            "Description": "\n      \n  1 Port RJ45\n   AutoMDIX\n   \n",
+        })
+        assert attrs["digikey"] == "1276-1000-1-ND"
+        assert attrs["description"] == "1 Port RJ45 AutoMDIX"
+
+    def test_reused_sheet_keeps_every_copy(self, tmp_path):
+        """A sheet placed twice repeats its symbols' uuids, each copy with its own reference: keyed
+        by uuid alone only the first copy's parts were kept (OpenESC kept 1 of its 4 MCUs)."""
+        from parsers.kicad import parse_schematic
+        sheets = "".join(
+            f'(sheet (at 0 0) (uuid "s{n}") (property "Sheetname" "ch{n}") (property "Sheetfile" "ch.kicad_sch"))'
+            for n in (1, 2))
+        (tmp_path / "root.kicad_sch").write_text(
+            f'(kicad_sch (version 20231120) (uuid "root") (lib_symbols) {sheets})', encoding="utf-8")
+        (tmp_path / "ch.kicad_sch").write_text(
+            '(kicad_sch (version 20231120) (uuid "ch") (lib_symbols)'
+            ' (symbol (lib_id "Device:R") (uuid "r") (property "Reference" "R?") (property "Value" "10k")'
+            ' (property "Footprint" "Resistor_SMD:R_0603_1608Metric")'
+            ' (instances (project "p" (path "/root/s1" (reference "R1") (unit 1))'
+            ' (path "/root/s2" (reference "R2") (unit 1))))))', encoding="utf-8")
+        parts, _ = parse_schematic(tmp_path / "root.kicad_sch")
+        assert sorted(c.ref for c in parts) == ["R1", "R2"]
+
+    def test_kicad6_reused_sheet_takes_references_from_symbol_instances(self, tmp_path):
+        """KiCad 6 keeps each copy's reference in the root's symbol_instances, not in the symbol: the
+        10BASE-T1L switch's PHY sheet, placed 7 times, kept 321 of its 777 parts."""
+        from parsers.kicad import parse_schematic
+        sheets = "".join(
+            f'(sheet (at 0 0) (uuid "s{n}") (property "Sheet name" "ch{n}") (property "Sheet file" "ch.kicad_sch"))'
+            for n in (1, 2))
+        (tmp_path / "root.kicad_sch").write_text(
+            f'(kicad_sch (version 20211123) (uuid "root") (lib_symbols) {sheets}'
+            ' (symbol_instances (path "/s1/r" (reference "R1") (unit 1))'
+            ' (path "/s2/r" (reference "R2") (unit 1))))', encoding="utf-8")
+        (tmp_path / "ch.kicad_sch").write_text(
+            '(kicad_sch (version 20211123) (uuid "ch") (lib_symbols)'
+            ' (symbol (lib_id "Device:R") (uuid "r") (property "Reference" "R1") (property "Value" "10k")'
+            ' (property "Footprint" "Resistor_SMD:R_0603_1608Metric")))', encoding="utf-8")
+        parts, _ = parse_schematic(tmp_path / "root.kicad_sch")
+        assert sorted(c.ref for c in parts) == ["R1", "R2"]
+
+    def test_library_only_footprint_is_no_footprint(self, tmp_path):
+        """EasyEDA Pro exports give frame and shield symbols "ProPrj_x-easyedapro:" and no footprint
+        name: Keycard's nine "Sort_Symbol" frames and the Wio LR1121's "RF Shielding" aren't parts."""
+        from parsers.kicad import parse_schematic
+        symbols = "".join(
+            f'(symbol (lib_id "L:{ref}") (uuid "{ref}") (property "Reference" "{ref}")'
+            f' (property "Value" "{value}") (property "Footprint" "{fp}"))'
+            for ref, value, fp in [("U1", "Sort_Symbol", "ProPrj_Seg-easyedapro:"),
+                                   ("U2", "STM32H573VIT6", "ProPrj_Seg-easyedapro:LQFP-100")])
+        (tmp_path / "root.kicad_sch").write_text(
+            f'(kicad_sch (version 20231120) (uuid "root") (lib_symbols) {symbols})', encoding="utf-8")
+        parts, _ = parse_schematic(tmp_path / "root.kicad_sch")
+        assert [c.ref for c in parts] == ["U2"]
+
+    def test_registered_boards_hold_no_escapes(self):
+        import yaml
+        boards = Path(__file__).resolve().parent.parent / "data" / "boards"
+        for slug in ("canberry", "covg-daq-v2", "cm5-minima-rev2", "open-echo-sonar"):
+            path = boards / f"{slug}.yaml"
+            if path.exists():
+                text = path.read_text(encoding="utf-8")
+                assert "\\r" not in text and "\\n" not in text, slug
+                yaml.safe_load(text)
+
 
 class TestValueCleanup:
     def test_backslash_n(self):
@@ -1310,6 +1395,16 @@ class TestJunkRefPlaceholders:
         assert not self.is_junk("R10")
 
 
+class TestKeyIcsFromCoverage:
+    def test_nordic_names_in_nordic_case(self):
+        # The parenthesized-name rule needs a capital first letter: "(nPM1300)" and the nRF53/54/91
+        # names were dropped from ZSWatch's and RoyalBlue54L's key ICs.
+        from parse_boards import extract_key_ics
+        ics = extract_key_ics("nRF5340 module with PMIC (nPM1300), nRF54L15 SoC, nRF9160 modem, nRF52840 debugger")
+        assert {"nRF5340", "nPM1300", "nRF54L15", "nRF9160", "nRF52840"} <= set(ics)
+        assert "LVDS" not in extract_key_ics("FPGA I/O (LVDS) to the DAQ board")  # COVG DAQ v2: a standard, no IC
+
+
 # ---------------------------------------------------------------------------
 # Key ICs from Components (Step 6)
 # ---------------------------------------------------------------------------
@@ -1412,6 +1507,9 @@ class TestAuditedBoardValues:
 
     @pytest.mark.parametrize("raw,ref,expected", [
         ("1F", "C5", "1000000uF"),  # Artemis supercap, explicit farads
+        ("0 ohms", "C112", "0ohm"),  # AMSAT's 0-ohm links in capacitor positions
+        ("${ERC_ERROR TODO}TODO", "R8", "TODO"),  # trellis-core: KiCad ERC text variable, value undecided
+        ("4.3nH", "C42", "4.3nH"),  # Voice PE's inductor with a C reference
         ("1000000uF", "C6", "1000000uF"),
         ("0.1u", "C1", "100nF"),
         ("4.7uF", "C2", "4.7uF"),
@@ -1552,7 +1650,7 @@ class TestReferenceBoardMetadataAndFerrites:
         ("7427934", "R1", "7.42793Mohm"),
         # Known decoder hazards are deliberately outside this fix.
         ("SRP05203R3K", "L1", "5.2033mH"),
-        ("XAL6030-182MEC", "L1", "1.8mH"),
+        ("XAL6030-182MEC", "L1", "1.8uH"),  # Coilcraft codes are nH (was pinned at 1.8mH)
         ("BDCD002520121R0MS1", "L1", "2520.12mH"),
         ("ECS-MPI4040R2-100-R", "L1", "4.0402mH"),
     ])
@@ -1759,7 +1857,7 @@ class TestElectricalValueProperties:
         assert value_from_properties('RC0402JR-0710KL', 'R1', {'id': '10K'}, attrs) == '10K'
         assert attrs['mpn'] == 'EXPLICIT-123'
 
-    @pytest.mark.parametrize('ref', ['R?1', 'R?2', 'U?1'])
+    @pytest.mark.parametrize('ref', ['R?', 'U?', '?'])
     def test_unannotated_refs_are_excluded_and_reported(self, tmp_path, caplog, ref):
         from parsers.common import is_junk_ref
         from parsers.kicad import parse_schematic
@@ -1767,9 +1865,22 @@ class TestElectricalValueProperties:
         sch = tmp_path / 'unannotated.kicad_sch'
         sch.write_text(f'''(kicad_sch (uuid "root")
           (symbol (uuid "part") (property "Reference" "{ref}")
-            (property "Value" "LM317DCYR") (property "Footprint" "Device:SOT-223"))))''')
+            (property "Value" "LM317DCYR") (property "Footprint" "Device:SOT-223"))))''', encoding="utf-8")
         assert parse_schematic(sch)[0] == []
         assert f'Excluding unannotated reference {ref}' in caplog.text
+
+    @pytest.mark.parametrize('ref', ['R?1', 'R?2', 'U?1'])
+    def test_a_number_after_the_question_mark_is_an_annotation(self, tmp_path, ref):
+        """MTE USB Hub's LM317 U?1 and its divider R?1/R?2 are on the layout under these references
+        (they were excluded as unannotated, and this test pinned that, until 2026-12)."""
+        from parsers.common import is_junk_ref
+        from parsers.kicad import parse_schematic
+        assert not is_junk_ref(ref)
+        sch = tmp_path / 'annotated.kicad_sch'
+        sch.write_text(f'''(kicad_sch (uuid "root")
+          (symbol (uuid "part") (property "Reference" "{ref}")
+            (property "Value" "LM317DCYR") (property "Footprint" "Device:SOT-223"))))''', encoding="utf-8")
+        assert [c.ref for c in parse_schematic(sch)[0]] == [ref]
 
 
 @pytest.mark.parametrize('raw,expected', [
@@ -2041,6 +2152,69 @@ $EndSCHEMATC
         assert pins == {'R1': {'1': '1', '2': '2'}, 'R2': {'1': '1', '2': '2'}}
         assert connected == {'R1': {'1'}, 'R2': {'1'}}
 
+    @pytest.mark.parametrize("version,expected", [
+        ("20260206", ["U1.GPIO9", "U1.2"]),      # KiCad 10 appends the pad number ("~_2": unnamed)
+        ("20241229", ["U1.GPIO9_1", "U1.~_2"]),  # KiCad 9 and older: the name is the pin's own
+    ])
+    def test_kicad10_pin_names_lose_the_appended_pad_number(self, tmp_path, version, expected):
+        from parsers.kicad import parse_pcb
+        pcb = tmp_path / 'b.kicad_pcb'
+        pcb.write_text(f'(kicad_pcb (version {version}) (net 1 "SIG") (net 2 "OTHER")'
+                       ' (footprint "X" (property "Reference" "U1") (at 0 0)'
+                       ' (pad "1" smd rect (net 1 "SIG") (pinfunction "GPIO9_1"))'
+                       ' (pad "2" smd rect (net 2 "OTHER") (pinfunction "~_2")))'
+                       ' (footprint "X" (property "Reference" "R1") (at 1 0)'
+                       ' (pad "1" smd rect (net 1 "SIG")) (pad "2" smd rect (net 2 "OTHER"))))',
+                       encoding="utf-8")
+        _, _, _, nets, _ = parse_pcb(pcb, {"U1", "R1"})
+        assert sorted(p for n in nets for p in n.pins if p.startswith("U1.")) == sorted(expected)
+
+    def test_kicad10_pin_names_without_pad_numbers_stay(self, tmp_path):
+        # Not every KiCad 10 layout appends pad numbers: ZSWatch's connector pins are plain "Pin_1"
+        from parsers.kicad import parse_pcb
+        pcb = tmp_path / 'b.kicad_pcb'
+        pcb.write_text('(kicad_pcb (version 20260206) (net 1 "SIG")'
+                       ' (footprint "X" (property "Reference" "J1") (at 0 0)'
+                       ' (pad "1" smd rect (net 1 "SIG") (pinfunction "Pin_1"))'
+                       ' (pad "2" smd rect (net 1 "SIG") (pinfunction "Pin_3")))'
+                       ' (footprint "X" (property "Reference" "R1") (at 1 0) (pad "1" smd rect (net 1 "SIG"))))',
+                       encoding="utf-8")
+        _, _, _, nets, _ = parse_pcb(pcb, {"J1", "R1"})
+        assert sorted(p for n in nets for p in n.pins if p.startswith("J1.")) == ["J1.Pin_1", "J1.Pin_3"]
+
+    def test_pin_named_like_another_pad_is_labelled_with_its_pad(self, tmp_path):
+        """An Artix-7's mode pin M1 is ball U10 while ball M1 is an unused I/O: "U1.M1" read as ball M1."""
+        from parsers.kicad import parse_pcb
+        pcb = tmp_path / 'b.kicad_pcb'
+        pcb.write_text('(kicad_pcb (version 20240108) (net 1 "GND")'
+                       ' (footprint "BGA" (property "Reference" "U1") (at 0 0)'
+                       ' (pad "U10" smd circle (net 1 "GND") (pinfunction "M1"))'
+                       ' (pad "M1" smd circle (pinfunction "IO_L15P")) (pad "A1" smd circle (net 1 "GND") (pinfunction "GND")))'
+                       ' (footprint "X" (property "Reference" "R1") (at 1 0) (pad "1" smd rect (net 1 "GND"))))',
+                       encoding="utf-8")
+        _, _, _, nets, _ = parse_pcb(pcb, {"U1", "R1"})
+        assert sorted(p for n in nets for p in n.pins if p.startswith("U1.")) == ["U1.GND", "U1.M1@U10"]
+
+    def test_freely_named_copper_layers_count(self, tmp_path):
+        # KiCad 5 and imports name copper freely; PocketBeagle and the 16-layer PLC77 Glitcher read as 2
+        from parsers.kicad import parse_pcb
+        pcb = tmp_path / 'b.kicad_pcb'
+        pcb.write_text('(kicad_pcb (version 20171130) (layers (0 Top signal) (1 GND power) (2 Route2 signal)'
+                       ' (31 Bottom signal) (44 Edge.Cuts user)))', encoding="utf-8")
+        _, _, rules, _, _ = parse_pcb(pcb, set())
+        assert rules.layers == 4
+
+    def test_user_signal_layers_are_not_copper(self, tmp_path):
+        """KiCad 9 types its User.1-User.9 drawing layers "signal": a 4-layer charger read as 13."""
+        from parsers.kicad import parse_pcb
+        user = "".join(f'({49 + n} "User.{n}" signal)' for n in range(1, 10))
+        pcb = tmp_path / 'b.kicad_pcb'
+        pcb.write_text('(kicad_pcb (version 20240108) (layers (0 "F.Cu" signal) (1 "In1.Cu" signal) '
+                       f'(2 "In2.Cu" signal) (31 "B.Cu" signal) (44 "Edge.Cuts" user) {user}))',
+                       encoding="utf-8")
+        _, _, rules, _, _ = parse_pcb(pcb, set())
+        assert rules.layers == 4
+
     def test_legacy_stable_paths_disambiguate_duplicate_pcb_references(self, tmp_path):
         from parsers.kicad import parse_pcb
         from parsers.kicad_legacy import reference_paths
@@ -2160,7 +2334,8 @@ def test_unvalued_fitted_parts_are_named_by_their_symbol(tmp_path):
     ]))
     parts = {c.ref: c for c in parse_schematic(sch)[0]}
     assert parts["SW5"].value == "Button_Side_TS24CA" and parts["SW5"].attributes["lcsc"] == "C692458"
-    assert parts["C53"].value == "C" and parts["C53"].footprint == "0402"
+    # The bare symbol name "C" reads as the kind of part (was pinned as "C")
+    assert parts["C53"].value == "capacitor" and parts["C53"].footprint == "0402"
     assert parts["In1"].value == "test point"
 
 
@@ -2225,7 +2400,8 @@ def test_sparkfun_i2c_standard_on_a_1mm_package_is_qwiic(tmp_path):
     from parsers.eagle import parse_schematic
     sch = tmp_path / "board.sch"
     sch.write_text('''<?xml version="1.0"?><eagle><drawing><schematic><libraries>
-      <library name="SparkX"><packages><package name="1X04_1MM_RA"/><package name="1X04"/></packages>
+      <library name="SparkX"><packages><package name="1X04_1MM_RA"><smd name="1"/></package>
+        <package name="1X04"><pad name="1"/></package></packages>
       <devicesets><deviceset name="I2C_STANDARD"><devices>
         <device name="JS-1MM" package="1X04_1MM_RA"/><device name="SILK" package="1X04"/>
       </devices></deviceset></devicesets></library></libraries>
@@ -2268,7 +2444,8 @@ def test_ipc_footprints_keep_pitch_and_size(package, footprint):
 
 
 def test_pins_of_dotted_and_plus_refs_stay_on_their_nets():
-    """Olimex's TESTPAD parts +3.3V1/+5V1/+1V1 and the LLC converter's J5.1/T1.1 lost every pin."""
+    """Olimex's +3.3V1/+5V1/+1V1 parts and the LLC converter's J5.1/T1.1 lost every pin. (Those Olimex
+    parts are TESTPAD test pads, junk since 2026-12; a 1-pin connector keeps the plus-ref case.)"""
     from parse_boards import BoardData, Component, Net, _apply_net_pin_fixes, board_to_dict, split_pin
     assert split_pin("J5.1.1", {"J5.1"}) == ("J5.1", "1")
     assert split_pin("U1.A.1", {"U1"}) == ("U1", "A.1")  # an Eagle gate pin
@@ -2277,7 +2454,7 @@ def test_pins_of_dotted_and_plus_refs_stay_on_their_nets():
     nets = [Net(name="+3.3V", pins=["+3.3V1.1", "C1.2"]), Net(name="VIN", pins=["J5.1.1", "F1.1.2"])]
     _apply_net_pin_fixes("test", nets)
     board = BoardData(name="b", slug="b", source="o/r", format="kicad7", nets=nets, components=[
-        Component(ref="+3.3V1", value="TESTPAD", footprint="TESTPAD_40-ROUND"),
+        Component(ref="+3.3V1", value="Conn_01x01", footprint="1X01"),
         Component(ref="C1", value="100nF", footprint="0402"),
         Component(ref="J5.1", value="XT60", footprint="XT60"),
         Component(ref="F1.1", value="Fuse_clips", footprint="~"),
@@ -2433,3 +2610,476 @@ def test_a_volt_unit_is_not_an_ordering_suffix():
     assert "mpn" not in attrs
     keep_source_specs("M95256-WMN6P", "M95256", "U6", attrs)
     assert attrs["mpn"] == "M95256-WMN6P"
+
+
+# ---------------------------------------------------------------------------
+# Board accuracy review fixes (2026-12-02)
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("raw,ref", [
+    ("N/F", "R201"), ("N/A", "R19"), ("N.C.", "C29"), ("n.c.", "R14"), ("N.M.", "C29"), ("n.a.", "R2"),
+    ("(na)100K", "R16"),
+])
+def test_do_not_fit_spellings_are_unfitted(raw, ref):
+    """ADAU1966's "N/F", PecanPico's "N/A" (read "N F"/"N A" once the slash split specs), Feather
+    nRF7002's "N.C.", EEZ's "n.c.", ChameleonMini's "N.M.", Olimex's "(na)100K"."""
+    from parse_boards import is_junk_value
+    value, _ = extract_inline_specs(raw)
+    assert is_junk_value(normalize_value(value, ref))
+
+
+@pytest.mark.parametrize("fields,unfitted", [
+    ({"DNF": "X"}, True), ({"DNF": ""}, False), ({"DNP": "DNP"}, True), ({"DNI": "DNI"}, True),
+    ({"POPULATE": "0"}, True), ({"POPULATE": "1"}, False),
+    # Hubbish's "1" on hand-soldered USB-A connectors, Ferris's "true" on key switches: fitted
+    ({"DNP": "1"}, False), ({"DNP": "true"}, False),
+])
+def test_do_not_fit_fields(fields, unfitted):
+    from parsers.common import unfitted_by_field
+    assert unfitted_by_field(fields) is unfitted
+
+
+def test_kibom_dnf_field_drops_the_part_in_kicad_legacy_and_eagle(tmp_path):
+    """LibreSolar's R59 and D6 carry KiBoM's DNF "X"; USB Armory's C76 a DNP field of "DNP"."""
+    from parsers.kicad import parse_schematic as kicad_parse
+    from parsers.kicad_legacy import parse_schematic as legacy_parse
+    from parsers.eagle import parse_schematic as eagle_parse
+    sch = _kicad_sheet(tmp_path, "\n".join([
+        _kicad_symbol("R59", "0", "Device:R", "Resistor_SMD:R_0603_1608Metric", "00000000-0000-0000-0000-000000000001",
+                      '(property "DNF" "X" (at 0 0 0))'),
+        _kicad_symbol("C76", "0.1uF", "Device:C", "Capacitor_SMD:C_0402_1005Metric",
+                      "00000000-0000-0000-0000-000000000002", '(property "DNP" "DNP" (at 0 0 0))'),
+        _kicad_symbol("R1", "10k", "Device:R", "Resistor_SMD:R_0603_1608Metric", "00000000-0000-0000-0000-000000000003",
+                      '(property "DNP" "1" (at 0 0 0))'),
+    ]))
+    assert [c.ref for c in kicad_parse(sch)[0]] == ["R1"]
+    legacy = tmp_path / "legacy.sch"
+    legacy.write_text('EESchema Schematic File Version 4\n$Comp\nL Device:D D6\nU 1 1 5C000001\nP 0 0\n'
+                      'F 0 "D6" H 0 0 50  0000 C CNN\nF 1 "SS14" H 0 0 50  0000 C CNN\n'
+                      'F 2 "Diode_SMD:D_SMA" H 0 0 50  0001 C CNN\nF 3 "" H 0 0 50  0001 C CNN\n'
+                      'F 4 "X" H 0 0 50  0001 C CNN "DNF"\n\t1    0 0\n$EndComp\n$EndSCHEMATC\n', encoding="utf-8")
+    assert legacy_parse(legacy)[0] == []
+    eagle = tmp_path / "board.sch"
+    eagle.write_text('''<?xml version="1.0"?><eagle><drawing><schematic><libraries>
+      <library name="rcl"><packages><package name="R0603"><smd name="1"/><smd name="2"/></package></packages>
+      <devicesets><deviceset name="R"><devices><device name="" package="R0603"/></devices></deviceset></devicesets>
+      </library></libraries>
+      <parts><part name="R1" library="rcl" deviceset="R" device="" value="10k"><attribute name="DNP" value="DNP"/></part>
+        <part name="R2" library="rcl" deviceset="R" device="" value="10k"/></parts>
+      <sheets/></schematic></drawing></eagle>''', encoding="utf-8")
+    assert [c.ref for c in eagle_parse(eagle)[0]] == ["R2"]
+
+
+@pytest.mark.parametrize("value,junk", [
+    ("MNT_HOLE", True), ("MTHOLE", True), ("MNT-HOLE", True), ("TESTPAD", True), ("Testpad", True),
+    ("Stand_off", True), ("SCREWHOLE", True), ("MECHANICAL", True), ("TBD", False), ("TODO", False),
+    ("MTH-100", False),
+])
+def test_mechanical_and_test_pad_values(value, junk):
+    """AmpOne's MNT_HOLE, USB-PD Breakout's MTHOLE, Olimex's TESTPAD pads and drill holes, the RedBoard
+    ESP32-P4's Stand_off, LatentRed's SCREWHOLE/MECHANICAL. A TBD/TODO value stays: it is truthful."""
+    from parse_boards import is_junk_value
+    assert is_junk_value(value) is junk
+
+
+def test_mounting_hole_and_logo_footprints_are_no_parts():
+    """AmpOne's P101-P103 are "PIN" symbols on MNT_HOLE_3mm_PTH; Duet's BC1 a 2D barcode."""
+    from parse_boards import BoardData, Component, board_to_dict
+    board = BoardData(name="b", slug="b", source="o/r", format="kicad_legacy", components=[
+        Component(ref="P101", value=normalize_value("PIN", "P101"), footprint="MNT_HOLE_3mm_PTH",
+                  package="MNT_HOLE_3mm_PTH"),
+        Component(ref="BC1", value="SYM_2D_Barcode", footprint="2D_Barcode", package="2D_Barcode"),
+        Component(ref="D14", value=normalize_value("PIN", "D14"), footprint="SOD-323", package="SOD-323"),
+        Component(ref="D1", value="LED", footprint="0603", package="LED_0603_1608Metric_Silkscreen"),
+    ])
+    assert [(c["ref"], c["value"]) for c in board_to_dict(board)["components"]] == [
+        ("D1", "LED"), ("D14", "pin diode")]
+
+
+def _eagle_sheet(tmp_path, libraries: str, parts: str):
+    sch = tmp_path / "board.sch"
+    sch.write_text(f'''<?xml version="1.0"?><eagle><drawing><schematic><libraries>{libraries}</libraries>
+      <parts>{parts}</parts><sheets/></schematic></drawing></eagle>''', encoding="utf-8")
+    return sch
+
+
+def test_eagle_padless_packages_and_wirepads_are_no_parts(tmp_path):
+    """nrf9160-feather's ASSEMBLY1/PCB1/SOLDER1 cost placeholders sit on a package with no lands;
+    the CANdiy shield's breakout pads come from the wirepad library."""
+    from parsers.eagle import parse_schematic
+    sch = _eagle_sheet(tmp_path, '''
+      <library name="wolff-den"><packages><package name="PLACEHOLDER"><wire x1="0" y1="0" x2="1" y2="1"/></package>
+        <package name="SOT23"><smd name="1"/><smd name="2"/><smd name="3"/></package></packages>
+        <devicesets><deviceset name="ASSY-COST"><devices><device name="" package="PLACEHOLDER"/></devices></deviceset>
+        <deviceset name="IC-TPS62840DLCR"><devices><device name="" package="SOT23"/></devices></deviceset></devicesets></library>
+      <library name="wirepad"><packages><package name="1,6/0,8"><pad name="1"/></package></packages>
+        <devicesets><deviceset name="1,6/0,8"><devices><device name="" package="1,6/0,8"/></devices></deviceset>
+        </devicesets></library>''', '''
+      <part name="ASSEMBLY1" library="wolff-den" deviceset="ASSY-COST" device=""/>
+      <part name="U3" library="wolff-den" deviceset="IC-TPS62840DLCR" device=""/>
+      <part name="SDA" library="wirepad" deviceset="1,6/0,8" device=""/>''')
+    assert [c.ref for c in parse_schematic(sch)[0]] == ["U3"]
+
+
+def test_eagle_wildcard_device_names_and_category_prefixes(tmp_path):
+    """openinverter's IC9 "74*1G00" (technology AHC, package DCK) is 74AHC1G00DCK, PX4's Q601 "MMBT3906*"
+    MMBT3906LT1SMD; nrf9160-feather's valueless "IC-BQ25170JDSGR" carries its MPN BQ25170JDSGR."""
+    from parsers.eagle import parse_schematic
+    sch = _eagle_sheet(tmp_path, '''
+      <library name="lib"><packages><package name="SOT23"><smd name="1"/></package></packages><devicesets>
+        <deviceset name="74*1G00"><devices><device name="DCK" package="SOT23"><technologies>
+          <technology name="AHC"/></technologies></device></devices></deviceset>
+        <deviceset name="MMBT3906*"><devices><device name="SMD" package="SOT23"><technologies>
+          <technology name="LT1"/></technologies></device></devices></deviceset>
+        <deviceset name="IC-BQ25170JDSGR"><devices><device name="" package="SOT23"><technologies>
+          <technology name=""><attribute name="MPN" value="BQ25170JDSGR"/></technology></technologies></device>
+        </devices></deviceset></devicesets></library>''', '''
+      <part name="IC9" library="lib" deviceset="74*1G00" device="DCK" technology="AHC"/>
+      <part name="Q601" library="lib" deviceset="MMBT3906*" device="SMD" technology="LT1"/>
+      <part name="U5" library="lib" deviceset="IC-BQ25170JDSGR" device=""/>''')
+    values = {c.ref: c.value for c in parse_schematic(sch)[0]}
+    assert values["IC9"].startswith("74AHC1G00") and values["Q601"].startswith("MMBT3906")
+    assert "*" not in values["IC9"] + values["Q601"]
+    assert values["U5"] == "BQ25170JDSGR"
+
+
+def test_legacy_reused_sheet_and_unannotated_f0_take_their_ar_references(tmp_path):
+    """tinyPEPPER's ESC sheet is placed four times and was read once; NuDAC's U2, C3, C4 have F0 "U?"
+    and their reference only in the AR Path line. Escaped backslashes and quotes are one character."""
+    from parsers.kicad_legacy import parse_schematic
+    root = tmp_path / "root.sch"
+    root.write_text('EESchema Schematic File Version 4\n'
+                    + "".join(f'$Sheet\nS 0 0 10 10\nU 5F00000{n}\nF0 "esc{n}" 50\nF1 "esc.sch" 50\n$EndSheet\n'
+                              for n in (1, 2))
+                    + '$EndSCHEMATC\n', encoding="utf-8")
+    (tmp_path / "esc.sch").write_text(
+        'EESchema Schematic File Version 4\n$Comp\nL Regulator_Linear:MCP1812 U?\nU 1 1 5C000001\nP 0 0\n'
+        'AR Path="/5F000001/5C000001" Ref="U2"  Part="1" \nAR Path="/5F000002/5C000001" Ref="U12"  Part="1" \n'
+        'F 0 "U?" H 0 0 50  0000 C CNN\nF 1 "MCP1812" H 0 0 50  0000 C CNN\n'
+        'F 2 "Package_TO_SOT_SMD:SOT-23" H 0 0 50  0001 C CNN\nF 3 "" H 0 0 50  0001 C CNN\n'
+        'F 4 "1N4007\\\\SMA \\"x\\"" H 0 0 50  0001 C CNN "Note"\n\t1    0 0\n$EndComp\n$EndSCHEMATC\n',
+        encoding="utf-8")
+    from parsers.kicad_legacy import _parse_f_line
+    assert _parse_f_line('F 1 "1N4007\\\\SMA" H 0 0 50  0000 C CNN') == (1, "1N4007\\SMA", "")
+    assert sorted(c.ref for c in parse_schematic(root)[0]) == ["U12", "U2"]
+    assert normalize_value("1N4007\\SMA", "D1") == "1N4007"
+
+
+def _kicad_pcb(tmp_path, footprints: str, version: str = "20231120"):
+    pcb = tmp_path / "board.kicad_pcb"
+    pcb.write_text(f'(kicad_pcb (version {version}) (net 1 "SIG") {footprints})', encoding="utf-8")
+    return pcb
+
+
+def test_copper_only_symbols_excluded_from_the_bom_stay(tmp_path):
+    """TMF8829's JP1 and RockBLOCK's JP1-JP9 are in_bom no solder jumpers that carry nets; an in_bom no
+    resistor is still left out."""
+    from parsers.kicad import parse_schematic
+    jumper = _kicad_symbol("JP1", "SolderJumper_3_Bridged12", "Jumper:SolderJumper_3_Bridged12",
+                           "Jumper:SolderJumper-3_P1.3mm_Bridged12_RoundedPad1.0x1.5mm",
+                           "00000000-0000-0000-0000-000000000001").replace("(in_bom yes)", "(in_bom no)")
+    resistor = _kicad_symbol("R9", "10k", "Device:R", "Resistor_SMD:R_0402_1005Metric",
+                             "00000000-0000-0000-0000-000000000002").replace("(in_bom yes)", "(in_bom no)")
+    edge = _kicad_symbol("N5", "PCIe-Mini", "N_NonPart:PCIe-Mini", "N_NonPart:PCIe-Mini",
+                         "00000000-0000-0000-0000-000000000003").replace("(in_bom yes)", "(in_bom no)")
+    parts = {c.ref: c.value for c in parse_schematic(_kicad_sheet(tmp_path, jumper + resistor + edge))[0]}
+    assert parts == {"JP1": "solder jumper (NC)", "N5": "PCIe-Mini"}
+
+
+def test_layout_gives_footprints_and_references_the_schematic_lacks(tmp_path):
+    """PocketSDR's USB-C J2 has no footprint in the schematic; uSMU's "L?" is L1 on the layout, which links
+    it to a symbol path no longer in the schematic; stillpoint's U1 unit A has no footprint, unit B has."""
+    from parsers.kicad import layout_parts, parse_schematic
+    pcb = _kicad_pcb(tmp_path, '''
+      (footprint "Connector_USB:USB_C_Receptacle_GCT_USB4105" (at 0 0) (path "/00000000-0000-0000-0000-000000000001")
+        (property "Reference" "J2") (property "Value" "USB_C"))
+      (footprint "Inductor_SMD:L_Taiyo-Yuden_MD-3030" (at 0 0) (path "/5c5e1490-aaba-4dc0-8ebe-286c734f20bf")
+        (property "Reference" "L1") (property "Value" "4.7uH"))
+      (footprint "Resistor_SMD:R_0402_1005Metric" (at 0 0) (path "/00000000-0000-0000-0000-000000000004")
+        (property "Reference" "R5") (property "Value" "10k"))''')
+    sch = _kicad_sheet(tmp_path, "\n".join([
+        _kicad_symbol("J2", "USB_C_Receptacle_USB2.0", "Connector:USB_C_Receptacle_USB2.0", "",
+                      "00000000-0000-0000-0000-000000000001"),
+        _kicad_symbol("L?", "4.7uH", "Device:L", "Inductor_SMD:L_Taiyo-Yuden_MD-3030",
+                      "c11e7270-a356-47cf-ad0e-243bf2a2e80b"),
+        _kicad_symbol("R?", "10k", "Device:R", "Resistor_SMD:R_0402_1005Metric",
+                      "00000000-0000-0000-0000-000000000004"),
+        _kicad_symbol("U9", "LDO", "Device:R", "", "00000000-0000-0000-0000-000000000005"),
+    ]))
+    parts = {c.ref: c for c in parse_schematic(sch, layout=layout_parts(pcb))[0]}
+    assert sorted(parts) == ["J2", "L1", "R5"]
+    assert parts["J2"].value == "USB-C" and parts["L1"].value == "4.7uH"
+    assert sorted(c.ref for c in parse_schematic(sch)[0]) == []
+
+
+def test_pinless_symbols_and_test_points_are_no_parts(tmp_path):
+    """SmartKnob's BOM-only Z5-Z10 (no_pin:no_pin) and uSMU's signal-named test pads; ULX3S's 433 MHz
+    antenna on a test-point pad is a part."""
+    from parsers.kicad import parse_schematic
+    lib = ('(symbol "no_pin:no_pin" (in_bom yes) (on_board yes) (symbol "no_pin_0_1" (rectangle (start 0 0) (end 1 1))))'
+           '(symbol "Device:Antenna" (in_bom yes) (on_board yes) (symbol "Antenna_1_1" (pin input line (at 0 0 0) (length 1)'
+           ' (name "A") (number "1"))))')
+    sch = _kicad_sheet(tmp_path, "\n".join([
+        _kicad_symbol("Z6", "RotorScrew", "no_pin:no_pin", "smartknob:bom_only_no_pin", "00000000-0000-0000-0000-000000000001"),
+        _kicad_symbol("AmpOut1", "Amp Out", "Connector:TestPoint", "TestPoint:TestPoint_Pad_D1.0mm",
+                      "00000000-0000-0000-0000-000000000002"),
+        _kicad_symbol("AE1", "433MHz", "Device:Antenna", "TestPoint:TestPoint_Pad_D1.0mm",
+                      "00000000-0000-0000-0000-000000000003"),
+    ]), lib_symbols=lib)
+    parts = {c.ref: c.value for c in parse_schematic(sch)[0]}
+    assert parts == {"AmpOut1": "test point", "AE1": "433MHz"}  # "test point" is dropped as junk
+
+
+def test_pinless_symbols_naming_a_part_are_bom_lines(tmp_path):
+    """PSLab's CR1225 cell, ScaleNode's CM4 module and the LLC converter's fuse clips are pinless symbols
+    with part numbers; dropping them lost real BOM lines."""
+    from parsers.kicad import parse_schematic
+    lib = '(symbol "no_pin:no_pin" (in_bom yes) (on_board yes) (symbol "no_pin_0_1" (rectangle (start 0 0) (end 1 1))))'
+    sch = _kicad_sheet(tmp_path, "\n".join([
+        _kicad_symbol("Z1", "CR1225", "no_pin:no_pin", "Battery:BatteryHolder_CR1225",
+                      "00000000-0000-0000-0000-000000000001", '(property "MPN" "IEC-CR1225" (at 0 0 0))'),
+        _kicad_symbol("Z6", "RotorScrew", "no_pin:no_pin", "smartknob:bom_only_no_pin", "00000000-0000-0000-0000-000000000002"),
+    ]), lib_symbols=lib)
+    assert {c.ref for c in parse_schematic(sch)[0]} == {"Z1"}
+
+
+def test_paste_only_pads_are_no_pins(tmp_path):
+    """Olimex's LoRa U1 (QFN-28 plus its exposed pad) has three F.Paste-only "PAST" apertures; a KiCad 5
+    layout marks no pins, and they were counted as a 30th pin."""
+    from parsers.kicad import extract_part_pins
+    pcb = _kicad_pcb(tmp_path, '''(footprint "QFN" (at 0 0) (fp_text reference "U1" (at 0 0) (layer F.SilkS))
+        (pad 1 smd rect (at 0 0) (size 1 1) (layers F.Cu F.Paste F.Mask) (net 1 "SIG"))
+        (pad 2 smd rect (at 1 0) (size 1 1) (layers F.Cu F.Paste F.Mask))
+        (pad PAST smd rect (at 2 0) (size 1 1) (layers F.Paste)))''', version="20171130")
+    pins, _ = extract_part_pins(pcb, {"U1"})
+    assert set(pins["U1"].values()) == {"1", "2"}
+    # KiCad 4 boards can rename copper: Crazyflie's pads are on Front_L1/Back_L4
+    renamed = _kicad_pcb(tmp_path, '''(footprint "SOT" (at 0 0) (fp_text reference "U3" (at 0 0) (layer F.SilkS))
+        (pad 1 smd rect (at 0 0) (size 1 1) (layers Front_L1 F.Paste F.Mask) (net 1 "SIG"))
+        (pad 2 smd rect (at 1 0) (size 1 1) (layers Front_L1 F.Paste F.Mask)))''', version="20171130")
+    assert set(extract_part_pins(renamed, {"U3"})[0]["U3"].values()) == {"1", "2"}
+
+
+def test_generic_pin_names_keep_their_number_on_kicad_10(tmp_path):
+    """A KiCad 10 layout whose only named pads are connector "Pin_<n>" on pad <n> can't be told from the
+    number-appending format; stripping made "Pin@1"."""
+    from parsers.kicad import _pads_name_with_number, _parse_sexpr
+    text = '''(kicad_pcb (version 20260206) (footprint "J" (property "Reference" "J1")
+        (pad "1" smd rect (pinfunction "Pin_1") (net 1 "A")) (pad "2" smd rect (pinfunction "Pin_2") (net 2 "B"))))'''
+    assert not _pads_name_with_number(_parse_sexpr(text)[0])
+    assert _pads_name_with_number(_parse_sexpr(text.replace('"Pin_2"', '"SDA_2"'))[0])
+
+
+@pytest.mark.parametrize("footprint,expected", [
+    ("CellKeeper_Local:Package_SO__SOIC-8_3.9x4.9mm_P1.27mm", "SOIC-8"),  # S3XY's flattened project library
+    ("BMS_Library__TDSON-8", "TDSON-8"),
+    ("WQFN-HR18__RYK", "WQFN-HR18__RYK"),  # TI's package name, no library
+])
+def test_flattened_library_prefixes(footprint, expected):
+    assert normalize_footprint(footprint, "U1") == expected
+
+
+@pytest.mark.parametrize("value,ref,expected", [
+    ("R22", "R65", "220mohm"),  # Prusa Buddy's stepper sense resistors, RKM code
+    ("1,000", "R1", "1kohm"), ("1,000uF", "C1", "1000uF"), ("4,7K", "R1", "4.7kohm"),  # thousands vs decimal
+    ("Conn\nHeader", "J1", "Conn Header"),
+])
+def test_rkm_thousands_and_line_breaks(value, ref, expected):
+    assert normalize_value(value, ref) == expected
+
+
+def test_review_attribute_fixes():
+    from parsers.common import build_attributes, is_useful_description
+    # HackRF Pro's Murata "W" parts: ±0.05 pF and ±0.05 nH; Blues Mojo's unsigned "0.1" stays a fraction (10%)
+    assert build_attributes({"Tolerance": "±0.05"}, None, "C51") == {"tolerance": "0.05pF"}
+    assert build_attributes({"Tolerance": "±0.05"}, None, "L16") == {"tolerance": "0.05nH"}
+    assert build_attributes({"Tolerance": "0.1", "MPN": "C0805C474K5RACTU"}, None, "C3")["tolerance"] == "10%"
+    # Notecarrier-F's numbered supplier pairs; "*" names nothing
+    assert build_attributes({"SUPPLIER 1": "Digi-Key", "SUPPLIER PART NUMBER 1": "490-3261-1-ND"}) == {
+        "digikey": "490-3261-1-ND"}
+    assert build_attributes({"SUPPLIER 1": "Digi-Key", "SUPPLIER PART NUMBER 1": "*"}) == {}
+    assert build_attributes({"SUPPLIER 1": "Texas Instruments", "SUPPLIER PART NUMBER 1": "TPD1E1B04DPYR",
+                             "MPN": "TPD1E1B04DPYR"}) == {"mpn": "TPD1E1B04DPYR"}
+    assert build_attributes({"Part Number": "Virtual Component - DNP"}, None, "JP3") == {}
+    # A fuse's or switch's rating, or a resistor array, is no generic text
+    assert is_useful_description("Fuse Chip Very Fast Acting 3.5A 32V 0603")
+    assert is_useful_description("Resistor array 100R 5% 2506")
+    assert not is_useful_description("Resistor 10k ±1% 0402")
+    assert not is_useful_description("Zener diode, small symbol, filled shape")
+    assert not is_useful_description("Bidirectional transient-voltage-suppression diode")
+
+
+def test_review_value_and_net_fixes():
+    from parse_boards import _is_power_net, extract_inline_specs, infer_net_names, Net
+    assert extract_inline_specs("0.1uF (50V)") == ("0.1uF", {"voltage": "50V"})  # internal-usb-hub C45
+    assert _is_power_net("+5VA") and _is_power_net("+3V3D")  # ch32v305's op-amp rail
+    nets = [Net(name="Net-(U1-Pad1)", pins=["U1.+3.3V", "R1.1"]), Net(name="Net-(U1-Pad2)", pins=["U1.+5V", "R2.1"])]
+    infer_net_names(nets, {"U1", "R1", "R2"})
+    assert [n.name for n in nets] == ["3_3V", "5V"]
+    from parse_boards import _JUNK_FOOTPRINT  # "logo" inside "AnalogOut" is no logo
+    assert not _JUNK_FOOTPRINT.search("Connector_AnalogOut_1x02") and _JUNK_FOOTPRINT.search("OSHW_Logo")
+
+
+@pytest.mark.parametrize("ref,value,footprint,junk", [
+    ("H5", "PZ254V-11-02P", "PinHeader_1x02_P2.54mm_Vertical", False),  # rp569's fitted 2-pin header
+    ("H1", "MountingHole", "MountingHole:MountingHole_3.2mm_M3", True),
+    ("H2", "~", "Custom:Pad", True),
+    ("MH1", "M", "OneSided_MPad", True),  # PSLab's SMT nuts
+    ("H3", "SLJ", "shapes3D:Sam_J", False),
+])
+def test_h_refs_are_holes_only_when_they_say_so(ref, value, footprint, junk):
+    from parsers.common import is_junk_ref
+    assert is_junk_ref(ref, value, footprint) is junk
+    # Cheap FOCer 2's H3 "SLJ" is a Mechanical:MountingHole symbol
+    assert is_junk_ref("H3", "SLJ", "shapes3D:Sam_J", "Mechanical:MountingHole")
+
+
+@pytest.mark.parametrize("footprint,expected", [
+    ("Battery:BatteryHolder_Keystone_3034_1x20mm", "coin cell holder"),
+    ("Battery:BatteryHolder_Keystone_3001_1x12mm", "coin cell holder"),
+    ("JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal", "battery connector"),
+    ("bat", "battery connector"),
+    ("BatteryHolder_MPD_BH-18650-PC2", "battery holder"),
+])
+def test_battery_cell_symbol_by_footprint(footprint, expected):
+    """Battery_Cell was a coin cell holder on JST connectors (Feather nRF7002, MEKO) and the IP5328P's pads."""
+    assert normalize_connector_value(normalize_value("Battery_Cell", "BT1"), footprint, "BT1") == expected
+
+
+@pytest.mark.parametrize("raw,ref,expected", [
+    ("200mA", "RT1", "200mA"),  # BMS-5S50's PTC fuse read 200mohm
+    ("MPZ1608R391AT", "FB1", "390ohm"),  # mowi FB1 read 1.60839kohm
+    ("FERRITE-120-100MHZ-0402", "FB1", "120ohm"),  # nrf9160-feather FB1 read 10uH
+    ("LPS3010-103MLB", "L4", "10uH"),  # HealthyPi 6 L4-L7 read 10mH
+    ("USB_B_Mini", "J2", "USB Mini-B"),
+    ("USBB1-FRWH-4A(USB-Ax2)", "USB_HOST1-2", "dual USB-A"),
+    ("1,5uH", "L1", "1.5uH"), ("4,7K", "R2", "4.7kohm"), ("221.k", "R34", "221kohm"),
+    ("4.7p +/-0.1pF", "C91", "4.7pF"),
+    ("PIN", "P101", "PIN"), ("PIN", "D14", "pin diode"),
+])
+def test_review_value_fixes(raw, ref, expected):
+    assert normalize_value(raw, ref) == expected
+
+
+@pytest.mark.parametrize("raw,value,specs", [
+    ("0.1uF 16V-X5R", "0.1uF", {"voltage": "16V", "dielectric": "X5R"}),
+    ("10n 1kV", "10n", {"voltage": "1000V"}),
+    ("0.1uF 50V(10%)", "0.1uF", {"voltage": "50V", "tolerance": "10%"}),
+    ("4.7p C0G +/-0.1pF", "4.7p", {"dielectric": "C0G", "tolerance": "0.1pF"}),
+    ("10u,50V", "10u", {"voltage": "50V"}),
+    ("10k_1%_0.1W_0603", "10k", {"tolerance": "1%", "power": "0.1W"}),
+    ("100n_X7R_1005M", "100n", {"dielectric": "X7R"}),
+    ("100 ohm, 4 A", "100 ohm, 4 A", {}),  # a comma that splits off no rating stays
+    ("4,7K", "4,7K", {}),
+])
+def test_inline_ratings_written_together(raw, value, specs):
+    """Blues' "0.1uF 16V-X5R", "10n 1kV"; zigbee-rotary-dimmer's "0.1uF 50V(10%)"; logic-boole's
+    "4.7p C0G +/-0.1pF"; VESC's "10u,50V"; io-link's "10k_1%_0.1W_0603"."""
+    assert extract_inline_specs(raw) == (value, specs)
+
+
+def test_part_number_fields_keep_the_first_alternate_and_lcsc_urls_their_number():
+    from parsers.common import build_attributes
+    assert build_attributes({"MPN": "HMK107B7104MA-T or similar"}) == {"mpn": "HMK107B7104MA-T"}
+    assert build_attributes({"MPN": "742792662 or BK1608HS102-T, PE-0603FB102ST or similar"}) == {"mpn": "742792662"}
+    assert build_attributes({"LCSC": "C6186, C35879, or others"}) == {"lcsc": "C6186"}
+    assert build_attributes({"MPN": "DF2S6.2FS,L3M"}) == {"mpn": "DF2S6.2FS,L3M"}  # Toshiba's comma stays
+    assert build_attributes({"LCSC": "https://www.lcsc.com/product-detail/Tactile-Switches_XKB_C720477.html"}) == {
+        "lcsc": "C720477"}
+
+
+def test_mfr_number_and_lcsc_part_number_fields():
+    """PSLab Mini's "Mfr Number"/"Part Number (LCSC)", PSLab's "Mfr No.", Yote's "Mfg Part #"."""
+    from parsers.common import build_attributes
+    assert build_attributes({"Mfr Number": "CC0603KRX7R9BB104", "Part Number (LCSC)": "C14663"}) == {
+        "mpn": "CC0603KRX7R9BB104", "lcsc": "C14663"}
+    assert build_attributes({"Mfg Part #": "GRM033R61A104KE15D"}) == {"mpn": "GRM033R61A104KE15D"}
+    assert build_attributes({"Mfr No.": "RR0816P-103-D"}) == {"mpn": "RR0816P-103-D"}
+
+
+@pytest.mark.parametrize("fields,ref,expected", [
+    ({"MPN": "C0805C474K5RACTU", "Tolerance": "0.1"}, "C3", {"tolerance": "10%"}),  # Blues Mojo: Altium 0.1 = 10%
+    ({"MPN": "RG3216P-4703-B-T1", "Tolerance": "0.1"}, "R27", {}),  # COVG: 0.1%, not decodable: dropped
+    ({"Tolerance": "X5R"}, "C1", {"dielectric": "X5R"}),  # STMBL's dielectric in the tolerance field
+    ({"Tolerance": "10k"}, "R50", {}),
+    ({"Tolerance": "±1%"}, "R1", {"tolerance": "±1%"}), ({"Tolerance": "0.25pF"}, "C1", {"tolerance": "0.25pF"}),
+])
+def test_tolerance_fields_hold_tolerances(fields, ref, expected):
+    from parsers.common import build_attributes
+    attrs = build_attributes(fields, ref=ref)
+    assert {k: v for k, v in attrs.items() if k != "mpn"} == expected
+
+
+@pytest.mark.parametrize("value,ref,mpn,expected", [
+    ("Ferrite_Bead_Small", "FB1", "BLM18KG601SN1D", "600ohm"),  # Whistler: the MPN names it
+    ("Ferrite_Bead_Small", "FB1", "", "ferrite bead"),
+    ("R", "R16", "", "resistor"), ("CP", "C2", "", "polarized capacitor"), ("L", "L3", "", "inductor"),
+    ("D_Bridge_+-AA", "D1", "", "bridge rectifier"), ("R_Shunt_US", "R1", "", "shunt resistor"),
+    ("PoE_Transformer", "T1", "", "PoE transformer"), ("Crystal", "Y1", "", "crystal"),
+    ("C", "J7", "AMT0440005TH0000G", "C"),  # a connector's label, not a capacitor symbol
+    ("TBD", "C52", "GJM1555C1H1R0WB01D", "1pF"),  # PSLab Mini's antenna match: the MPN gives the value
+    ("TBD", "L6", "LQG15HS2N7S02D", "2.7nH"),
+    ("TBD", "C53", "", "TBD"),
+])
+def test_symbol_names_and_placeholders_take_the_part_number(value, ref, mpn, expected):
+    from parse_boards import value_from_part_number
+    assert value_from_part_number(value, ref, {"mpn": mpn} if mpn else {}) == expected
+
+
+@pytest.mark.parametrize("text,useful", [
+    ("Unpolarized capacitor, small symbol", False), ("Resistor, small symbol", False),
+    ("Resistor, US symbol", False), ("Ferrite bead, small symbol", False), ("Fuses", False), ("JUMPER", False),
+    ("None", False), ("Features", False),
+    ("Generic connectable mounting pin connector, single row, 01x02, script generated", False),
+    ("Ceramic Capacitors For new designs, use the packages preceded by an '_'", False),
+    ("coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)", False),
+    ("Not for new designs. Use 8mm variant. SMA PCB Edge Mount connector", False),
+    ("Schottky diode", True), ("Solder Jumper, 2-pole, closed/bridged", True),
+])
+def test_library_template_descriptions(text, useful):
+    from parsers.common import is_useful_description
+    assert is_useful_description(text) is useful
+
+
+def test_placeholder_layout_has_no_footprints(tmp_path):
+    """Flipper Zero DIY's empty PCB gave a schematic-only board KiCad's default "2 layers"."""
+    from parse_boards import layout_has_footprints
+    empty = tmp_path / "empty.kicad_pcb"
+    empty.write_text('(kicad_pcb (version 20221018) (layers (0 "F.Cu" signal) (31 "B.Cu" signal)))', encoding="utf-8")
+    assert not layout_has_footprints(empty) and not layout_has_footprints(tmp_path / "missing.kicad_pcb")
+    assert layout_has_footprints(_kicad_pcb(tmp_path, '(footprint "R" (at 0 0) (property "Reference" "R1"))'))
+
+
+def test_signed_pin_names_name_their_nets():
+    """Pipad's amplifier inputs "IN+"/"IN-" both became "IN" (then IN_2...)."""
+    from parse_boards import Net, infer_net_names
+    nets = [Net(name="Net-(U1-Pad1)", pins=["U1.IN+", "R1.1"]), Net(name="Net-(U1-Pad2)", pins=["U1.IN-", "R2.1"]),
+            Net(name="Net-(U2-Pad3)", pins=["U2.+IN", "R3.1"]), Net(name="Net-(U2-Pad4)", pins=["U2.SERCOM0+3", "R4.1"]),
+            Net(name="N$5", pins=["IC5.A.-IN", "R5.1"])]
+    infer_net_names(nets, {"U1", "U2", "IC5", "R1", "R2", "R3", "R4", "R5"})
+    assert [n.name for n in nets] == ["INP", "INN", "INP_2", "SERCOM0_3", "A_INN"]
+
+
+def test_outline_drawn_inside_a_footprint(tmp_path):
+    """SparkFun's RedBoard ESP32-P4, Feather nRF7002 and OpenESC draw Edge.Cuts in a footprint; its
+    graphics are relative to the footprint and unrotated."""
+    from parsers.kicad import parse_pcb
+    pcb = _kicad_pcb(tmp_path, '''(footprint "outline" (at 100 50 90) (property "Reference" "REF**")
+        (fp_rect (start -10 -5) (end 10 5) (layer "Edge.Cuts")))''')
+    _, outline, _, _, _ = parse_pcb(pcb, set())
+    assert (outline.width, outline.height) == (10.0, 20.0)
+
+
+@pytest.mark.parametrize("footprint,expected", [
+    ("MN_0402_0603", "MN_0402_0603"),  # Blues: an 0402 or 0603 pad set (XI's R20-R23 are 0603)
+    ("Capacitor_SMD:C_0201_0603Metric", "0201"),
+    ("ESP32-­C3-­MINI­-1", "ESP32-C3-MINI-1"),  # Olimex: soft hyphens
+])
+def test_footprint_names(footprint, expected):
+    assert normalize_footprint(footprint, "R1") == expected
+
+
+def test_soft_hyphens_in_text_are_hyphens():
+    from parsers.common import truncate
+    assert truncate("802.11 b/g/n Wi­Fi module, ESP32­C3 SoC, RISC­V", 80) == (
+        "802.11 b/g/n Wi-Fi module, ESP32-C3 SoC, RISC-V")

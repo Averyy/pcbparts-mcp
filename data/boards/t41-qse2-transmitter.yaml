@@ -1,10 +1,10 @@
 name: T41 QSE2 Transmitter
 slug: t41-qse2-transmitter
 source: Greg-R/qse2
-format: kicad8
-description: 'Quadrature sampling exciter for HF transmit: I/Q modulation, Class E PA driver'
+format: kicad10
+description: 'Quadrature sampling exciter for HF transmit (SN74CBT3253): AD8137 differential drivers for balanced I/Q baseband'
 tags: [ham-radio, ham-radio-rf]
-key_ics: [SN74LVC1G14DBV, NCP114ASN330T1G, AD8137ARZ-R7, NCV8114ASN165T1G, UA78M05IDCYR]
+key_ics: [SN74CBT3253, SN74AC74, AD8137]
 outline:
   width_mm: 100.0
   height_mm: 75.0
@@ -18,139 +18,114 @@ components:
 - ref: C1
   value: 100nF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C10
   value: 100nF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C11
   value: 1uF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C12
   value: 100nF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C13
   value: 1uF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
+- ref: C14
+  value: 10uF
+  footprint: '1206'
+- ref: C15
+  value: 10uF
+  footprint: '1206'
 - ref: C16
   value: 100nF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C17
   value: 100nF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
-- ref: C2
-  value: 100nF
+- ref: C18
+  value: 10nF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C22
   value: 100nF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C24
   value: 10uF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C25
   value: 100nF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
-- ref: C26
-  value: 1uF
-  footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C27
-  value: 1uF
+  value: 10uF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C28
   value: 3.3nF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C29
   value: 10uF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C3
   value: 1uF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
+- ref: C30
+  value: 1uF
+  footprint: '1206'
 - ref: C31
   value: 100nF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
+- ref: C32
+  value: 1uF
+  footprint: '1206'
 - ref: C34
   value: 3.3nF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C35
   value: 10nF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C36
   value: 10nF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C37
   value: 47nF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C38
   value: 47nF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C39
   value: 10nF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C4
   value: 10uF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C40
   value: 10nF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C41
   value: 3.3nF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C42
   value: 3.3nF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C43
   value: 47nF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C44
   value: 47nF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C5
   value: 10uF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C6
   value: 100nF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C7
   value: 100nF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C8
-  value: 100nF
+  value: 10nF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C9
   value: 100nF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: J1
   value: 5-1814832-1
   footprint: RF_SMA_Vertical_5-1814832-1
@@ -190,100 +165,76 @@ components:
 - ref: R1
   value: 270ohm
   footprint: '1206'
-  description: Resistor, small US symbol
 - ref: R16
   value: 51ohm
   footprint: '1206'
-  description: Resistor, small US symbol
 - ref: R17
   value: 51ohm
   footprint: '1206'
-  description: Resistor, small US symbol
 - ref: R18
   value: 2.15kohm
   footprint: '1206'
-  description: Resistor, small US symbol
 - ref: R19
   value: 2.15kohm
   footprint: '1206'
-  description: Resistor, small US symbol
 - ref: R2
   value: 270ohm
   footprint: '1206'
-  description: Resistor, small US symbol
 - ref: R20
   value: 953ohm
   footprint: '1206'
-  description: Resistor, small US symbol
 - ref: R21
   value: 953ohm
   footprint: '1206'
-  description: Resistor, small US symbol
 - ref: R22
   value: 2kohm
   footprint: '1206'
-  description: Resistor, small US symbol
 - ref: R23
   value: 2kohm
   footprint: '1206'
-  description: Resistor, small US symbol
 - ref: R24
   value: 2kohm
   footprint: '1206'
-  description: Resistor, small US symbol
 - ref: R25
   value: 2kohm
   footprint: '1206'
-  description: Resistor, small US symbol
 - ref: R26
   value: 2.15kohm
   footprint: '1206'
-  description: Resistor, small US symbol
 - ref: R27
   value: 953ohm
   footprint: '1206'
-  description: Resistor, small US symbol
 - ref: R28
   value: 1kohm
   footprint: '1206'
-  description: Resistor, small US symbol
 - ref: R31
   value: 953ohm
   footprint: '1206'
-  description: Resistor, small US symbol
 - ref: R34
   value: 2.15kohm
   footprint: '1206'
-  description: Resistor, small US symbol
 - ref: R35
   value: 51ohm
   footprint: '1206'
-  description: Resistor, small US symbol
 - ref: R36
   value: 51ohm
   footprint: '1206'
-  description: Resistor, small US symbol
+- ref: R37
+  value: 2.2kohm
+  footprint: '1206'
+  pulldown: /REF_I
 - ref: R4
   value: 20ohm
   footprint: '1206'
-  description: Resistor, small US symbol
 - ref: R5
   value: 4.7kohm
   footprint: '1206'
-  description: Resistor, small US symbol
 - ref: R6
   value: 100ohm
   footprint: '1206'
-  description: Resistor, small US symbol
 - ref: R7
   value: 4.7kohm
   footprint: '1206'
-  description: Resistor, small US symbol
-- ref: R9
-  value: 1kohm
-  footprint: '1206'
-  description: Resistor, small US symbol
-  pulldown: /REF1.6
 - ref: TR2
   value: ADT1-1+
   footprint: Mini-Circuits_CD542_H2.84mm
@@ -313,21 +264,22 @@ components:
   nc_pins: {NC: '1'}
 - ref: U3
   value: SN74CBT3253
-  footprint: TSSOP-16
+  footprint: SOIC-16
   description: Dual 1 to 4 Analog Multiplexer
   pin_count: 16
 - ref: U4
-  value: SN74AC74PW
-  footprint: TSSOP-14
+  value: SN74AC74
+  footprint: SOIC-14
   pin_count: 14
   nc_pins: {1Q: '5'}
 - ref: U5
   value: AD8137ARZ-R7
   footprint: R_8_ADI
   pin_count: 8
+  nc_pins: {PD_NOT: '7'}
 - ref: U6
-  value: NCV8114ASN165T1G
-  footprint: TSOP-5-483-N_ONS
+  value: AP7343
+  footprint: TSOT-23-5
   pin_count: 5
   nc_pins: {NC: '4'}
 - ref: U7
@@ -335,13 +287,14 @@ components:
   footprint: DCY0004A_N
   pin_count: 4
 - ref: U8
-  value: AP2120N-2.5TRG1
-  footprint: SOT-23_DIO
+  value: REF3016E
+  footprint: SOT-23-3
   pin_count: 3
 - ref: U9
   value: AD8137ARZ-R7
   footprint: R_8_ADI
   pin_count: 8
+  nc_pins: {PD_NOT: '7'}
 nets:
 - name: /12_0V
   pins: [J3.Pin_5, J3.Pin_6, R6.1]
@@ -361,15 +314,16 @@ nets:
   - U11.VOUT
   - U2.VCC
   - U4.VCC
-  - U4.n1CLR
-  - U4.n2CLR
+  - U4.n1PRE
+  - U4.n2PRE
 - name: /5V_FILT
   pins:
   - C12.2
   - C13.1
   - C16.2
   - C17.2
-  - C26.1
+  - C30.1
+  - C32.1
   - C5.2
   - C9.2
   - J7.1
@@ -378,14 +332,18 @@ nets:
   - U3.VCC
   - U5.V+
   - U6.EN
-  - U6.IN
+  - U6.VIN
   - U7.OUTPUT
-  - U8.VIN
+  - U8.INPUT
   - U9.V+
+- name: /CLEAR
+  pins: [C25.1, J3.Pin_1, R28.1]
 - name: /CLK1
   pins: [U10.4, U2.2, U4.1CLK]
 - name: /CLK2
   pins: [U2.4, U4.2CLK]
+- name: /CLRN
+  pins: [C31.2, R28.2, U4.n1CLR, U4.n2CLR]
 - name: /FB1
   pins: [U1.2, U4.1D, U4.n1Q]
 - name: /FB2
@@ -394,29 +352,24 @@ nets:
   pins: [U1.4, U3.S0]
 - name: /LO_Q
   pins: [U3.S1, U4.2Q]
-- name: /PREN
-  pins: [C31.2, R28.2, U4.n1PRE, U4.n2PRE]
 - name: /REF1.6
   pins:
+  - C14.2
+  - C15.2
   - C24.2
   - C29.2
   - C3.1
   - R23.1
   - R25.1
-  - R9.2
-  - U6.OUT
+  - U8.Output
 - name: /REF_I
-  pins: [C27.1, U5.VOCM, U8.VOUT, U9.VOCM]
+  pins: [C27.1, R37.2, U5.VOCM, U6.VOUT, U9.VOCM]
 - name: /SCL
-  pins: [J3.Pin_4, J7.3, R7.2]
+  pins: [J3.Pin_4, J7.4, R7.2]
 - name: /SDA
-  pins: [J3.Pin_3, J7.4, R5.2]
-- name: /SET
-  pins: [C25.1, J3.Pin_1, R28.1]
+  pins: [J3.Pin_3, J7.3, R5.2]
 - name: /TXRX
-  pins: [C8.2, J3.Pin_2, J6.Pin_1]
-- name: /TXRX_OA
-  pins: [C2.2, U5.PD_NOT, U9.PD_NOT]
+  pins: [C18.2, C8.2, J3.Pin_2, J6.Pin_1]
 - name: GND
   pins:
   - C1.1
@@ -424,17 +377,20 @@ nets:
   - C11.2
   - C12.1
   - C13.2
+  - C14.1
+  - C15.1
   - C16.1
   - C17.1
-  - C2.1
+  - C18.1
   - C22.1
   - C24.1
   - C25.2
-  - C26.2
   - C27.2
   - C29.1
   - C3.2
+  - C30.2
   - C31.1
+  - C32.2
   - C35.1
   - C36.2
   - C37.1
@@ -462,7 +418,7 @@ nets:
   - J7.2
   - R1.2
   - R2.2
-  - R9.1
+  - R37.1
   - TR2.3
   - U1.GND
   - U10.GND
@@ -533,11 +489,12 @@ positions:
   rot: 180.0
   side: back
 - ref: C10
-  x: 142.33
-  y: 59.45
+  x: 145.25
+  y: 59.48
+  rot: 180.0
   side: back
 - ref: C11
-  x: 127.53
+  x: 126.35
   y: 68.85
   rot: 180.0
 - ref: C12
@@ -548,6 +505,14 @@ positions:
   x: 126.3
   y: 78.5
   rot: -90.0
+- ref: C14
+  x: 186.5
+  y: 79.28
+  rot: -90.0
+- ref: C15
+  x: 183.95
+  y: 64.25
+  rot: 180.0
 - ref: C16
   x: 168.72
   y: 72.14
@@ -555,10 +520,10 @@ positions:
 - ref: C17
   x: 166.03
   y: 51.87
-- ref: C2
-  x: 164.25
-  y: 92.35
-  rot: 90.0
+- ref: C18
+  x: 111.1
+  y: 88.28
+  rot: -90.0
 - ref: C22
   x: 144.27
   y: 52.2
@@ -570,10 +535,6 @@ positions:
 - ref: C25
   x: 104.65
   y: 55.4
-- ref: C26
-  x: 151.82
-  y: 87.05
-  rot: 180.0
 - ref: C27
   x: 160.8
   y: 87.53
@@ -584,17 +545,25 @@ positions:
   rot: 180.0
 - ref: C29
   x: 183.97
-  y: 61.21
+  y: 61.0
   rot: 180.0
 - ref: C3
   x: 156.2
   y: 94.28
   rot: -90.0
-- ref: C31
-  x: 146.18
-  y: 51.82
+- ref: C30
+  x: 147.62
+  y: 92.8
   rot: 180.0
+- ref: C31
+  x: 140.3
+  y: 51.9
+  rot: -90.0
   side: back
+- ref: C32
+  x: 152.82
+  y: 81.22
+  rot: -90.0
 - ref: C34
   x: 167.25
   y: 74.79
@@ -606,20 +575,21 @@ positions:
   x: 178.12
   y: 77.98
 - ref: C37
-  x: 135.13
-  y: 66.42
-- ref: C38
-  x: 138.65
-  y: 52.45
+  x: 132.0
+  y: 66.2
   rot: 180.0
+- ref: C38
+  x: 133.3
+  y: 56.1
   side: back
 - ref: C39
   x: 176.92
   y: 67.82
   rot: -90.0
 - ref: C4
-  x: 120.28
-  y: 67.6
+  x: 112.45
+  y: 75.33
+  rot: -90.0
 - ref: C40
   x: 178.57
   y: 58.17
@@ -631,11 +601,11 @@ positions:
   x: 167.5
   y: 55.2
 - ref: C43
-  x: 135.18
-  y: 69.34
+  x: 131.97
+  y: 69.1
 - ref: C44
-  x: 138.68
-  y: 52.45
+  x: 134.57
+  y: 53.9
 - ref: C5
   x: 116.28
   y: 80.33
@@ -645,22 +615,22 @@ positions:
   y: 58.08
   rot: 90.0
 - ref: C7
-  x: 154.1
-  y: 52.2
-  rot: -90.0
-- ref: C8
-  x: 112.5
-  y: 62.5
+  x: 155.55
+  y: 52.55
   rot: 180.0
+- ref: C8
+  x: 112.0
+  y: 61.02
+  rot: -90.0
 - ref: C9
-  x: 139.15
-  y: 66.2
+  x: 136.68
+  y: 66.1
   side: back
 - ref: J1
   x: 151.13
   y: 45.21
 - ref: J2
-  x: 124.36
+  x: 121.17
   y: 45.21
 - ref: J3
   x: 103.21
@@ -678,11 +648,11 @@ positions:
   y: 86.6
   rot: -90.0
 - ref: R1
-  x: 123.01
-  y: 56.83
+  x: 116.8
+  y: 56.8
   rot: 180.0
 - ref: R16
-  x: 144.55
+  x: 144.0
   y: 75.35
   rot: 180.0
 - ref: R17
@@ -698,7 +668,7 @@ positions:
   y: 80.78
   rot: 180.0
 - ref: R2
-  x: 120.44
+  x: 117.25
   y: 51.05
   rot: 180.0
 - ref: R20
@@ -734,9 +704,9 @@ positions:
   y: 67.79
   rot: 90.0
 - ref: R28
-  x: 148.59
-  y: 65.91
-  rot: 180.0
+  x: 119.7
+  y: 69.5
+  side: back
 - ref: R31
   x: 173.29
   y: 58.17
@@ -753,27 +723,27 @@ positions:
   x: 154.51
   y: 68.15
   rot: 180.0
+- ref: R37
+  x: 156.34
+  y: 88.8
 - ref: R4
-  x: 124.47
+  x: 121.29
   y: 52.51
   rot: 90.0
 - ref: R5
-  x: 120.25
-  y: 61.8
+  x: 116.06
+  y: 63.8
   rot: 180.0
 - ref: R6
-  x: 114.81
-  y: 67.6
+  x: 112.45
+  y: 70.19
+  rot: -90.0
 - ref: R7
-  x: 120.25
-  y: 64.65
+  x: 117.15
+  y: 66.55
   rot: 180.0
-- ref: R9
-  x: 161.0
-  y: 94.24
-  rot: 90.0
 - ref: TR2
-  x: 130.25
+  x: 123.81
   y: 59.34
 - ref: U1
   x: 141.75
@@ -791,35 +761,33 @@ positions:
   y: 55.56
   rot: -90.0
 - ref: U3
-  x: 138.83
-  y: 59.48
+  x: 133.72
+  y: 59.42
   rot: -90.0
 - ref: U4
-  x: 145.88
-  y: 59.45
+  x: 144.22
+  y: 59.42
   rot: 90.0
 - ref: U5
   x: 167.5
   y: 60.71
   rot: -90.0
 - ref: U6
-  x: 152.35
-  y: 91.44
+  x: 156.9
+  y: 84.94
   rot: -90.0
 - ref: U7
   x: 119.4
   y: 73.92
 - ref: U8
-  x: 156.76
-  y: 87.07
+  x: 152.4
+  y: 91.64
   rot: 90.0
 - ref: U9
   x: 167.24
   y: 80.53
   rot: -90.0
 copper_pours:
-- net: GND
-  layers: [B.Cu, F.Cu]
 - net: ''
   layers: [B.Cu, F.Cu]
   keepout: true

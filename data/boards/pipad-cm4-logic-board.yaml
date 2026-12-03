@@ -2,9 +2,10 @@ name: Pipad CM4 Logic Board
 slug: pipad-cm4-logic-board
 source: EvanKrall/pipad
 format: kicad6
-description: CM4 tablet motherboard with MIPI DSI to LVDS bridge (SN65DSI83), capacitive touchscreen controller (GT9113)
-tags: [video]
-key_ics: [SN65DSI83, GT9113]
+description: 'Raspberry Pi replacement logic board for a 2010 iPad (40-pin header and 15-pin DSI ribbon to the Pi): MIPI DSI
+  to LVDS bridge (SN65DSI83) and backlight boost (TPS61176) for the iPad LCD'
+tags: [audio, battery-charging, display, power-supply, video]
+key_ics: [SN65DSI83, TPS61176, GT9113, TLV320AIC3206, TPA2006D1, BQ25895]
 outline:
   width_mm: 102.71
   height_mm: 100.0
@@ -34,6 +35,15 @@ components:
   value: 10uF
   footprint: '0402'
 - ref: C15
+  value: 100nF
+  footprint: '0402'
+- ref: C16
+  value: 4.7nF
+  footprint: '0402'
+- ref: C17
+  value: 100nF
+  footprint: '0402'
+- ref: C18
   value: 100nF
   footprint: '0402'
 - ref: C19
@@ -167,6 +177,9 @@ components:
 - ref: C54
   value: 10uF
   footprint: '0402'
+- ref: C6
+  value: 1uF
+  footprint: '0402'
 - ref: C7
   value: 1uF
   footprint: '0402'
@@ -261,16 +274,6 @@ components:
 - ref: R10
   value: 27ohm
   footprint: '0402'
-- ref: R11
-  value: 0R DNF
-  footprint: '0402'
-- ref: R12
-  value: 0R DNF
-  footprint: '0402'
-- ref: R13
-  value: 300kohm
-  footprint: '0402'
-  pulldown: U9.Sensor_OPT1
 - ref: R14
   value: 10kohm
   footprint: '0402'
@@ -308,6 +311,9 @@ components:
   value: 1kohm
   footprint: '0402'
   pulldown: U1.IN1_L
+- ref: R4
+  value: 1kohm
+  footprint: '0402'
 - ref: R5
   value: 1kohm
   footprint: '0402'
@@ -366,6 +372,11 @@ components:
   footprint: SOT-23-5
   mpn: MIC5365-3.0YD5-TR
   pin_count: 5
+- ref: U2
+  value: TPA2006D1DRBR
+  footprint: TPA2006D1DRBR
+  pin_count: 9
+  nc_pins: {NC: '2'}
 - ref: U3
   value: TPA2006D1DRBR
   footprint: TPA2006D1DRBR
@@ -586,7 +597,6 @@ nets:
   - J9.Pin_2
   - J9.Pin_3
   - J9.Pin_4
-  - R11.2
   - U1.IOVDD
   - U11.VCCA
   - U12.OE
@@ -604,12 +614,14 @@ nets:
   - C45.1
   - C46.1
   - C54.1
+  - C6.1
   - C7.1
   - JP4.B
   - L1.1
   - U1.VSYS
   - U10.VIN
   - U13.VIN
+  - U2.VDD
   - U3.VDD
   - U4.VDD
   - U6.VIN
@@ -639,6 +651,8 @@ nets:
   pins: [R5.1, U4.L1]
 - name: /codec and amp/SPKR_LO_SEL
   pins: [U1.MISO_MFP4, U4.SEL]
+- name: /codec and amp/SPKR_R
+  pins: [R4.1, U4.R1]
 - name: /codec and amp/TIP
   pins: [J1.Pin_3, U1.HPL, U7.D2+, U7.NC@7]
 - name: /codec and amp/VCC1.8
@@ -652,6 +666,10 @@ nets:
   - U1.DVDD
   - U1.DVDD_CP
   - U6.VOUT
+- name: /codec and amp/spkr_amp_left/SPKR+
+  pins: [J2.Pin_1, U2.VO-]
+- name: /codec and amp/spkr_amp_left/SPKR-
+  pins: [J2.Pin_2, U2.VO+]
 - name: /codec and amp/spkr_amp_right/SPKR+
   pins: [J2.Pin_3, U3.VO-]
 - name: /codec and amp/spkr_amp_right/SPKR-
@@ -937,7 +955,7 @@ nets:
   class: Touchscreen
   trace_width: '0.127'
 - name: /~AMP_SHUTDOWN
-  pins: [J3.Pin_11, U3.~SHUTDOWN]
+  pins: [J3.Pin_11, U2.~SHUTDOWN, U3.~SHUTDOWN]
 - name: AVDD18
   pins: [C26.1, U9.AVDD18]
 - name: BCLK
@@ -965,6 +983,8 @@ nets:
   - C13.1
   - C14.1
   - C15.1
+  - C16.2
+  - C18.1
   - C19.2
   - C2.2
   - C21.1
@@ -1002,6 +1022,7 @@ nets:
   - C52.2
   - C53.2
   - C54.2
+  - C6.2
   - C7.2
   - C8.1
   - J10.Pin_1
@@ -1074,8 +1095,6 @@ nets:
   - J9.Pin_19
   - J9.Pin_31@31
   - J9.Pin_32@32
-  - R12.1
-  - R13.1
   - R14.2
   - R15.2
   - R16.2
@@ -1103,6 +1122,8 @@ nets:
   - U15.PGND@25
   - U16.EPAD
   - U16.GND
+  - U2.EPAD@9
+  - U2.GND
   - U3.EPAD@9
   - U3.GND
   - U4.GND@3
@@ -1118,16 +1139,20 @@ nets:
   - U8.GND@8
   - U9.AGND
   - U9.DGND
-- name: IN
-  pins: [C20.2, U3.IN+]
 - name: IN1_L
   pins: [C9.1, R3.1, U1.IN1_L]
 - name: IN1_R
   pins: [C12.1, R2.1, U1.IN1_R]
 - name: IN3_L
   pins: [C1.1, U1.IN3_L]
-- name: IN_2
+- name: INN
+  pins: [C18.2, U2.IN-]
+- name: INN_2
   pins: [C21.2, U3.IN-]
+- name: INP
+  pins: [C17.2, U2.IN+]
+- name: INP_2
+  pins: [C20.2, U3.IN+]
 - name: ISET
   pins: [R15.1, U10.ISET]
 - name: MICBIAS
@@ -1136,6 +1161,8 @@ nets:
   pins: [R16.1, U10.MODE/FAULT]
 - name: MUTE
   pins: [R6.1, U4.MUTE]
+- name: Net-(C16-Pad1)
+  pins: [C16.1, C17.1, R4.2]
 - name: Net-(C19-Pad1)
   pins: [C19.1, C20.1, R5.2]
 - name: Net-(J10-Pad20)
@@ -1167,10 +1194,6 @@ nets:
   - L2.2
   - U15.SYS@15
   - U15.SYS@16
-- name: Sensor_OPT1
-  pins: [R13.2, U9.Sensor_OPT1]
-- name: Sensor_OPT2
-  pins: [R11.1, R12.2, U9.Sensor_OPT2]
 - name: VCORE
   pins: [C34.1, U5.VCORE]
 - name: VLDO
@@ -1205,6 +1228,18 @@ positions:
 - ref: C15
   x: 158.72
   y: 90.3
+- ref: C16
+  x: 163.3
+  y: 82.2
+  rot: -90.0
+- ref: C17
+  x: 162.3
+  y: 80.9
+  rot: 90.0
+- ref: C18
+  x: 163.3
+  y: 80.3
+  rot: 90.0
 - ref: C19
   x: 163.4
   y: 81.9
@@ -1375,6 +1410,10 @@ positions:
 - ref: C54
   x: 157.9
   y: 100.4
+- ref: C6
+  x: 99.6
+  y: 60.9
+  rot: 180.0
 - ref: C7
   x: 99.6
   y: 65.8
@@ -1473,18 +1512,6 @@ positions:
   x: 164.9
   y: 99.4
   rot: 135.0
-- ref: R11
-  x: 135.3
-  y: 93.5
-  rot: -90.0
-- ref: R12
-  x: 134.2
-  y: 93.5
-  rot: 90.0
-- ref: R13
-  x: 133.1
-  y: 93.5
-  rot: 90.0
 - ref: R14
   x: 152.1
   y: 148.4
@@ -1526,6 +1553,9 @@ positions:
 - ref: R3
   x: 167.1
   y: 92.3
+- ref: R4
+  x: 161.9
+  y: 82.3
 - ref: R5
   x: 162.7
   y: 81.2
@@ -1579,6 +1609,10 @@ positions:
   x: 164.25
   y: 141.7
   rot: -90.0
+- ref: U2
+  x: 103.7
+  y: 66.0
+  rot: 180.0
 - ref: U3
   x: 103.6
   y: 61.3

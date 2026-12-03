@@ -2,8 +2,10 @@ name: SparkFun Soft Power Switch
 slug: sparkfun-soft-power-switch
 source: sparkfun/SparkFun_Soft_Power_Switch_USB-C
 format: kicad8
-description: Soft latching power (SN74LVC1G175 flip-flop + MOSFET)
-key_ics: [SN74LVC1G14DCK]
+description: 'Push-button soft power switch between two USB-C ports: D flip-flop (SN74LVC1G175) clocked by the debounced button
+  through a Schmitt-trigger gate (SN74LVC1G14)'
+tags: [power-supply]
+key_ics: [SN74LVC1G175, SN74LVC1G14, SN74LVC1G17, SIL2308]
 outline:
   width_mm: 25.4
   height_mm: 25.4
@@ -241,7 +243,7 @@ nets:
 - name: Net-(Q3A-G)
   pins: [Q3.G@1, R9.1]
 - name: Net-(Q3B-1)
-  pins: [F1.1, Q3.1, R10.2]
+  pins: [F1.1, Q3.1@2, R10.2]
 - name: Net-(U4-CLK)
   pins: [R8.1, U2.4, U4.CLK]
 - name: Net-(U4-nCLR)

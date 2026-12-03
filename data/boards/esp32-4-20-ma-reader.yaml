@@ -1,0 +1,643 @@
+name: ESP32 4-20 mA Reader
+slug: esp32-4-20-ma-reader
+source: Diode663/ESP32_4-20mA_Sensor
+format: kicad10
+description: 'Single-channel industrial 4-20 mA current-loop reader for ESPHome (ESP32-S3-WROOM-1U): shunt monitor (INA226)'
+tags: [current-sensing, esd-protection, led-driver, power-supply]
+key_ics: [ESP32-S3-WROOM-1U, INA226, MT3608]
+outline:
+  width_mm: 40.0
+  height_mm: 61.0
+design_rules:
+  layers: 2
+  min_trace: 0.153mm
+  min_clearance: 0.127mm
+  min_drill: 0.3mm
+  min_via: 0.5mm
+components:
+- ref: C1
+  value: 1uF
+  footprint: '0402'
+  lcsc: C52923
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL05A105KA5NQNC
+- ref: C10
+  value: 10uF
+  footprint: '1210'
+  lcsc: C2918502
+  manufacturer: Samwha
+  mpn: CS3225X7R106K500NRL
+  voltage: 50V
+- ref: C11
+  value: 10uF
+  footprint: '1210'
+  lcsc: C2918502
+  manufacturer: Samwha
+  mpn: CS3225X7R106K500NRL
+  voltage: 50V
+- ref: C12
+  value: 100nF
+  footprint: '0402'
+  lcsc: C1525
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL05B104KO5NNNC
+- ref: C2
+  value: 22uF
+  footprint: 0805
+  lcsc: C45783
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL21A226MAQNNNE
+  decouples: U1
+- ref: C3
+  value: 100nF
+  footprint: '0402'
+  lcsc: C1525
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL05B104KO5NNNC
+  decouples: U1
+- ref: C6
+  value: 1uF
+  footprint: '0402'
+  lcsc: C52923
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL05A105KA5NQNC
+  decouples: U4
+- ref: C7
+  value: 10uF
+  footprint: '0603'
+  lcsc: C19702
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL10A106KP8NNNC
+  decouples: U4
+- ref: C8
+  value: 100nF
+  footprint: '0402'
+  lcsc: C1525
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL05B104KO5NNNC
+  decouples: U3
+- ref: C9
+  value: 100nF
+  footprint: '0402'
+  lcsc: C1525
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL05B104KO5NNNC
+- ref: D1
+  value: USBLC6-2SC6
+  footprint: SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL
+  lcsc: C2687116
+  manufacturer: UMW
+  mpn: USBLC6-2SC6
+  pin_count: 6
+- ref: D2
+  value: SS34
+  footprint: SMA_L4.3-W2.6-LS5.2-RD
+  lcsc: C8678
+  manufacturer: MDD
+  mpn: SS34
+- ref: D3
+  value: SMAJ28A
+  footprint: SMA_L4.3-W2.6-LS5.2-RD
+  lcsc: C353458
+  manufacturer: Jingdao Microelectronics
+  mpn: SMAJ28A
+- ref: D4
+  value: 1N4148W
+  footprint: SOD-123
+  lcsc: C81598
+  manufacturer: ST (Semtech)
+  mpn: 1N4148W
+- ref: D5
+  value: SMAJ28A
+  footprint: SMA_L4.3-W2.6-LS5.2-RD
+  lcsc: C353458
+  manufacturer: Jingdao Microelectronics
+  mpn: SMAJ28A
+- ref: D6
+  value: 1N4007W
+  footprint: SOD-123F
+  lcsc: C7528871
+  manufacturer: MSKSEMI
+  mpn: 1N4007W
+- ref: F1
+  value: 100mA/60V
+  footprint: '1206'
+  lcsc: C70065
+  manufacturer: TECHFUSE
+  mpn: nSMD010
+- ref: J1
+  value: USB-C
+  footprint: USB-C
+  lcsc: C2765186
+  manufacturer: SHOU HAN
+  mpn: TYPE-C 16PIN 2MD(073)
+  pin_count: 14
+  nc_pins: {A8: A8, B8: B8}
+- ref: J2
+  value: 4-20mA Loop
+  footprint: CONN-TH_KF250NH-5.0-3P
+  lcsc: C976567
+  manufacturer: Cixi Kefa
+  mpn: KF250NH-5.0-3P
+  pin_count: 3
+- ref: L1
+  value: 22uH
+  footprint: IND-SMD_L4.0-W4.0_FNR40XXS
+  lcsc: C167883
+  manufacturer: cjiang
+  mpn: FNR4030S220MT
+- ref: LED1
+  value: Power
+  footprint: 0805
+  lcsc: C84256
+  manufacturer: Nationstar
+  mpn: NCD0805R1
+- ref: Q1
+  value: BCP53-16
+  footprint: SOT-223
+  lcsc: C148109
+  manufacturer: JSCJ
+  mpn: BCP53-16
+  pin_count: 4
+- ref: Q2
+  value: MMBT5401
+  footprint: SOT-23
+  lcsc: C8326
+  manufacturer: JSCJ
+  mpn: MMBT5401
+  pin_count: 3
+- ref: Q3
+  value: AO3401A
+  footprint: SOT-23
+  lcsc: C15127
+  manufacturer: Alpha & Omega
+  mpn: AO3401A
+  pin_count: 3
+- ref: Q4
+  value: 2N7002
+  footprint: SOT-23
+  lcsc: C8545
+  manufacturer: JSCJ
+  mpn: 2N7002
+  pin_count: 3
+- ref: R1
+  value: 10kohm
+  footprint: '0402'
+  lcsc: C25744
+  manufacturer: Uniroyal
+  mpn: 0402WGF1002TCE
+  pullup: /EN
+- ref: R10
+  value: 390kohm
+  footprint: '0402'
+  lcsc: C2909352
+  manufacturer: FOJAN
+  mpn: FRC0402F3903TS
+  pullup: /MT_FB
+- ref: R11
+  value: 10kohm
+  footprint: '0402'
+  lcsc: C25744
+  manufacturer: Uniroyal
+  mpn: 0402WGF1002TCE
+  pulldown: /MT_FB
+- ref: R12
+  value: 3.32ohm
+  footprint: 0805
+  lcsc: C3013220
+  manufacturer: FOJAN
+  mpn: FRC0805F3R32TS
+- ref: R13
+  value: 10ohm
+  footprint: '0402'
+  lcsc: C25077
+  manufacturer: Uniroyal
+  mpn: 0402WGF100JTCE
+- ref: R14
+  value: 10ohm
+  footprint: '0402'
+  lcsc: C25077
+  manufacturer: Uniroyal
+  mpn: 0402WGF100JTCE
+- ref: R15
+  value: 100kohm
+  footprint: '0402'
+  lcsc: C25741
+  manufacturer: Uniroyal
+  mpn: 0402WGF1003TCE
+  pulldown: /MT_EN
+- ref: R16
+  value: 18ohm
+  footprint: '0402'
+  lcsc: C138043
+  manufacturer: Yageo
+  mpn: RC0402FR-0718RL
+- ref: R17
+  value: 47kohm
+  footprint: '0402'
+  lcsc: C25792
+  manufacturer: Uniroyal
+  mpn: 0402WGF4702TCE
+  pulldown: /LOOP_DRV
+- ref: R18
+  value: 1kohm
+  footprint: '0402'
+  lcsc: C11702
+  manufacturer: Uniroyal
+  mpn: 0402WGF1001TCE
+- ref: R20
+  value: 10kohm
+  footprint: '0402'
+  lcsc: C25744
+  manufacturer: Uniroyal
+  mpn: 0402WGF1002TCE
+- ref: R21
+  value: 390kohm
+  footprint: '0402'
+  lcsc: C2909352
+  manufacturer: FOJAN
+  mpn: FRC0402F3903TS
+  pullup: /SW_GATE
+- ref: R22
+  value: 100kohm
+  footprint: '0402'
+  lcsc: C25741
+  manufacturer: Uniroyal
+  mpn: 0402WGF1003TCE
+- ref: R5
+  value: 4.7kohm
+  footprint: '0402'
+  lcsc: C25900
+  manufacturer: Uniroyal
+  mpn: 0402WGF4701TCE
+  pullup: /I2C_SDA
+- ref: R6
+  value: 4.7kohm
+  footprint: '0402'
+  lcsc: C25900
+  manufacturer: Uniroyal
+  mpn: 0402WGF4701TCE
+  pullup: /I2C_SCL
+- ref: R7
+  value: 5.1kohm
+  footprint: '0402'
+  lcsc: C25905
+  manufacturer: Uniroyal
+  mpn: 0402WGF5101TCE
+  pulldown: /CC1
+- ref: R8
+  value: 5.1kohm
+  footprint: '0402'
+  lcsc: C25905
+  manufacturer: Uniroyal
+  mpn: 0402WGF5101TCE
+  pulldown: /CC2
+- ref: R9
+  value: 330ohm
+  footprint: '0402'
+  lcsc: C25104
+  manufacturer: Uniroyal
+  mpn: 0402WGF3300TCE
+- ref: SW1
+  value: RESET
+  footprint: SW-SMD_4P-L6.0-W6.0-P4.50-LS9.0_H5.0
+  lcsc: C2837531
+  manufacturer: Kinghelm
+  mpn: KH-6X6X5H-STM
+  pin_count: 4
+- ref: SW2
+  value: BOOT
+  footprint: SW-SMD_4P-L6.0-W6.0-P4.50-LS9.0_H5.0
+  lcsc: C2837531
+  manufacturer: Kinghelm
+  mpn: KH-6X6X5H-STM
+  pin_count: 4
+- ref: U1
+  value: ESP32-S3-WROOM-1U
+  footprint: WIFIM-SMD_ESP32-S3-WROOM-1U
+  lcsc: C2980296
+  manufacturer: Espressif
+  mpn: ESP32-S3-WROOM-1U-N4
+  pin_count: 41
+  nc_pins: {'4': '4', '5': '5', '6': '6', '7': '7', '8': '8', '9': '9', '10': '10', '11': '11', '15': '15', '16': '16', '19': '19',
+    '20': '20', '21': '21', '22': '22', '23': '23', '24': '24', '25': '25', '26': '26', '28': '28', '29': '29', '30': '30',
+    '31': '31', '32': '32', '33': '33', '34': '34', '35': '35', '36': '36', '37': '37', '38': '38', '39': '39'}
+- ref: U3
+  value: INA226AIDGSR
+  footprint: MSOP-10_L3.0-W3.0-P0.50-LS5.0-BL
+  lcsc: C49851
+  manufacturer: Texas Instruments
+  mpn: INA226AIDGSR
+  pin_count: 10
+  nc_pins: {'3': '3'}
+- ref: U4
+  value: AP2112K-3.3
+  footprint: SOT-25-5_L2.9-W1.6-P0.95-LS2.8-BL
+  lcsc: C51118
+  manufacturer: Diodes Inc
+  mpn: AP2112K-3.3TRG1
+  pin_count: 5
+  nc_pins: {'4': '4'}
+- ref: U5
+  value: MT3608
+  footprint: SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL
+  lcsc: C84817
+  manufacturer: Aerosemi
+  mpn: MT3608
+  pin_count: 6
+  nc_pins: {'6': '6'}
+nets:
+- name: +24V
+  pins: [C11.1, D2.1, Q2.2, R10.1, R16.1]
+- name: +3V3
+  pins:
+  - C2.1
+  - C3.1
+  - C7.1
+  - C8.1
+  - R1.1
+  - R5.1
+  - R6.1
+  - R9.1
+  - U1.2
+  - U3.6
+  - U4.5
+- name: +5V
+  pins:
+  - C12.1
+  - C6.1
+  - D1.5
+  - J1.A4B9
+  - J1.B4A9
+  - Q3.2
+  - R21.1
+  - U4.1
+  - U4.3
+- name: /CC1
+  pins: [J1.A5, R7.1]
+- name: /CC2
+  pins: [J1.B5, R8.1]
+- name: /EN
+  pins: [C1.1, R1.2, SW1.1, SW1.3, U1.3]
+- name: /I2C_SCL
+  pins: [R6.2, U1.17, U3.5]
+- name: /I2C_SDA
+  pins: [R5.2, U1.12, U3.4]
+- name: /INA_INN
+  pins: [C9.2, R14.2, U3.9]
+- name: /INA_INP
+  pins: [C9.1, R13.2, U3.10]
+- name: /INA_VBUS
+  pins: [R20.2, U3.8]
+- name: /IO0
+  pins: [SW2.1, SW2.3, U1.27]
+- name: /LED_A
+  pins: [LED1.2, R9.2]
+- name: /LOOP_C
+  pins: [D4.2, Q1.2, Q1.4]
+- name: /LOOP_DRV
+  pins: [Q1.1, Q2.3, R17.1]
+- name: /LOOP_FB
+  pins: [Q2.1, R18.2]
+- name: /LOOP_IN
+  pins: [D5.1, F1.1, J2.2]
+- name: /LOOP_RTN
+  pins: [D6.2, F1.2, R12.1, R13.1]
+- name: /LOOP_SNS
+  pins: [Q1.3, R16.2, R18.1]
+- name: /LOOP_V
+  pins: [D3.1, D4.1, J2.3, R20.1]
+- name: /MT_EN
+  pins: [Q4.1, R15.2, U1.18]
+- name: /MT_FB
+  pins: [R10.2, R11.1, U5.3]
+- name: /MT_SW
+  pins: [D2.2, L1.2, U5.1]
+- name: /SW_GATE
+  pins: [C12.2, Q3.1, R21.2, R22.1]
+- name: /SW_PD
+  pins: [Q4.3, R22.2]
+- name: /USB_N
+  pins: [D1.3, D1.4, J1.A7, J1.B7, U1.13]
+- name: /USB_P
+  pins: [D1.1, D1.6, J1.A6, J1.B6, U1.14]
+- name: /VIN_SW
+  pins: [C10.1, L1.1, Q3.3, U5.4, U5.5]
+- name: GND
+  pins:
+  - C1.2
+  - C10.2
+  - C11.2
+  - C2.2
+  - C3.2
+  - C6.2
+  - C7.2
+  - C8.2
+  - D1.2
+  - D3.2
+  - D5.2
+  - D6.1
+  - J1.13
+  - J1.14
+  - J1.A1B12
+  - J1.B1A12
+  - J2.1
+  - LED1.1
+  - Q4.2
+  - R11.2
+  - R12.2
+  - R14.1
+  - R15.1
+  - R17.2
+  - R7.2
+  - R8.2
+  - SW1.2
+  - SW1.4
+  - SW2.2
+  - SW2.4
+  - U1.1
+  - U1.40
+  - U1.41
+  - U3.1
+  - U3.2
+  - U3.7
+  - U4.2
+  - U5.2
+positions:
+- ref: C1
+  x: 109.5
+  y: 56.3
+- ref: C10
+  x: 131.2
+  y: 80.5
+  rot: -90.0
+- ref: C11
+  x: 129.4
+  y: 88.15
+  rot: 90.0
+- ref: C12
+  x: 115.85
+  y: 83.25
+- ref: C2
+  x: 109.3
+  y: 58.8
+- ref: C3
+  x: 111.5
+  y: 51.79
+  rot: 90.0
+- ref: C6
+  x: 104.5
+  y: 82.0
+  rot: 90.0
+- ref: C7
+  x: 111.5
+  y: 82.0
+  rot: 90.0
+- ref: C8
+  x: 123.1
+  y: 96.7
+- ref: C9
+  x: 124.4
+  y: 93.4
+  rot: -90.0
+- ref: D1
+  x: 111.5
+  y: 97.5
+  rot: 180.0
+- ref: D2
+  x: 126.0
+  y: 88.15
+  rot: 90.0
+- ref: D3
+  x: 137.9
+  y: 101.0
+  rot: 90.0
+- ref: D4
+  x: 134.0
+  y: 102.6
+  rot: 90.0
+- ref: D5
+  x: 121.0
+  y: 98.8
+  rot: 180.0
+- ref: D6
+  x: 133.5
+  y: 98.8
+  rot: 180.0
+- ref: F1
+  x: 128.9
+  y: 98.8
+- ref: J1
+  x: 111.5
+  y: 105.97
+- ref: J2
+  x: 125.5
+  y: 105.0
+- ref: L1
+  x: 123.7
+  y: 82.4
+- ref: LED1
+  x: 103.8
+  y: 102.0
+  rot: 90.0
+- ref: Q1
+  x: 135.8
+  y: 92.8
+  rot: 90.0
+- ref: Q2
+  x: 135.7
+  y: 85.0
+  rot: 180.0
+- ref: Q3
+  x: 118.85
+  y: 82.9
+- ref: Q4
+  x: 117.6
+  y: 78.6
+  rot: 180.0
+- ref: R1
+  x: 109.5
+  y: 54.3
+- ref: R10
+  x: 130.3
+  y: 85.2
+  rot: 180.0
+- ref: R11
+  x: 130.3
+  y: 84.0
+- ref: R12
+  x: 130.0
+  y: 93.75
+  rot: -90.0
+- ref: R13
+  x: 126.4
+  y: 93.1
+  rot: 180.0
+- ref: R14
+  x: 126.4
+  y: 94.4
+  rot: 180.0
+- ref: R15
+  x: 120.0
+  y: 71.0
+  rot: 180.0
+- ref: R16
+  x: 138.6
+  y: 83.4
+  rot: -90.0
+- ref: R17
+  x: 133.0
+  y: 87.2
+  rot: 90.0
+- ref: R18
+  x: 138.6
+  y: 85.95
+  rot: -90.0
+- ref: R20
+  x: 126.4
+  y: 95.8
+  rot: 180.0
+- ref: R21
+  x: 115.85
+  y: 82.1
+- ref: R22
+  x: 115.85
+  y: 80.95
+  rot: 180.0
+- ref: R5
+  x: 109.5
+  y: 64.9
+- ref: R6
+  x: 120.0
+  y: 73.5
+- ref: R7
+  x: 109.8
+  y: 101.0
+  rot: 90.0
+- ref: R8
+  x: 113.2
+  y: 101.0
+  rot: 90.0
+- ref: R9
+  x: 103.8
+  y: 95.5
+  rot: 90.0
+- ref: SW1
+  x: 110.5
+  y: 73.65
+- ref: SW2
+  x: 129.5
+  y: 73.65
+- ref: U1
+  x: 122.0
+  y: 59.95
+- ref: U3
+  x: 120.5
+  y: 94.5
+  rot: -90.0
+- ref: U4
+  x: 108.0
+  y: 82.0
+- ref: U5
+  x: 128.0
+  y: 82.0

@@ -1,0 +1,1513 @@
+name: Flipper Zero DIY
+slug: flipper-zero-diy
+source: cbwhickstein/Flipper_Zero_DIY
+format: kicad8
+description: 'Flipper Zero schematic redraw: BLE MCU (STM32WB55), NFC reader (ST25R3916)'
+tags: [battery-charging, battery-management, bluetooth, led-driver, nfc-rfid, sub-ghz]
+key_ics:
+- STM32WB55
+- ST25R3916
+- CC1101
+- SKY13373
+- BQ25896
+- BQ27220
+- TSOP75338
+- LP5562
+netlist_source: schematic
+components:
+- ref: ANT1
+  value: '1001312'
+  footprint: ANT_1001312_AVX
+- ref: ANT2
+  value: Sub-1GHz Antenna A5
+  footprint: Antenna_2
+- ref: BA1b1
+  value: AST0760MCTRQ
+  footprint: Buzzer_539-AST0760MCTRQ
+- ref: C1
+  value: 100nF
+  footprint: '0402'
+- ref: C10
+  value: 18pF
+  footprint: '0402'
+- ref: C12
+  value: 100nF
+  footprint: '0402'
+- ref: C13
+  value: 100nF
+  footprint: '0402'
+- ref: C14
+  value: 100nF
+  footprint: '0402'
+- ref: C15
+  value: 4.7uF
+  footprint: '0402'
+- ref: C16
+  value: 1uF
+  footprint: '0402'
+- ref: C17
+  value: 10nF
+  footprint: '0402'
+- ref: C18
+  value: 100nF
+  footprint: '0402'
+- ref: C19
+  value: 4.7uF
+  footprint: '0402'
+- ref: C1b1
+  value: 100nF
+  footprint: '0402'
+- ref: C20
+  value: 4.7uF
+  footprint: '0402'
+- ref: C21
+  value: 1uF
+  footprint: '0402'
+- ref: C22
+  value: 100nF
+  footprint: '0402'
+- ref: C23
+  value: 100pF
+  footprint: '0402'
+- ref: C24
+  value: 100nF
+  footprint: '0402'
+- ref: C25
+  value: 100nF
+  footprint: '0402'
+- ref: C26
+  value: 100nF
+  footprint: '0402'
+- ref: C27
+  value: 100nF
+  footprint: '0402'
+- ref: C28
+  value: 100nF
+  footprint: '0402'
+- ref: C29
+  value: 100pF
+  footprint: '0402'
+- ref: C30
+  value: 100nF
+  footprint: '0402'
+- ref: C32
+  value: 1.2pF
+  footprint: '0402'
+- ref: C33
+  value: 0.6pF
+  footprint: '0402'
+- ref: C34
+  value: 9pF
+  footprint: '0402'
+- ref: C35
+  value: 9pF
+  footprint: '0402'
+- ref: C36
+  value: 100nF
+  footprint: '0402'
+- ref: C37
+  value: 100nF
+  footprint: '0402'
+- ref: C38
+  value: 100pF
+  footprint: '0402'
+- ref: C4
+  value: 18pF
+  footprint: '0402'
+- ref: C41
+  value: 100nF
+  footprint: '0402'
+- ref: C42
+  value: 10pF
+  footprint: '0402'
+- ref: C43
+  value: 10pF
+  footprint: '0402'
+- ref: C45
+  value: 8.2pF
+  footprint: '0402'
+- ref: C46-1
+  value: 100pF
+  footprint: '0402'
+- ref: C46-2
+  value: 100pF
+  footprint: '0402'
+- ref: C48
+  value: 10uF
+  footprint: '0603'
+- ref: C49
+  value: 100nF
+  footprint: '0402'
+- ref: C5
+  value: 0.8pF
+  footprint: '0402'
+- ref: C54
+  value: 2.2uF
+  footprint: '0402'
+- ref: C59
+  value: 1uF
+  footprint: '0402'
+- ref: C6
+  value: 0.3pF
+  footprint: '0201'
+- ref: C60
+  value: 10uF
+  footprint: '0603'
+- ref: C61
+  value: 10uF
+  footprint: '0603'
+- ref: C63
+  value: 1uF
+  footprint: '0402'
+- ref: C64
+  value: 47nF
+  footprint: '0402'
+- ref: C65
+  value: 470nF
+  footprint: '0402'
+- ref: C66
+  value: 2.2uF
+  footprint: '0402'
+- ref: C67
+  value: 10uF
+  footprint: '0603'
+- ref: C68
+  value: 10uF
+  footprint: '0603'
+- ref: C69
+  value: 1uF
+  footprint: '0603'
+- ref: C7
+  value: 1.5pF
+  footprint: '0201'
+- ref: C70
+  value: 10uF
+  footprint: '0603'
+- ref: C71
+  value: 10uF
+  footprint: '0603'
+- ref: C72
+  value: 10uF
+  footprint: '0603'
+- ref: C73
+  value: 4.7uF
+  footprint: '0402'
+- ref: C74
+  value: 1uF
+  footprint: '0402'
+- ref: C75
+  value: 1uF
+  footprint: '0402'
+- ref: C76
+  value: 2.2uF
+  footprint: '0402'
+- ref: C77
+  value: 4.7uF
+  footprint: '0402'
+- ref: C78
+  value: 2.2uF
+  footprint: '0402'
+- ref: C79
+  value: 2.2uF
+  footprint: '0402'
+- ref: C80
+  value: 10uF
+  footprint: '0402'
+- ref: C81
+  value: 4.7uF
+  footprint: '0402'
+- ref: C82
+  value: 2.2uF
+  footprint: '0402'
+- ref: C83
+  value: 10uF
+  footprint: '0402'
+- ref: C85
+  value: 100nF
+  footprint: '0402'
+- ref: C86
+  value: 10uF
+  footprint: '0402'
+- ref: C87
+  value: 10uF
+  footprint: '0402'
+- ref: C88
+  value: 100nF
+  footprint: '0402'
+- ref: C9
+  value: 10uF
+  footprint: '0402'
+- ref: C91
+  value: 22pF
+  footprint: '0402'
+- ref: DA1b1
+  value: TSOP75338TR
+  footprint: TSOP75338TR
+  pin_count: 4
+- ref: DA4
+  value: LP5562TMX/NOPB
+  footprint: LP5562TMX-NOPB
+  pin_count: 12
+- ref: DA5
+  value: ADP151ACPZ-3.3-R7
+  footprint: LFCSP-6-1EP_2x2
+  pin_count: 3
+- ref: DA6
+  value: LM3281YFQR
+  footprint: LM3281YFQR
+  pin_count: 6
+- ref: DD1
+  value: STM32WB55RGV6TR
+  footprint: QFN-20-1EP_4x4
+  pin_count: 68
+  nc_pins: {AT0: '36', AT1: '37'}
+- ref: DD2
+  value: CC1101RGPR
+  footprint: QFN-20-1EP_4x4
+  pin_count: 21
+- ref: DD5
+  value: BQ27220YZFR
+  footprint: BQ27220YZFR
+  pin_count: 9
+- ref: DD6
+  value: BQ25896RTWR
+  footprint: BQ25896RTWR
+  pin_count: 25
+  nc_pins: {NC: '24'}
+- ref: DD7
+  value: LM3281YFQR
+  footprint: LM3281YFQR
+  pin_count: 6
+- ref: DD8
+  value: NC7SZ125M5X
+  footprint: SOT-23-5
+  pin_count: 5
+- ref: FLT1
+  value: LFL182G45TC1A108
+  footprint: LFL182G45TC1A108
+  pin_count: 6
+  nc_pins: {NC@4: '4', NC@6: '6'}
+- ref: FLT2
+  value: B0310J50100AHF
+  footprint: 0805_6PIN_PACKAGE
+  pin_count: 6
+  nc_pins: {DNC: '5', NC: '6'}
+- ref: FU4
+  value: ERB-RD2R00X
+  footprint: '0402'
+  description: Electric Fuse, Fast Blow, 2A, 32VDC, 35A (IR), Surface Mount
+- ref: HG3
+  value: ERC12864FAMF03-1-S7
+  footprint: 1X2_P2.00mm_SMD
+- ref: L1
+  value: 2.7nH
+  footprint: '0402'
+- ref: L11
+  value: 2.7nH
+  footprint: '0402'
+- ref: L12
+  value: 1uH
+  footprint: L_TDK_NLV25_2.5x2.0
+- ref: L13
+  value: 470nH
+  footprint: 0805
+- ref: L14
+  value: 470nH
+  footprint: 0805
+- ref: L15
+  value: 470nH
+  footprint: 0805
+- ref: L16
+  value: 56nH
+  footprint: '0402'
+- ref: L17
+  value: 22nH
+  footprint: '0402'
+- ref: L18
+  value: '0'
+  footprint: '0402'
+- ref: L19
+  value: 27nH
+  footprint: '0402'
+- ref: L2
+  value: 3nH
+  footprint: '0402'
+- ref: L20
+  value: '0'
+  footprint: '0402'
+- ref: L3
+  value: 10uH
+  footprint: 0805
+- ref: L4
+  value: 3.3nH
+  footprint: '0402'
+- ref: L5
+  value: 6.8nH
+  footprint: '0402'
+- ref: L6
+  value: '0'
+  footprint: '0402'
+- ref: L7
+  value: '0'
+  footprint: '0402'
+- ref: L8
+  value: '0'
+  footprint: '0402'
+- ref: L9
+  value: 2.2nH
+  footprint: '0402'
+- ref: R1
+  value: 5.1kohm
+  footprint: '0402'
+- ref: R10
+  value: 51ohm
+  footprint: R_Array_Convex_4x0402
+  pin_count: 5
+  nc_pins: {R1.2: '2', R4.2: '5'}
+- ref: R10b1
+  value: 39ohm
+  footprint: '0402'
+- ref: R11
+  value: 51ohm
+  footprint: R_Array_Convex_4x0402
+  pin_count: 5
+  nc_pins: {R3.2: '4'}
+- ref: R12
+  value: 0ohm
+  footprint: '0201'
+- ref: R13
+  value: 56kohm
+  footprint: '0402'
+- ref: R14
+  value: 330ohm
+  footprint: '0402'
+- ref: R15
+  value: 0ohm
+  footprint: '0201'
+- ref: R16
+  value: 1.5ohm
+  footprint: '0402'
+- ref: R19
+  value: 0ohm
+  footprint: '0402'
+- ref: R1b1
+  value: 22ohm
+  footprint: '0603'
+- ref: R2
+  value: 5.1kohm
+  footprint: '0402'
+- ref: R20
+  value: 0ohm
+  footprint: '0402'
+- ref: R21
+  value: 47kohm
+  footprint: '0402'
+- ref: R22
+  value: 47kohm
+  footprint: '0402'
+- ref: R23
+  value: 150ohm
+  footprint: '0402'
+- ref: R24
+  value: 51ohm
+  footprint: '0402'
+- ref: R25
+  value: 0ohm
+  footprint: '0402'
+- ref: R26
+  value: 51ohm
+  footprint: '0402'
+- ref: R27
+  value: 0ohm
+  footprint: '0402'
+- ref: R28
+  value: 51ohm
+  footprint: '0402'
+- ref: R29
+  value: 51ohm
+  footprint: '0402'
+- ref: R2b1
+  value: 150ohm
+  footprint: '0402'
+- ref: R3
+  value: 100kohm
+  footprint: '0402'
+- ref: R30
+  value: 0ohm
+  footprint: '0402'
+- ref: R31
+  value: 150ohm
+  footprint: '0402'
+- ref: R32
+  value: 51ohm
+  footprint: R_Array_Convex_4x0402
+  pin_count: 5
+- ref: R33
+  value: 51ohm
+  footprint: R_Array_Convex_4x0402
+  pin_count: 5
+- ref: R34
+  value: 10kohm
+  footprint: '0402'
+  pullup: DD5.GPOUT
+- ref: R35
+  value: 10kohm
+  footprint: '0402'
+- ref: R36
+  value: 470ohm
+  footprint: '0402'
+- ref: R37
+  value: 10mohm
+  footprint: '2512'
+- ref: R38
+  value: 5.23kohm
+  footprint: '0402'
+- ref: R39
+  value: 30.1kohm
+  footprint: '0402'
+- ref: R3b1
+  value: 10kohm
+  footprint: '0402'
+- ref: R4
+  value: 100kohm
+  footprint: '0402'
+- ref: R40
+  value: 1.5kohm
+  footprint: '0402'
+  pullup: I2C_SDA
+- ref: R41
+  value: 1.5kohm
+  footprint: '0402'
+  pullup: I2C_SCL
+- ref: R42
+  value: 4.7kohm
+  footprint: '0402'
+  pullup: DD6.INT
+- ref: R44
+  value: 10kohm
+  footprint: '0402'
+- ref: R45
+  value: 100ohm
+  footprint: '0402'
+- ref: R46
+  value: 10kohm
+  footprint: '0402'
+- ref: R47
+  value: 10kohm
+  footprint: '0402'
+  pullup: PERIPH_POWER
+- ref: R48
+  value: 3.3ohm
+  footprint: '0402'
+- ref: R49
+  value: 10kohm
+  footprint: '0402'
+  pullup: SW8.1
+- ref: R50
+  value: 10kohm
+  footprint: '0402'
+  pullup: SW7.1
+- ref: R51
+  value: 10kohm
+  footprint: '0402'
+  pullup: SW5.1
+- ref: R53
+  value: 10kohm
+  footprint: '0402'
+  pullup: SW6.1
+- ref: R54
+  value: 330ohm
+  footprint: '0402'
+- ref: R55
+  value: 330ohm
+  footprint: '0402'
+- ref: R56
+  value: 330ohm
+  footprint: '0402'
+- ref: R57
+  value: 330ohm
+  footprint: '0402'
+- ref: R58
+  value: 330ohm
+  footprint: '0402'
+- ref: R59
+  value: 330ohm
+  footprint: '0402'
+- ref: R5b1
+  value: 39ohm
+  footprint: '0402'
+- ref: R6
+  value: 51ohm
+  footprint: '0402'
+- ref: R60
+  value: 100kohm
+  footprint: '0402'
+- ref: R61
+  value: 10kohm
+  footprint: '0402'
+- ref: R62
+  value: 10kohm
+  footprint: '0402'
+  pullup: RESET
+- ref: R63
+  value: 510ohm
+  footprint: '0402'
+- ref: R64
+  value: 100kohm
+  footprint: '0402'
+- ref: R68
+  value: 47kohm
+  footprint: '0402'
+- ref: R69
+  value: 1kohm
+  footprint: '0402'
+- ref: R6b1
+  value: 150ohm
+  footprint: '0402'
+- ref: R7
+  value: 51ohm
+  footprint: '0402'
+- ref: R70
+  value: 1.5ohm
+  footprint: '0402'
+- ref: R71
+  value: 3.3ohm
+  footprint: '0402'
+- ref: R72
+  value: 0ohm
+  footprint: '0402'
+- ref: R7b1
+  value: 10ohm
+  footprint: '0402'
+- ref: R8
+  value: 22ohm
+  footprint: '0402'
+- ref: R8b1
+  value: 10kohm
+  footprint: '0402'
+- ref: R9
+  value: 22ohm
+  footprint: '0402'
+- ref: R9b1
+  value: 39ohm
+  footprint: '0402'
+- ref: RDA
+  value: FAN48610BUC50X
+  footprint: WLCSP9_1P2X1P2_ONS
+  pin_count: 9
+- ref: RDD1
+  value: ST25R3916-AQWT
+  footprint: VFQFPN32_5X5
+  pin_count: 33
+  nc_pins: {AAT_A: '18', AAT_B: '19', IRQ: '27', MCU_CLK: '28'}
+- ref: SB5
+  value: Net Tie
+  footprint: NetTie-2_SMD_Pad0.5mm
+- ref: SB6
+  value: Net Tie
+  footprint: NetTie-2_SMD_Pad0.5mm
+- ref: SW1
+  value: SKY13373-460LF
+  footprint: QFN-12-2x2mm_equal_distribution
+  pin_count: 12
+- ref: SW2
+  value: SKY13373-460LF
+  footprint: QFN-12-2x2mm_equal_distribution
+  pin_count: 12
+- ref: SW3
+  value: SKRMAAE010
+  footprint: SKRMAAE010_AAL
+- ref: SW4
+  value: SKRMAAE010
+  footprint: SKRMAAE010_AAL
+- ref: SW5
+  value: SKRMAAE010
+  footprint: SKRMAAE010_AAL
+- ref: SW6
+  value: SKRMAAE010
+  footprint: SKRMAAE010_AAL
+- ref: SW7
+  value: SKRMAAE010
+  footprint: SKRMAAE010_AAL
+- ref: SW8
+  value: SKRMAAE010
+  footprint: SKRMAAE010_AAL
+- ref: VD1
+  value: ESD230B1W0201E6327XTSA1
+  footprint: '0201'
+- ref: VD10
+  value: ESD241B1W0201E6327XTSA1
+  footprint: '0201'
+- ref: VD11
+  value: ESD230B1W0201E6327XTSA1
+  footprint: '0201'
+- ref: VD12
+  value: ESD241B1W0201E6327XTSA1
+  footprint: '0201'
+- ref: VD13
+  value: ESD230B1W0201E6327XTSA1
+  footprint: '0201'
+- ref: VD14
+  value: ESD230B1W0201E6327XTSA1
+  footprint: '0201'
+- ref: VD15
+  value: ESD230B1W0201E6327XTSA1
+  footprint: '0201'
+- ref: VD16
+  value: ESD230B1W0201E6327XTSA1
+  footprint: '0201'
+- ref: VD17
+  value: ESD230B1W0201E6327XTSA1
+  footprint: '0201'
+- ref: VD18
+  value: ESD230B1W0201E6327XTSA1
+  footprint: '0201'
+- ref: VD19
+  value: ESD230B1W0201E6327XTSA1
+  footprint: '0201'
+- ref: VD1b1
+  value: ESD230B1W0201E6327XT
+  footprint: SOD-923
+- ref: VD2
+  value: ESD230B1W0201E6327XTSA1
+  footprint: '0201'
+- ref: VD20
+  value: ESD230B1W0201E6327XTSA1
+  footprint: '0201'
+- ref: VD21
+  value: ESD230B1W0201E6327XTSA1
+  footprint: '0201'
+- ref: VD22
+  value: ESD230B1W0201E6327XTSA1
+  footprint: '0201'
+- ref: VD23
+  value: ESD230B1W0201E6327XTSA1
+  footprint: '0201'
+- ref: VD24
+  value: ESD230B1W0201E6327XTSA1
+  footprint: '0201'
+- ref: VD25
+  value: ESD230B1W0201E6327XTSA1
+  footprint: '0201'
+- ref: VD26
+  value: ESD241B1W0201E6327XTSA1
+  footprint: '0201'
+- ref: VD27
+  value: ESD241B1W0201E6327XTSA1
+  footprint: '0201'
+- ref: VD28
+  value: 1N4148X
+  footprint: SOD-523
+- ref: VD29
+  value: ESD241B1W0201E6327XTSA1
+  footprint: '0201'
+- ref: VD2b1
+  value: VSMY14940
+  footprint: '0603'
+- ref: VD2b2
+  value: VSMY14940
+  footprint: '0603'
+- ref: VD2b3
+  value: VSMY14940
+  footprint: '0603'
+- ref: VD3
+  value: ESD230B1W0201E6327XTSA1
+  footprint: '0201'
+- ref: VD30
+  value: ESD241B1W0201E6327XTSA1
+  footprint: '0201'
+- ref: VD31
+  value: 1N4148X
+  footprint: SOD-523
+- ref: VD32
+  value: 1N4148X
+  footprint: SOD-523
+- ref: VD33
+  value: ESD241B1W0201E6327XTSA1
+  footprint: '0201'
+- ref: VD34
+  value: ESD241B1W0201E6327XTSA1
+  footprint: '0201'
+- ref: VD35
+  value: ESD241B1W0201E6327XTSA1
+  footprint: '0201'
+- ref: VD36
+  value: 1N4148X-TP
+  footprint: SOD-523
+- ref: VD4
+  value: CLMUD-FKC-CHJNPM569ABB845343
+  footprint: SMD_RGB_LED_CLMUD-FKC-CHJNPM569ABB845343
+  pin_count: 4
+- ref: VD5
+  value: ESD241B1W0201E6327XTSA1
+  footprint: '0201'
+- ref: VD6
+  value: ESD241B1W0201E6327XTSA1
+  footprint: '0201'
+- ref: VD7
+  value: ESD241B1W0201E6327XTSA1
+  footprint: '0201'
+- ref: VD8
+  value: ESD241B1W0201E6327XTSA1
+  footprint: '0201'
+- ref: VD9
+  value: ESD241B1W0201E6327XTSA1
+  footprint: '0201'
+- ref: VT1
+  value: DMP1045U-7
+  footprint: SOT-23-3
+  pin_count: 3
+- ref: VT1b1
+  value: DMN2058UW-7
+  footprint: SOT323_DMN2058UW_DIO
+  pin_count: 3
+- ref: VT2
+  value: MMDT2907A-7-F
+  footprint: SOT-363_SC-70-6
+  pin_count: 6
+- ref: VT2b1
+  value: DMN2058UW-7
+  footprint: SOT323_DMN2058UW_DIO
+  pin_count: 3
+- ref: VT5
+  value: DMN313DLT-7
+  footprint: SOT-523
+  pin_count: 3
+- ref: X1
+  value: 105450-0101
+  footprint: CONN_105450-0101_MOL
+  pin_count: 28
+  nc_pins: {TX1+: A2, TX1-: A3, SBU1: A8, RX2-: A10, RX2+: A11, TX2+: B2, TX2-: B3, SBU2: B8, RX1-: B10, RX1+: B11}
+- ref: X4b1
+  value: JST SH 6-pin
+  footprint: JST_SH_SM06B-SRSS-TB_1x06
+  pin_count: 6
+- ref: X5
+  value: FH34SRJ-30S-0.5SH
+  footprint: CONN30x1_FH34SRJ-30S-0.5SH50_HIR
+  pin_count: 32
+  nc_pins: {Pin_1: '1', Pin_30: '30'}
+- ref: X6
+  value: FH34SRJ-18S-0.5SH
+  footprint: 18_pin_JST
+  pin_count: 18
+- ref: X7
+  value: Micro_SD
+  footprint: microSD_HC_Hirose_DM3AT-SF-PEJM5
+  pin_count: 10
+- ref: X8
+  value: 1x10 2.54mm header
+  footprint: 1X10_P2.54mm_Horizontal
+  pin_count: 10
+- ref: X9
+  value: 1x8 2.54mm header
+  footprint: 1X8_P2.54mm_Horizontal
+  pin_count: 8
+- ref: ZQ1
+  value: SF32K32768D31T-12.5
+  footprint: SMD3215
+  description: "\xB120ppm, 12.5pF, ESR 70kOhm"
+- ref: ZQ2
+  value: CXD2-032000000-1010B
+  footprint: SMD2520
+  description: Crystals 32MHz
+  pin_count: 3
+- ref: ZQ3
+  value: CXD2-026000000-0810B
+  footprint: SMD2520
+  description: Crystals 26MHz 10ppm 8pF -30C +85C
+  pin_count: 3
+- ref: x10
+  value: 1x3 2.54mm header
+  footprint: 1X3_P2.54mm_Horizontal
+  pin_count: 3
+nets:
+- name: +3V3
+  pins:
+  - C12.1
+  - C13.1
+  - C14.1
+  - C15.1
+  - C16.1
+  - C17.1
+  - C18.1
+  - C19.1
+  - C23.1
+  - C24.1
+  - C25.1
+  - C26.1
+  - C27.1
+  - C28.1
+  - C36.1
+  - C37.1
+  - C48.1
+  - C49.1
+  - C85.1
+  - C88.1
+  - C9.2
+  - DD1.PA14
+  - DD1.VDD@30
+  - DD1.VDD@45
+  - DD1.VDD@68
+  - DD1.VDDA
+  - DD1.VDDRF
+  - DD1.VDDSMPS
+  - DD2.AVDD@11
+  - DD2.AVDD@14
+  - DD2.AVDD@15
+  - DD2.AVDD@9
+  - DD2.DGUARD
+  - DD2.DVDD
+  - DD8.VCC
+  - R34.1
+  - R40.1
+  - R41.1
+  - R42.1
+  - R47.1
+  - R48.2
+  - R49.2
+  - R50.2
+  - R51.2
+  - R53.2
+  - R62.2
+  - R71.2
+  - RDD1.VDD_IO
+  - SW1.VDD
+  - SW2.VDD
+  - SW4.2
+  - VD26.A2
+  - X5.Pin_10
+  - X5.Pin_11
+  - X5.Pin_12
+  - X5.Pin_15
+  - X5.Pin_5
+  - X5.Pin_6
+  - X5.Pin_7
+  - X5.Pin_8
+  - X5.Pin_9
+  - X6.Pin_3
+- name: +5V
+  pins: [RDA.VOUT@A1, RDA.VOUT@A2, RDD1.VDD, RDD1.VDD_TX]
+- name: BAT
+  pins: [C63.2, DD5.BAT, DD5.SRP, R37.2, x10.Pin_1]
+- name: BUTTON_BACK
+  pins: [DD1.PC13, DD6.QON_N, R54.1]
+- name: BUTTON_DOWN
+  pins: [DD1.PC6, R59.1]
+- name: BUTTON_LEFT
+  pins: [DD1.PB11, R57.1]
+- name: BUTTON_OK
+  pins: [DD1.PH3, R55.1]
+- name: BUTTON_RIGHT
+  pins: [DD1.PB12, R56.1]
+- name: BUTTON_UP
+  pins: [DD1.PB10, R58.1]
+- name: CC1101_CS
+  pins: [DD1.PD0, DD2.CSN]
+- name: CC1101_G0
+  pins: [DD1.PA1, R14.2]
+- name: DISPLAY_CS
+  pins: [DD1.PC11, X5.Pin_2]
+- name: DISPLAY_DI
+  pins: [DD1.PB1, X5.Pin_4]
+- name: DISPLAY_RST
+  pins: [DD1.PB0, X5.Pin_3]
+- name: GND1
+  pins: [C79.1, C82.1, DA6.EPAD, SB5.1]
+- name: GND2
+  pins: [C76.1, C78.1, DD7.GND, SB6.1]
+- name: I2C_SCL
+  pins: [DA4.SCL, DD1.PA9, DD5.SCL, DD6.SCL, R41.2]
+- name: I2C_SDA
+  pins: [DA4.SDA, DD1.PA10, DD5.SDA, DD6.SDA, R40.2]
+- name: IR_RX
+  pins: [DD1.PA0, X6.Pin_17]
+- name: IR_TX
+  pins: [DD1.PB9, X6.Pin_16]
+- name: LCD_LED
+  pins: [DA4.W, HG3.Pin_2]
+- name: LDO_3.3V
+  pins: [C75.2, DA5.VOUT, DD1.VBAT]
+- name: NFC_CS
+  pins: [DD1.PE4, RDD1.BSS, X6.Pin_4]
+- name: Net-(ANT2-A)
+  pins: [ANT2.A, R15.2]
+- name: Net-(BA1b1-Pad2)
+  pins: [BA1b1.2, R1b1.1]
+- name: Net-(C29-Pad2)
+  pins: [C29.2, FLT2.Bal@3]
+- name: Net-(C31-Pad1)
+  pins: [L4.2, L5.1]
+- name: Net-(C32-Pad1)
+  pins: [C32.1, L5.2, R12.1]
+- name: Net-(C38-Pad2)
+  pins: [C38.2, FLT2.Bal@4]
+- name: Net-(C39-Pad2)
+  pins: [L18.2, L6.1]
+- name: Net-(C42-Pad1)
+  pins: [C42.1, L19.1, L7.2]
+- name: Net-(C43-Pad1)
+  pins: [C43.1, L19.2, L8.1]
+- name: Net-(C44-Pad1)
+  pins: [L9.2, R15.1]
+- name: Net-(C45-Pad1)
+  pins: [C45.1, L11.1, L20.2]
+- name: Net-(C64-Pad2)
+  pins: [C64.2, DD6.SW@19, DD6.SW@20, L12.1]
+- name: Net-(C89-Pad2)
+  pins: [L16.1, L6.2]
+- name: Net-(C91-Pad1)
+  pins: [C91.1, L17.1, L8.2]
+- name: Net-(DA1b1-OUT)
+  pins: [DA1b1.OUT, X4b1.Pin_2]
+- name: Net-(DA1b1-Vs)
+  pins: [C1b1.1, DA1b1.Vs, R7b1.1]
+- name: Net-(DA4-B)
+  pins: [DA4.B, R30.1]
+- name: Net-(DA4-G)
+  pins: [DA4.G, R27.1]
+- name: Net-(DA4-R)
+  pins: [DA4.R, R25.1]
+- name: Net-(DA5-VIN)
+  pins:
+  - C71.2
+  - C72.2
+  - C74.2
+  - DA5.VIN
+  - DD5.SRN
+  - DD6.BAT@13
+  - DD6.BAT@14
+  - R37.1
+- name: Net-(DA6-FB)
+  pins:
+  - C80.2
+  - C81.2
+  - C82.2
+  - DA6.FB
+  - L15.1
+  - R16.2
+  - R70.2
+- name: Net-(DA6-SW)
+  pins: [DA6.SW, L14.1]
+- name: Net-(DD1-OSC_IN)
+  pins: [DD1.OSC_IN, ZQ2.1]
+- name: Net-(DD1-OSC_OUT)
+  pins: [DD1.OSC_OUT, ZQ2.2]
+- name: Net-(DD1-PA11)
+  pins: [DD1.PA11, R8.2]
+- name: Net-(DD1-PA12)
+  pins: [DD1.PA12, R9.2]
+- name: Net-(DD1-PA5)
+  pins: [DD1.PA5, R6.2]
+- name: Net-(DD1-PB5)
+  pins: [DD1.PB5, R7.1]
+- name: Net-(DD1-PC14)
+  pins: [C4.2, DD1.PC14, ZQ1.2]
+- name: Net-(DD1-PC15)
+  pins: [C10.2, DD1.PC15, ZQ1.1]
+- name: Net-(DD1-RF1)
+  pins: [C5.1, DD1.RF1, L1.1]
+- name: Net-(DD1-VFBSMPS)
+  pins: [C20.1, DD1.VFBSMPS, L3.1]
+- name: Net-(DD1-VLXSMPS)
+  pins: [DD1.VLXSMPS, L3.2]
+- name: Net-(DD1-VREF+)
+  pins: [C21.1, C22.1, DD1.VREF+]
+- name: Net-(DD2-DCOUPL)
+  pins: [C30.2, DD2.DCOUPL]
+- name: Net-(DD2-GDO0)
+  pins: [DD2.GDO0, R14.1]
+- name: Net-(DD2-RBIAS)
+  pins: [DD2.RBIAS, R13.1]
+- name: Net-(DD2-RF_N)
+  pins: [C29.1, C33.1, DD2.RF_N]
+- name: Net-(DD2-RF_P)
+  pins: [C33.2, C38.1, DD2.RF_P]
+- name: Net-(DD2-XOSC_Q1)
+  pins: [C34.2, DD2.XOSC_Q1, ZQ3.1]
+- name: Net-(DD2-XOSC_Q2)
+  pins: [C35.2, DD2.XOSC_Q2, ZQ3.2]
+- name: Net-(DD5-BIN)
+  pins: [DD5.BIN, R35.1]
+- name: Net-(DD5-GPOUT)
+  pins: [DD5.GPOUT, R34.2]
+- name: Net-(DD5-VDD)
+  pins: [C65.2, C66.2, DD5.VDD]
+- name: Net-(DD6-BTST)
+  pins: [C64.1, DD6.BTST]
+- name: Net-(DD6-ILIM)
+  pins: [DD6.ILIM, R36.1]
+- name: Net-(DD6-INT)
+  pins: [DD6.INT, R42.2]
+- name: Net-(DD6-OTG_IUSB)
+  pins: [DD6.OTG_IUSB, R44.2, VT5.D]
+- name: Net-(DD6-PMID)
+  pins: [C70.1, DD6.PMID]
+- name: Net-(DD6-REGN)
+  pins: [C73.2, DD6.REGN, R38.1]
+- name: Net-(DD6-TS)
+  pins: [DD6.TS, R38.2, R39.1, x10.Pin_2]
+- name: Net-(DD7-SW)
+  pins: [DD7.SW, L13.1]
+- name: Net-(DD8-IN1)
+  pins: [C86.1, DD8.IN1, R60.1, VD28.K]
+- name: Net-(DD8-IN2)
+  pins: [C87.1, DD8.IN2, R64.1, VD31.K]
+- name: Net-(DD8-OUT)
+  pins: [DD8.OUT, VD32.K]
+- name: Net-(FLT1-IN)
+  pins: [C6.1, FLT1.IN, L1.2]
+- name: Net-(FLT1-OUT)
+  pins: [C7.1, FLT1.OUT, L2.1]
+- name: Net-(FLT2-Unbal)
+  pins: [FLT2.Unbal, L4.1]
+- name: Net-(HG3-Pin_1)
+  pins: [HG3.Pin_1, R19.2]
+- name: Net-(L14-Pad2)
+  pins: [L14.2, R16.1, R70.1]
+- name: Net-(L15-Pad2)
+  pins: [L15.2, R48.1, R71.1]
+- name: Net-(R10B-R2.2)
+  pins: [R10.R2.2, X9.Pin_2]
+- name: Net-(R10C-R3.2)
+  pins: [R10.R3.2, X9.Pin_3]
+- name: Net-(R11A-R1.2)
+  pins: [R11.R1.2, X8.Pin_2]
+- name: Net-(R11B-R2.2)
+  pins: [R11.R2.2, X8.Pin_4]
+- name: Net-(R11D-R4.2)
+  pins: [R11.R4.2, X8.Pin_5]
+- name: Net-(R32A-R1.2)
+  pins: [R32.R1.2, X8.Pin_6]
+- name: Net-(R32B-R2.2)
+  pins: [R32.R2.2, X8.Pin_7]
+- name: Net-(R32C-R3.2)
+  pins: [R32.R3.2, X8.Pin_8]
+- name: Net-(R32D-R4.2)
+  pins: [R32.R4.2, X8.Pin_9]
+- name: Net-(R33A-R1.2)
+  pins: [R33.R1.2, X9.Pin_4]
+- name: Net-(R33B-R2.2)
+  pins: [R33.R2.2, X9.Pin_5]
+- name: Net-(R33C-R3.2)
+  pins: [R33.R3.2, X9.Pin_6]
+- name: Net-(R33D-R4.2)
+  pins: [R33.R4.2, X9.Pin_7]
+- name: Net-(RDA-SW-PadB1)
+  pins: [RDA.SW@B1, RDA.SW@B2]
+- name: Net-(RDD1-VDD_DR)
+  pins: [RDD1.VDD_DR, RDD1.VDD_RF]
+- name: Net-(SW1-J1)
+  pins: [L18.1, SW1.J1]
+- name: Net-(SW1-J2)
+  pins: [L7.1, SW1.J2]
+- name: Net-(SW1-J3)
+  pins: [L20.1, SW1.J3]
+- name: Net-(SW1-RFin)
+  pins: [R12.2, SW1.RFin]
+- name: Net-(SW2-J1)
+  pins: [L17.2, SW2.J1]
+- name: Net-(SW2-J2)
+  pins: [L16.2, SW2.J2]
+- name: Net-(SW2-J3)
+  pins: [L11.2, SW2.J3]
+- name: Net-(SW2-RFin)
+  pins: [L9.1, SW2.RFin]
+- name: Net-(VD2-A2)
+  pins: [R8.1, VD2.A2, X1.D1-, X1.D2-]
+- name: Net-(VD27-A1)
+  pins: [R54.2, R60.2, SW3.1, VD27.A1, VD28.A]
+- name: Net-(VD29-A1)
+  pins: [R51.1, R56.2, SW5.1, VD29.A1]
+- name: Net-(VD2b1-A)
+  pins: [R9b1.1, VD2b1.A]
+- name: Net-(VD2b1-K)
+  pins: [VD2b1.K, VD2b2.K, VD2b3.K, VT2b1.D]
+- name: Net-(VD2b2-A)
+  pins: [R10b1.1, VD2b2.A]
+- name: Net-(VD2b3-A)
+  pins: [R5b1.1, VD2b3.A]
+- name: Net-(VD3-A2)
+  pins: [R9.1, VD3.A2, X1.D1+, X1.D2+]
+- name: Net-(VD30-A1)
+  pins: [R53.1, R57.2, R64.2, SW6.1, VD30.A1, VD31.A]
+- name: Net-(VD32-A)
+  pins: [R63.2, VD32.A]
+- name: Net-(VD33-A1)
+  pins: [R50.1, R58.2, SW7.1, VD33.A1]
+- name: Net-(VD34-A1)
+  pins: [R49.1, R59.2, SW8.1, VD34.A1]
+- name: Net-(VD35-A1)
+  pins: [R55.2, R61.2, SW4.1, VD35.A1]
+- name: Net-(VD36-K)
+  pins: [R69.1, VD36.K]
+- name: Net-(VD37-A)
+  pins: [R3.2, VT2.B1, VT2.B2, VT2.C2]
+- name: Net-(VD4-BK)
+  pins: [R30.2, VD4.BK]
+- name: Net-(VD4-GK)
+  pins: [R27.2, VD4.GK]
+- name: Net-(VD4-RK)
+  pins: [R25.2, VD4.RK]
+- name: Net-(VD6-A2)
+  pins:
+  - C60.2
+  - C61.2
+  - R20.1
+  - R21.2
+  - R22.2
+  - R68.2
+  - VD6.A2
+  - X7.VDD
+- name: Net-(VT1-G)
+  pins: [R4.2, VT1.G, VT2.C1]
+- name: Net-(VT1b1-D)
+  pins: [BA1b1.1, VT1b1.D]
+- name: Net-(VT1b1-G)
+  pins: [R2b1.2, R3b1.2, VT1b1.G]
+- name: Net-(VT2b1-G)
+  pins: [R6b1.1, R8b1.2, VT2b1.G]
+- name: Net-(VT5-G)
+  pins: [R45.2, R46.1, VT5.G]
+- name: Net-(X1-CC1)
+  pins: [R1.1, X1.CC1]
+- name: Net-(X1-CC2)
+  pins: [R2.1, X1.CC2]
+- name: Net-(X4b1-Pin_3)
+  pins: [R6b1.2, X4b1.Pin_3]
+- name: Net-(X4b1-Pin_5)
+  pins: [R2b1.1, X4b1.Pin_5]
+- name: Net-(X5-Pin_19)
+  pins: [C54.1, X5.Pin_19]
+- name: Net-(X5-Pin_20)
+  pins: [C54.2, X5.Pin_20]
+- name: Net-(X6-Pin_9)
+  pins: [R29.2, X6.Pin_9]
+- name: Net-(X7-CLK)
+  pins: [R26.2, X7.CLK]
+- name: Net-(X7-CMD)
+  pins: [R24.2, X7.CMD]
+- name: Net-(X7-DAT0)
+  pins: [R28.2, X7.DAT0]
+- name: Net-(X7-DAT1)
+  pins: [R21.1, X7.DAT1]
+- name: Net-(X7-DAT2)
+  pins: [R22.1, X7.DAT2]
+- name: Net-(X7-DAT3/CD)
+  pins: [R23.1, X7.DAT3/CD]
+- name: Net-(X7-SW_DTCT)
+  pins: [R31.2, X7.SW_DTCT]
+- name: Net-(X9-Pin_1)
+  pins: [FU4.2, X9.Pin_1]
+- name: PA4
+  pins: [DD1.PA4, R33.R1, VD16.A2]
+- name: PA6
+  pins: [DD1.PA6, R10.R1, VD17.A2]
+- name: PA7
+  pins: [DD1.PA7, R10.R1, VD18.A2]
+- name: PB2
+  pins: [DD1.PB2, R33.R1, VD14.A2]
+- name: PB3
+  pins: [DD1.PB3, R33.R1, VD15.A2]
+- name: PC0
+  pins: [DD1.PC0, R32.R1, VD20.A2]
+- name: PC1
+  pins: [DD1.PC1, R32.R1, VD21.A2]
+- name: PC3
+  pins: [DD1.PC3, R33.R1, VD13.A2]
+- name: PERIPH_POWER
+  pins: [DD1.PA3, DD7.EN, R47.2]
+- name: Pogo Pin 1
+  pins: [VD1b1.A2, X4b1.Pin_4]
+- name: Pogo Pin 3
+  pins:
+  - ANT1.A
+  - C1.2
+  - C10.1
+  - C12.2
+  - C13.2
+  - C14.2
+  - C15.2
+  - C16.2
+  - C17.2
+  - C18.2
+  - C19.2
+  - C1b1.2
+  - C20.2
+  - C21.2
+  - C22.2
+  - C23.2
+  - C24.2
+  - C25.2
+  - C26.2
+  - C27.2
+  - C28.2
+  - C30.1
+  - C32.2
+  - C34.1
+  - C35.1
+  - C36.2
+  - C37.2
+  - C4.1
+  - C41.1
+  - C42.2
+  - C43.2
+  - C45.2
+  - C46-1.2
+  - C46-2.2
+  - C48.2
+  - C49.2
+  - C5.2
+  - C59.2
+  - C6.2
+  - C60.1
+  - C61.1
+  - C63.1
+  - C65.1
+  - C66.1
+  - C67.1
+  - C68.1
+  - C69.2
+  - C7.2
+  - C70.2
+  - C71.1
+  - C72.1
+  - C73.1
+  - C74.1
+  - C75.1
+  - C77.1
+  - C80.1
+  - C81.1
+  - C83.1
+  - C85.2
+  - C86.2
+  - C87.2
+  - C88.2
+  - C9.1
+  - C91.2
+  - DA1b1.GND@1
+  - DA1b1.GND@4
+  - DA4.ADDR_SEL0
+  - DA4.ADDR_SEL1
+  - DA4.CLK_32K
+  - DA4.GND
+  - DA5.GND
+  - DD1.EPAD
+  - DD1.VSSRF
+  - DD1.VSSSMPS
+  - DD2.EPAD
+  - DD2.GND@16
+  - DD2.GND@19
+  - DD5.VSS
+  - DD6.CE_N
+  - DD6.PAD
+  - DD6.PGND@17
+  - DD6.PGND@18
+  - DD6.PSEL
+  - DD8.GND
+  - FLT1.GND@2
+  - FLT1.GND@5
+  - FLT2.GND
+  - L2.2
+  - R1.2
+  - R13.2
+  - R2.2
+  - R3.1
+  - R35.2
+  - R36.2
+  - R39.2
+  - R3b1.1
+  - R4.1
+  - R46.2
+  - R61.1
+  - R72.1
+  - R72.2
+  - R8b1.1
+  - RDA.AGND
+  - RDA.PGND@C1
+  - RDA.PGND@C2
+  - RDD1.EPAD
+  - RDD1.GND_A
+  - RDD1.GND_D
+  - RDD1.GND_DR@12
+  - RDD1.GND_DR@16
+  - RDD1.I2C_EN
+  - RDD1.VSS
+  - SB5.2
+  - SB6.2
+  - SW1.GND@10
+  - SW1.GND@12
+  - SW1.GND@2
+  - SW1.GND@7
+  - SW1.GND@8
+  - SW2.GND@10
+  - SW2.GND@12
+  - SW2.GND@2
+  - SW2.GND@7
+  - SW2.GND@8
+  - SW3.2
+  - SW5.2
+  - SW6.2
+  - SW7.2
+  - SW8.2
+  - VD1.A1
+  - VD10.A1
+  - VD12.A1
+  - VD13.A1
+  - VD14.A1
+  - VD15.A1
+  - VD16.A1
+  - VD17.A1
+  - VD18.A1
+  - VD19.A1
+  - VD1b1.A1
+  - VD2.A1
+  - VD20.A1
+  - VD21.A1
+  - VD22.A1
+  - VD23.A1
+  - VD24.A1
+  - VD25.A1
+  - VD26.A1
+  - VD27.A2
+  - VD29.A2
+  - VD3.A1
+  - VD30.A2
+  - VD33.A2
+  - VD34.A2
+  - VD35.A2
+  - VD5.A1
+  - VD6.A1
+  - VD7.A1
+  - VD8.A1
+  - VD9.A1
+  - VT1b1.S
+  - VT2b1.S
+  - VT5.S
+  - X1.GND@A1
+  - X1.GND@A12
+  - X1.GND@B1
+  - X1.GND@B12
+  - X1.SHIELD@S1
+  - X1.SHIELD@S2
+  - X1.SHIELD@S3
+  - X1.SHIELD@S4
+  - X4b1.Pin_1
+  - X5.Pin_16
+  - X5.Pin_28
+  - X5.Pin_29
+  - X5.Pin_31
+  - X5.Pin_32
+  - X6.Pin_6
+  - X6.Pin_8
+  - X7.SHIELD
+  - X7.VSS
+  - X8.Pin_10
+  - X8.Pin_3
+  - X9.Pin_8
+  - ZQ2.3
+  - ZQ3.3
+  - x10.Pin_3
+- name: RESET
+  pins: [C41.2, DA4.EN_VCC, DD1.NRST, R62.1, R63.1]
+- name: RFID_CARRIER
+  pins: [DD1.PA15, X6.Pin_18]
+- name: RFID_OUT
+  pins: [DD1.PB13, X6.Pin_12]
+- name: RFID_PULL
+  pins: [DD1.PA2, X6.Pin_11]
+- name: RFID_RF_IN
+  pins: [DD1.PC5, X6.Pin_5]
+- name: RF_SW_0
+  pins: [C46-2.1, DD1.PC4, SW1.V2, SW2.V1]
+- name: RF_SW_1
+  pins: [C46-1.1, DD2.GD02, SW1.V1, SW2.V2]
+- name: SD_CD
+  pins: [DD1.PC10, R31.1, R68.1, VD5.A2]
+- name: SD_CS
+  pins: [DD1.PC12, R23.2, VD10.A2]
+- name: SPEAKER
+  pins: [DD1.PB8, X6.Pin_15]
+- name: SPI_D_MISO
+  pins: [DD1.PC2, R28.1, VD7.A2]
+- name: SPI_D_MOSI
+  pins: [DD1.PB15, R24.1, VD9.A2, X5.Pin_14]
+- name: SPI_D_SCK
+  pins: [DD1.PD1, R26.1, VD8.A2, X5.Pin_13]
+- name: SPI_R_MISO
+  pins: [DD1.PB4, DD2.SO, R29.1, RDD1.MISO/SDA]
+- name: SPI_R_MOSI
+  pins: [DD2.SI, R7.2, RDD1.MOSI, X6.Pin_13]
+- name: SPI_R_SCK
+  pins: [DD2.SCLK, R6.1, RDD1.SCLK/SCL, X6.Pin_7]
+- name: SWCLK
+  pins: [DD1.PA14, R11.R1, VD25.A2]
+- name: SWDIO
+  pins: [DD1.PA13, R11.R1, VD24.A2]
+- name: SYS
+  pins:
+  - C59.1
+  - C67.2
+  - C68.2
+  - C76.2
+  - C79.2
+  - DA4.VDD
+  - DA6.EN
+  - DA6.MODE
+  - DA6.VIN
+  - DD6.SYS@15
+  - DD6.SYS@16
+  - DD7.MODE
+  - DD7.VIN
+  - L12.2
+  - R10b1.2
+  - R19.1
+  - R1b1.2
+  - R44.1
+  - R5b1.2
+  - R7b1.2
+  - R9b1.2
+  - RDA.EN
+  - RDA.VIN
+  - VD4.A
+  - X4b1.Pin_6
+  - X6.Pin_1
+  - X6.Pin_2
+- name: UART1_RX
+  pins: [DD1.PB7, R32.R1, VD22.A2]
+- name: UART1_TX
+  pins: [DD1.PB6, R11.R1, VD23.A2]
+- name: USB 5V
+  pins:
+  - C69.1
+  - DD6.VBUS
+  - FU4.1
+  - VD11.A2
+  - VD36.A
+  - VT1.S
+  - VT2.E1
+- name: VBUS
+  pins:
+  - C1.1
+  - R45.1
+  - VD1.A2
+  - VT1.D
+  - VT2.E2
+  - X1.VBUS@A4
+  - X1.VBUS@A9
+  - X1.VBUS@B4
+  - X1.VBUS@B9
+- name: VIBRO
+  pins: [DD1.PA8, X6.Pin_10]
+- name: ext3.3V
+  pins:
+  - C77.2
+  - C78.2
+  - C83.2
+  - DD7.FB
+  - L13.2
+  - R20.2
+  - VD12.A2
+  - X8.Pin_1
+- name: iBTN
+  pins: [DD1.PB14, R32.R1, R69.2, VD19.A2, X6.Pin_14]

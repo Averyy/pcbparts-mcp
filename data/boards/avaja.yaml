@@ -1,0 +1,667 @@
+name: Avaja
+slug: avaja
+source: Haimrich/Avaja
+format: kicad10
+description: CMSIS-DAP v2 JTAG + UART debug probe on a RISC-V MCU (CH32V307RCT6) with level shifters (SN74LVC8T245), SPX3819
+  3.3V LDO
+tags: [esd-protection, level-shifting, power-supply]
+key_ics: [CH32V307RCT6, SN74LVC8T245]
+outline:
+  width_mm: 70.0
+  height_mm: 15.5
+design_rules:
+  layers: 2
+  min_trace: 0.152mm
+  min_clearance: 0.152mm
+  min_drill: 0.3mm
+  min_via: 0.6mm
+components:
+- ref: C1
+  value: 470nF
+  footprint: '0603'
+- ref: C10
+  value: 100nF
+  footprint: '0603'
+  description: Capacitor SMD 0603 100NF X7R 10% 50V
+- ref: C11
+  value: 33pF
+  footprint: '0603'
+  description: "33pF 50V C0G \xB15% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+- ref: C12
+  value: 33pF
+  footprint: '0603'
+  description: "33pF 50V C0G \xB15% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+- ref: C13
+  value: 100nF
+  footprint: '0603'
+  description: Capacitor SMD 0603 100NF X7R 10% 50V
+  decouples: U3
+- ref: C14
+  value: 100nF
+  footprint: '0603'
+  description: Capacitor SMD 0603 100NF X7R 10% 50V
+- ref: C15
+  value: 100nF
+  footprint: '0603'
+  description: Capacitor SMD 0603 100NF X7R 10% 50V
+  decouples: U4
+- ref: C16
+  value: 100nF
+  footprint: '0603'
+  description: Capacitor SMD 0603 100NF X7R 10% 50V
+- ref: C17
+  value: 100nF
+  footprint: '0603'
+  description: Capacitor SMD 0603 100NF X7R 10% 50V
+- ref: C2
+  value: 470nF
+  footprint: '0603'
+- ref: C23
+  value: 100nF
+  footprint: '0603'
+  description: Capacitor SMD 0603 100NF X7R 10% 50V
+  decouples: U2
+- ref: C3
+  value: 10uF
+  footprint: '0603'
+  description: "10V 10uF X5R \xB110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+- ref: C4
+  value: 470nF
+  footprint: '0603'
+- ref: C5
+  value: 10uF
+  footprint: '0603'
+  description: "10V 10uF X5R \xB110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+  decouples: U1
+- ref: C6
+  value: 100nF
+  footprint: '0603'
+  description: Capacitor SMD 0603 100NF X7R 10% 50V
+  decouples: U2
+- ref: C7
+  value: 100nF
+  footprint: '0603'
+  description: Capacitor SMD 0603 100NF X7R 10% 50V
+  decouples: U3
+- ref: C8
+  value: 100nF
+  footprint: '0603'
+  description: Capacitor SMD 0603 100NF X7R 10% 50V
+  decouples: U2
+- ref: C9
+  value: 100nF
+  footprint: '0402'
+  description: Capacitor SMD 0402 100NF X7R 10% 50V
+  decouples: U3
+- ref: D1
+  value: USBLC6-2SC6
+  footprint: SOT-23-6
+  description: Very low capacitance ESD protection diode, 2 data-line, SOT-23-6
+  pin_count: 6
+- ref: D2
+  value: PWR
+  footprint: '0603'
+  description: "-40\u2103~+85\u2103 120\xB0 20mA 3.3V 515nm~535nm 525nm 70mW 810mcd Discrete Diode Emerald"
+- ref: D3
+  value: RUN
+  footprint: '0603'
+  description: "-40\u2103~+85\u2103 120\xB0 130mcd 13700K~33000K 2.7V 20mA 70mW Discrete Diode Top-mount"
+- ref: D4
+  value: USB
+  footprint: '0603'
+  description: "-40\u2103~+85\u2103 120\xB0 20mA 3.3V 70mW 960mcd Discrete Diode Ice Blue Top-mount Yellow"
+- ref: D5
+  value: UART
+  footprint: '0603'
+  description: "-40\u2103~+85\u2103 120\xB0 2.4V 20mA 435mcd 50mW 585nm~595nm 590nm Discrete Diode Top-mount"
+- ref: D6
+  value: JTAG
+  footprint: '0603'
+  description: "-40\u2103~+85\u2103 120\xB0 2.3V 20mA 315mcd 50mW 600nm~610nm 605nm Discrete Diode Orange"
+- ref: D7
+  value: TGT
+  footprint: '0603'
+  description: "-40\u2103~+85\u2103 100mW 120\xB0 3.4V 390nm~429nm 405nm 5mA 60mcd Discrete Diode Purple"
+- ref: D8
+  value: ERR
+  footprint: '0603'
+  lcsc: C2286
+  description: "-40\u2103~+85\u2103 120\xB0 2.3V 20mA 225mcd 50mW 620nm~630nm 625nm Discrete Diode Red"
+- ref: J1
+  value: USB-C
+  footprint: USB-C
+  lcsc: C165948
+  description: USB 2.0-only 16P Type-C Receptacle connector
+  pin_count: 17
+  nc_pins: {SBU1: A8, SBU2: B8}
+- ref: J3
+  value: 2x6 2.54mm header
+  footprint: 2X6_P2.54mm_Horizontal
+  lcsc: C27985208
+  pin_count: 12
+- ref: R10
+  value: 5.1kohm
+  footprint: '0603'
+  lcsc: C23186
+  description: "-55\u2103~+155\u2103 100mW 5.1k\u03A9 75V Thick Film Resistor \xB11% \xB1100ppm/\u2103 0603 Chip Resistor"
+  pulldown: /USBCC2
+- ref: R11
+  value: 5.1kohm
+  footprint: '0603'
+  lcsc: C23186
+  description: "-55\u2103~+155\u2103 100mW 5.1k\u03A9 75V Thick Film Resistor \xB11% \xB1100ppm/\u2103 0603 Chip Resistor"
+  pulldown: /USBCC1
+- ref: R13
+  value: 10kohm
+  footprint: '0603'
+  lcsc: C25804
+  description: "-55\u2103~+155\u2103 100mW 10k\u03A9 75V Thick Film Resistor \xB11% \xB1100ppm/\u2103 0603 Chip Resistor"
+- ref: R14
+  value: 10kohm
+  footprint: '0603'
+  lcsc: C25804
+  description: "-55\u2103~+155\u2103 100mW 10k\u03A9 75V Thick Film Resistor \xB11% \xB1100ppm/\u2103 0603 Chip Resistor"
+  pulldown: /BOOT0
+- ref: R15
+  value: 12kohm
+  footprint: '0402'
+  lcsc: C25752
+  description: "-55\u2103~+155\u2103 12k\u03A9 50V 62.5mW Thick Film Resistor \xB11% \xB1100ppm/\u2103 0402 Chip Resistor"
+  pullup: /NOE_LS
+- ref: R19
+  value: 100kohm
+  footprint: '0603'
+  lcsc: C25803
+  description: "-55\u2103~+155\u2103 100k\u03A9 100mW 75V Thick Film Resistor \xB11% \xB1100ppm/\u2103 0603 Chip Resistor"
+- ref: R2
+  value: 2.2kohm
+  footprint: '0603'
+- ref: R20
+  value: 100kohm
+  footprint: '0603'
+  lcsc: C25803
+  description: "-55\u2103~+155\u2103 100k\u03A9 100mW 75V Thick Film Resistor \xB11% \xB1100ppm/\u2103 0603 Chip Resistor"
+  pulldown: /ADC_VREF
+- ref: R21
+  value: 33ohm
+  footprint: '0402'
+  lcsc: C25105
+  description: "-55\u2103~+155\u2103 33\u03A9 50V 62.5mW Thick Film Resistor \xB11% \xB1100ppm/\u2103 0402 Chip Resistor"
+- ref: R22
+  value: 33ohm
+  footprint: '0402'
+  lcsc: C25105
+  description: "-55\u2103~+155\u2103 33\u03A9 50V 62.5mW Thick Film Resistor \xB11% \xB1100ppm/\u2103 0402 Chip Resistor"
+- ref: R23
+  value: 33ohm
+  footprint: '0402'
+  lcsc: C25105
+  description: "-55\u2103~+155\u2103 33\u03A9 50V 62.5mW Thick Film Resistor \xB11% \xB1100ppm/\u2103 0402 Chip Resistor"
+- ref: R24
+  value: 33ohm
+  footprint: '0402'
+  lcsc: C25105
+  description: "-55\u2103~+155\u2103 33\u03A9 50V 62.5mW Thick Film Resistor \xB11% \xB1100ppm/\u2103 0402 Chip Resistor"
+- ref: R25
+  value: 33ohm
+  footprint: '0402'
+  lcsc: C25105
+  description: "-55\u2103~+155\u2103 33\u03A9 50V 62.5mW Thick Film Resistor \xB11% \xB1100ppm/\u2103 0402 Chip Resistor"
+- ref: R3
+  value: 2.2kohm
+  footprint: '0603'
+- ref: R4
+  value: 2.2kohm
+  footprint: '0603'
+- ref: R5
+  value: 2.2kohm
+  footprint: '0603'
+- ref: R6
+  value: 2.2kohm
+  footprint: '0603'
+- ref: R7
+  value: 2.2kohm
+  footprint: '0603'
+- ref: R8
+  value: 2.2kohm
+  footprint: '0603'
+- ref: R9
+  value: 0ohm
+  footprint: '0603'
+  lcsc: C21189
+- ref: SW1
+  value: RESET
+  footprint: SW_Push_SPST_NO_Alps_SKRK
+  lcsc: C720477
+- ref: SW2
+  value: BOOT
+  footprint: SW_Push_SPST_NO_Alps_SKRK
+  lcsc: C720477
+- ref: U1
+  value: SPX3819M5-L-3-3
+  footprint: SOT-23-5
+  lcsc: C20617301
+  description: 500mA Low drop-out regulator, Fixed Output 3.3V, SOT-23-5
+  pin_count: 5
+- ref: U2
+  value: CH32V307RCT6
+  footprint: LQFP-64
+  lcsc: C2988083
+  description: The CH32V303/5/7 is an connectivity MCUs based on 32-bit RISC-V core.
+  pin_count: 64
+  nc_pins: {PC13: '2', PC14: '3', PC15: '4', PA4: '20', PA5: '21', PA6: '22', PA7: '23', PC4: '24', PB1: '27', PB2: '28',
+    PB10: '29', PB11: '30', PC8: '39', PC9: '40', PA8: '41', PA9: '42', PA10: '43', PA15: '50', PC10: '51', PC11: '52', PC12: '53',
+    PD2: '54', PB3: '55', PB4: '56', PB5: '57', PB6: '58', PB7: '59', PB8: '61', PB9: '62'}
+- ref: U3
+  value: SN74LVC8T245
+  footprint: TSSOP-24
+  lcsc: C27643
+  description: "-40\u2103~+85\u2103 1 1.65V~5.5V 1.65V~5.5V 8 Bidirectional CMOS CMOS Tri-State TSSOP-24"
+  pin_count: 24
+  nc_pins: {A4: '6', A5: '7', A6: '8', B6: '16', B5: '17', B4: '18'}
+- ref: U4
+  value: SN74LVC8T245
+  footprint: TSSOP-24
+  lcsc: C27643
+  description: "-40\u2103~+85\u2103 1 1.65V~5.5V 1.65V~5.5V 8 Bidirectional CMOS CMOS Tri-State TSSOP-24"
+  pin_count: 24
+  nc_pins: {A2: '4', A5: '7', A6: '8', A7: '9', A8: '10', B8: '14', B7: '15', B6: '16', B5: '17', B2: '20'}
+- ref: X1
+  value: 8 MHz
+  footprint: SMD5032
+  lcsc: C115962
+  description: Two pin crystal
+nets:
+- name: +3V3
+  pins:
+  - C13.1
+  - C15.1
+  - C23.1
+  - C5.1
+  - C6.1
+  - C7.1
+  - C8.1
+  - C9.1
+  - R15.2
+  - R2.2
+  - SW2.2
+  - U1.OUT
+  - U2.VBAT
+  - U2.VDD@19
+  - U2.VDD@48
+  - U2.VDDA
+  - U2.VIO@32
+  - U2.VIO@64
+  - U3.DIR
+  - U3.VCCA
+  - U4.VCCA
+- name: +VBUS
+  pins:
+  - C1.1
+  - D1.VBUS
+  - J1.VBUS@A4
+  - J1.VBUS@A9
+  - J1.VBUS@B4
+  - J1.VBUS@B9
+  - R9.2
+- name: +VBUSF
+  pins: [C2.1, C3.1, R13.1, R9.1, U1.IN]
+- name: /ADC_VREF
+  pins: [C17.1, R19.2, R20.1, U2.PB0]
+- name: /BOOT0
+  pins: [R14.2, SW2.1, U2.BOOT0]
+- name: /GPIO_LED_ERR
+  pins: [R8.2, U2.PC7]
+- name: /GPIO_LED_JTAG
+  pins: [R6.2, U2.PB15]
+- name: /GPIO_LED_RUN
+  pins: [R3.2, U2.PB12]
+- name: /GPIO_LED_TGT
+  pins: [R7.2, U2.PC6]
+- name: /GPIO_LED_UART
+  pins: [R5.2, U2.PB14]
+- name: /GPIO_LED_USB
+  pins: [R4.2, U2.PB13]
+- name: /IUSBD+
+  pins: [D1.I/O2@3, J1.D+@A6, J1.D+@B6]
+- name: /IUSBD-
+  pins: [D1.I/O1@1, J1.D-@A7, J1.D-@B7]
+- name: /JTAG_TCK
+  pins: [U2.PC0, U3.A1]
+- name: /JTAG_TCK_LS
+  pins: [R21.2, U3.B1]
+- name: /JTAG_TCK_PMOD
+  pins: [J3.Pin_5, R21.1]
+- name: /JTAG_TDI
+  pins: [U2.PC1, U3.A2]
+- name: /JTAG_TDI_LS
+  pins: [R22.2, U3.B2]
+- name: /JTAG_TDI_PMOD
+  pins: [J3.Pin_9, R22.1]
+- name: /JTAG_TDO
+  pins: [U2.PC3, U4.A1]
+- name: /JTAG_TDO_PMOD
+  pins: [J3.Pin_7, U4.B1]
+- name: /JTAG_TMS
+  pins: [U2.PC2, U3.A3]
+- name: /JTAG_TMS_LS
+  pins: [R23.2, U3.B3]
+- name: /JTAG_TMS_PMOD
+  pins: [J3.Pin_11, R23.1]
+- name: /NOE_LS
+  pins: [R15.1, U2.PC5, U3.nOE, U4.nOE]
+- name: /NRST
+  pins: [C10.1, SW1.2, U2.nRST]
+- name: /OSC_IN
+  pins: [C11.1, U2.OSC_IN, X1.1]
+- name: /OSC_OUT
+  pins: [C12.1, U2.OSC_OUT, X1.2]
+- name: /SW1_PWR
+  pins: [R13.2, U1.EN]
+- name: /UART_CTS_LS
+  pins: [R25.2, U3.B7]
+- name: /UART_CTS_PMOD
+  pins: [J3.Pin_12, R25.1]
+- name: /UART_RTS_PMOD/AUX_IN_PMOD
+  pins: [J3.Pin_6, U4.B3]
+- name: /UART_RXD_LS
+  pins: [R24.2, U3.B8]
+- name: /UART_RXD_PMOD
+  pins: [J3.Pin_8, R24.1]
+- name: /UART_TXD_PMOD
+  pins: [J3.Pin_10, U4.B4]
+- name: /USART2_CTS
+  pins: [U2.PA0, U4.A3]
+- name: /USART2_RTS
+  pins: [U2.PA1, U3.A7]
+- name: /USART2_RX
+  pins: [U2.PA3, U4.A4]
+- name: /USART2_TX
+  pins: [U2.PA2, U3.A8]
+- name: /USBCC1
+  pins: [J1.CC1, R11.2]
+- name: /USBCC2
+  pins: [J1.CC2, R10.2]
+- name: /USBD+
+  pins: [D1.I/O2@4, U2.PA12]
+- name: /USBD-
+  pins: [D1.I/O1@6, U2.PA11]
+- name: /VREF_PMOD
+  pins:
+  - C14.1
+  - C16.1
+  - J3.Pin_1
+  - J3.Pin_2
+  - R19.1
+  - U3.VCCB@23
+  - U3.VCCB@24
+  - U4.VCCB@23
+  - U4.VCCB@24
+- name: GND
+  pins:
+  - C1.2
+  - C10.2
+  - C11.2
+  - C12.2
+  - C13.2
+  - C14.2
+  - C15.2
+  - C16.2
+  - C17.2
+  - C2.2
+  - C23.2
+  - C3.2
+  - C4.2
+  - C5.2
+  - C6.2
+  - C7.2
+  - C8.2
+  - C9.2
+  - D1.GND
+  - D2.K
+  - D3.K
+  - D4.K
+  - D5.K
+  - D6.K
+  - D7.K
+  - D8.K
+  - J1.GND@A1
+  - J1.GND@A12
+  - J1.GND@B1
+  - J1.GND@B12
+  - J1.SHIELD@SH
+  - J3.Pin_3
+  - J3.Pin_4
+  - R10.1
+  - R11.1
+  - R14.1
+  - R20.2
+  - SW1.1
+  - U1.GND
+  - U2.VSS@18
+  - U2.VSS@31
+  - U2.VSS@47
+  - U2.VSS@63
+  - U2.VSSA
+  - U3.GND@11
+  - U3.GND@12
+  - U3.GND@13
+  - U4.DIR
+  - U4.GND@11
+  - U4.GND@12
+  - U4.GND@13
+- name: Net-(D2-A)
+  pins: [D2.A, R2.1]
+- name: Net-(D3-A)
+  pins: [D3.A, R3.1]
+- name: Net-(D4-A)
+  pins: [D4.A, R4.1]
+- name: Net-(D5-A)
+  pins: [D5.A, R5.1]
+- name: Net-(D6-A)
+  pins: [D6.A, R6.1]
+- name: Net-(D7-A)
+  pins: [D7.A, R7.1]
+- name: Net-(D8-A)
+  pins: [D8.A, R8.1]
+- name: Net-(U1-BP)
+  pins: [C4.1, U1.BP]
+positions:
+- ref: C1
+  x: 74.75
+  y: 104.25
+  rot: 90.0
+- ref: C10
+  x: 91.25
+  y: 101.5
+- ref: C11
+  x: 109.75
+  y: 114.0
+- ref: C12
+  x: 112.75
+  y: 114.0
+  rot: 180.0
+- ref: C13
+  x: 115.25
+  y: 110.5
+  rot: -90.0
+- ref: C14
+  x: 125.5
+  y: 101.5
+  rot: 180.0
+- ref: C15
+  x: 126.75
+  y: 104.75
+  rot: 90.0
+- ref: C16
+  x: 115.25
+  y: 113.5
+  rot: 90.0
+- ref: C17
+  x: 117.75
+  y: 111.0
+- ref: C2
+  x: 76.5
+  y: 104.25
+  rot: 90.0
+- ref: C23
+  x: 95.0
+  y: 114.0
+- ref: C3
+  x: 76.5
+  y: 109.25
+  rot: -90.0
+- ref: C4
+  x: 80.5
+  y: 109.25
+  rot: -90.0
+- ref: C5
+  x: 79.5
+  y: 103.5
+  rot: 180.0
+- ref: C6
+  x: 106.75
+  y: 114.0
+- ref: C7
+  x: 106.7
+  y: 101.5
+- ref: C8
+  x: 95.0
+  y: 101.5
+  rot: 180.0
+- ref: C9
+  x: 108.0
+  y: 105.75
+  rot: -90.0
+- ref: D1
+  x: 76.5
+  y: 113.0
+- ref: D2
+  x: 83.5
+  y: 102.5
+- ref: D3
+  x: 83.5
+  y: 104.25
+- ref: D4
+  x: 83.5
+  y: 106.0
+- ref: D5
+  x: 83.5
+  y: 107.75
+- ref: D6
+  x: 83.5
+  y: 109.5
+- ref: D7
+  x: 83.5
+  y: 111.25
+- ref: D8
+  x: 83.5
+  y: 113.0
+- ref: J1
+  x: 68.5
+  y: 107.75
+  rot: -90.0
+- ref: J3
+  x: 130.84
+  y: 101.39
+- ref: R10
+  x: 72.25
+  y: 114.0
+  rot: 180.0
+- ref: R11
+  x: 72.25
+  y: 101.5
+  rot: 180.0
+- ref: R13
+  x: 78.5
+  y: 109.25
+  rot: 90.0
+- ref: R14
+  x: 91.25
+  y: 114.0
+- ref: R15
+  x: 109.41
+  y: 101.7
+  rot: 90.0
+- ref: R19
+  x: 117.75
+  y: 114.0
+  rot: 180.0
+- ref: R2
+  x: 86.5
+  y: 102.5
+- ref: R20
+  x: 117.75
+  y: 112.5
+- ref: R21
+  x: 120.24
+  y: 105.25
+  rot: 180.0
+- ref: R22
+  x: 122.73
+  y: 104.88
+  rot: 180.0
+- ref: R23
+  x: 120.24
+  y: 103.75
+  rot: 180.0
+- ref: R24
+  x: 120.24
+  y: 102.25
+  rot: 180.0
+- ref: R25
+  x: 122.75
+  y: 103.0
+  rot: 180.0
+- ref: R3
+  x: 86.5
+  y: 104.25
+- ref: R4
+  x: 86.5
+  y: 106.0
+- ref: R5
+  x: 86.5
+  y: 107.75
+- ref: R6
+  x: 86.5
+  y: 109.5
+- ref: R7
+  x: 86.5
+  y: 111.25
+- ref: R8
+  x: 86.5
+  y: 113.0
+- ref: R9
+  x: 75.75
+  y: 106.7
+  rot: 180.0
+- ref: SW1
+  x: 91.75
+  y: 105.0
+  rot: 90.0
+- ref: SW2
+  x: 91.75
+  y: 110.5
+  rot: 90.0
+- ref: U1
+  x: 79.5
+  y: 106.0
+- ref: U2
+  x: 100.75
+  y: 107.75
+  rot: 180.0
+- ref: U3
+  x: 114.28
+  y: 104.76
+  rot: 90.0
+- ref: U4
+  x: 123.4
+  y: 110.4
+  rot: -90.0
+- ref: X1
+  x: 111.0
+  y: 111.1
+copper_pours:
+- net: ''
+  layers: [F.Cu]
+  keepout: true

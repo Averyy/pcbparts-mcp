@@ -32,7 +32,7 @@ except ImportError:
     print("PyYAML required: uv pip install pyyaml", file=sys.stderr)
     sys.exit(1)
 
-from parsers.common import _INVISIBLE  # noqa: E402  (zero-width/bidi marks; common imports nothing here)
+from parsers.common import clean_marks  # noqa: E402  (invisible marks; common imports nothing here)
 
 log = logging.getLogger(__name__)
 
@@ -213,7 +213,8 @@ _TAG_RULES: dict[str, list[str]] = {
     "sensors": ["sensor", "sensors", "IMU", "BME280*", "BMP280", "BME680", "accelerometer",
                 "gyroscope", "barometer", "thermocouple", "RTD",
                 "temperature", "humidity", "pressure sensor", "spectral",
-                "time-of-flight", "ToF", "gesture", "proximity"],
+                "time-of-flight", "ToF", "gesture", "proximity", "angle sensor", "magnetometer",
+                "AS5600*", "MT6701*", "TMAG5273*"],
     "display": ["OLED", "TFT", "LCD", "e-Paper", "e-ink", "LED matrix",
                 "SSD1306*", "ILI9341*", "charlieplex"],
     "audio": ["audio", "codec", "I2S", "Class D", "Class-D", "speaker", "guitar",
@@ -221,7 +222,8 @@ _TAG_RULES: dict[str, list[str]] = {
     "rf-sdr": ["SDR", "RF front-end", "RF frontend", "RF board",
                "RFFC5072", "MAX2837", "MAX5864", "FMCW", "radar", "ADS-B",
                "Doppler", "balun", "10.525 GHz", "HB100"],
-    "fpga": ["FPGA", "iCE40*", "ECP5", "Lattice"],
+    "fpga": ["FPGA", "iCE40*", "ECP5", "Lattice", "Zynq*", "XC7*", "Artix*", "Spartan*", "Gowin", "GW1N*",
+             "Efinix", "Trion", "GateMate"],
     "level-shifting": ["level shift*", "level-shift*", "BSS138*", "TXB0108*", "TXS0102*",
                        "74LVC*", "74HC4050*"],
     "esd-protection": ["ESD", "TVS diode*", "PESD*", "TPD4E*", "LESD5Z*"],
@@ -311,7 +313,7 @@ def extract_key_ics(key_coverage: str) -> list[str]:
              "PLL", "VCO", "LNA", "ISM", "SAW", "EMI", "ESD",
              "TVS", "LDO", "BOM", "PCB", "SMD", "QFN", "DIP",
              "SOT", "NFC", "PoE", "PPS", "ESC", "RTK", "FOC",
-             "OVP", "DMX", "VOC", "GPL", "CERN"}
+             "OVP", "DMX", "VOC", "GPL", "CERN", "LVDS"}
 
     def _add_ic(ic: str):
         base = re.sub(r"[-_].*", "", ic)  # BQ24210DQCT → BQ24210DQCT (no dash)
@@ -330,7 +332,7 @@ def extract_key_ics(key_coverage: str) -> list[str]:
         r"\bESP32[-\w]*",
         r"\bRP2040\b", r"\bRP2350\w*",
         r"\bSTM32[A-Z]\d+\w*", r"\bSTM32\b",
-        r"\bnRF52\d+\w*",
+        r"\bnRF(?:5[234]|9[12])\w+", r"\bnPM\d{4}\w*",
         r"\bATmega\d+\w*", r"\bATSAMD\d+\w*",
         r"\bCC[12]\d{3}\w*", r"\bLPC\d{4}\w*",
         # TI power/analog: BQ, TPS, TLV, INA, DRV, LM
@@ -460,6 +462,11 @@ def _parse_eng_value(raw: str) -> tuple[float | None, str | None]:
             return value, None  # R means ×1 for resistors
         return value, prefix
 
+    # RKM code with a leading R: 'R22' → 0.22 (Prusa Buddy's stepper sense resistors)
+    m = re.match(r"^R(\d+)$", raw)
+    if m:
+        return float(f"0.{m.group(1)}"), None
+
     # Standard: '4.7K', '100n', '0.1u', '10', '.1u', '.22', '33P'
     m = re.match(r"^(\d*\.?\d+)\s*([pPnNuUµmkKMGR])?$", raw)
     if m:
@@ -560,10 +567,15 @@ def _decode_mpn_value(mpn: str, ref_prefix: str) -> str | None:
         # GRM21BR71C475KE51K — value is 475, tolerance is K
         # Format: GRM + size(2) + height(1) + tempcoeff(varies) + value(3) + tolerance(1)
         # Use LAST 3-digit group followed by tolerance letter
-        if re.match(r"^G[RCQ]M", upper):
+        if re.match(r"^G[RCJQ]M", upper):
             matches = list(re.finditer(r"(\d{3})[KJMGFD]", upper))
             if matches:
                 return _decode_eia_cap(matches[-1].group(1))
+            # Under 10pF the value is written with R as the point and a pF tolerance follows:
+            # GJM1555C1H1R0WB01D is 1.0pF (PSLab Mini's antenna match)
+            m = re.fullmatch(r"G[RCJQ]M\d{3}[0-9A-Z]{2}\d[A-Z](\d)R(\d)[BCDW][A-Z0-9]{2,4}", upper)
+            if m:
+                return _format_value(float(f"{m.group(1)}.{m.group(2)}") * 1e-12, "F")
 
         # Samsung CL: CL + size(2) + height(1) + value(3) + tolerance(1) + ...
         # CL10B473KO8NNNC — value at pos 4-6
@@ -648,7 +660,7 @@ def _decode_mpn_value(mpn: str, ref_prefix: str) -> str | None:
         # Murata LQ numbering: family(3), size(2), application(1), category(1),
         # inductance(3), tolerance(1), features/electrode(2), optional packaging.
         # In the inductance field N denotes nH and the decimal point (1N2, 47N).
-        m = re.fullmatch(r"LQ[WP][0-9A-Z]{2}[A-Z]{2}(\dN\d|\d{2}N)[BCDGHJKMNSW][A-Z0-9]{2}[A-Z]?", upper)
+        m = re.fullmatch(r"LQ[GWP][0-9A-Z]{2}[A-Z]{2}(\dN\d|\d{2}N)[BCDGHJKMNSW][A-Z0-9]{2}[A-Z]?", upper)
         if m:
             return _format_value(float(m.group(1).replace("N", ".")) * 1e-9, "H")
 
@@ -665,21 +677,19 @@ def _decode_mpn_value(mpn: str, ref_prefix: str) -> str | None:
         # YAGEO YPRH: YPRH1209-470M → 470 → 47uH
         # TDK MMZ (ferrite): MMZ1608S601ATA00 → 601 → 600ohm (@ 100MHz)
 
+        # TDK MMZ and MPZ ferrites: size(4), material letter, impedance code at 100MHz:
+        # MMZ1608S601ATA00 = 600ohm, MPZ1608R391AT = 390ohm (its "1608R391" read as 1608.391 ohm)
+        m = re.match(r"^M[MP]Z\d{4}[A-Z](\d{3})", upper)
+        if m:
+            code = m.group(1)
+            return _format_value(int(code[:2]) * 10 ** int(code[2]), "ohm")
+
         # Look for embedded value with R as decimal point: 2R2 = 2.2, 4R7 = 4.7
         m = re.search(r"(\d+)R(\d+)", upper)
         if m:
             val = float(f"{m.group(1)}.{m.group(2)}")
             unit = "ohm" if ref_prefix == "FB" else "H"
             return _format_value(val * 1e-6, unit) if unit == "H" else _format_value(val, unit)
-
-        # Ferrite bead: TDK MMZ series — MMZ1608S601ATA00
-        #   MMZ + 4-digit size + letter + [3-digit impedance] + ...
-        if upper.startswith("MMZ"):
-            m = re.match(r"^MMZ\d{4}\w(\d{3})", upper)
-            if m:
-                d1, d2, exp = int(m.group(1)[0]), int(m.group(1)[1]), int(m.group(1)[2])
-                ohms = (d1 * 10 + d2) * (10 ** exp)
-                return _format_value(ohms, "ohm")
 
         # Bourns DR73: DR73-100-R → 10uH (3-digit code with R suffix)
         m = re.match(r"^DR\d+-(\d{3})-R$", upper)
@@ -688,15 +698,15 @@ def _decode_mpn_value(mpn: str, ref_prefix: str) -> str | None:
             microhenries = (d1 * 10 + d2) * (10 ** exp)
             return _format_value(microhenries * 1e-6, "H")
 
-        # Coilcraft XFL, XEL and MSS codes are in nH: XFL4020-222 = 2.2uH, XEL4030-102 = 1uH,
-        # MSS1210-153 = 15uH. The generic rule below would make these 1000 times too large.
-        m = re.match(r"^(?:XFL|XEL|MSS)\d+-(\d)(\d)(\d)[MKJG]", upper)
+        # Coilcraft XFL, XEL, XAL, MSS, LPS and LPD codes are in nH: XFL4020-222 = 2.2uH, XEL4030-102 = 1uH,
+        # MSS1210-153 = 15uH, LPS3010-103 = 10uH. The generic rule below would make these 1000 times too large.
+        m = re.match(r"^(?:XFL|XEL|XAL|MSS|LPS|LPD)\d+-(\d)(\d)(\d)[MKJG]", upper)
         if m:
             d1, d2, exp = int(m.group(1)), int(m.group(2)), int(m.group(3))
             return _format_value((d1 * 10 + d2) * (10 ** exp) * 1e-9, "H")
 
-        # Standard 3-digit inductor code (like YPRH series): 470 = 47uH
-        m = re.search(r"[-_](\d)(\d)(\d)[MKJG]", upper)
+        # Standard 3-digit inductor code (like YPRH series): 470 = 47uH; not a frequency ("-100MHZ")
+        m = re.search(r"[-_](\d)(\d)(\d)[MKJG](?!HZ)", upper)
         if m:
             d1, d2, exp = int(m.group(1)), int(m.group(2)), int(m.group(3))
             microhenries = (d1 * 10 + d2) * (10 ** exp)
@@ -766,7 +776,6 @@ _SYMBOL_NAME_MAP = {
     "FerriteBead": "ferrite bead",
     "Fuse": "fuse",
     "VCO": "VCO",
-    "PIN": "pin diode",
     "R_Potentiometer": "potentiometer",
     "V_REG_LDO": "LDO regulator",
     "RESONATOR": "resonator",
@@ -800,6 +809,12 @@ def normalize_value(value: str, ref: str) -> str:
     """
     if not ref:
         return value
+    # KiCad's ERC text variables mark an undecided value: trellis-core's "${ERC_ERROR TODO}TODO" is "TODO"
+    value = re.sub(r"\$\{ERC_(?:ERROR|WARNING)\b[^}]*\}", "", value).strip() or value
+    # A do-not-fit word anywhere in the value marks the part unfitted: mowi's "10k DNS" and AMSAT's
+    # "10k-DNP" / "0 pf DNP" read as fitted 10kohm and 0F parts.
+    if _DNP_TOKEN.search(value):
+        return "DNP"
     # Default values for empty-value components based on ref prefix
     if not value:
         ref_prefix = re.match(r"^([A-Za-z]+)", ref)
@@ -823,13 +838,15 @@ def normalize_value(value: str, ref: str) -> str:
         prefix = "R"
 
     # Universal cleanups (apply to all component types)
-    value = _INVISIBLE.sub("", value)
+    value = clean_marks(value)
     cleaned = value.strip()
     # The RF board's literal "1\\nF" escapes the nano prefix; retain nF.
     # Other escaped line breaks keep their existing cleanup behavior.
     if prefix == "C":
         cleaned = re.sub(r"(?<=\d)\\(?=nF\b)", "", cleaned)
     cleaned = cleaned.replace("\\n", "")
+    # A real line break (KiCad's escaped \n, unescaped on reading) is a space
+    cleaned = re.sub(r"\s*[\r\n]+\s*", " ", cleaned)
     # Unicode normalization: μ→u, Ω→ohm, −→-
     cleaned = cleaned.replace("\u03BC", "u").replace("\u00B5", "u")  # Greek mu, micro sign
     cleaned = cleaned.replace("\u03A9", "ohm")  # Greek capital omega
@@ -839,6 +856,24 @@ def normalize_value(value: str, ref: str) -> str:
     # Internal USB Hub's 7427934 is also its source footprint; no impedance is given.
     if prefix == "FB" and re.fullmatch(r"74279\d{2,4}", cleaned):
         return cleaned
+    if prefix in ("R", "C", "L", "FB"):
+        # A thousands comma ("1,000uF", "10,000") groups digits; anything else is a decimal comma below
+        if re.fullmatch(r"[1-9]\d{0,2}(?:,\d{3})+\s*[pnuµmkKMGRr]?\s*(?:ohms?|[FH])?", cleaned):
+            cleaned = cleaned.replace(",", "")
+        # A decimal comma (allwinner-h616's "1,5uH", ANAVI's "4,7K") is a decimal point
+        m = re.fullmatch(r"(\d+),(\d+)(\s*[pnuµmkKMGRr]?\s*(?:ohms?|[FH])?)", cleaned)
+        if m:
+            cleaned = f"{m.group(1)}.{m.group(2)}{m.group(3)}"
+        # A stray point before the multiplier: HealthyPi 6's "221.k" is 221k
+        cleaned = re.sub(r"^(\d+)\.(?=[kKMR]$)", r"\1", cleaned)
+        # An absolute tolerance after the value ("4.7p +/-0.1pF", "4.7p±0.25pF") goes like a percent one
+        cleaned = re.sub(r"\s*(?:±|\+/-|\+-)\s*\d+(?:\.\d+)?\s*[pn]?[FH]$", "", cleaned).strip() or cleaned
+    # A ferrite named by its impedance and test frequency: nrf9160-feather's "FERRITE-120-100MHZ-0402"
+    # is 120 ohm (its "100" read as an inductance code, 10uH)
+    m = re.fullmatch(r"FERRITE[-_ ]?(\d+(?:\.\d+)?)\s*(?:R|OHMS?)?[-_ @]+\d+(?:\.\d+)?\s*[MG]HZ(?:[-_ ]\S*)?",
+                     cleaned, re.IGNORECASE)
+    if m and prefix in ("FB", "L"):
+        return _format_value(float(m.group(1)), "ohm")
     # Decode recognized MPNs before suffix/footprint stripping can destroy their codes.
     if prefix in ("R", "C", "L", "FB", "F", "PTC", "FUSE") and re.fullmatch(r"[A-Z0-9][A-Z0-9_-]*", cleaned, re.IGNORECASE):
         decoded = _decode_mpn_value(cleaned, prefix)
@@ -850,6 +885,10 @@ def normalize_value(value: str, ref: str) -> str:
     # Must run BEFORE generic paren stripping
     if re.match(r"^NA\(.+\)$", cleaned):
         return "NA"
+    # Olimex names a stacked pair in parentheses: "USBB1-FRWH-4A(USB-Ax2)" is a dual USB-A, not a USB-B
+    m = re.search(r"\(USB[-_ ]?([ABC])\s*x\s*2\)$", cleaned, re.IGNORECASE)
+    if m:
+        return f"dual USB-{m.group(1).upper()}"
     # Strip trailing parenthetical specs like (25V), (SSOP) but preserve (NC)/(NO)
     if not re.search(r"\((?:NC|NO)\)\s*$", cleaned):
         cleaned = re.sub(r"\([^)]+\)$", "", cleaned).strip()
@@ -861,8 +900,10 @@ def normalize_value(value: str, ref: str) -> str:
     cleaned = cleaned.replace("{slash}", "/")
     # Strip trailing ? artifact from values: DF13-4P-1.25? → DF13-4P-1.25
     cleaned = cleaned.rstrip("?")
-    # Strip embedded footprint in value: 1N4148W/SOD123 → 1N4148W
-    m = re.match(r"^([A-Z0-9][-A-Z0-9]+)/(?:SOD|SOT|SMA|SMB|SMC|DO)\d", cleaned, re.IGNORECASE)
+    # Strip embedded footprint in value: 1N4148W/SOD123 → 1N4148W; on a diode a bare package name too
+    # (Olimex's 1N4007\SMA, SS310/SMA), not on a connector (Adafruit's "uFL/SMA" is either connector)
+    m = re.match(r"^([A-Z0-9][-A-Z0-9]+)[/\\](?:SOD|SOT|SMA|SMB|SMC|DO)(?:\d" + ("|$)" if prefix == "D" else ")"),
+                 cleaned, re.IGNORECASE)
     if m:
         cleaned = m.group(1)
     # Strip embedded DCR/dimensions from inductor values:
@@ -896,6 +937,10 @@ def normalize_value(value: str, ref: str) -> str:
     # KiCad symbol names → human-readable for non-passives
     if cleaned in _SYMBOL_NAME_MAP:
         cleaned = _SYMBOL_NAME_MAP[cleaned]
+    # "PIN" is a PIN diode only on a diode (HackRF Pro's D14 BAR90): AmpOne's P101-P103 "PIN" symbols
+    # are mounting pins
+    elif cleaned == "PIN" and prefix == "D":
+        cleaned = "pin diode"
 
     # Q_PMOS_GSD / Q_NMOS_GSD → proper transistor names (KiCad symbol names)
     m = re.match(r"^Q_(PMOS|NMOS|PNP|NPN)(?:_\w+)?$", cleaned, re.IGNORECASE)
@@ -986,6 +1031,8 @@ def normalize_value(value: str, ref: str) -> str:
     elif re.match(r"^USB[-_]B", cleaned):
         if "MICRO" in cleaned.upper():
             cleaned = "USB Micro-B"
+        elif "MINI" in cleaned.upper():
+            cleaned = "USB Mini-B"  # IO-Link master's USB_B_Mini read "USB-B"
         else:
             cleaned = "USB-B"
 
@@ -1070,10 +1117,6 @@ def normalize_value(value: str, ref: str) -> str:
     # Spring/pogo contacts: SPRING_CONTACT → "spring contact"
     if re.match(r"^SPRING[-_]CONTACT", cleaned, re.IGNORECASE):
         cleaned = "spring contact"
-
-    # Battery_Cell → "coin cell holder"
-    if cleaned == "Battery_Cell":
-        cleaned = "coin cell holder"
 
     # LOWPASS_FILTER, HIGHPASS_FILTER, BANDPASS_FILTER → human names
     _FILTER_MAP = {
@@ -1187,10 +1230,6 @@ def normalize_value(value: str, ref: str) -> str:
     # RJ45 MagJack MPNs: RJLBC-060TC1 → "RJ45"
     if re.match(r"^RJLBC", cleaned, re.IGNORECASE):
         cleaned = "RJ45"
-
-    # USB-B connector MPNs: USBB1-FRWH-4A → "USB-B"
-    if re.match(r"^USBB\d", cleaned, re.IGNORECASE):
-        cleaned = "USB-B"
 
     # MicroSD socket MPNs: HYC77-TF09-200 → "microSD socket"
     if re.match(r"^HYC\d+[-_]TF", cleaned, re.IGNORECASE):
@@ -1499,7 +1538,7 @@ def normalize_value(value: str, ref: str) -> str:
     # Eagle/KiCad solder jumper deviceset names → "solder jumper", with its default state where the
     # name gives one: KiCad's SolderJumper_2_Bridged is normally closed (SparkFun UM980 JP1-JP8),
     # SparkFun's SOLDERJUMPER device NO normally open (BNO080 SJ2-SJ4)
-    if re.match(r"^(JUMPER-?(SMT_?|PAD-?|COMBO)?|SOLDER_?JUMPER|SMD[_-]?JUMPER)", cleaned, re.IGNORECASE):
+    if re.match(r"^(JUMPER-?(SMT_?|PAD-?|COMBO)?|(?:SMD[\s_-]*)?SOLDER[\s_]?JUMPER|SMD[_-]?JUMPER)", cleaned, re.IGNORECASE):
         upper = cleaned.upper()
         words = set(re.split(r"[^A-Z]+", upper))
         if "NO" in upper and "NC" not in upper or "OPEN" in words:
@@ -1546,7 +1585,16 @@ def normalize_value(value: str, ref: str) -> str:
     if cleaned != value.strip() and re.search(r"[a-z]{2,}", cleaned):
         return cleaned
 
+    # A current, voltage, power or frequency names no resistance, capacitance or inductance:
+    # BMS-5S50's PTC fuse RT1 "200mA" read 200mohm
+    if re.fullmatch(r"\d+(?:\.\d+)?\s*[munpkKM]?(?:A|V|W|Hz)", cleaned):
+        return cleaned
+
     stripped = cleaned
+    # A value that states its own unit keeps it whatever the reference letter: AMSAT's "0 ohms"
+    # links in capacitor positions read 0F, and Voice PE's 4.3nH inductor C42 read 4.3nF.
+    stated_unit = ("ohm" if re.fullmatch(r"\d+(?:\.\d+)?\s*[kKmM]?\s*(?:ohms?|Ω)", cleaned, re.IGNORECASE)
+                   else "H" if re.fullmatch(r"\d+(?:\.\d+)?\s*[munp]?H", cleaned) else "")
 
     # Soldered Electronics convention: value-MPN suffix (4u7-TMK212AB7475KG-T → 4u7)
     # Pattern: value part has digits+SI prefix, then dash, then MPN (caps+digits)
@@ -1696,7 +1744,7 @@ def normalize_value(value: str, ref: str) -> str:
         abs_val = parsed_val
 
     unit_map = {"R": "ohm", "FB": "ohm", "C": "F", "L": "H"}
-    unit = unit_map.get(prefix, "")
+    unit = stated_unit or unit_map.get(prefix, "")
 
     if not unit:
         return value
@@ -1712,60 +1760,108 @@ def normalize_value(value: str, ref: str) -> str:
     return _format_value(abs_val, unit)
 
 
+_SMD_SIZES = {"01005", "0201", "0402", "0603", "0805", "1206", "1210",
+              "1806", "1812", "1825", "2010", "2220", "2512", "2920"}
+
+
+def _spec_token(part: str, specs: dict[str, str]) -> bool:
+    """Record a rating written in a value ("60V", "6V3", "1kV", "10VDC", "5%", "±0.1pF", "1.4A", "1/4W", "X5R");
+    False when the token is something else."""
+    # Voltage: 60V, 6V3 (European 6.3 V), 1kV, 50VDC, ">50V" and "16V+" (a minimum rating)
+    m = re.fullmatch(r"[>≥]?(\d+(?:\.\d+)?)(k?)V(\d+)?(?:DC)?\+?", part, re.IGNORECASE)
+    if m:
+        volts = float(f"{m.group(1)}.{m.group(3)}" if m.group(3) else m.group(1)) * (1000 if m.group(2) else 1)
+        specs["voltage"] = f"{volts:g}V"
+        return True
+    # Tolerance: 1%, ±20%, 0.1%, "+80-20%"; an absolute one on a small part: ±0.1pF, ±0.25pF
+    m = re.fullmatch(r"±?(\d+(?:\.\d+)?)%", part)
+    if m:
+        specs["tolerance"] = f"{m.group(1)}%"
+        return True
+    m = re.fullmatch(r"\+(\d+)-(\d+)%", part)
+    if m:
+        specs["tolerance"] = f"+{m.group(1)}/-{m.group(2)}%"
+        return True
+    m = re.fullmatch(r"±(\d+(?:\.\d+)?)([pn]F|[pnu]H|ohms?|Ω)", part)
+    if m:
+        specs["tolerance"] = f"{m.group(1)}{m.group(2)}"
+        return True
+    # Current rating: 1.4A, 2A, 700mA (for inductors)
+    if re.fullmatch(r"\d+(?:\.\d+)?m?A", part):
+        specs["current"] = part
+        return True
+    # Power rating: 2W, 0.25W, 1/4W
+    if re.fullmatch(r"\d+/\d+W|\d+(?:\.\d+)?W", part):
+        specs["power"] = part
+        return True
+    # Ceramic capacitor dielectric: X5R, X7R, C0G, NP0, Y5V
+    if re.fullmatch(r"X[5-8][RSTPV]|C0G|NP0|Y5V", part, re.IGNORECASE):
+        specs.setdefault("dielectric", part.upper())
+        return True
+    return False
+
+
 def extract_inline_specs(value: str) -> tuple[str, dict[str, str]]:
     """Extract voltage/tolerance/power specs embedded in value strings.
 
-    Only splits on whitespace or slash separators. Single-token values pass through.
+    Splits on whitespace and slashes, and on list commas (not a decimal comma: "4,7K") when that finds
+    ratings; takes ratings joined to each other ("16V-X5R", "50V(10%)") or listed with underscores after
+    the value ("10k_1%_0.1W_0603"). Single-token values pass through.
 
     Examples:
         '1uF 60V'   → ('1uF', {'voltage': '60V'})
         '100n/50V'  → ('100n', {'voltage': '50V'})
         '75K 1%'    → ('75K', {'tolerance': '1%'})
         '100n/6V3'  → ('100n', {'voltage': '6.3V'})
+        '0.1uF 16V-X5R' → ('0.1uF', {'voltage': '16V', 'dielectric': 'X5R'})
+        '4.7p C0G +/-0.1pF' → ('4.7p', {'dielectric': 'C0G', 'tolerance': '0.1pF'})
+        '10u,50V'   → ('10u', {'voltage': '50V'})
     """
+    core, specs = _split_specs(value, commas=True)
+    # A comma that splits off no rating stays ("100 ohm, 4 A")
+    return (core, specs) if specs else _split_specs(value, commas=False)
+
+
+def _split_specs(value: str, commas: bool) -> tuple[str, dict[str, str]]:
     specs: dict[str, str] = {}
+    # "+/-" is one sign: split at its slash, logic-boole's "4.7p C0G +/-0.1pF" read "4.7p + -0.1pF"
+    protected = re.sub(r"\+/?-(?=\s*\d)", "±", value.strip())
+    # A rating in parentheses is a rating: internal-usb-hub's "0.1uF (50V)"
+    protected = re.sub(r"\(([^()\s]+)\)", lambda m: f" {m[1]} " if _spec_token(m[1], {}) else m[0], protected)
     # Protect fractional power ratings (1/4W, 1/10W) from being split on /
-    protected = re.sub(r"(\d+/\d+W)", lambda m: m.group(1).replace("/", "\x00"), value.strip())
-    parts = re.split(r"[\s/]+", protected)
+    protected = re.sub(r"(\d+/\d+W)", lambda m: m.group(1).replace("/", "\x00"), protected)
+    separators = r"[\s/]+|,(?!\d)|(?<!\d)," if commas else r"[\s/]+"
+    parts = [p for p in re.split(separators, protected) if p]
     parts = [p.replace("\x00", "/") for p in parts]
+    # Ratings listed with underscores after the value: io-link's "10k_1%_0.1W_0603", "100n_X7R_1005M"
+    if len(parts) == 1 and "_" in parts[0]:
+        pieces = parts[0].split("_")
+        scratch: dict[str, str] = {}
+        if (re.match(r"\d", pieces[0]) and len(pieces) > 1
+                and all(_spec_token(p, scratch) or p in _SMD_SIZES or re.fullmatch(r"\d{4}M", p)
+                        for p in pieces[1:])):
+            parts = pieces
     if len(parts) <= 1:
         return value, specs
 
     core_parts = []
     for i, part in enumerate(parts):
-        # Voltage: 60V, 25V, 6.3V, 6V3 (European embedded: 6.3V)
-        m = re.match(r"^(\d+\.?\d*)V(\d+)?$", part, re.IGNORECASE)
-        if m:
-            if m.group(2):
-                specs["voltage"] = f"{m.group(1)}.{m.group(2)}V"
-            else:
-                specs["voltage"] = f"{m.group(1)}V"
-            continue
-        # Strip known SMD packages, but keep a magnitude followed by its unit
+        # Strip known SMD packages (and metric codes like 1005M), but keep a magnitude followed by its unit
         # (even if it happens to equal a package code, e.g. "1206 pF").
-        if (part in {"01005", "0201", "0402", "0603", "0805", "1206", "1210",
-                     "1806", "1812", "1825", "2010", "2220", "2512", "2920"}
+        if ((part in _SMD_SIZES or (i and re.fullmatch(r"\d{4}M", part)))
                 and not (i + 1 < len(parts) and re.fullmatch(
                     r"[pnumkMGµμ]?(?:F|H|ohms?|Ω)", parts[i + 1], re.IGNORECASE))):
             continue
-        # Tolerance: 1%, 5%, 10%, ±20%
-        m = re.match(r"^[±]?(\d+)%$", part)
-        if m:
-            specs["tolerance"] = f"{m.group(1)}%"
+        if _spec_token(part, specs):
             continue
-        # Current rating: 1.4A, 2A (for inductors)
-        m = re.match(r"^(\d+\.?\d*A)$", part)
-        if m:
-            specs["current"] = m.group(1)
-            continue
-        # Power rating: 2W, 0.25W, 1/4W
-        m_pwr = re.match(r"^(\d+/\d+W|\d+\.?\d*W)$", part)
-        if m_pwr:
-            specs["power"] = m_pwr.group(1)
-            continue
-        # Ceramic capacitor dielectric: X5R, X7R, C0G, NP0, Y5V
-        if re.match(r"^(X[57]R|C0G|NP0|Y5V)$", part, re.IGNORECASE):
-            specs["dielectric"] = part.upper()
+        # Ratings run together: "16V-X5R", "50V(10%)"
+        pieces = [p for p in re.split(r"[-()]", part) if p]
+        scratch: dict[str, str] = {}
+        if len(pieces) > 1 and all(_spec_token(p, scratch) for p in pieces):
+            dielectric = specs.get("dielectric")
+            specs.update(scratch)
+            if dielectric:
+                specs["dielectric"] = dielectric  # the first one named stays ("C0G,NP0")
             continue
         core_parts.append(part)
 
@@ -1788,8 +1884,8 @@ _XT_POWER_CONNECTOR = re.compile(r"(?<![A-Z0-9])(XT(?:30|60|90)(?:PW|U|E)?(?:[-_
 
 def _extract_header_dims(s: str) -> tuple[int, int] | None:
     """Extract (rows, cols) from header patterns like M06, 1X04, CONN_01X04."""
-    # M06, M04
-    m = re.match(r"^M(\d+)$", s)
+    # M06, M04 (SparkFun's header devicesets, two digits; uberamp's solder-jumper labels "M1"/"M2" are not)
+    m = re.match(r"^M(\d{2})$", s)
     if m:
         return (1, int(m.group(1)))
     # MA08-1
@@ -1844,6 +1940,13 @@ def _connector_label(rows: int, cols: int, package: str, kind: str = "header") -
     return f"{rows}x{cols} {pitch + ' ' if pitch else ''}{kind}"
 
 
+# Coin cell holders and soldered coin cells: CR2032/BR1225/LIR2032/ML414/MS621 cells, KiCad's
+# BatteryHolder_Keystone_3034_1x20mm and _1058_1x2032, Keystone 3000-3009 coin retainers
+_COIN_CELL_FOOTPRINT = re.compile(
+    r"(?:CR|BR|LIR)\d{4}|(?:ML|MS)\d{3}|1x(?:12|16|20)mm|1x(?:1220|1225|2025|2032|2450)|coin|"
+    r"Keystone_?(?:300\d|3034|10[56]\d)", re.IGNORECASE)
+
+
 def normalize_connector_value(value: str, footprint: str, ref: str) -> str:
     """Normalize generic connector values to 'NxM header' format.
 
@@ -1858,6 +1961,12 @@ def normalize_connector_value(value: str, footprint: str, ref: str) -> str:
     # (package X2-SMD-3.2X1.5X0.55MM) both became headers
     if is_junk_value(value):
         return value
+    # KiCad's Battery_Cell symbol is a coin cell holder only on a coin-cell footprint: on Feather nRF7002,
+    # MEKO and PSLab it is a JST battery connector, on the IP5328P power bank a pair of battery pads
+    if value == "Battery_Cell":
+        if _COIN_CELL_FOOTPRINT.search(footprint):
+            return "coin cell holder"
+        return "battery holder" if re.search(r"holder", footprint, re.IGNORECASE) else "battery connector"
 
     # Check if value or footprint names a specific connector type
     upper_val = value.upper()
@@ -1908,6 +2017,42 @@ def normalize_connector_value(value: str, footprint: str, ref: str) -> str:
     return value
 
 
+# Library symbol names that say only what kind of part it is ("Ferrite_Bead_Small", a bare "R"), with a
+# readable name for when the part names no part number either, and the references such a part takes (a
+# "C" valued J7 is a connector's label, not a capacitor symbol)
+_GENERIC_SYMBOL_VALUES = (
+    (r"Ferrite_?Bead(?:_Small)?|L_Ferrite(?:_Small)?|FB", "ferrite bead", ("FB", "L", "FL")),
+    (r"D_Bridge(?:_[-+A-Z]+)?", "bridge rectifier", ("D", "BR", "DB", "U")),
+    (r"R_Shunt(?:_US)?", "shunt resistor", ("R", "RS", "RSH")),
+    (r"PoE_Transformer", "PoE transformer", ("T", "TR", "U")),
+    (r"Crystal(?:_GND\d+)?(?:_Small)?", "crystal", ("Y", "X", "XT", "XTAL", "Q")),
+    (r"R(?:_Small)?(?:_US)?", "resistor", ("R",)),
+    (r"C(?:_Small)?", "capacitor", ("C",)),
+    (r"CP\d?(?:_Small)?|C_Polarized(?:_Small)?(?:_US)?", "polarized capacitor", ("C", "CP", "CE")),
+    (r"L(?:_Small)?", "inductor", ("L",)),
+    (r"D(?:_Small)?", "diode", ("D",)),
+    (r"Thermistor_NTC", "NTC thermistor", ("TH", "RT", "NTC", "R", "T")),
+)
+# A passive's value as a number and unit ("10kohm", "4.7uF", "120ohm")
+_UNIT_VALUE = re.compile(r"\d+(?:\.\d+)?[pnumkMG]?(?:ohm|F|H)")
+
+
+def value_from_part_number(value: str, ref: str, attrs: dict[str, str]) -> str:
+    """A placed value that names no part: a library symbol name (J-SMU's "Ferrite_Bead_Small", LibreSolar's
+    "L", Whistler's "FerriteBead_Small") or an undecided "TBD". The part's own MPN names it when it has one
+    (decoded to its value on a passive: BLM18KG601SN1D is 600ohm); otherwise a symbol name becomes a
+    readable kind of part and a placeholder stays."""
+    mpn = (attrs.get("mpn") or "").strip()
+    if value in ("TBD", "TODO", "?"):
+        decoded = normalize_value(mpn, ref) if mpn else ""
+        return decoded if _UNIT_VALUE.fullmatch(decoded) else value
+    prefix = re.match(r"[A-Za-z]*", ref).group(0).upper()
+    for pattern, name, prefixes in _GENERIC_SYMBOL_VALUES:
+        if re.fullmatch(pattern, value) and prefix in prefixes:
+            return normalize_value(mpn, ref) if mpn else name
+    return value
+
+
 def normalize_footprint(footprint: str, ref: str = "") -> str:
     """Normalize footprint to compact form.
 
@@ -1921,7 +2066,9 @@ def normalize_footprint(footprint: str, ref: str = "") -> str:
     if not footprint:
         return footprint
 
-    fp = footprint.strip()
+    # Invisible marks are no part of the name; a soft hyphen is the hyphen it hides (Olimex's
+    # "ESP32-\u00adS3-\u00adWROOM\u00ad-1" footprint)
+    fp = clean_marks(footprint).strip()
 
     # Strip Eagle @N variant suffix: 1X02@1 → 1X02
     fp = re.sub(r"@\d+$", "", fp)
@@ -1934,9 +2081,19 @@ def normalize_footprint(footprint: str, ref: str = "") -> str:
     # Strip KiCad library prefix if it leaked through: "Resistor_SMD:R_0402_..." → "R_0402_..."
     if ":" in fp:
         fp = fp.split(":")[-1]
+    # A project library flattens "Package_SO:SOIC-8" to "Package_SO__SOIC-8" (S3XY's CellKeeper_Local). A
+    # library name has no hyphen, so TI's "WQFN-HR18__RYK" package name stays whole.
+    fp = re.sub(r"^[A-Za-z][A-Za-z0-9_]*?__(?=[A-Za-z0-9])", "", fp)
 
     # Unicode normalization in footprints: − → -
     fp = fp.replace("\u2212", "-").replace("\u2013", "-")
+
+    # A pad set for two sizes names both: Blues' MN_0402_0603 takes an 0402 or an 0603 part (Notecarrier-XI's
+    # R20-R23 are 0603), so neither size is the part's. Not KiCad's imperial_metric pair (C_0201_0603Metric).
+    sizes = re.search(r"(?<!\d)(01005|0201|0402|0603|0805|1206|1210|1812|2010|2512)[_-]"
+                      r"(0201|0402|0603|0805|1206|1210|1812|2010|2512)(?![\dA-Za-z(])", fp)
+    if sizes and sizes.group(1) != sizes.group(2):
+        return fp
 
     # Strip _HandSolder/_HandSoldering suffix: SOT-23-5_HandSoldering → SOT-23-5
     fp = re.sub(r"_Hand[Ss]older(?:ing)?$", "", fp)
@@ -2463,7 +2620,8 @@ def _is_power_net(name: str) -> bool:
     if upper in _POWER_NET_NAMES:
         return True
     # Match patterns like 3.3V, +5V, +3V3
-    if re.match(r"^\+?\d+\.?\d*V\d*$", upper):
+    # Match patterns like 3.3V, +5V, +3V3, and analog/digital rails (+5VA, +3V3D)
+    if re.match(r"^\+?\d+\.?\d*V\d*[AD]?$", upper):
         return True
     # Match VCC_*, VDD_* variants
     if re.match(r"^V(CC|DD|BAT|BUS|IN|OUT|SYS|USB)", upper):
@@ -2809,8 +2967,14 @@ def infer_net_names(nets: list[Net], refs=None) -> int:
         candidates.sort(key=lambda c: (c[0].isdigit(), len(c)))
         best = candidates[0]
 
+        # A polarity sign is part of the name: "IN+" and "IN-" are INP and INN (Pipad's amplifier inputs all
+        # read "IN", "IN_2"...); a leading sign moves to the end ("+IN" is INP), in each Eagle gate's pin too
+        # ("A.+IN" is A_INP). A supply's sign stays a sign: "+3.3V" is 3_3V, not 3P_3V
+        signed = ".".join(re.sub(r"(?<=[A-Za-z0-9])\+$", "P", re.sub(r"(?<=[A-Za-z0-9])-$", "N",
+                                 re.sub(r"^([+-])([A-Za-z].*)$", r"\2\1", segment)))
+                          for segment in best.split("."))
         # Sanitize for YAML: replace non-alphanumeric with _
-        clean = re.sub(r"[^A-Za-z0-9_]", "_", best).strip("_")
+        clean = re.sub(r"[^A-Za-z0-9_]", "_", signed).strip("_")
         if not clean:
             continue
 
@@ -2832,18 +2996,32 @@ def infer_net_names(nets: list[Net], refs=None) -> int:
 # Values that are no fitted electrical part: logos, pads, holes, and do-not-fit markers.
 # Checked case-insensitively: Duet's M1-M10 (FID, MOUNTING, LOGO, CE Logo) passed as parts.
 _JUNK_VALUES = {
-    "LOGO", "PAD", "TEST POINT", "MOUNTING HOLE", "FIDUCIAL", "HEATSINK",
-    "NC", "DNP", "NF", "NI", "NM", "DNI", "DNF", "NOFIT", "NOPOP",
+    "LOGO", "PAD", "TEST POINT", "MOUNTING HOLE", "FIDUCIAL", "HEATSINK", "MECHANICAL",
+    "NC", "DNP", "NF", "NI", "NM", "DNI", "DNF", "DNS", "NOFIT", "NOPOP",
 }
+# Mechanical and test parts: AmpOne's "MNT_HOLE", USB-PD Breakout's "MTHOLE", Olimex's "TESTPAD" test pads
+# and drill holes, RedBoard ESP32-P4's "Stand_off", "SCREWHOLE"
 _JUNK_VALUE_PATTERNS = re.compile(
-    r"^(mounting[\s_-]*hole|tooling[\s_-]*hole|standoff|spacer|mouse[\s_-]*bite|jlc[\s_-]*tooling|"
-    r"test[\s_-]*point|fiducial|fid(?![A-Za-z0-9])|mounting(?![A-Za-z0-9])|oshw[_-]?logo|"
+    r"^(mounting[\s_-]*hole|tooling[\s_-]*hole|stand[\s_-]*off|spacer|mouse[\s_-]*bite|jlc[\s_-]*tooling|"
+    r"mn?t[\s_-]*hole|screw[\s_-]*hole|"
+    r"test[\s_-]*(?:point|pad)|fiducial|fid(?![A-Za-z0-9])|mounting(?![A-Za-z0-9])|oshw[_-]?logo|"
     r"(?:[A-Za-z0-9-]+[\s_-])?logo(?![A-Za-z0-9]))",
     re.IGNORECASE,
 )
 # The same do-not-fit markers ahead of the value the part would have: Duet's "DNP 47K" stayed on
-# the board while hubbish's "DNP" was dropped. Olimex's bare "NA"/"NA R0603" (not assembled) too.
-_DNP_PREFIXED = re.compile(r"^(?:DNP|DNI|DNF|NOFIT|NOPOP)\b[\s/:(_-]|^NA(?:[\s(]+[RCL]?\d{4}\)?)?$", re.IGNORECASE)
+# the board while hubbish's "DNP" was dropped. Olimex's bare "NA"/"NA R0603" (not assembled) too, and its
+# "(na)100K". Spelled with points or a slash they are the same markers: ADAU1966's "N/F" (read "N F" once its
+# slash split specs), PecanPico's "N/A", Feather nRF7002's "N.C.", EEZ's "n.c.", ChameleonMini's "N.M.".
+_DNP_PREFIXED = re.compile(r"^(?:DNP|DNI|DNF|DNS|NOFIT|NOPOP)\b[\s/:(_-]|^NA(?:[\s(]+[RCL]?\d{4}\)?)?$|"
+                           r"^\((?:na|dnp|nc)\)|^N(?:\.|/| )?[ACFM]\.?$", re.IGNORECASE)
+# A do-not-fit word anywhere in a value ("10k DNS", "10k-DNP", "0 pf DNP", "DNS")
+_DNP_TOKEN = re.compile(r"(?<![A-Za-z0-9])(?:DNP|DNS|DNF|DNI|NOFIT|NOPOP|DO NOT (?:FIT|POPULATE|PLACE))(?![A-Za-z0-9])",
+                        re.IGNORECASE)
+
+
+# Footprints of mechanical parts and artwork, whatever the value: AmpOne's "PIN" mounting pins on
+# MNT_HOLE_3mm_PTH, logos and barcodes (Duet's Logo_silk_*, LatentRed's 2D_Barcode, PSLab's WEEE-Logo)
+_JUNK_FOOTPRINT = re.compile(r"^(?:MNT|MT)[_-]?HOLE|^Mounting_?Hole|(?<!ana)logo|barcode", re.IGNORECASE)  # not AnalogOut
 
 
 def is_junk_value(value: str) -> bool:
@@ -2907,7 +3085,7 @@ def board_to_dict(board: BoardData) -> dict:
                 continue
             if is_junk_value(c.value):
                 continue
-            if c.footprint in _JUNK_FOOTPRINTS:
+            if c.footprint in _JUNK_FOOTPRINTS or _JUNK_FOOTPRINT.search(c.package or c.footprint):
                 continue
             # A board-outline symbol (SparkFun's "ThingPlus", "Thing Plus Board Outline") is no part
             if re.search(r"\bboard outline\b", c.attributes.get("description", ""), re.IGNORECASE):
@@ -3172,6 +3350,13 @@ def merge_pin_info(slug: str, board_info: dict, dry_run: bool = False) -> tuple[
     return count, mismatched
 
 
+def layout_has_footprints(pcb_path: Path | None) -> bool:
+    """Whether a KiCad layout exists and places any footprint (an empty placeholder layout does not)."""
+    if pcb_path is None or not pcb_path.exists():
+        return False
+    return bool(re.search(r"\((?:footprint|module)\s", pcb_path.read_text(encoding="utf-8", errors="replace")))
+
+
 def process_board(slug: str, board_info: dict, dry_run: bool = False,
                   force_clone: bool = False) -> BoardData | None:
     """Process a single board: clone → parse → write YAML."""
@@ -3214,9 +3399,12 @@ def process_board(slug: str, board_info: dict, dry_run: bool = False,
 
     elif fmt in ("kicad6", "kicad7", "kicad8", "kicad9", "kicad10"):
         from parsers.kicad import parse_schematic as kicad_parse_sch
-        from parsers.kicad import parse_pcb, enrich_from_project
+        from parsers.kicad import parse_pcb, enrich_from_project, layout_parts
 
-        components, _ = kicad_parse_sch(sch_path, repo_root=repo_dir, property_aliases=property_aliases)
+        # The layout names symbols the schematic leaves unannotated or without a footprint
+        layout = layout_parts(pcb_path) if pcb_path.exists() and pcb_path.suffix == ".kicad_pcb" else None
+        components, _ = kicad_parse_sch(sch_path, repo_root=repo_dir, property_aliases=property_aliases,
+                                        layout=layout)
 
         if pcb_path.exists():
             part_refs = {c.ref for c in components}
@@ -3274,6 +3462,10 @@ def process_board(slug: str, board_info: dict, dry_run: bool = False,
     # A missing layout (or an empty placeholder PCB) has no pad connectivity.
     # Use KiCad itself rather than guessing at schematic geometry and hierarchy.
     if fmt.startswith("kicad") and not nets and not positions:
+        # A missing layout, or an empty placeholder one (Flipper Zero DIY), has no outline, stackup or rules
+        # of its own: its "2 layers" are KiCad's defaults
+        if not layout_has_footprints(pcb_path):
+            outline, design_rules, copper_pours = None, None, []
         from parsers.kicad_netlist import export_schematic
         try:
             nets, pins, wired = export_schematic(sch_path, {c.ref for c in components})

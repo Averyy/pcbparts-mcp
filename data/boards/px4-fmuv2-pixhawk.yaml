@@ -2,10 +2,10 @@ name: PX4 FMUv2 (Pixhawk)
 slug: px4-fmuv2-pixhawk
 source: PX4/Hardware
 format: eagle
-description: STM32F427 + STM32F103 I/O co-proc, triple-redundant IMU (MPU6000, LSM303D, L3GD20H), MS5611 baro, industry-standard
+description: STM32F427 + STM32F100 I/O co-proc, triple-redundant IMU (MPU6000, LSM303D, L3GD20H), MS5611 baro, industry-standard
   autopilot
 tags: [drone-uav, sensors]
-key_ics: [STM32F427, STM32F103, MPU6000]
+key_ics: [STM32F427, STM32F100, MPU6000]
 outline:
   width_mm: 70.0
   height_mm: 40.5
@@ -589,7 +589,7 @@ components:
   footprint: '0603'
   partno: APTD1608QBC/D
 - ref: Q601
-  value: MMBT3906*
+  value: MMBT3906LT1SMD
   footprint: SOT23-BEC
   partno: MMBT 3906 LT1
   description: PNP Transistror
@@ -615,10 +615,12 @@ components:
 - ref: R1101
   value: 10kohm
   footprint: '0402'
+  tolerance: 0.1%
   partno: ERA-2AEB103X
 - ref: R1102
   value: 10kohm
   footprint: '0402'
+  tolerance: 0.1%
   partno: ERA-2AEB103X
 - ref: R1103
   value: 1Mohm
@@ -777,6 +779,7 @@ components:
 - ref: R403
   value: 10kohm
   footprint: '0402'
+  tolerance: 0.1%
   partno: ERA-2AEB103X
   pulldown: PRESSURE_SENS
 - ref: R404
@@ -790,14 +793,17 @@ components:
 - ref: R406
   value: 10kohm
   footprint: '0402'
+  tolerance: 0.1%
   partno: ERA-2AEB103X
 - ref: R407
   value: 10kohm
   footprint: '0402'
+  tolerance: 0.1%
   partno: ERA-2AEB103X
 - ref: R408
   value: 10kohm
   footprint: '0402'
+  tolerance: 0.1%
   partno: ERA-2AEB103X
 - ref: R409
   value: 120ohm
@@ -824,10 +830,12 @@ components:
 - ref: R609
   value: 10kohm
   footprint: '0402'
+  tolerance: 0.1%
   partno: ERA-2AEB103X
 - ref: R610
   value: 10kohm
   footprint: '0402'
+  tolerance: 0.1%
   partno: ERA-2AEB103X
 - ref: R611
   value: 10kohm
@@ -1016,15 +1024,18 @@ components:
 - ref: R918
   value: 10kohm
   footprint: '0402'
+  tolerance: 0.1%
   partno: ERA-2AEB103X
   pullup: R922.1
 - ref: R919
   value: 10kohm
   footprint: '0402'
+  tolerance: 0.1%
   partno: ERA-2AEB103X
 - ref: R922
   value: 10kohm
   footprint: '0402'
+  tolerance: 0.1%
   partno: ERA-2AEB103X
   pullup: R918.2
 - ref: RN1101
@@ -1053,10 +1064,9 @@ components:
   partno: MIC5332-SSYMT
   pin_count: 9
 - ref: U101
-  value: STM32F4X7VX
+  value: STM32F427VI
   footprint: TQFP100
   partno: STM32F427VI
-  description: STM32F4X7VX 100 pin LQFP STM32F407VE - 512 KB flash, no crypto STM32F407VG - 1
   pin_count: 100
   nc_pins: {PORTC_L.PC1: '16'}
 - ref: U102
@@ -1186,10 +1196,9 @@ components:
   description: RGB LED with separate anode/cathode terminals
   pin_count: 6
 - ref: U801
-  value: STM32F10XCXT6
+  value: STM32F100C8T6B
   footprint: TQFP48
   partno: STM32F100C8T6B
-  description: ST STM32F101/103 48pin LQFP
   pin_count: 48
   nc_pins: {PORTC.PC14: '3', PORTC.PC15: '4', PORTB_H.PB12: '25', PORTA_H.PA11: '32', PORTB_L.PB6: '42', PORTB_L.PB7: '43'}
 - ref: U901
@@ -1935,11 +1944,11 @@ nets:
   pins: [R1001.2, U1001.ILIM]
   class: signal
   trace_width: '0.15'
-- name: IN
+- name: INN
   pins: [R702.1, R703.2, U702.-IN]
   class: signal
   trace_width: '0.15'
-- name: IN_2
+- name: INP
   pins: [R701.1, U702.+IN]
   class: signal
   trace_width: '0.15'

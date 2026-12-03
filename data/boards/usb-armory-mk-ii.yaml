@@ -2,9 +2,9 @@ name: USB Armory Mk II
 slug: usb-armory-mk-ii
 source: usbarmory/usbarmory
 format: kicad7
-description: 'USB armory Mk II LAN: i.MX6ULL SoC, DDR3 SDRAM'
-tags: [security, embedded]
-key_ics: [PF1510, MCIMX6Y2DVM09AB]
+description: 'USB armory Mk II LAN: i.MX6ULL SoC with Ethernet PHY (DP83825I) and PoE (KTA1136)'
+tags: [security, embedded, ethernet]
+key_ics: [MCIMX6Y2DVM09AB, PF1510, DP83825I, KTA1136, SE050]
 outline:
   width_mm: 75.36
   height_mm: 19.57
@@ -71,15 +71,6 @@ components:
   mpn: CL05A226MQ5N6J8
   description: X5R, 20%, 6.3V
   digikey: 1276-7090-2-ND
-- ref: C104
-  value: 100nF
-  footprint: SM0402
-  voltage: 100V
-  tolerance: 20%
-  manufacturer: Murata Electronics
-  mpn: GRM155R62A104ME14D
-  description: X5R, 20%, 100V
-  digikey: 490-10459-2-ND
 - ref: C105
   value: 68nF
   footprint: SM0603
@@ -98,15 +89,6 @@ components:
   mpn: GRM033R61C105ME15D
   description: X5R, 20%, 16V
   digikey: 490-18654-2-ND
-- ref: C107
-  value: 100nF
-  footprint: SM0201
-  voltage: 10V
-  tolerance: 20%
-  manufacturer: Murata Electronics North America
-  mpn: GRM033R61A104ME15D
-  description: X5R, 20%, 10V
-  digikey: 490-5405-2-ND
 - ref: C108
   value: 100nF
   footprint: SM0201
@@ -841,15 +823,6 @@ components:
   mpn: GRM033R60J224ME15D
   description: X5R, 20%, 6.3V
   digikey: 490-10407-1-ND
-- ref: C76
-  value: 100nF
-  footprint: SM0402
-  voltage: 100V
-  tolerance: 20%
-  manufacturer: Murata Electronics
-  mpn: GRM155R62A104ME14D
-  description: X5R, 20%, 100V
-  digikey: 490-10459-2-ND
 - ref: C77
   value: 22uF
   footprint: SM0402
@@ -1661,15 +1634,6 @@ components:
   digikey: 557-1792-ND
   pin_count: 96
   nc_pins: {NC_J1: J1, NC_J9: J9, NC_L1: L1, NC_L9: L9}
-- ref: U13
-  value: ATECC608B
-  footprint: UDFN-8
-  manufacturer: Microchip
-  mpn: ATECC608B-MAHDA
-  description: Secure Element
-  digikey: ATECC608B-MAHDA-SCT-ND
-  pin_count: 9
-  nc_pins: {NC1: '1', NC2: '2', NC3: '3', NC4: '7'}
 - ref: U14
   value: TUSB320
   footprint: RWB-QFN-12
@@ -1713,7 +1677,6 @@ components:
   manufacturer: Kingston
   mpn: EMMC16G-TB29-PZ90
   description: eMMC 16GB
-  partno: '-'
   pin_count: 153
   nc_pins: {NC3: A7, NC4: A8, NC5: A9, NC6: A10, NC7: A11, NC8: A12, NC9: A13, NC10: A14, NC11: B1, NC12: B7, NC13: B8, NC14: B9,
     NC15: B10, NC16: B11, NC17: B12, NC18: B13, NC19: B14, NC24: C8, NC25: C9, NC26: C10, NC27: C11, NC28: C12, NC29: C13,
@@ -1815,7 +1778,7 @@ nets:
 - name: /DDR/DRAM_A0
   pins: [U10.A0, U2.DRAM_ADDR00]
 - name: /DDR/DRAM_A1
-  pins: [U10.A1, U2.DRAM_ADDR01]
+  pins: [U10.A1@P7, U2.DRAM_ADDR01]
 - name: /DDR/DRAM_A10
   pins: [U10.A10/AP, U2.DRAM_ADDR10]
 - name: /DDR/DRAM_A11
@@ -1829,9 +1792,9 @@ nets:
 - name: /DDR/DRAM_A15
   pins: [U10.NC_M7_/_A15, U2.DRAM_ADDR15]
 - name: /DDR/DRAM_A2
-  pins: [U10.A2, U2.DRAM_ADDR02]
+  pins: [U10.A2@P3, U2.DRAM_ADDR02]
 - name: /DDR/DRAM_A3
-  pins: [U10.A3, U2.DRAM_ADDR03]
+  pins: [U10.A3@N2, U2.DRAM_ADDR03]
 - name: /DDR/DRAM_A4
   pins: [U10.A4, U2.DRAM_ADDR04]
 - name: /DDR/DRAM_A5
@@ -1839,11 +1802,11 @@ nets:
 - name: /DDR/DRAM_A6
   pins: [U10.A6, U2.DRAM_ADDR06]
 - name: /DDR/DRAM_A7
-  pins: [U10.A7, U2.DRAM_ADDR07]
+  pins: [U10.A7@R2, U2.DRAM_ADDR07]
 - name: /DDR/DRAM_A8
-  pins: [U10.A8, U2.DRAM_ADDR08]
+  pins: [U10.A8@T8, U2.DRAM_ADDR08]
 - name: /DDR/DRAM_A9
-  pins: [U10.A9, U2.DRAM_ADDR09]
+  pins: [U10.A9@R3, U2.DRAM_ADDR09]
 - name: /DDR/DRAM_CAS_B
   pins: [U10.nCAS, U2.nDRAM_CAS]
 - name: /DDR/DRAM_CS0_B
@@ -1934,14 +1897,10 @@ nets:
   pins: [R35.2, U8.LED0]
 - name: /Ethernet/LED2
   pins: [R30.2, U8.50MHzOut/LED2]
-- name: /Ethernet/RCT
-  pins: [C104.1, J2.RCT]
 - name: /Ethernet/RD_N
   pins: [J2.RD-, U8.RD_M, U9.D2-]
 - name: /Ethernet/RD_P
   pins: [J2.RD+, U8.RD_P, U9.D1-]
-- name: /Ethernet/TCT
-  pins: [C76.1, J2.TCT]
 - name: /Ethernet/TD_N
   pins: [J2.TD-, U8.TD_M, U9.D2+]
 - name: /Ethernet/TD_P
@@ -2055,7 +2014,6 @@ nets:
   pins: [C35.1, C36.1, U3.NC20, U3.VDDI]
 - name: DCDC_3V3
   pins:
-  - C107.1
   - C108.1
   - C11.1
   - C24.1
@@ -2095,7 +2053,6 @@ nets:
   - SW1.C@3
   - U1.SW3FB
   - U1.VDDIO
-  - U13.VCC
   - U14.VDD
   - U2.NVCC_CSI
   - U2.NVCC_ENET
@@ -2206,8 +2163,6 @@ nets:
   - C101.2
   - C102.2
   - C103.2
-  - C104.2
-  - C107.2
   - C108.2
   - C11.2
   - C111.2
@@ -2283,7 +2238,6 @@ nets:
   - C73.2
   - C74.2
   - C75.2
-  - C76.2
   - C77.2
   - C78.2
   - C79.2
@@ -2352,8 +2306,6 @@ nets:
   - U10.VSSQ7
   - U10.VSSQ8
   - U10.VSSQ9
-  - U13.GND
-  - U13.THERMAL
   - U14.EN_N
   - U14.GND
   - U15.2
@@ -2460,9 +2412,9 @@ nets:
   - U7.SCL
   - U7.SDA
 - name: I2C1_SCL
-  pins: [R17.2, U1.SCL, U13.SCL, U14.SCL/OUT2, U2.GPIO1_IO02, U4.I2C_SCL]
+  pins: [R17.2, U1.SCL, U14.SCL/OUT2, U2.GPIO1_IO02, U4.I2C_SCL]
 - name: I2C1_SDA
-  pins: [R18.2, U1.SDA, U13.SDA, U14.SDA/OUT1, U2.GPIO1_IO03, U4.I2C_SDA]
+  pins: [R18.2, U1.SDA, U14.SDA/OUT1, U2.GPIO1_IO03, U4.I2C_SDA]
 - name: LDO2_3V3
   pins:
   - C21.1
@@ -2614,9 +2566,6 @@ positions:
   y: 93.51
   rot: 180.0
   side: back
-- ref: C104
-  x: 119.56
-  y: 91.83
 - ref: C105
   x: 115.64
   y: 103.82
@@ -2625,10 +2574,6 @@ positions:
   x: 128.53
   y: 96.09
   side: back
-- ref: C107
-  x: 164.57
-  y: 90.75
-  rot: -90.0
 - ref: C108
   x: 168.73
   y: 89.97
@@ -2953,9 +2898,6 @@ positions:
 - ref: C75
   x: 139.43
   y: 95.21
-- ref: C76
-  x: 119.56
-  y: 93.11
 - ref: C77
   x: 147.03
   y: 95.81
@@ -3337,9 +3279,6 @@ positions:
   x: 138.73
   y: 88.41
   rot: 180.0
-- ref: U13
-  x: 166.49
-  y: 91.04
 - ref: U14
   x: 168.36
   y: 89.14

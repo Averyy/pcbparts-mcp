@@ -50,56 +50,56 @@ components:
   value: LESD5Z5.0CT1G
   footprint: SOD-523
   manufacturer: LRC
-  mpn: LESD5Z5.0CT1G
   lcsc: C136167
+  mpn: LESD5Z5.0CT1G
 - ref: D10
   value: LESD5Z5.0CT1G
   footprint: SOD-523
   manufacturer: LRC
-  mpn: LESD5Z5.0CT1G
   lcsc: C136167
+  mpn: LESD5Z5.0CT1G
 - ref: D11
   value: LESD5Z5.0CT1G
   footprint: SOD-523
   manufacturer: LRC
-  mpn: LESD5Z5.0CT1G
   lcsc: C136167
+  mpn: LESD5Z5.0CT1G
 - ref: D12
   value: LESD5Z5.0CT1G
   footprint: SOD-523
   manufacturer: LRC
-  mpn: LESD5Z5.0CT1G
   lcsc: C136167
+  mpn: LESD5Z5.0CT1G
 - ref: D13
   value: LESD5Z5.0CT1G
   footprint: SOD-523
   manufacturer: LRC
-  mpn: LESD5Z5.0CT1G
   lcsc: C136167
+  mpn: LESD5Z5.0CT1G
 - ref: D14
   value: LESD5Z5.0CT1G
   footprint: SOD-523
   manufacturer: LRC
-  mpn: LESD5Z5.0CT1G
   lcsc: C136167
+  mpn: LESD5Z5.0CT1G
 - ref: D15
   value: LESD5Z5.0CT1G
   footprint: SOD-523
   manufacturer: LRC
-  mpn: LESD5Z5.0CT1G
   lcsc: C136167
+  mpn: LESD5Z5.0CT1G
 - ref: D2
   value: LESD5Z5.0CT1G
   footprint: SOD-523
   manufacturer: LRC
-  mpn: LESD5Z5.0CT1G
   lcsc: C136167
+  mpn: LESD5Z5.0CT1G
 - ref: D3
   value: LESD5Z5.0CT1G
   footprint: SOD-523
   manufacturer: LRC
-  mpn: LESD5Z5.0CT1G
   lcsc: C136167
+  mpn: LESD5Z5.0CT1G
 - ref: D4
   value: LED
   footprint: '0603'
@@ -119,20 +119,20 @@ components:
   value: LESD5Z5.0CT1G
   footprint: SOD-523
   manufacturer: LRC
-  mpn: LESD5Z5.0CT1G
   lcsc: C136167
+  mpn: LESD5Z5.0CT1G
 - ref: D8
   value: LESD5Z5.0CT1G
   footprint: SOD-523
   manufacturer: LRC
-  mpn: LESD5Z5.0CT1G
   lcsc: C136167
+  mpn: LESD5Z5.0CT1G
 - ref: D9
   value: LESD5Z5.0CT1G
   footprint: SOD-523
   manufacturer: LRC
-  mpn: LESD5Z5.0CT1G
   lcsc: C136167
+  mpn: LESD5Z5.0CT1G
 - ref: F1
   value: 1.5A/3A
   footprint: '1206'
@@ -225,8 +225,8 @@ components:
   value: SL2.1A
   footprint: SOP-16
   manufacturer: CoreChips
-  mpn: SL2.1A
   lcsc: C192893
+  mpn: SL2.1A
   pin_count: 16
   nc_pins: {DM1: '7', DP1: '8'}
 - ref: Y1

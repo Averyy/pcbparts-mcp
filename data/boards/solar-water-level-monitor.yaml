@@ -1,0 +1,659 @@
+name: Solar Water Level Monitor
+slug: solar-water-level-monitor
+source: Hidayatur-rahman/Solar-Water-Level-Monitor-ESP8266-ESPHome-
+format: kicad10
+description: 'ESPHome solar water-tank level node (ESP-12E): 4-pin header for a 5 V ultrasonic distance sensor with echo divider'
+tags: [battery-charging, battery-management, current-sensing, energy-harvesting, power-supply, sensors]
+key_ics: [ESP-12E, CN3791, DW01A, INA219, MT3608]
+outline:
+  width_mm: 60.0
+  height_mm: 60.0
+design_rules:
+  layers: 2
+  min_trace: 0.2mm
+  min_clearance: 0.2mm
+  min_drill: 0.3mm
+  min_via: 0.5mm
+components:
+- ref: 12V3
+  value: solder jumper (NO)
+  footprint: SJ-2
+  description: Solder Jumper, 2-pole, open
+- ref: 6V1
+  value: solder jumper (NO)
+  footprint: SJ-2
+  description: Solder Jumper, 2-pole, open
+- ref: 9V2
+  value: solder jumper (NO)
+  footprint: SJ-2
+  description: Solder Jumper, 2-pole, open
+- ref: C1
+  value: 10uF
+  footprint: '1206'
+- ref: C10
+  value: 100nF
+  footprint: '0603'
+  decouples: U5
+- ref: C11
+  value: 100nF
+  footprint: '0603'
+  decouples: U5
+- ref: C12
+  value: 100nF
+  footprint: '0603'
+- ref: C13
+  value: 22uF
+  footprint: Electrolytic-8x6.9
+  voltage: 35V
+- ref: C14
+  value: 100nF
+  footprint: '0603'
+- ref: C15
+  value: 22uF
+  footprint: Electrolytic-8x6.9
+  voltage: 16V
+- ref: C16
+  value: 220nF
+  footprint: '0603'
+- ref: C17
+  value: 100nF
+  footprint: '0603'
+- ref: C2
+  value: 10uF
+  footprint: '1206'
+  decouples: U2
+- ref: C3
+  value: 100nF
+  footprint: '0603'
+  decouples: U2
+- ref: C4
+  value: 22uF
+  footprint: '1206'
+- ref: C5
+  value: 22uF
+  footprint: '1206'
+- ref: C6
+  value: 100nF
+  footprint: '0603'
+- ref: C7
+  value: 100nF
+  footprint: '0603'
+- ref: C8
+  value: 100nF
+  footprint: '0603'
+  decouples: U4
+- ref: C9
+  value: 100nF
+  footprint: '0603'
+- ref: D1
+  value: SS34
+  footprint: '1206'
+- ref: D2
+  value: LED
+  footprint: 0805
+- ref: D3
+  value: LED
+  footprint: 0805
+- ref: D4
+  value: SS54
+  footprint: SMA
+  description: Schottky diode
+- ref: J1
+  value: 1x2 2.54mm header
+  footprint: 1X2_P2.54mm
+- ref: J2
+  value: 1x2 2.54mm header
+  footprint: 1X2_P2.54mm
+- ref: J3
+  value: 1x6 2.54mm header
+  footprint: 1X6_P2.54mm
+  pin_count: 6
+- ref: J4
+  value: 1x4 2.54mm header
+  footprint: 1X4_P2.54mm
+  pin_count: 4
+- ref: J5
+  value: JST PH 2-pin
+  footprint: JST_PH_B2B-PH-K_1x02
+- ref: J6
+  value: JST PH 2-pin
+  footprint: JST_PH_B2B-PH-K_1x02
+- ref: JP1
+  value: Sleep Mode
+  footprint: SJ-2
+  description: Solder Jumper, 2-pole, open
+- ref: JP2
+  value: I2C 0x40
+  footprint: SJ-2
+  description: Solder Jumper, 2-pole, open
+- ref: L1
+  value: 22uH
+  footprint: L_Changjiang_FNR4030S
+- ref: L2
+  value: 22uH
+  footprint: L_Changjiang_FXL1030
+- ref: Q1
+  value: AOD4185
+  footprint: TO-252
+  description: 5.0A Id, 40V Vds, P-Channel MOSFET
+  pin_count: 3
+- ref: Q2
+  value: FS8205A
+  footprint: SOP65P640X120-8N
+  manufacturer: Fortune Semiconductor
+  mpn: FS8205A
+  pin_count: 8
+- ref: R1
+  value: 10kohm
+  footprint: 0805
+  pullup: /EN
+- ref: R10
+  value: 1kohm
+  footprint: 0805
+- ref: R11
+  value: 2kohm
+  footprint: 0805
+  pulldown: /Vout_ECHO
+- ref: R12
+  value: 4.7kohm
+  footprint: 0805
+- ref: R13
+  value: 68kohm
+  footprint: 0805
+  pulldown: 6V1.A
+- ref: R14
+  value: 39kohm
+  footprint: 0805
+  pulldown: 9V2.B
+- ref: R15
+  value: 33kohm
+  footprint: 0805
+  pulldown: 12V3.A
+- ref: R16
+  value: 100ohm
+  footprint: 0805
+- ref: R18
+  value: 200kohm
+  footprint: 0805
+  pullup: /MPPT
+- ref: R19
+  value: 30mohm
+  footprint: '2512'
+- ref: R2
+  value: 10kohm
+  footprint: 0805
+  pullup: /RST
+- ref: R20
+  value: 120ohm
+  footprint: 0805
+- ref: R21
+  value: 1kohm
+  footprint: 0805
+  pulldown: /CS
+- ref: R3
+  value: 10kohm
+  footprint: 0805
+  pullup: /GPIO0
+- ref: R4
+  value: 10kohm
+  footprint: 0805
+  pullup: /GPIO2
+- ref: R5
+  value: 10kohm
+  footprint: 0805
+  pulldown: /GPIO15
+- ref: R6
+  value: 180kohm
+  footprint: 0805
+- ref: R7
+  value: 24kohm
+  footprint: 0805
+  pulldown: /FB
+- ref: R8
+  value: 4.7kohm
+  footprint: 0805
+  pullup: /SCL
+- ref: R9
+  value: 4.7kohm
+  footprint: 0805
+  pullup: /SDA
+- ref: RSHUNT1
+  value: 0.1Ohm
+  footprint: '2512'
+- ref: U1
+  value: ESP-12E
+  footprint: ESP-12E
+  description: 802.11 b/g/n Wi-Fi Module
+  pin_count: 22
+  nc_pins: {ADC: '2', GPIO13: '7', CS0: '9', MISO: '10', GPIO9: '11', GPIO10: '12', MOSI: '13', SCLK: '14'}
+- ref: U2
+  value: AMS1117-3.3
+  footprint: SOT-223-3_TabPin2
+  description: 1A Low Dropout regulator, positive, 3.3V fixed output, SOT-223
+  pin_count: 3
+- ref: U3
+  value: MT3608
+  footprint: SOT-23-6
+  description: High Efficiency 1.2MHz 2A Step Up Converter, 2-24V Vin, 28V Vout, 4A current
+  pin_count: 6
+  nc_pins: {NC: '6'}
+- ref: U4
+  value: INA219AxD
+  footprint: SOIC-8
+  description: Zero-Drift, Bidirectional Current/Power Monitor (0-26V) With I2C Interface
+  pin_count: 8
+- ref: U5
+  value: CN3791
+  footprint: CN3791_SSOP10
+  manufacturer: Consonance
+  mpn: CN3791
+  description: 4A, Standalone Li-ion Battery Charger IC With Photovoltaic Cell MPPT Function
+  pin_count: 10
+- ref: U6
+  value: DW01A
+  footprint: SOT-23-6
+  description: Overcharge, overcurrent and overdischarge protection IC for single cell
+  pin_count: 6
+  nc_pins: {TD: '4'}
+nets:
+- name: +3.3V
+  pins:
+  - C2.1
+  - C3.1
+  - C8.2
+  - J3.Pin_2
+  - R1.1
+  - R2.1
+  - R3.1
+  - R4.1
+  - R8.2
+  - R9.2
+  - U1.VCC
+  - U2.VO@2
+  - U4.VS
+- name: /+5V
+  pins:
+  - C1.1
+  - C5.1
+  - C7.1
+  - C9.1
+  - D1.K
+  - J4.Pin_1
+  - R6.1
+  - U2.VI
+- name: /A0
+  pins: [JP2.B, U4.A0, U4.A1]
+- name: /BATT+
+  pins: [J5.Pin_2, R16.2, RSHUNT1.1, U4.IN+]
+- name: /BATT_SENSE
+  pins:
+  - C14.1
+  - C15.1
+  - C4.1
+  - C6.1
+  - L1.1
+  - R19.2
+  - RSHUNT1.2
+  - U3.EN
+  - U3.IN
+  - U4.IN-
+  - U5.BAT
+- name: /CHRG
+  pins: [D3.K, U5.nCHRG]
+- name: /COM
+  pins: [R20.1, U5.COM]
+- name: /CS
+  pins: [R21.2, U6.CS]
+- name: /CSP
+  pins: [L2.2, R19.1, U5.CSP]
+- name: /DONE
+  pins: [D2.K, U5.nDONE]
+- name: /ECHO
+  pins: [J4.Pin_2, R10.1]
+- name: /EN
+  pins: [R1.2, U1.EN]
+- name: /FB
+  pins: [R6.2, R7.1, U3.FB]
+- name: /GND_BMS
+  pins: [C17.2, J5.Pin_1, Q2.2, Q2.3, U6.GND]
+- name: /GPIO0
+  pins: [J2.Pin_2, J3.Pin_4, R3.2, U1.GPIO0]
+- name: /GPIO1
+  pins: [J3.Pin_5, U1.GPIO1/TXD]
+- name: /GPIO15
+  pins: [R5.2, U1.GPIO15]
+- name: /GPIO16
+  pins: [JP1.B, U1.GPIO16]
+- name: /GPIO2
+  pins: [R4.2, U1.GPIO2]
+- name: /GPIO3
+  pins: [J3.Pin_6, U1.GPIO3/RXD]
+- name: /Gate
+  pins: [Q1.G, U5.DRV]
+- name: /MPPT
+  pins: [12V3.B, 6V1.B, 9V2.A, R18.2, U5.MPPT]
+- name: /OC
+  pins: [Q2.5, U6.OC]
+- name: /OD
+  pins: [Q2.4, U6.OD]
+- name: /RST
+  pins: [J1.Pin_2, J3.Pin_3, JP1.A, R2.2, U1.nRST]
+- name: /SCL
+  pins: [R8.1, U1.GPIO5, U4.SCL]
+- name: /SDA
+  pins: [R9.1, U1.GPIO4, U4.SDA]
+- name: /SW
+  pins: [D1.A, L1.2, U3.SW]
+- name: /TRIG
+  pins: [J4.Pin_3, U1.GPIO14]
+- name: /VG
+  pins: [C12.2, U5.VG]
+- name: /Vout_ECHO
+  pins: [R10.2, R11.1, U1.GPIO12]
+- name: GND
+  pins:
+  - C1.2
+  - C10.2
+  - C11.2
+  - C13.2
+  - C14.2
+  - C15.2
+  - C16.2
+  - C2.2
+  - C3.2
+  - C4.2
+  - C5.2
+  - C6.2
+  - C7.2
+  - C8.1
+  - C9.2
+  - D4.A
+  - J1.Pin_1
+  - J2.Pin_1
+  - J3.Pin_1
+  - J4.Pin_4
+  - J6.Pin_2
+  - JP2.A
+  - Q2.6
+  - Q2.7
+  - R11.2
+  - R13.2
+  - R14.1
+  - R15.2
+  - R21.1
+  - R5.1
+  - R7.2
+  - U1.GND
+  - U2.GND
+  - U3.GND
+  - U4.GND
+  - U5.GND
+- name: Net-(12V3-A)
+  pins: [12V3.A, R15.1]
+- name: Net-(6V1-A)
+  pins: [6V1.A, R13.1]
+- name: Net-(9V2-B)
+  pins: [9V2.B, R14.2]
+- name: Net-(C16-Pad1)
+  pins: [C16.1, R20.2]
+- name: Net-(D2-A)
+  pins: [D2.A, D3.A, R12.2]
+- name: Net-(D4-K)
+  pins: [D4.K, L2.1, Q1.S]
+- name: Net-(Q2-Pad1)
+  pins: [Q2.1, Q2.8]
+- name: Net-(U6-VCC)
+  pins: [C17.1, R16.1, U6.VCC]
+- name: VCC
+  pins:
+  - C10.1
+  - C11.1
+  - C12.1
+  - C13.1
+  - J6.Pin_1
+  - Q1.D
+  - R12.1
+  - R18.1
+  - U5.VCC
+positions:
+- ref: 12V3
+  x: 163.76
+  y: 117.25
+  rot: 180.0
+- ref: 6V1
+  x: 163.76
+  y: 124.34
+  rot: 180.0
+- ref: 9V2
+  x: 163.76
+  y: 120.8
+- ref: C1
+  x: 130.36
+  y: 84.58
+- ref: C10
+  x: 161.05
+  y: 110.82
+  rot: -90.0
+- ref: C11
+  x: 157.05
+  y: 114.93
+- ref: C12
+  x: 144.76
+  y: 118.53
+  rot: -90.0
+- ref: C13
+  x: 166.81
+  y: 109.78
+  rot: -90.0
+- ref: C14
+  x: 123.84
+  y: 114.43
+  rot: -90.0
+- ref: C15
+  x: 129.14
+  y: 118.42
+  rot: -90.0
+- ref: C16
+  x: 157.75
+  y: 123.03
+  rot: -90.0
+- ref: C17
+  x: 157.94
+  y: 93.65
+  side: back
+- ref: C2
+  x: 127.03
+  y: 69.83
+  rot: 90.0
+- ref: C3
+  x: 135.71
+  y: 84.31
+  rot: 180.0
+- ref: C4
+  x: 133.6
+  y: 91.43
+  rot: 90.0
+- ref: C5
+  x: 131.1
+  y: 102.99
+  rot: -90.0
+- ref: C6
+  x: 131.33
+  y: 90.56
+  rot: 90.0
+- ref: C7
+  x: 133.6
+  y: 102.79
+  rot: -90.0
+- ref: C8
+  x: 145.09
+  y: 93.67
+- ref: C9
+  x: 170.27
+  y: 103.3
+  rot: -90.0
+- ref: D1
+  x: 126.1
+  y: 100.43
+  rot: 180.0
+- ref: D2
+  x: 140.65
+  y: 122.81
+  rot: 90.0
+- ref: D3
+  x: 143.19
+  y: 122.81
+  rot: 90.0
+- ref: D4
+  x: 136.67
+  y: 119.87
+  rot: -90.0
+- ref: J1
+  x: 165.85
+  y: 69.84
+- ref: J2
+  x: 161.35
+  y: 69.84
+- ref: J3
+  x: 172.97
+  y: 75.66
+- ref: J4
+  x: 172.98
+  y: 102.23
+  rot: 180.0
+- ref: J5
+  x: 164.18
+  y: 92.65
+  rot: 90.0
+- ref: J6
+  x: 164.12
+  y: 100.48
+  rot: 90.0
+- ref: JP1
+  x: 143.47
+  y: 71.46
+  rot: -90.0
+  side: back
+- ref: JP2
+  x: 149.65
+  y: 103.4
+  side: back
+- ref: L1
+  x: 126.18
+  y: 90.03
+  rot: 180.0
+- ref: L2
+  x: 140.13
+  y: 110.47
+  rot: 180.0
+- ref: Q1
+  x: 152.58
+  y: 109.53
+  rot: 180.0
+- ref: Q2
+  x: 158.65
+  y: 98.8
+  rot: -90.0
+  side: back
+- ref: R1
+  x: 133.54
+  y: 72.55
+- ref: R10
+  x: 135.45
+  y: 80.55
+- ref: R11
+  x: 135.45
+  y: 78.05
+  rot: 180.0
+- ref: R12
+  x: 141.83
+  y: 118.69
+  rot: -90.0
+- ref: R13
+  x: 168.1
+  y: 124.37
+- ref: R14
+  x: 168.14
+  y: 120.83
+  rot: 180.0
+- ref: R15
+  x: 168.2
+  y: 117.24
+- ref: R16
+  x: 154.13
+  y: 90.6
+  rot: 90.0
+  side: back
+- ref: R18
+  x: 155.57
+  y: 118.91
+  rot: -90.0
+- ref: R19
+  x: 128.36
+  y: 109.68
+  rot: 180.0
+- ref: R2
+  x: 133.58
+  y: 69.12
+- ref: R20
+  x: 155.55
+  y: 123.04
+  rot: 90.0
+- ref: R21
+  x: 155.07
+  y: 98.89
+  rot: 90.0
+  side: back
+- ref: R3
+  x: 162.35
+  y: 76.62
+  rot: 180.0
+- ref: R4
+  x: 162.35
+  y: 79.62
+  rot: 180.0
+- ref: R5
+  x: 162.35
+  y: 82.62
+  rot: 180.0
+- ref: R6
+  x: 132.1
+  y: 95.93
+  rot: 180.0
+- ref: R7
+  x: 132.1
+  y: 98.93
+- ref: R8
+  x: 150.09
+  y: 93.59
+  rot: 180.0
+- ref: R9
+  x: 150.09
+  y: 90.09
+  rot: 180.0
+- ref: RSHUNT1
+  x: 143.59
+  y: 98.59
+  rot: 90.0
+- ref: U1
+  x: 147.45
+  y: 72.05
+- ref: U2
+  x: 126.54
+  y: 77.7
+  rot: 90.0
+- ref: U3
+  x: 126.46
+  y: 95.57
+  rot: 90.0
+- ref: U4
+  x: 150.59
+  y: 99.09
+  rot: 180.0
+- ref: U5
+  x: 150.28
+  y: 120.64
+- ref: U6
+  x: 158.82
+  y: 91.04
+  side: back

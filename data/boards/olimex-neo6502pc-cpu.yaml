@@ -15,15 +15,6 @@ design_rules:
   min_drill: 0.4mm
   min_via: 0.7mm
 components:
-- ref: +1V1
-  value: TESTPAD
-  footprint: TEST_PAD40x70_SQUARE
-- ref: +3.3V1
-  value: TESTPAD
-  footprint: TEST_PAD40x70_SQUARE
-- ref: +5V1
-  value: TESTPAD
-  footprint: TEST_PAD40x70_SQUARE
 - ref: AUDIO1
   value: PJ-3.5-365-5P
   footprint: SCJ325P00XG0B02G
@@ -253,12 +244,6 @@ components:
   tolerance: 20%
   dielectric: X5R
   decouples: U1
-- ref: Cable-PWR1
-  value: CABLE PH2.0-3
-  footprint: Cable-IDC
-- ref: Cable-pUEXT1
-  value: pUEXT-CABLE-10-10-200MM
-  footprint: Cable-IDC
 - ref: D1
   value: 1N4148W
   footprint: SOD-123_1C-2A_KA
@@ -271,24 +256,6 @@ components:
   value: 350mA PTC
   footprint: '1206'
   mpn: FSMD035-1206
-- ref: GND1
-  value: TESTPAD
-  footprint: TEST_PAD40x70_SQUARE
-- ref: GND2
-  value: TESTPAD
-  footprint: TEST_PAD40x70_SQUARE
-- ref: HCEC1
-  value: TESTPAD
-  footprint: TESTPAD_40-ROUND
-- ref: HHPD1
-  value: TESTPAD
-  footprint: TESTPAD_40-ROUND
-- ref: HSCL1
-  value: TESTPAD
-  footprint: TESTPAD_40-ROUND
-- ref: HSDA1
-  value: TESTPAD
-  footprint: TESTPAD_40-ROUND
 - ref: HUB_RST_OFF/ON1
   value: SS-12D10L5
   footprint: SS-12D10L5
@@ -493,9 +460,6 @@ components:
   value: USB-A
   footprint: USB-A-SMT-6.3H_HOST_Female
   pin_count: 5
-- ref: VBUS1
-  value: TESTPAD
-  footprint: TEST_PAD40x70_SQUARE
 - ref: pUEXT1
   value: SH1.0-10P-90D
   footprint: SM10B-SRSS-TB
@@ -503,7 +467,6 @@ components:
 nets:
 - name: +3.3V
   pins:
-  - +3.3V1.Pad
   - BUS1.3
   - C1.2
   - C10.1
@@ -556,7 +519,6 @@ nets:
   - pUEXT1.P1
 - name: +5V
   pins:
-  - +5V1.Pad
   - BUS1.1
   - C17.1
   - C18.1
@@ -566,14 +528,7 @@ nets:
   - U4.V5
   - USB-PWR_Out1.VBUS
 - name: /+1V1
-  pins:
-  - +1V1.Pad
-  - C12.1
-  - C13.1
-  - C14.1
-  - U2.DVDD@23
-  - U2.DVDD@50
-  - U2.VREG_VOUT
+  pins: [C12.1, C13.1, C14.1, U2.DVDD@23, U2.DVDD@50, U2.VREG_VOUT]
 - name: /+5V_USB_HOST
   pins: [C27.2, C28.2, U3.VOUT, USB-HOST2.VBUS, USB-HOST3.VBUS, USB-HOST4.VBUS]
 - name: /A0
@@ -769,7 +724,7 @@ nets:
 - name: /USB_D4-
   pins: [U4.DM4, USB-HOST4.D-]
 - name: /VBUS
-  pins: [USB-PGM1.VBUS@A4, USB-PGM1.VBUS@A9, USB-PGM1.VBUS@B4, USB-PGM1.VBUS@B9, VBUS1.Pad]
+  pins: [USB-PGM1.VBUS@A4, USB-PGM1.VBUS@A9, USB-PGM1.VBUS@B4, USB-PGM1.VBUS@B9]
 - name: /VPB
   pins: [BUS1.34, U5.nVP]
 - name: /nBOOTSEL
@@ -817,8 +772,6 @@ nets:
   - DVI1.21@0
   - DVI1.5
   - DVI1.8
-  - GND1.Pad
-  - GND2.Pad
   - HUB_RST_OFF/ON1.SW1
   - HUB_RST_OFF/ON1.SW2
   - PWR_In/Out1.P0@0
@@ -866,16 +819,8 @@ nets:
   pins: [D1.A, Q2.C, R10.2, SPK1.MINUS]
 - name: Net-(D1-K)
   pins: [D1.K, R9.2, SPK1.PLUS]
-- name: Net-(DVI1-Pad13)
-  pins: [DVI1.13, HCEC1.Pad]
-- name: Net-(DVI1-Pad15)
-  pins: [DVI1.15, HSCL1.Pad]
-- name: Net-(DVI1-Pad16)
-  pins: [DVI1.16, HSDA1.Pad]
 - name: Net-(DVI1-Pad18)
   pins: [DVI1.18, FUSE1.2]
-- name: Net-(DVI1-Pad19)
-  pins: [DVI1.19, HHPD1.Pad]
 - name: Net-(U2-GPIO0/SPI0_RX/UART0_TX/I2C0_SDA/PWM0_A/USB_OVCUR_DET)
   pins: [RM1.4.1, U2.GPIO0/SPI0_RX/UART0_TX/I2C0_SDA/PWM0_A/USB_OVCUR_DET]
 - name: Net-(U2-GPIO1/SPI0_CSn/UART0_RX/I2C0_SCL/PWM0_B/USB_VBUS_DET)
@@ -909,19 +854,6 @@ nets:
 - name: Net-(USB-PGM1-CC2)
   pins: [R31.2, USB-PGM1.CC2]
 positions:
-- ref: +1V1
-  x: 71.5
-  y: 148.0
-  rot: 180.0
-  side: back
-- ref: +3.3V1
-  x: 74.0
-  y: 148.0
-  side: back
-- ref: +5V1
-  x: 76.5
-  y: 148.0
-  side: back
 - ref: AUDIO1
   x: 61.0
   y: 114.0
@@ -1090,12 +1022,6 @@ positions:
   x: 93.03
   y: 72.13
   side: back
-- ref: Cable-PWR1
-  x: 138.0
-  y: 98.0
-- ref: Cable-pUEXT1
-  x: 138.0
-  y: 78.0
 - ref: D1
   x: 77.37
   y: 137.94
@@ -1109,32 +1035,6 @@ positions:
 - ref: FUSE1
   x: 93.5
   y: 35.09
-  side: back
-- ref: GND1
-  x: 69.0
-  y: 148.0
-  rot: 180.0
-  side: back
-- ref: GND2
-  x: 61.25
-  y: 123.5
-  side: back
-- ref: HCEC1
-  x: 107.0
-  y: 27.5
-  side: back
-- ref: HHPD1
-  x: 99.5
-  y: 27.5
-  side: back
-- ref: HSCL1
-  x: 104.5
-  y: 27.5
-  side: back
-- ref: HSDA1
-  x: 102.0
-  y: 27.5
-  rot: -90.0
   side: back
 - ref: HUB_RST_OFF/ON1
   x: 74.5
@@ -1387,10 +1287,6 @@ positions:
   x: 104.5
   y: 57.5
   rot: -90.0
-  side: back
-- ref: VBUS1
-  x: 61.25
-  y: 126.0
   side: back
 - ref: pUEXT1
   x: 107.5

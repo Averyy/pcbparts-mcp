@@ -686,9 +686,6 @@ components:
   value: PCAL6416AHF,128
   footprint: PCAL6416AHF,128
   pin_count: 25
-- ref: U12
-  value: E_D097OC1
-  footprint: E D097OC1
 - ref: U2
   value: TPS3840PL27DBVR
   footprint: SOT-23-5
@@ -1942,11 +1939,6 @@ positions:
 - ref: U11
   x: 238.75
   y: 205.4
-- ref: U12
-  x: 210.88
-  y: 143.04
-  rot: 180.0
-  side: back
 - ref: U2
   x: 112.75
   y: 146.28

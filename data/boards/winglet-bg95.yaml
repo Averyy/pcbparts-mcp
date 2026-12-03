@@ -1,0 +1,411 @@
+name: Winglet BG95
+slug: winglet-bg95
+source: TL-Embedded/Winglet-BG95
+format: kicad9
+description: 'Quectel LTE-M modem with integrated GNSS (BG95M1LA) on a Winglet modem card (Mini PCIe card edge carrying USB,
+  UART, GNSS UART and I2C): nano-SIM'
+tags: [cellular, gps-gnss]
+key_ics: [BG95M1LA, FXLA108BQX]
+outline:
+  width_mm: 30.0
+  height_mm: 50.78
+design_rules:
+  layers: 4
+  min_trace: 0.2mm
+  min_clearance: 0.2mm
+  min_drill: 0.3mm
+  min_via: 0.5mm
+components:
+- ref: C1
+  value: 47uF
+  footprint: 0805
+  voltage: 6.3V
+- ref: C10
+  value: 33pF
+  footprint: '0603'
+- ref: C11
+  value: 33pF
+  footprint: '0603'
+- ref: C12
+  value: 100nF
+  footprint: '0603'
+- ref: C14
+  value: 100nF
+  footprint: '0603'
+- ref: C15
+  value: 100nF
+  footprint: '0603'
+- ref: C16
+  value: 100nF
+  footprint: '0603'
+  decouples: U4
+- ref: C2
+  value: 47uF
+  footprint: 0805
+  voltage: 6.3V
+- ref: C3
+  value: 47uF
+  footprint: 0805
+  voltage: 6.3V
+- ref: C4
+  value: 47uF
+  footprint: 0805
+  voltage: 6.3V
+- ref: C5
+  value: 100nF
+  footprint: '0603'
+- ref: C6
+  value: 100nF
+  footprint: '0603'
+- ref: C7
+  value: 33pF
+  footprint: '0603'
+- ref: C8
+  value: 33pF
+  footprint: '0603'
+- ref: C9
+  value: 33pF
+  footprint: '0603'
+- ref: J1
+  value: 2337019-1
+  footprint: U.FL
+  description: UMCC MICRO-COAX RECEPTACLE, GEN
+- ref: J2
+  value: 2337019-1
+  footprint: U.FL
+  description: UMCC MICRO-COAX RECEPTACLE, GEN
+- ref: J3
+  value: NSIM-16-B
+  footprint: NSIM-16-B
+  description: CARD CONNECTOR, NANO SIM, PUSH I
+  pin_count: 7
+  nc_pins: {VPP: C6}
+- ref: L1
+  value: MH1608-601Y
+  footprint: FB_0603
+- ref: L2
+  value: MH1608-601Y
+  footprint: FB_0603
+- ref: N5
+  value: PCIe-Mini
+  footprint: PCIe-Mini
+  pin_count: 52
+  nc_pins: {'6': '6', '7': '7', '8': '8', '10': '10', '12': '12', '14': '14', '16': '16', '17': '17', '19': '19', '20': '20',
+    '23': '23', '25': '25', '28': '28', '44': '44', '45': '45', '46': '46', '47': '47', '48': '48', '49': '49', '51': '51'}
+- ref: Q1
+  value: DMG1012UW-7
+  footprint: SC70-3
+  pin_count: 3
+- ref: Q2
+  value: DMG1012UW-7
+  footprint: SC70-3
+  pin_count: 3
+- ref: R1
+  value: 10kohm
+  footprint: '0603'
+- ref: R2
+  value: 10kohm
+  footprint: '0603'
+  pulldown: /Connector/RESET
+- ref: R3
+  value: 10kohm
+  footprint: '0603'
+  pulldown: /Connector/WAKE
+- ref: R4
+  value: 0ohm
+  footprint: '0603'
+- ref: U1
+  value: BG95M1LA
+  footprint: BG95
+  description: RF TXRX MOD SMD
+  pin_count: 102
+  nc_pins: {ADC1: '2', PCM_CLK: '4', PCM_SYNC: '5', PCM_DIN: '6', PCM_DOUT: '7', RESERVED@11: '11', RESERVED@12: '12', RESERVED@13: '13',
+    RESERVED@14: '14', RESERVED@16: '16', nW_DISABLE: '18', AP_READY: '19', STATUS: '20', DBG_RXD: '22', DBG_TXD: '23', ADC0: '24',
+    GPIO1: '25', GPIO2: '26', MAIN_CTS: '36', MAIN_RTS: '37', MAIN_RI: '39', I2C_SCL: '40', I2C_SDA: '41', USIM_DET: '42',
+    RESERVED@51: '51', RESERVED@56: '56', RESERVED@57: '57', RESERVED@63: '63', GPIO3: '64', GPIO4: '65', GPIO5: '66', RESERVED@76: '76',
+    RESERVED@77: '77', RESERVED@78: '78', GRFC1: '83', GRFC2: '84', GPIO6: '85', GPIO7: '86', GPIO8: '87', GPIO9: '88', RESERVED@92: '92',
+    RESERVED@93: '93', RESERVED@94: '94', RESERVED@95: '95', PON_TRIG: '96', RESERVED@97: '97', RESERVED@98: '98', RESERVED@99: '99'}
+- ref: U3
+  value: 24AA01T-I/OT
+  footprint: SOT23_5
+  pin_count: 5
+- ref: U4
+  value: FXLA108BQX
+  footprint: WQFN20_05_4.5x2.5
+  pin_count: 21
+  nc_pins: {A0: '2', B0: '19'}
+nets:
+- name: +1V8
+  pins: [C16.1, U1.VDD_EXT, U4.VCCB]
+- name: +BATT
+  pins: [L1.2, L2.2, N5.39, N5.41, N5.52]
+- name: +VDDIO
+  pins: [C14.1, C15.1, N5.2, U3.VCC, U4.VCCA]
+- name: /Connector/DCD
+  pins: [N5.33, U4.A6]
+- name: /Connector/DTR
+  pins: [N5.31, U4.A5]
+- name: /Connector/GNSS_RX
+  pins: [N5.3, U4.A1]
+- name: /Connector/GNSS_TX
+  pins: [N5.5, U4.A2]
+- name: /Connector/I2C_SCL
+  pins: [N5.30, U3.SCL]
+- name: /Connector/I2C_SDA
+  pins: [N5.32, U3.SDA]
+- name: /Connector/NETLIGHT
+  pins: [N5.42, U4.A7]
+- name: /Connector/RESET
+  pins: [N5.22, Q1.G, R2.1]
+- name: /Connector/RX
+  pins: [N5.11, U4.A3]
+- name: /Connector/TX
+  pins: [N5.13, U4.A4]
+- name: /Connector/USB_DM
+  pins: [N5.36, U1.USB_DM]
+- name: /Connector/USB_DP
+  pins: [N5.38, U1.USB_DP]
+- name: /Connector/USB_VBUS
+  pins: [N5.24, U1.USB_VBUS]
+- name: /Connector/WAKE
+  pins: [N5.1, Q2.G, R3.1]
+- name: /Memory/USIM_CLK
+  pins: [C10.1, J3.CLK, U1.USIM_CLK]
+- name: /Memory/USIM_DATA
+  pins: [C11.1, J3.I/O, R1.2, U1.USIM_DATA]
+- name: /Memory/USIM_RST
+  pins: [C9.1, J3.nRST, U1.USIM_RST]
+- name: /Memory/USIM_VDD
+  pins: [C12.1, J3.VCC, R1.1, U1.USIM_VDD]
+- name: /Modem/MODEM_DCD
+  pins: [R4.1, U1.MAIN_DCD]
+- name: /Modem/MODEM_DTR
+  pins: [U1.MAIN_DTR, U4.B5]
+- name: /Modem/MODEM_GNSS_RX
+  pins: [U1.GNSS_TXD, U4.B1]
+- name: /Modem/MODEM_GNSS_TX
+  pins: [U1.GNSS_RXD, U4.B2]
+- name: /Modem/MODEM_NETLIGHT
+  pins: [U1.NET_STATUS, U4.B7]
+- name: /Modem/MODEM_PWRKEY
+  pins: [Q2.D, U1.PWRKEY]
+- name: /Modem/MODEM_RESET
+  pins: [Q1.D, U1.nRESET]
+- name: /Modem/MODEM_RX
+  pins: [U1.MAIN_RXD, U4.B3]
+- name: /Modem/MODEM_TX
+  pins: [U1.MAIN_TXD, U4.B4]
+- name: /Modem/VBAT_BB
+  pins:
+  - C1.1
+  - C3.1
+  - C5.1
+  - C7.1
+  - L1.1
+  - U1.VBAT_BB@32
+  - U1.VBAT_BB@33
+- name: /Modem/VBAT_RF
+  pins:
+  - C2.1
+  - C4.1
+  - C6.1
+  - C8.1
+  - L2.1
+  - U1.VBAT_RF@52
+  - U1.VBAT_RF@53
+- name: GND
+  pins:
+  - C1.2
+  - C10.2
+  - C11.2
+  - C12.2
+  - C14.2
+  - C15.2
+  - C16.2
+  - C2.2
+  - C3.2
+  - C4.2
+  - C5.2
+  - C6.2
+  - C7.2
+  - C8.2
+  - C9.2
+  - J1.SHIELD@S
+  - J2.SHIELD@S
+  - J3.GND
+  - J3.SHIELD@S
+  - N5.15
+  - N5.18
+  - N5.21
+  - N5.26
+  - N5.27
+  - N5.29
+  - N5.34
+  - N5.35
+  - N5.37
+  - N5.4
+  - N5.40
+  - N5.43
+  - N5.50
+  - N5.9
+  - Q1.S
+  - Q2.S
+  - R2.2
+  - R3.2
+  - U1.GND@100
+  - U1.GND@101
+  - U1.GND@102
+  - U1.GND@3
+  - U1.GND@31
+  - U1.GND@48
+  - U1.GND@50
+  - U1.GND@54
+  - U1.GND@55
+  - U1.GND@58
+  - U1.GND@59
+  - U1.GND@61
+  - U1.GND@62
+  - U1.GND@67
+  - U1.GND@68
+  - U1.GND@69
+  - U1.GND@70
+  - U1.GND@71
+  - U1.GND@72
+  - U1.GND@73
+  - U1.GND@74
+  - U1.GND@79
+  - U1.GND@80
+  - U1.GND@81
+  - U1.GND@82
+  - U1.GND@89
+  - U1.GND@90
+  - U1.GND@91
+  - U1.USIM_GND
+  - U3.GND
+  - U3.WP
+  - U4.EP
+  - U4.GND
+  - U4.nOE
+- name: Net-(J1-SIGNAL)
+  pins: [J1.SIGNAL, U1.ANT_MAIN]
+- name: Net-(J2-SIGNAL)
+  pins: [J2.SIGNAL, U1.ANT_GNSS]
+- name: Net-(U4-B6)
+  pins: [R4.2, U4.B6]
+positions:
+- ref: C1
+  x: 75.2
+  y: 72.45
+- ref: C10
+  x: 64.67
+  y: 82.9
+- ref: C11
+  x: 63.6
+  y: 91.2
+  rot: 180.0
+- ref: C12
+  x: 77.45
+  y: 81.4
+- ref: C14
+  x: 61.7
+  y: 93.75
+  rot: -90.0
+- ref: C15
+  x: 52.8
+  y: 94.6
+  rot: 180.0
+- ref: C16
+  x: 52.77
+  y: 93.1
+  rot: 180.0
+- ref: C2
+  x: 75.2
+  y: 58.55
+- ref: C3
+  x: 75.2
+  y: 74.45
+- ref: C4
+  x: 75.2
+  y: 60.55
+- ref: C5
+  x: 75.3
+  y: 76.25
+- ref: C6
+  x: 64.3
+  y: 54.3
+  rot: 90.0
+- ref: C7
+  x: 75.3
+  y: 77.75
+- ref: C8
+  x: 65.8
+  y: 54.3
+  rot: 90.0
+- ref: C9
+  x: 61.65
+  y: 82.9
+  rot: 180.0
+- ref: J1
+  x: 58.65
+  y: 53.3
+  rot: -90.0
+- ref: J2
+  x: 71.45
+  y: 53.3
+  rot: -90.0
+- ref: J3
+  x: 73.14
+  y: 88.2
+  rot: 90.0
+- ref: L1
+  x: 75.22
+  y: 70.65
+- ref: L2
+  x: 75.2
+  y: 62.3
+- ref: N5
+  x: 65.0
+  y: 97.58
+- ref: Q1
+  x: 52.2
+  y: 82.33
+  rot: 180.0
+- ref: Q2
+  x: 52.2
+  y: 85.25
+  rot: 180.0
+- ref: R1
+  x: 75.2
+  y: 63.8
+  rot: 180.0
+- ref: R2
+  x: 54.55
+  y: 82.28
+  rot: 90.0
+- ref: R3
+  x: 54.55
+  y: 85.25
+  rot: 90.0
+- ref: R4
+  x: 75.25
+  y: 69.15
+- ref: U1
+  x: 62.55
+  y: 68.25
+- ref: U3
+  x: 64.45
+  y: 94.0
+  rot: 180.0
+- ref: U4
+  x: 57.05
+  y: 93.73
+  rot: 90.0
+copper_pours:
+- net: +BATT
+  layers: [F.Cu, In2.Cu]
+- net: /Modem/VBAT_BB
+  layers: [F.Cu]
+- net: /Modem/VBAT_RF
+  layers: [F.Cu, In2.Cu]
+- net: GND
+  layers: [B.Cu, F.Cu, In1.Cu, In2.Cu]

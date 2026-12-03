@@ -1,0 +1,705 @@
+name: Blues Notecarrier-Pi v2.0
+slug: blues-notecarrier-pi-v2-0
+source: blues/note-hardware
+format: kicad9
+description: 'Raspberry Pi HAT carrier for a cellular Notecard (M.2 Key E) with nano-SIM: 3.3 V buck (AP62250) from micro-USB'
+tags: [cellular, power-supply]
+key_ics: [AP62250]
+outline:
+  width_mm: 65.0
+  height_mm: 56.5
+design_rules:
+  layers: 4
+  min_trace: 0.127mm
+  min_clearance: 0.198mm
+  min_drill: 0.254mm
+  min_via: 0.508mm
+components:
+- ref: C1
+  value: 22uF
+  footprint: '1206'
+  temp_range: "-55\xB0..+85\xB0"
+  description: CHIP CAP.CER. 22uF 25V 10% X5R 1206
+  voltage: 25V
+  dielectric: X5R
+- ref: C13
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+- ref: C14
+  value: 22uF
+  footprint: '1206'
+  voltage: 25V
+  dielectric: X5R
+- ref: C15
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+- ref: C16
+  value: 10uF
+  footprint: '1206'
+  voltage: 50V
+  dielectric: X5R
+  decouples: U3
+- ref: C17
+  value: 47uF
+  footprint: '0603'
+  voltage: 6.3V
+  dielectric: X5R
+- ref: C2
+  value: 22uF
+  footprint: '1206'
+  temp_range: "-55\xB0..+85\xB0"
+  description: CHIP CAP.CER. 22uF 25V 10% X5R 1206
+  voltage: 25V
+  dielectric: X5R
+- ref: C3
+  value: 100nF
+  footprint: '0402'
+  description: CHIP CAP.CER. 100nF 16V 10% X7R 0402
+  voltage: 16V
+- ref: C4
+  value: 33pF
+  footprint: '0402'
+  description: CHIP CAP.CER. 33pF 50V 5% C0G 0402
+  voltage: 50V
+  dielectric: C0G
+- ref: C5
+  value: 33pF
+  footprint: '0402'
+  description: CHIP CAP.CER. 33pF 50V 5% C0G 0402
+  voltage: 50V
+  dielectric: C0G
+- ref: C6
+  value: 33pF
+  footprint: '0402'
+  description: CHIP CAP.CER. 33pF 50V 5% C0G 0402
+  voltage: 50V
+  dielectric: C0G
+- ref: C7
+  value: 100nF
+  footprint: '0402'
+  description: CHIP CAP.CER. 100nF 16V 10% X7R 0402
+  voltage: 16V
+  decouples: U3
+- ref: C8
+  value: 10nF
+  footprint: '1206'
+  description: CHIP CAP.CER. 10nF 1000V 10% X7R 1206
+  voltage: 1000V
+- ref: DS1
+  value: STPS3H100U
+  footprint: SMB
+  mpn: STPS3H100U
+- ref: DS2
+  value: STPS3H100U
+  footprint: SMB
+  mpn: STPS3H100U
+- ref: DS3
+  value: FSV1045V
+  footprint: TO277-3
+  mpn: FSV1045V
+  description: 45V 10A schottky, TO-277A
+  pin_count: 3
+- ref: DS4
+  value: FSV1045V
+  footprint: TO277-3
+  mpn: FSV1045V
+  description: 45V 10A schottky, TO-277A
+  pin_count: 3
+- ref: DSW1
+  value: DIP-SW-CHS-01TB
+  footprint: DSS-CHS-01TB
+  temp_range: "-40\xB0..+85\xB0"
+  description: DIP SWITCH 1P/D BLACK CHS-01TB COPAL SMT
+- ref: DSW2
+  value: DIP-SW-CHS-01TB
+  footprint: DSS-CHS-01TB
+  temp_range: "-40\xB0..+85\xB0"
+  description: DIP SWITCH 1P/D BLACK CHS-01TB COPAL SMT
+- ref: DSW3
+  value: DIP-SW-CHS-01TB
+  footprint: DSS-CHS-01TB
+  temp_range: "-40\xB0..+85\xB0"
+  description: DIP SWITCH 1P/D BLACK CHS-01TB COPAL SMT
+- ref: F1
+  value: SF-0603F150-2
+  footprint: '0603'
+  temp_range: "-40\xB0..+105\xB0"
+  mpn: SF-0603F150-2
+  description: FUSE FAST 1.5A 32V 0603 SF-0603F150-2 BOURNS SMT
+- ref: F2
+  value: 3.5A/32V
+  footprint: '0603'
+  mpn: 0603SFV350F/32-2
+  temp_range: "-55\xB0..+125\xB0"
+  description: FUSE FAST 3.5A 32V 0603 0603SFV350F/32-2 LITTELFUSE SMT
+- ref: J1
+  value: '20565'
+  footprint: J-20x2-0254-FDT-SSQX03
+  mpn: '20565'
+  temp_range: "-40\xB0..+105\xB0"
+  description: STRIP 20P F/D DOPPIA FILA P=2.54 2223 ADAFRUIT
+  pin_count: 40
+  nc_pins: {Pin_7: '7', Pin_11: '11', Pin_12: '12', Pin_13: '13', Pin_15: '15', Pin_16: '16', Pin_17: '17', Pin_18: '18',
+    Pin_19: '19', Pin_21: '21', Pin_22: '22', Pin_23: '23', Pin_24: '24', Pin_26: '26', Pin_27: '27', Pin_28: '28', Pin_29: '29',
+    Pin_32: '32', Pin_33: '33', Pin_35: '35', Pin_36: '36', Pin_37: '37', Pin_38: '38', Pin_40: '40'}
+- ref: J2
+  value: NanoSIM - SF72S006VBAR2500
+  footprint: J-NANOSIM-SF72S006VBA_NO-FILL
+  mpn: SF72S006VBAR2500
+  temp_range: "-25\xB0..+85\xB0"
+  description: "CONN. NANOSIM 8P F/90\xB0 PUSH-PUSH SF72S006VBAR2500 JAE ELECTRONICS SMT"
+  pin_count: 9
+  nc_pins: {VPP/SWP: C6}
+- ref: J3
+  value: MDT420E01001
+  footprint: J-75-0050-MOS-M2-E
+  temp_range: "-40\xB0..+80\xB0"
+  description: "CONN. M.2 75P M/90\xB0 P=0.5 MDT420E01001 AMPHENOL SMT"
+  pin_count: 67
+  nc_pins: {NC1: '1', NC15: '15', NC17: '17', NC19: '19', NC21: '21', NC23: '23', NC32: '32', NC34: '34', NC35: '35', NC36: '36',
+    NC37: '37', NC41: '41', NC43: '43', NC44: '44', AUX1: '46', NC47: '47', AUX2: '48', NC49: '49', AUX3: '50', AUX4: '52',
+    NC53: '53', NC55: '55', NC59: '59', NC61: '61', RX_P: '62', NC63: '63', TX_P: '64', NC66: '66', NRST: '67', NC68: '68',
+    NC69: '69', NC75: '75'}
+- ref: J4
+  value: 10118192-0002LF
+  footprint: J-5-0065-FOS-USB10118192-NOF
+  temp_range: "-30\xB0..+80\xB0"
+  mpn: 10118192-0002LF
+  description: "CONN. USB F/90\xB0 TYPE MICRO-B C.S. 10118192-0002LF FCI SMT"
+  pin_count: 6
+  nc_pins: {ID: '4'}
+- ref: J5
+  value: JST SH 4-pin
+  footprint: J-4-0100-MDS-SH
+  mpn: BM04B-SRSS-TBT(LF)(SN)
+  pin_count: 4
+- ref: J6
+  value: JST SH 4-pin
+  footprint: J-4-0100-MDS-SH
+  mpn: BM04B-SRSS-TBT(LF)(SN)
+  pin_count: 4
+- ref: L4
+  value: 4.7uH
+  footprint: LS-LQH32PN
+  mpn: LQH32PN4R7NN0L
+  description: 4.7uH shielded inductor
+- ref: OBJ1
+  value: 9774025151R
+  footprint: DIST-WASMSIM0250
+  description: DISTANZ. CIL. METALLO 5.1X2.5 9774025151R W.E SMT
+- ref: R1
+  value: 22ohm
+  footprint: '0603'
+  description: CHIP RES. 22R 0603 1/16W 1%
+- ref: R10
+  value: 100ohm
+  footprint: '0402'
+  description: CHIP RES. 100R 0402 1/16W 1%
+- ref: R11
+  value: 100ohm
+  footprint: '0402'
+  description: CHIP RES. 100R 0402 1/16W 1%
+- ref: R12
+  value: 100ohm
+  footprint: '0402'
+  description: CHIP RES. 100R 0402 1/16W 1%
+- ref: R13
+  value: 100ohm
+  footprint: '0402'
+  description: CHIP RES. 100R 0402 1/16W 1%
+- ref: R19
+  value: 0ohm
+  footprint: '0603'
+- ref: R2
+  value: 22ohm
+  footprint: '0603'
+  description: CHIP RES. 22R 0603 1/16W 1%
+- ref: R20
+  value: 0ohm
+  footprint: '0603'
+- ref: R22
+  value: 75kohm
+  footprint: '0402'
+- ref: R23
+  value: 0ohm
+  footprint: '0402'
+- ref: R25
+  value: 10kohm
+  footprint: '0402'
+  pulldown: /3V3_EN
+- ref: R26
+  value: 24kohm
+  footprint: '0402'
+  pulldown: /3V3_FB
+- ref: R3
+  value: 22ohm
+  footprint: '0603'
+  description: CHIP RES. 22R 0603 1/16W 1%
+- ref: R4
+  value: 15kohm
+  footprint: '0402'
+  temp_range: "-55\xB0..+155\xB0"
+  description: CHIP RES. 15K 0402 1/16W 1%
+- ref: R5
+  value: 1Mohm
+  footprint: '1206'
+  description: CHIP RES. 1M 1206 1/4W 1%
+- ref: R6
+  value: 100ohm
+  footprint: '0402'
+  description: CHIP RES. 100R 0402 1/16W 1%
+- ref: R7
+  value: 100ohm
+  footprint: '0402'
+  description: CHIP RES. 100R 0402 1/16W 1%
+- ref: R8
+  value: 100ohm
+  footprint: '0402'
+  description: CHIP RES. 100R 0402 1/16W 1%
+- ref: R9
+  value: 100ohm
+  footprint: '0402'
+  description: CHIP RES. 100R 0402 1/16W 1%
+- ref: TVS1
+  value: SM6T6V8A
+  footprint: SMB
+  description: DIODO TVS TRANSIL UNIDIR. 600W 6.8V SM6T6V8A SMB SMT
+- ref: TVS2
+  value: SM2T3V3A
+  footprint: D-DO216AA_NO-SILK
+  description: DIODO TVS TRANSIL UNDIR. 200W 3.6V SM2T3V3A DO216AA SMT
+- ref: TVS3
+  value: SM6T6V8A
+  footprint: SMB
+  description: DIODO TVS TRANSIL UNIDIR. 600W 6.8V SM6T6V8A SMB SMT
+- ref: TVS4
+  value: ESDLC5V0M5-TP
+  footprint: SOT666_NO-SILK
+  temp_range: "-65\xB0..+150\xB0"
+  description: DIODO TVS TRANSIL UNIDIR. 20W 5V ESDLC5V0M5-TP SOT563 SMT
+  pin_count: 6
+- ref: U3
+  value: AP62250WU-7
+  footprint: SOT23-6-DBV
+  mpn: AP62250WU-7
+  description: 1A synchronous buck converter
+  pin_count: 6
+nets:
+- name: /3V3_BST
+  pins: [C13.1, U3.6]
+- name: /3V3_EN
+  pins: [R23.2, R25.1, U3.5]
+- name: /3V3_FB
+  pins: [R22.2, R26.1, U3.4]
+- name: /3V3_RAW
+  pins:
+  - C14.1
+  - C15.1
+  - C17.1
+  - L4.2
+  - R19.1
+  - R20.1
+  - R22.1
+- name: /3V3_SW
+  pins: [C13.2, L4.1, U3.2]
+- name: /ATTN
+  pins: [DSW3.2, J1.Pin_31]
+- name: /AUX_EN
+  pins: [DSW2.2, J3.AUX_EN_P]
+- name: /AUX_RX
+  pins: [J1.Pin_8, R10.1]
+- name: /AUX_RX_P
+  pins: [J3.AUX_RX_P, R11.2]
+- name: /AUX_TX
+  pins: [J1.Pin_10, R12.1]
+- name: /AUX_TX_P
+  pins: [J3.AUX_TX_P, R13.2]
+- name: /SCL
+  pins: [J1.Pin_5, J5.4, J6.4, R6.1]
+- name: /SDA
+  pins: [J1.Pin_3, J5.3, J6.3, R8.1]
+- name: /SIM_CLK
+  pins: [J3.SIM_CLK, R3.1]
+- name: /SIM_IO
+  pins: [J3.SIM_IO, R1.1]
+- name: /SIM_NPRESENT
+  pins: [J2.DSW, J3.SIM_NPRESENT, TVS4.K3]
+- name: /SIM_RST
+  pins: [J3.SIM_RST, R2.1]
+- name: /SIM_VCC
+  pins: [C3.1, J2.VCC, J3.SIM_VCC, R4.2, TVS4.K2]
+- name: /USB_DM
+  pins: [J3.USB_DM, J4.D-]
+- name: /USB_DP
+  pins: [J3.USB_DP, J4.D+]
+- name: 3V3
+  pins: [DS4.A@1, DS4.A@2, R19.2, R20.2]
+- name: GND
+  pins:
+  - C1.2
+  - C14.2
+  - C15.2
+  - C16.2
+  - C17.2
+  - C2.2
+  - C3.2
+  - C4.2
+  - C5.2
+  - C6.2
+  - C7.2
+  - C8.2
+  - J1.Pin_14
+  - J1.Pin_20
+  - J1.Pin_25
+  - J1.Pin_30
+  - J1.Pin_34
+  - J1.Pin_39
+  - J1.Pin_6
+  - J1.Pin_9
+  - J2.CSW
+  - J2.GND
+  - J2.SH@SH
+  - J3.GND@11
+  - J3.GND@18
+  - J3.GND@3
+  - J3.GND@33
+  - J3.GND@39
+  - J3.GND@45
+  - J3.GND@5
+  - J3.GND@51
+  - J3.GND@57
+  - J3.GND@6
+  - J3.GND@71
+  - J3.GND@73
+  - J4.GND
+  - J5.1
+  - J6.1
+  - OBJ1.1
+  - R25.2
+  - R26.2
+  - R5.2
+  - TVS1.A2
+  - TVS2.A2
+  - TVS3.A2
+  - TVS4.A
+  - U3.1
+- name: Net-(J2-CLK)
+  pins: [C5.1, J2.CLK, R3.2, TVS4.K1]
+- name: Net-(J2-I/O)
+  pins: [C6.1, J2.I/O, R1.2, R4.1, TVS4.K5]
+- name: Net-(J2-RST)
+  pins: [C4.1, J2.RST, R2.2, TVS4.K4]
+- name: Net-(J3-ATTN_P)
+  pins: [DSW3.1, J3.ATTN_P]
+- name: Net-(J3-SCL_P)
+  pins: [J3.SCL_P, R7.2]
+- name: Net-(J3-SDA_P)
+  pins: [J3.SDA_P, R9.2]
+- name: Net-(J3-VACT_GPS_IN)
+  pins: [DSW1.1, J3.VACT_GPS_IN]
+- name: Net-(J4-Shield)
+  pins: [C8.1, J4.Shield@6, R5.1]
+- name: Net-(R10-Pad2)
+  pins: [R10.2, R11.1]
+- name: Net-(R12-Pad2)
+  pins: [R12.2, R13.1]
+- name: Net-(R6-Pad2)
+  pins: [R6.2, R7.1]
+- name: Net-(R8-Pad2)
+  pins: [R8.2, R9.1]
+- name: V+
+  pins: [C2.1, DS2.A, J1.Pin_2, J1.Pin_4, TVS3.A1]
+- name: VACT_GPS_OUT
+  pins: [DSW1.2, J3.VACT_GPS_OUT]
+- name: VIO
+  pins: [DS3.K, DS4.K, F1.1]
+- name: VIO#
+  pins: [C1.1, DS3.A@1, DS3.A@2, J1.Pin_1, TVS2.A1]
+- name: VIO_P
+  pins: [DSW2.1, F1.2, J3.VIO_P@2, J3.VIO_P@4, J5.2, J6.2]
+- name: VMODEM
+  pins: [DS1.K, DS2.K, F2.1, TVS1.A1]
+- name: VMODEM_P
+  pins: [F2.2, J3.VMODEM_P@70, J3.VMODEM_P@72, J3.VMODEM_P@74]
+- name: VUSB
+  pins:
+  - C16.1
+  - C7.1
+  - DS1.A
+  - J3.VUSB
+  - J4.VBUS
+  - R23.1
+  - U3.3
+positions:
+- ref: C1
+  x: 71.33
+  y: 94.09
+  rot: 180.0
+  side: back
+- ref: C13
+  x: 84.97
+  y: 126.0
+  rot: -90.0
+  side: back
+- ref: C14
+  x: 78.04
+  y: 128.42
+  rot: 90.0
+  side: back
+- ref: C15
+  x: 76.21
+  y: 129.07
+  rot: 90.0
+  side: back
+- ref: C16
+  x: 78.11
+  y: 122.77
+  rot: -90.0
+  side: back
+- ref: C17
+  x: 79.88
+  y: 129.05
+  rot: 90.0
+  side: back
+- ref: C2
+  x: 67.92
+  y: 96.31
+  rot: 90.0
+  side: back
+- ref: C3
+  x: 97.57
+  y: 120.08
+  rot: -90.0
+  side: back
+- ref: C4
+  x: 97.5
+  y: 122.55
+  rot: 90.0
+  side: back
+- ref: C5
+  x: 103.4
+  y: 121.11
+  rot: 90.0
+  side: back
+- ref: C6
+  x: 100.55
+  y: 123.0
+  rot: 180.0
+  side: back
+- ref: C7
+  x: 77.08
+  y: 125.61
+  side: back
+- ref: C8
+  x: 73.05
+  y: 123.33
+  side: back
+- ref: DS1
+  x: 81.71
+  y: 109.43
+  rot: 180.0
+  side: back
+- ref: DS2
+  x: 81.71
+  y: 104.98
+  rot: 180.0
+  side: back
+- ref: DS3
+  x: 74.13
+  y: 97.77
+  rot: 90.0
+  side: back
+- ref: DS4
+  x: 81.16
+  y: 117.88
+  rot: -90.0
+  side: back
+- ref: DSW1
+  x: 126.13
+  y: 102.69
+  rot: 180.0
+- ref: DSW2
+  x: 117.74
+  y: 102.69
+  rot: 180.0
+- ref: DSW3
+  x: 109.35
+  y: 102.69
+  rot: 180.0
+- ref: F1
+  x: 76.06
+  y: 101.17
+  side: back
+- ref: F2
+  x: 96.66
+  y: 104.93
+  side: back
+- ref: J1
+  x: 97.5
+  y: 87.5
+  side: back
+- ref: J2
+  x: 100.42
+  y: 132.45
+  rot: 180.0
+  side: back
+- ref: J3
+  x: 89.0
+  y: 97.75
+- ref: J4
+  x: 69.7
+  y: 127.8
+  rot: 90.0
+  side: back
+- ref: J5
+  x: 117.97
+  y: 123.56
+- ref: J6
+  x: 117.97
+  y: 132.2
+- ref: L4
+  x: 82.44
+  y: 128.31
+  rot: -90.0
+  side: back
+- ref: OBJ1
+  x: 89.0
+  y: 131.0
+  rot: -90.0
+- ref: R1
+  x: 100.19
+  y: 120.59
+  rot: -90.0
+  side: back
+- ref: R10
+  x: 93.75
+  y: 93.16
+  rot: -90.0
+  side: back
+- ref: R11
+  x: 93.75
+  y: 95.18
+  rot: -90.0
+  side: back
+- ref: R12
+  x: 94.87
+  y: 93.16
+  rot: -90.0
+  side: back
+- ref: R13
+  x: 94.87
+  y: 95.18
+  rot: -90.0
+  side: back
+- ref: R19
+  x: 86.3
+  y: 118.86
+  rot: 180.0
+  side: back
+- ref: R2
+  x: 96.12
+  y: 120.59
+  rot: -90.0
+  side: back
+- ref: R20
+  x: 86.3
+  y: 120.18
+  rot: 180.0
+  side: back
+- ref: R22
+  x: 86.01
+  y: 123.16
+  rot: 180.0
+  side: back
+- ref: R23
+  x: 80.69
+  y: 121.34
+  side: back
+- ref: R25
+  x: 82.79
+  y: 121.34
+  side: back
+- ref: R26
+  x: 84.41
+  y: 122.72
+  rot: 90.0
+  side: back
+- ref: R3
+  x: 101.99
+  y: 120.59
+  rot: -90.0
+  side: back
+- ref: R4
+  x: 98.84
+  y: 120.08
+  rot: 90.0
+  side: back
+- ref: R5
+  x: 72.99
+  y: 121.07
+  side: back
+- ref: R6
+  x: 89.44
+  y: 93.16
+  rot: -90.0
+  side: back
+- ref: R7
+  x: 89.44
+  y: 95.18
+  rot: -90.0
+  side: back
+- ref: R8
+  x: 90.56
+  y: 93.16
+  rot: -90.0
+  side: back
+- ref: R9
+  x: 90.56
+  y: 95.18
+  rot: -90.0
+  side: back
+- ref: TVS1
+  x: 85.81
+  y: 109.04
+  rot: -90.0
+  side: back
+- ref: TVS2
+  x: 70.32
+  y: 91.69
+  side: back
+- ref: TVS3
+  x: 73.21
+  y: 104.98
+  rot: -90.0
+  side: back
+- ref: TVS4
+  x: 106.55
+  y: 120.94
+  side: back
+- ref: U3
+  x: 81.68
+  y: 123.78
+  rot: 90.0
+  side: back
+copper_pours:
+- net: /3V3_RAW
+  layers: [B.Cu]
+- net: /3V3_SW
+  layers: [B.Cu]
+- net: GND
+  layers: [B.Cu, In1.Cu, In2.Cu]
+- net: V+
+  layers: [B.Cu]
+- net: VIO_P
+  layers: [F.Cu]
+- net: VMODEM
+  layers: [B.Cu]
+- net: VMODEM_P
+  layers: [B.Cu, F.Cu]
+- net: VUSB
+  layers: [B.Cu]
+- net: ''
+  layers: [B.Cu, F.Cu, In1.Cu, In2.Cu]
+  keepout: true

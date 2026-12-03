@@ -92,13 +92,13 @@ nets:
   - U1.AGND
   - U1.RATE
   - U1.XI
-- name: INNA
+- name: INNAN
   pins: [C4.2, R1.1, U1.INNA-]
-- name: INNB
+- name: INNBN
   pins: [K2.1, U1.INNB-]
-- name: INPA
+- name: INPAP
   pins: [C4.1, R2.1, U1.INPA+]
-- name: INPB
+- name: INPBP
   pins: [K2.2, U1.INPB+]
 - name: Net-(C1-Pad2)
   pins: [C1.2, C2.2, K1.5, R5.2]

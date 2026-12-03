@@ -1,0 +1,1698 @@
+name: Keycard Shell dev board v2
+slug: keycard-shell-dev-board-v2
+source: keycard-tech/keycard-shell
+format: kicad9
+description: 'Hardware-wallet dev board (STM32H573VIT6): Li-ion charger with power path (MP2607DL), SY8088 buck'
+tags: [battery-charging, display, esd-protection, power-supply]
+key_ics: [STM32H573VIT6, MP2607DL]
+outline:
+  width_mm: 95.0
+  height_mm: 130.0
+design_rules:
+  layers: 4
+  min_trace: 0.2mm
+  min_clearance: 0.1mm
+  min_drill: 0.3mm
+  min_via: 0.1mm
+components:
+- ref: C1
+  value: 4.7uF
+  footprint: 0805
+  mpn: 0805X475M250NT
+  manufacturer: "FH(\u98CE\u534E)"
+  lcsc: C2857998
+  description: "Capacitance:4.7uF Tolerance:\xB120% Tolerance:\xB120% Voltage Rating:25V Temperature"
+  decouples: U1
+- ref: C10
+  value: 1uF
+  footprint: '0603'
+  mpn: 0603X105K500CT
+  manufacturer: "Walsin(\u534E\u65B0\u79D1)"
+  lcsc: C141872
+  description: "Capacitance: Tolerance:\xB110% Tolerance:\xB110% Voltage Rated: Temperature"
+- ref: C11
+  value: 1uF
+  footprint: '0603'
+  mpn: 0603X105K500CT
+  manufacturer: "Walsin(\u534E\u65B0\u79D1)"
+  lcsc: C141872
+  description: "Capacitance: Tolerance:\xB110% Tolerance:\xB110% Voltage Rated: Temperature"
+- ref: C12
+  value: 1uF
+  footprint: '0603'
+  mpn: 0603X105K500CT
+  manufacturer: "Walsin(\u534E\u65B0\u79D1)"
+  lcsc: C141872
+  description: "Capacitance: Tolerance:\xB110% Tolerance:\xB110% Voltage Rated: Temperature"
+- ref: C13
+  value: 4.7uF
+  footprint: 0805
+  mpn: 0805X475M250NT
+  manufacturer: "FH(\u98CE\u534E)"
+  lcsc: C2857998
+  description: "Capacitance:4.7uF Tolerance:\xB120% Tolerance:\xB120% Voltage Rating:25V Temperature"
+  decouples: IC2
+- ref: C14
+  value: 4.7uF
+  footprint: 0805
+  mpn: 0805X475M250NT
+  manufacturer: "FH(\u98CE\u534E)"
+  lcsc: C2857998
+  description: "Capacitance:4.7uF Tolerance:\xB120% Tolerance:\xB120% Voltage Rating:25V Temperature"
+- ref: C15
+  value: 100nF
+  footprint: '0402'
+  mpn: 0402B104K500CT
+  manufacturer: "Walsin(\u534E\u65B0\u79D1)"
+  lcsc: C152814
+  description: "Capacitance:100nF Tolerance:\xB110% Tolerance:\xB110% Voltage Rating:50V Temperature"
+- ref: C16
+  value: 100nF
+  footprint: '0402'
+  mpn: 0402B104K500CT
+  manufacturer: "Walsin(\u534E\u65B0\u79D1)"
+  lcsc: C152814
+  description: "Capacitance:100nF Tolerance:\xB110% Tolerance:\xB110% Voltage Rating:50V Temperature"
+- ref: C17
+  value: 4.7uF
+  footprint: 0805
+  mpn: 0805X475M250NT
+  manufacturer: "FH(\u98CE\u534E)"
+  lcsc: C2857998
+  description: "Capacitance:4.7uF Tolerance:\xB120% Tolerance:\xB120% Voltage Rating:25V Temperature"
+- ref: C19
+  value: 100nF
+  footprint: '0402'
+  mpn: 0402B104K500CT
+  manufacturer: "Walsin(\u534E\u65B0\u79D1)"
+  lcsc: C152814
+  description: "Capacitance:100nF Tolerance:\xB110% Tolerance:\xB110% Voltage Rating:50V Temperature"
+  decouples: IC2
+- ref: C2
+  value: 100nF
+  footprint: '0402'
+  mpn: 0402B104K500CT
+  manufacturer: "Walsin(\u534E\u65B0\u79D1)"
+  lcsc: C152814
+  description: "Capacitance:100nF Tolerance:\xB110% Tolerance:\xB110% Voltage Rating:50V Temperature"
+- ref: C21
+  value: 4.7uF
+  footprint: 0805
+  mpn: 0805X475M250NT
+  manufacturer: "FH(\u98CE\u534E)"
+  lcsc: C2857998
+  description: "Capacitance:4.7uF Tolerance:\xB120% Tolerance:\xB120% Voltage Rating:25V Temperature"
+  decouples: IC2
+- ref: C23
+  value: 4.7uF
+  footprint: 0805
+  mpn: 0805X475M250NT
+  manufacturer: "FH(\u98CE\u534E)"
+  lcsc: C2857998
+  description: "Capacitance:4.7uF Tolerance:\xB120% Tolerance:\xB120% Voltage Rating:25V Temperature"
+- ref: C24
+  value: 100nF
+  footprint: '0402'
+  mpn: 0402B104K500CT
+  manufacturer: "Walsin(\u534E\u65B0\u79D1)"
+  lcsc: C152814
+  description: "Capacitance:100nF Tolerance:\xB110% Tolerance:\xB110% Voltage Rating:50V Temperature"
+- ref: C25
+  value: 4.7uF
+  footprint: 0805
+  mpn: 0805X475M250NT
+  manufacturer: "FH(\u98CE\u534E)"
+  lcsc: C2857998
+  description: "Capacitance:4.7uF Tolerance:\xB120% Tolerance:\xB120% Voltage Rating:25V Temperature"
+- ref: C26
+  value: 4.7uF
+  footprint: 0805
+  mpn: 0805X475M250NT
+  manufacturer: "FH(\u98CE\u534E)"
+  lcsc: C2857998
+  description: "Capacitance:4.7uF Tolerance:\xB120% Tolerance:\xB120% Voltage Rating:25V Temperature"
+  decouples: U1
+- ref: C27
+  value: 100nF
+  footprint: '0402'
+  mpn: 0402B104K500CT
+  manufacturer: "Walsin(\u534E\u65B0\u79D1)"
+  lcsc: C152814
+  description: "Capacitance:100nF Tolerance:\xB110% Tolerance:\xB110% Voltage Rating:50V Temperature"
+  decouples: U1
+- ref: C28
+  value: 9pF
+  footprint: '0402'
+  mpn: GJM1555C1H9R0CB01D
+  manufacturer: "muRata(\u6751\u7530)"
+  lcsc: C85884
+  description: Capacitance:9pF Voltage Rating:50V Temperature Coefficient:C0G
+- ref: C29
+  value: 2.2uF
+  footprint: 0805
+  mpn: CL21B225KAFNNNE
+  manufacturer: "SAMSUNG(\u4E09\u661F)"
+  lcsc: C19110
+  description: "Capacitance:2.2uF Tolerance:\xB110% Tolerance:\xB110% Voltage Rating:25V Temperature"
+- ref: C3
+  value: 4.7uF
+  footprint: '0402'
+  mpn: CC0402KRX5R6BB475
+  manufacturer: "YAGEO(\u56FD\u5DE8)"
+  lcsc: C326586
+  description: "Capacitance:4.7uF Tolerance:\xB110% Tolerance:\xB110% Voltage Rating:10V Temperature"
+- ref: C30
+  value: 2.2uF
+  footprint: 0805
+  mpn: CL21B225KAFNNNE
+  manufacturer: "SAMSUNG(\u4E09\u661F)"
+  lcsc: C19110
+  description: "Capacitance:2.2uF Tolerance:\xB110% Tolerance:\xB110% Voltage Rating:25V Temperature"
+- ref: C300
+  value: 100nF
+  footprint: '0402'
+  mpn: 0402B104K500CT
+  manufacturer: "Walsin(\u534E\u65B0\u79D1)"
+  lcsc: C152814
+  description: "Capacitance:100nF Tolerance:\xB110% Tolerance:\xB110% Voltage Rating:50V Temperature"
+- ref: C301
+  value: 100nF
+  footprint: '0402'
+  mpn: 0402B104K500CT
+  manufacturer: "Walsin(\u534E\u65B0\u79D1)"
+  lcsc: C152814
+  description: "Capacitance:100nF Tolerance:\xB110% Tolerance:\xB110% Voltage Rating:50V Temperature"
+- ref: C303
+  value: 1uF
+  footprint: '0603'
+  mpn: 0603X105K500CT
+  manufacturer: "Walsin(\u534E\u65B0\u79D1)"
+  lcsc: C141872
+  description: "Capacitance: Tolerance:\xB110% Tolerance:\xB110% Voltage Rated: Temperature"
+- ref: C31
+  value: 4.7uF
+  footprint: 0805
+  mpn: 0805X475M250NT
+  manufacturer: "FH(\u98CE\u534E)"
+  lcsc: C2857998
+  description: "Capacitance:4.7uF Tolerance:\xB120% Tolerance:\xB120% Voltage Rating:25V Temperature"
+- ref: C32
+  value: 4.7uF
+  footprint: 0805
+  mpn: 0805X475M250NT
+  manufacturer: "FH(\u98CE\u534E)"
+  lcsc: C2857998
+  description: "Capacitance:4.7uF Tolerance:\xB120% Tolerance:\xB120% Voltage Rating:25V Temperature"
+- ref: C33
+  value: 4.7uF
+  footprint: 0805
+  mpn: 0805X475M250NT
+  manufacturer: "FH(\u98CE\u534E)"
+  lcsc: C2857998
+  description: "Capacitance:4.7uF Tolerance:\xB120% Tolerance:\xB120% Voltage Rating:25V Temperature"
+- ref: C34
+  value: 4.7uF
+  footprint: 0805
+  mpn: 0805X475M250NT
+  manufacturer: "FH(\u98CE\u534E)"
+  lcsc: C2857998
+  description: "Capacitance:4.7uF Tolerance:\xB120% Tolerance:\xB120% Voltage Rating:25V Temperature"
+- ref: C35
+  value: 100nF
+  footprint: '0402'
+  mpn: 0402B104K500CT
+  manufacturer: "Walsin(\u534E\u65B0\u79D1)"
+  lcsc: C152814
+  description: "Capacitance:100nF Tolerance:\xB110% Tolerance:\xB110% Voltage Rating:50V Temperature"
+- ref: C36
+  value: 100nF
+  footprint: '0402'
+  mpn: 0402B104K500CT
+  manufacturer: "Walsin(\u534E\u65B0\u79D1)"
+  lcsc: C152814
+  description: "Capacitance:100nF Tolerance:\xB110% Tolerance:\xB110% Voltage Rating:50V Temperature"
+- ref: C37
+  value: 100nF
+  footprint: '0402'
+  mpn: 0402B104K500CT
+  manufacturer: "Walsin(\u534E\u65B0\u79D1)"
+  lcsc: C152814
+  description: "Capacitance:100nF Tolerance:\xB110% Tolerance:\xB110% Voltage Rating:50V Temperature"
+- ref: C38
+  value: 100nF
+  footprint: '0402'
+  mpn: 0402B104K500CT
+  manufacturer: "Walsin(\u534E\u65B0\u79D1)"
+  lcsc: C152814
+  description: "Capacitance:100nF Tolerance:\xB110% Tolerance:\xB110% Voltage Rating:50V Temperature"
+- ref: C39
+  value: 1uF
+  footprint: '0603'
+  mpn: 0603X105K500CT
+  manufacturer: "Walsin(\u534E\u65B0\u79D1)"
+  lcsc: C141872
+  description: "Capacitance: Tolerance:\xB110% Tolerance:\xB110% Voltage Rated: Temperature"
+- ref: C4
+  value: 4.7uF
+  footprint: 0805
+  mpn: 0805X475M250NT
+  manufacturer: "FH(\u98CE\u534E)"
+  lcsc: C2857998
+  description: "Capacitance:4.7uF Tolerance:\xB120% Tolerance:\xB120% Voltage Rating:25V Temperature"
+- ref: C40
+  value: 100nF
+  footprint: '0402'
+  mpn: 0402B104K500CT
+  manufacturer: "Walsin(\u534E\u65B0\u79D1)"
+  lcsc: C152814
+  description: "Capacitance:100nF Tolerance:\xB110% Tolerance:\xB110% Voltage Rating:50V Temperature"
+- ref: C41
+  value: 1uF
+  footprint: '0603'
+  mpn: 0603X105K500CT
+  manufacturer: "Walsin(\u534E\u65B0\u79D1)"
+  lcsc: C141872
+  description: "Capacitance: Tolerance:\xB110% Tolerance:\xB110% Voltage Rated: Temperature"
+- ref: C42
+  value: 100nF
+  footprint: '0402'
+  mpn: 0402B104K500CT
+  manufacturer: "Walsin(\u534E\u65B0\u79D1)"
+  lcsc: C152814
+  description: "Capacitance:100nF Tolerance:\xB110% Tolerance:\xB110% Voltage Rating:50V Temperature"
+- ref: C44
+  value: 4.7uF
+  footprint: 0805
+  mpn: 0805X475M250NT
+  manufacturer: "FH(\u98CE\u534E)"
+  lcsc: C2857998
+  description: "Capacitance:4.7uF Tolerance:\xB120% Tolerance:\xB120% Voltage Rating:25V Temperature"
+- ref: C45
+  value: 100nF
+  footprint: '0402'
+  mpn: 0402B104K500CT
+  manufacturer: "Walsin(\u534E\u65B0\u79D1)"
+  lcsc: C152814
+  description: "Capacitance:100nF Tolerance:\xB110% Tolerance:\xB110% Voltage Rating:50V Temperature"
+- ref: C46
+  value: 4.7uF
+  footprint: 0805
+  mpn: 0805X475M250NT
+  manufacturer: "FH(\u98CE\u534E)"
+  lcsc: C2857998
+  description: "Capacitance:4.7uF Tolerance:\xB120% Tolerance:\xB120% Voltage Rating:25V Temperature"
+- ref: C47
+  value: 100nF
+  footprint: '0402'
+  mpn: 0402B104K500CT
+  manufacturer: "Walsin(\u534E\u65B0\u79D1)"
+  lcsc: C152814
+  description: "Capacitance:100nF Tolerance:\xB110% Tolerance:\xB110% Voltage Rating:50V Temperature"
+- ref: C48
+  value: 1uF
+  footprint: '0603'
+  mpn: 0603X105K500CT
+  manufacturer: "Walsin(\u534E\u65B0\u79D1)"
+  lcsc: C141872
+  description: "Capacitance: Tolerance:\xB110% Tolerance:\xB110% Voltage Rated: Temperature"
+- ref: C5
+  value: 4.7uF
+  footprint: 0805
+  mpn: 0805X475M250NT
+  manufacturer: "FH(\u98CE\u534E)"
+  lcsc: C2857998
+  description: "Capacitance:4.7uF Tolerance:\xB120% Tolerance:\xB120% Voltage Rating:25V Temperature"
+  decouples: U1
+- ref: C52
+  value: 4.7uF
+  footprint: 0805
+  mpn: 0805X475M250NT
+  manufacturer: "FH(\u98CE\u534E)"
+  lcsc: C2857998
+  description: "Capacitance:4.7uF Tolerance:\xB120% Tolerance:\xB120% Voltage Rating:25V Temperature"
+- ref: C53
+  value: 100nF
+  footprint: '0402'
+  mpn: 0402B104K500CT
+  manufacturer: "Walsin(\u534E\u65B0\u79D1)"
+  lcsc: C152814
+  description: "Capacitance:100nF Tolerance:\xB110% Tolerance:\xB110% Voltage Rating:50V Temperature"
+- ref: C54
+  value: 100nF
+  footprint: '0402'
+  mpn: 0402B104K500CT
+  manufacturer: "Walsin(\u534E\u65B0\u79D1)"
+  lcsc: C152814
+  description: "Capacitance:100nF Tolerance:\xB110% Tolerance:\xB110% Voltage Rating:50V Temperature"
+- ref: C6
+  value: 4.7uF
+  footprint: 0805
+  mpn: 0805X475M250NT
+  manufacturer: "FH(\u98CE\u534E)"
+  lcsc: C2857998
+  description: "Capacitance:4.7uF Tolerance:\xB120% Tolerance:\xB120% Voltage Rating:25V Temperature"
+  decouples: U1
+- ref: C7
+  value: 1uF
+  footprint: '0603'
+  mpn: 0603X105K500CT
+  manufacturer: "Walsin(\u534E\u65B0\u79D1)"
+  lcsc: C141872
+  description: "Capacitance: Tolerance:\xB110% Tolerance:\xB110% Voltage Rated: Temperature"
+- ref: C8
+  value: 1uF
+  footprint: '0603'
+  mpn: 0603X105K500CT
+  manufacturer: "Walsin(\u534E\u65B0\u79D1)"
+  lcsc: C141872
+  description: "Capacitance: Tolerance:\xB110% Tolerance:\xB110% Voltage Rated: Temperature"
+- ref: C9
+  value: 100nF
+  footprint: '0402'
+  mpn: 0402B104K500CT
+  manufacturer: "Walsin(\u534E\u65B0\u79D1)"
+  lcsc: C152814
+  description: "Capacitance:100nF Tolerance:\xB110% Tolerance:\xB110% Voltage Rating:50V Temperature"
+  decouples: U2
+- ref: CN1
+  value: 2x10 header
+  footprint: CONN-SMD_HX-JN1.27-2X10-TP-H4.9
+  mpn: HX JN1.27-2x10 TP H4.9
+  manufacturer: "hanxia(\u97E9\u4E0B)"
+  lcsc: C42455947
+  pin_count: 20
+  nc_pins: {'5': '5', '11': '11', '17': '17', '19': '19'}
+- ref: D1
+  value: '82400152'
+  footprint: SOT-563_L1.6-W1.2-P0.50-LS1.6-BL
+  mpn: '82400152'
+  manufacturer: "TECH PUBLIC(\u53F0\u821F)"
+  lcsc: C22435121
+  description: Reverse Stand-Off Voltage (Vrwm):5V Clamping Voltage:16V Peak Pulse Current
+  pin_count: 6
+- ref: D2
+  value: LR_Y8SF-U1V2-1
+  footprint: OSRAM_LRY8SFU1V21
+  description: 'Osram Opto Micro SIDELED Series Red LED, 120 Source: Datasheet'
+  pin_count: 2
+  nc_pins: {A: '2'}
+- ref: D3
+  value: MBR0530
+  footprint: SOD-123_L2.7-W1.6-LS3.7-RD-1
+  mpn: MBR0530
+  manufacturer: "YANGJIE(\u626C\u6770)"
+  lcsc: C699108
+  description: Voltage - Forward(Vf@If):550mV@500mA Voltage - DC Reverse(Vr):30V Current
+- ref: D4
+  value: MBR0530T1G
+  footprint: SOD-123_L2.7-W1.6-LS3.7-RD-1
+  mpn: MBR0530T1G
+  manufacturer: "onsemi(\u5B89\u68EE\u7F8E)"
+  lcsc: C82046
+  description: Voltage - Forward(Vf@If):430mV@500mA Voltage - DC Reverse(Vr):30V Current
+- ref: D5
+  value: MBR0530T1G
+  footprint: SOD-123_L2.7-W1.6-LS3.7-RD-1
+  mpn: MBR0530T1G
+  manufacturer: "onsemi(\u5B89\u68EE\u7F8E)"
+  lcsc: C82046
+  description: Voltage - Forward(Vf@If):430mV@500mA Voltage - DC Reverse(Vr):30V Current
+- ref: D6
+  value: BZX585-C3V0,115
+  footprint: SOD-523_L1.2-W0.8-LS1.6-RD
+  mpn: BZX585-C3V0,115
+  manufacturer: "Nexperia(\u5B89\u4E16)"
+  lcsc: C550648
+- ref: F1
+  value: BNP05000F000
+  footprint: 0805_-_FUSE
+  description: FUSE 500mA 6V 0805
+- ref: F2
+  value: 0ZCK0075FF2E
+  footprint: 0805_-_FUSE
+  description: PTC Resettable Fuse 0.75A(hold) 1.5A(trip) 6VDC 40A 0.6W 0.2s 0.09Ohm SMD
+- ref: IC2
+  value: SY8088IAAC
+  footprint: SOT23-5_0.95_VAR_AA
+  description: "DCDC 2V5..5V5 50\xB5A 1V8..3V3"
+  pin_count: 5
+- ref: J2
+  value: FFC2B35-12-G
+  footprint: GCT_FFC2B35-12-G
+  description: 0.5mm Side entry Flat Flexible Cable Connector, 12pin, bottom contacts
+  pin_count: 12
+  nc_pins: {'7': '7'}
+- ref: J6
+  value: 1982633-1
+  footprint: TE_19826331
+  description: "Connecteurs carte \xC3 carte et mezzanine BATTERY CONN 3 POSITION"
+  pin_count: 6
+- ref: J8
+  value: U6252-35c
+  footprint: ANTENK_U6252-35C
+  description: Connecteurs USB USB C Rec 16P 3u" Mid Mnt 1.6mm O-set SMT L = 6.5mm S-Spring
+  pin_count: 16
+  nc_pins: {SBU1: A8, SBU2: B8}
+- ref: L1
+  value: 2.2uH
+  footprint: IND-SMD_L2.5-W2.0-1
+  mpn: BWVF002520122R2M00
+  manufacturer: "Chilisin(\u5947\u529B\u65B0)"
+  lcsc: C2838263
+  description: "Inductance:2.2uH Tolerance:\xB120% Tolerance:\xB120% Current Rating:1.8A Current"
+- ref: P210
+  value: Tag-Connect SWD
+  footprint: TC2030-MCP-NL
+  description: Connecteur Tag Connect - 6pts RJ45
+  mpn: TC2030-MCP-NL
+  pin_count: 6
+  nc_pins: {'5': '5'}
+- ref: Q3
+  value: RZM002P02T2L
+  footprint: SOT-723_L1.2-W0.8-P0.40-LS1.2-BR
+  mpn: RZM002P02T2L
+  manufacturer: "ROHM(\u7F57\u59C6)"
+  lcsc: C253531
+  description: Number:1 P-Channel Drain to Source Voltage:20V Current - Continuous
+  pin_count: 3
+- ref: Q4
+  value: RE1C001ZPTL
+  footprint: SC-89-3_L1.6-W0.9-P1.00-LS1.6-BR
+  mpn: RE1C001ZPTL
+  manufacturer: "ROHM(\u7F57\u59C6)"
+  lcsc: C703629
+  description: Number:1 P-Channel Drain to Source Voltage:20V Current - Continuous
+  pin_count: 3
+- ref: Q5
+  value: RE1C001UNTCL
+  footprint: SC-89-3_L1.6-W0.9-P1.00-LS1.6-BR
+  mpn: RE1C001UNTCL
+  manufacturer: "ROHM(\u7F57\u59C6)"
+  lcsc: C253519
+  description: Number:1 N-Channel Drain to Source Voltage:20V Current - Continuous
+  pin_count: 3
+- ref: Q6
+  value: RE1C001ZPTL
+  footprint: SC-89-3_L1.6-W0.9-P1.00-LS1.6-BR
+  mpn: RE1C001ZPTL
+  manufacturer: "ROHM(\u7F57\u59C6)"
+  lcsc: C703629
+  description: Number:1 P-Channel Drain to Source Voltage:20V Current - Continuous
+  pin_count: 3
+- ref: Q7
+  value: RE1C001ZPTL
+  footprint: SC-89-3_L1.6-W0.9-P1.00-LS1.6-BR
+  mpn: RE1C001ZPTL
+  manufacturer: "ROHM(\u7F57\u59C6)"
+  lcsc: C703629
+  description: Number:1 P-Channel Drain to Source Voltage:20V Current - Continuous
+  pin_count: 3
+  nc_pins: {D: '3'}
+- ref: Q8
+  value: BSS123-TP
+  footprint: SOT-23-3_L2.9-W1.3-P0.95-LS2.4-BR
+  mpn: BSS123-TP
+  manufacturer: "MCC(\u7F8E\u5FAE\u79D1)"
+  lcsc: C6521970
+  description: Number:1 N-Channel Drain to Source Voltage:100V Current - Continuous
+- ref: Q9
+  value: RE1C001UNTCL
+  footprint: SC-89-3_L1.6-W0.9-P1.00-LS1.6-BR
+  mpn: RE1C001UNTCL
+  manufacturer: "ROHM(\u7F57\u59C6)"
+  lcsc: C253519
+  description: Number:1 N-Channel Drain to Source Voltage:20V Current - Continuous
+- ref: R1
+  value: ERTJ0EP473GM
+  footprint: '0402'
+  mpn: ERTJ0EP473GM
+  manufacturer: "PANASONIC(\u677E\u4E0B)"
+  lcsc: C336818
+  description: "Resistance @ 25\xB0C: B Constant (25\xB0C/50\xB0C): Resistance Tolerance: B Constant"
+- ref: R10
+  value: 100kohm
+  footprint: '0402'
+  mpn: RC0402FR-07100KL
+  manufacturer: "YAGEO(\u56FD\u5DE8)"
+  lcsc: C60491
+  description: "Type:Thick Film Resistor Resistance:100k\u03A9 Tolerance:\xB11% Tolerance:\xB11%"
+  pulldown: PWR_KILL
+- ref: R100
+  value: 220kohm
+  footprint: '0402'
+  mpn: RC0402FR-07220KL
+  manufacturer: "YAGEO(\u56FD\u5DE8)"
+  lcsc: C138030
+  description: "Type:Thick Film Resistor Resistance:220k\u03A9 Tolerance:\xB11% Tolerance:\xB11%"
+  pulldown: R8.1
+- ref: R11
+  value: 10kohm
+  footprint: '0402'
+  mpn: RC0402FR-0710KL
+  manufacturer: "YAGEO(\u56FD\u5DE8)"
+  lcsc: C60490
+  description: "Type:Thick Film Resistor Resistance:10k\u03A9 Tolerance:\xB11% Tolerance:\xB11%"
+- ref: R12
+  value: RC0402FR-0710RL
+  footprint: 0402_-_RESISTOR
+  description: RES 10R 63mW 1% 0402
+- ref: R13
+  value: 205kohm
+  footprint: '0402'
+  mpn: RC0402FR-07205KL
+  manufacturer: "YAGEO(\u56FD\u5DE8)"
+  lcsc: C477669
+  description: "Type:Thick Film Resistors Resistance: Tolerance:\xB11% Tolerance:\xB11% Power(Watts)"
+- ref: R14
+  value: 100kohm
+  footprint: '0402'
+  mpn: RC0402FR-07100KL
+  manufacturer: "YAGEO(\u56FD\u5DE8)"
+  lcsc: C60491
+  description: "Type:Thick Film Resistor Resistance:100k\u03A9 Tolerance:\xB11% Tolerance:\xB11%"
+  pulldown: SCR_BL_PWM
+- ref: R15
+  value: 49.9kohm
+  footprint: '0402'
+  mpn: RC0402FR-0749K9L
+  manufacturer: "YAGEO(\u56FD\u5DE8)"
+  lcsc: C137969
+  description: "Type:Thick Film Resistor Resistance:49.9k\u03A9 Tolerance:\xB11% Tolerance:\xB11%"
+  pulldown: IC2.FB
+- ref: R16
+  value: 100kohm
+  footprint: '0402'
+  mpn: RC0402FR-07100KL
+  manufacturer: "YAGEO(\u56FD\u5DE8)"
+  lcsc: C60491
+  description: "Type:Thick Film Resistor Resistance:100k\u03A9 Tolerance:\xB11% Tolerance:\xB11%"
+- ref: R17
+  value: 10kohm
+  footprint: '0402'
+  mpn: RC0402FR-0710KL
+  manufacturer: "YAGEO(\u56FD\u5DE8)"
+  lcsc: C60490
+  description: "Type:Thick Film Resistor Resistance:10k\u03A9 Tolerance:\xB11% Tolerance:\xB11%"
+  pulldown: /02MCU/VBAT
+- ref: R18
+  value: 10kohm
+  footprint: '0402'
+  mpn: RC0402FR-0710KL
+  manufacturer: "YAGEO(\u56FD\u5DE8)"
+  lcsc: C60490
+  description: "Type:Thick Film Resistor Resistance:10k\u03A9 Tolerance:\xB11% Tolerance:\xB11%"
+  pulldown: /02MCU/MCU_BOOT0
+- ref: R19
+  value: 10kohm
+  footprint: '0402'
+  mpn: RC0402FR-0710KL
+  manufacturer: "YAGEO(\u56FD\u5DE8)"
+  lcsc: C60490
+  description: "Type:Thick Film Resistor Resistance:10k\u03A9 Tolerance:\xB11% Tolerance:\xB11%"
+- ref: R2
+  value: 5.1kohm
+  footprint: '0402'
+  mpn: RC0402FR-075K1L
+  manufacturer: "YAGEO(\u56FD\u5DE8)"
+  lcsc: C105872
+  description: "Type:Thick Film Resistor Resistance:5.1k\u03A9 Tolerance:\xB11% Tolerance:\xB11%"
+  pulldown: /01POWER/CC1
+- ref: R20
+  value: 10kohm
+  footprint: '0402'
+  mpn: RC0402FR-0710KL
+  manufacturer: "YAGEO(\u56FD\u5DE8)"
+  lcsc: C60490
+  description: "Type:Thick Film Resistor Resistance:10k\u03A9 Tolerance:\xB11% Tolerance:\xB11%"
+- ref: R21
+  value: 220kohm
+  footprint: '0402'
+  mpn: RC0402FR-07220KL
+  manufacturer: "YAGEO(\u56FD\u5DE8)"
+  lcsc: C138030
+  description: "Type:Thick Film Resistor Resistance:220k\u03A9 Tolerance:\xB11% Tolerance:\xB11%"
+- ref: R22
+  value: 220kohm
+  footprint: '0402'
+  mpn: RC0402FR-07220KL
+  manufacturer: "YAGEO(\u56FD\u5DE8)"
+  lcsc: C138030
+  description: "Type:Thick Film Resistor Resistance:220k\u03A9 Tolerance:\xB11% Tolerance:\xB11%"
+- ref: R23
+  value: 75kohm
+  footprint: '0402'
+  mpn: RC0402FR-0775KL
+  manufacturer: "YAGEO(\u56FD\u5DE8)"
+  lcsc: C137935
+  description: "Type:Thick Film Resistor Resistance:75k\u03A9 Tolerance:\xB11% Tolerance:\xB11%"
+  pullup: U5.REF
+- ref: R24
+  value: 10kohm
+  footprint: '0402'
+  mpn: RC0402FR-0710KL
+  manufacturer: "YAGEO(\u56FD\u5DE8)"
+  lcsc: C60490
+  description: "Type:Thick Film Resistor Resistance:10k\u03A9 Tolerance:\xB11% Tolerance:\xB11%"
+- ref: R25
+  value: 220kohm
+  footprint: '0402'
+  mpn: RC0402FR-07220KL
+  manufacturer: "YAGEO(\u56FD\u5DE8)"
+  lcsc: C138030
+  description: "Type:Thick Film Resistor Resistance:220k\u03A9 Tolerance:\xB11% Tolerance:\xB11%"
+  pulldown: Q6.G
+- ref: R26
+  value: 750kohm
+  footprint: '0402'
+  mpn: RC0402FR-07750KL
+  manufacturer: "YAGEO(\u56FD\u5DE8)"
+  lcsc: C137937
+  description: "Type:Thick Film Resistor Resistance:750k\u03A9 Tolerance:\xB11% Tolerance:\xB11%"
+  pullup: U2.SW
+- ref: R27
+  value: 1Mohm
+  footprint: '0201'
+  mpn: RC0201FR-071ML
+  manufacturer: "YAGEO(\u56FD\u5DE8)"
+  lcsc: C295786
+  description: "Type:Thick Film Resistor Resistance:1M\u03A9 Tolerance:\xB11% Tolerance:\xB11%"
+- ref: R28
+  value: 100kohm
+  footprint: '0402'
+  mpn: RC0402FR-07100KL
+  manufacturer: "YAGEO(\u56FD\u5DE8)"
+  lcsc: C60491
+  description: "Type:Thick Film Resistor Resistance:100k\u03A9 Tolerance:\xB11% Tolerance:\xB11%"
+  pulldown: PWR_CAM_EN
+- ref: R3
+  value: 5.1kohm
+  footprint: '0402'
+  mpn: RC0402FR-075K1L
+  manufacturer: "YAGEO(\u56FD\u5DE8)"
+  lcsc: C105872
+  description: "Type:Thick Film Resistor Resistance:5.1k\u03A9 Tolerance:\xB11% Tolerance:\xB11%"
+- ref: R32
+  value: 220kohm
+  footprint: '0402'
+  mpn: RC0402FR-07220KL
+  manufacturer: "YAGEO(\u56FD\u5DE8)"
+  lcsc: C138030
+  description: "Type:Thick Film Resistor Resistance:220k\u03A9 Tolerance:\xB11% Tolerance:\xB11%"
+- ref: R33
+  value: 11.5kohm
+  footprint: '0402'
+  mpn: RC0402FR-0711K5L
+  manufacturer: "YAGEO(\u56FD\u5DE8)"
+  lcsc: C295874
+  description: "Type:Thick Film Resistors Resistance: Tolerance:\xB11% Tolerance:\xB11% Power(Watts)"
+- ref: R4
+  value: 5.1kohm
+  footprint: '0402'
+  mpn: RC0402FR-075K1L
+  manufacturer: "YAGEO(\u56FD\u5DE8)"
+  lcsc: C105872
+  description: "Type:Thick Film Resistor Resistance:5.1k\u03A9 Tolerance:\xB11% Tolerance:\xB11%"
+  pulldown: U1.ICHSET
+- ref: R5
+  value: 200ohm
+  footprint: '0402'
+  mpn: RC0402FR-07200RL
+  manufacturer: "YAGEO(\u56FD\u5DE8)"
+  lcsc: C114764
+  description: "Type:Thick Film Resistor Resistance:200\u03A9 Tolerance:\xB11% Tolerance:\xB11%"
+- ref: R6
+  value: 40.2kohm
+  footprint: '0402'
+  mpn: RC0402FR-0740K2L
+  manufacturer: "YAGEO(\u56FD\u5DE8)"
+  lcsc: C137983
+  description: "Type:Thick Film Resistor Resistance:40.2k\u03A9 Tolerance:\xB11% Tolerance:\xB11%"
+  pullup: U1.NTC
+- ref: R7
+  value: 118kohm
+  footprint: '0402'
+  mpn: RC0402FR-07118KL
+  manufacturer: "YAGEO(\u56FD\u5DE8)"
+  lcsc: C295873
+  description: "Type:Thick Film Resistor Resistance:118k\u03A9 Tolerance:\xB11% Tolerance:\xB11%"
+  pulldown: U1.NTC
+- ref: R8
+  value: 10kohm
+  footprint: '0402'
+  mpn: RC0402FR-0710KL
+  manufacturer: "YAGEO(\u56FD\u5DE8)"
+  lcsc: C60490
+  description: "Type:Thick Film Resistor Resistance:10k\u03A9 Tolerance:\xB11% Tolerance:\xB11%"
+  pullup: R100.2
+- ref: R9
+  value: 100kohm
+  footprint: '0402'
+  mpn: RC0402FR-07100KL
+  manufacturer: "YAGEO(\u56FD\u5DE8)"
+  lcsc: C60491
+  description: "Type:Thick Film Resistor Resistance:100k\u03A9 Tolerance:\xB11% Tolerance:\xB11%"
+  pullup: SYS_PG
+- ref: RST1
+  value: TS-1071AS-A1B3-D4
+  footprint: SW-SMD_L4.0-W3.0-LS4.8
+  mpn: TS-1071AS-A1B3-D4
+  manufacturer: "Yuandi(\u5143\u8FEA)"
+  lcsc: C492861
+  description: Circuit:SPST Actuator Style:Round Button Operating Force:250gf Mounting
+- ref: SW1
+  value: TS-1095PS-A1B2-C3D2
+  footprint: KEY-SMD_4P-L6.0-W6.0-P3.90-LS9.0
+  mpn: TS-1095PS-A1B2-C3D2
+  manufacturer: "Yuandi(\u5143\u8FEA)"
+  lcsc: C2834918
+  description: Circuit:SPST Actuator Style:Round Button Operating Force:1.8N Mounting
+- ref: SW10
+  value: TS-1095PS-A1B2-C3D2
+  footprint: KEY-SMD_4P-L6.0-W6.0-P3.90-LS9.0
+  mpn: TS-1095PS-A1B2-C3D2
+  manufacturer: "Yuandi(\u5143\u8FEA)"
+  lcsc: C2834918
+  description: Circuit:SPST Actuator Style:Round Button Operating Force:1.8N Mounting
+- ref: SW11
+  value: TS-1095PS-A1B2-C3D2
+  footprint: KEY-SMD_4P-L6.0-W6.0-P3.90-LS9.0
+  mpn: TS-1095PS-A1B2-C3D2
+  manufacturer: "Yuandi(\u5143\u8FEA)"
+  lcsc: C2834918
+  description: Circuit:SPST Actuator Style:Round Button Operating Force:1.8N Mounting
+- ref: SW12
+  value: TS-1095PS-A1B2-C3D2
+  footprint: KEY-SMD_4P-L6.0-W6.0-P3.90-LS9.0
+  mpn: TS-1095PS-A1B2-C3D2
+  manufacturer: "Yuandi(\u5143\u8FEA)"
+  lcsc: C2834918
+  description: Circuit:SPST Actuator Style:Round Button Operating Force:1.8N Mounting
+- ref: SW13
+  value: TS-1095PS-A1B2-C3D2
+  footprint: KEY-SMD_4P-L6.0-W6.0-P3.90-LS9.0
+  mpn: TS-1095PS-A1B2-C3D2
+  manufacturer: "Yuandi(\u5143\u8FEA)"
+  lcsc: C2834918
+  description: Circuit:SPST Actuator Style:Round Button Operating Force:1.8N Mounting
+- ref: SW2
+  value: TS-1095PS-A1B2-C3D2
+  footprint: KEY-SMD_4P-L6.0-W6.0-P3.90-LS9.0
+  mpn: TS-1095PS-A1B2-C3D2
+  manufacturer: "Yuandi(\u5143\u8FEA)"
+  lcsc: C2834918
+  description: Circuit:SPST Actuator Style:Round Button Operating Force:1.8N Mounting
+- ref: SW3
+  value: TS-1095PS-A1B2-C3D2
+  footprint: KEY-SMD_4P-L6.0-W6.0-P3.90-LS9.0
+  mpn: TS-1095PS-A1B2-C3D2
+  manufacturer: "Yuandi(\u5143\u8FEA)"
+  lcsc: C2834918
+  description: Circuit:SPST Actuator Style:Round Button Operating Force:1.8N Mounting
+- ref: SW4
+  value: TS-1095PS-A1B2-C3D2
+  footprint: KEY-SMD_4P-L6.0-W6.0-P3.90-LS9.0
+  mpn: TS-1095PS-A1B2-C3D2
+  manufacturer: "Yuandi(\u5143\u8FEA)"
+  lcsc: C2834918
+  description: Circuit:SPST Actuator Style:Round Button Operating Force:1.8N Mounting
+- ref: SW5
+  value: TS-1095PS-A1B2-C3D2
+  footprint: KEY-SMD_4P-L6.0-W6.0-P3.90-LS9.0
+  mpn: TS-1095PS-A1B2-C3D2
+  manufacturer: "Yuandi(\u5143\u8FEA)"
+  lcsc: C2834918
+  description: Circuit:SPST Actuator Style:Round Button Operating Force:1.8N Mounting
+- ref: SW6
+  value: TS-1095PS-A1B2-C3D2
+  footprint: KEY-SMD_4P-L6.0-W6.0-P3.90-LS9.0
+  mpn: TS-1095PS-A1B2-C3D2
+  manufacturer: "Yuandi(\u5143\u8FEA)"
+  lcsc: C2834918
+  description: Circuit:SPST Actuator Style:Round Button Operating Force:1.8N Mounting
+- ref: SW7
+  value: TS-1095PS-A1B2-C3D2
+  footprint: KEY-SMD_4P-L6.0-W6.0-P3.90-LS9.0
+  mpn: TS-1095PS-A1B2-C3D2
+  manufacturer: "Yuandi(\u5143\u8FEA)"
+  lcsc: C2834918
+  description: Circuit:SPST Actuator Style:Round Button Operating Force:1.8N Mounting
+- ref: SW8
+  value: TS-1095PS-A1B2-C3D2
+  footprint: KEY-SMD_4P-L6.0-W6.0-P3.90-LS9.0
+  mpn: TS-1095PS-A1B2-C3D2
+  manufacturer: "Yuandi(\u5143\u8FEA)"
+  lcsc: C2834918
+  description: Circuit:SPST Actuator Style:Round Button Operating Force:1.8N Mounting
+- ref: SW9
+  value: TS-1095PS-A1B2-C3D2
+  footprint: KEY-SMD_4P-L6.0-W6.0-P3.90-LS9.0
+  mpn: TS-1095PS-A1B2-C3D2
+  manufacturer: "Yuandi(\u5143\u8FEA)"
+  lcsc: C2834918
+  description: Circuit:SPST Actuator Style:Round Button Operating Force:1.8N Mounting
+- ref: T1
+  value: NTR3C21NZT1G
+  footprint: SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR
+  mpn: NTR3C21NZT1G
+  manufacturer: "TECH PUBLIC(\u53F0\u821F)"
+  lcsc: C5123937
+  description: Drain to Source Voltage:20V Current - Continuous Drain(Id):6.5A
+  pin_count: 3
+- ref: U1
+  value: MP2607DL-LF-P
+  footprint: QFN14-0.5-3S4
+  description: Li + LINEAR Charger WithSystem Power Path Management
+  pin_count: 15
+  nc_pins: {~CEB~: '6', ~STAT1~: '10'}
+- ref: U10
+  value: 5145300-3
+  footprint: SD-SMD_5145300-3
+  mpn: 5145300-3
+  manufacturer: "TE Connectivity(\u6CF0\u79D1\u7535\u5B50)"
+  lcsc: C5261038
+  description: Card Connection Mode:- Card Type:Smart Card Connector Type:Connector and
+  pin_count: 10
+  nc_pins: {C1: C1, C2: C2, C3: C3, C4: C4, C6: C6, C7: C7, C8: C8}
+- ref: U12
+  value: STM32H573VIT6
+  footprint: LQFP-100_L14.0-W14.0-P0.50-LS16.0-BL
+  mpn: STM32H573VIT6
+  manufacturer: "ST(\u610F\u6CD5\u534A\u5BFC\u4F53)"
+  lcsc: C7545121
+  pin_count: 100
+  nc_pins: {PE2: '1', PE3: '2', PE4: '3', PE5: '4', PE6: '5', PC13: '7', PH0-OSC_IN: '12', PH1-OSC_OUT: '13', PC3: '18', PC4: '33',
+    PE7: '38', PE8: '39', PE9: '40', PE10: '41', PE11: '42', PE12: '43', PE13: '44', PE14: '45', PE15: '46', PB13: '52', PD8: '55',
+    PD9: '56', PD10: '57', PD11: '58', PD12: '59', PD13: '60', PD14: '61', PD15: '62', PD0: '81', PD1: '82', PD3: '84', PD4: '85',
+    PD5: '86', PD6: '87', PD7: '88', PB5: '91', PB9: '96', PE0: '97'}
+- ref: U2
+  value: XC6194AA05ER-G
+  footprint: TOREX_USP-8B06
+  description: Power saving Push Button Load switch
+  pin_count: 9
+  nc_pins: {NC: '2'}
+- ref: U3
+  value: NCP115AMX150TCG
+  footprint: ON_SEMI_NCV8160AMX330TBG
+  description: LDO Regulator - High PSRR - 300mA - Input Voltage 1.7V/5.5V - Ouput Voltage 1.5V
+  pin_count: 5
+  nc_pins: {EN: '3'}
+- ref: U5
+  value: TLVH431AQDBZRG4
+  footprint: SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR
+  mpn: TLVH431AQDBZRG4
+  manufacturer: "TI(\u5FB7\u5DDE\u4EEA\u5668)"
+  lcsc: C2157199
+  description: Output Type:Adjustable Input Voltage:- Input Voltage:- Output Voltage:1.24V~18V
+  pin_count: 3
+- ref: U7
+  value: ESDS312DBVR
+  footprint: SOT-23-5_L2.9-W1.6-P0.95-LS2.8-TL
+  mpn: ESDS312DBVR
+  manufacturer: "TI(\u5FB7\u5DDE\u4EEA\u5668)"
+  lcsc: C1976412
+  description: Reverse Stand-Off Voltage (Vrwm):3.6V Maximum Clamping Voltage:6.5V Peak Pulse
+  pin_count: 5
+- ref: U8
+  value: NCP115AMX180TCG
+  footprint: ON_SEMI_NCV8160AMX330TBG
+  description: LDO Regulator - High PSRR - 300mA - Input Voltage 1.7V/5.5V - Ouput Voltage 1.8V
+  pin_count: 5
+- ref: U9
+  value: NCP115AMX280TCG
+  footprint: ON_SEMI_NCV8160AMX330TBG
+  description: LDO Regulator - High PSRR - 300mA - Input Voltage 1.7V/5.5V - Ouput Voltage 2.8V
+  pin_count: 5
+- ref: X1
+  value: HC-FPC-05-09-24RLTAG
+  footprint: HCTL_HC-FPC-05-09-24RLTAG
+  pin_count: 25
+  nc_pins: {'1': '1', '3': '3', '5': '5', '23': '23', '24': '24'}
+nets:
+- name: /01POWER/BAT
+  pins: [C4.1, F2.2, U1.BAT@1, U1.BAT@2]
+- name: /01POWER/BAT_BSI
+  pins: [J6.2, J6.5]
+- name: /01POWER/CC1
+  pins: [J8.CC1, R2.1]
+- name: /01POWER/CC2
+  pins: [J8.CC2, R3.1, R3.2]
+- name: /01POWER/USB_5V
+  pins: [F1.1, J8.VBUS@A4_B9, J8.VBUS@B4_A9]
+- name: /02MCU/MCU_BOOT0
+  pins: [R18.2, U12.BOOT0]
+- name: /02MCU/VBAT
+  pins: [C39.2, R17.2, R22.1, U12.VBAT, U5.A]
+- name: /03PERIPHERALS/BL_A
+  pins: [J2.10, R12.1]
+- name: /03PERIPHERALS/BL_K
+  pins: [J2.11, T1.D]
+- name: CAM_D0
+  pins: [U12.PA9, X1.19]
+- name: CAM_D1
+  pins: [U12.PC7, X1.21]
+- name: CAM_D2
+  pins: [U12.PB15, X1.22]
+- name: CAM_D3
+  pins: [U12.PC9, X1.20]
+- name: CAM_D4
+  pins: [U12.PC11, X1.18]
+- name: CAM_D5
+  pins: [U12.PB6, X1.16]
+- name: CAM_D6
+  pins: [U12.PB8, X1.14]
+- name: CAM_D7
+  pins: [U12.PB4, X1.12]
+- name: CAM_HS
+  pins: [U12.PA4, X1.9]
+- name: CAM_I2C_SCL
+  pins: [R11.1, U12.PB10]
+- name: CAM_I2C_SDA
+  pins: [R24.1, U12.PB12]
+- name: CAM_PCLK
+  pins: [U12.PA6, X1.17]
+- name: CAM_PD
+  pins: [U12.PA3, X1.8]
+- name: CAM_RST
+  pins: [U12.PA2, X1.6]
+- name: CAM_VS
+  pins: [U12.PB7, X1.7]
+- name: CAM_XCLK
+  pins: [U12.PA8, X1.13]
+- name: GND
+  pins:
+  - C1.2
+  - C10.1
+  - C11.1
+  - C12.1
+  - C13.1
+  - C14.1
+  - C15.1
+  - C16.1
+  - C17.1
+  - C19.2
+  - C2.2
+  - C21.1
+  - C23.1
+  - C24.2
+  - C25.1
+  - C26.2
+  - C27.2
+  - C29.1
+  - C3.2
+  - C30.1
+  - C300.1
+  - C31.1
+  - C32.1
+  - C33.1
+  - C34.1
+  - C35.1
+  - C36.1
+  - C37.1
+  - C38.1
+  - C39.1
+  - C4.2
+  - C40.2
+  - C41.1
+  - C42.1
+  - C44.1
+  - C45.1
+  - C46.1
+  - C47.1
+  - C48.1
+  - C5.2
+  - C52.1
+  - C53.1
+  - C54.1
+  - C6.2
+  - C7.1
+  - C9.2
+  - CN1.10
+  - CN1.12
+  - CN1.14
+  - CN1.16
+  - CN1.18
+  - CN1.20
+  - CN1.4
+  - CN1.6
+  - CN1.8
+  - D1.GND
+  - IC2.GND
+  - J2.1
+  - J2.12
+  - J2.5
+  - J6.1
+  - J6.4
+  - J8.GND@A1_B12
+  - J8.GND@B1_A12
+  - J8.SHELL@S1
+  - J8.SHELL@S2
+  - J8.SHELL@S3
+  - J8.SHELL@S4
+  - P210.6
+  - Q5.S
+  - Q6.S
+  - Q7.S
+  - R1.1
+  - R10.1
+  - R100.1
+  - R14.1
+  - R15.1
+  - R17.1
+  - R18.1
+  - R2.2
+  - R25.1
+  - R28.1
+  - R4.1
+  - R7.1
+  - T1.S
+  - U1.GND@7
+  - U1.GND@TH_PAD
+  - U1.MODE
+  - U10.C10
+  - U10.C5
+  - U12.VREF-
+  - U12.VSS@10
+  - U12.VSS@27
+  - U12.VSS@49
+  - U12.VSS@74
+  - U12.VSS@99
+  - U12.VSSA
+  - U2.GND
+  - U2.TEST
+  - U2.TH_PAD
+  - U3.EP
+  - U3.GND
+  - U7.GND
+  - U8.EP
+  - U8.GND
+  - U9.EP
+  - U9.GND
+  - X1.0@0
+  - X1.15
+  - X1.2
+- name: JTCK_SWCLK
+  pins: [CN1.9, P210.4, U12.PA14]
+- name: JTDO_SWO
+  pins: [CN1.13, U12.PB3]
+- name: JTMS_SWDIO
+  pins: [CN1.7, P210.2, U12.PA13]
+- name: MCU_RST
+  pins: [CN1.15, CN1.3, P210.3]
+- name: MCU_SC_PRES
+  pins: [C54.2, Q3.D, R33.2, U12.PC10, U7.I/O2]
+- name: MCU_USB2_N
+  pins: [D1.I/O1@1, D1.I/O1@6, J8.DN1, J8.DN2, U12.PA11]
+- name: MCU_USB2_P
+  pins: [D1.I/O2@3, D1.I/O2@4, J8.DP1, J8.DP2, U12.PA12]
+- name: Net-(B1-PT)
+  pins: [F2.1, J6.3, J6.6]
+- name: Net-(D2-C)
+  pins: [D2.C, U1.~STAT2~]
+- name: Net-(D4-A)
+  pins: [Q3.G, R32.1]
+- name: Net-(D5-C)
+  pins: [Q6.D, R26.1, U2.SW]
+- name: Net-(D6-C)
+  pins: [C8.2, R20.2]
+- name: Net-(IC2-FB)
+  pins: [C28.1, IC2.FB, R13.1, R15.2]
+- name: Net-(IC2-L)
+  pins: [IC2.L, L1.1]
+- name: Net-(Q4-S)
+  pins: [Q4.S, Q7.G, R20.1]
+- name: Net-(Q5-D)
+  pins: [C8.1, Q5.D, R21.1]
+- name: Net-(Q6-G)
+  pins: [Q6.G, R21.2, R25.2]
+- name: Net-(Q8-G)
+  pins: [R100.2, R8.1]
+- name: Net-(U1-ICHSET)
+  pins: [R4.2, U1.ICHSET]
+- name: Net-(U1-NTC)
+  pins: [R1.2, R6.1, R7.2, U1.NTC]
+- name: Net-(U1-TMR)
+  pins: [C3.1, U1.TMR]
+- name: Net-(U12-NRST)
+  pins: [C40.1, R19.2, U12.NRST]
+- name: Net-(U5-REF)
+  pins: [R22.2, R23.1, U5.REF]
+- name: Net-(U8-EN)
+  pins: [R16.1, U8.EN]
+- name: PWR_CAM_EN
+  pins: [R28.2, U12.PD2, U9.EN]
+- name: PWR_KILL
+  pins: [R10.2, U12.PB14, U2.SHDN]
+- name: SCR_BL_PWM
+  pins: [R14.2, T1.G, U12.PA5]
+- name: SCR_D/C
+  pins: [J2.6, U12.PA0]
+- name: SCR_RST
+  pins: [J2.2, U12.PA1]
+- name: SCR_SPI_MOSI
+  pins: [J2.3, U12.PA7]
+- name: SCR_SPI_SCK
+  pins: [J2.4, U12.PC12]
+- name: SC_PRES_SW
+  pins: [Q4.G, Q5.G, R27.1, U10.C9]
+- name: SC_RST
+  pins: [U12.PA10, U7.NC@3]
+- name: SC_USART_CLK
+  pins: [U12.PC8, U7.NC@1]
+- name: SC_USART_TX
+  pins: [R33.1, U12.PC6, U7.I/O1]
+- name: SYS_PG
+  pins: [IC2.EN, R9.1, U2.PG]
+- name: V1P5
+  pins: [C10.2, U3.OUT, X1.10]
+- name: V1P8
+  pins:
+  - C12.2
+  - C14.2
+  - C15.2
+  - C16.2
+  - C17.2
+  - C31.2
+  - C32.2
+  - C33.2
+  - C34.2
+  - C35.2
+  - C36.2
+  - C37.2
+  - C38.2
+  - C44.2
+  - C45.2
+  - C52.2
+  - C53.2
+  - J2.8
+  - P210.1
+  - Q3.S
+  - R11.2
+  - R19.1
+  - R24.2
+  - R32.2
+  - U12.VDD@100
+  - U12.VDD@11
+  - U12.VDD@28
+  - U12.VDD@50
+  - U12.VDD@75
+  - U8.OUT
+  - X1.11
+- name: V2P8
+  pins: [C300.2, U9.OUT, X1.4]
+- name: V3P0
+  pins:
+  - C11.2
+  - C23.2
+  - C24.1
+  - C25.2
+  - C28.2
+  - C41.2
+  - C42.2
+  - C46.2
+  - C47.2
+  - C48.2
+  - C7.2
+  - CN1.1
+  - CN1.2
+  - J2.9
+  - L1.2
+  - R12.2
+  - R13.2
+  - R16.2
+  - U12.VDDA
+  - U12.VDDUSB
+  - U12.VREF+
+  - U3.IN
+  - U8.IN
+  - U9.IN
+- name: VCAP
+  pins: [C29.2, U12.VCAP@98]
+- name: VCAP_2
+  pins: [C30.2, U12.VCAP@48]
+- name: VSYS
+  pins:
+  - C5.1
+  - C6.1
+  - C9.1
+  - Q4.D
+  - R26.2
+  - R27.2
+  - R5.1
+  - R5.2
+  - U1.SYS@13
+  - U1.SYS@14
+  - U2.VIN
+- name: VSYS_SWITCHED
+  pins:
+  - C13.2
+  - C19.1
+  - C21.2
+  - IC2.VIN
+  - R23.2
+  - R9.2
+  - U2.VOUT
+  - U5.C
+- name: VUSB
+  pins:
+  - C1.1
+  - C2.1
+  - C26.1
+  - C27.1
+  - D1.VBUS
+  - F1.2
+  - R6.2
+  - R8.2
+  - U1.IN@11
+  - U1.IN@12
+positions:
+- ref: C1
+  x: 115.89
+  y: 126.69
+- ref: C10
+  x: 187.12
+  y: 86.76
+- ref: C11
+  x: 176.32
+  y: 127.6
+  rot: -90.0
+- ref: C12
+  x: 182.31
+  y: 86.77
+  rot: -90.0
+- ref: C13
+  x: 118.21
+  y: 85.3
+  rot: 90.0
+- ref: C14
+  x: 168.22
+  y: 131.5
+  rot: 180.0
+- ref: C15
+  x: 168.92
+  y: 133.5
+  rot: 180.0
+- ref: C16
+  x: 144.59
+  y: 90.46
+  rot: -90.0
+- ref: C17
+  x: 142.89
+  y: 89.16
+  rot: 90.0
+- ref: C19
+  x: 119.56
+  y: 89.47
+  rot: -90.0
+- ref: C2
+  x: 183.92
+  y: 110.58
+  rot: -90.0
+- ref: C21
+  x: 120.99
+  y: 86.78
+- ref: C23
+  x: 119.25
+  y: 97.7
+  rot: -90.0
+- ref: C24
+  x: 116.6
+  y: 93.98
+  rot: 90.0
+- ref: C25
+  x: 117.07
+  y: 97.7
+  rot: -90.0
+- ref: C26
+  x: 115.89
+  y: 124.53
+- ref: C27
+  x: 114.55
+  y: 122.47
+  rot: 90.0
+- ref: C28
+  x: 113.86
+  y: 89.77
+  rot: -90.0
+- ref: C29
+  x: 149.49
+  y: 80.06
+  rot: 90.0
+- ref: C3
+  x: 106.92
+  y: 123.21
+  rot: -90.0
+- ref: C30
+  x: 158.39
+  y: 103.16
+  rot: -90.0
+- ref: C300
+  x: 190.01
+  y: 85.46
+- ref: C31
+  x: 148.19
+  y: 102.16
+  rot: 180.0
+- ref: C32
+  x: 160.49
+  y: 103.16
+  rot: -90.0
+- ref: C33
+  x: 163.19
+  y: 80.86
+  rot: 90.0
+- ref: C34
+  x: 145.19
+  y: 81.06
+  rot: 90.0
+- ref: C35
+  x: 149.09
+  y: 100.66
+  rot: 180.0
+- ref: C36
+  x: 161.19
+  y: 100.46
+- ref: C37
+  x: 164.53
+  y: 103.2
+- ref: C38
+  x: 146.79
+  y: 81.76
+  rot: 90.0
+- ref: C39
+  x: 141.69
+  y: 81.96
+  rot: 90.0
+- ref: C4
+  x: 109.52
+  y: 118.75
+  rot: 90.0
+- ref: C40
+  x: 142.39
+  y: 92.56
+  rot: -90.0
+- ref: C41
+  x: 143.69
+  y: 96.06
+  rot: -90.0
+- ref: C42
+  x: 144.89
+  y: 94.46
+  rot: 90.0
+- ref: C44
+  x: 184.23
+  y: 86.75
+  rot: -90.0
+- ref: C45
+  x: 173.32
+  y: 127.0
+  rot: -90.0
+- ref: C46
+  x: 172.92
+  y: 130.4
+  rot: 90.0
+- ref: C47
+  x: 171.62
+  y: 133.5
+- ref: C48
+  x: 178.12
+  y: 118.2
+  rot: -90.0
+- ref: C5
+  x: 113.94
+  y: 120.3
+- ref: C52
+  x: 181.51
+  y: 101.41
+- ref: C53
+  x: 181.01
+  y: 103.01
+- ref: C54
+  x: 173.92
+  y: 100.4
+- ref: C6
+  x: 113.94
+  y: 118.3
+- ref: C7
+  x: 178.12
+  y: 121.8
+  rot: -90.0
+- ref: C8
+  x: 111.05
+  y: 72.0
+  rot: -90.0
+- ref: C9
+  x: 105.34
+  y: 72.72
+  rot: 90.0
+- ref: CN1
+  x: 115.25
+  y: 143.33
+  rot: -90.0
+- ref: D1
+  x: 187.52
+  y: 109.88
+  rot: 90.0
+- ref: D2
+  x: 112.71
+  y: 115.01
+  rot: -90.0
+- ref: D3
+  x: 104.96
+  y: 121.61
+  rot: -90.0
+- ref: D4
+  x: 175.96
+  y: 102.44
+  rot: 90.0
+- ref: D5
+  x: 184.47
+  y: 119.07
+- ref: D6
+  x: 111.05
+  y: 68.6
+  rot: -90.0
+- ref: F1
+  x: 181.32
+  y: 109.88
+- ref: F2
+  x: 113.3
+  y: 105.5
+- ref: IC2
+  x: 117.36
+  y: 90.17
+- ref: J2
+  x: 130.36
+  y: 89.48
+  rot: 180.0
+- ref: J6
+  x: 109.15
+  y: 98.5
+  rot: 180.0
+- ref: J8
+  x: 190.94
+  y: 97.48
+  rot: -90.0
+- ref: L1
+  x: 118.84
+  y: 94.06
+  rot: -90.0
+- ref: P210
+  x: 105.78
+  y: 141.09
+  rot: -90.0
+- ref: Q3
+  x: 178.31
+  y: 101.01
+- ref: Q4
+  x: 106.94
+  y: 70.4
+  rot: -90.0
+- ref: Q5
+  x: 110.37
+  y: 76.5
+  rot: -90.0
+- ref: Q6
+  x: 110.42
+  y: 78.81
+  rot: 180.0
+- ref: Q7
+  x: 106.94
+  y: 68.4
+  rot: -90.0
+- ref: R1
+  x: 108.01
+  y: 126.95
+- ref: R10
+  x: 164.45
+  y: 96.46
+  rot: 90.0
+- ref: R100
+  x: 101.41
+  y: 126.44
+  rot: -90.0
+- ref: R11
+  x: 156.59
+  y: 100.36
+  rot: 180.0
+- ref: R12
+  x: 174.05
+  y: 134.06
+- ref: R13
+  x: 115.16
+  y: 89.77
+  rot: 90.0
+- ref: R14
+  x: 177.42
+  y: 129.5
+- ref: R15
+  x: 115.16
+  y: 87.87
+  rot: -90.0
+- ref: R16
+  x: 178.52
+  y: 126.4
+  rot: -90.0
+- ref: R17
+  x: 144.59
+  y: 84.66
+  rot: 180.0
+- ref: R18
+  x: 151.59
+  y: 80.46
+  rot: -90.0
+- ref: R19
+  x: 141.39
+  y: 90.86
+  rot: 90.0
+- ref: R2
+  x: 182.92
+  y: 112.88
+  rot: 90.0
+- ref: R20
+  x: 109.34
+  y: 70.4
+- ref: R21
+  x: 112.19
+  y: 76.78
+  rot: 90.0
+- ref: R22
+  x: 139.89
+  y: 82.66
+  rot: 180.0
+- ref: R23
+  x: 139.09
+  y: 83.96
+- ref: R24
+  x: 164.49
+  y: 100.56
+  rot: -90.0
+- ref: R25
+  x: 113.34
+  y: 76.78
+  rot: -90.0
+- ref: R26
+  x: 112.2
+  y: 78.94
+  rot: 90.0
+- ref: R27
+  x: 106.93
+  y: 73.05
+  rot: 180.0
+- ref: R28
+  x: 157.09
+  y: 79.66
+  rot: -90.0
+- ref: R3
+  x: 110.84
+  y: 127.8
+  rot: -90.0
+- ref: R32
+  x: 178.51
+  y: 102.61
+  rot: 180.0
+- ref: R33
+  x: 131.88
+  y: 100.99
+  rot: 90.0
+- ref: R4
+  x: 107.89
+  y: 123.21
+  rot: 90.0
+- ref: R5
+  x: 113.01
+  y: 116.68
+  rot: 180.0
+- ref: R6
+  x: 111.94
+  y: 126.6
+  rot: -90.0
+- ref: R7
+  x: 108.05
+  y: 126.0
+- ref: R8
+  x: 104.84
+  y: 128.67
+- ref: R9
+  x: 116.43
+  y: 85.81
+  rot: 90.0
+- ref: T1
+  x: 177.42
+  y: 132.4
+  rot: 180.0
+- ref: U1
+  x: 111.14
+  y: 123.5
+  rot: -90.0
+- ref: U10
+  x: 145.73
+  y: 64.97
+  side: back
+- ref: U12
+  x: 154.62
+  y: 90.88
+  rot: -90.0
+- ref: U2
+  x: 114.49
+  y: 79.7
+  rot: -90.0
+- ref: U3
+  x: 176.32
+  y: 121.1
+- ref: U5
+  x: 141.69
+  y: 85.36
+- ref: U7
+  x: 131.68
+  y: 104.09
+  rot: 90.0
+- ref: U8
+  x: 174.72
+  y: 126.8
+- ref: U9
+  x: 176.42
+  y: 117.4
+- ref: X1
+  x: 184.24
+  y: 76.16
+  rot: 180.0
+copper_pours:
+- net: /01POWER/BAT
+  layers: [F.Cu]
+- net: /01POWER/USB_5V
+  layers: [F.Cu]
+- net: GND
+  layers: [B.Cu, F.Cu, In1.Cu]
+- net: V1P8
+  layers: [F.Cu, In2.Cu]
+- net: V3P0
+  layers: [F.Cu]
+- net: VSYS
+  layers: [F.Cu]
+- net: VSYS_SWITCHED
+  layers: [F.Cu]
+- net: VUSB
+  layers: [F.Cu]
+- net: ''
+  layers: [B.Cu, F.Cu, In2.Cu]
+  keepout: true

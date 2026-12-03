@@ -1,9 +1,9 @@
 name: Glasgow Interface Explorer
 slug: glasgow-interface-explorer
 source: GlasgowEmbedded/glasgow
-format: kicad8
+format: kicad7
 description: iCE40HX8K FPGA, USB 2.0 FX2LP (CY7C68013A) debug tool
-tags: [fpga, level-shifting]
+tags: [adc-dac, fpga, level-shifting, power-supply]
 key_ics: [CY7C68013A, ICE40HX8K]
 outline:
   width_mm: 80.0
@@ -96,6 +96,12 @@ components:
   manufacturer: Taiyo Yuden
   mpn: TMK105BJ104KV-F
   decouples: U30
+- ref: C22
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Taiyo Yuden
+  mpn: TMK105BJ104KV-F
+  decouples: U5
 - ref: C23
   value: 100nF
   footprint: '0402'
@@ -132,12 +138,35 @@ components:
   manufacturer: Taiyo Yuden
   mpn: LMK107BJ475KAHT
   decouples: U8
+- ref: C29
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Taiyo Yuden
+  mpn: TMK105BJ104KV-F
 - ref: C3
   value: 100nF
   footprint: '0402'
   manufacturer: Taiyo Yuden
   mpn: TMK105BJ104KV-F
   decouples: U1
+- ref: C30
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Taiyo Yuden
+  mpn: TMK105BJ104KV-F
+  decouples: U12
+- ref: C31
+  value: 4.7uF
+  footprint: '0603'
+  manufacturer: Taiyo Yuden
+  mpn: LMK107BJ475KAHT
+  decouples: U14
+- ref: C32
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Taiyo Yuden
+  mpn: TMK105BJ104KV-F
+  decouples: U13
 - ref: C33
   value: 100nF
   footprint: '0402'
@@ -205,6 +234,22 @@ components:
   manufacturer: Taiyo Yuden
   mpn: TMK105BJ104KV-F
   decouples: U16
+- ref: C44
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Taiyo Yuden
+  mpn: TMK105BJ104KV-F
+- ref: C45
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Taiyo Yuden
+  mpn: TMK105BJ104KV-F
+  decouples: U14
+- ref: C46
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Taiyo Yuden
+  mpn: TMK105BJ104KV-F
 - ref: C47
   value: 100nF
   footprint: '0402'
@@ -243,6 +288,11 @@ components:
   footprint: '0402'
   manufacturer: Taiyo Yuden
   mpn: TMK105BJ104KV-F
+- ref: C53
+  value: 4.7uF
+  footprint: '0603'
+  manufacturer: Taiyo Yuden
+  mpn: LMK107BJ475KAHT
 - ref: C54
   value: 100nF
   footprint: '0402'
@@ -282,12 +332,100 @@ components:
   manufacturer: Taiyo Yuden
   mpn: TMK105BJ104KV-F
   decouples: U1
+- ref: C60
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Taiyo Yuden
+  mpn: TMK105BJ104KV-F
+  decouples: U22
+- ref: C61
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Taiyo Yuden
+  mpn: TMK105BJ104KV-F
+  decouples: U23
+- ref: C62
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Taiyo Yuden
+  mpn: TMK105BJ104KV-F
+  decouples: U24
+- ref: C63
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Taiyo Yuden
+  mpn: TMK105BJ104KV-F
+  decouples: U25
+- ref: C64
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Taiyo Yuden
+  mpn: TMK105BJ104KV-F
+- ref: C65
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Taiyo Yuden
+  mpn: TMK105BJ104KV-F
+- ref: C66
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Taiyo Yuden
+  mpn: TMK105BJ104KV-F
+- ref: C67
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Taiyo Yuden
+  mpn: TMK105BJ104KV-F
+- ref: C68
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Taiyo Yuden
+  mpn: TMK105BJ104KV-F
+  decouples: U26
+- ref: C69
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Taiyo Yuden
+  mpn: TMK105BJ104KV-F
+  decouples: U27
 - ref: C7
   value: 100nF
   footprint: '0402'
   manufacturer: Taiyo Yuden
   mpn: TMK105BJ104KV-F
   decouples: U1
+- ref: C70
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Taiyo Yuden
+  mpn: TMK105BJ104KV-F
+  decouples: U28
+- ref: C71
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Taiyo Yuden
+  mpn: TMK105BJ104KV-F
+  decouples: U29
+- ref: C72
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Taiyo Yuden
+  mpn: TMK105BJ104KV-F
+- ref: C73
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Taiyo Yuden
+  mpn: TMK105BJ104KV-F
+- ref: C74
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Taiyo Yuden
+  mpn: TMK105BJ104KV-F
+- ref: C75
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Taiyo Yuden
+  mpn: TMK105BJ104KV-F
 - ref: C76
   value: 4.7uF
   footprint: '0603'
@@ -376,6 +514,13 @@ components:
   manufacturer: Taiyo Yuden
   mpn: TMK105BJ104KV-F
   decouples: U1
+- ref: C90
+  value: 1nF
+  footprint: '0402'
+  manufacturer: Murata
+  mpn: GCM1555C1H102JA16J
+  voltage: 50V
+  dielectric: C0G
 - ref: C91
   value: 1nF
   footprint: '0402'
@@ -403,16 +548,32 @@ components:
   footprint: SOD-523
   manufacturer: ON Semiconductor
   mpn: ESD5Z5.0T1G
+- ref: D14
+  value: green LED
+  footprint: '0603'
+  manufacturer: Foshan NationStar Optoelectronics
+  mpn: NCD0603G1
 - ref: D15
   value: green LED
   footprint: '0603'
   manufacturer: Foshan NationStar Optoelectronics
   mpn: NCD0603G1
+- ref: D16
+  value: CDSOD323-T36S
+  footprint: SOD-323
+  manufacturer: Bourns
+  mpn: CDSOD323-T36S
 - ref: D17
   value: CDSOD323-T36S
   footprint: SOD-323
   manufacturer: Bourns
   mpn: CDSOD323-T36S
+- ref: D18
+  value: BAT54CW
+  footprint: SOT-323_SC-70
+  manufacturer: Diodes Inc.
+  mpn: BAT54CW-7-F
+  pin_count: 3
 - ref: D19
   value: BAT54CW
   footprint: SOT-323_SC-70
@@ -424,6 +585,19 @@ components:
   footprint: '0603'
   manufacturer: Foshan NationStar Optoelectronics
   mpn: NCD0603W1
+- ref: D20
+  value: SP3012-06
+  footprint: UDFN-14
+  mpn: SP3012-06UTG
+  manufacturer: Littlefuse
+  pin_count: 14
+- ref: D21
+  value: SP3012-06
+  footprint: UDFN-14
+  mpn: SP3012-06UTG
+  manufacturer: Littlefuse
+  pin_count: 14
+  nc_pins: {N/C@6: '6', N/C@7: '7', Ch6: '8', Ch5: '9'}
 - ref: D22
   value: SP3012-06
   footprint: UDFN-14
@@ -492,6 +666,13 @@ components:
   pin_count: 17
   nc_pins: {SBU1: A8, SBU2: B8}
 - ref: J2
+  value: 2x10 2.54mm header
+  footprint: IDC-Header_2x10
+  manufacturer: Molex
+  mpn: 87834-2019
+  pin_count: 20
+  nc_pins: {Pin_19: '19', Pin_20: '20'}
+- ref: J3
   value: 2x10 2.54mm header
   footprint: IDC-Header_2x10
   manufacturer: Molex
@@ -591,6 +772,37 @@ components:
   footprint: '0402'
   manufacturer: Yageo
   mpn: RC0402FR-132K2L
+- ref: R24
+  value: 4.7ohm
+  footprint: '0402'
+  manufacturer: Yageo
+  mpn: RC0402FR-074R7L
+- ref: R25
+  value: 4.7ohm
+  footprint: '0402'
+  manufacturer: Yageo
+  mpn: RC0402FR-074R7L
+- ref: R26
+  value: 10kohm
+  footprint: '0402'
+  manufacturer: Yageo
+  mpn: RC0402FR-1310KL
+- ref: R27
+  value: 49.9kohm
+  footprint: '0402'
+  manufacturer: Yageo
+  mpn: RC0402FR-1349K9L
+- ref: R28
+  value: 59kohm
+  footprint: '0402'
+  manufacturer: Yageo
+  mpn: RC0402FR-1359KL
+- ref: R29
+  value: 24.3kohm
+  footprint: '0402'
+  manufacturer: Yageo
+  mpn: RC0402FR-1324K3L
+  pulldown: /IO_Banks/IO_Buffer_B/VFB
 - ref: R3
   value: 100kohm
   footprint: '0402'
@@ -628,6 +840,12 @@ components:
   manufacturer: Yageo
   mpn: RC0402FR-1324K3L
   pulldown: /IO_Banks/IO_Buffer_A/VFB
+- ref: R36
+  value: 10kohm
+  footprint: '0402'
+  manufacturer: Yageo
+  mpn: RC0402FR-1310KL
+  pullup: U5.nRESET
 - ref: R37
   value: 10kohm
   footprint: '0402'
@@ -650,6 +868,12 @@ components:
   manufacturer: Yageo
   mpn: RC0402FR-13100KL
   pullup: R5.1
+- ref: R41
+  value: 2.2kohm
+  footprint: '0402'
+  manufacturer: Yageo
+  mpn: RC0402FR-132K2L
+  pulldown: /IO_Banks/VIOB
 - ref: R42
   value: 2.2kohm
   footprint: '0402'
@@ -672,11 +896,21 @@ components:
   footprint: '0402'
   manufacturer: Yageo
   mpn: RC0402FR-1347RL
+- ref: R46
+  value: 20kohm
+  footprint: '0402'
+  manufacturer: Yageo
+  mpn: RC0402FR-1320KL
 - ref: R47
   value: 20kohm
   footprint: '0402'
   manufacturer: Yageo
   mpn: RC0402FR-1320KL
+- ref: R48
+  value: 150mohm
+  footprint: '0603'
+  manufacturer: Ohmite
+  mpn: KDV06FR150ET
 - ref: R49
   value: 150mohm
   footprint: '0603'
@@ -714,23 +948,45 @@ components:
   footprint: '0603'
   manufacturer: Ohmite
   mpn: KDV06FR330ET
+- ref: R57
+  value: 2.2kohm
+  footprint: '0402'
+  manufacturer: Yageo
+  mpn: RC0402FR-132K2L
+  pulldown: /IO_Banks/VIOB
 - ref: R58
   value: 2.2kohm
   footprint: '0402'
   manufacturer: Yageo
   mpn: RC0402FR-132K2L
   pulldown: /IO_Banks/VIOA
+- ref: R59
+  value: 470ohm
+  footprint: '0402'
+  manufacturer: Yageo
+  mpn: RC0402FR-07470RL
 - ref: R60
   value: 470ohm
   footprint: '0402'
   manufacturer: Yageo
   mpn: RC0402FR-07470RL
+- ref: R7
+  value: 330mohm
+  footprint: '0603'
+  manufacturer: Ohmite
+  mpn: KDV06FR330ET
 - ref: R9
   value: 100kohm
   footprint: '0402'
   manufacturer: Yageo
   mpn: RC0402FR-13100KL
   pulldown: /nFPGA_RESET
+- ref: RN1
+  value: 33ohm
+  footprint: R_Array_Convex_4x0402
+  mpn: YC124-JR-1333RL
+  manufacturer: Yageo
+  pin_count: 8
 - ref: RN10
   value: 33ohm
   footprint: R_Array_Convex_4x0402
@@ -744,6 +1000,36 @@ components:
   manufacturer: Yageo
   pin_count: 8
 - ref: RN12
+  value: 10kohm
+  footprint: R_Array_Convex_4x0402
+  mpn: YC124-JR-0710KL
+  manufacturer: Yageo
+  pin_count: 8
+- ref: RN2
+  value: 33ohm
+  footprint: R_Array_Convex_4x0402
+  mpn: YC124-JR-1333RL
+  manufacturer: Yageo
+  pin_count: 8
+- ref: RN3
+  value: 33ohm
+  footprint: R_Array_Convex_4x0402
+  mpn: YC124-JR-1333RL
+  manufacturer: Yageo
+  pin_count: 8
+- ref: RN4
+  value: 33ohm
+  footprint: R_Array_Convex_4x0402
+  mpn: YC124-JR-1333RL
+  manufacturer: Yageo
+  pin_count: 8
+- ref: RN5
+  value: 10kohm
+  footprint: R_Array_Convex_4x0402
+  mpn: YC124-JR-0710KL
+  manufacturer: Yageo
+  pin_count: 8
+- ref: RN6
   value: 10kohm
   footprint: R_Array_Convex_4x0402
   mpn: YC124-JR-0710KL
@@ -793,6 +1079,24 @@ components:
   manufacturer: Texas Instruments
   mpn: SN74LVC1T45DCKR
   pin_count: 6
+- ref: U12
+  value: INA233
+  footprint: VSSOP-10
+  manufacturer: Texas Instruments
+  mpn: INA233AIDGSR
+  pin_count: 10
+- ref: U13
+  value: DAC081C081CIMK
+  footprint: SOT-23-6
+  manufacturer: Texas Instruments
+  mpn: DAC081C081CIMK/NOPB
+  pin_count: 6
+- ref: U14
+  value: TPS73101DBV
+  footprint: SOT-23-5
+  manufacturer: Texas Instruments
+  mpn: TPS73101DBVR
+  pin_count: 5
 - ref: U15
   value: TPD3S014
   footprint: SOT-23-6
@@ -843,6 +1147,54 @@ components:
   manufacturer: Texas Instruments
   mpn: INA233AIDGSR
   pin_count: 10
+- ref: U22
+  value: SN74LVC1T45DCKR
+  footprint: SOT-363_SC-70-6
+  manufacturer: Texas Instruments
+  mpn: SN74LVC1T45DCKR
+  pin_count: 6
+- ref: U23
+  value: SN74LVC1T45DCKR
+  footprint: SOT-363_SC-70-6
+  manufacturer: Texas Instruments
+  mpn: SN74LVC1T45DCKR
+  pin_count: 6
+- ref: U24
+  value: SN74LVC1T45DCKR
+  footprint: SOT-363_SC-70-6
+  manufacturer: Texas Instruments
+  mpn: SN74LVC1T45DCKR
+  pin_count: 6
+- ref: U25
+  value: SN74LVC1T45DCKR
+  footprint: SOT-363_SC-70-6
+  manufacturer: Texas Instruments
+  mpn: SN74LVC1T45DCKR
+  pin_count: 6
+- ref: U26
+  value: SN74LVC1T45DCKR
+  footprint: SOT-363_SC-70-6
+  manufacturer: Texas Instruments
+  mpn: SN74LVC1T45DCKR
+  pin_count: 6
+- ref: U27
+  value: SN74LVC1T45DCKR
+  footprint: SOT-363_SC-70-6
+  manufacturer: Texas Instruments
+  mpn: SN74LVC1T45DCKR
+  pin_count: 6
+- ref: U28
+  value: SN74LVC1T45DCKR
+  footprint: SOT-363_SC-70-6
+  manufacturer: Texas Instruments
+  mpn: SN74LVC1T45DCKR
+  pin_count: 6
+- ref: U29
+  value: SN74LVC1T45DCKR
+  footprint: SOT-363_SC-70-6
+  manufacturer: Texas Instruments
+  mpn: SN74LVC1T45DCKR
+  pin_count: 6
 - ref: U3
   value: BL24C256A
   footprint: TSSOP-8
@@ -881,6 +1233,13 @@ components:
   manufacturer: Texas Instruments
   mpn: SN74LVC1T45DCKR
   pin_count: 6
+- ref: U5
+  value: PCA6408APW
+  footprint: TSSOP-16
+  manufacturer: NXP
+  mpn: PCA6408APW
+  pin_count: 16
+  nc_pins: {nINT: '13'}
 - ref: U6
   value: SN74LVC1T45DCKR
   footprint: SOT-363_SC-70-6
@@ -938,9 +1297,12 @@ nets:
   - C2.1
   - C20.1
   - C21.1
+  - C22.1
   - C23.1
   - C28.1
   - C3.1
+  - C30.1
+  - C32.1
   - C34.1
   - C35.1
   - C36.1
@@ -954,7 +1316,15 @@ nets:
   - C55.1
   - C56.1
   - C6.1
+  - C60.1
+  - C61.1
+  - C62.1
+  - C63.1
+  - C68.1
+  - C69.1
   - C7.1
+  - C70.1
+  - C71.1
   - C81.1
   - C84.1
   - C85.1
@@ -965,6 +1335,7 @@ nets:
   - R12.1
   - R17.2
   - R2.2
+  - R36.2
   - R37.2
   - R4.1
   - R44.2
@@ -979,6 +1350,9 @@ nets:
   - U1.WAKEUP
   - U10.VCCA
   - U11.VCCA
+  - U12.A0
+  - U12.VS
+  - U13.VA
   - U16.VCCA
   - U17.VCCA
   - U18.VCCA
@@ -988,6 +1362,14 @@ nets:
   - U20.ADR0
   - U20.VA
   - U21.VS
+  - U22.VCCA
+  - U23.VCCA
+  - U24.VCCA
+  - U25.VCCA
+  - U26.VCCA
+  - U27.VCCA
+  - U28.VCCA
+  - U29.VCCA
   - U3.A0
   - U3.VCC
   - U30.VCCIO_0
@@ -998,6 +1380,7 @@ nets:
   - U32.VCCA
   - U32.VCCB
   - U4.VCCA
+  - U5.VDD_I2C
   - U6.VCCA
   - U8.NC@2
   - U8.OUT
@@ -1006,10 +1389,13 @@ nets:
   pins:
   - C16.1
   - C26.2
+  - C31.1
+  - C45.1
   - C59.1
   - C82.1
   - C86.2
   - C87.1
+  - U14.IN
   - U15.OUT
   - U31.IN
   - U36.EN
@@ -1049,7 +1435,7 @@ nets:
 - name: /ENVA
   pins: [R18.1, R47.1, R55.2, U1.PD0/FD8]
 - name: /ENVB
-  pins: [R19.1, U1.PD6/FD14]
+  pins: [R19.1, R26.2, R46.1, U1.PD6/FD14]
 - name: /FLAGA
   pins: [U1.CTL0/FLAGA, U30.IOB_94]
 - name: /FLAGB
@@ -1080,6 +1466,22 @@ nets:
   pins: [U10.DIR, U30.IOT_174]
 - name: /IO_Banks/DA7
   pins: [U18.DIR, U30.IOT_178]
+- name: /IO_Banks/DB0
+  pins: [U22.DIR, U30.IOR_137]
+- name: /IO_Banks/DB1
+  pins: [U26.DIR, U30.IOR_129]
+- name: /IO_Banks/DB2
+  pins: [U23.DIR, U30.IOR_120]
+- name: /IO_Banks/DB3
+  pins: [U27.DIR, U30.IOR_119]
+- name: /IO_Banks/DB4
+  pins: [U24.DIR, U30.IOR_116]
+- name: /IO_Banks/DB5
+  pins: [U28.DIR, U30.IOR_114]
+- name: /IO_Banks/DB6
+  pins: [U25.DIR, U30.IOR_117]
+- name: /IO_Banks/DB7
+  pins: [U29.DIR, U30.IOR_115]
 - name: /IO_Banks/IO_Buffer_A/ISNS_H
   pins: [R30.1, R49.1, R56.2]
 - name: /IO_Banks/IO_Buffer_A/P0
@@ -1154,6 +1556,80 @@ nets:
   pins: [D23.Ch2, D23.N/C@2, J2.Pin_15, RN10.R3.2, RN12.R2.1]
 - name: /IO_Banks/IO_Buffer_A/Z7
   pins: [D23.Ch1, D23.N/C@1, J2.Pin_17, RN10.R4.2, RN12.R1.1]
+- name: /IO_Banks/IO_Buffer_B/ISNS_H
+  pins: [R24.1, R48.1, R7.2]
+- name: /IO_Banks/IO_Buffer_B/P0
+  pins: [RN5.R4.2, U5.P0]
+- name: /IO_Banks/IO_Buffer_B/P1
+  pins: [RN5.R3.2, U5.P1]
+- name: /IO_Banks/IO_Buffer_B/P2
+  pins: [RN5.R2.2, U5.P2]
+- name: /IO_Banks/IO_Buffer_B/P3
+  pins: [RN5.R1.2, U5.P3]
+- name: /IO_Banks/IO_Buffer_B/P4
+  pins: [RN6.R4.2, U5.P4]
+- name: /IO_Banks/IO_Buffer_B/P5
+  pins: [RN6.R3.2, U5.P5]
+- name: /IO_Banks/IO_Buffer_B/P6
+  pins: [RN6.R2.2, U5.P6]
+- name: /IO_Banks/IO_Buffer_B/P7
+  pins: [RN6.R1.2, U5.P7]
+- name: /IO_Banks/IO_Buffer_B/VDAC
+  pins: [R27.1, U13.VOUT]
+- name: /IO_Banks/IO_Buffer_B/VFB
+  pins: [R27.2, R28.1, R29.2, U14.FB]
+- name: /IO_Banks/IO_Buffer_B/VIO_EN
+  pins: [D18.2, R26.1, U14.EN]
+- name: /IO_Banks/IO_Buffer_B/VSENSE
+  pins: [D16.K, J3.Pin_1, R59.2]
+- name: /IO_Banks/IO_Buffer_B/X0
+  pins: [RN1.R1.2, U22.A]
+- name: /IO_Banks/IO_Buffer_B/X1
+  pins: [RN1.R2.2, U26.A]
+- name: /IO_Banks/IO_Buffer_B/X2
+  pins: [RN1.R3.2, U23.A]
+- name: /IO_Banks/IO_Buffer_B/X3
+  pins: [RN1.R4.2, U27.A]
+- name: /IO_Banks/IO_Buffer_B/X4
+  pins: [RN2.R1.2, U24.A]
+- name: /IO_Banks/IO_Buffer_B/X5
+  pins: [RN2.R2.2, U28.A]
+- name: /IO_Banks/IO_Buffer_B/X6
+  pins: [RN2.R3.2, U25.A]
+- name: /IO_Banks/IO_Buffer_B/X7
+  pins: [RN2.R4.2, U29.A]
+- name: /IO_Banks/IO_Buffer_B/Y0
+  pins: [RN3.R1.1, U22.B]
+- name: /IO_Banks/IO_Buffer_B/Y1
+  pins: [RN3.R2.1, U26.B]
+- name: /IO_Banks/IO_Buffer_B/Y2
+  pins: [RN3.R3.1, U23.B]
+- name: /IO_Banks/IO_Buffer_B/Y3
+  pins: [RN3.R4.1, U27.B]
+- name: /IO_Banks/IO_Buffer_B/Y4
+  pins: [RN4.R1.1, U24.B]
+- name: /IO_Banks/IO_Buffer_B/Y5
+  pins: [RN4.R2.1, U28.B]
+- name: /IO_Banks/IO_Buffer_B/Y6
+  pins: [RN4.R3.1, U25.B]
+- name: /IO_Banks/IO_Buffer_B/Y7
+  pins: [RN4.R4.1, U29.B]
+- name: /IO_Banks/IO_Buffer_B/Z0
+  pins: [D20.Ch4, D20.N/C@4, J3.Pin_3, RN3.R1.2, RN5.R4.1]
+- name: /IO_Banks/IO_Buffer_B/Z1
+  pins: [D20.Ch3, D20.N/C@3, J3.Pin_5, RN3.R2.2, RN5.R3.1]
+- name: /IO_Banks/IO_Buffer_B/Z2
+  pins: [D20.Ch2, D20.N/C@2, J3.Pin_7, RN3.R3.2, RN5.R2.1]
+- name: /IO_Banks/IO_Buffer_B/Z3
+  pins: [D20.Ch1, D20.N/C@1, J3.Pin_9, RN3.R4.2, RN5.R1.1]
+- name: /IO_Banks/IO_Buffer_B/Z4
+  pins: [D21.Ch4, D21.N/C@4, J3.Pin_11, RN4.R1.2, RN6.R4.1]
+- name: /IO_Banks/IO_Buffer_B/Z5
+  pins: [D21.Ch3, D21.N/C@3, J3.Pin_13, RN4.R2.2, RN6.R3.1]
+- name: /IO_Banks/IO_Buffer_B/Z6
+  pins: [D21.Ch2, D21.N/C@2, J3.Pin_15, RN4.R3.2, RN6.R2.1]
+- name: /IO_Banks/IO_Buffer_B/Z7
+  pins: [D21.Ch1, D21.N/C@1, J3.Pin_17, RN4.R4.2, RN6.R1.1]
 - name: /IO_Banks/QA0
   pins: [RN7.R1.1, U30.IOT_225]
 - name: /IO_Banks/QA1
@@ -1170,6 +1646,22 @@ nets:
   pins: [RN8.R3.1, U30.IOT_197_GBIN1, U30.IOT_206]
 - name: /IO_Banks/QA7
   pins: [RN8.R4.1, U30.IOT_207]
+- name: /IO_Banks/QB0
+  pins: [RN1.R1.1, U30.IOR_161]
+- name: /IO_Banks/QB1
+  pins: [RN1.R2.1, U30.IOR_160]
+- name: /IO_Banks/QB2
+  pins: [RN1.R3.1, U30.IOR_154]
+- name: /IO_Banks/QB3
+  pins: [RN1.R4.1, U30.IOR_152]
+- name: /IO_Banks/QB4
+  pins: [RN2.R1.1, U30.IOR_141_GBIN2]
+- name: /IO_Banks/QB5
+  pins: [RN2.R2.1, U30.IOR_148]
+- name: /IO_Banks/QB6
+  pins: [RN2.R3.1, U30.IOR_140_GBIN3]
+- name: /IO_Banks/QB7
+  pins: [RN2.R4.1, U30.IOR_136]
 - name: /IO_Banks/U1
   pins: [R11.1, U30.IOR_128]
 - name: /IO_Banks/U2
@@ -1212,6 +1704,39 @@ nets:
   - U4.VCCB
   - U6.VCCB
   - U9.VCCB
+- name: /IO_Banks/VIOB
+  pins:
+  - C29.1
+  - C46.1
+  - C53.1
+  - C64.1
+  - C65.1
+  - C66.1
+  - C67.1
+  - C72.1
+  - C73.1
+  - C74.1
+  - C75.1
+  - D20.Ch5
+  - D20.Ch6
+  - D20.N/C@6
+  - D20.N/C@7
+  - J3.Pin_2
+  - R25.1
+  - R28.2
+  - R41.2
+  - R48.2
+  - R57.2
+  - U22.VCCB
+  - U23.VCCB
+  - U24.VCCB
+  - U25.VCCB
+  - U26.VCCB
+  - U27.VCCB
+  - U28.VCCB
+  - U29.VCCB
+  - U5.ADDR
+  - U5.VDD_P
 - name: /IO_Banks/VIO_AUX
   pins: [C33.1, C92.1, J5.Pin_44, U30.VCCIO_3@E4, U30.VCCIO_3@G4]
 - name: /IO_Banks/Z0_N
@@ -1286,22 +1811,28 @@ nets:
   pins:
   - R2.1
   - U1.SCL
+  - U12.SCL
+  - U13.SCL
   - U19.SCL
   - U2.SCL
   - U20.SCL
   - U21.SCL
   - U3.SCL
   - U30.IOB_104_CBSEL1
+  - U5.SCL
 - name: /SDA
   pins:
   - R1.1
   - U1.SDA
+  - U12.SDA
+  - U13.SDA
   - U19.SDA
   - U2.SDA
   - U20.SDA
   - U21.SDA
   - U3.SDA
   - U30.IOB_91
+  - U5.SDA
 - name: /SHLD
   pins: [C13.1, J1.SHIELD@S1, R3.1]
 - name: /USB_N
@@ -1321,7 +1852,7 @@ nets:
 - name: /XTALOUT
   pins: [C11.1, U1.XTALOUT, Y1.3]
 - name: /nALERT
-  pins: [D19.1, R17.1, U1.PA0/nINT0, U30.IOB_73]
+  pins: [D18.1, D19.1, R17.1, U1.PA0/nINT0, U30.IOB_73]
 - name: /nCY_RESET
   pins: [C88.1, D24.3, R5.2, U1.nRESET]
 - name: /nFPGA_RESET
@@ -1330,6 +1861,12 @@ nets:
   pins: [C89.1, SW1.2, U7.nMR]
 - name: /xVBUS
   pins: [FB1.1, J1.VBUS@A4, J1.VBUS@A9, J1.VBUS@B4, J1.VBUS@B9]
+- name: A
+  pins: [R45.1, U32.A]
+- name: DIR
+  pins: [R10.1, U30.IOT_219, U32.DIR]
+- name: EN
+  pins: [D24.2, U7.nRESET, U8.EN]
 - name: GND
   pins:
   - C1.2
@@ -1346,13 +1883,18 @@ nets:
   - C2.2
   - C20.2
   - C21.2
+  - C22.2
   - C23.2
   - C24.2
   - C25.2
   - C26.1
   - C27.2
   - C28.2
+  - C29.2
   - C3.2
+  - C30.2
+  - C31.2
+  - C32.2
   - C33.2
   - C34.2
   - C35.2
@@ -1365,6 +1907,8 @@ nets:
   - C41.2
   - C42.2
   - C43.2
+  - C45.2
+  - C46.2
   - C47.2
   - C48.2
   - C49.2
@@ -1372,13 +1916,30 @@ nets:
   - C50.2
   - C51.2
   - C52.2
+  - C53.2
   - C54.2
   - C55.2
   - C56.2
   - C57.2
   - C59.2
   - C6.2
+  - C60.2
+  - C61.2
+  - C62.2
+  - C63.2
+  - C64.2
+  - C65.2
+  - C66.2
+  - C67.2
+  - C68.2
+  - C69.2
   - C7.2
+  - C70.2
+  - C71.2
+  - C72.2
+  - C73.2
+  - C74.2
+  - C75.2
   - C77.2
   - C8.2
   - C81.2
@@ -1391,14 +1952,21 @@ nets:
   - C88.2
   - C89.2
   - C9.2
+  - C90.1
   - C91.1
   - C92.2
   - D1.K
   - D10.K
   - D11.A
+  - D14.K
   - D15.K
+  - D16.A
   - D17.A
   - D2.K
+  - D20.GND
+  - D20.N/C@5
+  - D21.GND
+  - D21.N/C@5
   - D22.GND
   - D22.N/C@5
   - D23.GND
@@ -1422,6 +1990,14 @@ nets:
   - J2.Pin_4
   - J2.Pin_6
   - J2.Pin_8
+  - J3.Pin_10
+  - J3.Pin_12
+  - J3.Pin_14
+  - J3.Pin_16
+  - J3.Pin_18
+  - J3.Pin_4
+  - J3.Pin_6
+  - J3.Pin_8
   - J4.Pin_1
   - J5.Pin_1
   - J5.Pin_12
@@ -1442,11 +2018,14 @@ nets:
   - R10.2
   - R18.2
   - R19.2
+  - R29.1
   - R3.2
   - R35.1
+  - R41.1
   - R42.1
   - R52.1
   - R53.1
+  - R57.1
   - R58.1
   - R9.1
   - SW1.1
@@ -1462,6 +2041,11 @@ nets:
   - U1.RESERVED
   - U10.GND
   - U11.GND
+  - U12.A1
+  - U12.GND
+  - U13.ADR0
+  - U13.GND
+  - U14.GND
   - U15.GND
   - U16.GND
   - U17.GND
@@ -1473,6 +2057,14 @@ nets:
   - U21.A0
   - U21.A1
   - U21.GND
+  - U22.GND
+  - U23.GND
+  - U24.GND
+  - U25.GND
+  - U26.GND
+  - U27.GND
+  - U28.GND
+  - U29.GND
   - U3.GND
   - U30.GND@E5
   - U30.GND@E6
@@ -1489,6 +2081,7 @@ nets:
   - U36.GND@3
   - U36.GND@7
   - U4.GND
+  - U5.GND
   - U6.GND
   - U7.GND
   - U8.GND@3
@@ -1496,56 +2089,64 @@ nets:
   - U9.GND
   - Y1.2
   - Y1.4
-- name: Net-(D1-A)
+- name: IOT_168
+  pins: [R45.2, U30.IOT_168]
+- name: IOT_170
+  pins: [R39.2, U30.IOT_170]
+- name: IOT_172
+  pins: [R43.2, U30.IOT_172]
+- name: Net-(D1-Pad2)
   pins: [D1.A, R12.2]
-- name: Net-(D10-A)
+- name: Net-(D10-Pad2)
   pins: [D10.A, R23.2]
-- name: Net-(D15-A)
+- name: Net-(D14-Pad2)
+  pins: [D14.A, R46.2]
+- name: Net-(D15-Pad2)
   pins: [D15.A, R47.2]
-- name: Net-(D2-A)
+- name: Net-(D2-Pad2)
   pins: [D2.A, R13.2]
-- name: Net-(D3-A)
+- name: Net-(D3-Pad2)
   pins: [D3.A, R14.2]
-- name: Net-(D4-A)
+- name: Net-(D4-Pad2)
   pins: [D4.A, R15.2]
-- name: Net-(D5-A)
+- name: Net-(D5-Pad2)
   pins: [D5.A, R16.2]
-- name: Net-(D6-A)
+- name: Net-(D6-Pad2)
   pins: [D6.A, R11.2]
-- name: Net-(D7-A)
+- name: Net-(D7-Pad2)
   pins: [D7.A, R20.2]
-- name: Net-(D8-A)
+- name: Net-(D8-Pad2)
   pins: [D8.A, R21.2]
-- name: Net-(D9-A)
+- name: Net-(D9-Pad2)
   pins: [D9.A, R22.2]
+- name: Net-(R38-Pad2)
+  pins: [R38.2, U32.B]
 - name: Net-(R4-Pad2)
   pins: [R4.2, R5.1]
-- name: Net-(U19-nRESET)
-  pins: [R37.1, U19.nRESET]
-- name: Net-(U21-Vbus)
-  pins: [C91.2, R60.1, U21.Vbus]
-- name: Net-(U21-Vin+)
-  pins: [C58.2, R30.2, U21.Vin+]
-- name: Net-(U21-Vin-)
-  pins: [C58.1, R54.2, U21.Vin-]
-- name: Net-(U21-nAlert)
-  pins: [D19.3, U21.nAlert]
-- name: Net-(U30A-IOT_168)
-  pins: [R45.2, U30.IOT_168]
-- name: Net-(U30A-IOT_170)
-  pins: [R39.2, U30.IOT_170]
-- name: Net-(U30A-IOT_172)
-  pins: [R43.2, U30.IOT_172]
-- name: Net-(U30A-IOT_219)
-  pins: [R10.1, U30.IOT_219, U32.DIR]
-- name: Net-(U31-OUT)
+- name: OUT
+  pins: [R7.1, U14.OUT]
+- name: OUT_2
   pins: [R56.1, U31.OUT]
-- name: Net-(U32-A)
-  pins: [R45.1, U32.A]
-- name: Net-(U32-B)
-  pins: [R38.2, U32.B]
-- name: Net-(U7-nRESET)
-  pins: [D24.2, U7.nRESET, U8.EN]
+- name: Vbus
+  pins: [C90.2, R59.1, U12.Vbus]
+- name: Vbus_2
+  pins: [C91.2, R60.1, U21.Vbus]
+- name: VinN
+  pins: [C44.1, R25.2, U12.Vin-]
+- name: VinN_2
+  pins: [C58.1, R54.2, U21.Vin-]
+- name: VinP
+  pins: [C44.2, R24.2, U12.Vin+]
+- name: VinP_2
+  pins: [C58.2, R30.2, U21.Vin+]
+- name: nAlert
+  pins: [D18.3, U12.nAlert]
+- name: nAlert_2
+  pins: [D19.3, U21.nAlert]
+- name: nRESET
+  pins: [R37.1, U19.nRESET]
+- name: nRESET_2
+  pins: [R36.1, U5.nRESET]
 positions:
 - ref: C1
   x: 65.4
@@ -1606,6 +2207,9 @@ positions:
   y: 94.8
   rot: 90.0
   side: back
+- ref: C22
+  x: 117.52
+  y: 101.6
 - ref: C23
   x: 83.7
   y: 96.7
@@ -1632,11 +2236,27 @@ positions:
   x: 68.5
   y: 115.4
   rot: 90.0
+- ref: C29
+  x: 107.9
+  y: 101.4
+  rot: 180.0
 - ref: C3
   x: 65.9
   y: 95.75
   rot: -90.0
   side: back
+- ref: C30
+  x: 127.0
+  y: 107.6
+  rot: 90.0
+- ref: C31
+  x: 119.7
+  y: 100.7
+  rot: -90.0
+- ref: C32
+  x: 125.7
+  y: 96.89
+  rot: 90.0
 - ref: C33
   x: 83.7
   y: 94.3
@@ -1697,6 +2317,18 @@ positions:
   y: 88.15
   rot: -90.0
   side: back
+- ref: C44
+  x: 123.3
+  y: 107.8
+  rot: 180.0
+  side: back
+- ref: C45
+  x: 120.9
+  y: 100.7
+  rot: -90.0
+- ref: C46
+  x: 126.2
+  y: 103.6
 - ref: C47
   x: 99.15
   y: 90.95
@@ -1732,6 +2364,10 @@ positions:
   y: 93.75
   rot: -90.0
   side: back
+- ref: C53
+  x: 123.3
+  y: 103.7
+  rot: 180.0
 - ref: C54
   x: 117.5
   y: 89.6
@@ -1760,9 +2396,89 @@ positions:
   y: 99.45
   rot: 180.0
   side: back
+- ref: C60
+  x: 95.15
+  y: 96.5
+  rot: -90.0
+  side: back
+- ref: C61
+  x: 95.15
+  y: 99.35
+  rot: -90.0
+  side: back
+- ref: C62
+  x: 95.15
+  y: 102.15
+  rot: -90.0
+  side: back
+- ref: C63
+  x: 95.15
+  y: 104.95
+  rot: -90.0
+  side: back
+- ref: C64
+  x: 97.05
+  y: 96.5
+  rot: -90.0
+  side: back
+- ref: C65
+  x: 97.05
+  y: 99.35
+  rot: -90.0
+  side: back
+- ref: C66
+  x: 97.05
+  y: 102.15
+  rot: -90.0
+  side: back
+- ref: C67
+  x: 97.05
+  y: 104.95
+  rot: -90.0
+  side: back
+- ref: C68
+  x: 99.15
+  y: 96.55
+  rot: -90.0
+  side: back
+- ref: C69
+  x: 99.15
+  y: 99.35
+  rot: -90.0
+  side: back
 - ref: C7
   x: 67.3
   y: 91.55
+  side: back
+- ref: C70
+  x: 99.15
+  y: 102.15
+  rot: -90.0
+  side: back
+- ref: C71
+  x: 99.15
+  y: 104.95
+  rot: -90.0
+  side: back
+- ref: C72
+  x: 101.05
+  y: 96.55
+  rot: -90.0
+  side: back
+- ref: C73
+  x: 101.05
+  y: 99.35
+  rot: -90.0
+  side: back
+- ref: C74
+  x: 101.05
+  y: 102.15
+  rot: -90.0
+  side: back
+- ref: C75
+  x: 101.05
+  y: 104.95
+  rot: -90.0
   side: back
 - ref: C76
   x: 78.6
@@ -1834,6 +2550,10 @@ positions:
   y: 93.77
   rot: -90.0
   side: back
+- ref: C90
+  x: 127.0
+  y: 105.7
+  rot: -90.0
 - ref: C91
   x: 119.6
   y: 85.3
@@ -1851,19 +2571,39 @@ positions:
   x: 86.4
   y: 110.1
   rot: -90.0
+- ref: D14
+  x: 122.6
+  y: 110.5
+  rot: 180.0
 - ref: D15
   x: 122.6
   y: 80.5
   rot: 180.0
+- ref: D16
+  x: 116.35
+  y: 106.0
+  rot: 180.0
 - ref: D17
   x: 95.65
   y: 82.7
+- ref: D18
+  x: 120.1
+  y: 103.3
+  rot: 180.0
 - ref: D19
   x: 126.5
   y: 87.7
 - ref: D2
   x: 57.0
   y: 83.0
+- ref: D20
+  x: 104.95
+  y: 108.65
+  rot: 90.0
+- ref: D21
+  x: 100.95
+  y: 108.65
+  rot: 90.0
 - ref: D22
   x: 100.95
   y: 82.35
@@ -1908,6 +2648,10 @@ positions:
   x: 92.57
   y: 77.72
   rot: 90.0
+- ref: J3
+  x: 115.43
+  y: 113.28
+  rot: -90.0
 - ref: J4
   x: 84.1
   y: 108.4
@@ -1978,6 +2722,32 @@ positions:
   x: 59.0
   y: 110.0
   rot: -90.0
+- ref: R24
+  x: 122.8
+  y: 105.9
+  rot: -90.0
+  side: back
+- ref: R25
+  x: 123.8
+  y: 105.9
+  rot: -90.0
+  side: back
+- ref: R26
+  x: 126.7
+  y: 100.3
+  rot: -90.0
+- ref: R27
+  x: 125.7
+  y: 100.3
+  rot: -90.0
+- ref: R28
+  x: 125.7
+  y: 102.2
+  rot: -90.0
+- ref: R29
+  x: 126.7
+  y: 102.2
+  rot: 90.0
 - ref: R3
   x: 59.05
   y: 99.15
@@ -2009,6 +2779,9 @@ positions:
   x: 119.9
   y: 88.8
   rot: -90.0
+- ref: R36
+  x: 117.5
+  y: 100.4
 - ref: R37
   x: 108.35
   y: 92.25
@@ -2025,6 +2798,9 @@ positions:
   x: 62.8
   y: 117.48
   rot: 90.0
+- ref: R41
+  x: 107.9
+  y: 100.5
 - ref: R42
   x: 117.5
   y: 90.5
@@ -2041,10 +2817,19 @@ positions:
   x: 88.55
   y: 101.5
   rot: 180.0
+- ref: R46
+  x: 122.6
+  y: 109.2
+  rot: 180.0
 - ref: R47
   x: 122.6
   y: 81.8
   rot: 180.0
+- ref: R48
+  x: 124.05
+  y: 103.4
+  rot: -90.0
+  side: back
 - ref: R49
   x: 122.55
   y: 87.6
@@ -2076,19 +2861,36 @@ positions:
   y: 90.4
   rot: 90.0
   side: back
+- ref: R57
+  x: 106.5
+  y: 100.95
+  rot: -90.0
 - ref: R58
   x: 118.0
   y: 88.2
   rot: 90.0
+- ref: R59
+  x: 127.0
+  y: 105.9
+  rot: 90.0
+  side: back
 - ref: R60
   x: 120.8
   y: 85.1
+  rot: -90.0
+  side: back
+- ref: R7
+  x: 124.05
+  y: 100.6
   rot: -90.0
   side: back
 - ref: R9
   x: 75.55
   y: 100.5
   rot: 45.0
+- ref: RN1
+  x: 90.8
+  y: 102.9
 - ref: RN10
   x: 105.7
   y: 86.0
@@ -2101,6 +2903,25 @@ positions:
   x: 113.4
   y: 85.0
   rot: -90.0
+- ref: RN2
+  x: 90.8
+  y: 105.4
+- ref: RN3
+  x: 105.7
+  y: 105.0
+  rot: -90.0
+- ref: RN4
+  x: 103.2
+  y: 105.0
+  rot: -90.0
+- ref: RN5
+  x: 113.4
+  y: 106.0
+  rot: 90.0
+- ref: RN6
+  x: 110.9
+  y: 106.0
+  rot: 90.0
 - ref: RN7
   x: 90.8
   y: 90.3
@@ -2124,6 +2945,16 @@ positions:
 - ref: U11
   x: 100.1
   y: 85.7
+- ref: U12
+  x: 123.3
+  y: 106.6
+- ref: U13
+  x: 123.3
+  y: 97.4
+  rot: 180.0
+- ref: U14
+  x: 123.3
+  y: 101.2
 - ref: U15
   x: 61.9
   y: 97.3
@@ -2150,6 +2981,30 @@ positions:
   x: 123.3
   y: 84.4
   rot: 180.0
+- ref: U22
+  x: 96.1
+  y: 96.9
+- ref: U23
+  x: 96.1
+  y: 99.7
+- ref: U24
+  x: 96.1
+  y: 102.5
+- ref: U25
+  x: 96.1
+  y: 105.3
+- ref: U26
+  x: 100.1
+  y: 96.9
+- ref: U27
+  x: 100.1
+  y: 99.7
+- ref: U28
+  x: 100.1
+  y: 102.5
+- ref: U29
+  x: 100.1
+  y: 105.3
 - ref: U3
   x: 72.9
   y: 110.9
@@ -2172,6 +3027,10 @@ positions:
 - ref: U4
   x: 96.1
   y: 85.7
+- ref: U5
+  x: 112.7
+  y: 98.8
+  rot: 180.0
 - ref: U6
   x: 96.1
   y: 88.5

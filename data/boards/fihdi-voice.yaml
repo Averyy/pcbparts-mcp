@@ -16,16 +16,16 @@ design_rules:
   min_via: 0.5mm
 components:
 - ref: C1
-  value: C
+  value: capacitor
   footprint: Axial
 - ref: C2
-  value: C
+  value: capacitor
   footprint: Axial
 - ref: C3
-  value: C
+  value: capacitor
   footprint: Axial
 - ref: C4
-  value: C
+  value: capacitor
   footprint: Axial
 - ref: C5
   value: 5nF
@@ -34,22 +34,22 @@ components:
   value: 5nF
   footprint: Axial
 - ref: D1
-  value: D
+  value: diode
   footprint: DO-15_P5.08mm_Vertical_AnodeUp
 - ref: D2
-  value: D
+  value: diode
   footprint: DO-15_P5.08mm_Vertical_AnodeUp
 - ref: D3
-  value: D
+  value: diode
   footprint: DO-15_P5.08mm_Vertical_AnodeUp
 - ref: D4
-  value: D
+  value: diode
   footprint: DO-15_P5.08mm_Vertical_AnodeUp
 - ref: D5
-  value: D
+  value: diode
   footprint: A-405_P7.62mm_Horizontal
 - ref: D6
-  value: D
+  value: diode
   footprint: A-405_P7.62mm_Horizontal
 - ref: D7
   value: LED
@@ -165,25 +165,25 @@ components:
   value: 10kohm
   footprint: Axial
 - ref: R13
-  value: R
+  value: resistor
   footprint: Axial
 - ref: R14
-  value: R
+  value: resistor
   footprint: Axial
 - ref: R15
-  value: R
+  value: resistor
   footprint: Axial
 - ref: R16
-  value: R
+  value: resistor
   footprint: Axial
 - ref: R17
-  value: R
+  value: resistor
   footprint: Axial
 - ref: R18
-  value: R
+  value: resistor
   footprint: Axial
 - ref: R19
-  value: R
+  value: resistor
   footprint: Axial
 - ref: R2
   value: 100kohm
@@ -196,7 +196,7 @@ components:
   value: 2.2kohm
   footprint: Axial
 - ref: R22
-  value: R
+  value: resistor
   footprint: Axial
 - ref: R23
   value: 100kohm

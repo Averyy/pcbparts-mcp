@@ -35,6 +35,19 @@ components:
   value: 22uF
   footprint: 0805
   decouples: U2
+- ref: C12
+  value: 100nF
+  footprint: 0805
+  decouples: U3
+- ref: C13
+  value: 560uF
+  footprint: Electrolytic-10x10.5
+- ref: C14
+  value: 1nF
+  footprint: 0805
+- ref: C15
+  value: 1nF
+  footprint: 0805
 - ref: C16
   value: 1nF
   footprint: 0805
@@ -54,6 +67,13 @@ components:
 - ref: C20
   value: 22uF
   footprint: 0805
+- ref: C21
+  value: 100nF
+  footprint: 0805
+  decouples: U5
+- ref: C22
+  value: 560uF
+  footprint: Electrolytic-10x10.5
 - ref: C23
   value: 1nF
   footprint: 0805
@@ -408,9 +428,23 @@ components:
 - ref: R17
   value: 620ohm
   footprint: 0805
+- ref: R18
+  value: 47kohm
+  footprint: 0805
+- ref: R19
+  value: 12.1kohm
+  footprint: 0805
+  pulldown: /Input_1/output
 - ref: R2
   value: 24ohm
   footprint: 0805
+- ref: R20
+  value: 47kohm
+  footprint: 0805
+- ref: R21
+  value: 12.1kohm
+  footprint: 0805
+  pulldown: /Input_2/output
 - ref: R22
   value: 47kohm
   footprint: 0805
@@ -566,12 +600,22 @@ components:
   value: AZ1117-3.3
   footprint: SOT-223-3_TabPin2
   pin_count: 3
+- ref: U3
+  value: VNH7070AS
+  footprint: SOIC-16
+  pin_count: 16
+  nc_pins: {'13': '13'}
 - ref: U4
   value: ADS1115I
   footprint: MSOP-10
   mpn: ADS1115IDGS
   pin_count: 10
   nc_pins: {'2': '2'}
+- ref: U5
+  value: VNH7070AS
+  footprint: SOIC-16
+  pin_count: 16
+  nc_pins: {'13': '13'}
 - ref: U6
   value: PCA9306DCTR
   footprint: SSOP-8
@@ -594,6 +638,10 @@ components:
 nets:
 - name: +12V
   pins:
+  - C12.1
+  - C13.1
+  - C21.1
+  - C22.1
   - C32.1
   - C33.1
   - D7.1
@@ -602,6 +650,12 @@ nets:
   - K1.3
   - K2.3
   - R1.1
+  - U3.12
+  - U3.4
+  - U3.5
+  - U5.12
+  - U5.4
+  - U5.5
   - U9.12
   - U9.4
   - U9.5
@@ -694,6 +748,14 @@ nets:
   pins: [J7.4, R26.2, U4.10, U6.5]
 - name: /I2C_5_SDA
   pins: [J7.3, R27.2, U4.9, U6.6]
+- name: /Input_1/input
+  pins: [J1.2, R18.2]
+- name: /Input_1/output
+  pins: [C14.1, R18.1, R19.1, U1.4]
+- name: /Input_2/input
+  pins: [J1.4, R20.2]
+- name: /Input_2/output
+  pins: [C15.1, R20.1, R21.1, U1.5]
 - name: /Input_3/input
   pins: [J1.6, R31.2]
 - name: /Input_3/output
@@ -773,6 +835,16 @@ nets:
   pins: [IC3.11, U1.23]
 - name: /TXD03
   pins: [D10.1, J2.1, U1.25]
+- name: /motorDriverA/INA
+  pins: [R11.1, U3.3, U5.3]
+- name: /motorDriverA/InB
+  pins: [R12.1, U3.6, U5.6]
+- name: /motorDriverA/PWM
+  pins: [R13.1, U3.11, U5.11]
+- name: /motorDriverA/outA
+  pins: [J4.3, U3.15, U3.2, U5.15, U5.2]
+- name: /motorDriverA/outB
+  pins: [J4.4, U3.10, U3.7, U5.10, U5.7]
 - name: /powerSupply/V_In_12V
   pins: [F1.2, J4.2]
 - name: /sheet5C9DA53F/INA
@@ -794,12 +866,18 @@ nets:
   - C1.1
   - C10.2
   - C11.2
+  - C12.2
+  - C13.2
+  - C14.2
+  - C15.2
   - C16.2
   - C17.2
   - C18.2
   - C19.2
   - C2.2
   - C20.2
+  - C21.2
+  - C22.2
   - C23.2
   - C24.2
   - C25.2
@@ -860,6 +938,8 @@ nets:
   - PS1.3
   - PS1.7
   - R14.1
+  - R19.2
+  - R21.2
   - R32.2
   - R35.1
   - R42.1
@@ -882,8 +962,18 @@ nets:
   - U12.5
   - U12.6
   - U2.1
+  - U3.1
+  - U3.14
+  - U3.16
+  - U3.8
+  - U3.9
   - U4.1
   - U4.3
+  - U5.1
+  - U5.14
+  - U5.16
+  - U5.8
+  - U5.9
   - U6.1
   - U7.3
   - U8.2
@@ -1026,6 +1116,21 @@ positions:
   x: 81.98
   y: 73.93
   rot: 90.0
+- ref: C12
+  x: 33.66
+  y: 55.83
+  rot: 90.0
+- ref: C13
+  x: 44.07
+  y: 59.18
+  rot: 270.0
+- ref: C14
+  x: 141.53
+  y: 74.26
+- ref: C15
+  x: 137.48
+  y: 74.3
+  rot: 180.0
 - ref: C16
   x: 149.35
   y: 49.86
@@ -1048,6 +1153,14 @@ positions:
 - ref: C20
   x: 134.94
   y: 51.61
+  rot: 90.0
+- ref: C21
+  x: 33.91
+  y: 73.28
+  rot: 90.0
+- ref: C22
+  x: 44.07
+  y: 73.15
   rot: 90.0
 - ref: C23
   x: 133.75
@@ -1343,10 +1456,24 @@ positions:
   x: 79.24
   y: 103.01
   rot: 270.0
+- ref: R18
+  x: 141.54
+  y: 69.79
+- ref: R19
+  x: 141.53
+  y: 72.05
 - ref: R2
   x: 132.66
   y: 51.62
   rot: 90.0
+- ref: R20
+  x: 137.49
+  y: 69.79
+  rot: 180.0
+- ref: R21
+  x: 137.49
+  y: 72.07
+  rot: 180.0
 - ref: R22
   x: 151.64
   y: 49.85
@@ -1506,10 +1633,16 @@ positions:
 - ref: U2
   x: 87.66
   y: 75.6
+- ref: U3
+  x: 28.32
+  y: 56.77
 - ref: U4
   x: 132.78
   y: 59.94
   rot: 90.0
+- ref: U5
+  x: 28.45
+  y: 73.91
 - ref: U6
   x: 128.76
   y: 83.29

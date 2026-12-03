@@ -1,0 +1,689 @@
+name: ESP ATX Power Controller
+slug: esp-atx-power-controller
+source: valletw/esp-atx-power
+format: kicad9
+description: 'PC ATX power controller (ESP32-C3-WROOM-02U) inline with the case front-panel header: four photo-MOS relays
+  (G3VM-61D1) press power/reset and sense the power/HDD LEDs in isolation'
+tags: [esd-protection, power-supply, relay]
+key_ics: [ESP32-C3-WROOM-02U, G3VM-61D1, TPS2116DRL]
+outline:
+  width_mm: 76.56
+  height_mm: 25.1
+design_rules:
+  layers: 4
+  min_trace: 0.12mm
+  min_clearance: 0.12mm
+  min_drill: 0.2mm
+  min_via: 0.35mm
+components:
+- ref: C101
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Samsung Electro-Mechanics
+  lcsc: C1525
+  mpn: CL05B104KO5NNNC
+  decouples: U101
+- ref: C102
+  value: 10uF
+  footprint: '0402'
+  manufacturer: Samsung Electro-Mechanics
+  lcsc: C15525
+  mpn: CL05A106MQ5NUNC
+  decouples: U101
+- ref: C103
+  value: 100nF
+  footprint: '0603'
+  manufacturer: YAGEO
+  lcsc: C14663
+  mpn: CC0603KRX7R9BB104
+  decouples: U102
+- ref: C104
+  value: 10uF
+  footprint: EIA-3216
+  lcsc: C7171
+  mpn: TAJA106K016RNJ
+  description: Tantalum capacitor
+  decouples: U102
+- ref: C105
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Samsung Electro-Mechanics
+  lcsc: C1525
+  mpn: CL05B104KO5NNNC
+- ref: C106
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Samsung Electro-Mechanics
+  lcsc: C1525
+  mpn: CL05B104KO5NNNC
+- ref: C107
+  value: 1uF
+  footprint: '0402'
+  manufacturer: Samsung Electro-Mechanics
+  lcsc: C52923
+  mpn: CL05A105KA5NQNC
+- ref: C110
+  value: 100nF
+  footprint: '0603'
+  manufacturer: YAGEO
+  lcsc: C14663
+  mpn: CC0603KRX7R9BB104
+  decouples: U102
+- ref: C111
+  value: 10uF
+  footprint: EIA-3216
+  lcsc: C7171
+  mpn: TAJA106K016RNJ
+  description: Tantalum capacitor
+  decouples: U102
+- ref: D101
+  value: TPD1E05U06
+  footprint: Texas_DPY0002A_0.6x1
+  manufacturer: Texas Instruments
+  lcsc: C436349
+  mpn: TPD1E05U06DPYR
+- ref: D102
+  value: TPD1E05U06
+  footprint: Texas_DPY0002A_0.6x1
+  manufacturer: Texas Instruments
+  lcsc: C436349
+  mpn: TPD1E05U06DPYR
+- ref: D103
+  value: red LED
+  footprint: 0805
+  manufacturer: Foshan NationStar Optoelectronics
+  lcsc: C84256
+  mpn: NCD0805R1
+- ref: D104
+  value: green LED
+  footprint: 0805
+  manufacturer: Hubei KENTO Elec
+  lcsc: C2297
+  mpn: KT-0805G
+- ref: D105
+  value: SMF5.0A
+  footprint: SOD-123F
+  manufacturer: hongjiacheng
+  lcsc: C19077497
+  mpn: SMF5.0A
+- ref: D106
+  value: SMF5.0A
+  footprint: SOD-123F
+  manufacturer: hongjiacheng
+  lcsc: C19077497
+  mpn: SMF5.0A
+- ref: J101
+  value: SWD 10-pin
+  footprint: 2X5_P1.27mm_SMD
+  manufacturer: hanxia
+  lcsc: C41376037
+  mpn: HX PZ1.27-2x5P TP
+  description: Cortex Debug Connector, standard ARM Cortex-M SWD and JTAG interface
+  pin_count: 10
+  nc_pins: {KEY: '7'}
+- ref: J102
+  value: 2x9 2.54mm header
+  footprint: 2X9_P2.54mm_Horizontal
+  manufacturer: HCTL
+  lcsc: C2894989
+  mpn: PZ254-2-09-W-8.5
+  pin_count: 18
+- ref: J103
+  value: 1x4 1.25mm header
+  footprint: Molex_PicoBlade_53261-0471
+  manufacturer: MOLEX
+  lcsc: C240847
+  mpn: '532610471'
+  pin_count: 4
+- ref: J105
+  value: GT-USB-7010ASV
+  footprint: USB-C
+  manufacturer: G-Switch
+  lcsc: C2988369
+  mpn: GT-USB-7010ASV
+  pin_count: 17
+  nc_pins: {SBU1: A8, SBU2: B8}
+- ref: K101
+  value: G3VM-61D1
+  footprint: DIP-4
+  manufacturer: Omron Electronics
+  lcsc: C469131
+  mpn: G3VM-61D1(TR)
+  pin_count: 4
+- ref: K102
+  value: G3VM-61D1
+  footprint: DIP-4
+  manufacturer: Omron Electronics
+  lcsc: C469131
+  mpn: G3VM-61D1(TR)
+  pin_count: 4
+- ref: K103
+  value: G3VM-61D1
+  footprint: DIP-4
+  manufacturer: Omron Electronics
+  lcsc: C469131
+  mpn: G3VM-61D1(TR)
+  pin_count: 4
+- ref: K104
+  value: G3VM-61D1
+  footprint: DIP-4
+  manufacturer: Omron Electronics
+  lcsc: C469131
+  mpn: G3VM-61D1(TR)
+  pin_count: 4
+- ref: L101
+  value: Ferrite Bead
+  footprint: '0603'
+  manufacturer: Murata Electronics
+  lcsc: C14709
+  mpn: BLM18PG121SN1D
+- ref: L102
+  value: Ferrite Bead
+  footprint: '0603'
+  manufacturer: Murata Electronics
+  lcsc: C14709
+  mpn: BLM18PG121SN1D
+- ref: R101
+  value: 390ohm
+  footprint: '0603'
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  lcsc: C23151
+  mpn: 0603WAF3900T5E
+- ref: R102
+  value: 390ohm
+  footprint: '0603'
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  lcsc: C23151
+  mpn: 0603WAF3900T5E
+- ref: R103
+  value: 10kohm
+  footprint: '0402'
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  lcsc: C25744
+  mpn: 0402WGF1002TCE
+  pullup: /EN
+- ref: R104
+  value: 390ohm
+  footprint: '0603'
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  lcsc: C23151
+  mpn: 0603WAF3900T5E
+- ref: R105
+  value: 4.7kohm
+  footprint: '0402'
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  lcsc: C25900
+  mpn: 0402WGF4701TCE
+  pulldown: /PWR_LED
+- ref: R106
+  value: 390ohm
+  footprint: '0603'
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  lcsc: C23151
+  mpn: 0603WAF3900T5E
+- ref: R107
+  value: 4.7kohm
+  footprint: '0402'
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  lcsc: C25900
+  mpn: 0402WGF4701TCE
+  pulldown: /HDD_LED
+- ref: R108
+  value: 10kohm
+  footprint: '0402'
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  lcsc: C25744
+  mpn: 0402WGF1002TCE
+  pullup: U101.IO2
+- ref: R109
+  value: 10kohm
+  footprint: '0402'
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  lcsc: C25744
+  mpn: 0402WGF1002TCE
+  pullup: /STATUS
+- ref: R110
+  value: 5.1kohm
+  footprint: '0402'
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  lcsc: C25905
+  mpn: 0402WGF5101TCE
+  pulldown: /USB_IN_CC1
+- ref: R111
+  value: 5.1kohm
+  footprint: '0402'
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  lcsc: C25905
+  mpn: 0402WGF5101TCE
+  pulldown: /USB_IN_CC2
+- ref: R112
+  value: 22ohm
+  footprint: '0402'
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  lcsc: C25092
+  mpn: 0402WGF220JTCE
+- ref: R113
+  value: 22ohm
+  footprint: '0402'
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  lcsc: C25092
+  mpn: 0402WGF220JTCE
+- ref: R114
+  value: 680ohm
+  footprint: '0402'
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  lcsc: C25130
+  mpn: 0402WGF6800TCE
+- ref: R115
+  value: 680ohm
+  footprint: '0402'
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  lcsc: C25130
+  mpn: 0402WGF6800TCE
+- ref: R116
+  value: 0ohm
+  footprint: '0402'
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  lcsc: C17168
+  mpn: 0402WGF0000TCE
+- ref: R117
+  value: 10kohm
+  footprint: '0402'
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  lcsc: C25744
+  mpn: 0402WGF1002TCE
+- ref: R118
+  value: 10kohm
+  footprint: '0402'
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  lcsc: C25744
+  mpn: 0402WGF1002TCE
+  pulldown: U104.PR1
+- ref: SW101
+  value: TS-1187A-B-A-B
+  footprint: SW_Push_1P1T_XKB_TS-1187A
+  manufacturer: XKB Connectivity
+  lcsc: C318884
+  mpn: TS-1187A-B-A-B
+- ref: SW102
+  value: TS-1187A-B-A-B
+  footprint: SW_Push_1P1T_XKB_TS-1187A
+  manufacturer: XKB Connectivity
+  lcsc: C318884
+  mpn: TS-1187A-B-A-B
+- ref: U101
+  value: ESP32-C3-WROOM-02U
+  footprint: ESP32-C3-WROOM-02U
+  manufacturer: Espressif Systems
+  lcsc: C2926676
+  mpn: ESP32-C3-WROOM-02U-N4
+  description: 802.11 b/g/n Wi-Fi and Bluetooth 5 module, ESP32-C3 SoC, RISC-V microprocessor
+  pin_count: 19
+- ref: U102
+  value: AMS1117-3.3
+  footprint: SOT-223-3_TabPin2
+  manufacturer: Advanced Monolithic Systems
+  lcsc: C6186
+  mpn: AMS1117-3.3
+  description: 1A Low Dropout regulator, positive, 3.3V fixed output, SOT-223
+  pin_count: 3
+- ref: U103
+  value: USBLC6-2
+  footprint: SOT-666
+  manufacturer: STMicroeletronics
+  lcsc: C15999
+  mpn: USBLC6-2P6
+  description: Very low capacitance ESD protection diode, 2 data-line, SOT-666
+  pin_count: 6
+- ref: U104
+  value: TPS2116DRL
+  footprint: SOT-583-8
+  manufacturer: Texas Instruments
+  lcsc: C3235557
+  mpn: TPS2116DRLR
+  description: 2 Channnels Power Mux with Manual and Priority Switchover, 1.6-5.5V Input
+  pin_count: 8
+  nc_pins: {ST: '8'}
+nets:
+- name: +3V3
+  pins:
+  - C101.2
+  - C102.1
+  - C104.1
+  - C110.1
+  - D103.A
+  - J101.VTref
+  - J103.Pin_1
+  - K103.D2
+  - K104.D2
+  - R103.2
+  - R108.2
+  - R109.2
+  - U101.3V3
+  - U102.VO@2
+- name: +5V
+  pins: [C103.1, C111.1, U102.VI, U104.VOUT@2, U104.VOUT@7]
+- name: +5VA
+  pins: [D105.A1, J102.Pin_17, L102.1]
+- name: /BOOT
+  pins: [C106.1, SW102.1@1, U101.IO9]
+- name: /EN
+  pins: [C105.1, C107.1, J101.nRESET, R103.1, SW101.1@1, U101.EN]
+- name: /HDD_LED
+  pins: [K104.D1, R107.2, U101.IO10]
+- name: /HDD_LED_N
+  pins: [J102.Pin_13, J102.Pin_14, K104.K]
+- name: /HDD_LED_P
+  pins: [J102.Pin_15, J102.Pin_16, R106.2]
+- name: /PWR_LED
+  pins: [K103.D1, R105.2, U101.IO3]
+- name: /PWR_LED_N
+  pins: [J102.Pin_10, J102.Pin_9, K103.K]
+- name: /PWR_LED_P
+  pins: [J102.Pin_11, J102.Pin_12, R104.2]
+- name: /PWR_SW
+  pins: [K101.A, U101.IO0]
+- name: /PWR_SW_N
+  pins: [J102.Pin_3, J102.Pin_4, K101.D1]
+- name: /PWR_SW_P
+  pins: [J102.Pin_1, J102.Pin_2, K101.D2]
+- name: /RST_SW
+  pins: [K102.A, U101.IO1]
+- name: /RST_SW_N
+  pins: [J102.Pin_7, J102.Pin_8, K102.D1]
+- name: /RST_SW_P
+  pins: [J102.Pin_5, J102.Pin_6, K102.D2]
+- name: /RX
+  pins: [J103.Pin_3, U101.IO20/RXD]
+- name: /STATUS
+  pins: [D104.A, R109.1, U101.IO8]
+- name: /TCK
+  pins: [J101.SWCLK/TCK, U101.IO6]
+- name: /TDI
+  pins: [J101.NC/TDI, U101.IO5]
+- name: /TDO
+  pins: [J101.SWO/TDO, U101.IO7]
+- name: /TMS
+  pins: [J101.SWDIO/TMS, U101.IO4]
+- name: /TX
+  pins: [J103.Pin_2, U101.IO21/TXD]
+- name: /USB_DN
+  pins: [R112.1, U103.I/O1@6]
+- name: /USB_DP
+  pins: [R113.1, U103.I/O2@4]
+- name: /USB_EDN
+  pins: [R112.2, U101.IO18]
+- name: /USB_EDP
+  pins: [R113.2, U101.IO19]
+- name: /USB_IN_CC1
+  pins: [D101.A2, J105.CC1, R110.2]
+- name: /USB_IN_CC2
+  pins: [D102.A2, J105.CC2, R111.2]
+- name: /USB_IN_DN
+  pins: [J105.D-@A7, J105.D-@B7, U103.I/O1@1]
+- name: /USB_IN_DP
+  pins: [J105.D+@A6, J105.D+@B6, U103.I/O2@3]
+- name: GND
+  pins:
+  - C101.1
+  - C102.2
+  - C103.2
+  - C104.2
+  - C105.2
+  - C106.2
+  - C107.2
+  - C110.2
+  - C111.2
+  - D101.A1
+  - D102.A1
+  - D105.A2
+  - D106.A2
+  - J101.GND@3
+  - J101.GND@5
+  - J101.GNDDetect
+  - J102.Pin_18
+  - J103.Pin_4
+  - J105.GND@A1
+  - J105.GND@A12
+  - J105.GND@B1
+  - J105.GND@B12
+  - J105.SHIELD@S1
+  - R101.1
+  - R102.1
+  - R105.1
+  - R107.1
+  - R110.1
+  - R111.1
+  - R114.1
+  - R115.1
+  - R118.2
+  - SW101.2@2
+  - SW102.2@2
+  - U101.GND@19
+  - U101.GND@9
+  - U102.GND
+  - U103.GND
+  - U104.GND
+- name: Net-(D103-K)
+  pins: [D103.K, R114.2]
+- name: Net-(D104-K)
+  pins: [D104.K, R115.2]
+- name: Net-(K101-K)
+  pins: [K101.K, R101.2]
+- name: Net-(K102-K)
+  pins: [K102.K, R102.2]
+- name: Net-(K103-A)
+  pins: [K103.A, R104.1]
+- name: Net-(K104-A)
+  pins: [K104.A, R106.1]
+- name: Net-(U101-IO2)
+  pins: [R108.1, U101.IO2]
+- name: Net-(U104-MODE)
+  pins: [R116.2, U104.MODE]
+- name: Net-(U104-PR1)
+  pins: [R117.1, R118.1, U104.PR1]
+- name: Net-(U104-VIN1)
+  pins: [L101.2, R116.1, R117.2, U104.VIN1]
+- name: Net-(U104-VIN2)
+  pins: [L102.2, U104.VIN2]
+- name: VBUS
+  pins:
+  - D106.A1
+  - J105.VBUS@A4
+  - J105.VBUS@A9
+  - J105.VBUS@B4
+  - J105.VBUS@B9
+  - L101.1
+  - U103.VBUS
+positions:
+- ref: C101
+  x: 183.24
+  y: 100.52
+  rot: -90.0
+- ref: C102
+  x: 184.2
+  y: 100.52
+  rot: 90.0
+- ref: C103
+  x: 167.59
+  y: 110.85
+  rot: 180.0
+- ref: C104
+  x: 164.29
+  y: 100.17
+  rot: 180.0
+- ref: C105
+  x: 186.18
+  y: 102.53
+- ref: C106
+  x: 186.18
+  y: 116.4
+- ref: C107
+  x: 181.31
+  y: 100.52
+  rot: 90.0
+- ref: C110
+  x: 168.4
+  y: 99.93
+- ref: C111
+  x: 167.08
+  y: 112.68
+  rot: 180.0
+- ref: D101
+  x: 158.8
+  y: 106.48
+  rot: 180.0
+- ref: D102
+  x: 154.32
+  y: 107.69
+- ref: D103
+  x: 172.97
+  y: 99.54
+  rot: -90.0
+- ref: D104
+  x: 177.14
+  y: 99.52
+  rot: -90.0
+- ref: D105
+  x: 147.42
+  y: 102.62
+  rot: 90.0
+- ref: D106
+  x: 150.83
+  y: 107.14
+  rot: 180.0
+- ref: J101
+  x: 149.5
+  y: 117.64
+  rot: 90.0
+- ref: J102
+  x: 124.16
+  y: 103.76
+  rot: 90.0
+- ref: J103
+  x: 163.93
+  y: 118.67
+- ref: J105
+  x: 156.41
+  y: 101.1
+  rot: 180.0
+- ref: K101
+  x: 125.26
+  y: 113.5
+  rot: 90.0
+- ref: K102
+  x: 131.01
+  y: 113.5
+  rot: 90.0
+- ref: K103
+  x: 136.77
+  y: 113.5
+  rot: -90.0
+- ref: K104
+  x: 142.53
+  y: 113.5
+  rot: -90.0
+- ref: L101
+  x: 157.23
+  y: 110.95
+- ref: L102
+  x: 147.42
+  y: 106.58
+  rot: -90.0
+- ref: R101
+  x: 146.76
+  y: 111.87
+  rot: -90.0
+- ref: R102
+  x: 148.23
+  y: 111.87
+  rot: -90.0
+- ref: R103
+  x: 182.27
+  y: 100.52
+  rot: 90.0
+- ref: R104
+  x: 137.5
+  y: 106.51
+  rot: 180.0
+- ref: R105
+  x: 149.45
+  y: 112.42
+  rot: -90.0
+- ref: R106
+  x: 142.54
+  y: 106.51
+  rot: 180.0
+- ref: R107
+  x: 150.42
+  y: 112.42
+  rot: -90.0
+- ref: R108
+  x: 186.18
+  y: 117.39
+- ref: R109
+  x: 175.06
+  y: 100.63
+  rot: 180.0
+- ref: R110
+  x: 159.05
+  y: 107.5
+  rot: 180.0
+- ref: R111
+  x: 154.06
+  y: 108.7
+- ref: R112
+  x: 161.25
+  y: 110.29
+- ref: R113
+  x: 161.25
+  y: 109.33
+- ref: R114
+  x: 174.55
+  y: 99.16
+  rot: -90.0
+- ref: R115
+  x: 175.56
+  y: 99.16
+  rot: -90.0
+- ref: R116
+  x: 156.41
+  y: 114.35
+  rot: -90.0
+- ref: R117
+  x: 157.63
+  y: 112.22
+- ref: R118
+  x: 155.73
+  y: 112.21
+  rot: 180.0
+- ref: SW101
+  x: 188.72
+  y: 105.87
+- ref: SW102
+  x: 188.72
+  y: 113.03
+  rot: 180.0
+- ref: U101
+  x: 177.22
+  y: 111.3
+  rot: -90.0
+- ref: U102
+  x: 166.2
+  y: 105.72
+  rot: 90.0
+- ref: U103
+  x: 156.41
+  y: 108.7
+  rot: -90.0
+- ref: U104
+  x: 158.28
+  y: 114.12
+  rot: -90.0
+copper_pours:
+- net: +3V3
+  layers: [F.Cu, In2.Cu]
+- net: +5V
+  layers: [F.Cu]
+- net: GND
+  layers: [B.Cu, F.Cu, In1.Cu, In2.Cu]

@@ -1,0 +1,5725 @@
+name: Home Assistant Voice PE
+slug: home-assistant-voice-pe
+source: esphome/home-assistant-voice-pe
+format: kicad9
+description: 'Voice assistant: ESP32-S3 host (ESP32-S3R8), XMOS voice processor (XU316-1024-QF60B-C24)'
+tags: [audio, led-driver, power-supply]
+key_ics: [ESP32-S3R8, XU316-1024-QF60B-C24, TLV320AIC3204, TPA6211A1, MSM261DHP006]
+outline:
+  width_mm: 78.0
+  height_mm: 59.0
+design_rules:
+  layers: 4
+  min_trace: 0.127mm
+  min_clearance: 0.127mm
+  min_drill: 0.2mm
+  min_via: 0.4mm
+components:
+- ref: ANT2
+  value: M01-X01210U230
+  footprint: ANT2P-12x10.45x3.0MM_3
+  manufacturer: MyAntenna
+  mpn: M01-X01210U230
+  prod_id: '318010843'
+  temp_range: "-45\xB0C to 80\xB0C"
+  description: SMD Built-in Antenna;2.4GHz-5.43dBi;2P-L12*W10*H3mm
+  pin_count: 3
+  nc_pins: {2@2: '2'}
+- ref: C1
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+  decouples: U3
+- ref: C10
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+  decouples: U18
+- ref: C100
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+- ref: C104
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+  decouples: U20
+- ref: C105
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+  decouples: U1
+- ref: C106
+  value: 1uF
+  footprint: '0402'
+  manufacturer: Samsung
+  mpn: CL05A105KP5NNNC
+  prod_id: '302013249'
+  voltage: 10V
+  temp_range: "-55\xB0C to 85\xB0C"
+  description: SMD CAP Ceramic 1uF-10V-10%-X5R;0402
+  decouples: U1
+- ref: C107
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+  decouples: U15
+- ref: C108
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+- ref: C109
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+- ref: C11
+  value: 2.2uF
+  footprint: '0603'
+  manufacturer: YAGEO
+  mpn: CC0603KRX7R6BB225
+  prod_id: '302010054'
+  voltage: 10V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 2.2uF-10V-10%-X7R;0603
+  decouples: U18
+- ref: C110
+  value: 1uF
+  footprint: '0402'
+  manufacturer: Samsung
+  mpn: CL05A105KP5NNNC
+  prod_id: '302013249'
+  voltage: 10V
+  temp_range: "-55\xB0C to 85\xB0C"
+  description: SMD CAP Ceramic 1uF-10V-10%-X5R;0402
+  decouples: U18
+- ref: C112
+  value: 1uF
+  footprint: '0402'
+  manufacturer: Samsung
+  mpn: CL05A105KP5NNNC
+  prod_id: '302013249'
+  voltage: 10V
+  temp_range: "-55\xB0C to 85\xB0C"
+  description: SMD CAP Ceramic 1uF-10V-10%-X5R;0402
+- ref: C113
+  value: 12pF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402JRNPO9BN120
+  prod_id: '302010049'
+  voltage: 50V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 12pF-50V-5%-NPO;0402
+- ref: C117
+  value: 1uF
+  footprint: '0402'
+  manufacturer: Samsung
+  mpn: CL05A105KP5NNNC
+  prod_id: '302013249'
+  voltage: 10V
+  temp_range: "-55\xB0C to 85\xB0C"
+  description: SMD CAP Ceramic 1uF-10V-10%-X5R;0402
+  decouples: U8
+- ref: C118
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+- ref: C119
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+- ref: C12
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+  decouples: U18
+- ref: C123
+  value: 1uF
+  footprint: '0402'
+  manufacturer: Samsung
+  mpn: CL05A105KP5NNNC
+  prod_id: '302013249'
+  voltage: 10V
+  temp_range: "-55\xB0C to 85\xB0C"
+  description: SMD CAP Ceramic 1uF-10V-10%-X5R;0402
+- ref: C13
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+- ref: C130
+  value: 10nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R9BB103
+  prod_id: '302010006'
+  voltage: 50V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 10nF-50V-10%-X7R;0402
+- ref: C132
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+- ref: C138
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+- ref: C139
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+- ref: C14
+  value: 10uF
+  footprint: '0603'
+  manufacturer: Samsung
+  mpn: CL10A106KP8NNNC
+  prod_id: '302013252'
+  voltage: 10V
+  temp_range: "-55\xB0C to 85\xB0C"
+  description: SMD CAP Ceramic 10uF-10V-10%-X5R;0603
+- ref: C140
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+- ref: C141
+  value: 10nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R9BB103
+  prod_id: '302010006'
+  voltage: 50V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 10nF-50V-10%-X7R;0402
+- ref: C142
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+- ref: C143
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+- ref: C144
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+- ref: C146
+  value: 10nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R9BB103
+  prod_id: '302010006'
+  voltage: 50V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 10nF-50V-10%-X7R;0402
+- ref: C147
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+- ref: C148
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+- ref: C149
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+- ref: C15
+  value: 47uF
+  footprint: '1206'
+  manufacturer: Samsung
+  mpn: CL31A476MPHNNNE
+  prod_id: '302013265'
+  voltage: 10V
+  temp_range: "-55\xB0C to 85\xB0C"
+  description: SMD CAP Ceramic 47uF-10V-20%-X5R;1206
+- ref: C150
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+- ref: C151
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+- ref: C152
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+- ref: C153
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+- ref: C154
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+- ref: C155
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+- ref: C16
+  value: 47uF
+  footprint: '1206'
+  manufacturer: Samsung
+  mpn: CL31A476MPHNNNE
+  prod_id: '302013265'
+  voltage: 10V
+  temp_range: "-55\xB0C to 85\xB0C"
+  description: SMD CAP Ceramic 47uF-10V-20%-X5R;1206
+- ref: C17
+  value: 100pF
+  footprint: '0402'
+  manufacturer: Yageo
+  mpn: CC0402FRNPO9BN101
+  prod_id: '302012441'
+  voltage: 50V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100pF-50V-1%-COG/NPO;0402
+- ref: C18
+  value: 100pF
+  footprint: '0402'
+  manufacturer: Yageo
+  mpn: CC0402FRNPO9BN101
+  prod_id: '302012441'
+  voltage: 50V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100pF-50V-1%-COG/NPO;0402
+- ref: C19
+  value: 22uF
+  footprint: 0805
+  manufacturer: Samsung
+  mpn: CL21A226MAYNNNE
+  prod_id: '302013260'
+  voltage: 25V
+  temp_range: "-55\xB0C to 85\xB0C"
+  description: SMD CAP Ceramic 22uF-25V-20%-X5R;0805
+- ref: C2
+  value: 20pF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402JRNPO9BN200
+  prod_id: '302010050'
+  voltage: 50V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 20pF-50V-5%-NPO;0402
+- ref: C20
+  value: 22uF
+  footprint: 0805
+  manufacturer: Samsung
+  mpn: CL21A226MAYNNNE
+  prod_id: '302013260'
+  voltage: 25V
+  temp_range: "-55\xB0C to 85\xB0C"
+  description: SMD CAP Ceramic 22uF-25V-20%-X5R;0805
+- ref: C21
+  value: 22uF
+  footprint: 0805
+  manufacturer: Samsung
+  mpn: CL21A226MAYNNNE
+  prod_id: '302013260'
+  voltage: 25V
+  temp_range: "-55\xB0C to 85\xB0C"
+  description: SMD CAP Ceramic 22uF-25V-20%-X5R;0805
+- ref: C22
+  value: 100nF
+  footprint: '0603'
+  manufacturer: YAGEO
+  mpn: CC0603KRX7R9BB104
+  prod_id: '302010138'
+  voltage: 50V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-50V-10%-X7R;0603
+- ref: C23
+  value: 100nF
+  footprint: '0603'
+  manufacturer: YAGEO
+  mpn: CC0603KRX7R9BB104
+  prod_id: '302010138'
+  voltage: 50V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-50V-10%-X7R;0603
+- ref: C24
+  value: 47uF
+  footprint: '1206'
+  manufacturer: Samsung
+  mpn: CL31A476MPHNNNE
+  prod_id: '302013265'
+  voltage: 10V
+  temp_range: "-55\xB0C to 85\xB0C"
+  description: SMD CAP Ceramic 47uF-10V-20%-X5R;1206
+- ref: C25
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+- ref: C26
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+- ref: C27
+  value: 10nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R9BB103
+  prod_id: '302010006'
+  voltage: 50V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 10nF-50V-10%-X7R;0402
+- ref: C28
+  value: 10nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R9BB103
+  prod_id: '302010006'
+  voltage: 50V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 10nF-50V-10%-X7R;0402
+- ref: C29
+  value: 10nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R9BB103
+  prod_id: '302010006'
+  voltage: 50V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 10nF-50V-10%-X7R;0402
+- ref: C3
+  value: 20pF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402JRNPO9BN200
+  prod_id: '302010050'
+  voltage: 50V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 20pF-50V-5%-NPO;0402
+- ref: C30
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+- ref: C31
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+  decouples: U13
+- ref: C32
+  value: 10nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R9BB103
+  prod_id: '302010006'
+  voltage: 50V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 10nF-50V-10%-X7R;0402
+- ref: C33
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+- ref: C34
+  value: 22uF
+  footprint: '0603'
+  manufacturer: Samsung
+  mpn: CL10A226MQ8NRNC
+  prod_id: '302013254'
+  voltage: 6.3V
+  temp_range: "-55\xB0C to 85\xB0C"
+  description: SMD CAP Ceramic 22uF-6.3V-20%-X5R;0603
+- ref: C35
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+  decouples: U8
+- ref: C36
+  value: 10uF
+  footprint: '0603'
+  manufacturer: Samsung
+  mpn: CL10A106KP8NNNC
+  prod_id: '302013252'
+  voltage: 10V
+  temp_range: "-55\xB0C to 85\xB0C"
+  description: SMD CAP Ceramic 10uF-10V-10%-X5R;0603
+  decouples: U8
+- ref: C37
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+- ref: C38
+  value: 22uF
+  footprint: '0603'
+  manufacturer: Samsung
+  mpn: CL10A226MQ8NRNC
+  prod_id: '302013254'
+  voltage: 6.3V
+  temp_range: "-55\xB0C to 85\xB0C"
+  description: SMD CAP Ceramic 22uF-6.3V-20%-X5R;0603
+- ref: C39
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+  decouples: U8
+- ref: C4
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+- ref: C40
+  value: 10uF
+  footprint: '0603'
+  manufacturer: Samsung
+  mpn: CL10A106KP8NNNC
+  prod_id: '302013252'
+  voltage: 10V
+  temp_range: "-55\xB0C to 85\xB0C"
+  description: SMD CAP Ceramic 10uF-10V-10%-X5R;0603
+  decouples: U8
+- ref: C41
+  value: 1uF
+  footprint: '0402'
+  manufacturer: Samsung
+  mpn: CL05A105KP5NNNC
+  prod_id: '302013249'
+  voltage: 10V
+  temp_range: "-55\xB0C to 85\xB0C"
+  description: SMD CAP Ceramic 1uF-10V-10%-X5R;0402
+- ref: C42
+  value: 4.3nH
+  footprint: '0201'
+  manufacturer: Murata
+  mpn: LQP03TN4N3H02D
+  prod_id: '303010093'
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD Inductor;4.3nH-3%-350mA;0201
+- ref: C43
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+  decouples: U2
+- ref: C44
+  value: 1uF
+  footprint: '0402'
+  manufacturer: Samsung
+  mpn: CL05A105KP5NNNC
+  prod_id: '302013249'
+  voltage: 10V
+  temp_range: "-55\xB0C to 85\xB0C"
+  description: SMD CAP Ceramic 1uF-10V-10%-X5R;0402
+  decouples: U2
+- ref: C45
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+  decouples: U2
+- ref: C46
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+  decouples: U2
+- ref: C47
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+  decouples: U2
+- ref: C48
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+  decouples: U2
+- ref: C49
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+  decouples: U2
+- ref: C5
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+- ref: C50
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+  decouples: U2
+- ref: C51
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+  decouples: U2
+- ref: C52
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+  decouples: U2
+- ref: C53
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+  decouples: U2
+- ref: C54
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+  decouples: U2
+- ref: C55
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+  decouples: U2
+- ref: C56
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+  decouples: U2
+- ref: C57
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+  decouples: U2
+- ref: C58
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+  decouples: U2
+- ref: C59
+  value: 12pF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402JRNPO9BN120
+  prod_id: '302010049'
+  voltage: 50V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 12pF-50V-5%-NPO;0402
+- ref: C6
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+  decouples: U6
+- ref: C60
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+  decouples: U6
+- ref: C63
+  value: 10uF
+  footprint: '0603'
+  manufacturer: Samsung
+  mpn: CL10A106KP8NNNC
+  prod_id: '302013252'
+  voltage: 10V
+  temp_range: "-55\xB0C to 85\xB0C"
+  description: SMD CAP Ceramic 10uF-10V-10%-X5R;0603
+  decouples: U10
+- ref: C64
+  value: 120pF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402JRNPO9BN121
+  prod_id: '302013487'
+  voltage: 50V
+  description: SMD CAP Ceramic 120pF-50V-5%-NP0;0402
+- ref: C65
+  value: 22uF
+  footprint: 0805
+  manufacturer: Samsung
+  mpn: CL21A226MAYNNNE
+  prod_id: '302013260'
+  voltage: 25V
+  temp_range: "-55\xB0C to 85\xB0C"
+  description: SMD CAP Ceramic 22uF-25V-20%-X5R;0805
+- ref: C66
+  value: 100nF
+  footprint: '0603'
+  manufacturer: YAGEO
+  mpn: CC0603KRX7R9BB104
+  prod_id: '302010138'
+  voltage: 50V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-50V-10%-X7R;0603
+- ref: C68
+  value: 2.2uF
+  footprint: '0603'
+  manufacturer: YAGEO
+  mpn: CC0603KRX7R6BB225
+  prod_id: '302010054'
+  voltage: 10V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 2.2uF-10V-10%-X7R;0603
+- ref: C69
+  value: 2.2uF
+  footprint: '0603'
+  manufacturer: YAGEO
+  mpn: CC0603KRX7R6BB225
+  prod_id: '302010054'
+  voltage: 10V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 2.2uF-10V-10%-X7R;0603
+  decouples: U11
+- ref: C7
+  value: 2.4pF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402CRNPO9BN2R4
+  prod_id: '302010326'
+  voltage: 50V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 2.4pF-50V-0.25pF-NPO;0402
+- ref: C70
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+  decouples: U11
+- ref: C71
+  value: 10uF
+  footprint: '0603'
+  manufacturer: Samsung
+  mpn: CL10A106KP8NNNC
+  prod_id: '302013252'
+  voltage: 10V
+  temp_range: "-55\xB0C to 85\xB0C"
+  description: SMD CAP Ceramic 10uF-10V-10%-X5R;0603
+- ref: C72
+  value: 10uF
+  footprint: '0603'
+  manufacturer: Samsung
+  mpn: CL10A106KP8NNNC
+  prod_id: '302013252'
+  voltage: 10V
+  temp_range: "-55\xB0C to 85\xB0C"
+  description: SMD CAP Ceramic 10uF-10V-10%-X5R;0603
+- ref: C73
+  value: 10uF
+  footprint: '0603'
+  manufacturer: Samsung
+  mpn: CL10A106KP8NNNC
+  prod_id: '302013252'
+  voltage: 10V
+  temp_range: "-55\xB0C to 85\xB0C"
+  description: SMD CAP Ceramic 10uF-10V-10%-X5R;0603
+  decouples: U12
+- ref: C74
+  value: 22pF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402JRNPO9BN220
+  prod_id: '302010018'
+  voltage: 50V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 22pF-50V-5%-NPO;0402
+- ref: C75
+  value: 10uF
+  footprint: '0603'
+  manufacturer: Samsung
+  mpn: CL10A106KP8NNNC
+  prod_id: '302013252'
+  voltage: 10V
+  temp_range: "-55\xB0C to 85\xB0C"
+  description: SMD CAP Ceramic 10uF-10V-10%-X5R;0603
+- ref: C76
+  value: 1uF
+  footprint: '0402'
+  manufacturer: Samsung
+  mpn: CL05A105KP5NNNC
+  prod_id: '302013249'
+  voltage: 10V
+  temp_range: "-55\xB0C to 85\xB0C"
+  description: SMD CAP Ceramic 1uF-10V-10%-X5R;0402
+- ref: C77
+  value: 12pF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402JRNPO9BN120
+  prod_id: '302010049'
+  voltage: 50V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 12pF-50V-5%-NPO;0402
+- ref: C78
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+- ref: C80
+  value: 1nF
+  footprint: '1206'
+  manufacturer: YAGEO
+  mpn: CC1206KKX7RCBB102
+  prod_id: '302010189'
+  voltage: 1KV
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 1nF-1KV-10%-X7R;1206
+- ref: C81
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+  decouples: U13
+- ref: C82
+  value: 1uF
+  footprint: '0402'
+  manufacturer: Samsung
+  mpn: CL05A105KP5NNNC
+  prod_id: '302013249'
+  voltage: 10V
+  temp_range: "-55\xB0C to 85\xB0C"
+  description: SMD CAP Ceramic 1uF-10V-10%-X5R;0402
+- ref: C83
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+  decouples: U13
+- ref: C84
+  value: 2.2uF
+  footprint: '0603'
+  manufacturer: YAGEO
+  mpn: CC0603KRX7R6BB225
+  prod_id: '302010054'
+  voltage: 10V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 2.2uF-10V-10%-X7R;0603
+- ref: C85
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+- ref: C86
+  value: 10nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R9BB103
+  prod_id: '302010006'
+  voltage: 50V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 10nF-50V-10%-X7R;0402
+- ref: C87
+  value: 1uF
+  footprint: '0402'
+  manufacturer: Samsung
+  mpn: CL05A105KP5NNNC
+  prod_id: '302013249'
+  voltage: 10V
+  temp_range: "-55\xB0C to 85\xB0C"
+  description: SMD CAP Ceramic 1uF-10V-10%-X5R;0402
+- ref: C88
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+- ref: C89
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+- ref: C9
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+- ref: C90
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+  decouples: U17
+- ref: C91
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+- ref: C92
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+- ref: C94
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+- ref: C95
+  value: 100nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R8BB104
+  prod_id: '302010024'
+  voltage: 25V
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 100nF-25V-10%-X7R;0402
+- ref: C96
+  value: 0.8pF
+  footprint: '0201'
+  manufacturer: Murata
+  mpn: GRM0335C1HR80BA01D
+  prod_id: '302011837'
+  voltage: 50V-0.01pF-C0G/NP0
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD CAP Ceramic 0.8PF-50V-0.01pF-C0G/NP0;0201
+- ref: C97
+  value: 1.2pF
+  footprint: '0201'
+  manufacturer: YAGEO
+  mpn: CC0201CRNPO9BN1R2
+  prod_id: '302010279'
+  voltage: "\xB10.25pF"
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: "SMD CAP Ceramic;1.2pF-50V-\xB10.25pF-NPO;0201"
+- ref: D1
+  value: ESDPSA0402V05
+  footprint: '0402'
+  manufacturer: SEMITEL
+  mpn: ESDPSA0402V05
+  prod_id: '304060074'
+  description: SMD Diode ESD 0.05pF;0402
+- ref: D10
+  value: ESDPSA0402V05
+  footprint: '0402'
+  manufacturer: SEMITEL
+  mpn: ESDPSA0402V05
+  prod_id: '304060074'
+  description: SMD Diode ESD 0.05pF;0402
+- ref: D11
+  value: LRB520S-30T1G
+  footprint: SOD-523
+  voltage: 30V
+  current: 200mA
+  manufacturer: LRC
+  mpn: LRB520S-30T1G
+  prod_id: '304011072'
+  temp_range: "-40\xB0C to 125\xB0C"
+  description: SMD Diode Schottky 30V-200mA;SOD-523
+- ref: D12
+  value: ESDPSA0402V05
+  footprint: '0402'
+  manufacturer: SEMITEL
+  mpn: ESDPSA0402V05
+  prod_id: '304060074'
+  description: SMD Diode ESD 0.05pF;0402
+- ref: D14
+  value: ESDPSA0402V05
+  footprint: '0402'
+  manufacturer: SEMITEL
+  mpn: ESDPSA0402V05
+  prod_id: '304060074'
+  description: SMD Diode ESD 0.05pF;0402
+- ref: D15
+  value: ESDPSA0402V05
+  footprint: '0402'
+  manufacturer: SEMITEL
+  mpn: ESDPSA0402V05
+  prod_id: '304060074'
+  description: SMD Diode ESD 0.05pF;0402
+- ref: D16
+  value: ESDPSA0402V05
+  footprint: '0402'
+  manufacturer: SEMITEL
+  mpn: ESDPSA0402V05
+  prod_id: '304060074'
+  description: SMD Diode ESD 0.05pF;0402
+- ref: D17
+  value: ESDPSA0402V05
+  footprint: '0402'
+  manufacturer: SEMITEL
+  mpn: ESDPSA0402V05
+  prod_id: '304060074'
+  description: SMD Diode ESD 0.05pF;0402
+- ref: D18
+  value: ESDPSA0402V05
+  footprint: '0402'
+  manufacturer: SEMITEL
+  mpn: ESDPSA0402V05
+  prod_id: '304060074'
+  description: SMD Diode ESD 0.05pF;0402
+- ref: D19
+  value: ESDPSA0402V05
+  footprint: '0402'
+  manufacturer: SEMITEL
+  mpn: ESDPSA0402V05
+  prod_id: '304060074'
+  description: SMD Diode ESD 0.05pF;0402
+- ref: D2
+  value: ESDPSA0402V05
+  footprint: '0402'
+  manufacturer: SEMITEL
+  mpn: ESDPSA0402V05
+  prod_id: '304060074'
+  description: SMD Diode ESD 0.05pF;0402
+- ref: D20
+  value: LRB520S-30T1G
+  footprint: SOD-523
+  voltage: 30V
+  current: 200mA
+  manufacturer: LRC
+  mpn: LRB520S-30T1G
+  prod_id: '304011072'
+  temp_range: "-40\xB0C to 125\xB0C"
+  description: SMD Diode Schottky 30V-200mA;SOD-523
+- ref: D21
+  value: TPD1E10B06DPYR
+  footprint: '0402'
+  voltage: 5.5V
+  manufacturer: TI
+  mpn: TPD1E10B06DPYR
+  prod_id: '304050312'
+  temp_range: "-40\xB0C to 125\xB0C"
+  description: SMD Diode ESD 5.5V-6V-12pF-30KV-30KV;X1SON(2)
+- ref: D22
+  value: SMF5.0CA
+  footprint: SOD-123
+  voltage: 5V
+  manufacturer: MDD
+  mpn: SMF5.0CA
+  prod_id: '304051318'
+  temp_range: "-55\xB0C to 150\xB0C"
+  description: SMD Diode TVS;5VWM;SOD-123
+- ref: D3
+  value: ESDPSA0402V05
+  footprint: '0402'
+  manufacturer: SEMITEL
+  mpn: ESDPSA0402V05
+  prod_id: '304060074'
+  description: SMD Diode ESD 0.05pF;0402
+- ref: D4
+  value: ESDPSA0402V05
+  footprint: '0402'
+  manufacturer: SEMITEL
+  mpn: ESDPSA0402V05
+  prod_id: '304060074'
+  description: SMD Diode ESD 0.05pF;0402
+- ref: D5
+  value: TPD1E10B06DPYR
+  footprint: '0402'
+  voltage: 5.5V
+  manufacturer: TI
+  mpn: TPD1E10B06DPYR
+  prod_id: '304050312'
+  temp_range: "-40\xB0C to 125\xB0C"
+  description: SMD Diode ESD 5.5V-6V-12pF-30KV-30KV;X1SON(2)
+- ref: D6
+  value: ESDPSA0402V05
+  footprint: '0402'
+  manufacturer: SEMITEL
+  mpn: ESDPSA0402V05
+  prod_id: '304060074'
+  description: SMD Diode ESD 0.05pF;0402
+- ref: D7
+  value: ESDPSA0402V05
+  footprint: '0402'
+  manufacturer: SEMITEL
+  mpn: ESDPSA0402V05
+  prod_id: '304060074'
+  description: SMD Diode ESD 0.05pF;0402
+- ref: D8
+  value: TPD1E10B06DPYR
+  footprint: '0402'
+  voltage: 5.5V
+  manufacturer: TI
+  mpn: TPD1E10B06DPYR
+  prod_id: '304050312'
+  temp_range: "-40\xB0C to 125\xB0C"
+  description: SMD Diode ESD 5.5V-6V-12pF-30KV-30KV;X1SON(2)
+- ref: D9
+  value: LRB520S-30T1G
+  footprint: SOD-523
+  voltage: 30V
+  current: 200mA
+  manufacturer: LRC
+  mpn: LRB520S-30T1G
+  prod_id: '304011072'
+  temp_range: "-40\xB0C to 125\xB0C"
+  description: SMD Diode Schottky 30V-200mA;SOD-523
+- ref: FB1
+  value: 120ohm
+  footprint: '0603'
+  current: 2A
+  manufacturer: Murata
+  mpn: BLM18PG121SN1D
+  prod_id: '303030024'
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD Ferrite Bead;120R-2A;0603
+- ref: FB10
+  value: 120ohm
+  footprint: '0603'
+  current: 2A
+  manufacturer: Murata
+  mpn: BLM18PG121SN1D
+  prod_id: '303030024'
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD Ferrite Bead;120R-2A;0603
+- ref: FB11
+  value: 120ohm
+  footprint: '0603'
+  current: 2A
+  manufacturer: Murata
+  mpn: BLM18PG121SN1D
+  prod_id: '303030024'
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD Ferrite Bead;120R-2A;0603
+- ref: FB12
+  value: 2A
+  footprint: F1206
+  manufacturer: DaRong
+  mpn: SMD1206R200SF
+  prod_id: '307010857'
+  temp_range: "-40\xB0C to 85\xB0C"
+  description: SMD PPTC 2A-6V;1206
+- ref: FB13
+  value: 120ohm
+  footprint: '0603'
+  current: 2A
+  manufacturer: Murata
+  mpn: BLM18PG121SN1D
+  prod_id: '303030024'
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD Ferrite Bead;120R-2A;0603
+- ref: FB2
+  value: 120ohm
+  footprint: '0603'
+  current: 500mA
+  manufacturer: Murata
+  mpn: BLM18AG121SN1D
+  prod_id: '303030001'
+  description: SMD Ferrite Bead 120R-500mA;0603
+- ref: FB3
+  value: 120ohm
+  footprint: '0603'
+  current: 500mA
+  manufacturer: Murata
+  mpn: BLM18AG121SN1D
+  prod_id: '303030001'
+  description: SMD Ferrite Bead 120R-500mA;0603
+- ref: FB4
+  value: 600ohm
+  footprint: '0603'
+  current: 500mA
+  manufacturer: Murata
+  mpn: BLM18AG601SN1D
+  prod_id: '303030521'
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD Ferrite Bead;600R-500mA;0603
+- ref: FB5
+  value: 600ohm
+  footprint: '0603'
+  current: 500mA
+  manufacturer: Murata
+  mpn: BLM18AG601SN1D
+  prod_id: '303030521'
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD Ferrite Bead;600R-500mA;0603
+- ref: FB6
+  value: 600ohm
+  footprint: '0603'
+  current: 500mA
+  manufacturer: Murata
+  mpn: BLM18AG601SN1D
+  prod_id: '303030521'
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD Ferrite Bead;600R-500mA;0603
+- ref: FB7
+  value: 600ohm
+  footprint: '0603'
+  current: 500mA
+  manufacturer: Murata
+  mpn: BLM18AG601SN1D
+  prod_id: '303030521'
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD Ferrite Bead;600R-500mA;0603
+- ref: FB8
+  value: 120ohm
+  footprint: '0603'
+  current: 2A
+  manufacturer: Murata
+  mpn: BLM18PG121SN1D
+  prod_id: '303030024'
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD Ferrite Bead;120R-2A;0603
+- ref: FB9
+  value: 120ohm
+  footprint: '0603'
+  current: 2A
+  manufacturer: Murata
+  mpn: BLM18PG121SN1D
+  prod_id: '303030024'
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD Ferrite Bead;120R-2A;0603
+- ref: J1
+  value: ST-PJ-930A
+  footprint: ST-PJ-930A
+  prod_id: '320040142'
+  manufacturer: "\u5C71\u65D7"
+  description: SMD Audio Jack;8P+2-3.5-14.6*8.7*5.69mm
+  pin_count: 8
+  nc_pins: {'7': '7', '8': '8'}
+- ref: J2
+  value: WY-3315
+  footprint: JST2P_1d25_7_55x4
+  manufacturer: SINOTOP
+  mpn: WY-3315
+  prod_id: '320111167'
+  temp_range: "-25\xB0C to +85\xB0C"
+  description: SMD Male CONN Header;2P-1.25mm
+  pin_count: 4
+- ref: J3
+  value: 2x4 2.54mm header
+  footprint: H2X4-2.54-65_35MIL
+  manufacturer: situozhan
+  prod_id: '320020029'
+  description: DIP Black Male Header VERT;2*4P-2.54-2.54-11.6/3.0mm
+  pin_count: 8
+- ref: J4
+  value: PHS-4P
+  footprint: HW4-SMD-2.0
+  manufacturer: SITUOZHAN
+  mpn: PHS-4P
+  prod_id: '320110030'
+  description: SMD Grove Female Header-Beige;4P-2.0
+  pin_count: 6
+- ref: J6
+  value: 2x4 2.54mm header
+  footprint: H2X4-2.54-65_35MIL
+  manufacturer: situozhan
+  prod_id: '320020029'
+  description: DIP Black Male Header VERT;2*4P-2.54-2.54-11.6/3.0mm
+  pin_count: 8
+- ref: L1
+  value: 470nH
+  footprint: 0805
+  current: 5.2A
+  manufacturer: Sunlord
+  mpn: WPN201610MR47MT
+  prod_id: '303010172'
+  description: SMD Innductor 0.47uH-20%;L2.0*W1.6*H1.0mm
+- ref: L2
+  value: 1uH
+  footprint: '2016'
+  current: 3.1A
+  manufacturer: Sunlord
+  mpn: WPN201610U1R0MTY01
+  prod_id: '303011382'
+  temp_range: "-40\xB0C to 125\xB0C"
+  description: SMD Inductor 1uH-20%-3.1A;L2.0*W1.6*H1.0mm
+- ref: L3
+  value: 3.3pF
+  footprint: '0201'
+  manufacturer: YAGEO
+  mpn: CQ0201BRNPO8BN3R3
+  prod_id: '302011041'
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: "SMD CAP Ceramic 3.3pF-25V\xB10.1pF-NPO;0201"
+- ref: L4
+  value: 2.2nH
+  footprint: '0402'
+  current: 1A
+  manufacturer: Murata
+  mpn: LQW15AN2N2C10D
+  prod_id: '303011121'
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: "SMD Inductor;2.2nH \xB10.2nH-1A;0402"
+- ref: L6
+  value: 2.2nH
+  footprint: '0201'
+  current: 600mA
+  manufacturer: Murata
+  mpn: LQP03TQ2N2B02D
+  prod_id: '303011229'
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: SMD Inductor 2.2nH-0.1nH-650mA;0201
+- ref: LED1
+  value: WS2812B
+  footprint: LED4-1.0-2.2X2X0.84MM
+  voltage: 3.7V
+  manufacturer: WORLDSEMI
+  mpn: WS2812B-2020
+  prod_id: '304091547'
+  temp_range: "-25\xB0C to 85\xB0C"
+  description: SMD LED RGB;4P-2.2*2.0*0.84mm
+  pin_count: 4
+- ref: LED10
+  value: WS2812B
+  footprint: LED4-1.0-2.2X2X0.84MM
+  voltage: 3.7V
+  manufacturer: WORLDSEMI
+  mpn: WS2812B-2020
+  prod_id: '304091547'
+  temp_range: "-25\xB0C to 85\xB0C"
+  description: SMD LED RGB;4P-2.2*2.0*0.84mm
+  pin_count: 4
+- ref: LED11
+  value: WS2812B
+  footprint: LED4-1.0-2.2X2X0.84MM
+  voltage: 3.7V
+  manufacturer: WORLDSEMI
+  mpn: WS2812B-2020
+  prod_id: '304091547'
+  temp_range: "-25\xB0C to 85\xB0C"
+  description: SMD LED RGB;4P-2.2*2.0*0.84mm
+  pin_count: 4
+- ref: LED12
+  value: WS2812B
+  footprint: LED4-1.0-2.2X2X0.84MM
+  voltage: 3.7V
+  manufacturer: WORLDSEMI
+  mpn: WS2812B-2020
+  prod_id: '304091547'
+  temp_range: "-25\xB0C to 85\xB0C"
+  description: SMD LED RGB;4P-2.2*2.0*0.84mm
+  pin_count: 4
+- ref: LED2
+  value: WS2812B
+  footprint: LED4-1.0-2.2X2X0.84MM
+  voltage: 3.7V
+  manufacturer: WORLDSEMI
+  mpn: WS2812B-2020
+  prod_id: '304091547'
+  temp_range: "-25\xB0C to 85\xB0C"
+  description: SMD LED RGB;4P-2.2*2.0*0.84mm
+  pin_count: 4
+- ref: LED3
+  value: WS2812B
+  footprint: LED4-1.0-2.2X2X0.84MM
+  voltage: 3.7V
+  manufacturer: WORLDSEMI
+  mpn: WS2812B-2020
+  prod_id: '304091547'
+  temp_range: "-25\xB0C to 85\xB0C"
+  description: SMD LED RGB;4P-2.2*2.0*0.84mm
+  pin_count: 4
+- ref: LED4
+  value: WS2812B
+  footprint: LED4-1.0-2.2X2X0.84MM
+  voltage: 3.7V
+  manufacturer: WORLDSEMI
+  mpn: WS2812B-2020
+  prod_id: '304091547'
+  temp_range: "-25\xB0C to 85\xB0C"
+  description: SMD LED RGB;4P-2.2*2.0*0.84mm
+  pin_count: 4
+- ref: LED5
+  value: WS2812B
+  footprint: LED4-1.0-2.2X2X0.84MM
+  voltage: 3.7V
+  manufacturer: WORLDSEMI
+  mpn: WS2812B-2020
+  prod_id: '304091547'
+  temp_range: "-25\xB0C to 85\xB0C"
+  description: SMD LED RGB;4P-2.2*2.0*0.84mm
+  pin_count: 4
+- ref: LED6
+  value: WS2812B
+  footprint: LED4-1.0-2.2X2X0.84MM
+  voltage: 3.7V
+  manufacturer: WORLDSEMI
+  mpn: WS2812B-2020
+  prod_id: '304091547'
+  temp_range: "-25\xB0C to 85\xB0C"
+  description: SMD LED RGB;4P-2.2*2.0*0.84mm
+  pin_count: 4
+- ref: LED7
+  value: WS2812B
+  footprint: LED4-1.0-2.2X2X0.84MM
+  voltage: 3.7V
+  manufacturer: WORLDSEMI
+  mpn: WS2812B-2020
+  prod_id: '304091547'
+  temp_range: "-25\xB0C to 85\xB0C"
+  description: SMD LED RGB;4P-2.2*2.0*0.84mm
+  pin_count: 4
+- ref: LED8
+  value: WS2812B
+  footprint: LED4-1.0-2.2X2X0.84MM
+  voltage: 3.7V
+  manufacturer: WORLDSEMI
+  mpn: WS2812B-2020
+  prod_id: '304091547'
+  temp_range: "-25\xB0C to 85\xB0C"
+  description: SMD LED RGB;4P-2.2*2.0*0.84mm
+  pin_count: 4
+- ref: LED9
+  value: WS2812B
+  footprint: LED4-1.0-2.2X2X0.84MM
+  voltage: 3.7V
+  manufacturer: WORLDSEMI
+  mpn: WS2812B-2020
+  prod_id: '304091547'
+  temp_range: "-25\xB0C to 85\xB0C"
+  description: SMD LED RGB;4P-2.2*2.0*0.84mm
+  pin_count: 4
+- ref: Q1
+  value: CJ3407
+  footprint: SOT23
+  voltage: 30V
+  current: 4.3A
+  manufacturer: CJ
+  mpn: CJ3407
+  prod_id: '305030010'
+  temp_range: "-55\xB0C to 150\xB0C"
+  description: SMD MOSFET P-CH 30V-4.3A;SOT-23
+  pin_count: 3
+- ref: Q10
+  value: LBSS138WT1G
+  footprint: SOT-323
+  current: 200mA
+  manufacturer: LRC
+  mpn: LBSS138WT1G
+  prod_id: '305031542'
+  temp_range: "-55\xB0C to 150\xB0C"
+  description: SMD MOSFET N-CH 50V-200mA;SOT-323-3
+  pin_count: 3
+- ref: Q2
+  value: LBSS138WT1G
+  footprint: SOT-323
+  current: 200mA
+  manufacturer: LRC
+  mpn: LBSS138WT1G
+  prod_id: '305031542'
+  temp_range: "-55\xB0C to 150\xB0C"
+  description: SMD MOSFET N-CH 50V-200mA;SOT-323-3
+  pin_count: 3
+- ref: Q3
+  value: LBSS138WT1G
+  footprint: SOT-323
+  current: 200mA
+  manufacturer: LRC
+  mpn: LBSS138WT1G
+  prod_id: '305031542'
+  temp_range: "-55\xB0C to 150\xB0C"
+  description: SMD MOSFET N-CH 50V-200mA;SOT-323-3
+  pin_count: 3
+- ref: Q4
+  value: S9013W
+  footprint: SOT-323
+  voltage: 25V
+  current: 500mA
+  manufacturer: CJ
+  mpn: S9013W
+  prod_id: '305010001'
+  temp_range: "-55\xB0C to 150\xB0C"
+  description: SMD Transistors NPN 25V-500mA;SOT-323
+  pin_count: 3
+- ref: Q5
+  value: CJ3407
+  footprint: SOT23
+  voltage: 30V
+  current: 4.3A
+  manufacturer: CJ
+  mpn: CJ3407
+  prod_id: '305030010'
+  temp_range: "-55\xB0C to 150\xB0C"
+  description: SMD MOSFET P-CH 30V-4.3A;SOT-23
+  pin_count: 3
+- ref: Q6
+  value: LBSS138WT1G
+  footprint: SOT-323
+  current: 200mA
+  manufacturer: LRC
+  mpn: LBSS138WT1G
+  prod_id: '305031542'
+  temp_range: "-55\xB0C to 150\xB0C"
+  description: SMD MOSFET N-CH 50V-200mA;SOT-323-3
+  pin_count: 3
+- ref: Q7
+  value: LBSS138WT1G
+  footprint: SOT-323
+  current: 200mA
+  manufacturer: LRC
+  mpn: LBSS138WT1G
+  prod_id: '305031542'
+  temp_range: "-55\xB0C to 150\xB0C"
+  description: SMD MOSFET N-CH 50V-200mA;SOT-323-3
+  pin_count: 3
+- ref: R1
+  value: 4.7kohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-074K7L
+  prod_id: '301010010'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 4.7K-5%-1/16W;0402
+  pullup: /XMOS/QSPI_CS_N
+- ref: R10
+  value: 1kohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-071KL
+  prod_id: '301010006'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 1K-5%-1/16W;0402
+  pullup: C9.1
+- ref: R100
+  value: 0ohm
+  footprint: '0603'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0603JR-070RL
+  prod_id: '301010292'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/10W;0603
+- ref: R101
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R102
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R103
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R104
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R105
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R106
+  value: 10kohm
+  footprint: '0402'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0402FR-0710KL
+  prod_id: '301010047'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 10K-1%-1/16W;0402
+- ref: R108
+  value: 100kohm
+  footprint: '0402'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0402FR-07100KL
+  prod_id: '301010456'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 100K-1%-1/16W;0402
+  pullup: /Power/3V3_EN
+- ref: R109
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R11
+  value: 47kohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-0747KL
+  prod_id: '301010005'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 47K-5%-1/16W;0402
+- ref: R110
+  value: 100ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-07100RL
+  prod_id: '301010028'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 100R-5%-1/16W;0402
+- ref: R111
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R112
+  value: 100ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-07100RL
+  prod_id: '301010028'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 100R-5%-1/16W;0402
+- ref: R114
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R116
+  value: 10kohm
+  footprint: '0402'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0402FR-0710KL
+  prod_id: '301010047'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 10K-1%-1/16W;0402
+- ref: R117
+  value: 470kohm
+  footprint: '0402'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0402FR-07470KL
+  prod_id: '301010069'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 470K-1%-1/16W;0402
+  pulldown: Q7.G
+- ref: R119
+  value: 470kohm
+  footprint: '0402'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0402FR-07470KL
+  prod_id: '301010069'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 470K-1%-1/16W;0402
+  pullup: Q1.G
+- ref: R12
+  value: 3.3kohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-073K3L
+  prod_id: '301010035'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 3.3K-5%-1/16W;0402
+- ref: R120
+  value: 100ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-07100RL
+  prod_id: '301010028'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 100R-5%-1/16W;0402
+- ref: R122
+  value: 470kohm
+  footprint: '0402'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0402FR-07470KL
+  prod_id: '301010069'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 470K-1%-1/16W;0402
+  pulldown: Q6.G
+- ref: R123
+  value: 4.7kohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-074K7L
+  prod_id: '301010010'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 4.7K-5%-1/16W;0402
+- ref: R124
+  value: 4.7kohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-074K7L
+  prod_id: '301010010'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 4.7K-5%-1/16W;0402
+- ref: R127
+  value: 0ohm
+  footprint: '0201'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0201FR-070RL
+  prod_id: '301010525'
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: "SMD RES 0R-\xB11%-1/20W;0201"
+- ref: R128
+  value: 4.7kohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-074K7L
+  prod_id: '301010010'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 4.7K-5%-1/16W;0402
+- ref: R129
+  value: 4.7kohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-074K7L
+  prod_id: '301010010'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 4.7K-5%-1/16W;0402
+- ref: R130
+  value: 4.7kohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-074K7L
+  prod_id: '301010010'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 4.7K-5%-1/16W;0402
+- ref: R131
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R132
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R133
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R134
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R135
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R136
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R137
+  value: 100ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-07100RL
+  prod_id: '301010028'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 100R-5%-1/16W;0402
+- ref: R138
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R14
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R142
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R143
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R146
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R147
+  value: 1Mohm
+  footprint: 0805
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0805JR-071ML
+  prod_id: '301010321'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 1M-5%-1/8W;0805
+- ref: R15
+  value: 10kohm
+  footprint: '0402'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0402FR-0710KL
+  prod_id: '301010047'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 10K-1%-1/16W;0402
+  pulldown: U8.SPI__SELECT
+- ref: R16
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R17
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R18
+  value: 10kohm
+  footprint: '0402'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0402FR-0710KL
+  prod_id: '301010047'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 10K-1%-1/16W;0402
+  pulldown: D2.2
+- ref: R19
+  value: 10kohm
+  footprint: '0402'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0402FR-0710KL
+  prod_id: '301010047'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 10K-1%-1/16W;0402
+  pulldown: D3.2
+- ref: R2
+  value: 100ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-07100RL
+  prod_id: '301010028'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 100R-5%-1/16W;0402
+- ref: R20
+  value: 15kohm
+  footprint: '0603'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0603FR-0715KL
+  prod_id: '301010241'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 15K-1%-1/10W;0603
+- ref: R21
+  value: 15kohm
+  footprint: '0603'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0603FR-0715KL
+  prod_id: '301010241'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 15K-1%-1/10W;0603
+- ref: R22
+  value: 15kohm
+  footprint: '0603'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0603FR-0715KL
+  prod_id: '301010241'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 15K-1%-1/10W;0603
+- ref: R23
+  value: 10kohm
+  footprint: '0402'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0402FR-0710KL
+  prod_id: '301010047'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 10K-1%-1/16W;0402
+  pullup: U8.LDO__SELECT
+- ref: R24
+  value: 10kohm
+  footprint: '0402'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0402FR-0710KL
+  prod_id: '301010047'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 10K-1%-1/16W;0402
+  pullup: RST_DAC
+- ref: R25
+  value: 4.7kohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-074K7L
+  prod_id: '301010010'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 4.7K-5%-1/16W;0402
+- ref: R26
+  value: 10kohm
+  footprint: '0402'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0402FR-0710KL
+  prod_id: '301010047'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 10K-1%-1/16W;0402
+  pullup: Audio_DET
+- ref: R28
+  value: 470kohm
+  footprint: '0402'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0402FR-07470KL
+  prod_id: '301010069'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 470K-1%-1/16W;0402
+  pullup: U18.EN
+- ref: R29
+  value: 470kohm
+  footprint: '0402'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0402FR-07470KL
+  prod_id: '301010069'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 470K-1%-1/16W;0402
+  pulldown: Q3.G
+- ref: R3
+  value: 1Mohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-071ML
+  prod_id: '301010009'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 1M-5%-1/16W;0402
+- ref: R30
+  value: 100ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-07100RL
+  prod_id: '301010028'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 100R-5%-1/16W;0402
+- ref: R31
+  value: 10kohm
+  footprint: '0402'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0402FR-0710KL
+  prod_id: '301010047'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 10K-1%-1/16W;0402
+  pullup: /XMOS/RST_N
+- ref: R32
+  value: 22ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-0722RL
+  prod_id: '301010002'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 22R-5%-1/16W;0402
+- ref: R33
+  value: 22ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-0722RL
+  prod_id: '301010002'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 22R-5%-1/16W;0402
+- ref: R34
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R35
+  value: 470kohm
+  footprint: '0402'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0402FR-07470KL
+  prod_id: '301010069'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 470K-1%-1/16W;0402
+  pulldown: /DAC/AMP_CTL
+- ref: R36
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R38
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R39
+  value: 0ohm
+  footprint: '0603'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0603JR-070RL
+  prod_id: '301010292'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/10W;0603
+- ref: R4
+  value: 680ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-07680RL
+  prod_id: '301010505'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 680R-5%-1/16W;0402
+- ref: R40
+  value: 470kohm
+  footprint: '0402'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0402FR-07470KL
+  prod_id: '301010069'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 470K-1%-1/16W;0402
+  pullup: Q5.G
+- ref: R41
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R42
+  value: 5.1kohm
+  footprint: '0402'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0402FR-075K1L
+  prod_id: '301010495'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES;5.1K-1%-1/16W;0402
+  pulldown: USB1.B5/CC2
+- ref: R43
+  value: 5.1kohm
+  footprint: '0402'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0402FR-075K1L
+  prod_id: '301010495'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES;5.1K-1%-1/16W;0402
+  pulldown: USB1.A5/CC1
+- ref: R44
+  value: 22ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-0722RL
+  prod_id: '301010002'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 22R-5%-1/16W;0402
+- ref: R45
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R46
+  value: 100kohm
+  footprint: '0402'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0402FR-07100KL
+  prod_id: '301010456'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 100K-1%-1/16W;0402
+- ref: R47
+  value: 22.1kohm
+  footprint: '0402'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0402FR-0722K1L
+  prod_id: '301011331'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 22.1K-1%-1/16W;0402
+  pulldown: U10.FB
+- ref: R48
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R49
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R5
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R50
+  value: 10kohm
+  footprint: '0402'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0402FR-0710KL
+  prod_id: '301010047'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 10K-1%-1/16W;0402
+  pulldown: /Power/USB_SEL
+- ref: R51
+  value: 10kohm
+  footprint: '0402'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0402FR-0710KL
+  prod_id: '301010047'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 10K-1%-1/16W;0402
+- ref: R54
+  value: 51kohm
+  footprint: '0402'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0402FR-0751KL
+  prod_id: '301013788'
+  temp_range: "-40\xB0C to 85\u2103"
+  description: SMD RES 51K-1%-1/10W;0402
+  pullup: U12.FB
+- ref: R55
+  value: 100kohm
+  footprint: '0402'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0402FR-07100KL
+  prod_id: '301010456'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 100K-1%-1/16W;0402
+  pulldown: U12.FB
+- ref: R56
+  value: 22ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-0722RL
+  prod_id: '301010002'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 22R-5%-1/16W;0402
+- ref: R57
+  value: 22ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-0722RL
+  prod_id: '301010002'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 22R-5%-1/16W;0402
+- ref: R58
+  value: 47kohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-0747KL
+  prod_id: '301010005'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 47K-5%-1/16W;0402
+- ref: R59
+  value: 100kohm
+  footprint: '0402'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0402FR-07100KL
+  prod_id: '301010456'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 100K-1%-1/16W;0402
+  pullup: /XMOS/VBUS_DETEC
+- ref: R6
+  value: 100ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-07100RL
+  prod_id: '301010028'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 100R-5%-1/16W;0402
+- ref: R60
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R63
+  value: 100ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-07100RL
+  prod_id: '301010028'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 100R-5%-1/16W;0402
+- ref: R64
+  value: 100kohm
+  footprint: '0402'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0402FR-07100KL
+  prod_id: '301010456'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 100K-1%-1/16W;0402
+  pullup: U13.EN
+- ref: R66
+  value: 100ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-07100RL
+  prod_id: '301010028'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 100R-5%-1/16W;0402
+- ref: R67
+  value: 4.7kohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-074K7L
+  prod_id: '301010010'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 4.7K-5%-1/16W;0402
+- ref: R68
+  value: 0ohm
+  footprint: '0201'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0201FR-070RL
+  prod_id: '301010525'
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: "SMD RES 0R-\xB11%-1/20W;0201"
+- ref: R69
+  value: 0ohm
+  footprint: '0201'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0201FR-070RL
+  prod_id: '301010525'
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: "SMD RES 0R-\xB11%-1/20W;0201"
+- ref: R7
+  value: 47kohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-0747KL
+  prod_id: '301010005'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 47K-5%-1/16W;0402
+  pulldown: /XMOS/MIC_DATA_M
+- ref: R70
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R71
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R72
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R73
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R74
+  value: 0ohm
+  footprint: '0201'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0201FR-070RL
+  prod_id: '301010525'
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: "SMD RES 0R-\xB11%-1/20W;0201"
+- ref: R75
+  value: 0ohm
+  footprint: 0805
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0805JR-070RL
+  prod_id: '301010359'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/8W;0805
+- ref: R76
+  value: 0ohm
+  footprint: '0201'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0201FR-070RL
+  prod_id: '301010525'
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: "SMD RES 0R-\xB11%-1/20W;0201"
+- ref: R77
+  value: 100kohm
+  footprint: '0402'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0402FR-07100KL
+  prod_id: '301010456'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 100K-1%-1/16W;0402
+  pullup: /Power/3V3_PG
+- ref: R78
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R8
+  value: 100ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-07100RL
+  prod_id: '301010028'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 100R-5%-1/16W;0402
+- ref: R81
+  value: 0ohm
+  footprint: '0201'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0201FR-070RL
+  prod_id: '301010525'
+  temp_range: "-55\xB0C to 125\xB0C"
+  description: "SMD RES 0R-\xB11%-1/20W;0201"
+- ref: R82
+  value: 0ohm
+  footprint: 0805
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0805JR-070RL
+  prod_id: '301010359'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/8W;0805
+- ref: R83
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R84
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R85
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R86
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R87
+  value: 499ohm
+  footprint: '0402'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0402FR-07499RL
+  prod_id: '301012386'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 499R-1%-1/16W;0402
+- ref: R88
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R89
+  value: 10kohm
+  footprint: '0402'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0402FR-0710KL
+  prod_id: '301010047'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 10K-1%-1/16W;0402
+- ref: R9
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R90
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R91
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R92
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R93
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R94
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R95
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R96
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R97
+  value: 0ohm
+  footprint: '0402'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0402JR-070RL
+  prod_id: '301010000'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/16W;0402
+- ref: R98
+  value: 10kohm
+  footprint: '0402'
+  tolerance: 1%
+  manufacturer: YAGEO
+  mpn: RC0402FR-0710KL
+  prod_id: '301010047'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 10K-1%-1/16W;0402
+- ref: R99
+  value: 0ohm
+  footprint: '0603'
+  tolerance: 5%
+  manufacturer: YAGEO
+  mpn: RC0603JR-070RL
+  prod_id: '301010292'
+  temp_range: "-55\xB0C to 155\xB0C"
+  description: SMD RES 0R-5%-1/10W;0603
+- ref: SW1
+  value: SK-22H07
+  footprint: SW6-2CH-12.7X7X4.7MM
+  manufacturer: JIINBEILI
+  mpn: SK-22H07
+  prod_id: '311010540'
+  description: DIP SideToggle Switch DPDT;6P-2.0-L12.7*W7.0*H4.7mm-90D
+  pin_count: 8
+  nc_pins: {CH1B: CH1B, CH2B: CH2B}
+- ref: SW2
+  value: AN-P1S-2SP-Z
+  footprint: AN-P1S-2SP-Z
+  manufacturer: ZIPPY
+  mpn: AN-P1S-2SP-Z
+  prod_id: '311021806'
+  temp_range: "0\xB0C to 40\xB0C"
+  description: DIP Rotary Switch+Button;4P-L21*W21*H3.5mm
+  pin_count: 4
+- ref: SW3
+  value: MK-12C02 G1.5
+  footprint: SW7-SMD-L6.7X2.7X3.2MM
+  manufacturer: DeYiLong
+  mpn: MK-12C02 G1.5
+  prod_id: '311030001'
+  description: SMD TopToggle Switch SPDT;7P-L6.7*W2.7*H3.2mm
+  pin_count: 7
+  nc_pins: {A: '1'}
+- ref: U1
+  value: ESP32-S3R8
+  footprint: QFN56G-0.4-7X7MM
+  manufacturer: ESPRESSIF
+  mpn: ESP32-S3R8
+  prod_id: '310060821'
+  temp_range: "-40\u2103 ~ 65\u2103"
+  description: SMD IC TxRx + MCU Bluetooth, WiFi 802.11b/g/n, Bluetooth 5 2.4GHz;QFN56
+  pin_count: 57
+  nc_pins: {SPICS1/CE#: '28', GPIO33/DQ4: '38', GPIO34/DQ5: '39', GPIO35/DQ6: '40', GPIO36/DQ7: '41', GPIO37/DQS/DM: '42'}
+- ref: U10
+  value: TPS62827DMQR
+  footprint: DFN6-0.5-1.5X1.5X0.65MM
+  manufacturer: TI
+  mpn: TPS62827DMQR
+  prod_id: '310033232'
+  temp_range: "-40\xB0C to 125\xB0C"
+  description: SMD IC PMIC;DC-DC Buck-ADJ-4A,Vin 2.4V to 5.5V,Vout 0.6V to 4V;DFN6
+  pin_count: 6
+- ref: U11
+  value: ME6211C18M5G-N
+  footprint: SOT-23-5
+  manufacturer: MICRONE
+  mpn: ME6211C18M5G-N
+  prod_id: '310032922'
+  temp_range: "-40\xB0C to +85\xB0C"
+  description: SMD IC PMIC;High Speed,High PSRR,LDO-1.8V-300mA;SOT23-5
+  pin_count: 5
+  nc_pins: {NC: '4'}
+- ref: U12
+  value: TPS62065DSGR
+  footprint: DFN8G-0.5-2X2MM
+  manufacturer: TI
+  mpn: TPS62065DSGR
+  prod_id: '310033233'
+  temp_range: "-40\xB0C to 125\xB0C"
+  description: SMD IC PMIC;DC-DC Buck-ADJ-2A,Vin 2.9V to 6V,Vout 0.8V to VIN;DFN(2*2)-8
+  pin_count: 9
+- ref: U13
+  value: SGM2594BDXN5G
+  footprint: SOT-23-5
+  manufacturer: SGMICRO
+  mpn: SGM2594BDXN5G/TR
+  prod_id: '310032921'
+  description: SMD IC PMIC;Power Switch,Single Channel,2.5V to 6V,2.4A,Active High;SOT23-5
+  pin_count: 5
+- ref: U15
+  value: ZB25VQ128DSJG
+  footprint: SOIC8-1.27-5.3X5.3MM
+  manufacturer: Zbit
+  mpn: ZB25VQ128DSJG
+  prod_id: '310091686'
+  temp_range: "-40\xB0C ~ +85\xB0C"
+  description: SMD IC Memory;128Mbit-3V;SOIC-8
+  pin_count: 8
+- ref: U17
+  value: SGM7222YWQ10
+  footprint: WQFN10_0d4_1_8x1
+  manufacturer: SGMICRO
+  mpn: SGM7222YWQ10/TR
+  prod_id: '310100627'
+  temp_range: "-40\xB0C ~ +85\xB0C"
+  description: SMD IC Analog Switch;High Speed USB 2.0 (480Mbps) DPDT Analog Switch;WQFN-10
+  pin_count: 10
+- ref: U18
+  value: SGM2036S-3.3XXDH4G
+  footprint: X2SON4-0.625-1x1x0.6mm
+  manufacturer: SGMICRO
+  mpn: SGM2036S-3.3XXDH4G/TR
+  prod_id: '310032919'
+  temp_range: "-40\xB0C to 125\xB0C"
+  description: SMD IC PMIC;Low Noise LDO-3.3V-300mA;XTDFN-1*1-4L
+  pin_count: 5
+- ref: U2
+  value: XU316-1024-QF60B-C24
+  footprint: QFN_F60B-C24_XMO
+  manufacturer: XMOS
+  mpn: XU316-1024-QF60B-C24
+  prod_id: '310011736'
+  description: SMD IC MCU;QFN60
+  pin_count: 65
+  nc_pins: {NC: '25'}
+- ref: U20
+  value: TXS0102
+  footprint: VSSOP8-0.5-2.3X2X0.9MM
+  manufacturer: TI
+  mpn: TXS0102DCUR
+  prod_id: '310050070'
+  temp_range: "-40\xB0C to 85\xB0C"
+  description: SMD IC Logic;VFSOP-8
+  pin_count: 8
+- ref: U3
+  value: ZB25VQ32DSJG
+  footprint: SOIC8-1.27-5.3X5.3MM
+  manufacturer: Zbit
+  mpn: ZB25VQ32DSJG
+  prod_id: '206001721'
+  temp_range: "-40\xB0C ~ +85\xB0C"
+  description: SMD IC Memory;32Mbit-3V;SOIC-8
+  pin_count: 8
+- ref: U4
+  value: MSM261DHP006
+  footprint: MIC8P-0.85-4X3X1MM
+  manufacturer: MEMSensing
+  mpn: MIC-MSM261DHP006
+  prod_id: '312030582'
+  description: SMD Digital MIC OMNI -26dBFS;OCLGA-8;L4*W3*H1mm
+  pin_count: 8
+- ref: U5
+  value: MSM261DHP006
+  footprint: MIC8P-0.85-4X3X1MM
+  manufacturer: MEMSensing
+  mpn: MIC-MSM261DHP006
+  prod_id: '312030582'
+  description: SMD Digital MIC OMNI -26dBFS;OCLGA-8;L4*W3*H1mm
+  pin_count: 8
+- ref: U6
+  value: SN74LVC125APWR
+  footprint: SN74LVC125APWR
+  height: '1.2'
+  manufacturer: TI
+  mpn: SN74LVC125APWR
+  mouser: 595-SN74LVC125APWR
+  arrow: SN74LVC125APWR
+  prod_id: '310050527'
+  description: SMD IC Logic;TSSOP-14
+  pin_count: 14
+  nc_pins: {1Y: '3'}
+- ref: U7
+  value: SN74LVC1G17DCKR
+  footprint: SN74LVC1G17DCKR
+  manufacturer: TI
+  mpn: SN74LVC1G17DCKR
+  prod_id: '310051133'
+  description: SMD IC Logic;Single Schmitt-Trigger Buffer-SC-70-5
+  pin_count: 5
+  nc_pins: {NC: '1'}
+- ref: U8
+  value: TLV320AIC3204IRHBR
+  footprint: TLV320AIC3204IRHBR
+  height: '1'
+  manufacturer: Texas Instruments
+  mpn: TLV320AIC3204IRHBR
+  mouser: 595-V320AIC3204IRHBR
+  arrow: TLV320AIC3204IRHBR
+  prod_id: '310080252'
+  description: SMD IC Audio Frequenc;Ultra Low Power Stereo Codec;VQFN-32
+  pin_count: 33
+  nc_pins: {DOUT_/_MFP2: '5', MISO_/_MFP4: '11', MICBIAS: '19', GPIO_/_MFP5: '32'}
+- ref: U9
+  value: TPA6211A1DGNR
+  footprint: DGN8_1d89X1P57
+  voltage: 2.5V
+  manufacturer: TI
+  mpn: TPA6211A1DGNR
+  prod_id: '310020941'
+  temp_range: "-40\xB0C to 105\u2103"
+  description: SMD IC Audio Amplifier Class AB;MSOP-8-EP
+  pin_count: 9
+- ref: USB1
+  value: USB-31C-F-16P-L7.35
+  footprint: USB2.0-TYPE-C
+  manufacturer: JINBEILI
+  mpn: USB-31C-F-16P-L7.35
+  prod_id: '320011358'
+  description: SMD USB TYPE C-W/P;12+4P-8.94*7.35*3.26mm
+  pin_count: 18
+  nc_pins: {A8/SBU1: A8, B8/SBU2: B8}
+- ref: X1
+  value: 24MHz 12pF
+  footprint: X4-SMD-2.0X1.6MM
+  manufacturer: ECEC
+  mpn: Y2400FE001
+  prod_id: '306011444'
+  temp_range: "-40\xB0C to 85\xB0C"
+  description: SMD Crystal;24MHz-12pF-10ppm-4P-2.0*1.6*0.5mm
+  pin_count: 4
+- ref: X2
+  value: 40MHz
+  footprint: X4-SMD-2.0X1.6MM
+  manufacturer: ECEC
+  mpn: Y4000Fc001
+  prod_id: '306011483'
+  temp_range: "-40\xB0C to 85\xB0C"
+  description: SMD Crystal 40MHz-9pF-10ppm-40R;4P-L2.0*W1.6*H0.5mm
+  pin_count: 4
+nets:
+- name: +1V8
+  pins:
+  - C142.1
+  - C52.1
+  - C53.1
+  - C54.1
+  - C69.1
+  - C70.1
+  - R31.2
+  - U11.OUT
+  - U2.USB_VDD18
+  - U2.VDDIOB18@17
+  - U2.VDDIOB18@26
+- name: +3.3VA
+  pins:
+  - C117.1
+  - C123.1
+  - C144.1
+  - C35.1
+  - C36.1
+  - C39.1
+  - C40.1
+  - FB8.2
+  - R23.2
+  - R24.2
+  - U8.IOVDD
+  - U8.LDOIN
+- name: +3V3
+  pins:
+  - C104.1
+  - C26.1
+  - C58.1
+  - C65.1
+  - C66.1
+  - C90.1
+  - FB1.1
+  - FB10.1
+  - FB8.1
+  - FB9.1
+  - L1.2
+  - R26.2
+  - R44.2
+  - R59.2
+  - R78.1
+  - SW3.B
+  - U17.VCC
+  - U2.USB_VDD33
+  - U20.VCCA
+- name: +5V
+  pins:
+  - C10.1
+  - C11.1
+  - C146.1
+  - C31.1
+  - C32.1
+  - C63.1
+  - C73.1
+  - C83.1
+  - FB13.2
+  - Q1.S
+  - Q5.S
+  - R108.2
+  - R119.2
+  - R14.1
+  - R28.2
+  - R39.1
+  - R40.2
+  - R45.1
+  - R77.2
+  - U10.IN
+  - U12.AVIN
+  - U12.PVIN
+  - U13.VOUT
+  - U18.IN
+- name: /DAC/AMP_CTL
+  pins: [C29.1, Q2.D, R25.1, R35.2, U9.*SHUTDOWN]
+- name: /DAC/MICDET
+  pins: [D9.2, J1.6]
+- name: /DAC/PA_5V
+  pins: [C23.1, C24.1, R39.2, U9.VDD]
+- name: /DAC/SKP-
+  pins: [C28.1, FB4.2, J2.2]
+- name: /DAC/SPK+
+  pins: [C27.1, FB5.2, J2.1]
+- name: /ESP32/ANT
+  pins: [C96.1, L6.2, R127.1]
+- name: /ESP32/RF_IN
+  pins: [C97.1, L6.1, U1.LNA_IN]
+- name: /ESP32/SPI_CLK
+  pins: [R74.2, U15.CLK]
+- name: /ESP32/SPI_CS0
+  pins: [U1.SPICS0, U15./CS]
+- name: /ESP32/SPI_D
+  pins: [R81.2, U15.DI(IO0)]
+- name: /ESP32/SPI_HD
+  pins: [R68.2, U15./HOLD(IO3)]
+- name: /ESP32/SPI_Q
+  pins: [R76.2, U15.DO(IO1)]
+- name: /ESP32/SPI_WP
+  pins: [R69.2, U15./WP(IO2)]
+- name: /LED & Connector/RGB12_OUT
+  pins: [LED12.DO, R132.1]
+- name: /LED & Connector/WS2812_DIN
+  pins: [LED1.DI, R131.1, U7.Y]
+- name: /Power/3V3_EN
+  pins: [R108.1, U10.EN]
+- name: /Power/3V3_PG
+  pins: [R77.1, U10.PG]
+- name: /Power/USB_D_N
+  pins: [D6.2, R56.1, USB1.A7/DN1, USB1.B7/DN2]
+- name: /Power/USB_D_P
+  pins: [D7.2, R57.1, USB1.A6/DP1, USB1.B6/DP2]
+- name: /Power/USB_IN_D_N
+  pins: [R56.2, U17.D-]
+- name: /Power/USB_IN_D_P
+  pins: [R57.2, U17.D+]
+- name: /Power/USB_SEL
+  pins: [C155.1, D14.1, R50.2, SW3.COM, U17.S]
+- name: /XMOS/MIC_CLK
+  pins: [R2.2, U6.4A]
+- name: /XMOS/MIC_CLK_M
+  pins: [R109.1, R5.1, R8.1]
+- name: /XMOS/MIC_DATA
+  pins: [U2.X1D13, U6.3Y]
+- name: /XMOS/MIC_DATA_M
+  pins: [R112.1, R6.1, R7.2, U6.3A]
+- name: /XMOS/Mute_EN
+  pins: [R66.2, SW1.COM1, SW1.COM2]
+- name: /XMOS/QSPI_CLK
+  pins: [U2.X0D10, U3.CLK]
+- name: /XMOS/QSPI_CS_N
+  pins: [R1.1, U2.X0D01, U3./CS]
+- name: /XMOS/QSPI_D0
+  pins: [U2.X0D04, U3.DI(IO0)]
+- name: /XMOS/QSPI_D1
+  pins: [U2.X0D05, U3.DO(IO1)]
+- name: /XMOS/QSPI_D2
+  pins: [U2.X0D06, U3./WP(IO2)]
+- name: /XMOS/QSPI_D3
+  pins: [U2.X0D07, U3./HOLD(IO3)]
+- name: /XMOS/RST_N
+  pins: [C92.1, Q3.D, R31.1, U2.RST_N]
+- name: /XMOS/VBUS_DETEC
+  pins: [Q10.D, R59.1, U2.X1D09]
+- name: /XMOS/XOD32
+  pins: [R41.1, U2.X0D32]
+- name: /XMOS/XOD33
+  pins: [R143.1, U2.X0D33]
+- name: /XMOS/XOD43
+  pins: [R142.1, U2.X0D43]
+- name: 0.9V
+  pins: [C71.1, C72.1, C74.1, FB7.1, L2.2, R54.2]
+- name: AUDIO_PA_EN
+  pins: [R136.2, R36.1, U1.SPICLK_P]
+- name: Audio_DET
+  pins: [D9.1, Q2.G, R26.1, U1.GPIO17]
+- name: ECO_A
+  pins: [C130.1, R106.1, SW2.A, U1.XTAL_32K_N]
+- name: ECO_B
+  pins: [C141.1, R116.1, SW2.B, U1.GPIO18]
+- name: ESP_3V3
+  pins:
+  - C108.1
+  - C109.1
+  - C132.1
+  - C75.1
+  - C76.1
+  - C82.1
+  - C86.1
+  - C91.1
+  - D11.2
+  - FB10.2
+  - L4.1
+  - R106.2
+  - R116.2
+  - R123.2
+  - R128.2
+  - R129.2
+  - R130.2
+  - R51.2
+  - R89.2
+  - R98.2
+  - U1.VDD3P3_CPU
+  - U1.VDD3P3_RTC
+  - U1.VDDA@1
+  - U1.VDDA@2
+- name: ESP_BOOT
+  pins: [C113.1, R111.1, R89.1, U1.GPIO0]
+- name: ESP_IO40
+  pins: [R133.2, R142.2, U1.MTDO]
+- name: ESP_IO41
+  pins: [R134.2, R143.2, U1.MTDI]
+- name: ESP_IO42
+  pins: [R135.2, U1.MTMS]
+- name: ESP_IO48
+  pins: [R91.1, U1.SPICLK_N]
+- name: ESP_MUTE_DET
+  pins: [D20.1, R98.1, U1.GPIO3]
+- name: ESP_RST
+  pins: [C112.1, D11.1, R51.1, U1.CHIP_PU]
+- name: ESP_RX0
+  pins: [R85.1, U1.U0RXD]
+- name: ESP_TX0
+  pins: [R87.2, R90.2]
+- name: ESP_USB_N
+  pins: [U1.GPIO19, U17.D1-]
+- name: ESP_USB_P
+  pins: [U1.GPIO20, U17.D1+]
+- name: ESP_WS2812
+  pins: [R38.1, U1.GPIO21]
+- name: GND
+  pins:
+  - ANT2.3
+  - C1.2
+  - C10.2
+  - C100.2
+  - C104.2
+  - C105.2
+  - C106.2
+  - C107.2
+  - C108.2
+  - C109.2
+  - C11.2
+  - C110.2
+  - C112.2
+  - C113.2
+  - C117.2
+  - C118.2
+  - C12.2
+  - C123.2
+  - C130.2
+  - C132.2
+  - C138.2
+  - C139.2
+  - C140.2
+  - C141.2
+  - C142.2
+  - C143.2
+  - C144.2
+  - C147.2
+  - C148.2
+  - C149.2
+  - C150.2
+  - C151.2
+  - C152.2
+  - C153.2
+  - C154.2
+  - C155.2
+  - C2.2
+  - C25.2
+  - C26.2
+  - C29.2
+  - C3.2
+  - C30.2
+  - C31.2
+  - C35.2
+  - C36.2
+  - C37.2
+  - C38.2
+  - C39.2
+  - C4.2
+  - C40.2
+  - C41.2
+  - C42.2
+  - C43.2
+  - C44.2
+  - C45.2
+  - C46.2
+  - C47.2
+  - C48.2
+  - C49.2
+  - C5.2
+  - C50.2
+  - C51.2
+  - C52.2
+  - C53.2
+  - C54.2
+  - C55.2
+  - C56.2
+  - C57.2
+  - C58.2
+  - C59.2
+  - C6.2
+  - C60.2
+  - C63.2
+  - C65.2
+  - C66.2
+  - C68.2
+  - C69.2
+  - C7.2
+  - C70.2
+  - C71.2
+  - C72.2
+  - C73.2
+  - C75.2
+  - C76.2
+  - C77.2
+  - C78.2
+  - C80.1
+  - C81.2
+  - C82.2
+  - C83.2
+  - C84.2
+  - C85.2
+  - C86.2
+  - C9.2
+  - C90.2
+  - C91.2
+  - C92.2
+  - C94.2
+  - C95.2
+  - C96.2
+  - C97.2
+  - D1.1
+  - D10.1
+  - D12.1
+  - D14.2
+  - D15.1
+  - D16.1
+  - D17.1
+  - D18.1
+  - D19.1
+  - D21.1
+  - D22.1
+  - D4.1
+  - D5.1
+  - D6.1
+  - D7.1
+  - D8.1
+  - J4.4
+  - J4.5
+  - J4.6
+  - J6.4
+  - LED1.GND
+  - LED10.GND
+  - LED11.GND
+  - LED12.GND
+  - LED2.GND
+  - LED3.GND
+  - LED4.GND
+  - LED5.GND
+  - LED6.GND
+  - LED7.GND
+  - LED8.GND
+  - LED9.GND
+  - Q10.S
+  - Q2.S
+  - Q3.S
+  - Q4.E
+  - Q6.S
+  - Q7.S
+  - R11.1
+  - R117.1
+  - R122.1
+  - R147.1
+  - R15.1
+  - R29.1
+  - R35.1
+  - R42.1
+  - R43.1
+  - R47.1
+  - R49.1
+  - R50.1
+  - R55.1
+  - R58.1
+  - R7.1
+  - R75.1
+  - R82.1
+  - SW1.CH1A
+  - SW1.CH2A
+  - SW1.S1
+  - SW1.S2
+  - SW2.COM
+  - SW3.SS2@P1
+  - SW3.SS2@P2
+  - SW3.SS2@P3
+  - SW3.SS2@P4
+  - U1.GND
+  - U10.GND
+  - U11.GND
+  - U12.AGND
+  - U12.PAD
+  - U12.PGND
+  - U13.GND
+  - U15.GND
+  - U17.GND
+  - U18.EP
+  - U18.GND
+  - U2.GND
+  - U20.GND
+  - U3.GND
+  - U4.GND1
+  - U4.GND2
+  - U4.GND3
+  - U4.GND4
+  - U5.GND1
+  - U5.GND2
+  - U5.GND3
+  - U5.GND4
+  - U5.L/R
+  - U6.1A
+  - U6.1nOE
+  - U6.2nOE
+  - U6.GND
+  - U7.GND
+  - U8.DVSS
+  - U8.EP
+  - U8.IOVSS
+  - USB1.A1/B12/GND
+  - USB1.B1/A12/GND
+  - X1.2
+  - X1.4
+  - X2.2
+  - X2.4
+- name: GNDA
+  pins:
+  - C119.2
+  - C13.2
+  - C14.2
+  - C17.2
+  - C18.2
+  - C21.1
+  - C22.1
+  - C23.2
+  - C24.2
+  - C27.2
+  - C28.2
+  - C33.2
+  - C34.2
+  - C87.2
+  - C88.2
+  - C89.2
+  - D2.1
+  - D3.1
+  - J1.1
+  - J1.2
+  - J1.5
+  - J2.3
+  - J2.4
+  - R18.1
+  - R19.1
+  - R75.2
+  - R82.2
+  - U8.AVSS
+  - U9.EPAD
+  - U9.GND
+- name: GND_SHELL
+  pins:
+  - C80.2
+  - R147.2
+  - USB1.S1
+  - USB1.S2
+  - USB1.S3
+  - USB1.S4
+  - USB1.S5
+  - USB1.S6
+- name: GROVE_PWR
+  pins: [R67.1, U1.GPIO46, U20.OE]
+- name: GROVE_SCL
+  pins: [R83.1, U1.GPIO2, U20.A2]
+- name: GROVE_SDA
+  pins: [R84.1, U1.GPIO1, U20.A1]
+- name: Grove_5V
+  pins: [C118.1, C84.1, C85.1, FB11.1, Q5.D, U20.VCCB]
+- name: I2C2_SCL
+  pins: [R130.1, R86.2, U1.MTCK, U2.X0D29]
+- name: I2C2_SDA
+  pins: [R129.1, R88.2, U1.GPIO38, U2.X0D30]
+- name: I2C_SCL
+  pins: [R128.1, R16.1, U1.GPIO6, U2.X0D37]
+- name: I2C_SDA
+  pins: [R123.1, R17.1, U1.GPIO5, U2.X0D38]
+- name: I2S2_BCLK
+  pins: [R104.2, R92.1]
+- name: I2S2_DATA
+  pins: [R102.1, R103.2]
+- name: I2S2_LRCLK
+  pins: [R101.1, U2.X0D39]
+- name: I2S2_MCLK
+  pins: [R105.2, R146.2, R9.1]
+- name: I2S_BCLK
+  pins: [R71.2, R94.1, U8.BCLK]
+- name: I2S_DIN_ESP
+  pins: [R73.2, R97.1, U8.DIN_/_MFP1]
+- name: I2S_DIN_SEC
+  pins: [R60.2, R96.1, U8.SCLK_/_MFP3]
+- name: I2S_LRCK
+  pins: [R70.2, R93.1, U8.WCLK]
+- name: I2S_MCLK
+  pins: [R146.1, R72.2, R95.1, U8.MCLK]
+- name: MUTE_ON
+  pins: [R114.2, R12.1, U6.2A, U6.3nOE, U6.4nOE]
+- name: Net-(ANT2-Pad1)
+  pins: [ANT2.1@1, L3.2]
+- name: Net-(C100-Pad1)
+  pins: [C100.1, D21.2, FB11.2, J4.3]
+- name: Net-(C111-Pad1)
+  pins: [C16.2, C17.1, D2.2, FB3.1, R18.2]
+- name: Net-(C120-Pad1)
+  pins: [C19.1, R99.2]
+- name: Net-(C121-Pad1)
+  pins: [C20.1, R100.2]
+- name: Net-(C125-Pad1)
+  pins: [C15.2, C18.1, D3.2, FB2.1, R19.2]
+- name: Net-(C19-Pad2)
+  pins: [C19.2, R21.1]
+- name: Net-(C2-Pad1)
+  pins: [C2.1, R4.2, X1.3]
+- name: Net-(C20-Pad2)
+  pins: [C20.2, R20.1]
+- name: Net-(C21-Pad2)
+  pins: [C21.2, R22.1]
+- name: Net-(C25-Pad1)
+  pins: [C25.1, D16.2, FB1.2, J3.1]
+- name: Net-(C30-Pad1)
+  pins: [C30.1, D5.2, FB13.1, J3.8]
+- name: Net-(C42-Pad1)
+  pins: [C42.1, L3.1, R127.2]
+- name: Net-(C59-Pad1)
+  pins: [C59.1, R34.2, X2.1]
+- name: Net-(C64-Pad1)
+  pins: [C64.1, R44.1, R46.2]
+- name: Net-(D13-Pad2)
+  pins: [D20.2, R138.1]
+- name: Net-(FB2-Pad2)
+  pins: [FB2.2, J1.3]
+- name: Net-(FB3-Pad2)
+  pins: [FB3.2, J1.4]
+- name: Net-(J3-Pad2)
+  pins: [J3.2, R83.2]
+- name: Net-(J3-Pad3)
+  pins: [J3.3, R84.2]
+- name: Net-(J3-Pad4)
+  pins: [J3.4, R85.2]
+- name: Net-(J3-Pad5)
+  pins: [J3.5, R90.1]
+- name: Net-(J3-Pad6)
+  pins: [J3.6, R88.1]
+- name: Net-(J3-Pad7)
+  pins: [J3.7, R86.1]
+- name: Net-(J6-Pad1)
+  pins: [J6.1, R91.2]
+- name: Net-(J6-Pad2)
+  pins: [J6.2, R131.2]
+- name: Net-(J6-Pad3)
+  pins: [J6.3, R132.2]
+- name: Net-(J6-Pad5)
+  pins: [J6.5, R136.1]
+- name: Net-(J6-Pad6)
+  pins: [J6.6, R135.1]
+- name: Net-(J6-Pad7)
+  pins: [J6.7, R134.1]
+- name: Net-(J6-Pad8)
+  pins: [J6.8, R133.1]
+- name: Net-(LED1-DO)
+  pins: [LED1.DO, LED2.DI]
+- name: Net-(LED10-DI)
+  pins: [LED10.DI, LED9.DO]
+- name: Net-(LED10-DO)
+  pins: [LED10.DO, LED11.DI]
+- name: Net-(LED11-DO)
+  pins: [LED11.DO, LED12.DI]
+- name: Net-(LED2-DO)
+  pins: [LED2.DO, LED3.DI]
+- name: Net-(LED3-DO)
+  pins: [LED3.DO, LED4.DI]
+- name: Net-(LED4-DO)
+  pins: [LED4.DO, LED5.DI]
+- name: Net-(LED5-DO)
+  pins: [LED5.DO, LED6.DI]
+- name: Net-(LED6-DO)
+  pins: [LED6.DO, LED7.DI]
+- name: Net-(LED7-DO)
+  pins: [LED7.DO, LED8.DI]
+- name: Net-(LED8-DO)
+  pins: [LED8.DO, LED9.DI]
+- name: Net-(Q1-G)
+  pins: [C146.2, Q1.G, R119.1, R120.2]
+- name: Net-(Q3-G)
+  pins: [Q3.G, R29.2, R63.1]
+- name: Net-(Q4-B)
+  pins: [Q4.B, R12.2]
+- name: Net-(Q4-C)
+  pins: [Q4.C, R28.1, U18.EN]
+- name: Net-(Q5-G)
+  pins: [C32.2, Q5.G, R137.2, R40.1]
+- name: Net-(Q6-D)
+  pins: [Q6.D, R120.1]
+- name: Net-(Q6-G)
+  pins: [Q6.G, R122.2, R124.2]
+- name: Net-(Q7-D)
+  pins: [Q7.D, R137.1]
+- name: Net-(Q7-G)
+  pins: [Q7.G, R117.2, R67.2]
+- name: Net-(R25-Pad2)
+  pins: [R25.2, R36.2]
+- name: Net-(TP28-T)
+  pins: [C9.1, R10.1, R114.1, R66.1]
+- name: Net-(TP29-T)
+  pins: [R111.2, SW2.NO]
+- name: Net-(U1-GPIO10)
+  pins: [R96.2, U1.GPIO10]
+- name: Net-(U1-GPIO11)
+  pins: [R97.2, U1.GPIO11]
+- name: Net-(U1-GPIO12)
+  pins: [R9.2, U1.GPIO12]
+- name: Net-(U1-GPIO13)
+  pins: [R92.2, U1.GPIO13]
+- name: Net-(U1-GPIO14)
+  pins: [R101.2, U1.GPIO14]
+- name: Net-(U1-GPIO7)
+  pins: [R93.2, U1.GPIO7]
+- name: Net-(U1-GPIO8)
+  pins: [R94.2, U1.GPIO8]
+- name: Net-(U1-GPIO9)
+  pins: [R95.2, U1.GPIO9]
+- name: Net-(U1-SPICLK/CLK)
+  pins: [R74.1, U1.SPICLK/CLK]
+- name: Net-(U1-SPID/DQ0)
+  pins: [R81.1, U1.SPID/DQ0]
+- name: Net-(U1-SPIHD/DQ3)
+  pins: [R68.1, U1.SPIHD/DQ3]
+- name: Net-(U1-SPIQ/DQ1)
+  pins: [R76.1, U1.SPIQ/DQ1]
+- name: Net-(U1-SPIWP/DQ2)
+  pins: [R69.1, U1.SPIWP/DQ2]
+- name: Net-(U1-U0TXD)
+  pins: [R87.1, U1.U0TXD]
+- name: Net-(U1-VDD3P3@1)
+  pins: [C7.1, C95.1, L4.2, U1.VDD3P3@1, U1.VDD3P3@2]
+- name: Net-(U1-XTAL_32K_P)
+  pins: [R102.2, U1.XTAL_32K_P]
+- name: Net-(U1-XTAL_N)
+  pins: [C77.1, U1.XTAL_N, X2.3]
+- name: Net-(U1-XTAL_P)
+  pins: [R34.1, U1.XTAL_P]
+- name: Net-(U10-FB)
+  pins: [C64.2, R46.1, R47.2, U10.FB]
+- name: Net-(U10-LX)
+  pins: [L1.1, U10.LX]
+- name: Net-(U11-EN)
+  pins: [R48.2, U11.EN]
+- name: Net-(U11-IN)
+  pins: [C68.1, R48.1, R78.2, U11.IN]
+- name: Net-(U12-EN)
+  pins: [R14.2, U12.EN]
+- name: Net-(U12-FB)
+  pins: [C74.2, R54.1, R55.2, U12.FB]
+- name: Net-(U12-MODE)
+  pins: [R45.2, U12.MODE]
+- name: Net-(U12-SW)
+  pins: [L2.1, U12.SW]
+- name: Net-(U13-EN)
+  pins: [R64.1, U13.EN]
+- name: Net-(U17-nOE)
+  pins: [R49.2, U17.nOE]
+- name: Net-(U2-PLL_AVDD)
+  pins: [C41.1, FB6.1, U2.PLL_AVDD]
+- name: Net-(U2-X0D11)
+  pins: [R103.1, U2.X0D11]
+- name: Net-(U2-X0D35)
+  pins: [R104.1, U2.X0D35]
+- name: Net-(U2-X0D36)
+  pins: [R105.1, U2.X0D36]
+- name: Net-(U2-X1D00)
+  pins: [R60.1, U2.X1D00]
+- name: Net-(U2-X1D01)
+  pins: [R70.1, U2.X1D01]
+- name: Net-(U2-X1D10)
+  pins: [R71.1, U2.X1D10]
+- name: Net-(U2-X1D11)
+  pins: [R72.1, U2.X1D11]
+- name: Net-(U2-X1D18)
+  pins: [R32.1, U2.X1D18]
+- name: Net-(U2-X1D19)
+  pins: [R33.1, U2.X1D19]
+- name: Net-(U2-X1D22)
+  pins: [R2.1, U2.X1D22]
+- name: Net-(U2-X1D34)
+  pins: [R73.1, U2.X1D34]
+- name: Net-(U2-XIN)
+  pins: [C3.1, R3.2, U2.XIN, X1.1]
+- name: Net-(U2-XOUT)
+  pins: [R3.1, R4.1, U2.XOUT]
+- name: Net-(U20-B1)
+  pins: [D17.2, J4.2, U20.B1]
+- name: Net-(U20-B2)
+  pins: [D15.2, J4.1, U20.B2]
+- name: Net-(U4-CLK)
+  pins: [D1.2, R109.2, U4.CLK]
+- name: Net-(U4-DATA)
+  pins: [D4.2, R6.2, U4.DATA]
+- name: Net-(U4-L/R)
+  pins: [D10.2, R110.1, U4.L/R, U4.VDD]
+- name: Net-(U5-CLK)
+  pins: [D18.2, R5.2, U5.CLK]
+- name: Net-(U5-DATA)
+  pins: [D19.2, R112.2, U5.DATA]
+- name: Net-(U5-VDD)
+  pins: [D12.2, R30.1, U5.VDD]
+- name: Net-(U6-2Y)
+  pins: [R138.2, U6.2Y]
+- name: Net-(U6-4Y)
+  pins: [R8.2, U6.4Y]
+- name: Net-(U7-A)
+  pins: [R38.2, U7.A]
+- name: Net-(U8-AVDD)
+  pins: [C33.1, C34.1, U8.AVDD]
+- name: Net-(U8-DVDD)
+  pins: [C37.1, C38.1, U8.DVDD]
+- name: Net-(U8-HPL)
+  pins: [C16.1, U8.HPL]
+- name: Net-(U8-HPR)
+  pins: [C15.1, U8.HPR]
+- name: Net-(U8-IN1_L)
+  pins: [C88.1, U8.IN1_L, U8.IN1_R]
+- name: Net-(U8-IN2_L)
+  pins: [C89.1, U8.IN2_L, U8.IN2_R]
+- name: Net-(U8-IN3_L)
+  pins: [C119.1, U8.IN3_L, U8.IN3_R]
+- name: Net-(U8-LDO__SELECT)
+  pins: [R23.1, U8.LDO__SELECT]
+- name: Net-(U8-LOL)
+  pins: [R100.1, U8.LOL]
+- name: Net-(U8-LOR)
+  pins: [R99.1, U8.LOR]
+- name: Net-(U8-REF)
+  pins: [C13.1, C14.1, C87.1, U8.REF]
+- name: Net-(U8-SCL/nSS)
+  pins: [R16.2, U8.SCL/nSS]
+- name: Net-(U8-SDA/MOSI)
+  pins: [R17.2, U8.SDA/MOSI]
+- name: Net-(U8-SPI__SELECT)
+  pins: [R15.2, U8.SPI__SELECT]
+- name: Net-(U9-BYPASS)
+  pins: [C22.2, U9.BYPASS]
+- name: Net-(U9-IN+)
+  pins: [R22.2, U9.IN+]
+- name: Net-(U9-IN-)
+  pins: [R20.2, R21.2, U9.IN-]
+- name: Net-(U9-VO+)
+  pins: [FB5.1, U9.VO+]
+- name: Net-(U9-VO-)
+  pins: [FB4.1, U9.VO-]
+- name: Net-(USB1-A4/B9/VBUS)
+  pins: [D8.2, FB12.2, USB1.A4/B9/VBUS, USB1.B4/A9/VBUS]
+- name: Net-(USB1-A5/CC1)
+  pins: [R43.2, USB1.A5/CC1]
+- name: Net-(USB1-B5/CC2)
+  pins: [R42.2, USB1.B5/CC2]
+- name: RST_DAC
+  pins: [R24.1, R41.2, U8.nRESET]
+- name: VBUS
+  pins:
+  - C81.1
+  - D22.2
+  - FB12.1
+  - Q10.G
+  - R58.2
+  - R64.2
+  - U13.VIN
+- name: VDD
+  pins:
+  - C43.1
+  - C44.1
+  - C45.1
+  - C46.1
+  - C47.1
+  - C48.1
+  - C49.1
+  - C50.1
+  - C51.1
+  - FB6.2
+  - FB7.2
+  - U2.VDD@12
+  - U2.VDD@19
+  - U2.VDD@27
+  - U2.VDD@34
+  - U2.VDD@4
+  - U2.VDD@42
+  - U2.VDD@49
+  - U2.VDD@57
+  - U2.VDD@61
+  - U2.VDD@62
+  - U2.VDD@63
+  - U2.VDD@64
+- name: VDDIO
+  pins:
+  - C1.1
+  - C143.1
+  - C55.1
+  - C56.1
+  - C57.1
+  - C6.1
+  - C60.1
+  - FB9.2
+  - R1.2
+  - R10.2
+  - U2.VDDIOL
+  - U2.VDDIOR
+  - U2.VDDIOT
+  - U3.VCC
+  - U6.VCC
+- name: VDD_MIC
+  pins:
+  - C110.1
+  - C12.1
+  - C4.1
+  - C5.1
+  - R11.2
+  - R110.2
+  - R30.2
+  - U18.OUT
+- name: VDD_SPI
+  pins: [C105.1, C106.1, C107.1, U1.VDD_SPI, U15.VCC]
+- name: WS2812_5V
+  pins:
+  - C138.1
+  - C139.1
+  - C140.1
+  - C147.1
+  - C148.1
+  - C149.1
+  - C150.1
+  - C151.1
+  - C152.1
+  - C153.1
+  - C154.1
+  - C78.1
+  - C94.1
+  - LED1.VDD
+  - LED10.VDD
+  - LED11.VDD
+  - LED12.VDD
+  - LED2.VDD
+  - LED3.VDD
+  - LED4.VDD
+  - LED5.VDD
+  - LED6.VDD
+  - LED7.VDD
+  - LED8.VDD
+  - LED9.VDD
+  - Q1.D
+  - U7.VCC
+- name: WS2812_PWR
+  pins: [R124.1, U1.GPIO45]
+- name: XMOS_USB_N
+  pins: [U17.D2-, U2.USB_DM]
+- name: XMOS_USB_P
+  pins: [U17.D2+, U2.USB_DP]
+- name: XU316_RST
+  pins: [R63.2, U1.GPIO4]
+positions:
+- ref: ANT2
+  x: 173.1
+  y: 96.27
+  rot: 135.0
+- ref: C1
+  x: 231.81
+  y: 65.09
+  rot: 180.0
+  side: back
+- ref: C10
+  x: 191.41
+  y: 51.82
+  rot: 90.0
+  side: back
+- ref: C100
+  x: 170.48
+  y: 76.48
+  rot: 180.0
+  side: back
+- ref: C104
+  x: 181.03
+  y: 71.22
+  rot: 90.0
+  side: back
+- ref: C105
+  x: 195.73
+  y: 82.04
+  rot: -90.0
+  side: back
+- ref: C106
+  x: 196.65
+  y: 82.04
+  rot: -90.0
+  side: back
+- ref: C107
+  x: 173.43
+  y: 66.16
+  rot: -90.0
+- ref: C108
+  x: 191.97
+  y: 89.71
+  rot: -90.0
+  side: back
+- ref: C109
+  x: 190.3
+  y: 77.98
+  side: back
+- ref: C11
+  x: 190.14
+  y: 51.31
+  rot: 90.0
+  side: back
+- ref: C110
+  x: 192.84
+  y: 49.89
+  side: back
+- ref: C112
+  x: 184.78
+  y: 86.31
+  rot: 180.0
+  side: back
+- ref: C113
+  x: 184.77
+  y: 85.34
+  rot: 180.0
+  side: back
+- ref: C117
+  x: 233.12
+  y: 93.88
+  rot: -90.0
+  side: back
+- ref: C118
+  x: 180.14
+  y: 77.55
+  rot: -90.0
+  side: back
+- ref: C119
+  x: 235.76
+  y: 88.9
+  side: back
+- ref: C12
+  x: 192.84
+  y: 48.92
+  side: back
+- ref: C123
+  x: 219.05
+  y: 78.74
+  rot: 180.0
+- ref: C13
+  x: 235.25
+  y: 87.53
+  rot: 90.0
+  side: back
+- ref: C130
+  x: 198.02
+  y: 77.62
+  side: back
+- ref: C132
+  x: 199.49
+  y: 81.99
+  rot: -90.0
+  side: back
+- ref: C138
+  x: 217.6
+  y: 54.99
+  rot: 60.0
+- ref: C139
+  x: 192.02
+  y: 53.21
+  rot: 120.0
+- ref: C14
+  x: 237.44
+  y: 86.97
+  rot: 90.0
+  side: back
+- ref: C140
+  x: 226.16
+  y: 65.1
+  rot: 30.0
+- ref: C141
+  x: 198.02
+  y: 82.45
+  side: back
+- ref: C142
+  x: 215.16
+  y: 47.83
+- ref: C143
+  x: 221.49
+  y: 47.83
+- ref: C144
+  x: 219.05
+  y: 79.76
+  rot: 180.0
+- ref: C146
+  x: 187.92
+  y: 71.43
+  side: back
+- ref: C147
+  x: 228.68
+  y: 77.88
+- ref: C148
+  x: 224.36
+  y: 90.45
+  rot: -30.0
+- ref: C149
+  x: 214.35
+  y: 99.16
+  rot: -60.0
+- ref: C15
+  x: 222.43
+  y: 88.11
+  rot: 180.0
+  side: back
+- ref: C150
+  x: 201.47
+  y: 101.68
+  rot: -90.0
+- ref: C151
+  x: 188.98
+  y: 97.36
+  rot: -120.0
+- ref: C152
+  x: 180.19
+  y: 87.33
+  rot: -150.0
+- ref: C153
+  x: 177.7
+  y: 74.37
+  rot: 180.0
+- ref: C154
+  x: 182.02
+  y: 61.93
+  rot: 150.0
+- ref: C155
+  x: 179.53
+  y: 50.22
+  rot: 180.0
+  side: back
+- ref: C16
+  x: 222.43
+  y: 90.8
+  rot: 180.0
+  side: back
+- ref: C17
+  x: 218.41
+  y: 90.14
+  rot: 90.0
+  side: back
+- ref: C18
+  x: 218.41
+  y: 88.26
+  rot: -90.0
+  side: back
+- ref: C19
+  x: 235.97
+  y: 81.64
+  rot: 180.0
+  side: back
+- ref: C2
+  x: 210.26
+  y: 70.21
+  rot: 180.0
+  side: back
+- ref: C20
+  x: 235.97
+  y: 83.57
+  rot: 180.0
+  side: back
+- ref: C21
+  x: 233.07
+  y: 79.04
+  rot: 90.0
+  side: back
+- ref: C22
+  x: 229.82
+  y: 79.04
+  rot: -90.0
+  side: back
+- ref: C23
+  x: 222.91
+  y: 81.68
+  rot: 180.0
+  side: back
+- ref: C24
+  x: 223.22
+  y: 85.14
+  rot: 180.0
+  side: back
+- ref: C25
+  x: 208.15
+  y: 94.38
+  side: back
+- ref: C26
+  x: 209.04
+  y: 97.87
+  side: back
+- ref: C27
+  x: 220.22
+  y: 85.32
+  rot: -90.0
+  side: back
+- ref: C28
+  x: 220.95
+  y: 80.11
+  rot: 90.0
+  side: back
+- ref: C29
+  x: 231.24
+  y: 71.27
+  rot: 180.0
+  side: back
+- ref: C3
+  x: 208.48
+  y: 68.73
+  rot: -90.0
+  side: back
+- ref: C30
+  x: 209.85
+  y: 88.6
+  rot: 90.0
+  side: back
+- ref: C31
+  x: 210.77
+  y: 88.6
+  rot: 90.0
+  side: back
+- ref: C32
+  x: 168.96
+  y: 84.58
+  rot: -90.0
+- ref: C33
+  x: 235.2
+  y: 91.9
+  rot: -90.0
+  side: back
+- ref: C34
+  x: 236.37
+  y: 91.39
+  rot: -90.0
+  side: back
+- ref: C35
+  x: 234.09
+  y: 93.88
+  rot: -90.0
+  side: back
+- ref: C36
+  x: 235.31
+  y: 94.39
+  rot: -90.0
+  side: back
+- ref: C37
+  x: 230.68
+  y: 93.88
+  rot: -90.0
+  side: back
+- ref: C38
+  x: 231.9
+  y: 94.39
+  rot: -90.0
+  side: back
+- ref: C39
+  x: 227.89
+  y: 88.29
+  rot: 90.0
+  side: back
+- ref: C4
+  x: 235.5
+  y: 70.73
+  rot: -90.0
+  side: back
+- ref: C40
+  x: 226.67
+  y: 87.78
+  rot: 90.0
+  side: back
+- ref: C41
+  x: 203.3
+  y: 65.96
+  rot: 180.0
+- ref: C42
+  x: 180.65
+  y: 90.82
+  rot: -75.0
+  side: back
+- ref: C43
+  x: 201.57
+  y: 61.33
+  rot: -90.0
+- ref: C44
+  x: 215.09
+  y: 66.55
+  rot: 90.0
+  side: back
+- ref: C45
+  x: 204.83
+  y: 65.76
+  rot: 90.0
+- ref: C46
+  x: 205.76
+  y: 64.5
+  rot: 90.0
+- ref: C47
+  x: 201.57
+  y: 65.76
+  rot: 90.0
+- ref: C48
+  x: 205.3
+  y: 61.8
+  rot: 180.0
+- ref: C49
+  x: 200.64
+  y: 62.4
+  rot: -90.0
+- ref: C5
+  x: 170.08
+  y: 68.02
+  rot: -90.0
+- ref: C50
+  x: 200.64
+  y: 64.5
+  rot: 90.0
+- ref: C51
+  x: 204.2
+  y: 60.86
+  rot: 180.0
+- ref: C52
+  x: 199.75
+  y: 64.54
+  rot: 90.0
+- ref: C53
+  x: 202.03
+  y: 68.4
+  rot: -90.0
+  side: back
+- ref: C54
+  x: 205.69
+  y: 68.4
+  rot: -90.0
+  side: back
+- ref: C55
+  x: 199.75
+  y: 62.41
+  rot: 90.0
+- ref: C56
+  x: 205.3
+  y: 62.71
+  rot: 180.0
+- ref: C57
+  x: 202.79
+  y: 61.33
+  rot: -90.0
+- ref: C58
+  x: 198.83
+  y: 64.54
+  rot: 90.0
+- ref: C59
+  x: 186.59
+  y: 92.05
+  rot: -90.0
+  side: back
+- ref: C6
+  x: 188.32
+  y: 52.53
+  rot: 90.0
+  side: back
+- ref: C60
+  x: 173.79
+  y: 59.23
+  rot: 180.0
+  side: back
+- ref: C63
+  x: 217.99
+  y: 72.33
+  rot: -90.0
+  side: back
+- ref: C64
+  x: 226.2
+  y: 71.51
+  rot: 180.0
+  side: back
+- ref: C65
+  x: 216.28
+  y: 75.64
+  rot: 90.0
+  side: back
+- ref: C66
+  x: 217.98
+  y: 75.59
+  rot: 90.0
+  side: back
+- ref: C68
+  x: 194.36
+  y: 70.66
+  rot: 90.0
+  side: back
+- ref: C69
+  x: 197.82
+  y: 68.33
+  rot: 180.0
+  side: back
+- ref: C7
+  x: 185.22
+  y: 87.73
+  rot: -90.0
+  side: back
+- ref: C70
+  x: 198.12
+  y: 67.11
+  rot: 180.0
+  side: back
+- ref: C71
+  x: 217.17
+  y: 68.6
+  side: back
+- ref: C72
+  x: 217.17
+  y: 70.13
+  side: back
+- ref: C73
+  x: 220.27
+  y: 68.6
+  rot: 180.0
+  side: back
+- ref: C74
+  x: 218.69
+  y: 64.79
+  side: back
+- ref: C75
+  x: 180.44
+  y: 88.09
+  rot: 180.0
+  side: back
+- ref: C76
+  x: 182.88
+  y: 88.49
+  side: back
+- ref: C77
+  x: 190.04
+  y: 89.71
+  rot: -90.0
+  side: back
+- ref: C78
+  x: 205.03
+  y: 50.67
+  rot: 90.0
+- ref: C80
+  x: 199.62
+  y: 101.78
+  rot: -90.0
+  side: back
+- ref: C81
+  x: 201.42
+  y: 101.21
+  rot: -90.0
+  side: back
+- ref: C82
+  x: 188.11
+  y: 89.71
+  rot: -90.0
+  side: back
+- ref: C83
+  x: 206.96
+  y: 101.55
+  rot: -90.0
+  side: back
+- ref: C84
+  x: 168.29
+  y: 84.04
+  rot: 180.0
+  side: back
+- ref: C85
+  x: 169.49
+  y: 82.88
+  rot: 180.0
+  side: back
+- ref: C86
+  x: 187.15
+  y: 89.71
+  rot: -90.0
+  side: back
+- ref: C87
+  x: 236.22
+  y: 87.53
+  rot: 90.0
+  side: back
+- ref: C88
+  x: 232.51
+  y: 85.29
+  rot: 90.0
+  side: back
+- ref: C89
+  x: 233.48
+  y: 85.29
+  rot: 90.0
+  side: back
+- ref: C9
+  x: 173.79
+  y: 57.25
+  rot: 180.0
+  side: back
+- ref: C90
+  x: 190.35
+  y: 93.17
+  rot: -90.0
+  side: back
+- ref: C91
+  x: 190.3
+  y: 78.94
+  side: back
+- ref: C92
+  x: 206.58
+  y: 72.59
+  rot: -90.0
+  side: back
+- ref: C94
+  x: 194.56
+  y: 54.08
+  rot: 90.0
+  side: back
+- ref: C95
+  x: 184.3
+  y: 87.73
+  rot: -90.0
+  side: back
+- ref: C96
+  x: 183.06
+  y: 89.63
+  rot: 105.0
+  side: back
+- ref: C97
+  x: 185.09
+  y: 89.69
+  rot: -75.0
+  side: back
+- ref: D1
+  x: 240.25
+  y: 72.11
+  side: back
+- ref: D10
+  x: 235.95
+  y: 72.1
+  side: back
+- ref: D11
+  x: 177.14
+  y: 88.14
+  rot: 180.0
+  side: back
+- ref: D12
+  x: 169.62
+  y: 69.39
+  rot: 180.0
+- ref: D14
+  x: 179.53
+  y: 49.33
+  rot: 180.0
+  side: back
+- ref: D15
+  x: 170.5
+  y: 80.95
+  side: back
+- ref: D16
+  x: 207.47
+  y: 93.42
+  rot: 180.0
+  side: back
+- ref: D17
+  x: 170.47
+  y: 79.35
+  side: back
+- ref: D18
+  x: 173.28
+  y: 69.39
+  rot: 180.0
+- ref: D19
+  x: 171.45
+  y: 69.39
+  rot: 180.0
+- ref: D2
+  x: 216.59
+  y: 90.14
+  rot: -90.0
+  side: back
+- ref: D20
+  x: 175.36
+  y: 62.69
+  rot: 180.0
+  side: back
+- ref: D21
+  x: 170.47
+  y: 77.41
+  side: back
+- ref: D22
+  x: 198.6
+  y: 97.79
+  rot: 180.0
+  side: back
+- ref: D3
+  x: 216.59
+  y: 88.26
+  rot: 90.0
+  side: back
+- ref: D4
+  x: 238.14
+  y: 72.1
+  side: back
+- ref: D5
+  x: 208.94
+  y: 88.6
+  rot: -90.0
+  side: back
+- ref: D6
+  x: 190.2
+  y: 97.23
+  side: back
+- ref: D7
+  x: 192.18
+  y: 97.23
+  rot: 180.0
+  side: back
+- ref: D8
+  x: 194.92
+  y: 97.23
+  rot: 180.0
+  side: back
+- ref: D9
+  x: 229.51
+  y: 73.96
+  rot: 90.0
+  side: back
+- ref: FB1
+  x: 208.36
+  y: 96.06
+  rot: 90.0
+  side: back
+- ref: FB10
+  x: 200.51
+  y: 80.31
+  rot: 180.0
+  side: back
+- ref: FB11
+  x: 168.36
+  y: 85.45
+  side: back
+- ref: FB12
+  x: 196.49
+  y: 95.66
+  rot: 180.0
+  side: back
+- ref: FB13
+  x: 209.91
+  y: 90.17
+  side: back
+- ref: FB2
+  x: 214.6
+  y: 88.26
+  rot: 180.0
+  side: back
+- ref: FB3
+  x: 214.6
+  y: 90.14
+  rot: 180.0
+  side: back
+- ref: FB4
+  x: 222.91
+  y: 80.3
+  rot: 180.0
+  side: back
+- ref: FB5
+  x: 222.91
+  y: 83.05
+  rot: 180.0
+  side: back
+- ref: FB6
+  x: 203.3
+  y: 64.14
+  rot: 180.0
+- ref: FB7
+  x: 214.93
+  y: 69.39
+  rot: 90.0
+  side: back
+- ref: FB8
+  x: 216.96
+  y: 84.29
+- ref: FB9
+  x: 197.51
+  y: 65.0
+  rot: 90.0
+- ref: J1
+  x: 215.18
+  y: 99.26
+  rot: 90.0
+  side: back
+- ref: J2
+  x: 219.93
+  y: 82.44
+  rot: 90.0
+  side: back
+- ref: J3
+  x: 203.2
+  y: 90.32
+  rot: 90.0
+  side: back
+- ref: J4
+  x: 173.66
+  y: 78.33
+  rot: 90.0
+  side: back
+- ref: J6
+  x: 236.22
+  y: 100.48
+  rot: -90.0
+  side: back
+- ref: L1
+  x: 219.66
+  y: 75.84
+  rot: -90.0
+  side: back
+- ref: L2
+  x: 217.17
+  y: 66.52
+  rot: 180.0
+  side: back
+- ref: L3
+  x: 179.73
+  y: 90.83
+  rot: -165.0
+  side: back
+- ref: L4
+  x: 182.87
+  y: 87.26
+  side: back
+- ref: L6
+  x: 184.08
+  y: 89.65
+  rot: -165.0
+  side: back
+- ref: LED1
+  x: 190.45
+  y: 54.13
+  rot: 120.0
+- ref: LED10
+  x: 181.13
+  y: 88.98
+  rot: -150.0
+- ref: LED11
+  x: 177.7
+  y: 76.23
+  rot: 180.0
+- ref: LED12
+  x: 181.13
+  y: 63.47
+  rot: 150.0
+- ref: LED2
+  x: 203.18
+  y: 50.69
+  rot: 90.0
+- ref: LED3
+  x: 215.95
+  y: 54.1
+  rot: 60.0
+- ref: LED4
+  x: 225.25
+  y: 63.45
+  rot: 30.0
+- ref: LED5
+  x: 228.67
+  y: 76.17
+- ref: LED6
+  x: 225.3
+  y: 88.93
+  rot: -30.0
+- ref: LED7
+  x: 215.98
+  y: 98.28
+  rot: -60.0
+- ref: LED8
+  x: 203.22
+  y: 101.68
+  rot: -90.0
+- ref: LED9
+  x: 190.47
+  y: 98.3
+  rot: -120.0
+- ref: Q1
+  x: 187.13
+  y: 68.2
+  rot: -90.0
+  side: back
+- ref: Q10
+  x: 206.27
+  y: 96.52
+  rot: -90.0
+  side: back
+- ref: Q2
+  x: 231.6
+  y: 73.96
+  rot: 180.0
+  side: back
+- ref: Q3
+  x: 209.3
+  y: 72.09
+  side: back
+- ref: Q4
+  x: 195.12
+  y: 51.1
+  side: back
+- ref: Q5
+  x: 166.67
+  y: 85.09
+- ref: Q6
+  x: 185.6
+  y: 71.42
+  rot: 180.0
+  side: back
+- ref: Q7
+  x: 171.81
+  y: 85.17
+  rot: 90.0
+- ref: R1
+  x: 239.11
+  y: 63.61
+  rot: 180.0
+  side: back
+- ref: R10
+  x: 173.79
+  y: 58.22
+  rot: 180.0
+  side: back
+- ref: R100
+  x: 240.23
+  y: 83.31
+  rot: 180.0
+  side: back
+- ref: R101
+  x: 188.87
+  y: 78.49
+  rot: -90.0
+  side: back
+- ref: R102
+  x: 189.84
+  y: 76.5
+  rot: -90.0
+  side: back
+- ref: R103
+  x: 209.2
+  y: 61.66
+  side: back
+- ref: R104
+  x: 197.26
+  y: 60.66
+  rot: 180.0
+  side: back
+- ref: R105
+  x: 197.26
+  y: 59.74
+  rot: 180.0
+  side: back
+- ref: R106
+  x: 198.02
+  y: 78.54
+  side: back
+- ref: R108
+  x: 222.3
+  y: 68.99
+  rot: 90.0
+  side: back
+- ref: R109
+  x: 240.62
+  y: 70.74
+  rot: -90.0
+  side: back
+- ref: R11
+  x: 192.84
+  y: 47.96
+  rot: 180.0
+  side: back
+- ref: R110
+  x: 236.41
+  y: 70.73
+  rot: 90.0
+  side: back
+- ref: R111
+  x: 196.14
+  y: 80.47
+  side: back
+- ref: R112
+  x: 170.99
+  y: 68.02
+  rot: -90.0
+- ref: R114
+  x: 178.03
+  y: 59.21
+  rot: -90.0
+  side: back
+- ref: R116
+  x: 198.02
+  y: 81.48
+  side: back
+- ref: R117
+  x: 171.81
+  y: 83.24
+- ref: R119
+  x: 187.92
+  y: 70.42
+  rot: 180.0
+  side: back
+- ref: R12
+  x: 197.94
+  y: 51.15
+  rot: 90.0
+  side: back
+- ref: R120
+  x: 187.92
+  y: 72.45
+  side: back
+- ref: R122
+  x: 183.74
+  y: 71.22
+  rot: -90.0
+  side: back
+- ref: R123
+  x: 184.76
+  y: 84.38
+  rot: 180.0
+  side: back
+- ref: R124
+  x: 182.85
+  y: 71.22
+  rot: 90.0
+  side: back
+- ref: R127
+  x: 181.47
+  y: 90.36
+  rot: -165.0
+  side: back
+- ref: R128
+  x: 184.76
+  y: 83.41
+  rot: 180.0
+  side: back
+- ref: R129
+  x: 193.9
+  y: 89.71
+  rot: -90.0
+  side: back
+- ref: R130
+  x: 192.94
+  y: 89.71
+  rot: -90.0
+  side: back
+- ref: R131
+  x: 235.25
+  y: 96.93
+  rot: 180.0
+  side: back
+- ref: R132
+  x: 237.19
+  y: 96.93
+  side: back
+- ref: R133
+  x: 229.41
+  y: 100.03
+  rot: 180.0
+  side: back
+- ref: R134
+  x: 229.41
+  y: 101.04
+  rot: 180.0
+  side: back
+- ref: R135
+  x: 229.41
+  y: 102.06
+  rot: 180.0
+  side: back
+- ref: R136
+  x: 229.41
+  y: 99.01
+  rot: 180.0
+  side: back
+- ref: R137
+  x: 169.47
+  y: 86.0
+  rot: 180.0
+- ref: R138
+  x: 178.94
+  y: 60.99
+  rot: 90.0
+  side: back
+- ref: R14
+  x: 222.76
+  y: 65.76
+  rot: 180.0
+  side: back
+- ref: R142
+  x: 200.94
+  y: 55.24
+  rot: -90.0
+  side: back
+- ref: R143
+  x: 208.15
+  y: 55.22
+  rot: 90.0
+  side: back
+- ref: R146
+  x: 187.93
+  y: 74.6
+  rot: -90.0
+  side: back
+- ref: R147
+  x: 197.33
+  y: 101.78
+  rot: -90.0
+  side: back
+- ref: R15
+  x: 231.55
+  y: 85.29
+  rot: -90.0
+  side: back
+- ref: R16
+  x: 229.62
+  y: 85.29
+  rot: -90.0
+  side: back
+- ref: R17
+  x: 230.58
+  y: 85.29
+  rot: -90.0
+  side: back
+- ref: R18
+  x: 219.33
+  y: 90.14
+  rot: -90.0
+  side: back
+- ref: R19
+  x: 219.33
+  y: 88.26
+  rot: 90.0
+  side: back
+- ref: R2
+  x: 197.26
+  y: 61.57
+  rot: 180.0
+  side: back
+- ref: R20
+  x: 232.77
+  y: 83.57
+  rot: 180.0
+  side: back
+- ref: R21
+  x: 232.77
+  y: 81.64
+  rot: 180.0
+  side: back
+- ref: R22
+  x: 231.24
+  y: 79.04
+  rot: -90.0
+  side: back
+- ref: R23
+  x: 229.72
+  y: 93.88
+  rot: -90.0
+  side: back
+- ref: R24
+  x: 228.75
+  y: 93.88
+  rot: -90.0
+  side: back
+- ref: R25
+  x: 231.24
+  y: 70.31
+  rot: 180.0
+  side: back
+- ref: R26
+  x: 229.51
+  y: 71.51
+  rot: 90.0
+  side: back
+- ref: R28
+  x: 192.84
+  y: 52.32
+  rot: 180.0
+  side: back
+- ref: R29
+  x: 211.23
+  y: 72.09
+  rot: 90.0
+  side: back
+- ref: R3
+  x: 209.25
+  y: 67.11
+  rot: 180.0
+  side: back
+- ref: R30
+  x: 169.16
+  y: 68.02
+  rot: 90.0
+- ref: R31
+  x: 207.49
+  y: 72.59
+  rot: 90.0
+  side: back
+- ref: R32
+  x: 197.26
+  y: 63.59
+  rot: 180.0
+  side: back
+- ref: R33
+  x: 197.26
+  y: 62.59
+  rot: 180.0
+  side: back
+- ref: R34
+  x: 189.08
+  y: 89.71
+  rot: -90.0
+  side: back
+- ref: R35
+  x: 231.24
+  y: 72.24
+  side: back
+- ref: R36
+  x: 231.24
+  y: 69.34
+  rot: 180.0
+  side: back
+- ref: R38
+  x: 191.11
+  y: 58.32
+  rot: 90.0
+  side: back
+- ref: R39
+  x: 227.18
+  y: 85.14
+  rot: 180.0
+  side: back
+- ref: R4
+  x: 211.12
+  y: 67.11
+  side: back
+- ref: R40
+  x: 169.98
+  y: 84.58
+  rot: 90.0
+- ref: R41
+  x: 207.19
+  y: 55.24
+  rot: 90.0
+  side: back
+- ref: R42
+  x: 189.26
+  y: 96.2
+  rot: 180.0
+  side: back
+- ref: R43
+  x: 193.29
+  y: 96.24
+  side: back
+- ref: R44
+  x: 226.2
+  y: 70.57
+  side: back
+- ref: R45
+  x: 222.76
+  y: 66.67
+  rot: 180.0
+  side: back
+- ref: R46
+  x: 224.84
+  y: 71.03
+  rot: 90.0
+  side: back
+- ref: R47
+  x: 223.93
+  y: 71.02
+  rot: -90.0
+  side: back
+- ref: R48
+  x: 192.63
+  y: 69.65
+  rot: 180.0
+  side: back
+- ref: R49
+  x: 191.31
+  y: 93.17
+  rot: 90.0
+  side: back
+- ref: R5
+  x: 172.82
+  y: 68.02
+  rot: -90.0
+- ref: R50
+  x: 195.71
+  y: 92.05
+  rot: 180.0
+  side: back
+- ref: R51
+  x: 182.88
+  y: 86.31
+  rot: 180.0
+  side: back
+- ref: R54
+  x: 216.81
+  y: 64.79
+  side: back
+- ref: R55
+  x: 220.57
+  y: 64.79
+  rot: 180.0
+  side: back
+- ref: R56
+  x: 190.74
+  y: 95.76
+  rot: 90.0
+  side: back
+- ref: R57
+  x: 191.65
+  y: 95.76
+  rot: 90.0
+  side: back
+- ref: R58
+  x: 209.04
+  y: 98.76
+  rot: 180.0
+  side: back
+- ref: R59
+  x: 206.38
+  y: 94.61
+  side: back
+- ref: R6
+  x: 238.59
+  y: 70.73
+  rot: -90.0
+  side: back
+- ref: R60
+  x: 209.21
+  y: 62.99
+  side: back
+- ref: R63
+  x: 212.19
+  y: 72.09
+  rot: -90.0
+  side: back
+- ref: R64
+  x: 200.56
+  y: 101.68
+  rot: 90.0
+- ref: R66
+  x: 173.79
+  y: 56.29
+  rot: 180.0
+  side: back
+- ref: R67
+  x: 171.81
+  y: 82.22
+- ref: R68
+  x: 196.19
+  y: 83.52
+  side: back
+- ref: R69
+  x: 196.19
+  y: 84.18
+  side: back
+- ref: R7
+  x: 185.54
+  y: 52.51
+  rot: -90.0
+  side: back
+- ref: R70
+  x: 209.2
+  y: 63.86
+  side: back
+- ref: R71
+  x: 209.2
+  y: 64.87
+  side: back
+- ref: R72
+  x: 209.2
+  y: 65.87
+  side: back
+- ref: R73
+  x: 206.27
+  y: 55.24
+  rot: 90.0
+  side: back
+- ref: R74
+  x: 196.19
+  y: 85.14
+  side: back
+- ref: R75
+  x: 209.02
+  y: 102.26
+  rot: -90.0
+  side: back
+- ref: R76
+  x: 196.19
+  y: 85.8
+  side: back
+- ref: R77
+  x: 223.27
+  y: 68.99
+  rot: 90.0
+  side: back
+- ref: R78
+  x: 192.63
+  y: 71.63
+  side: back
+- ref: R8
+  x: 186.49
+  y: 52.52
+  rot: -90.0
+  side: back
+- ref: R81
+  x: 196.19
+  y: 86.46
+  side: back
+- ref: R82
+  x: 235.05
+  y: 79.04
+  rot: -90.0
+  side: back
+- ref: R83
+  x: 205.46
+  y: 93.7
+  side: back
+- ref: R84
+  x: 200.56
+  y: 93.7
+  side: back
+- ref: R85
+  x: 196.44
+  y: 91.08
+  side: back
+- ref: R86
+  x: 196.44
+  y: 88.19
+  rot: 180.0
+  side: back
+- ref: R87
+  x: 191.01
+  y: 89.71
+  rot: -90.0
+  side: back
+- ref: R88
+  x: 196.44
+  y: 89.15
+  rot: 180.0
+  side: back
+- ref: R89
+  x: 182.88
+  y: 85.34
+  rot: 180.0
+  side: back
+- ref: R9
+  x: 187.05
+  y: 78.49
+  rot: -90.0
+  side: back
+- ref: R90
+  x: 196.44
+  y: 90.12
+  rot: 180.0
+  side: back
+- ref: R91
+  x: 229.41
+  y: 97.99
+  side: back
+- ref: R92
+  x: 187.96
+  y: 78.49
+  rot: -90.0
+  side: back
+- ref: R93
+  x: 184.76
+  y: 82.45
+  side: back
+- ref: R94
+  x: 184.76
+  y: 81.53
+  side: back
+- ref: R95
+  x: 184.75
+  y: 80.62
+  side: back
+- ref: R96
+  x: 184.76
+  y: 78.94
+  side: back
+- ref: R97
+  x: 186.13
+  y: 78.49
+  rot: -90.0
+  side: back
+- ref: R98
+  x: 180.85
+  y: 82.44
+  side: back
+- ref: R99
+  x: 240.23
+  y: 81.79
+  rot: 180.0
+  side: back
+- ref: SW1
+  x: 169.01
+  y: 57.35
+  rot: 90.0
+  side: back
+- ref: SW2
+  x: 203.2
+  y: 76.2
+- ref: SW3
+  x: 181.08
+  y: 47.83
+  rot: -90.0
+- ref: U1
+  x: 190.27
+  y: 84.41
+  side: back
+- ref: U10
+  x: 220.78
+  y: 72.69
+  rot: 180.0
+  side: back
+- ref: U11
+  x: 197.36
+  y: 70.61
+  rot: 90.0
+  side: back
+- ref: U12
+  x: 220.22
+  y: 66.52
+  rot: 90.0
+  side: back
+- ref: U13
+  x: 204.22
+  y: 102.01
+  rot: -90.0
+  side: back
+- ref: U15
+  x: 178.63
+  y: 66.8
+  rot: -90.0
+  side: back
+- ref: U17
+  x: 193.19
+  y: 93.17
+  rot: -90.0
+  side: back
+- ref: U18
+  x: 192.84
+  y: 51.1
+  rot: -90.0
+  side: back
+- ref: U2
+  x: 203.2
+  y: 63.42
+  rot: 180.0
+  side: back
+- ref: U20
+  x: 180.7
+  y: 74.17
+  rot: -90.0
+  side: back
+- ref: U3
+  x: 237.45
+  y: 66.99
+  rot: -90.0
+  side: back
+- ref: U4
+  x: 238.68
+  y: 75.41
+- ref: U5
+  x: 167.69
+  y: 75.41
+- ref: U6
+  x: 186.74
+  y: 58.17
+  rot: 180.0
+  side: back
+- ref: U7
+  x: 191.62
+  y: 54.97
+  side: back
+- ref: U8
+  x: 231.55
+  y: 89.56
+  side: back
+- ref: U9
+  x: 227.63
+  y: 81.94
+  rot: 180.0
+  side: back
+- ref: USB1
+  x: 191.19
+  y: 98.83
+  rot: 90.0
+  side: back
+- ref: X1
+  x: 210.26
+  y: 68.73
+  side: back
+- ref: X2
+  x: 188.26
+  y: 92.0
+  side: back
+copper_pours:
+- net: +1V8
+  layers: [B.Cu, F.Cu]
+- net: +3.3VA
+  layers: [B.Cu, F.Cu]
+- net: +3V3
+  layers: [B.Cu, F.Cu, In1.Cu]
+- net: +5V
+  layers: [B.Cu, F.Cu, In1.Cu]
+- net: /DAC/AMP_CTL
+  layers: [B.Cu]
+- net: /DAC/MICDET
+  layers: [B.Cu, F.Cu]
+- net: /DAC/PA_5V
+  layers: [B.Cu]
+- net: /DAC/SKP-
+  layers: [B.Cu]
+- net: /DAC/SPK+
+  layers: [B.Cu]
+- net: /ESP32/SPI_CLK
+  layers: [B.Cu, F.Cu, In1.Cu]
+- net: /ESP32/SPI_CS0
+  layers: [B.Cu, F.Cu, In1.Cu]
+- net: /ESP32/SPI_D
+  layers: [B.Cu, F.Cu, In1.Cu]
+- net: /ESP32/SPI_HD
+  layers: [B.Cu, F.Cu, In1.Cu]
+- net: /ESP32/SPI_Q
+  layers: [B.Cu, F.Cu, In1.Cu]
+- net: /ESP32/SPI_WP
+  layers: [B.Cu, F.Cu, In1.Cu]
+- net: /LED & Connector/RGB12_OUT
+  layers: [B.Cu, F.Cu]
+- net: /LED & Connector/WS2812_DIN
+  layers: [B.Cu, F.Cu]
+- net: /Power/3V3_EN
+  layers: [B.Cu]
+- net: /Power/3V3_PG
+  layers: [B.Cu, F.Cu]
+- net: /Power/USB_D_N
+  layers: [B.Cu, F.Cu]
+- net: /Power/USB_D_P
+  layers: [B.Cu]
+- net: /Power/USB_IN_D_N
+  layers: [B.Cu]
+- net: /Power/USB_IN_D_P
+  layers: [B.Cu]
+- net: /Power/USB_SEL
+  layers: [B.Cu, F.Cu]
+- net: /XMOS/BOOT_SEL
+  layers: [B.Cu]
+- net: /XMOS/MIC_CLK
+  layers: [B.Cu]
+- net: /XMOS/MIC_CLK_M
+  layers: [B.Cu, F.Cu]
+- net: /XMOS/MIC_DATA
+  layers: [B.Cu]
+- net: /XMOS/MIC_DATA_M
+  layers: [B.Cu, F.Cu]
+- net: /XMOS/Mute_EN
+  layers: [B.Cu]
+- net: /XMOS/QSPI_CLK
+  layers: [B.Cu]
+- net: /XMOS/QSPI_CS_N
+  layers: [B.Cu, F.Cu]
+- net: /XMOS/QSPI_D0
+  layers: [B.Cu, F.Cu]
+- net: /XMOS/QSPI_D1
+  layers: [B.Cu, F.Cu]
+- net: /XMOS/QSPI_D2
+  layers: [B.Cu]
+- net: /XMOS/QSPI_D3
+  layers: [B.Cu]
+- net: /XMOS/RST_N
+  layers: [B.Cu, F.Cu, In1.Cu]
+- net: /XMOS/SPI_CLK
+  layers: [B.Cu]
+- net: /XMOS/SPI_CS_N
+  layers: [B.Cu, F.Cu]
+- net: /XMOS/TCK
+  layers: [B.Cu, F.Cu, In1.Cu]
+- net: /XMOS/TDI
+  layers: [B.Cu, F.Cu, In1.Cu]
+- net: /XMOS/TDO
+  layers: [B.Cu, F.Cu, In1.Cu]
+- net: /XMOS/TMS
+  layers: [B.Cu, F.Cu, In1.Cu]
+- net: /XMOS/VBUS_DETEC
+  layers: [B.Cu, F.Cu]
+- net: /XMOS/XL_DN0
+  layers: [B.Cu, F.Cu]
+- net: /XMOS/XL_DN1
+  layers: [B.Cu, F.Cu]
+- net: /XMOS/XL_UP0
+  layers: [B.Cu, F.Cu]
+- net: /XMOS/XL_UP1
+  layers: [B.Cu, F.Cu]
+- net: /XMOS/XMOS_MUTE_DET
+  layers: [B.Cu, F.Cu]
+- net: /XMOS/XOD31
+  layers: [B.Cu]
+- net: /XMOS/XOD32
+  layers: [B.Cu]
+- net: /XMOS/XOD33
+  layers: [B.Cu]
+- net: /XMOS/XOD43
+  layers: [B.Cu]
+- net: 0.9V
+  layers: [B.Cu]
+- net: AUDIO_PA_EN
+  layers: [B.Cu, F.Cu]
+- net: Audio_DET
+  layers: [B.Cu]
+- net: BUT_A
+  layers: [B.Cu, F.Cu]
+- net: ECO_A
+  layers: [B.Cu]
+- net: ECO_B
+  layers: [B.Cu]
+- net: ESP_3V3
+  layers: [B.Cu, F.Cu]
+- net: ESP_BOOT
+  layers: [B.Cu, In1.Cu]
+- net: ESP_IO40
+  layers: [B.Cu, F.Cu]
+- net: ESP_IO41
+  layers: [B.Cu, F.Cu]
+- net: ESP_IO42
+  layers: [B.Cu, F.Cu]
+- net: ESP_IO48
+  layers: [B.Cu, F.Cu]
+- net: ESP_MUTE_DET
+  layers: [B.Cu, F.Cu, In1.Cu]
+- net: ESP_RST
+  layers: [B.Cu, In1.Cu]
+- net: ESP_RX0
+  layers: [B.Cu]
+- net: ESP_TX0
+  layers: [B.Cu]
+- net: ESP_USB_N
+  layers: [B.Cu, F.Cu]
+- net: ESP_USB_P
+  layers: [B.Cu, F.Cu]
+- net: ESP_WS2812
+  layers: [B.Cu, F.Cu]
+- net: GND
+  layers: [B.Cu, F.Cu, In1.Cu, In2.Cu]
+- net: GNDA
+  layers: [B.Cu, In2.Cu]
+- net: GND_SHELL
+  layers: [B.Cu, F.Cu, In1.Cu, In2.Cu]
+- net: GROVE_PWR
+  layers: [B.Cu, F.Cu]
+- net: GROVE_SCL
+  layers: [B.Cu, F.Cu]
+- net: GROVE_SDA
+  layers: [B.Cu, F.Cu]
+- net: Grove_5V
+  layers: [B.Cu, F.Cu]
+- net: I2C2_SCL
+  layers: [B.Cu, F.Cu]
+- net: I2C2_SDA
+  layers: [B.Cu, F.Cu]
+- net: I2C_SCL
+  layers: [B.Cu, F.Cu]
+- net: I2C_SDA
+  layers: [B.Cu, F.Cu]
+- net: I2S2_BCLK
+  layers: [B.Cu, F.Cu]
+- net: I2S2_DATA
+  layers: [B.Cu, F.Cu]
+- net: I2S2_LRCLK
+  layers: [B.Cu, F.Cu]
+- net: I2S2_MCLK
+  layers: [B.Cu, F.Cu]
+- net: I2S_BCLK
+  layers: [B.Cu, F.Cu]
+- net: I2S_DIN_ESP
+  layers: [B.Cu, F.Cu]
+- net: I2S_DIN_SEC
+  layers: [B.Cu, F.Cu]
+- net: I2S_LRCK
+  layers: [B.Cu, F.Cu]
+- net: I2S_MCLK
+  layers: [B.Cu, F.Cu, In1.Cu]
+- net: MUTE_ON
+  layers: [B.Cu, F.Cu]
+- net: RST_DAC
+  layers: [B.Cu, F.Cu]
+- net: VBUS
+  layers: [B.Cu, F.Cu]
+- net: VDD
+  layers: [B.Cu, F.Cu, In1.Cu]
+- net: VDDIO
+  layers: [B.Cu, F.Cu, In1.Cu]
+- net: VDD_MIC
+  layers: [B.Cu, F.Cu]
+- net: VDD_SPI
+  layers: [B.Cu, F.Cu, In1.Cu]
+- net: WS2812_5V
+  layers: [B.Cu, F.Cu]
+- net: WS2812_PWR
+  layers: [B.Cu, F.Cu]
+- net: XMOS_USB_N
+  layers: [B.Cu, F.Cu]
+- net: XMOS_USB_P
+  layers: [B.Cu, F.Cu]
+- net: XU316_RST
+  layers: [B.Cu, F.Cu]
+- net: XU316_WS2812
+  layers: [B.Cu]
+- net: unconnected-(ANT2-Pad2)
+  layers: [B.Cu]
+- net: ''
+  layers: [B.Cu, F.Cu, In1.Cu, In2.Cu]
+  keepout: true

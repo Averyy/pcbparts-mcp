@@ -5,6 +5,9 @@ format: kicad_legacy
 description: 'Ultra-high-power VESC variant: 650V DC bus, 100kW+'
 tags: [inverter, motor-control]
 key_ics: [STM32F405]
+outline:
+  width_mm: 160.0
+  height_mm: 90.0
 design_rules:
   layers: 4
   min_trace: 0.19mm
@@ -36,6 +39,18 @@ components:
   manufacturer: Murata Electronics North America
   mpn: GRM188R71E104KA01D
   digikey: 490-1524-1-ND
+- ref: C13
+  value: 100nF
+  footprint: CAPC1608X55
+  manufacturer: Murata Electronics North America
+  mpn: GRM188R71E104KA01D
+  digikey: 490-1524-1-ND
+- ref: C14
+  value: 1nF
+  footprint: CAPC1608X55
+  manufacturer: Murata Electronics North America
+  mpn: GRM188R71H102KA01D
+  digikey: 490-1494-1-ND
 - ref: C15
   value: 100nF
   footprint: CAPC1608X55
@@ -84,6 +99,24 @@ components:
   manufacturer: Murata Electronics North America
   mpn: GRM188R71E104KA01D
   digikey: 490-1524-1-ND
+- ref: C22
+  value: 100nF
+  footprint: CAPC1608X55
+  manufacturer: Murata Electronics North America
+  mpn: GRM188R71E104KA01D
+  digikey: 490-1524-1-ND
+- ref: C23
+  value: 100pF
+  footprint: CAPC1608X55
+  manufacturer: KEMET
+  mpn: C0603C101J5GACTU
+  digikey: 399-1061-1-ND
+- ref: C24
+  value: 100nF
+  footprint: CAPC1608X55
+  manufacturer: Murata Electronics North America
+  mpn: GRM188R71E104KA01D
+  digikey: 490-1524-1-ND
 - ref: C25
   value: 100nF
   footprint: CAPC1608X55
@@ -114,6 +147,12 @@ components:
   manufacturer: Murata Electronics North America
   mpn: GRM188R71A225KE15D
   digikey: 490-4520-1-ND
+- ref: C3
+  value: 100nF
+  footprint: CAPC1608X55
+  manufacturer: Murata Electronics North America
+  mpn: GRM188R71E104KA01D
+  digikey: 490-1524-1-ND
 - ref: C30
   value: 100nF
   footprint: CAPC1608X55
@@ -145,6 +184,18 @@ components:
   mpn: GRM188R71E104KA01D
   digikey: 490-1524-1-ND
 - ref: C35
+  value: 100nF
+  footprint: CAPC1608X55
+  manufacturer: Murata Electronics North America
+  mpn: GRM188R71E104KA01D
+  digikey: 490-1524-1-ND
+- ref: C36
+  value: 100nF
+  footprint: CAPC1608X55
+  manufacturer: Murata Electronics North America
+  mpn: GRM188R71E104KA01D
+  digikey: 490-1524-1-ND
+- ref: C37
   value: 100nF
   footprint: CAPC1608X55
   manufacturer: Murata Electronics North America
@@ -263,6 +314,40 @@ components:
   manufacturer: Taiyo Yuden
   digikey: 587-2782-1-ND
   voltage: 10V
+- ref: C53
+  value: 2.2nF
+  footprint: CAPC1608X55
+  manufacturer: Murata Electronics North America
+- ref: C54
+  value: 2.2nF
+  footprint: CAPC1608X55
+  manufacturer: Murata Electronics North America
+- ref: C55
+  value: 220pF
+  footprint: CAPC1608X55
+  manufacturer: Murata Electronics North America
+  mpn: GRM1885C1H221JA01D
+  digikey: 490-1435-1-ND
+- ref: C56
+  value: 220pF
+  footprint: CAPC1608X55
+  manufacturer: Murata Electronics North America
+  mpn: GRM1885C1H221JA01D
+  digikey: 490-1435-1-ND
+- ref: C57
+  value: 2.2nF
+  footprint: CAPC1608X55
+  manufacturer: Murata Electronics North America
+- ref: C58
+  value: 2.2nF
+  footprint: CAPC1608X55
+  manufacturer: Murata Electronics North America
+- ref: C59
+  value: 220pF
+  footprint: CAPC1608X55
+  manufacturer: Murata Electronics North America
+  mpn: GRM1885C1H221JA01D
+  digikey: 490-1435-1-ND
 - ref: C6
   value: 4.7uF
   footprint: CAPMP7343X310
@@ -270,6 +355,12 @@ components:
   manufacturer: Vishay Sprague
   digikey: 718-1107-1-ND
   voltage: 50V
+- ref: C60
+  value: 220pF
+  footprint: CAPC1608X55
+  manufacturer: Murata Electronics North America
+  mpn: GRM1885C1H221JA01D
+  digikey: 490-1435-1-ND
 - ref: C61
   value: 2.2nF
   footprint: CAPC1608X55
@@ -389,6 +480,12 @@ components:
   manufacturer: Murata Electronics North America
   mpn: GCM1885C1H150JA16D
   digikey: 490-4957-1-ND
+- ref: C8
+  value: 100pF
+  footprint: CAPC1608X55
+  manufacturer: KEMET
+  mpn: C0603C101J5GACTU
+  digikey: 399-1061-1-ND
 - ref: C80
   value: 15pF
   footprint: CAPC1608X55
@@ -449,6 +546,24 @@ components:
   mpn: C2012X5R1V226M125AC
   manufacturer: TDK Corporation
   digikey: 445-14428-1-ND
+- ref: C9
+  value: 100nF
+  footprint: CAPC1608X55
+  manufacturer: Murata Electronics North America
+  mpn: GRM188R71E104KA01D
+  digikey: 490-1524-1-ND
+- ref: C90
+  value: 100nF
+  footprint: CAPC1608X55
+  manufacturer: Murata Electronics North America
+  mpn: GRM188R71E104KA01D
+  digikey: 490-1524-1-ND
+- ref: C91
+  value: 100nF
+  footprint: CAPC1608X55
+  manufacturer: Murata Electronics North America
+  mpn: GRM188R71E104KA01D
+  digikey: 490-1524-1-ND
 - ref: C92
   value: 100nF
   footprint: CAPC1608X55
@@ -461,6 +576,13 @@ components:
   manufacturer: Murata Electronics North America
   mpn: GRM1885C1H221JA01D
   digikey: 490-1435-1-ND
+- ref: D1
+  value: BAT54S
+  footprint: SOT-23
+  mpn: TBAT54S,LM
+  manufacturer: Toshiba Semiconductor and Storage
+  digikey: TBAT54SLMCT-ND
+  pin_count: 3
 - ref: D10
   value: BAT54S
   footprint: SOT-23
@@ -568,6 +690,48 @@ components:
   manufacturer: Toshiba Semiconductor and Storage
   digikey: TBAT54SLMCT-ND
   pin_count: 3
+- ref: D4
+  value: BAT54S
+  footprint: SOT-23
+  mpn: TBAT54S,LM
+  manufacturer: Toshiba Semiconductor and Storage
+  digikey: TBAT54SLMCT-ND
+  pin_count: 3
+- ref: D5
+  value: BAT54S
+  footprint: SOT-23
+  mpn: TBAT54S,LM
+  manufacturer: Toshiba Semiconductor and Storage
+  digikey: TBAT54SLMCT-ND
+  pin_count: 3
+- ref: D6
+  value: BAT54S
+  footprint: SOT-23
+  mpn: TBAT54S,LM
+  manufacturer: Toshiba Semiconductor and Storage
+  digikey: TBAT54SLMCT-ND
+  pin_count: 3
+- ref: D7
+  value: BAT54S
+  footprint: SOT-23
+  mpn: TBAT54S,LM
+  manufacturer: Toshiba Semiconductor and Storage
+  digikey: TBAT54SLMCT-ND
+  pin_count: 3
+- ref: D8
+  value: BAT54S
+  footprint: SOT-23
+  mpn: TBAT54S,LM
+  manufacturer: Toshiba Semiconductor and Storage
+  digikey: TBAT54SLMCT-ND
+  pin_count: 3
+- ref: D9
+  value: BAT54S
+  footprint: SOT-23
+  mpn: TBAT54S,LM
+  manufacturer: Toshiba Semiconductor and Storage
+  digikey: TBAT54SLMCT-ND
+  pin_count: 3
 - ref: DS1
   value: red LED
   footprint: '0603'
@@ -623,6 +787,18 @@ components:
 - ref: DZ5
   value: MMSZ52XXB
   footprint: SOD-123
+- ref: E1
+  value: BEAD-220ohm@100khz
+  footprint: INDC2012X130
+  manufacturer: Murata Electronics North America
+  mpn: BLM21PG221SN1D
+  digikey: 490-1054-1-ND
+- ref: E2
+  value: BEAD-220ohm@100khz
+  footprint: INDC2012X130
+  manufacturer: Murata Electronics North America
+  mpn: BLM21PG221SN1D
+  digikey: 490-1054-1-ND
 - ref: E3
   value: BEAD-220ohm@100khz
   footprint: INDC2012X130
@@ -895,6 +1071,32 @@ components:
   manufacturer: Yageo
   mpn: RC0603FR-0722KL
   digikey: 311-22.0KHRCT-ND
+- ref: R115
+  value: 1kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-071KL
+  digikey: 311-1.00KHRCT-ND
+- ref: R116
+  value: 1kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-071KL
+  digikey: 311-1.00KHRCT-ND
+  pulldown: R115.2
+- ref: R117
+  value: 1kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-071KL
+  digikey: 311-1.00KHRCT-ND
+- ref: R118
+  value: 1kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-071KL
+  digikey: 311-1.00KHRCT-ND
+  pulldown: R117.2
 - ref: R119
   value: 1kohm
   footprint: RESC1608X50
@@ -1038,6 +1240,12 @@ components:
   manufacturer: Yageo
   mpn: RC0603FR-071KL
   digikey: 311-1.00KHRCT-ND
+- ref: R14
+  value: 10kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-0710KL
+  digikey: 311-10.0KHRCT-ND
 - ref: R140
   value: 10kohm
   footprint: RESC1608X50
@@ -1063,7 +1271,45 @@ components:
   mpn: RC0603FR-0710KL
   digikey: 311-10.0KHRCT-ND
   pulldown: Q3.2
+- ref: R144
+  value: 10kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-0710KL
+  digikey: 311-10.0KHRCT-ND
+- ref: R145
+  value: 1kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-071KL
+  digikey: 311-1.00KHRCT-ND
+  pulldown: U4.6
+- ref: R146
+  value: 10kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-0710KL
+  digikey: 311-10.0KHRCT-ND
+- ref: R147
+  value: 10kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-0710KL
+  digikey: 311-10.0KHRCT-ND
+- ref: R148
+  value: 1kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-071KL
+  digikey: 311-1.00KHRCT-ND
+  pulldown: U10.6
 - ref: R149
+  value: 10kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-0710KL
+  digikey: 311-10.0KHRCT-ND
+- ref: R15
   value: 10kohm
   footprint: RESC1608X50
   manufacturer: Yageo
@@ -1096,6 +1342,25 @@ components:
   mpn: RC0603FR-071KL
   digikey: 311-1.00KHRCT-ND
   pulldown: /Protected GPIOs/IN2
+- ref: R16
+  value: 10kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-0710KL
+  digikey: 311-10.0KHRCT-ND
+  pulldown: U3.3
+- ref: R17
+  value: 8.87kohm
+  footprint: RESC1608X50
+- ref: R18
+  value: 10kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-0710KL
+  digikey: 311-10.0KHRCT-ND
+- ref: R19
+  value: 8.87kohm
+  footprint: RESC1608X50
 - ref: R2
   value: 10kohm
   footprint: RESC1608X50
@@ -1103,12 +1368,43 @@ components:
   mpn: RC0603FR-0710KL
   digikey: 311-10.0KHRCT-ND
   pulldown: /STM32F4/ADC_TEMP
+- ref: R20
+  value: 22ohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-0722RL
+  digikey: 311-22.0HRCT-ND
+- ref: R21
+  value: 22ohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-0722RL
+  digikey: 311-22.0HRCT-ND
 - ref: R22
   value: 100ohm
   footprint: RESC1608X50
   manufacturer: Yageo
   mpn: RC0603FR-07100RL
   digikey: 311-100HRCT-ND
+- ref: R23
+  value: 1kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-071KL
+  digikey: 311-1.00KHRCT-ND
+- ref: R24
+  value: 10kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-0710KL
+  digikey: 311-10.0KHRCT-ND
+  pulldown: U4.3
+- ref: R25
+  value: 10kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-0710KL
+  digikey: 311-10.0KHRCT-ND
 - ref: R26
   value: 4.7kohm
   footprint: RESC1608X50
@@ -1169,6 +1465,18 @@ components:
   manufacturer: Yageo
   mpn: RC0603FR-074K7L
   digikey: 311-4.70KHRCT-ND
+- ref: R34
+  value: 5.6kohm
+  footprint: RESC1608X50
+- ref: R35
+  value: 5.6kohm
+  footprint: RESC1608X50
+- ref: R36
+  value: 10kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-0710KL
+  digikey: 311-10.0KHRCT-ND
 - ref: R37
   value: 18mohm
   footprint: CAPC1632X76
@@ -1181,6 +1489,68 @@ components:
   manufacturer: Yageo
   mpn: RC0603FR-07100RL
   digikey: 311-100HRCT-ND
+- ref: R39
+  value: 10kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-0710KL
+  digikey: 311-10.0KHRCT-ND
+- ref: R4
+  value: 5.6kohm
+  footprint: RESC1608X50
+- ref: R40
+  value: 10kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-0710KL
+  digikey: 311-10.0KHRCT-ND
+  pulldown: U12.3
+- ref: R41
+  value: 8.87kohm
+  footprint: RESC1608X50
+- ref: R42
+  value: 10kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-0710KL
+  digikey: 311-10.0KHRCT-ND
+- ref: R43
+  value: 8.87kohm
+  footprint: RESC1608X50
+- ref: R44
+  value: 22ohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-0722RL
+  digikey: 311-22.0HRCT-ND
+- ref: R45
+  value: 22ohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-0722RL
+  digikey: 311-22.0HRCT-ND
+- ref: R46
+  value: 1kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-071KL
+  digikey: 311-1.00KHRCT-ND
+- ref: R47
+  value: 10kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-0710KL
+  digikey: 311-10.0KHRCT-ND
+  pulldown: U10.3
+- ref: R48
+  value: 10kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-0710KL
+  digikey: 311-10.0KHRCT-ND
+- ref: R5
+  value: 5.6kohm
+  footprint: RESC1608X50
 - ref: R50
   value: 5.6kohm
   footprint: RESC1608X50
@@ -1230,6 +1600,12 @@ components:
   manufacturer: Yageo
   mpn: RC0603FR-0722RL
   digikey: 311-22.0HRCT-ND
+- ref: R6
+  value: 10kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-0710KL
+  digikey: 311-10.0KHRCT-ND
 - ref: R60
   value: 1kohm
   footprint: RESC1608X50
@@ -1249,6 +1625,25 @@ components:
   manufacturer: Yageo
   mpn: RC0603FR-0710KL
   digikey: 311-10.0KHRCT-ND
+- ref: R64
+  value: 1kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-071KL
+  digikey: 311-1.00KHRCT-ND
+- ref: R65
+  value: 100kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-07100KL
+  digikey: 311-100KHRCT-ND
+- ref: R66
+  value: 270kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-07270KL
+  digikey: 311-270KHRCT-ND
+  pulldown: /STM32F4/ADC_15
 - ref: R67
   value: 1kohm
   footprint: RESC1608X50
@@ -1280,6 +1675,18 @@ components:
   manufacturer: Yageo
   mpn: RC0603FR-0760R4L
   digikey: 311-60.4HRCT-ND
+- ref: R71
+  value: 22ohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-0722RL
+  digikey: 311-22.0HRCT-ND
+- ref: R72
+  value: 22ohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-0722RL
+  digikey: 311-22.0HRCT-ND
 - ref: R73
   value: 22ohm
   footprint: RESC1608X50
@@ -1299,13 +1706,91 @@ components:
   mpn: RC0603FR-0710KL
   digikey: 311-10.0KHRCT-ND
   pulldown: U11.3
+- ref: R76
+  value: 2kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-072KL
+  digikey: 311-2.00KHRCT-ND
+- ref: R77
+  value: 2kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-072KL
+  digikey: 311-2.00KHRCT-ND
+- ref: R78
+  value: 100ohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-07100RL
+  digikey: 311-100HRCT-ND
+- ref: R79
+  value: 100ohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-07100RL
+  digikey: 311-100HRCT-ND
 - ref: R8
   value: 10kohm
   footprint: RESC1608X50
   manufacturer: Yageo
   mpn: RC0603FR-0710KL
   digikey: 311-10.0KHRCT-ND
+- ref: R80
+  value: 100ohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-07100RL
+  digikey: 311-100HRCT-ND
+- ref: R81
+  value: 100ohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-07100RL
+  digikey: 311-100HRCT-ND
+- ref: R82
+  value: 1kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-071KL
+  digikey: 311-1.00KHRCT-ND
+- ref: R83
+  value: 1kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-071KL
+  digikey: 311-1.00KHRCT-ND
+- ref: R84
+  value: 1kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-071KL
+  digikey: 311-1.00KHRCT-ND
+- ref: R85
+  value: 1kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-071KL
+  digikey: 311-1.00KHRCT-ND
 - ref: R86
+  value: 100ohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-07100RL
+  digikey: 311-100HRCT-ND
+- ref: R87
+  value: 2kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-072KL
+  digikey: 311-2.00KHRCT-ND
+- ref: R88
+  value: 2kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-072KL
+  digikey: 311-2.00KHRCT-ND
+- ref: R89
   value: 100ohm
   footprint: RESC1608X50
   manufacturer: Yageo
@@ -1317,6 +1802,48 @@ components:
   manufacturer: Yageo
   mpn: RC0603FR-0710KL
   digikey: 311-10.0KHRCT-ND
+- ref: R90
+  value: 100ohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-07100RL
+  digikey: 311-100HRCT-ND
+- ref: R91
+  value: 100ohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-07100RL
+  digikey: 311-100HRCT-ND
+- ref: R92
+  value: 100ohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-07100RL
+  digikey: 311-100HRCT-ND
+- ref: R93
+  value: 1kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-071KL
+  digikey: 311-1.00KHRCT-ND
+- ref: R94
+  value: 1kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-071KL
+  digikey: 311-1.00KHRCT-ND
+- ref: R95
+  value: 1kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-071KL
+  digikey: 311-1.00KHRCT-ND
+- ref: R96
+  value: 1kohm
+  footprint: RESC1608X50
+  manufacturer: Yageo
+  mpn: RC0603FR-071KL
+  digikey: 311-1.00KHRCT-ND
 - ref: R97
   value: 2kohm
   footprint: RESC1608X50
@@ -1361,12 +1888,26 @@ components:
   digikey: 497-11767-ND
   pin_count: 64
   nc_pins: {'2': '2', '4': '4'}
+- ref: U10
+  value: LM2903DT
+  footprint: SOIC127P600X175-8
+  mpn: LM2903DT
+  manufacturer: STMicroelectronics
+  digikey: 497-1559-1-ND
+  pin_count: 8
 - ref: U11
   value: LM3488
   footprint: SOP65P490X109-8
   manufacturer: Texas Instruments
   mpn: LM3488MM/NOPB
   digikey: LM3488MM/NOPBCT-ND
+  pin_count: 8
+- ref: U12
+  value: OPA2376AIDR
+  footprint: SOIC127P600X175-8
+  mpn: OPA2376AIDR
+  manufacturer: Texas Instruments
+  digikey: 296-22564-1-ND
   pin_count: 8
 - ref: U13
   value: LM1117IMP-v.v
@@ -1435,12 +1976,26 @@ components:
   digikey: APX809-46SRGDICT-ND
   pin_count: 3
 - ref: U21
-  value: NCV78Mxx
+  value: NCV78M12BDTRKG
   footprint: TO-252
   mpn: NCV78M12BDTRKG
   manufacturer: ON Semiconductor
   digikey: NCV78M12BDTRKGOSCT-ND
   pin_count: 3
+- ref: U3
+  value: OPA2376AIDR
+  footprint: SOIC127P600X175-8
+  mpn: OPA2376AIDR
+  manufacturer: Texas Instruments
+  digikey: 296-22564-1-ND
+  pin_count: 8
+- ref: U4
+  value: LM2903DT
+  footprint: SOIC127P600X175-8
+  mpn: LM2903DT
+  manufacturer: STMicroelectronics
+  digikey: 497-1559-1-ND
+  pin_count: 8
 - ref: U5
   value: 7400-TSSOP
   footprint: SOP65P640X110-14
@@ -1532,6 +2087,7 @@ nets:
   - C52.2
   - C72.1
   - C75.1
+  - D1.2
   - D12.2
   - D13.2
   - D14.2
@@ -1542,17 +2098,23 @@ nets:
   - D21.2
   - D22.2
   - D3.2
+  - D6.2
+  - D9.2
   - DS6.2
   - DZ3.1
+  - E1.2
+  - E2.2
   - E3.2
   - E4.2
   - J9.1
   - P3.6
   - R138.2
   - R139.2
+  - R146.2
   - R149.2
   - R26.1
   - R33.1
+  - R6.2
   - R7.2
   - R86.1
   - SW1.2
@@ -1589,6 +2151,10 @@ nets:
   - D11.2
   - D17.1
   - D23.1
+  - D4.2
+  - D5.2
+  - D7.2
+  - D8.2
   - DZ2.1
   - E5.2
   - J5.3
@@ -1606,6 +2172,8 @@ nets:
   - U9.6
 - name: -VEE_ctrl
   pins: [J1.9, J2.9, J3.9, R134.1]
+- name: /Accel input conditioning/IN
+  pins: [J5.2, R64.2]
 - name: /Filters/HALL1_IN
   pins: [P1.4, R8.2]
 - name: /Filters/HALL1_OUT
@@ -1644,6 +2212,8 @@ nets:
   pins: [DZ5.1, P3.1, Q5.3]
 - name: /Regen input conditioning/IN
   pins: [J6.2, R67.2]
+- name: /STM32F4/ADC_15
+  pins: [C14.1, D1.3, R65.1, R66.2, U1.25]
 - name: /STM32F4/ADC_8
   pins: [C16.1, D2.3, R68.1, R69.2, U1.26]
 - name: /STM32F4/ADC_TEMP
@@ -1698,6 +2268,10 @@ nets:
   pins: [U1.57, U8.6]
 - name: /Supervisor/OC_Fault
   pins: [U1.59, U8.5]
+- name: /Supervisor/PWM_GUT
+  pins: [D4.3, R20.2, U6.3]
+- name: /Supervisor/PWM_GVT
+  pins: [D7.3, R44.2, U6.8]
 - name: /Supervisor/PWM_GWT
   pins: [D10.3, R58.2, U7.3]
 - name: /V_bus+
@@ -1706,8 +2280,96 @@ nets:
   pins: [J8.2, R109.2, R121.2]
 - name: /Vbus_conditioning/OUT
   pins: [R114.1, U1.11, U14.1]
+- name: /conditioning U/3.3V_AN
+  pins:
+  - C36.1
+  - C9.1
+  - E1.1
+  - R115.1
+  - R144.2
+  - R23.2
+  - U3.8
+  - U4.8
+- name: /conditioning U/I_diff_+
+  pins: [C56.1, R14.2, R84.1]
+- name: /conditioning U/I_diff_-
+  pins: [C56.2, R15.2, R85.1]
+- name: /conditioning U/I_phase
+  pins: [R19.1, R25.2, U1.8, U3.7]
+- name: /conditioning U/I_phase+
+  pins: [J1.16, R77.1, R81.2]
+- name: /conditioning U/I_phase-
+  pins: [J1.15, R77.2, R80.2]
+- name: /conditioning U/PWM_B
+  pins: [D5.3, R21.2, U6.6]
+- name: /conditioning U/PWM_GB
+  pins: [J1.5, R21.1]
+- name: /conditioning U/PWM_GT
+  pins: [J1.6, R20.1]
+- name: /conditioning U/TEMP
+  pins: [D6.3, R6.1, R71.1, U1.20]
+- name: /conditioning U/TEMP_G
+  pins: [J1.7, R71.2]
+- name: /conditioning U/V_diff_+
+  pins: [C55.1, R4.2, R82.1]
+- name: /conditioning U/V_diff_-
+  pins: [C55.2, R5.2, R83.1]
+- name: /conditioning U/V_phase
+  pins: [R18.1, U1.14, U3.1]
+- name: /conditioning U/V_phase+
+  pins: [J1.14, R76.1, R79.2]
+- name: /conditioning U/V_phase-
+  pins: [J1.13, R76.2, R78.2]
 - name: /conditioning U/~OC_Fault
-  pins: [R26.2, U17.1, U17.7, U5.13]
+  pins:
+  - R26.2
+  - U10.1
+  - U10.7
+  - U17.1
+  - U17.7
+  - U4.1
+  - U4.7
+  - U5.13
+- name: /conditioning V/3.3V_AN
+  pins:
+  - C24.1
+  - C37.1
+  - E2.1
+  - R117.1
+  - R147.2
+  - R46.2
+  - U10.8
+  - U12.8
+- name: /conditioning V/I_diff_+
+  pins: [C60.1, R36.2, R95.1]
+- name: /conditioning V/I_diff_-
+  pins: [C60.2, R39.2, R96.1]
+- name: /conditioning V/I_phase
+  pins: [R43.1, R48.2, U1.9, U12.7]
+- name: /conditioning V/I_phase+
+  pins: [J2.16, R88.1, R92.2]
+- name: /conditioning V/I_phase-
+  pins: [J2.15, R88.2, R91.2]
+- name: /conditioning V/PWM_B
+  pins: [D8.3, R45.2, U6.11]
+- name: /conditioning V/PWM_GB
+  pins: [J2.5, R45.1]
+- name: /conditioning V/PWM_GT
+  pins: [J2.6, R44.1]
+- name: /conditioning V/TEMP
+  pins: [D9.3, R146.1, R72.1, U1.21]
+- name: /conditioning V/TEMP_G
+  pins: [J2.7, R72.2]
+- name: /conditioning V/V_diff_+
+  pins: [C59.1, R34.2, R93.1]
+- name: /conditioning V/V_diff_-
+  pins: [C59.2, R35.2, R94.1]
+- name: /conditioning V/V_phase
+  pins: [R42.1, U1.15, U12.1]
+- name: /conditioning V/V_phase+
+  pins: [J2.14, R87.1, R90.2]
+- name: /conditioning V/V_phase-
+  pins: [J2.13, R87.2, R89.2]
 - name: /conditioning W/3.3V_AN
   pins:
   - C27.1
@@ -1773,6 +2435,8 @@ nets:
   - C10.2
   - C11.2
   - C12.2
+  - C13.2
+  - C14.2
   - C15.2
   - C16.2
   - C17.1
@@ -1780,16 +2444,22 @@ nets:
   - C19.1
   - C20.1
   - C21.1
+  - C22.2
+  - C23.2
+  - C24.2
   - C25.2
   - C26.2
   - C27.2
   - C28.1
   - C29.1
+  - C3.2
   - C30.2
   - C31.2
   - C32.2
   - C33.1
   - C34.2
+  - C36.2
+  - C37.2
   - C38.2
   - C39.2
   - C4.2
@@ -1822,6 +2492,7 @@ nets:
   - C77.2
   - C78.2
   - C79.2
+  - C8.2
   - C80.2
   - C81.2
   - C82.2
@@ -1830,8 +2501,12 @@ nets:
   - C87.2
   - C88.2
   - C89.2
+  - C9.2
+  - C90.2
+  - C91.2
   - C92.2
   - C93.2
+  - D1.1
   - D10.1
   - D11.1
   - D12.1
@@ -1844,6 +2519,12 @@ nets:
   - D21.1
   - D22.1
   - D3.1
+  - D4.1
+  - D5.1
+  - D6.1
+  - D7.1
+  - D8.1
+  - D9.1
   - DS1.1
   - DS2.1
   - DS4.1
@@ -1875,6 +2556,8 @@ nets:
   - Q4.2
   - Q5.2
   - R113.1
+  - R116.1
+  - R118.1
   - R120.1
   - R122.2
   - R13.2
@@ -1883,10 +2566,14 @@ nets:
   - R136.1
   - R137.1
   - R143.1
+  - R145.1
+  - R148.1
   - R151.1
   - R152.1
   - R153.1
+  - R16.1
   - R2.2
+  - R24.1
   - R27.2
   - R28.2
   - R29.2
@@ -1894,15 +2581,20 @@ nets:
   - R31.2
   - R32.2
   - R37.2
+  - R40.1
+  - R47.1
   - R54.1
   - R61.1
+  - R66.1
   - R69.1
   - R75.2
   - U1.12
   - U1.18
   - U1.63
+  - U10.4
   - U11.4
   - U11.5
+  - U12.4
   - U13.1
   - U14.4
   - U15.16
@@ -1916,6 +2608,8 @@ nets:
   - U2.4
   - U20.1
   - U21.3
+  - U3.4
+  - U4.4
   - U5.7
   - U6.7
   - U7.7
@@ -1928,10 +2622,16 @@ nets:
   - X2.4
 - name: ISOGND
   pins: [C1.2, C2.2, C35.1, D20.2, Q2.2, U2.5]
+- name: Net-(C13-Pad1)
+  pins: [C13.1, R64.1, R65.2]
 - name: Net-(C15-Pad1)
   pins: [C15.1, R67.1, R68.2]
 - name: Net-(C17-Pad2)
   pins: [C17.2, U1.5, X2.1]
+- name: Net-(C22-Pad1)
+  pins: [C22.1, R46.1, R47.2, U10.3]
+- name: Net-(C23-Pad1)
+  pins: [C23.1, R48.1, U10.2, U10.5]
 - name: Net-(C25-Pad1)
   pins: [C25.1, R60.1, R61.2, U17.3]
 - name: Net-(C26-Pad1)
@@ -1940,6 +2640,8 @@ nets:
   pins: [C28.2, U1.31]
 - name: Net-(C29-Pad2)
   pins: [C29.2, U1.47]
+- name: Net-(C3-Pad1)
+  pins: [C3.1, R23.1, R24.2, U4.3]
 - name: Net-(C33-Pad2)
   pins: [C33.2, U1.6, X2.3]
 - name: Net-(C35-Pad2)
@@ -1960,6 +2662,22 @@ nets:
   pins: [C45.1, D16.2, L3.2]
 - name: Net-(C45-Pad2)
   pins: [C45.2, L1.1, Q1.5, Q1.6, Q1.7, Q1.8]
+- name: Net-(C53-Pad1)
+  pins: [C53.1, R78.1, R82.2]
+- name: Net-(C53-Pad2)
+  pins: [C53.2, R79.1, R83.2]
+- name: Net-(C54-Pad1)
+  pins: [C54.1, R80.1, R84.2]
+- name: Net-(C54-Pad2)
+  pins: [C54.2, R81.1, R85.2]
+- name: Net-(C57-Pad1)
+  pins: [C57.1, R89.1, R93.2]
+- name: Net-(C57-Pad2)
+  pins: [C57.2, R90.1, R94.2]
+- name: Net-(C58-Pad1)
+  pins: [C58.1, R91.1, R95.2]
+- name: Net-(C58-Pad2)
+  pins: [C58.2, R92.1, R96.2]
 - name: Net-(C61-Pad1)
   pins: [C61.1, R105.2, R99.1]
 - name: Net-(C61-Pad2)
@@ -1978,6 +2696,8 @@ nets:
   pins: [C77.1, C78.1, E5.1, U15.39]
 - name: Net-(C79-Pad1)
   pins: [C79.1, U15.22, X1.1]
+- name: Net-(C8-Pad1)
+  pins: [C8.1, R25.1, U4.2, U4.5]
 - name: Net-(C80-Pad1)
   pins: [C80.1, U15.21, X1.3]
 - name: Net-(C81-Pad1)
@@ -1990,6 +2710,10 @@ nets:
   pins: [C84.2, R128.1, R133.2, U19.2]
 - name: Net-(C87-Pad1)
   pins: [C87.1, E6.1, U21.2]
+- name: Net-(C90-Pad1)
+  pins: [C90.1, R144.1, R145.2, U4.6]
+- name: Net-(C91-Pad1)
+  pins: [C91.1, R147.1, R148.2, U10.6]
 - name: Net-(C92-Pad1)
   pins: [C92.1, R150.1, R151.2, U17.6]
 - name: Net-(D23-Pad2)
@@ -2024,6 +2748,10 @@ nets:
   pins: [R111.1, R114.2, U14.2]
 - name: Net-(R112-Pad1)
   pins: [R112.1, R113.2, U14.3]
+- name: Net-(R115-Pad2)
+  pins: [R115.2, R116.2, R17.1]
+- name: Net-(R117-Pad2)
+  pins: [R117.2, R118.2, R41.1]
 - name: Net-(R119-Pad2)
   pins: [R119.2, R120.2, R55.1]
 - name: Net-(R122-Pad1)
@@ -2034,8 +2762,24 @@ nets:
   pins: [R136.2, U15.31]
 - name: Net-(R137-Pad2)
   pins: [R137.2, U15.32]
+- name: Net-(R14-Pad1)
+  pins: [R14.1, R19.2, U3.6]
+- name: Net-(R15-Pad1)
+  pins: [R15.1, R17.2, U3.5]
+- name: Net-(R16-Pad2)
+  pins: [R16.2, R5.1, U3.3]
+- name: Net-(R18-Pad2)
+  pins: [R18.2, R4.1, U3.2]
 - name: Net-(R33-Pad2)
   pins: [R33.2, U5.12]
+- name: Net-(R34-Pad1)
+  pins: [R34.1, R42.2, U12.2]
+- name: Net-(R35-Pad1)
+  pins: [R35.1, R40.2, U12.3]
+- name: Net-(R36-Pad1)
+  pins: [R36.1, R43.2, U12.6]
+- name: Net-(R39-Pad1)
+  pins: [R39.1, R41.2, U12.5]
 - name: Net-(R50-Pad1)
   pins: [R50.1, R56.2, U16.2]
 - name: Net-(R51-Pad1)
@@ -2084,6 +2828,13 @@ positions:
 - ref: C12
   x: 29.1
   y: 19.9
+- ref: C13
+  x: 70.9
+  y: 26.15
+- ref: C14
+  x: 32.5
+  y: 31.35
+  rot: 270.0
 - ref: C15
   x: 70.9
   y: 14.55
@@ -2113,6 +2864,17 @@ positions:
   x: 9.15
   y: 1.0
   rot: 90.0
+- ref: C22
+  x: -11.5
+  y: 29.9
+  rot: 180.0
+- ref: C23
+  x: -11.5
+  y: 26.87
+- ref: C24
+  x: -21.95
+  y: 25.7
+  rot: 180.0
 - ref: C25
   x: -11.5
   y: 21.3
@@ -2131,6 +2893,10 @@ positions:
 - ref: C29
   x: 29.1
   y: 21.4
+  rot: 180.0
+- ref: C3
+  x: -11.5
+  y: 38.4
   rot: 180.0
 - ref: C30
   x: 12.0
@@ -2155,6 +2921,14 @@ positions:
   x: 50.0
   y: 38.5
   rot: 90.0
+- ref: C36
+  x: -6.2
+  y: 34.2
+  rot: 180.0
+- ref: C37
+  x: -6.2
+  y: 25.7
+  rot: 180.0
 - ref: C38
   x: -6.2
   y: 17.15
@@ -2224,10 +2998,42 @@ positions:
   x: 45.75
   y: -23.35
   rot: 270.0
+- ref: C53
+  x: -34.85
+  y: 36.1
+  rot: 270.0
+- ref: C54
+  x: -34.85
+  y: 39.2
+  rot: 270.0
+- ref: C55
+  x: -30.45
+  y: 36.1
+  rot: 270.0
+- ref: C56
+  x: -30.45
+  y: 39.2
+  rot: 270.0
+- ref: C57
+  x: -34.85
+  y: 27.6
+  rot: 270.0
+- ref: C58
+  x: -34.85
+  y: 30.7
+  rot: 270.0
+- ref: C59
+  x: -30.45
+  y: 27.6
+  rot: 270.0
 - ref: C6
   x: 24.35
   y: -16.75
   rot: 180.0
+- ref: C60
+  x: -30.45
+  y: 30.7
+  rot: 270.0
 - ref: C61
   x: -34.85
   y: 19.1
@@ -2303,6 +3109,9 @@ positions:
   x: -30.1
   y: -19.25
   rot: 270.0
+- ref: C8
+  x: -11.5
+  y: 35.37
 - ref: C80
   x: -30.1
   y: -22.15
@@ -2339,12 +3148,26 @@ positions:
 - ref: C89
   x: 7.25
   y: -31.15
+- ref: C9
+  x: -21.95
+  y: 34.2
+  rot: 180.0
+- ref: C90
+  x: -0.95
+  y: 38.4
+- ref: C91
+  x: -0.95
+  y: 29.9
 - ref: C92
   x: -0.95
   y: 21.3
 - ref: C93
   x: 28.6
   y: -8.4
+  rot: 180.0
+- ref: D1
+  x: 70.2
+  y: 23.55
   rot: 180.0
 - ref: D10
   x: 67.05
@@ -2409,6 +3232,30 @@ positions:
   x: -39.1
   y: -35.45
   rot: 90.0
+- ref: D4
+  x: -64.0
+  y: 4.6
+  rot: 90.0
+- ref: D5
+  x: -64.0
+  y: 0.4
+  rot: 270.0
+- ref: D6
+  x: -64.0
+  y: -3.75
+  rot: 270.0
+- ref: D7
+  x: 1.45
+  y: 4.6
+  rot: 90.0
+- ref: D8
+  x: 1.45
+  y: 0.4
+  rot: 270.0
+- ref: D9
+  x: 1.45
+  y: -3.75
+  rot: 270.0
 - ref: DS1
   x: 16.35
   y: 42.45
@@ -2451,6 +3298,12 @@ positions:
   x: 71.05
   y: -8.6
   rot: 90.0
+- ref: E1
+  x: -2.7
+  y: 33.5
+- ref: E2
+  x: -2.7
+  y: 25.0
 - ref: E3
   x: -2.7
   y: 16.5
@@ -2614,6 +3467,22 @@ positions:
   x: -27.18
   y: 9.7
   rot: 180.0
+- ref: R115
+  x: -13.7
+  y: 36.35
+  rot: 270.0
+- ref: R116
+  x: -13.7
+  y: 39.2
+  rot: 90.0
+- ref: R117
+  x: -13.7
+  y: 27.65
+  rot: 270.0
+- ref: R118
+  x: -13.7
+  y: 30.7
+  rot: 90.0
 - ref: R119
   x: -13.7
   y: 19.25
@@ -2699,6 +3568,9 @@ positions:
   x: 51.7
   y: -18.4
   rot: 180.0
+- ref: R14
+  x: -16.65
+  y: 36.9
 - ref: R140
   x: 11.8
   y: -43.3
@@ -2715,10 +3587,33 @@ positions:
   x: 70.9
   y: -12.15
   rot: 180.0
+- ref: R144
+  x: -0.95
+  y: 35.4
+  rot: 180.0
+- ref: R145
+  x: -0.95
+  y: 36.9
+  rot: 180.0
+- ref: R146
+  x: -1.85
+  y: -1.5
+  rot: 180.0
+- ref: R147
+  x: -0.95
+  y: 26.85
+  rot: 180.0
+- ref: R148
+  x: -0.95
+  y: 28.4
+  rot: 180.0
 - ref: R149
   x: 63.75
   y: -1.5
   rot: 180.0
+- ref: R15
+  x: -16.65
+  y: 38.4
 - ref: R150
   x: -0.95
   y: 18.3
@@ -2735,13 +3630,45 @@ positions:
   x: 65.15
   y: -7.85
   rot: 90.0
+- ref: R16
+  x: -27.25
+  y: 39.9
+  rot: 180.0
+- ref: R17
+  x: -16.65
+  y: 39.9
+  rot: 180.0
+- ref: R18
+  x: -27.25
+  y: 35.4
+  rot: 180.0
+- ref: R19
+  x: -16.65
+  y: 35.4
 - ref: R2
   x: 13.4
   y: 32.9
   rot: 270.0
+- ref: R20
+  x: -67.31
+  y: 3.3
+- ref: R21
+  x: -67.3
+  y: 1.7
 - ref: R22
   x: 10.75
   y: -24.1
+  rot: 180.0
+- ref: R23
+  x: -11.5
+  y: 36.9
+  rot: 180.0
+- ref: R24
+  x: -11.5
+  y: 39.9
+- ref: R25
+  x: -16.65
+  y: 33.9
   rot: 180.0
 - ref: R26
   x: 10.25
@@ -2779,6 +3706,17 @@ positions:
   x: 11.75
   y: -4.55
   rot: 270.0
+- ref: R34
+  x: -27.25
+  y: 28.4
+  rot: 180.0
+- ref: R35
+  x: -27.25
+  y: 29.9
+  rot: 180.0
+- ref: R36
+  x: -16.65
+  y: 28.4
 - ref: R37
   x: 10.3
   y: -27.05
@@ -2787,6 +3725,49 @@ positions:
   x: 16.35
   y: 39.15
   rot: 90.0
+- ref: R39
+  x: -16.65
+  y: 29.9
+- ref: R4
+  x: -27.25
+  y: 36.9
+  rot: 180.0
+- ref: R40
+  x: -27.25
+  y: 31.4
+  rot: 180.0
+- ref: R41
+  x: -16.65
+  y: 31.4
+  rot: 180.0
+- ref: R42
+  x: -27.25
+  y: 26.9
+  rot: 180.0
+- ref: R43
+  x: -16.65
+  y: 26.9
+- ref: R44
+  x: -1.85
+  y: 3.3
+- ref: R45
+  x: -1.85
+  y: 1.7
+- ref: R46
+  x: -11.5
+  y: 28.4
+  rot: 180.0
+- ref: R47
+  x: -11.5
+  y: 31.4
+- ref: R48
+  x: -16.65
+  y: 25.4
+  rot: 180.0
+- ref: R5
+  x: -27.25
+  y: 38.4
+  rot: 180.0
 - ref: R50
   x: -27.25
   y: 19.9
@@ -2822,6 +3803,10 @@ positions:
 - ref: R59
   x: 63.75
   y: 1.7
+- ref: R6
+  x: -67.3
+  y: -1.5
+  rot: 180.0
 - ref: R60
   x: -11.5
   y: 19.8
@@ -2833,6 +3818,17 @@ positions:
   x: -16.65
   y: 16.8
   rot: 180.0
+- ref: R64
+  x: 70.9
+  y: 27.7
+- ref: R65
+  x: 68.65
+  y: 26.9
+  rot: 270.0
+- ref: R66
+  x: 34.0
+  y: 31.35
+  rot: 90.0
 - ref: R67
   x: 70.9
   y: 12.95
@@ -2852,6 +3848,14 @@ positions:
   x: 50.75
   y: 35.6
   rot: 270.0
+- ref: R71
+  x: -67.3
+  y: 0.1
+  rot: 180.0
+- ref: R72
+  x: -1.85
+  y: 0.1
+  rot: 180.0
 - ref: R73
   x: 63.75
   y: 0.1
@@ -2862,18 +3866,98 @@ positions:
 - ref: R75
   x: 16.55
   y: -18.05
+- ref: R76
+  x: -39.25
+  y: 36.1
+  rot: 90.0
+- ref: R77
+  x: -39.25
+  y: 39.2
+  rot: 90.0
+- ref: R78
+  x: -37.05
+  y: 35.4
+  rot: 180.0
+- ref: R79
+  x: -37.05
+  y: 36.9
+  rot: 180.0
 - ref: R8
   x: -25.1
   y: -35.45
   rot: 90.0
+- ref: R80
+  x: -37.05
+  y: 38.4
+  rot: 180.0
+- ref: R81
+  x: -37.05
+  y: 39.9
+  rot: 180.0
+- ref: R82
+  x: -32.65
+  y: 35.4
+  rot: 180.0
+- ref: R83
+  x: -32.65
+  y: 36.94
+  rot: 180.0
+- ref: R84
+  x: -32.65
+  y: 38.4
+  rot: 180.0
+- ref: R85
+  x: -32.65
+  y: 39.9
+  rot: 180.0
 - ref: R86
   x: 33.85
   y: 0.95
   rot: 270.0
+- ref: R87
+  x: -39.25
+  y: 27.6
+  rot: 90.0
+- ref: R88
+  x: -39.25
+  y: 30.7
+  rot: 90.0
+- ref: R89
+  x: -37.05
+  y: 26.9
+  rot: 180.0
 - ref: R9
   x: -30.7
   y: -35.45
   rot: 90.0
+- ref: R90
+  x: -37.05
+  y: 28.4
+  rot: 180.0
+- ref: R91
+  x: -37.05
+  y: 29.9
+  rot: 180.0
+- ref: R92
+  x: -37.05
+  y: 31.4
+  rot: 180.0
+- ref: R93
+  x: -32.65
+  y: 26.9
+  rot: 180.0
+- ref: R94
+  x: -32.65
+  y: 28.4
+  rot: 180.0
+- ref: R95
+  x: -32.65
+  y: 29.9
+  rot: 180.0
+- ref: R96
+  x: -32.65
+  y: 31.4
+  rot: 180.0
 - ref: R97
   x: -39.25
   y: 19.1
@@ -2899,9 +3983,15 @@ positions:
 - ref: U1
   x: 20.7
   y: 24.85
+- ref: U10
+  x: -6.2
+  y: 29.2
 - ref: U11
   x: 14.75
   y: -20.8
+- ref: U12
+  x: -21.95
+  y: 29.2
 - ref: U13
   x: 43.5
   y: -16.24
@@ -2938,6 +4028,12 @@ positions:
   x: -0.55
   y: -22.75
   rot: 180.0
+- ref: U3
+  x: -21.95
+  y: 37.7
+- ref: U4
+  x: -6.2
+  y: 37.7
 - ref: U5
   x: 12.95
   y: 1.0

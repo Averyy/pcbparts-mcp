@@ -21,112 +21,87 @@ components:
 - ref: C10
   value: 470pF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C11
   value: 470pF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C12
   value: 470pF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C13
   value: 470pF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C14
   value: 2.2nF
   footprint: '1206'
 - ref: C15
   value: 470pF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C16
   value: 470pF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C17
   value: 100nF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C18
   value: 100nF
   footprint: '1206'
 - ref: C19
   value: 470pF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C2
   value: 10uF
   footprint: '1206'
 - ref: C3
   value: 470pF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C4
   value: 100nF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C5
   value: 100nF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C6
   value: 100nF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C7
   value: 470pF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C8
   value: 470pF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: C9
   value: 470pF
   footprint: '1206'
-  description: Unpolarized capacitor, small symbol
 - ref: FB1
   value: ferrite bead
   footprint: '1206'
-  description: Ferrite bead, small symbol
 - ref: FB10
   value: ferrite bead
   footprint: '1206'
-  description: Ferrite bead, small symbol
 - ref: FB2
   value: ferrite bead
   footprint: '1206'
-  description: Ferrite bead, small symbol
 - ref: FB3
   value: ferrite bead
   footprint: '1206'
-  description: Ferrite bead, small symbol
 - ref: FB4
   value: ferrite bead
   footprint: '1206'
-  description: Ferrite bead, small symbol
 - ref: FB5
   value: ferrite bead
   footprint: '1206'
-  description: Ferrite bead, small symbol
 - ref: FB6
   value: ferrite bead
   footprint: '1206'
-  description: Ferrite bead, small symbol
 - ref: FB7
   value: ferrite bead
   footprint: '1206'
-  description: Ferrite bead, small symbol
 - ref: FB8
   value: ferrite bead
   footprint: '1206'
-  description: Ferrite bead, small symbol
 - ref: FB9
   value: ferrite bead
   footprint: '1206'
-  description: Ferrite bead, small symbol
 - ref: IC1
   value: 74HC125D
   footprint: SOIC-14
@@ -221,43 +196,33 @@ components:
 - ref: R1
   value: 470ohm
   footprint: '1206'
-  description: Resistor, US symbol
 - ref: R10
   value: 0ohm
   footprint: '1206'
-  description: Resistor, US symbol
 - ref: R11
   value: 0ohm
   footprint: '1206'
-  description: Resistor, US symbol
 - ref: R2
   value: 100ohm
   footprint: '1206'
-  description: Resistor, US symbol
 - ref: R3
   value: 100ohm
   footprint: '1206'
-  description: Resistor, US symbol
 - ref: R4
   value: 100ohm
   footprint: '1206'
-  description: Resistor, US symbol
 - ref: R5
   value: 1kohm
   footprint: '1206'
-  description: Resistor, US symbol
 - ref: R6
   value: 4.7kohm
   footprint: '1206'
-  description: Resistor, US symbol
 - ref: R7
   value: 4.7kohm
   footprint: '1206'
-  description: Resistor, US symbol
 - ref: R8
   value: 1kohm
   footprint: '1206'
-  description: Resistor, US symbol
 - ref: U1
   value: Teensy4.1
   footprint: Teensy41

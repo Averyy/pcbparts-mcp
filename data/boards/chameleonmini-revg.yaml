@@ -86,14 +86,8 @@ components:
 - ref: C28
   value: 150pF
   footprint: '0603'
-- ref: C29
-  value: N.M.
-  footprint: '0603'
 - ref: C3
   value: 4.7uF
-  footprint: '0603'
-- ref: C30
-  value: N.M.
   footprint: '0603'
 - ref: C31
   value: 100nF
@@ -128,9 +122,6 @@ components:
   value: 4.7uF
   footprint: '0603'
   decouples: IC2
-- ref: D1
-  value: N.M.
-  footprint: DO214AC
 - ref: D2
   value: BAS70-05
   footprint: SOT323
@@ -365,10 +356,6 @@ components:
   footprint: SOT-23-5
   description: Microchip's MCP73831
   pin_count: 5
-- ref: X1
-  value: 2x3 2.54mm header
-  footprint: PINHD-2X3-2.54-EDGE
-  pin_count: 6
 - ref: X3
   value: U.FL-R-SMT
   footprint: U.FL-R-SMT
@@ -412,15 +399,10 @@ nets:
   - R16.2
   - R24.2
   - R8.1
-  - X1.2
 - name: ANTENNA-A
   pins: [C11.1, C16.1, C20.2, D3.A2, L2.2, X3.GND]
 - name: ANTENNA-B
   pins: [C17.1, C28.2, D3.A1, L3.2, R17.1]
-- name: AUX-RXD
-  pins: [IC1.PE2, X1.3]
-- name: AUX-TXD
-  pins: [IC1.PE3, X1.4]
 - name: A_D
   pins: [Q1.A.D, SW1.P]
 - name: A_G
@@ -492,9 +474,7 @@ nets:
   - C26.2
   - C27.2
   - C28.1
-  - C29.2
   - C3.2
-  - C30.1
   - C31.2
   - C32.2
   - C33.2
@@ -536,7 +516,6 @@ nets:
   - R7.2
   - RBTN.1
   - U1.VSS
-  - X1.6
 - name: HALFCARRIER
   pins: [IC1.PC2, IC6.Q]
 - name: LBUTTON
@@ -566,7 +545,7 @@ nets:
 - name: N$16
   pins: [L3.1, Q6.D, Q8.D]
 - name: N$17
-  pins: [C17.2, C30.2, D1.1, D2.A2, D8.A2, R7.1]
+  pins: [C17.2, D2.A2, D8.A2, R7.1]
 - name: N$19
   pins: [C27.1, D8.K, R9.2]
 - name: N$3
@@ -578,15 +557,13 @@ nets:
 - name: N$59
   pins: [C5.1, J1.SHIELD, R5.2]
 - name: N$6
-  pins: [C16.2, C29.1, D1.2, D2.A1, D8.A1, R6.1]
+  pins: [C16.2, D2.A1, D8.A1, R6.1]
 - name: N$7
   pins: [C1.1, J1.VBUS, L1.1]
 - name: N$9
   pins: [LEDGREEN.A, R13.2]
 - name: PDI-CLK
-  pins: [IC1.RESET(PDI_CLK), R1.1, X1.5]
-- name: PDI-DATA
-  pins: [IC1.PDI, X1.1]
+  pins: [IC1.RESET(PDI_CLK), R1.1]
 - name: PR0_XTAL2
   pins: [C7.1, IC1.PR0(XTAL2), Q2.2]
 - name: PR1_XTAL1
@@ -689,17 +666,9 @@ positions:
   x: 43.5
   y: 22.86
   rot: 270.0
-- ref: C29
-  x: 48.58
-  y: 26.04
-  rot: 270.0
 - ref: C3
   x: 39.37
   y: 69.85
-  rot: 270.0
-- ref: C30
-  x: 48.58
-  y: 22.86
   rot: 270.0
 - ref: C31
   x: 40.16
@@ -734,10 +703,6 @@ positions:
 - ref: C9
   x: 48.58
   y: 61.91
-- ref: D1
-  x: 46.04
-  y: 24.45
-  rot: 270.0
 - ref: D2
   x: 46.35
   y: 30.8
@@ -968,9 +933,6 @@ positions:
   x: 42.23
   y: 67.31
   rot: 90.0
-- ref: X1
-  x: 26.04
-  y: 49.53
 - ref: X3
   x: 40.96
   y: 25.08

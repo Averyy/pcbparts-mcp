@@ -200,8 +200,8 @@ components:
   footprint: USB-C
   mpn: TYPE-C-31-M-12
   lcsc: C165948
-  pin_count: 24
-  nc_pins: {'2': '2', '3': '3', '10': '10', '11': '11', '13': '13', '14': '14', '15': '15', A8: A8, B8: B8}
+  pin_count: 17
+  nc_pins: {A8: A8, B8: B8}
 - ref: J2
   value: JTAG
   footprint: 1X9_P2.54mm

@@ -464,11 +464,15 @@ components:
   footprint: '0402'
   pullup: U6.EN
 - ref: R83
-  value: 200k_1%
+  value: 200kohm
   footprint: '0402'
+  tolerance: 1%
+  pullup: U6.FB
 - ref: R87
-  value: 200k_1%
+  value: 200kohm
   footprint: '0402'
+  tolerance: 1%
+  pulldown: U6.FB
 - ref: R9
   value: 220ohm
   footprint: '0402'

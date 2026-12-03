@@ -16,22 +16,22 @@ design_rules:
   min_via: 0.5mm
 components:
 - ref: C1
-  value: C
+  value: capacitor
   footprint: 0805
 - ref: C2
-  value: C
+  value: capacitor
   footprint: 0805
   decouples: U2
 - ref: C3
-  value: C
+  value: capacitor
   footprint: 0805
   decouples: U4
 - ref: C4
-  value: C
+  value: capacitor
   footprint: 0805
   decouples: U3
 - ref: C5
-  value: C
+  value: capacitor
   footprint: 0805
   decouples: U4
 - ref: J1

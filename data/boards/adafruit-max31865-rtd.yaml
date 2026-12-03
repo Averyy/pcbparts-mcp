@@ -50,8 +50,9 @@ components:
   footprint: 1X08
   pin_count: 8
 - ref: R1
-  value: 430ohm 4300ohm 0.1%
+  value: 430ohm 4300ohm
   footprint: 0805
+  tolerance: 0.1%
 - ref: R6
   value: 10kohm
   footprint: 0805
@@ -116,7 +117,7 @@ nets:
   - U3.GND
 - name: N$4
   pins: [C2.1, FB1.P$1, U1.VDD]
-- name: REFIN
+- name: REFINN
   pins: [R1.1, U1.ISENSOR, U1.REFIN-]
 - name: RTDIN+
   pins: [C3.1, U1.RTDIN+, X1.1]

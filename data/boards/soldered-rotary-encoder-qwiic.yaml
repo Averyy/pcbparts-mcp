@@ -1,0 +1,212 @@
+name: Soldered Rotary Encoder qwiic
+slug: soldered-rotary-encoder-qwiic
+source: SolderedElectronics/Rotary-encoder-board-qwiic-hardware-design
+format: kicad6
+description: Rotary encoder with push switch read by MCU (ATtiny404) over I2C (qwiic/easyC), RC debounce network
+key_ics: [ATtiny404]
+outline:
+  width_mm: 38.0
+  height_mm: 38.0
+design_rules:
+  layers: 2
+  min_trace: 0.127mm
+  min_clearance: 0.2mm
+  min_drill: 0.2mm
+  min_via: 0.4mm
+components:
+- ref: C1
+  value: 100nF
+  footprint: '0603'
+- ref: C2
+  value: 100nF
+  footprint: '0603'
+- ref: C3
+  value: 100nF
+  footprint: '0603'
+- ref: C4
+  value: 100nF
+  footprint: '0603'
+  decouples: U2
+- ref: K1
+  value: easyC-SMD
+  footprint: easyC-connector
+  pin_count: 5
+- ref: K2
+  value: HEADER-UPDI
+  footprint: HEADER-UPDI
+  pin_count: 3
+- ref: K3
+  value: easyC-SMD
+  footprint: easyC-connector
+  pin_count: 5
+- ref: K4
+  value: DSHP03TS-S
+  footprint: DSHP03TS-S
+  pin_count: 6
+- ref: R1
+  value: 470ohm
+  footprint: '0603'
+- ref: R2
+  value: 470ohm
+  footprint: '0603'
+- ref: R3
+  value: 1kohm
+  footprint: '0603'
+  pullup: U1.B
+- ref: R4
+  value: 1kohm
+  footprint: '0603'
+  pullup: U1.A
+- ref: R5
+  value: 10kohm
+  footprint: '0603'
+  pullup: U1.SW1@5
+- ref: R6
+  value: 10kohm
+  footprint: '0603'
+- ref: R7
+  value: 10kohm
+  footprint: '0603'
+  pullup: SDA
+- ref: R8
+  value: 10kohm
+  footprint: '0603'
+  pullup: SCL
+- ref: U1
+  value: rotary encoder
+  footprint: ROTARY_ENCODER
+  description: 'Incremental rotary encoder with push switch (symbol datasheet: Alps EC11E1534408)'
+  pin_count: 6
+- ref: U2
+  value: ATTINY404
+  footprint: SOIC-14
+  mpn: ATTINY404-SSNR
+  pin_count: 14
+  nc_pins: {PA4: '2', PA5: '3', PA1: '11'}
+nets:
+- name: 3V3
+  pins:
+  - C4.1
+  - K1.3V3
+  - K2.VCC
+  - K3.3V3
+  - R3.2
+  - R4.2
+  - R5.2
+  - R7.2
+  - R8.2
+  - U2.VDD
+- name: A
+  pins: [R1.1, R4.1, U1.A]
+- name: ADD1
+  pins: [K4.1, U2.PB2]
+- name: ADD2
+  pins: [K4.3, U2.PB3]
+- name: ADD3
+  pins: [K4.5, U2.PA7]
+- name: A_RC
+  pins: [C1.2, R1.2, U2.PA3]
+- name: B_RC
+  pins: [C2.2, R2.2, U2.PA2]
+- name: GND
+  pins:
+  - C1.1
+  - C2.1
+  - C3.1
+  - C4.2
+  - K1.GND
+  - K1.SHIELD@5
+  - K2.GND
+  - K3.GND
+  - K3.SHIELD@5
+  - K4.2
+  - K4.4
+  - K4.6
+  - U1.C
+  - U1.SH@6
+  - U1.SW1@4
+  - U2.GND
+- name: Net-(R2-Pad1)
+  pins: [R2.1, R3.1, U1.B]
+- name: SCL
+  pins: [K1.SCL, K3.SCL, R8.1, U2.PB0]
+- name: SDA
+  pins: [K1.SDA, K3.SDA, R7.1, U2.PB1]
+- name: SW1
+  pins: [R5.1, R6.2, U1.SW1@5]
+- name: SW_RC
+  pins: [C3.2, R6.1, U2.PA6]
+- name: UPDI
+  pins: [K2.UPDI, U2.UPDI]
+positions:
+- ref: C1
+  x: 166.2
+  y: 109.0
+  rot: -90.0
+- ref: C2
+  x: 167.8
+  y: 109.0
+  rot: -90.0
+- ref: C3
+  x: 160.3
+  y: 90.3
+- ref: C4
+  x: 161.1
+  y: 117.2
+  rot: 180.0
+- ref: K1
+  x: 182.7
+  y: 100.0
+  rot: -90.0
+- ref: K2
+  x: 167.0
+  y: 82.5
+- ref: K3
+  x: 151.3
+  y: 100.0
+  rot: 90.0
+- ref: K4
+  x: 179.4
+  y: 108.69
+  rot: 180.0
+- ref: R1
+  x: 164.5
+  y: 109.0
+  rot: -90.0
+- ref: R2
+  x: 169.5
+  y: 109.0
+  rot: -90.0
+- ref: R3
+  x: 171.2
+  y: 109.0
+  rot: -90.0
+- ref: R4
+  x: 162.8
+  y: 109.0
+  rot: -90.0
+- ref: R5
+  x: 161.8
+  y: 87.1
+  rot: 180.0
+- ref: R6
+  x: 161.8
+  y: 88.7
+- ref: R7
+  x: 177.7
+  y: 100.1
+  rot: 180.0
+- ref: R8
+  x: 177.7
+  y: 98.65
+  rot: 180.0
+- ref: U1
+  x: 167.0
+  y: 100.0
+- ref: U2
+  x: 167.0
+  y: 114.5
+  rot: 90.0
+copper_pours:
+- net: GND
+  layers: [F&B.Cu]

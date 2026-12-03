@@ -1,0 +1,1002 @@
+name: MAIANA AIS Transponder 12.0.1
+slug: maiana-ais-transponder-12-0-1
+source: peterantypas/maiana
+format: kicad8
+description: 'Marine AIS Class B transponder: Si4460 transceiver driving a VHF RF power amp (AFT05MS004NT1) plus a second
+  receive-only Si4460'
+tags: [gps-gnss, power-supply, sub-ghz]
+key_ics: [Si4460, AFT05MS004NT1, SKY13330, PSA4-5043, L76L, STM32L412K8U6]
+outline:
+  width_mm: 90.4
+  height_mm: 25.0
+design_rules:
+  layers: 4
+  min_trace: 0.25mm
+  min_clearance: 0.2mm
+  min_drill: 0.2mm
+  min_via: 0.5mm
+components:
+- ref: AE1
+  value: 1575AT43A0040001E
+  footprint: ANT_1575AT_JOT
+- ref: C1
+  value: 2pF
+  footprint: '0603'
+- ref: C10
+  value: 2.2uF
+  footprint: '0603'
+  decouples: U1
+- ref: C11
+  value: 100nF
+  footprint: '0603'
+  decouples: U2
+- ref: C12
+  value: 100pF
+  footprint: '0603'
+  decouples: U2
+- ref: C13
+  value: 470pF
+  footprint: '0603'
+- ref: C14
+  value: 110pF
+  footprint: '0603'
+- ref: C15
+  value: 36pF
+  footprint: '0603'
+- ref: C16
+  value: 2.2nF
+  footprint: '0603'
+- ref: C17
+  value: 110pF
+  footprint: '0603'
+- ref: C18
+  value: 470pF
+  footprint: '0603'
+- ref: C19
+  value: 22nF
+  footprint: '0603'
+- ref: C2
+  value: 91pF
+  footprint: '0603'
+- ref: C20
+  value: 470pF
+  footprint: '0603'
+- ref: C21
+  value: 20pF
+  footprint: '0603'
+- ref: C22
+  value: 16pF
+  footprint: '0603'
+- ref: C23
+  value: 2.2uF
+  footprint: '0603'
+- ref: C24
+  value: 2.2uF
+  footprint: '0603'
+- ref: C25
+  value: 2.2uF
+  footprint: '0603'
+  decouples: U12
+- ref: C26
+  value: 2.2uF
+  footprint: '0603'
+  decouples: U12
+- ref: C27
+  value: 100nF
+  footprint: '0603'
+- ref: C28
+  value: 22uF
+  footprint: 0805
+  decouples: U6
+- ref: C29
+  value: 10uF
+  footprint: 0805
+- ref: C3
+  value: 100nF
+  footprint: '0603'
+- ref: C30
+  value: 2.2uF
+  footprint: '0603'
+- ref: C31
+  value: 22nF
+  footprint: '0603'
+- ref: C32
+  value: 4pF
+  footprint: '0603'
+- ref: C33
+  value: 2.2pF
+  footprint: '0603'
+- ref: C34
+  value: 100nF
+  footprint: '0603'
+  decouples: U5
+- ref: C35
+  value: 100nF
+  footprint: '0603'
+  decouples: U5
+- ref: C36
+  value: 7.5pF
+  footprint: '0402'
+- ref: C37
+  value: 2pF
+  footprint: '0603'
+- ref: C38
+  value: 22uF
+  footprint: 0805
+  decouples: U6
+- ref: C39
+  value: 2.2uF
+  footprint: '0603'
+- ref: C4
+  value: 7.5pF
+  footprint: '0402'
+- ref: C5
+  value: 13pF
+  footprint: '0402'
+- ref: C6
+  value: 13pF
+  footprint: '0402'
+- ref: C7
+  value: 2.2uF
+  footprint: '0603'
+  decouples: U2
+- ref: C8
+  value: 100pF
+  footprint: '0603'
+  decouples: U1
+- ref: C9
+  value: 100nF
+  footprint: '0603'
+  decouples: U1
+- ref: CR1
+  value: D3V3X8U9LP3810-7
+  footprint: U-DFN3810-9TYPE_B_DIO
+  pin_count: 9
+  nc_pins: {'4': '4', '5': '5'}
+- ref: D1
+  value: SMBJ16CA
+  footprint: DIOM4336X265N
+  manufacturer: Taiwan Semiconductor Corporation
+  mpn: SMBJ16CA
+  description: 600W, 18.8V, 5%, Bidirectional, TVS
+- ref: D3
+  value: BAT54WS
+  footprint: SOD-323
+- ref: D4
+  value: BAT54WS
+  footprint: SOD-323
+- ref: IC1
+  value: LDFPVR
+  footprint: SON65P200X200X100-7N-D
+  height: '1'
+  mouser: 511-LDFPVR
+  manufacturer: STMicroelectronics
+  mpn: LDFPVR
+  pin_count: 7
+  nc_pins: {PG: '3'}
+- ref: J3
+  value: CON-SMA-EDGE-S
+  footprint: RFSOLUTIONS_CON-SMA-EDGE-S
+  digikey: CON-SMA-EDGE-S-ND
+  manufacturer: RF Solutions
+  mpn: CON-SMA-EDGE-S
+  description: SMA Connector Jack, Female Socket - Board Edge, End Launch Solder
+  pin_count: 5
+- ref: J4
+  value: RJ-82A86MMNL
+  footprint: RJ-82A86MMNL
+  partno: RJ-82A86MMNL
+  pin_count: 12
+- ref: L1
+  value: 470nH
+  footprint: '0603'
+- ref: L10
+  value: 47nH
+  footprint: '0603'
+- ref: L11
+  value: 68nH
+  footprint: '0603'
+- ref: L12
+  value: 22uH
+  footprint: '1210'
+- ref: L14
+  value: 5.6nH
+  footprint: '0603'
+- ref: L15
+  value: 180nH
+  footprint: '0603'
+- ref: L16
+  value: 180nH
+  footprint: '0603'
+- ref: L2
+  value: 200nH
+  footprint: '0402'
+- ref: L3
+  value: 200nH
+  footprint: '0402'
+- ref: L4
+  value: 2.2uH
+  footprint: '0603'
+- ref: L5
+  value: 13nH
+  footprint: '0603'
+- ref: L6
+  value: 39nH
+  footprint: '0603'
+- ref: L7
+  value: 20nH
+  footprint: '0603'
+- ref: L8
+  value: 470nH
+  footprint: '0603'
+- ref: L9
+  value: 470nH
+  footprint: '0603'
+- ref: Q1
+  value: AFT05MS004NT1
+  footprint: SOT-89-3
+  pin_count: 3
+- ref: Q2
+  value: AO3401A
+  footprint: SOT-23
+  pin_count: 3
+- ref: Q7
+  value: AO3401A
+  footprint: SOT-23
+  pin_count: 3
+- ref: R1
+  value: 1.1kohm
+  footprint: '0603'
+- ref: R10
+  value: 10kohm
+  footprint: '0603'
+  pulldown: U5.PH3
+- ref: R11
+  value: 10kohm
+  footprint: '0603'
+  pulldown: U10.G2
+- ref: R12
+  value: 100ohm
+  footprint: '0603'
+- ref: R13
+  value: 100ohm
+  footprint: '0603'
+- ref: R14
+  value: 100ohm
+  footprint: '0603'
+- ref: R15
+  value: 100ohm
+  footprint: '0603'
+- ref: R16
+  value: 100ohm
+  footprint: '0603'
+- ref: R17
+  value: 1.1kohm
+  footprint: '0603'
+- ref: R18
+  value: 1.1kohm
+  footprint: '0603'
+- ref: R2
+  value: 10kohm
+  footprint: '0603'
+  pulldown: C19.2
+- ref: R3
+  value: 3.3kohm
+  footprint: '0603'
+- ref: R4
+  value: 22ohm
+  footprint: '0603'
+- ref: R5
+  value: 47kohm
+  footprint: '0603'
+- ref: R6
+  value: 10kohm
+  footprint: '0603'
+  pulldown: IC1.ADJ/NC
+- ref: R9
+  value: 47kohm
+  footprint: '0603'
+  pullup: Q2.G
+- ref: U1
+  value: Si4460
+  footprint: QFN-20-1EP_4x4
+  pin_count: 21
+  nc_pins: {NC: '5', TXRAMP: '7', GPIO0: '9', nIRQ: '11'}
+- ref: U10
+  value: SI1926DL-T1-E3
+  footprint: SOT-363_SC-70-6
+  pin_count: 6
+- ref: U11
+  value: TB0436A
+  footprint: TB0436A
+  pin_count: 10
+- ref: U12
+  value: NCP163ASN330T1G
+  footprint: SOT-23-5
+  pin_count: 5
+  nc_pins: {NC: '4'}
+- ref: U2
+  value: Si4460
+  footprint: QFN-20-1EP_4x4
+  pin_count: 21
+  nc_pins: {TX: '4', NC: '5', TXRAMP: '7', GPIO0: '9', nIRQ: '11', GPIO2: '19'}
+- ref: U3
+  value: PSA4-5043+
+  footprint: PSA4-5043_
+  pin_count: 4
+- ref: U4
+  value: L76L
+  footprint: XCVR_L76L-M33
+  manufacturer: Quectel
+  mpn: L76L-M33
+  description: L76-L is a concurrent receiver module integrating GPS, GLONASS, Galileo and
+  pin_count: 14
+  nc_pins: {RXD1: '3', STANDBY: '5', RESET: '9', ANTON: '13', VCC_RF: '14', FORCE_ON: '18'}
+- ref: U5
+  value: STM32L412K8U6
+  footprint: QFN-32-1EP_5x5
+  pin_count: 33
+- ref: U6
+  value: AP63205WU
+  footprint: TSOT-23-6
+  pin_count: 6
+- ref: U7
+  value: 24LC01BT/OT
+  footprint: SOT-23-5
+  pin_count: 5
+- ref: U8
+  value: SKY13330-397
+  footprint: QFN50P200X200X65-13N
+  mpn: SKY13330-397LF
+  pin_count: 13
+- ref: U9
+  value: SI1926DL-T1-E3
+  footprint: SOT-363_SC-70-6
+  pin_count: 6
+- ref: Y1
+  value: ECS-300-10-33B-CKM-TR
+  footprint: SMD3225
+  pin_count: 4
+- ref: Y2
+  value: ECS-300-10-33B-CKM-TR
+  footprint: SMD3225
+  pin_count: 4
+nets:
+- name: +3.3V
+  pins:
+  - C10.2
+  - C11.2
+  - C12.2
+  - C26.1
+  - C34.2
+  - C35.2
+  - C7.2
+  - C8.2
+  - C9.2
+  - Q2.S
+  - Q7.S
+  - R4.1
+  - R9.1
+  - U1.VDD@6
+  - U1.VDD@8
+  - U12.VOUT
+  - U2.VDD@6
+  - U2.VDD@8
+  - U4.V_BCKP
+  - U5.VDD@1
+  - U5.VDD@17
+  - U5.VDDA
+  - U7.VCC
+  - U8.EN
+  - U8.VCC
+- name: +5V
+  pins:
+  - C25.1
+  - C28.1
+  - C38.1
+  - L12.2
+  - U12.EN
+  - U12.VIN
+  - U6.FB
+- name: /Connections/GPS_STATUS
+  pins: [U5.PA11, U9.G1]
+- name: /Connections/HOST_GPS_STATUS
+  pins: [CR1.2, J4.4, R14.1]
+- name: /Connections/HOST_RX_STATUS
+  pins: [CR1.7, J4.6, R15.1]
+- name: /Connections/HOST_TX_OFF
+  pins: [CR1.1, D3.A, J4.2]
+- name: /Connections/HOST_TX_STATUS
+  pins: [CR1.6, J4.7, R16.1]
+- name: /Connections/HOST_UART_RX
+  pins: [CR1.8, J4.5, R12.1]
+- name: /Connections/HOST_UART_TX
+  pins: [CR1.9, J4.3, R13.1]
+- name: /Connections/MCU_TX_OFF
+  pins: [U10.D2, U5.PA12]
+- name: /Connections/MCU_UART_RX
+  pins: [R13.2, U5.PA10]
+- name: /Connections/MCU_UART_TX
+  pins: [R12.2, U5.PA9]
+- name: /Connections/RX_STATUS
+  pins: [U5.PA1, U9.G2]
+- name: /Connections/TX_STATUS
+  pins: [U10.G1, U5.PB5]
+- name: /Connections/V_IN
+  pins:
+  - C24.2
+  - C29.1
+  - D1.2
+  - IC1.EN
+  - IC1.VIN
+  - J4.1
+  - U6.EN
+  - U6.IN
+- name: /GNSS/GPS_1PPS
+  pins: [U4.1PPS, U5.PA2]
+- name: /GNSS/GPS_EN
+  pins: [R18.2, U5.PC14]
+- name: /GNSS/GPS_OUT
+  pins: [U4.TXD1, U5.PA3]
+- name: /MCU/RX_CLK
+  pins: [U2.GPIO3, U5.PB3]
+- name: /MCU/RX_CS
+  pins: [U2.nSEL, U5.PA0]
+- name: /MCU/RX_DATA
+  pins: [U2.GPIO1, U5.PB4]
+- name: /MCU/RX_SDN
+  pins: [U2.SDN, U5.PA15]
+- name: /MCU/SPI_MISO
+  pins: [U1.SDO, U2.SDO, U5.PA6]
+- name: /MCU/SPI_MOSI
+  pins: [U1.SDI, U2.SDI, U5.PA7]
+- name: /MCU/SPI_SCK
+  pins: [U1.SCLK, U2.SCLK, U5.PA5]
+- name: /MCU/TRX_CKL
+  pins: [U1.GPIO2, U5.PC15]
+- name: /MCU/TRX_CS
+  pins: [U1.nSEL, U5.PA4]
+- name: /MCU/TRX_DATA
+  pins: [U1.GPIO1, U5.PB1]
+- name: /MCU/TRX_SDN
+  pins: [U1.SDN, U5.PB0]
+- name: /MCU/V_PA_BIAS
+  pins: [R3.1, U5.PA8]
+- name: /Power/V_PA
+  pins: [C13.2, C23.2, C39.2, IC1.VOUT, L4.1, R5.1]
+- name: /Receiver/RF_IN
+  pins: [L16.2, U8.RF2]
+- name: /Receiver/TRX_OUT
+  pins: [C21.1, L9.1, U1.TX]
+- name: /Receiver/V_LNA
+  pins: [C3.1, D4.A, L1.2, Q7.D]
+- name: GND
+  pins:
+  - C1.2
+  - C10.1
+  - C11.1
+  - C12.1
+  - C13.1
+  - C14.1
+  - C15.1
+  - C17.1
+  - C19.1
+  - C20.1
+  - C22.1
+  - C23.1
+  - C24.1
+  - C25.2
+  - C26.2
+  - C28.2
+  - C29.2
+  - C3.2
+  - C30.1
+  - C31.1
+  - C32.1
+  - C33.1
+  - C34.1
+  - C35.1
+  - C37.2
+  - C38.2
+  - C39.1
+  - C5.2
+  - C6.2
+  - C7.1
+  - C8.1
+  - C9.1
+  - CR1.3
+  - D1.1
+  - IC1.GND_1
+  - IC1.GND_2
+  - J3.G1
+  - J3.G2
+  - J3.G3
+  - J3.G4
+  - J4.8
+  - J4.P$10
+  - J4.P$11
+  - J4.P$12
+  - J4.P$9
+  - Q1.S
+  - R10.2
+  - R11.2
+  - R2.2
+  - R6.2
+  - U1.GND@18
+  - U1.GND@21
+  - U10.S1
+  - U10.S2
+  - U11.1
+  - U11.3
+  - U11.6
+  - U11.7
+  - U11.8
+  - U11.GND
+  - U11.IN_N
+  - U11.OUT_N
+  - U12.GND
+  - U2.GND@18
+  - U2.GND@21
+  - U3.GND@2
+  - U3.GND@4
+  - U4.GND@1
+  - U4.GND@10
+  - U4.GND@12
+  - U5.VSS@16
+  - U5.VSS@32
+  - U5.VSS@33
+  - U6.GND
+  - U7.VSS
+  - U7.WP
+  - U8.GND@1
+  - U8.GND@10
+  - U8.GND@12
+  - U8.GND@13
+  - U8.GND@3
+  - U8.GND@4
+  - U8.GND@6
+  - U9.S1
+  - U9.S2
+  - Y1.2
+  - Y1.4
+  - Y2.2
+  - Y2.4
+- name: Net-(AE1-Pad1)
+  pins: [AE1.1, C33.2, L14.1]
+- name: Net-(C14-Pad2)
+  pins: [C14.2, L5.2, L6.1]
+- name: Net-(C15-Pad2)
+  pins: [C15.2, C16.1, L6.2]
+- name: Net-(C17-Pad2)
+  pins: [C17.2, C18.2, L7.1]
+- name: Net-(C18-Pad1)
+  pins: [C18.1, L11.2]
+- name: Net-(C19-Pad2)
+  pins: [C19.2, L8.2, R2.1, R3.2]
+- name: Net-(C2-Pad2)
+  pins: [C2.2, L15.1]
+- name: Net-(C20-Pad2)
+  pins: [C20.2, L9.2, R4.2]
+- name: Net-(C21-Pad2)
+  pins: [C21.2, L10.1]
+- name: Net-(C22-Pad2)
+  pins: [C22.2, L10.2, L11.1]
+- name: Net-(D3-K)
+  pins: [D3.K, R17.2]
+- name: Net-(D4-K)
+  pins: [D4.K, U8.CTRL]
+- name: Net-(IC1-ADJ/NC)
+  pins: [IC1.ADJ/NC, R5.2, R6.1]
+- name: Net-(Q1-D)
+  pins: [L4.2, L5.1, Q1.D]
+- name: Net-(Q1-G)
+  pins: [L7.2, L8.1, Q1.G]
+- name: Net-(Q2-D)
+  pins: [C30.2, C31.2, Q2.D, U4.VCC]
+- name: Net-(Q2-G)
+  pins: [Q2.G, R18.1, R9.2]
+- name: Net-(Q7-G)
+  pins: [Q7.G, R1.2]
+- name: Net-(TP1-P)
+  pins: [J3.1, U8.RF1]
+- name: Net-(TP14-P)
+  pins: [R10.1, U5.PH3]
+- name: Net-(U1-GPIO3)
+  pins: [R1.1, U1.GPIO3]
+- name: Net-(U1-RXn)
+  pins: [C5.1, L2.2, U1.RXn]
+- name: Net-(U1-RXp)
+  pins: [C4.1, L2.1, U1.RXp]
+- name: Net-(U1-XIN)
+  pins: [U1.XIN, Y1.3]
+- name: Net-(U1-XOUT)
+  pins: [U1.XOUT, Y1.1]
+- name: Net-(U10-D1)
+  pins: [R16.2, U10.D1]
+- name: Net-(U10-G2)
+  pins: [R11.1, R17.1, U10.G2]
+- name: Net-(U11-IN_P)
+  pins: [C1.1, L16.1, U11.IN_P]
+- name: Net-(U11-OUT_P)
+  pins: [C37.1, L15.2, U11.OUT_P]
+- name: Net-(U2-RXn)
+  pins: [C6.1, L3.2, U2.RXn]
+- name: Net-(U2-RXp)
+  pins: [C36.1, L3.1, U2.RXp]
+- name: Net-(U2-XIN)
+  pins: [U2.XIN, Y2.3]
+- name: Net-(U2-XOUT)
+  pins: [U2.XOUT, Y2.1]
+- name: Net-(U3-RF-IN)
+  pins: [C2.1, U3.RF-IN]
+- name: Net-(U3-RF-OUT)
+  pins: [C36.2, C4.2, L1.1, U3.RF-OUT]
+- name: Net-(U4-RF_IN)
+  pins: [C32.2, L14.2, U4.RF_IN]
+- name: Net-(U5-PB6)
+  pins: [U5.PB6, U7.SCL]
+- name: Net-(U5-PB7)
+  pins: [U5.PB7, U7.SDA]
+- name: Net-(U6-BST)
+  pins: [C27.1, U6.BST]
+- name: Net-(U6-SW)
+  pins: [C27.2, L12.1, U6.SW]
+- name: Net-(U9-D1)
+  pins: [R14.2, U9.D1]
+- name: Net-(U9-D2)
+  pins: [R15.2, U9.D2]
+- name: PA_OUT
+  pins: [C16.2, U8.RF3]
+positions:
+- ref: AE1
+  x: 186.5
+  y: 111.3
+- ref: C1
+  x: 174.1
+  y: 98.1
+  rot: 45.0
+- ref: C10
+  x: 142.65
+  y: 90.38
+  rot: -90.0
+- ref: C11
+  x: 144.9
+  y: 102.7
+- ref: C12
+  x: 149.03
+  y: 103.35
+  rot: 180.0
+- ref: C13
+  x: 178.72
+  y: 95.78
+  rot: 180.0
+- ref: C14
+  x: 181.2
+  y: 92.97
+  rot: -90.0
+- ref: C15
+  x: 184.35
+  y: 94.83
+  rot: -90.0
+- ref: C16
+  x: 181.1
+  y: 96.53
+  rot: -90.0
+- ref: C17
+  x: 166.2
+  y: 94.53
+  rot: 90.0
+- ref: C18
+  x: 163.32
+  y: 93.8
+- ref: C19
+  x: 167.7
+  y: 90.78
+  rot: 90.0
+- ref: C2
+  x: 159.7
+  y: 98.8
+- ref: C20
+  x: 151.07
+  y: 90.3
+  rot: 180.0
+- ref: C21
+  x: 152.62
+  y: 93.8
+- ref: C22
+  x: 157.7
+  y: 93.1
+  rot: -90.0
+- ref: C23
+  x: 159.3
+  y: 90.8
+  rot: -90.0
+- ref: C24
+  x: 154.1
+  y: 90.8
+  rot: -90.0
+- ref: C25
+  x: 119.5
+  y: 96.0
+  rot: 180.0
+- ref: C26
+  x: 122.6
+  y: 99.0
+  rot: 90.0
+- ref: C27
+  x: 125.0
+  y: 89.6
+- ref: C28
+  x: 126.7
+  y: 94.7
+  rot: 180.0
+- ref: C29
+  x: 123.1
+  y: 94.7
+- ref: C3
+  x: 156.8
+  y: 95.7
+  rot: 180.0
+- ref: C30
+  x: 157.0
+  y: 110.88
+  rot: 90.0
+- ref: C31
+  x: 158.8
+  y: 110.9
+  rot: 90.0
+- ref: C32
+  x: 175.8
+  y: 112.03
+  rot: 90.0
+- ref: C33
+  x: 180.4
+  y: 112.03
+  rot: 90.0
+- ref: C34
+  x: 137.62
+  y: 106.12
+  rot: 180.0
+- ref: C35
+  x: 136.55
+  y: 93.45
+  rot: -90.0
+- ref: C36
+  x: 150.6
+  y: 107.9
+- ref: C37
+  x: 162.1
+  y: 101.0
+  rot: 180.0
+- ref: C38
+  x: 126.7
+  y: 96.8
+  rot: 180.0
+- ref: C39
+  x: 178.78
+  y: 97.4
+  rot: 180.0
+- ref: C4
+  x: 150.4
+  y: 96.1
+- ref: C5
+  x: 150.42
+  y: 95.1
+- ref: C6
+  x: 150.62
+  y: 106.9
+- ref: C7
+  x: 149.03
+  y: 101.8
+  rot: 180.0
+- ref: C8
+  x: 145.65
+  y: 90.4
+  rot: -90.0
+- ref: C9
+  x: 144.15
+  y: 90.38
+  rot: -90.0
+- ref: CR1
+  x: 114.4
+  y: 102.0
+- ref: D1
+  x: 115.5
+  y: 95.5
+  rot: 90.0
+- ref: D3
+  x: 122.85
+  y: 107.2
+  rot: 180.0
+- ref: D4
+  x: 157.0
+  y: 102.5
+  rot: 180.0
+- ref: IC1
+  x: 156.6
+  y: 90.55
+  rot: 180.0
+- ref: J3
+  x: 189.43
+  y: 101.2
+  rot: 180.0
+- ref: J4
+  x: 107.1
+  y: 101.3
+  rot: -90.0
+- ref: L1
+  x: 156.8
+  y: 97.3
+- ref: L10
+  x: 155.71
+  y: 93.8
+- ref: L11
+  x: 160.31
+  y: 93.8
+- ref: L12
+  x: 127.7
+  y: 91.9
+- ref: L14
+  x: 178.1
+  y: 111.3
+  rot: 180.0
+- ref: L15
+  x: 164.1
+  y: 100.3
+  rot: -90.0
+- ref: L16
+  x: 173.62
+  y: 100.42
+  rot: -90.0
+- ref: L2
+  x: 148.9
+  y: 95.61
+  rot: 90.0
+- ref: L3
+  x: 149.0
+  y: 107.39
+  rot: 90.0
+- ref: L4
+  x: 176.4
+  y: 94.76
+  rot: 90.0
+- ref: L5
+  x: 178.86
+  y: 93.72
+- ref: L6
+  x: 182.8
+  y: 94.8
+  rot: -90.0
+- ref: L7
+  x: 168.49
+  y: 93.8
+- ref: L8
+  x: 169.25
+  y: 90.75
+  rot: 90.0
+- ref: L9
+  x: 150.3
+  y: 93.01
+  rot: 90.0
+- ref: Q1
+  x: 172.9
+  y: 91.8
+  rot: 90.0
+- ref: Q2
+  x: 154.2
+  y: 111.04
+  rot: 90.0
+- ref: Q7
+  x: 149.9
+  y: 99.3
+- ref: R1
+  x: 147.3
+  y: 99.1
+  rot: -90.0
+- ref: R10
+  x: 134.15
+  y: 106.9
+  rot: -90.0
+- ref: R11
+  x: 130.5
+  y: 106.97
+  rot: -90.0
+- ref: R12
+  x: 132.0
+  y: 93.3
+- ref: R13
+  x: 132.0
+  y: 95.2
+- ref: R14
+  x: 125.55
+  y: 102.8
+- ref: R15
+  x: 125.55
+  y: 104.1
+- ref: R16
+  x: 125.55
+  y: 105.42
+- ref: R17
+  x: 128.9
+  y: 106.97
+  rot: 90.0
+- ref: R18
+  x: 149.4
+  y: 111.5
+  rot: -90.0
+- ref: R2
+  x: 166.15
+  y: 90.75
+  rot: -90.0
+- ref: R3
+  x: 164.6
+  y: 90.75
+  rot: 90.0
+- ref: R4
+  x: 148.07
+  y: 90.3
+- ref: R5
+  x: 160.9
+  y: 90.8
+  rot: 90.0
+- ref: R6
+  x: 162.4
+  y: 90.8
+  rot: 90.0
+- ref: R9
+  x: 151.35
+  y: 111.47
+  rot: -90.0
+- ref: U1
+  x: 145.28
+  y: 94.8
+  rot: 180.0
+- ref: U10
+  x: 129.6
+  y: 101.15
+  rot: 180.0
+- ref: U11
+  x: 168.7
+  y: 99.5
+  rot: 180.0
+- ref: U12
+  x: 119.7
+  y: 99.0
+  rot: -90.0
+- ref: U2
+  x: 145.1
+  y: 106.8
+  rot: 180.0
+- ref: U3
+  x: 156.95
+  y: 99.7
+- ref: U4
+  x: 168.2
+  y: 107.9
+- ref: U5
+  x: 135.84
+  y: 100.39
+  rot: 135.0
+- ref: U6
+  x: 123.3
+  y: 91.8
+- ref: U7
+  x: 132.55
+  y: 111.24
+  rot: 90.0
+- ref: U8
+  x: 181.04
+  y: 101.2
+  rot: 180.0
+- ref: U9
+  x: 129.6
+  y: 103.95
+- ref: Y1
+  x: 144.2
+  y: 100.0
+- ref: Y2
+  x: 144.1
+  y: 111.8
+copper_pours:
+- net: GND
+  layers: [B.Cu, F.Cu, In2.Cu]

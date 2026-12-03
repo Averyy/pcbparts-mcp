@@ -1,0 +1,462 @@
+name: Doorman Intercom Gateway
+slug: doorman-intercom-gateway
+source: AzonInc/Doorman
+format: kicad9
+description: 'ESPHome gateway for 2-wire TCS/Koch (TC:BUS) intercoms: ESP32-S3 module (ESP32-S3-WROOM-1)'
+tags: [power-supply, relay]
+key_ics: [ESP32-S3-WROOM-1, GAQY252G3S, AP63203WU]
+outline:
+  width_mm: 37.07
+  height_mm: 37.2
+design_rules:
+  layers: 4
+  min_trace: 0.102mm
+  min_clearance: 0.19mm
+  min_drill: 0.2mm
+  min_via: 0.5mm
+components:
+- ref: C1
+  value: 100nF
+  footprint: '0603'
+  lcsc: C14663
+  mpn: CC0603KRX7R9BB104
+  description: "50V 100nF X7R \xB110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+- ref: C2
+  value: 100nF
+  footprint: '0603'
+  lcsc: C14663
+  mpn: CC0603KRX7R9BB104
+  description: "50V 100nF X7R \xB110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+  decouples: U2
+- ref: C3
+  value: 470uF
+  footprint: Electrolytic-8x10
+  lcsc: C7471889
+  mpn: 189RV0027
+  description: "470uF 35V 850mA@100KHz 80m\u03A9@100KHz \xB120% SMD,D8xL10.5mm Aluminum Electrolytic"
+- ref: C4
+  value: 10uF
+  footprint: '1206'
+  lcsc: C13585
+  mpn: CL31A106KBHNNNE
+  description: "50V 10uF X5R \xB110% 1206 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+- ref: C5
+  value: 100nF
+  footprint: '0603'
+  lcsc: C14663
+  mpn: CC0603KRX7R9BB104
+  description: "50V 100nF X7R \xB110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+- ref: C6
+  value: 22uF
+  footprint: '0603'
+  lcsc: C59461
+  mpn: CL10A226MQ8NRNC
+  description: "6.3V 22uF X5R \xB120% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+  decouples: U2
+- ref: C7
+  value: 22uF
+  footprint: '0603'
+  lcsc: C59461
+  mpn: CL10A226MQ8NRNC
+  description: "6.3V 22uF X5R \xB120% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+  decouples: U2
+- ref: D1
+  value: 1N5819WS
+  footprint: SOD-323
+  lcsc: C191023
+  mpn: 1N5819WS
+  description: "-40\u2103~+125\u2103 2A 350mA 40V 5uA@30V 600mV@200mA Independent SOD-323 Schottky Diodes"
+- ref: D2
+  value: MB6S
+  footprint: TO-269AA
+  lcsc: C2886734
+  mpn: MB6S
+  description: "-55\u2103~+150\u2103 1V@0.5A 30A 5uA 600V 800mA MBS Bridge Rectifiers ROHS"
+  pin_count: 4
+- ref: D3
+  value: WS2812B
+  footprint: LED-SMD_4P-L2.0-W1.8_CY-0807
+  mpn: XL-0807RGBC-WS2812B-S
+  lcsc: C41413181
+  manufacturer: XINGLIGHT
+  description: "-40\u2103~+85\u2103 0.35mA 0.8mm 1.8mm 120\xB0 200mcd 2mm 3000V 4.5kHz 4V~5.5V 530nm"
+  pin_count: 4
+  nc_pins: {DOUT: '2'}
+- ref: D4
+  value: red LED
+  footprint: '0603'
+  lcsc: C965799
+  mpn: XL-1608SURC-06
+  description: "25mA \u65E0\u8272\u900F\u660E\u900F\u955C -30\u2103~+85\u2103 Positive post 617nm~621nm Red 120\xB0 55mW 0603\
+    \ Light"
+- ref: D5
+  value: 1N5819WS
+  footprint: SOD-323
+  lcsc: C191023
+  mpn: 1N5819WS
+  description: "-40\u2103~+125\u2103 2A 350mA 40V 5uA@30V 600mV@200mA Independent SOD-323 Schottky Diodes"
+- ref: D6
+  value: 1N5819WS
+  footprint: SOD-323
+  lcsc: C191023
+  mpn: 1N5819WS
+  description: "-40\u2103~+125\u2103 2A 350mA 40V 5uA@30V 600mV@200mA Independent SOD-323 Schottky Diodes"
+- ref: J1
+  value: USB-C
+  footprint: USB-C
+  lcsc: C2765186
+  mpn: TYPE-C 16PIN 2MD(073)
+  description: "5A 1 Surface Mount\uFF0CRight Angle 16P Female -25\u2103~+85\u2103 Type-C SMD USB Connectors"
+  pin_count: 17
+  nc_pins: {SBU1: A8, SBU2: B8}
+- ref: J2
+  value: Terminal
+  footprint: CONN-TH_9P-P2.54_KF128-2.54-9P
+  lcsc: C918127
+  mpn: DB125-2.54-9P-GN-S
+  pin_count: 9
+- ref: JP1
+  value: 1x2 1.27mm header
+  footprint: 1X2_P1.27mm
+  lcsc: C2935942
+  mpn: DZ127R-11-02-25
+  description: Jumper, 2-pole, small symbol, open
+- ref: L1
+  value: 3.9uH
+  footprint: L_Abracon_ASPI-4030S
+  lcsc: C96899
+  mpn: SWPA4030S3R9MT
+  description: "2.1A 3.9uH \xB120% 3A SMD,4x4x3mm Power Inductors ROHS"
+- ref: Q1
+  value: BC817
+  footprint: SOT-23
+  mpn: BC817-25
+  lcsc: C5184412
+  description: 0.8A Ic, 45V Vce, NPN Transistor, SOT-23
+  pin_count: 3
+- ref: R1
+  value: 10kohm
+  footprint: '0603'
+  lcsc: C25804
+  mpn: 0603WAF1002T5E
+  description: "100mW Thick Film Resistors \xB1100ppm/\u2103 \xB11% 10k\u03A9 0603 Chip Resistor - Surface"
+  pullup: /EN
+- ref: R10
+  value: 62ohm
+  footprint: '1206'
+  lcsc: C17971
+  mpn: 1206W4F620JT5E
+  description: "250mW Thick Film Resistors 200V \xB1100ppm/\u2103 \xB11% 62\u03A9 1206 Chip Resistor - Surface"
+- ref: R2
+  value: 1kohm
+  footprint: '0402'
+  lcsc: C11702
+  mpn: 0402WGF1001TCE
+  description: "62.5mW Thick Film Resistors 50V \xB1100ppm/\u2103 \xB11% 1k\u03A9 0402 Chip Resistor - Surface"
+- ref: R3
+  value: 5.1kohm
+  footprint: '0402'
+  lcsc: C25905
+  mpn: 0402WGF5101TCE
+  description: "62.5mW Thick Film Resistors \xB1100ppm/\u2103 \xB11% 5.1k\u03A9 0402 Chip Resistor - Surface"
+  pulldown: J1.CC1
+- ref: R4
+  value: 5.1kohm
+  footprint: '0402'
+  lcsc: C25905
+  mpn: 0402WGF5101TCE
+  description: "62.5mW Thick Film Resistors \xB1100ppm/\u2103 \xB11% 5.1k\u03A9 0402 Chip Resistor - Surface"
+  pulldown: J1.CC2
+- ref: R5
+  value: 1Mohm
+  footprint: '0603'
+  lcsc: C22935
+  mpn: 0603WAF1004T5E
+  description: "100mW Thick Film Resistors 75V \xB1100ppm/\u2103 \xB11% 1M\u03A9 0603 Chip Resistor - Surface"
+- ref: R6
+  value: 147kohm
+  footprint: '0603'
+  lcsc: C22878
+  mpn: 0603WAF1473T5E
+  description: "-55\u2103~+155\u2103 100mW 147k\u03A9 75V Thick Film Resistor \xB11% \xB1100ppm/\u2103 0603 Chip Resistor"
+  pulldown: BUS_ANA
+- ref: R7
+  value: 470ohm
+  footprint: '0603'
+  lcsc: C23179
+  mpn: 0603WAF4700T5E
+  description: "100mW Thick Film Resistors 75V \xB1100ppm/\u2103 \xB11% 470\u03A9 0603 Chip Resistor - Surface"
+- ref: R9
+  value: 150ohm
+  footprint: '0402'
+  lcsc: C25082
+  mpn: 0402WGF1500TCE
+  description: "62.5mW Thick Film Resistors 50V \xB1100ppm/\u2103 \xB11% 150\u03A9 0402 Chip Resistor - Surface"
+- ref: SW1
+  value: Reset Button
+  footprint: SW_SPST_B3U-1000P-B
+  lcsc: C49234121
+  mpn: HX-B3U-1000P-1.6N
+  description: 1.5mm 1.6N 100,000 Cycles 12V 2.5mm 3mm 50mA Black No Round Button SMD(SMT) Tab
+- ref: SW2
+  value: Flash Button
+  footprint: SW_SPST_B3U-1000P-B
+  lcsc: C49234121
+  mpn: HX-B3U-1000P-1.6N
+  description: 1.5mm 1.6N 100,000 Cycles 12V 2.5mm 3mm 50mA Black No Round Button SMD(SMT) Tab
+- ref: U1
+  value: ESP32-S3-WROOM-1
+  footprint: ESP32-S3-WROOM-1
+  lcsc: C2913201
+  mpn: ESP32-S3-WROOM-1-N8R8
+  description: RF Module, ESP32-S3 SoC, Wi-Fi 802.11b/g/n, Bluetooth, BLE, 32-bit, 3.3V
+  pin_count: 41
+  nc_pins: {IO4: '4', IO5: '5', IO6: '6', IO15: '8', IO16: '9', IO17: '10', IO18: '11', IO3: '15', IO46: '16', IO11: '19',
+    IO12: '20', IO13: '21', IO14: '22', IO21: '23', IO47: '24', IO48: '25', IO45: '26', IO35: '28', IO36: '29', IO37: '30',
+    IO38: '31', IO39: '32'}
+- ref: U2
+  value: AP63203WU
+  footprint: TSOT-23-6
+  lcsc: C780769
+  mpn: AP63203WU-7
+  description: Step-down type Fixed 2A 3.3V 3.8V~32V TSOT-23-6 DC-DC Converters ROHS
+  pin_count: 6
+- ref: U3
+  value: GAQY252G3S
+  footprint: SOP-4_L4.4-W4.0-P2.54-LS7.0-TL
+  lcsc: C7435106
+  mpn: GAQY252G3S
+  description: "1.2V 40V 60m\u03A9 2.5A SOP-4 Solid State Relays - MOS Output (PhotoMOS) ROHS"
+  pin_count: 4
+nets:
+- name: +24V Bus
+  pins: [D2.+, JP1.B, Q1.C, R5.1]
+- name: +3.3V
+  pins:
+  - C2.2
+  - C6.1
+  - C7.1
+  - D3.VDD
+  - J2.Pin_5
+  - L1.2
+  - R1.1
+  - U1.3V3
+  - U2.FB
+- name: +5V
+  pins: [D1.A, J1.VBUS@A4, J1.VBUS@A9, J1.VBUS@B4, J1.VBUS@B9]
+- name: /EN
+  pins: [C1.1, R1.2, SW1.1, U1.EN]
+- name: /FLASH
+  pins: [SW2.1, U1.IO0]
+- name: BUS_ANA
+  pins: [R5.2, R6.1, U1.IO10, U1.IO9]
+- name: BUS_TX
+  pins: [R2.2, U1.IO8]
+- name: BUS_WIRE1
+  pins: [D2.1, J2.Pin_3]
+- name: BUS_WIRE2
+  pins: [D2.2, J2.Pin_2]
+- name: GND
+  pins:
+  - C1.2
+  - C2.1
+  - C3.2
+  - C4.2
+  - C6.2
+  - C7.2
+  - D2.-
+  - D3.GND
+  - D4.K
+  - J1.GND@A1
+  - J1.GND@A12
+  - J1.GND@B1
+  - J1.GND@B12
+  - J1.SHIELD@S1
+  - J2.Pin_4
+  - Q1.E
+  - R3.2
+  - R4.1
+  - R6.2
+  - R9.2
+  - SW1.2
+  - SW2.2
+  - U1.GND@1
+  - U1.GND@40
+  - U1.GND@41
+  - U2.GND
+- name: IO40
+  pins: [J2.Pin_6, U1.IO40]
+- name: IO41
+  pins: [J2.Pin_7, U1.IO41]
+- name: LED_RED
+  pins: [R7.1, U1.IO1]
+- name: LED_RGB
+  pins: [D3.DIN, U1.IO2]
+- name: Net-(D1-K)
+  pins:
+  - C3.1
+  - C4.1
+  - D1.K
+  - D5.K
+  - D6.K
+  - U2.EN
+  - U2.IN
+- name: Net-(D4-A)
+  pins: [D4.A, R7.2]
+- name: Net-(D6-A)
+  pins: [D6.A, R10.1]
+- name: Net-(J1-CC1)
+  pins: [J1.CC1, R3.1]
+- name: Net-(J1-CC2)
+  pins: [J1.CC2, R4.2]
+- name: Net-(JP1-A)
+  pins: [JP1.A, R10.2]
+- name: Net-(Q1-B)
+  pins: [Q1.B, R2.1]
+- name: Net-(R9-Pad1)
+  pins: [R9.1, U3.2]
+- name: Net-(U2-BST)
+  pins: [C5.1, U2.BST]
+- name: Net-(U2-SW)
+  pins: [C5.2, L1.1, U2.SW]
+- name: RELAY_WIRE1
+  pins: [J2.Pin_9, U3.3]
+- name: RELAY_WIRE2
+  pins: [J2.Pin_8, U3.4]
+- name: SSR
+  pins: [U1.IO42, U3.1]
+- name: USB_D+
+  pins: [J1.D+@A6, J1.D+@B6, U1.IO20]
+- name: USB_D-
+  pins: [J1.D-@A7, J1.D-@B7, U1.IO19]
+- name: VCC
+  pins: [D5.A, J2.Pin_1]
+positions:
+- ref: C1
+  x: 130.33
+  y: 83.94
+- ref: C2
+  x: 134.96
+  y: 84.81
+  rot: -90.0
+- ref: C3
+  x: 131.6
+  y: 108.0
+  rot: -90.0
+- ref: C4
+  x: 133.73
+  y: 94.15
+  rot: 90.0
+- ref: C5
+  x: 128.24
+  y: 92.77
+  rot: 90.0
+- ref: C6
+  x: 134.21
+  y: 89.53
+  rot: -90.0
+- ref: C7
+  x: 132.75
+  y: 89.53
+  rot: -90.0
+- ref: D1
+  x: 138.6
+  y: 111.44
+- ref: D2
+  x: 154.19
+  y: 108.39
+  rot: 90.0
+- ref: D3
+  x: 160.9
+  y: 79.7
+  rot: -90.0
+- ref: D4
+  x: 156.4
+  y: 79.71
+  rot: 90.0
+- ref: D5
+  x: 160.05
+  y: 111.42
+- ref: D6
+  x: 128.25
+  y: 100.65
+  rot: 90.0
+- ref: J1
+  x: 145.9
+  y: 111.16
+- ref: J2
+  x: 161.5
+  y: 98.36
+  rot: 90.0
+- ref: JP1
+  x: 131.89
+  y: 100.2
+- ref: L1
+  x: 129.76
+  y: 88.86
+  rot: 90.0
+- ref: Q1
+  x: 138.82
+  y: 106.7
+  rot: 90.0
+- ref: R1
+  x: 128.11
+  y: 84.73
+  rot: 90.0
+- ref: R10
+  x: 130.01
+  y: 97.91
+- ref: R2
+  x: 136.56
+  y: 106.13
+  rot: 90.0
+- ref: R3
+  x: 144.15
+  y: 104.68
+  rot: 180.0
+- ref: R4
+  x: 148.17
+  y: 104.68
+  rot: 180.0
+- ref: R5
+  x: 156.3
+  y: 101.03
+  rot: 90.0
+- ref: R6
+  x: 156.3
+  y: 97.04
+  rot: 90.0
+- ref: R7
+  x: 158.0
+  y: 79.72
+  rot: 90.0
+- ref: R9
+  x: 156.2
+  y: 88.29
+  rot: -90.0
+- ref: SW1
+  x: 129.5
+  y: 80.5
+  rot: 90.0
+- ref: SW2
+  x: 133.7
+  y: 80.5
+  rot: 90.0
+- ref: U1
+  x: 145.43
+  y: 89.58
+- ref: U2
+  x: 130.69
+  y: 93.85
+  rot: 90.0
+- ref: U3
+  x: 159.3
+  y: 84.1
+copper_pours:
+- net: +3.3V
+  layers: [F.Cu]
+- net: GND
+  layers: [B.Cu, F.Cu, In1.Cu, In2.Cu]
+- net: ''
+  layers: [F.Cu]
+  keepout: true

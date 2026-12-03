@@ -1,0 +1,2283 @@
+name: OpenESC 20x20
+slug: openesc-20x20
+source: OpenDrone-hw/OpenESC-20x20
+format: kicad10
+description: 'Open 4-in-1 FPV drone ESC (2-6S, 40A per channel) with one MCU (AT32F421G8U7) per motor channel: half-bridge
+  gate drivers (NSG2065Q)'
+tags: [current-sensing, drone-uav, motor-control, power-supply]
+key_ics: [AT32F421G8U7, NSG2065Q, INA186A3, LMR54406, TLV76733]
+outline:
+  width_mm: 31.2
+  height_mm: 33.0
+design_rules:
+  layers: 6
+  min_trace: 0.09mm
+  min_clearance: 0.09mm
+  min_drill: 0.2mm
+  min_via: 0.35mm
+components:
+- ref: C1
+  value: 22uF
+  footprint: '0402'
+  lcsc: C105226
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL05A226MQ5QUNC
+  decouples: U1
+- ref: C32
+  value: 100nF
+  footprint: '0402'
+  lcsc: C307331
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL05B104KB54PNC
+- ref: C33
+  value: 100nF
+  footprint: '0402'
+  lcsc: C307331
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL05B104KB54PNC
+- ref: C34
+  value: 100nF
+  footprint: '0402'
+  lcsc: C307331
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL05B104KB54PNC
+- ref: C35
+  value: 100nF
+  footprint: '0402'
+  lcsc: C307331
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL05B104KB54PNC
+- ref: C36
+  value: 100nF
+  footprint: '0402'
+  lcsc: C307331
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL05B104KB54PNC
+- ref: C37
+  value: 100nF
+  footprint: '0402'
+  lcsc: C307331
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL05B104KB54PNC
+- ref: C38
+  value: 100nF
+  footprint: '0402'
+  lcsc: C307331
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL05B104KB54PNC
+- ref: C39
+  value: 100nF
+  footprint: '0402'
+  lcsc: C307331
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL05B104KB54PNC
+- ref: C42
+  value: 22uF
+  footprint: '0402'
+  lcsc: C105226
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL05A226MQ5QUNC
+  decouples: U1
+- ref: C43
+  value: 22uF
+  footprint: '0603'
+  lcsc: C2762594
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL10A226MO7JZNC
+  decouples: U5
+- ref: C44
+  value: 100nF
+  footprint: '0201'
+  lcsc: C181043
+  manufacturer: muRata
+  mpn: GRM033R6YA104KE14D
+- ref: C45
+  value: 100nF
+  footprint: '0201'
+  lcsc: C181043
+  manufacturer: muRata
+  mpn: GRM033R6YA104KE14D
+  decouples: U6
+- ref: C46
+  value: 100nF
+  footprint: '0201'
+  lcsc: C181043
+  manufacturer: muRata
+  mpn: GRM033R6YA104KE14D
+- ref: C48
+  value: 100nF
+  footprint: '0201'
+  lcsc: C181043
+  manufacturer: muRata
+  mpn: GRM033R6YA104KE14D
+- ref: C49
+  value: 100nF
+  footprint: '0201'
+  lcsc: C181043
+  manufacturer: muRata
+  mpn: GRM033R6YA104KE14D
+  decouples: U2
+- ref: C50
+  value: 100nF
+  footprint: '0201'
+  lcsc: C181043
+  manufacturer: muRata
+  mpn: GRM033R6YA104KE14D
+- ref: C51
+  value: 1uF
+  footprint: '0402'
+  lcsc: C7500381
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R6BB105
+- ref: C52
+  value: 100nF
+  footprint: '0402'
+  lcsc: C307331
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL05B104KB54PNC
+- ref: C53
+  value: 100nF
+  footprint: '0402'
+  lcsc: C307331
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL05B104KB54PNC
+- ref: C54
+  value: 100nF
+  footprint: '0402'
+  lcsc: C307331
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL05B104KB54PNC
+- ref: C57
+  value: 100nF
+  footprint: '0201'
+  lcsc: C181043
+  manufacturer: muRata
+  mpn: GRM033R6YA104KE14D
+  decouples: U7
+- ref: C59
+  value: 100nF
+  footprint: '0402'
+  lcsc: C307331
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL05B104KB54PNC
+- ref: C63
+  value: 100nF
+  footprint: '0201'
+  lcsc: C181043
+  manufacturer: muRata
+  mpn: GRM033R6YA104KE14D
+  decouples: U9
+- ref: C64
+  value: 100nF
+  footprint: '0201'
+  lcsc: C181043
+  manufacturer: muRata
+  mpn: GRM033R6YA104KE14D
+- ref: C65
+  value: 100nF
+  footprint: '0201'
+  lcsc: C181043
+  manufacturer: muRata
+  mpn: GRM033R6YA104KE14D
+  decouples: U8
+- ref: C66
+  value: 100nF
+  footprint: '0201'
+  lcsc: C181043
+  manufacturer: muRata
+  mpn: GRM033R6YA104KE14D
+- ref: C69
+  value: 100nF
+  footprint: '0201'
+  lcsc: C181043
+  manufacturer: muRata
+  mpn: GRM033R6YA104KE14D
+- ref: C70
+  value: 100nF
+  footprint: '0201'
+  lcsc: C181043
+  manufacturer: muRata
+  mpn: GRM033R6YA104KE14D
+  decouples: U1
+- ref: C71
+  value: 100nF
+  footprint: '0201'
+  lcsc: C181043
+  manufacturer: muRata
+  mpn: GRM033R6YA104KE14D
+  decouples: U1
+- ref: C72
+  value: 100nF
+  footprint: '0201'
+  lcsc: C181043
+  manufacturer: muRata
+  mpn: GRM033R6YA104KE14D
+- ref: C73
+  value: 100nF
+  footprint: '0402'
+  lcsc: C307331
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL05B104KB54PNC
+- ref: C77
+  value: 100nF
+  footprint: '0201'
+  lcsc: C181043
+  manufacturer: muRata
+  mpn: GRM033R6YA104KE14D
+  decouples: U3
+- ref: C78
+  value: 100nF
+  footprint: '0201'
+  lcsc: C181043
+  manufacturer: muRata
+  mpn: GRM033R6YA104KE14D
+- ref: C79
+  value: 100nF
+  footprint: '0201'
+  lcsc: C181043
+  manufacturer: muRata
+  mpn: GRM033R6YA104KE14D
+  decouples: U10
+- ref: C80
+  value: 100nF
+  footprint: '0201'
+  lcsc: C181043
+  manufacturer: muRata
+  mpn: GRM033R6YA104KE14D
+- ref: C83
+  value: 100nF
+  footprint: '0402'
+  lcsc: C307331
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL05B104KB54PNC
+- ref: C86
+  value: 22uF
+  footprint: '0603'
+  lcsc: C2762594
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL10A226MO7JZNC
+  decouples: U5
+- ref: C88
+  value: 100nF
+  footprint: '0201'
+  lcsc: C181043
+  manufacturer: muRata
+  mpn: GRM033R6YA104KE14D
+  decouples: U11
+- ref: C93
+  value: 100nF
+  footprint: '0201'
+  lcsc: C181043
+  manufacturer: muRata
+  mpn: GRM033R6YA104KE14D
+  decouples: U12
+- ref: C94
+  value: 100nF
+  footprint: '0201'
+  lcsc: C181043
+  manufacturer: muRata
+  mpn: GRM033R6YA104KE14D
+- ref: CL32
+  value: 4.7uF
+  footprint: '1206'
+  lcsc: C380366
+  manufacturer: CCTC
+  mpn: TCC1206X7R475K500HT
+- ref: J1
+  value: JST SH 8-pin
+  footprint: JST_SM08B-SRSS-TB
+  lcsc: C160407
+  manufacturer: JST
+  mpn: SM08B-SRSS-TB(LF)(SN)
+  description: JST SH series 8-pin 1.0mm pitch SMD connector, Betaflight standard
+  pin_count: 10
+  nc_pins: {'4': '4'}
+- ref: Q1
+  value: DOY180N03T
+  footprint: Diodes_PowerDI3333-8
+  lcsc: C49441966
+  manufacturer: DOINGTER
+  mpn: DOY180N03T
+  description: "-55\u2103~+150\u2103 1.5V@250uA 1.675nF 2.9m\u03A9@10V 26nC@20V 31pF 395pF 40V 55W 75A"
+  pin_count: 3
+- ref: Q10
+  value: DOY180N03T
+  footprint: Diodes_PowerDI3333-8
+  lcsc: C49441966
+  manufacturer: DOINGTER
+  mpn: DOY180N03T
+  description: "-55\u2103~+150\u2103 1.5V@250uA 1.675nF 2.9m\u03A9@10V 26nC@20V 31pF 395pF 40V 55W 75A"
+  pin_count: 3
+- ref: Q11
+  value: DOY180N03T
+  footprint: Diodes_PowerDI3333-8
+  lcsc: C49441966
+  manufacturer: DOINGTER
+  mpn: DOY180N03T
+  description: "-55\u2103~+150\u2103 1.5V@250uA 1.675nF 2.9m\u03A9@10V 26nC@20V 31pF 395pF 40V 55W 75A"
+  pin_count: 3
+- ref: Q12
+  value: DOY180N03T
+  footprint: Diodes_PowerDI3333-8
+  lcsc: C49441966
+  manufacturer: DOINGTER
+  mpn: DOY180N03T
+  description: "-55\u2103~+150\u2103 1.5V@250uA 1.675nF 2.9m\u03A9@10V 26nC@20V 31pF 395pF 40V 55W 75A"
+  pin_count: 3
+- ref: Q13
+  value: DOY180N03T
+  footprint: Diodes_PowerDI3333-8
+  lcsc: C49441966
+  manufacturer: DOINGTER
+  mpn: DOY180N03T
+  description: "-55\u2103~+150\u2103 1.5V@250uA 1.675nF 2.9m\u03A9@10V 26nC@20V 31pF 395pF 40V 55W 75A"
+  pin_count: 3
+- ref: Q14
+  value: DOY180N03T
+  footprint: Diodes_PowerDI3333-8
+  lcsc: C49441966
+  manufacturer: DOINGTER
+  mpn: DOY180N03T
+  description: "-55\u2103~+150\u2103 1.5V@250uA 1.675nF 2.9m\u03A9@10V 26nC@20V 31pF 395pF 40V 55W 75A"
+  pin_count: 3
+- ref: Q15
+  value: DOY180N03T
+  footprint: Diodes_PowerDI3333-8
+  lcsc: C49441966
+  manufacturer: DOINGTER
+  mpn: DOY180N03T
+  description: "-55\u2103~+150\u2103 1.5V@250uA 1.675nF 2.9m\u03A9@10V 26nC@20V 31pF 395pF 40V 55W 75A"
+  pin_count: 3
+- ref: Q16
+  value: DOY180N03T
+  footprint: Diodes_PowerDI3333-8
+  lcsc: C49441966
+  manufacturer: DOINGTER
+  mpn: DOY180N03T
+  description: "-55\u2103~+150\u2103 1.5V@250uA 1.675nF 2.9m\u03A9@10V 26nC@20V 31pF 395pF 40V 55W 75A"
+  pin_count: 3
+- ref: Q17
+  value: DOY180N03T
+  footprint: Diodes_PowerDI3333-8
+  lcsc: C49441966
+  manufacturer: DOINGTER
+  mpn: DOY180N03T
+  description: "-55\u2103~+150\u2103 1.5V@250uA 1.675nF 2.9m\u03A9@10V 26nC@20V 31pF 395pF 40V 55W 75A"
+  pin_count: 3
+- ref: Q18
+  value: DOY180N03T
+  footprint: Diodes_PowerDI3333-8
+  lcsc: C49441966
+  manufacturer: DOINGTER
+  mpn: DOY180N03T
+  description: "-55\u2103~+150\u2103 1.5V@250uA 1.675nF 2.9m\u03A9@10V 26nC@20V 31pF 395pF 40V 55W 75A"
+  pin_count: 3
+- ref: Q19
+  value: DOY180N03T
+  footprint: Diodes_PowerDI3333-8
+  lcsc: C49441966
+  manufacturer: DOINGTER
+  mpn: DOY180N03T
+  description: "-55\u2103~+150\u2103 1.5V@250uA 1.675nF 2.9m\u03A9@10V 26nC@20V 31pF 395pF 40V 55W 75A"
+  pin_count: 3
+- ref: Q2
+  value: DOY180N03T
+  footprint: Diodes_PowerDI3333-8
+  lcsc: C49441966
+  manufacturer: DOINGTER
+  mpn: DOY180N03T
+  description: "-55\u2103~+150\u2103 1.5V@250uA 1.675nF 2.9m\u03A9@10V 26nC@20V 31pF 395pF 40V 55W 75A"
+  pin_count: 3
+- ref: Q20
+  value: DOY180N03T
+  footprint: Diodes_PowerDI3333-8
+  lcsc: C49441966
+  manufacturer: DOINGTER
+  mpn: DOY180N03T
+  description: "-55\u2103~+150\u2103 1.5V@250uA 1.675nF 2.9m\u03A9@10V 26nC@20V 31pF 395pF 40V 55W 75A"
+  pin_count: 3
+- ref: Q21
+  value: DOY180N03T
+  footprint: Diodes_PowerDI3333-8
+  lcsc: C49441966
+  manufacturer: DOINGTER
+  mpn: DOY180N03T
+  description: "-55\u2103~+150\u2103 1.5V@250uA 1.675nF 2.9m\u03A9@10V 26nC@20V 31pF 395pF 40V 55W 75A"
+  pin_count: 3
+- ref: Q22
+  value: DOY180N03T
+  footprint: Diodes_PowerDI3333-8
+  lcsc: C49441966
+  manufacturer: DOINGTER
+  mpn: DOY180N03T
+  description: "-55\u2103~+150\u2103 1.5V@250uA 1.675nF 2.9m\u03A9@10V 26nC@20V 31pF 395pF 40V 55W 75A"
+  pin_count: 3
+- ref: Q23
+  value: DOY180N03T
+  footprint: Diodes_PowerDI3333-8
+  lcsc: C49441966
+  manufacturer: DOINGTER
+  mpn: DOY180N03T
+  description: "-55\u2103~+150\u2103 1.5V@250uA 1.675nF 2.9m\u03A9@10V 26nC@20V 31pF 395pF 40V 55W 75A"
+  pin_count: 3
+- ref: Q24
+  value: DOY180N03T
+  footprint: Diodes_PowerDI3333-8
+  lcsc: C49441966
+  manufacturer: DOINGTER
+  mpn: DOY180N03T
+  description: "-55\u2103~+150\u2103 1.5V@250uA 1.675nF 2.9m\u03A9@10V 26nC@20V 31pF 395pF 40V 55W 75A"
+  pin_count: 3
+- ref: Q3
+  value: DOY180N03T
+  footprint: Diodes_PowerDI3333-8
+  lcsc: C49441966
+  manufacturer: DOINGTER
+  mpn: DOY180N03T
+  description: "-55\u2103~+150\u2103 1.5V@250uA 1.675nF 2.9m\u03A9@10V 26nC@20V 31pF 395pF 40V 55W 75A"
+  pin_count: 3
+- ref: Q4
+  value: DOY180N03T
+  footprint: Diodes_PowerDI3333-8
+  lcsc: C49441966
+  manufacturer: DOINGTER
+  mpn: DOY180N03T
+  description: "-55\u2103~+150\u2103 1.5V@250uA 1.675nF 2.9m\u03A9@10V 26nC@20V 31pF 395pF 40V 55W 75A"
+  pin_count: 3
+- ref: Q5
+  value: DOY180N03T
+  footprint: Diodes_PowerDI3333-8
+  lcsc: C49441966
+  manufacturer: DOINGTER
+  mpn: DOY180N03T
+  description: "-55\u2103~+150\u2103 1.5V@250uA 1.675nF 2.9m\u03A9@10V 26nC@20V 31pF 395pF 40V 55W 75A"
+  pin_count: 3
+- ref: Q6
+  value: DOY180N03T
+  footprint: Diodes_PowerDI3333-8
+  lcsc: C49441966
+  manufacturer: DOINGTER
+  mpn: DOY180N03T
+  description: "-55\u2103~+150\u2103 1.5V@250uA 1.675nF 2.9m\u03A9@10V 26nC@20V 31pF 395pF 40V 55W 75A"
+  pin_count: 3
+- ref: Q7
+  value: DOY180N03T
+  footprint: Diodes_PowerDI3333-8
+  lcsc: C49441966
+  manufacturer: DOINGTER
+  mpn: DOY180N03T
+  description: "-55\u2103~+150\u2103 1.5V@250uA 1.675nF 2.9m\u03A9@10V 26nC@20V 31pF 395pF 40V 55W 75A"
+  pin_count: 3
+- ref: Q8
+  value: DOY180N03T
+  footprint: Diodes_PowerDI3333-8
+  lcsc: C49441966
+  manufacturer: DOINGTER
+  mpn: DOY180N03T
+  description: "-55\u2103~+150\u2103 1.5V@250uA 1.675nF 2.9m\u03A9@10V 26nC@20V 31pF 395pF 40V 55W 75A"
+  pin_count: 3
+- ref: Q9
+  value: DOY180N03T
+  footprint: Diodes_PowerDI3333-8
+  lcsc: C49441966
+  manufacturer: DOINGTER
+  mpn: DOY180N03T
+  description: "-55\u2103~+150\u2103 1.5V@250uA 1.675nF 2.9m\u03A9@10V 26nC@20V 31pF 395pF 40V 55W 75A"
+  pin_count: 3
+- ref: R1
+  value: 15ohm
+  footprint: '0201'
+  lcsc: C473542
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF150JTEE
+  description: SMD 0402 Chip Resistor, European Symbol, Alternate KiCad Library
+- ref: R10
+  value: 10kohm
+  footprint: '0201'
+  lcsc: C106225
+  manufacturer: YAGEO
+  mpn: RC0201FR-0710KL
+- ref: R11
+  value: 1kohm
+  footprint: '0201'
+  lcsc: C270365
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF1001TEE
+  pulldown: /ESC2/FBA
+- ref: R118
+  value: 10kohm
+  footprint: '0201'
+  lcsc: C106225
+  manufacturer: YAGEO
+  mpn: RC0201FR-0710KL
+  pulldown: U13.FB
+- ref: R119
+  value: 115kohm
+  footprint: '0201'
+  lcsc: C166378
+  manufacturer: RALEC
+  mpn: RTT011153FTH
+  pullup: U13.FB
+- ref: R12
+  value: 10kohm
+  footprint: '0201'
+  lcsc: C106225
+  manufacturer: YAGEO
+  mpn: RC0201FR-0710KL
+- ref: R13
+  value: 10kohm
+  footprint: '0201'
+  lcsc: C106225
+  manufacturer: YAGEO
+  mpn: RC0201FR-0710KL
+- ref: R14
+  value: 1kohm
+  footprint: '0201'
+  lcsc: C270365
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF1001TEE
+  pulldown: /ESC2/FBB
+- ref: R15
+  value: 10kohm
+  footprint: '0201'
+  lcsc: C106225
+  manufacturer: YAGEO
+  mpn: RC0201FR-0710KL
+- ref: R16
+  value: 15ohm
+  footprint: '0201'
+  lcsc: C473542
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF150JTEE
+  description: SMD 0402 Chip Resistor, European Symbol, Alternate KiCad Library
+- ref: R17
+  value: 15ohm
+  footprint: '0201'
+  lcsc: C473542
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF150JTEE
+  description: SMD 0402 Chip Resistor, European Symbol, Alternate KiCad Library
+- ref: R18
+  value: 10kohm
+  footprint: '0201'
+  lcsc: C106225
+  manufacturer: YAGEO
+  mpn: RC0201FR-0710KL
+  pullup: U2.NRST
+- ref: R19
+  value: 10kohm
+  footprint: '0201'
+  lcsc: C106225
+  manufacturer: YAGEO
+  mpn: RC0201FR-0710KL
+  pulldown: U2.BOOT0
+- ref: R2
+  value: 15ohm
+  footprint: '0201'
+  lcsc: C473542
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF150JTEE
+  description: SMD 0402 Chip Resistor, European Symbol, Alternate KiCad Library
+- ref: R20
+  value: 220ohm
+  footprint: '0201'
+  lcsc: C226468
+  manufacturer: YAGEO
+  mpn: AC0201FR-07220RL
+- ref: R21
+  value: 15ohm
+  footprint: '0201'
+  lcsc: C473542
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF150JTEE
+  description: SMD 0402 Chip Resistor, European Symbol, Alternate KiCad Library
+- ref: R22
+  value: 15ohm
+  footprint: '0201'
+  lcsc: C473542
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF150JTEE
+  description: SMD 0402 Chip Resistor, European Symbol, Alternate KiCad Library
+- ref: R23
+  value: 15ohm
+  footprint: '0201'
+  lcsc: C473542
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF150JTEE
+  description: SMD 0402 Chip Resistor, European Symbol, Alternate KiCad Library
+- ref: R24
+  value: 15ohm
+  footprint: '0201'
+  lcsc: C473542
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF150JTEE
+  description: SMD 0402 Chip Resistor, European Symbol, Alternate KiCad Library
+- ref: R25
+  value: 10kohm
+  footprint: '0201'
+  lcsc: C106225
+  manufacturer: YAGEO
+  mpn: RC0201FR-0710KL
+- ref: R26
+  value: 1kohm
+  footprint: '0201'
+  lcsc: C270365
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF1001TEE
+  pulldown: /ESC1/FBA
+- ref: R27
+  value: 10kohm
+  footprint: '0201'
+  lcsc: C106225
+  manufacturer: YAGEO
+  mpn: RC0201FR-0710KL
+- ref: R28
+  value: 10kohm
+  footprint: '0201'
+  lcsc: C106225
+  manufacturer: YAGEO
+  mpn: RC0201FR-0710KL
+- ref: R29
+  value: 1kohm
+  footprint: '0201'
+  lcsc: C270365
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF1001TEE
+  pulldown: /ESC1/FBB
+- ref: R3
+  value: 10kohm
+  footprint: '0201'
+  lcsc: C106225
+  manufacturer: YAGEO
+  mpn: RC0201FR-0710KL
+  pullup: U6.NRST
+- ref: R30
+  value: 10kohm
+  footprint: '0201'
+  lcsc: C106225
+  manufacturer: YAGEO
+  mpn: RC0201FR-0710KL
+- ref: R31
+  value: 10kohm
+  footprint: '0201'
+  lcsc: C106225
+  manufacturer: YAGEO
+  mpn: RC0201FR-0710KL
+- ref: R32
+  value: 1kohm
+  footprint: '0201'
+  lcsc: C270365
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF1001TEE
+  pulldown: /ESC1/FBC
+- ref: R33
+  value: 10kohm
+  footprint: '0201'
+  lcsc: C106225
+  manufacturer: YAGEO
+  mpn: RC0201FR-0710KL
+- ref: R34
+  value: 10kohm
+  footprint: '0201'
+  lcsc: C106225
+  manufacturer: YAGEO
+  mpn: RC0201FR-0710KL
+- ref: R35
+  value: 1kohm
+  footprint: '0201'
+  lcsc: C270365
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF1001TEE
+  pulldown: /ESC2/FBC
+- ref: R36
+  value: 10kohm
+  footprint: '0201'
+  lcsc: C106225
+  manufacturer: YAGEO
+  mpn: RC0201FR-0710KL
+- ref: R37
+  value: 15ohm
+  footprint: '0201'
+  lcsc: C473542
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF150JTEE
+  description: SMD 0402 Chip Resistor, European Symbol, Alternate KiCad Library
+- ref: R38
+  value: 15ohm
+  footprint: '0201'
+  lcsc: C473542
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF150JTEE
+  description: SMD 0402 Chip Resistor, European Symbol, Alternate KiCad Library
+- ref: R39
+  value: 10kohm
+  footprint: '0201'
+  lcsc: C106225
+  manufacturer: YAGEO
+  mpn: RC0201FR-0710KL
+  pullup: U8.NRST
+- ref: R4
+  value: 10kohm
+  footprint: '0201'
+  lcsc: C106225
+  manufacturer: YAGEO
+  mpn: RC0201FR-0710KL
+  pulldown: U6.BOOT0
+- ref: R40
+  value: 10kohm
+  footprint: '0201'
+  lcsc: C106225
+  manufacturer: YAGEO
+  mpn: RC0201FR-0710KL
+  pulldown: U8.BOOT0
+- ref: R41
+  value: 220ohm
+  footprint: '0201'
+  lcsc: C226468
+  manufacturer: YAGEO
+  mpn: AC0201FR-07220RL
+- ref: R42
+  value: 15ohm
+  footprint: '0201'
+  lcsc: C473542
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF150JTEE
+  description: SMD 0402 Chip Resistor, European Symbol, Alternate KiCad Library
+- ref: R43
+  value: 15ohm
+  footprint: '0201'
+  lcsc: C473542
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF150JTEE
+  description: SMD 0402 Chip Resistor, European Symbol, Alternate KiCad Library
+- ref: R44
+  value: 15ohm
+  footprint: '0201'
+  lcsc: C473542
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF150JTEE
+  description: SMD 0402 Chip Resistor, European Symbol, Alternate KiCad Library
+- ref: R45
+  value: 15ohm
+  footprint: '0201'
+  lcsc: C473542
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF150JTEE
+  description: SMD 0402 Chip Resistor, European Symbol, Alternate KiCad Library
+- ref: R46
+  value: 10kohm
+  footprint: '0201'
+  lcsc: C106225
+  manufacturer: YAGEO
+  mpn: RC0201FR-0710KL
+- ref: R47
+  value: 1kohm
+  footprint: '0201'
+  lcsc: C270365
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF1001TEE
+  pulldown: /ESC3/FBA
+- ref: R48
+  value: 10kohm
+  footprint: '0201'
+  lcsc: C106225
+  manufacturer: YAGEO
+  mpn: RC0201FR-0710KL
+- ref: R49
+  value: 10kohm
+  footprint: '0201'
+  lcsc: C106225
+  manufacturer: YAGEO
+  mpn: RC0201FR-0710KL
+- ref: R5
+  value: 220ohm
+  footprint: '0201'
+  lcsc: C226468
+  manufacturer: YAGEO
+  mpn: AC0201FR-07220RL
+- ref: R50
+  value: 1kohm
+  footprint: '0201'
+  lcsc: C270365
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF1001TEE
+  pulldown: /ESC3/FBB
+- ref: R51
+  value: 10kohm
+  footprint: '0201'
+  lcsc: C106225
+  manufacturer: YAGEO
+  mpn: RC0201FR-0710KL
+- ref: R52
+  value: 10kohm
+  footprint: '0201'
+  lcsc: C106225
+  manufacturer: YAGEO
+  mpn: RC0201FR-0710KL
+- ref: R53
+  value: 1kohm
+  footprint: '0201'
+  lcsc: C270365
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF1001TEE
+  pulldown: /ESC3/FBC
+- ref: R54
+  value: 10kohm
+  footprint: '0201'
+  lcsc: C106225
+  manufacturer: YAGEO
+  mpn: RC0201FR-0710KL
+- ref: R55
+  value: 15ohm
+  footprint: '0201'
+  lcsc: C473542
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF150JTEE
+  description: SMD 0402 Chip Resistor, European Symbol, Alternate KiCad Library
+- ref: R56
+  value: 15ohm
+  footprint: '0201'
+  lcsc: C473542
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF150JTEE
+  description: SMD 0402 Chip Resistor, European Symbol, Alternate KiCad Library
+- ref: R57
+  value: 10kohm
+  footprint: '0201'
+  lcsc: C106225
+  manufacturer: YAGEO
+  mpn: RC0201FR-0710KL
+  pullup: U10.NRST
+- ref: R58
+  value: 10kohm
+  footprint: '0201'
+  lcsc: C106225
+  manufacturer: YAGEO
+  mpn: RC0201FR-0710KL
+  pulldown: U10.BOOT0
+- ref: R59
+  value: 220ohm
+  footprint: '0201'
+  lcsc: C226468
+  manufacturer: YAGEO
+  mpn: AC0201FR-07220RL
+- ref: R6
+  value: 15ohm
+  footprint: '0201'
+  lcsc: C473542
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF150JTEE
+  description: SMD 0402 Chip Resistor, European Symbol, Alternate KiCad Library
+- ref: R60
+  value: 15ohm
+  footprint: '0201'
+  lcsc: C473542
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF150JTEE
+  description: SMD 0402 Chip Resistor, European Symbol, Alternate KiCad Library
+- ref: R61
+  value: 15ohm
+  footprint: '0201'
+  lcsc: C473542
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF150JTEE
+  description: SMD 0402 Chip Resistor, European Symbol, Alternate KiCad Library
+- ref: R62
+  value: 15ohm
+  footprint: '0201'
+  lcsc: C473542
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF150JTEE
+  description: SMD 0402 Chip Resistor, European Symbol, Alternate KiCad Library
+- ref: R63
+  value: 15ohm
+  footprint: '0201'
+  lcsc: C473542
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF150JTEE
+  description: SMD 0402 Chip Resistor, European Symbol, Alternate KiCad Library
+- ref: R64
+  value: 10kohm
+  footprint: '0201'
+  lcsc: C106225
+  manufacturer: YAGEO
+  mpn: RC0201FR-0710KL
+- ref: R65
+  value: 1kohm
+  footprint: '0201'
+  lcsc: C270365
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF1001TEE
+  pulldown: /ESC4/FBA
+- ref: R66
+  value: 10kohm
+  footprint: '0201'
+  lcsc: C106225
+  manufacturer: YAGEO
+  mpn: RC0201FR-0710KL
+- ref: R67
+  value: 10kohm
+  footprint: '0201'
+  lcsc: C106225
+  manufacturer: YAGEO
+  mpn: RC0201FR-0710KL
+- ref: R68
+  value: 1kohm
+  footprint: '0201'
+  lcsc: C270365
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF1001TEE
+  pulldown: /ESC4/FBB
+- ref: R69
+  value: 10kohm
+  footprint: '0201'
+  lcsc: C106225
+  manufacturer: YAGEO
+  mpn: RC0201FR-0710KL
+- ref: R7
+  value: 15ohm
+  footprint: '0201'
+  lcsc: C473542
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF150JTEE
+  description: SMD 0402 Chip Resistor, European Symbol, Alternate KiCad Library
+- ref: R70
+  value: 10kohm
+  footprint: '0201'
+  lcsc: C106225
+  manufacturer: YAGEO
+  mpn: RC0201FR-0710KL
+- ref: R71
+  value: 1kohm
+  footprint: '0201'
+  lcsc: C270365
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF1001TEE
+  pulldown: /ESC4/FBC
+- ref: R72
+  value: 10kohm
+  footprint: '0201'
+  lcsc: C106225
+  manufacturer: YAGEO
+  mpn: RC0201FR-0710KL
+- ref: R73
+  value: 1kohm
+  footprint: '0201'
+  lcsc: C270365
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF1001TEE
+- ref: R74
+  value: 10ohm
+  footprint: '0201'
+  lcsc: C106226
+  manufacturer: YAGEO
+  mpn: RC0201FR-0710RL
+- ref: R75
+  value: 10ohm
+  footprint: '0201'
+  lcsc: C106226
+  manufacturer: YAGEO
+  mpn: RC0201FR-0710RL
+- ref: R76
+  value: 10ohm
+  footprint: '0201'
+  lcsc: C106226
+  manufacturer: YAGEO
+  mpn: RC0201FR-0710RL
+- ref: R77
+  value: 10ohm
+  footprint: '0201'
+  lcsc: C106226
+  manufacturer: YAGEO
+  mpn: RC0201FR-0710RL
+- ref: R8
+  value: 15ohm
+  footprint: '0201'
+  lcsc: C473542
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF150JTEE
+  description: SMD 0402 Chip Resistor, European Symbol, Alternate KiCad Library
+- ref: R9
+  value: 15ohm
+  footprint: '0201'
+  lcsc: C473542
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF150JTEE
+  description: SMD 0402 Chip Resistor, European Symbol, Alternate KiCad Library
+- ref: R91
+  value: 1kohm
+  footprint: '0201'
+  lcsc: C270365
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF1001TEE
+- ref: R92
+  value: 1kohm
+  footprint: '0201'
+  lcsc: C270365
+  manufacturer: UNI-ROYAL
+  mpn: 0201WMF1001TEE
+- ref: Rsense2
+  value: 0.2mR
+  footprint: '2512'
+  lcsc: C695806
+  manufacturer: Yezhan
+  mpn: ASR-S-3-0.2F
+  description: shunt
+- ref: U1
+  value: TLV76733DRVR
+  footprint: WSON-6_L2.0-W2.0-P0.65-TL
+  lcsc: C2848334
+  manufacturer: Texas Instruments
+  mpn: TLV76733DRVR
+  pin_count: 7
+- ref: U10
+  value: AT32F421G8U7
+  footprint: QFN-28_L4.0-W4.0-P0.40-TL-EP2.4
+  lcsc: C2765098
+  manufacturer: ArteryTek
+  mpn: AT32F421G8U7
+  pin_count: 29
+  nc_pins: {PF0/OSC_IN: '2', PF1/OSC_OUT: '3', PA2: '8', PA3: '9', PA6: '12', PA15: '23', PB3: '24', PB5: '26', PB6: '27',
+    PB7: '28'}
+- ref: U11
+  value: NSG2065Q
+  footprint: QFN-24_L4.0-W4.0-P0.50-TL-EP2.8
+  lcsc: C41414478
+  manufacturer: WXNSIC
+  mpn: NSG2065Q
+  pin_count: 24
+  nc_pins: {NC@5: '5', NC@8: '8', NC@21: '21'}
+- ref: U12
+  value: INA186A3IDCKR
+  footprint: SOT-363_SC-70-6
+  lcsc: C2058245
+  manufacturer: Texas Instruments
+  mpn: INA186A3IDCKR
+  description: INA186 36V, Low-Power, Precision, Voltage-Output Current Sense Amplifier
+  pin_count: 6
+- ref: U13
+  value: LMR54406DBVR
+  footprint: SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR
+  manufacturer: Texas Instruments
+  mpn: LMR54406DBVR
+  lcsc: C5219316
+  pin_count: 6
+- ref: U2
+  value: AT32F421G8U7
+  footprint: QFN-28_L4.0-W4.0-P0.40-TL-EP2.4
+  lcsc: C2765098
+  manufacturer: ArteryTek
+  mpn: AT32F421G8U7
+  pin_count: 27
+  nc_pins: {PF0/OSC_IN: '2', PF1/OSC_OUT: '3', PA2: '8', PA3: '9', PB3: '24', PB5: '26', PB6: '27', PB7: '28'}
+- ref: U3
+  value: NSG2065Q
+  footprint: QFN-24_L4.0-W4.0-P0.50-TL-EP2.8
+  lcsc: C41414478
+  manufacturer: WXNSIC
+  mpn: NSG2065Q
+  pin_count: 24
+  nc_pins: {NC@5: '5', NC@7: '7', NC@21: '21'}
+- ref: U5
+  value: FTC160808S4R7MBCA
+  footprint: IND-SMD_L1.6-W0.8_FTC160865SR47MBCA
+  lcsc: C46594347
+  manufacturer: cjiang
+  mpn: FTC160808S4R7MBCA
+  description: 4.7uH
+- ref: U6
+  value: AT32F421G8U7
+  footprint: QFN-28_L4.0-W4.0-P0.40-TL-EP2.4
+  lcsc: C2765098
+  manufacturer: ArteryTek
+  mpn: AT32F421G8U7
+  pin_count: 27
+  nc_pins: {PF0/OSC_IN: '2', PF1/OSC_OUT: '3', PA2: '8', PA3: '9', PA6: '12', PB5: '26', PB6: '27', PB7: '28'}
+- ref: U7
+  value: NSG2065Q
+  footprint: QFN-24_L4.0-W4.0-P0.50-TL-EP2.8
+  lcsc: C41414478
+  manufacturer: WXNSIC
+  mpn: NSG2065Q
+  pin_count: 24
+  nc_pins: {NC@5: '5', NC@8: '8', NC@21: '21'}
+- ref: U8
+  value: AT32F421G8U7
+  footprint: QFN-28_L4.0-W4.0-P0.40-TL-EP2.4
+  lcsc: C2765098
+  manufacturer: ArteryTek
+  mpn: AT32F421G8U7
+  pin_count: 28
+  nc_pins: {PF0/OSC_IN: '2', PF1/OSC_OUT: '3', PA2: '8', PA3: '9', PA6: '12', PA15: '23', PB3: '24', PB5: '26', PB6: '27'}
+- ref: U9
+  value: NSG2065Q
+  footprint: QFN-24_L4.0-W4.0-P0.50-TL-EP2.8
+  lcsc: C41414478
+  manufacturer: WXNSIC
+  mpn: NSG2065Q
+  pin_count: 25
+  nc_pins: {NC@5: '5', NC@7: '7', NC@8: '8', NC@21: '21'}
+nets:
+- name: +10V
+  pins:
+  - C43.1
+  - C57.1
+  - C63.1
+  - C70.1
+  - C77.1
+  - C86.1
+  - C88.1
+  - R119.1
+  - U1.EN
+  - U1.IN
+  - U11.VCC
+  - U3.VCC
+  - U5.2
+  - U7.VCC
+  - U9.VCC
+- name: +3V3
+  pins:
+  - C1.2
+  - C42.2
+  - C45.1
+  - C49.1
+  - C65.1
+  - C71.1
+  - C79.1
+  - C93.1
+  - R18.2
+  - R3.2
+  - R39.2
+  - R57.2
+  - R74.2
+  - R75.2
+  - R76.2
+  - R77.2
+  - U1.FB/SNS
+  - U1.OUT
+  - U10.VDD
+  - U12.VS
+  - U2.VDD
+  - U6.VDD
+  - U8.VDD
+- name: +BATT
+  pins:
+  - C69.1
+  - CL32.1
+  - J1.1
+  - Q1.D
+  - Q11.D
+  - Q13.D
+  - Q15.D
+  - Q17.D
+  - Q19.D
+  - Q21.D
+  - Q23.D
+  - Q3.D
+  - Q5.D
+  - Q7.D
+  - Q9.D
+  - R92.2
+  - Rsense2.2
+  - U13.EN
+  - U13.VIN
+- name: /CSA+
+  pins: [R91.2, Rsense2.1]
+- name: /CURR
+  pins: [C94.1, J1.3, R73.1]
+- name: /ESC1/AH
+  pins: [U2.PA10, U3.HIN1]
+- name: /ESC1/AL
+  pins: [U2.PB1, U3.LIN1]
+- name: /ESC1/BH
+  pins: [U2.PA9, U3.HIN2]
+- name: /ESC1/BL
+  pins: [U2.PB0, U3.LIN2]
+- name: /ESC1/CH
+  pins: [U2.PA8, U3.HIN3]
+- name: /ESC1/CL
+  pins: [U2.PA7, U3.LIN3]
+- name: /ESC1/FBA
+  pins: [R25.1, R26.2, R27.2, U2.PA0]
+- name: /ESC1/FBB
+  pins: [R28.2, R29.2, R30.2, U2.PA4]
+- name: /ESC1/FBC
+  pins: [R31.2, R32.2, R33.2, U2.PA5]
+- name: /ESC1/FBCOMMON
+  pins: [R25.2, R28.1, R31.1, U2.PA1]
+- name: /ESC1/GHA
+  pins: [R16.1, U3.HO1]
+- name: /ESC1/GHB
+  pins: [R21.1, U3.HO2]
+- name: /ESC1/GHC
+  pins: [R23.1, U3.HO3]
+- name: /ESC1/GLA
+  pins: [R17.1, U3.LO1]
+- name: /ESC1/GLB
+  pins: [R22.1, U3.LO2]
+- name: /ESC1/GLC
+  pins: [R24.1, U3.LO3]
+- name: /ESC1/MotorA
+  pins: [C53.1, Q1.S@1, Q2.D, R27.1, U3.VS1]
+- name: /ESC1/MotorB
+  pins: [C32.1, Q3.S@1, Q4.D, R30.1, U3.VS2]
+- name: /ESC1/MotorC
+  pins: [C36.1, Q5.S@1, Q6.D, R33.1, U3.VS3]
+- name: /ESC1/vdda
+  pins: [C48.1, R74.1, U2.VDDA]
+- name: /ESC2/AH
+  pins: [U6.PA10, U7.HIN1]
+- name: /ESC2/AL
+  pins: [U6.PB1, U7.LIN1]
+- name: /ESC2/BH
+  pins: [U6.PA9, U7.HIN2]
+- name: /ESC2/BL
+  pins: [U6.PB0, U7.LIN2]
+- name: /ESC2/CH
+  pins: [U6.PA8, U7.HIN3]
+- name: /ESC2/CL
+  pins: [U6.PA7, U7.LIN3]
+- name: /ESC2/FBA
+  pins: [R10.1, R11.2, R12.2, U6.PA0]
+- name: /ESC2/FBB
+  pins: [R13.2, R14.2, R15.2, U6.PA4]
+- name: /ESC2/FBC
+  pins: [R34.2, R35.2, R36.2, U6.PA5]
+- name: /ESC2/FBCOMMON
+  pins: [R10.2, R13.1, R34.1, U6.PA1]
+- name: /ESC2/GHA
+  pins: [R1.1, U7.HO1]
+- name: /ESC2/GHB
+  pins: [R6.1, U7.HO2]
+- name: /ESC2/GHC
+  pins: [R8.1, U7.HO3]
+- name: /ESC2/GLA
+  pins: [R2.1, U7.LO1]
+- name: /ESC2/GLB
+  pins: [R7.1, U7.LO2]
+- name: /ESC2/GLC
+  pins: [R9.1, U7.LO3]
+- name: /ESC2/MotorA
+  pins: [C59.1, Q7.S@1, Q8.D, R12.1, U7.VS1]
+- name: /ESC2/MotorB
+  pins: [C33.1, Q10.D, Q9.S@1, R15.1, U7.VS2]
+- name: /ESC2/MotorC
+  pins: [C37.1, Q11.S@1, Q12.D, R36.1, U7.VS3]
+- name: /ESC2/vdda
+  pins: [C44.1, R75.1, U6.VDDA]
+- name: /ESC3/AH
+  pins: [U8.PA10, U9.HIN1]
+- name: /ESC3/AL
+  pins: [U8.PB1, U9.LIN1]
+- name: /ESC3/BH
+  pins: [U8.PA9, U9.HIN2]
+- name: /ESC3/BL
+  pins: [U8.PB0, U9.LIN2]
+- name: /ESC3/CH
+  pins: [U8.PA8, U9.HIN3]
+- name: /ESC3/CL
+  pins: [U8.PA7, U9.LIN3]
+- name: /ESC3/FBA
+  pins: [R46.1, R47.2, R48.2, U8.PA0]
+- name: /ESC3/FBB
+  pins: [R49.2, R50.2, R51.2, U8.PA4]
+- name: /ESC3/FBC
+  pins: [R52.2, R53.2, R54.2, U8.PA5]
+- name: /ESC3/FBCOMMON
+  pins: [R46.2, R49.1, R52.1, U8.PA1]
+- name: /ESC3/GHA
+  pins: [R37.1, U9.HO1]
+- name: /ESC3/GHB
+  pins: [R42.1, U9.HO2]
+- name: /ESC3/GHC
+  pins: [R44.1, U9.HO3]
+- name: /ESC3/GLA
+  pins: [R38.1, U9.LO1]
+- name: /ESC3/GLB
+  pins: [R43.1, U9.LO2]
+- name: /ESC3/GLC
+  pins: [R45.1, U9.LO3]
+- name: /ESC3/MotorA
+  pins: [C73.1, Q13.S@1, Q14.D, R48.1, U9.VS1]
+- name: /ESC3/MotorB
+  pins: [C34.1, Q15.S@1, Q16.D, R51.1, U9.VS2]
+- name: /ESC3/MotorC
+  pins: [C38.1, Q17.S@1, Q18.D, R54.1, U9.VS3]
+- name: /ESC3/vdda
+  pins: [C64.1, R76.1, U8.VDDA]
+- name: /ESC4/AH
+  pins: [U10.PA10, U11.HIN1]
+- name: /ESC4/AL
+  pins: [U10.PB1, U11.LIN1]
+- name: /ESC4/BH
+  pins: [U10.PA9, U11.HIN2]
+- name: /ESC4/BL
+  pins: [U10.PB0, U11.LIN2]
+- name: /ESC4/CH
+  pins: [U10.PA8, U11.HIN3]
+- name: /ESC4/CL
+  pins: [U10.PA7, U11.LIN3]
+- name: /ESC4/FBA
+  pins: [R64.1, R65.2, R66.2, U10.PA0]
+- name: /ESC4/FBB
+  pins: [R67.2, R68.2, R69.2, U10.PA4]
+- name: /ESC4/FBC
+  pins: [R70.2, R71.2, R72.2, U10.PA5]
+- name: /ESC4/FBCOMMON
+  pins: [R64.2, R67.1, R70.1, U10.PA1]
+- name: /ESC4/GHA
+  pins: [R55.1, U11.HO1]
+- name: /ESC4/GHB
+  pins: [R60.1, U11.HO2]
+- name: /ESC4/GHC
+  pins: [R62.1, U11.HO3]
+- name: /ESC4/GLA
+  pins: [R56.1, U11.LO1]
+- name: /ESC4/GLB
+  pins: [R61.1, U11.LO2]
+- name: /ESC4/GLC
+  pins: [R63.1, U11.LO3]
+- name: /ESC4/MotorA
+  pins: [C83.1, Q19.S@1, Q20.D, R66.1, U11.VS1]
+- name: /ESC4/MotorB
+  pins: [C35.1, Q21.S@1, Q22.D, R69.1, U11.VS2]
+- name: /ESC4/MotorC
+  pins: [C39.1, Q23.S@1, Q24.D, R72.1, U11.VS3]
+- name: /ESC4/vdda
+  pins: [C78.1, R77.1, U10.VDDA]
+- name: /M1
+  pins: [J1.5, R20.1]
+- name: /M2
+  pins: [J1.6, R5.1]
+- name: /M3
+  pins: [J1.7, R41.1]
+- name: /M4
+  pins: [J1.8, R59.1]
+- name: GND
+  pins:
+  - C1.1
+  - C42.1
+  - C43.2
+  - C44.2
+  - C45.2
+  - C46.2
+  - C48.2
+  - C49.2
+  - C50.2
+  - C52.2
+  - C54.2
+  - C57.2
+  - C63.2
+  - C64.2
+  - C65.2
+  - C66.2
+  - C69.2
+  - C70.2
+  - C71.2
+  - C77.2
+  - C78.2
+  - C79.2
+  - C80.2
+  - C86.2
+  - C88.2
+  - C93.2
+  - C94.2
+  - CL32.2
+  - J1.2
+  - J1.MP1
+  - J1.MP2
+  - Q10.S@1
+  - Q12.S@1
+  - Q14.S@1
+  - Q16.S@1
+  - Q18.S@1
+  - Q2.S@1
+  - Q20.S@1
+  - Q22.S@1
+  - Q24.S@1
+  - Q4.S@1
+  - Q6.S@1
+  - Q8.S@1
+  - R11.1
+  - R118.2
+  - R14.1
+  - R19.2
+  - R26.1
+  - R29.1
+  - R32.1
+  - R35.1
+  - R4.2
+  - R40.2
+  - R47.1
+  - R50.1
+  - R53.1
+  - R58.2
+  - R65.1
+  - R68.1
+  - R71.1
+  - U1.EP
+  - U1.GND@3
+  - U1.GND@5
+  - U10.VSS@16
+  - U10.VSS@29
+  - U11.COM@25
+  - U11.COM@6
+  - U12.GND
+  - U12.REF
+  - U13.GND
+  - U2.VSS@16
+  - U2.VSS@29
+  - U3.COM@25
+  - U3.COM@6
+  - U6.VSS@16
+  - U6.VSS@29
+  - U7.COM@25
+  - U7.COM@6
+  - U8.VSS@16
+  - U8.VSS@29
+  - U9.COM@25
+  - U9.COM@6
+- name: Net-(Q1-G)
+  pins: [Q1.G, R16.2]
+- name: Net-(Q10-G)
+  pins: [Q10.G, R7.2]
+- name: Net-(Q11-G)
+  pins: [Q11.G, R8.2]
+- name: Net-(Q12-G)
+  pins: [Q12.G, R9.2]
+- name: Net-(Q13-G)
+  pins: [Q13.G, R37.2]
+- name: Net-(Q14-G)
+  pins: [Q14.G, R38.2]
+- name: Net-(Q15-G)
+  pins: [Q15.G, R42.2]
+- name: Net-(Q16-G)
+  pins: [Q16.G, R43.2]
+- name: Net-(Q17-G)
+  pins: [Q17.G, R44.2]
+- name: Net-(Q18-G)
+  pins: [Q18.G, R45.2]
+- name: Net-(Q19-G)
+  pins: [Q19.G, R55.2]
+- name: Net-(Q2-G)
+  pins: [Q2.G, R17.2]
+- name: Net-(Q20-G)
+  pins: [Q20.G, R56.2]
+- name: Net-(Q21-G)
+  pins: [Q21.G, R60.2]
+- name: Net-(Q22-G)
+  pins: [Q22.G, R61.2]
+- name: Net-(Q23-G)
+  pins: [Q23.G, R62.2]
+- name: Net-(Q24-G)
+  pins: [Q24.G, R63.2]
+- name: Net-(Q3-G)
+  pins: [Q3.G, R21.2]
+- name: Net-(Q4-G)
+  pins: [Q4.G, R22.2]
+- name: Net-(Q5-G)
+  pins: [Q5.G, R23.2]
+- name: Net-(Q6-G)
+  pins: [Q6.G, R24.2]
+- name: Net-(Q7-G)
+  pins: [Q7.G, R1.2]
+- name: Net-(Q8-G)
+  pins: [Q8.G, R2.2]
+- name: Net-(Q9-G)
+  pins: [Q9.G, R6.2]
+- name: Net-(U10-BOOT0)
+  pins: [R58.1, U10.BOOT0]
+- name: Net-(U10-NRST)
+  pins: [C80.1, R57.1, U10.NRST]
+- name: Net-(U10-PB4)
+  pins: [R59.2, U10.PB4]
+- name: Net-(U11-VB1)
+  pins: [C83.2, U11.VB1]
+- name: Net-(U11-VB2)
+  pins: [C35.2, U11.VB2]
+- name: Net-(U11-VB3)
+  pins: [C39.2, U11.VB3]
+- name: Net-(U12-+IN)
+  pins: [C51.2, C52.1, R91.1, U12.+IN]
+- name: Net-(U12--IN)
+  pins: [C51.1, C54.1, R92.1, U12.-IN]
+- name: Net-(U12-OUT)
+  pins: [R73.2, U12.OUT]
+- name: Net-(U13-CB)
+  pins: [C72.2, U13.CB]
+- name: Net-(U13-FB)
+  pins: [R118.1, R119.2, U13.FB]
+- name: Net-(U13-SW)
+  pins: [C72.1, U13.SW, U5.1]
+- name: Net-(U2-BOOT0)
+  pins: [R19.1, U2.BOOT0]
+- name: Net-(U2-NRST)
+  pins: [C50.1, R18.1, U2.NRST]
+- name: Net-(U2-PB4)
+  pins: [R20.2, U2.PB4]
+- name: Net-(U3-VB1)
+  pins: [C53.2, U3.VB1]
+- name: Net-(U3-VB2)
+  pins: [C32.2, U3.VB2]
+- name: Net-(U3-VB3)
+  pins: [C36.2, U3.VB3]
+- name: Net-(U6-BOOT0)
+  pins: [R4.1, U6.BOOT0]
+- name: Net-(U6-NRST)
+  pins: [C46.1, R3.1, U6.NRST]
+- name: Net-(U6-PB4)
+  pins: [R5.2, U6.PB4]
+- name: Net-(U7-VB1)
+  pins: [C59.2, U7.VB1]
+- name: Net-(U7-VB2)
+  pins: [C33.2, U7.VB2]
+- name: Net-(U7-VB3)
+  pins: [C37.2, U7.VB3]
+- name: Net-(U8-BOOT0)
+  pins: [R40.1, U8.BOOT0]
+- name: Net-(U8-NRST)
+  pins: [C66.1, R39.1, U8.NRST]
+- name: Net-(U8-PB4)
+  pins: [R41.2, U8.PB4]
+- name: Net-(U9-VB1)
+  pins: [C73.2, U9.VB1]
+- name: Net-(U9-VB2)
+  pins: [C34.2, U9.VB2]
+- name: Net-(U9-VB3)
+  pins: [C38.2, U9.VB3]
+positions:
+- ref: C1
+  x: 75.98
+  y: 44.33
+  rot: 180.0
+  side: back
+- ref: C32
+  x: 87.16
+  y: 54.98
+  rot: 180.0
+  side: back
+- ref: C33
+  x: 87.16
+  y: 46.89
+  rot: 180.0
+  side: back
+- ref: C34
+  x: 64.89
+  y: 49.5
+  side: back
+- ref: C35
+  x: 65.08
+  y: 41.29
+  side: back
+- ref: C36
+  x: 88.99
+  y: 54.98
+  rot: 180.0
+  side: back
+- ref: C37
+  x: 88.99
+  y: 46.89
+  rot: 180.0
+  side: back
+- ref: C38
+  x: 63.07
+  y: 49.5
+  side: back
+- ref: C39
+  x: 63.34
+  y: 41.29
+  side: back
+- ref: C42
+  x: 75.98
+  y: 45.27
+  rot: 180.0
+  side: back
+- ref: C43
+  x: 77.11
+  y: 50.23
+  rot: -90.0
+  side: back
+- ref: C44
+  x: 78.69
+  y: 41.7
+  rot: 180.0
+  side: back
+- ref: C45
+  x: 84.94
+  y: 41.71
+  rot: 90.0
+  side: back
+- ref: C46
+  x: 78.69
+  y: 43.94
+  rot: 180.0
+  side: back
+- ref: C48
+  x: 78.71
+  y: 49.35
+  rot: 180.0
+  side: back
+- ref: C49
+  x: 84.92
+  y: 50.0
+  side: back
+- ref: C50
+  x: 78.72
+  y: 51.54
+  rot: 180.0
+  side: back
+- ref: C51
+  x: 74.54
+  y: 57.5
+  rot: -90.0
+  side: back
+- ref: C52
+  x: 75.12
+  y: 58.87
+  rot: 180.0
+  side: back
+- ref: C53
+  x: 85.31
+  y: 54.98
+  rot: 180.0
+  side: back
+- ref: C54
+  x: 76.89
+  y: 55.68
+  side: back
+- ref: C57
+  x: 88.0
+  y: 41.15
+  side: back
+- ref: C59
+  x: 85.31
+  y: 46.89
+  rot: 180.0
+  side: back
+- ref: C63
+  x: 63.95
+  y: 55.25
+  rot: 180.0
+  side: back
+- ref: C64
+  x: 73.34
+  y: 55.09
+  side: back
+- ref: C65
+  x: 67.16
+  y: 54.77
+  rot: -90.0
+  side: back
+- ref: C66
+  x: 73.34
+  y: 52.94
+  side: back
+- ref: C69
+  x: 75.23
+  y: 54.85
+  side: back
+- ref: C70
+  x: 74.67
+  y: 47.95
+  rot: 90.0
+  side: back
+- ref: C71
+  x: 74.66
+  y: 46.53
+  rot: -90.0
+  side: back
+- ref: C72
+  x: 73.8
+  y: 51.0
+  rot: 90.0
+  side: back
+- ref: C73
+  x: 66.75
+  y: 49.5
+  side: back
+- ref: C77
+  x: 87.98
+  y: 49.25
+  side: back
+- ref: C78
+  x: 73.33
+  y: 46.98
+  side: back
+- ref: C79
+  x: 67.24
+  y: 46.63
+  rot: -90.0
+  side: back
+- ref: C80
+  x: 73.33
+  y: 44.83
+  side: back
+- ref: C83
+  x: 66.84
+  y: 41.29
+  side: back
+- ref: C86
+  x: 75.93
+  y: 50.23
+  rot: -90.0
+  side: back
+- ref: C88
+  x: 63.95
+  y: 47.05
+  rot: 180.0
+  side: back
+- ref: C93
+  x: 78.06
+  y: 57.72
+  rot: 90.0
+  side: back
+- ref: C94
+  x: 74.7
+  y: 39.69
+  rot: -90.0
+  side: back
+- ref: CL32
+  x: 76.98
+  y: 44.36
+  rot: 90.0
+- ref: J1
+  x: 76.0
+  y: 32.6
+  side: back
+- ref: Q1
+  x: 80.0
+  y: 56.62
+  rot: 180.0
+- ref: Q10
+  x: 87.76
+  y: 46.19
+  rot: -90.0
+- ref: Q11
+  x: 83.89
+  y: 42.69
+  rot: 180.0
+- ref: Q12
+  x: 87.76
+  y: 42.14
+  rot: -90.0
+- ref: Q13
+  x: 72.15
+  y: 56.58
+  rot: 90.0
+- ref: Q14
+  x: 70.34
+  y: 60.42
+  rot: 180.0
+- ref: Q15
+  x: 68.15
+  y: 50.07
+- ref: Q16
+  x: 64.26
+  y: 50.17
+  rot: 90.0
+- ref: Q17
+  x: 68.16
+  y: 53.76
+- ref: Q18
+  x: 64.26
+  y: 54.22
+  rot: 90.0
+- ref: Q19
+  x: 69.8
+  y: 38.95
+  rot: -90.0
+- ref: Q2
+  x: 81.51
+  y: 60.46
+- ref: Q20
+  x: 73.64
+  y: 36.28
+  rot: 180.0
+- ref: Q21
+  x: 68.14
+  y: 42.66
+- ref: Q22
+  x: 64.25
+  y: 42.05
+  rot: -90.0
+- ref: Q23
+  x: 68.15
+  y: 46.33
+- ref: Q24
+  x: 64.25
+  y: 46.1
+  rot: -90.0
+- ref: Q3
+  x: 83.92
+  y: 53.73
+  rot: 180.0
+- ref: Q4
+  x: 87.76
+  y: 54.28
+  rot: 90.0
+- ref: Q5
+  x: 83.91
+  y: 50.05
+  rot: 180.0
+- ref: Q6
+  x: 87.76
+  y: 50.23
+  rot: 90.0
+- ref: Q7
+  x: 82.1
+  y: 38.98
+  rot: -90.0
+- ref: Q8
+  x: 78.28
+  y: 36.3
+- ref: Q9
+  x: 83.91
+  y: 46.35
+  rot: 180.0
+- ref: R1
+  x: 85.38
+  y: 47.75
+  rot: 180.0
+  side: back
+- ref: R10
+  x: 78.69
+  y: 40.06
+  side: back
+- ref: R11
+  x: 78.69
+  y: 41.0
+  side: back
+- ref: R118
+  x: 77.18
+  y: 54.91
+  rot: 180.0
+  side: back
+- ref: R119
+  x: 78.49
+  y: 54.54
+  rot: -90.0
+  side: back
+- ref: R12
+  x: 78.69
+  y: 39.34
+  rot: 180.0
+  side: back
+- ref: R13
+  x: 80.33
+  y: 39.11
+  rot: -90.0
+  side: back
+- ref: R14
+  x: 81.03
+  y: 39.11
+  rot: -90.0
+  side: back
+- ref: R15
+  x: 81.76
+  y: 39.11
+  rot: -90.0
+  side: back
+- ref: R16
+  x: 85.38
+  y: 55.84
+  rot: 180.0
+  side: back
+- ref: R17
+  x: 89.7
+  y: 55.84
+  rot: 180.0
+  side: back
+- ref: R18
+  x: 78.71
+  y: 50.81
+  rot: 180.0
+  side: back
+- ref: R19
+  x: 78.72
+  y: 52.26
+  rot: 180.0
+  side: back
+- ref: R2
+  x: 89.85
+  y: 41.44
+  rot: 90.0
+  side: back
+- ref: R20
+  x: 75.44
+  y: 39.71
+  rot: -90.0
+  side: back
+- ref: R21
+  x: 86.8
+  y: 55.84
+  rot: 180.0
+  side: back
+- ref: R22
+  x: 90.25
+  y: 52.45
+  rot: -90.0
+  side: back
+- ref: R23
+  x: 88.26
+  y: 55.84
+  rot: 180.0
+  side: back
+- ref: R24
+  x: 90.22
+  y: 51.05
+  rot: -90.0
+  side: back
+- ref: R25
+  x: 78.73
+  y: 47.11
+  side: back
+- ref: R26
+  x: 78.72
+  y: 48.69
+  side: back
+- ref: R27
+  x: 78.73
+  y: 47.8
+  rot: 180.0
+  side: back
+- ref: R28
+  x: 81.48
+  y: 47.18
+  rot: -90.0
+  side: back
+- ref: R29
+  x: 79.98
+  y: 47.17
+  rot: 90.0
+  side: back
+- ref: R3
+  x: 78.69
+  y: 43.12
+  rot: 180.0
+  side: back
+- ref: R30
+  x: 80.65
+  y: 47.17
+  rot: 90.0
+  side: back
+- ref: R31
+  x: 82.17
+  y: 47.18
+  rot: -90.0
+  side: back
+- ref: R32
+  x: 83.1
+  y: 47.18
+  rot: 90.0
+  side: back
+- ref: R33
+  x: 83.77
+  y: 47.18
+  rot: 90.0
+  side: back
+- ref: R34
+  x: 82.51
+  y: 39.07
+  rot: -90.0
+  side: back
+- ref: R35
+  x: 83.23
+  y: 39.07
+  rot: -90.0
+  side: back
+- ref: R36
+  x: 83.96
+  y: 39.07
+  rot: -90.0
+  side: back
+- ref: R37
+  x: 66.68
+  y: 48.64
+  side: back
+- ref: R38
+  x: 62.36
+  y: 48.64
+  side: back
+- ref: R39
+  x: 73.34
+  y: 53.67
+  side: back
+- ref: R4
+  x: 78.69
+  y: 44.58
+  rot: 180.0
+  side: back
+- ref: R40
+  x: 73.34
+  y: 52.22
+  side: back
+- ref: R41
+  x: 76.9
+  y: 39.69
+  rot: -90.0
+  side: back
+- ref: R42
+  x: 65.26
+  y: 48.64
+  side: back
+- ref: R43
+  x: 61.87
+  y: 52.1
+  rot: 90.0
+  side: back
+- ref: R44
+  x: 63.8
+  y: 48.64
+  side: back
+- ref: R45
+  x: 61.88
+  y: 53.52
+  rot: -90.0
+  side: back
+- ref: R46
+  x: 73.44
+  y: 56.95
+  rot: 180.0
+  side: back
+- ref: R47
+  x: 73.34
+  y: 55.79
+  rot: 180.0
+  side: back
+- ref: R48
+  x: 73.44
+  y: 57.69
+  side: back
+- ref: R49
+  x: 72.15
+  y: 57.3
+  rot: -90.0
+  side: back
+- ref: R5
+  x: 76.16
+  y: 39.7
+  rot: -90.0
+  side: back
+- ref: R50
+  x: 71.28
+  y: 57.15
+  rot: 90.0
+  side: back
+- ref: R51
+  x: 70.61
+  y: 57.3
+  rot: 90.0
+  side: back
+- ref: R52
+  x: 69.86
+  y: 57.3
+  rot: 90.0
+  side: back
+- ref: R53
+  x: 69.14
+  y: 57.3
+  rot: 90.0
+  side: back
+- ref: R54
+  x: 68.28
+  y: 57.3
+  rot: -90.0
+  side: back
+- ref: R55
+  x: 66.97
+  y: 40.46
+  side: back
+- ref: R56
+  x: 61.87
+  y: 42.4
+  rot: 90.0
+  side: back
+- ref: R57
+  x: 73.33
+  y: 45.55
+  side: back
+- ref: R58
+  x: 73.33
+  y: 44.1
+  side: back
+- ref: R59
+  x: 77.63
+  y: 39.69
+  rot: -90.0
+  side: back
+- ref: R6
+  x: 86.8
+  y: 47.75
+  rot: 180.0
+  side: back
+- ref: R60
+  x: 65.25
+  y: 40.47
+  side: back
+- ref: R61
+  x: 61.86
+  y: 44.2
+  rot: -90.0
+  side: back
+- ref: R62
+  x: 63.79
+  y: 40.47
+  side: back
+- ref: R63
+  x: 61.86
+  y: 45.6
+  rot: -90.0
+  side: back
+- ref: R64
+  x: 73.35
+  y: 49.49
+  rot: 180.0
+  side: back
+- ref: R65
+  x: 73.33
+  y: 47.67
+  rot: 180.0
+  side: back
+- ref: R66
+  x: 73.35
+  y: 48.77
+  side: back
+- ref: R67
+  x: 72.05
+  y: 49.17
+  rot: -90.0
+  side: back
+- ref: R68
+  x: 70.46
+  y: 49.17
+  rot: 90.0
+  side: back
+- ref: R69
+  x: 71.32
+  y: 49.16
+  rot: -90.0
+  side: back
+- ref: R7
+  x: 90.22
+  y: 44.38
+  rot: -90.0
+  side: back
+- ref: R70
+  x: 69.72
+  y: 49.18
+  rot: 90.0
+  side: back
+- ref: R71
+  x: 69.0
+  y: 49.18
+  rot: 90.0
+  side: back
+- ref: R72
+  x: 68.11
+  y: 49.17
+  rot: -90.0
+  side: back
+- ref: R73
+  x: 74.0
+  y: 39.69
+  rot: -90.0
+  side: back
+- ref: R74
+  x: 78.71
+  y: 50.08
+  rot: 180.0
+  side: back
+- ref: R75
+  x: 78.69
+  y: 42.4
+  rot: 180.0
+  side: back
+- ref: R76
+  x: 73.34
+  y: 54.37
+  side: back
+- ref: R77
+  x: 73.32
+  y: 46.26
+  side: back
+- ref: R8
+  x: 88.25
+  y: 47.75
+  rot: 180.0
+  side: back
+- ref: R9
+  x: 90.22
+  y: 42.88
+  rot: 90.0
+  side: back
+- ref: R91
+  x: 76.34
+  y: 58.98
+  rot: -90.0
+  side: back
+- ref: R92
+  x: 75.25
+  y: 55.67
+  rot: 180.0
+  side: back
+- ref: Rsense2
+  x: 75.98
+  y: 58.38
+  rot: 90.0
+- ref: U1
+  x: 76.05
+  y: 47.29
+  rot: -90.0
+  side: back
+- ref: U10
+  x: 70.05
+  y: 45.92
+  rot: 180.0
+  side: back
+- ref: U11
+  x: 64.67
+  y: 44.3
+  rot: 90.0
+  side: back
+- ref: U12
+  x: 76.35
+  y: 57.39
+  rot: 180.0
+  side: back
+- ref: U13
+  x: 76.04
+  y: 53.09
+  side: back
+- ref: U2
+  x: 82.0
+  y: 50.44
+  side: back
+- ref: U3
+  x: 87.38
+  y: 52.06
+  rot: -90.0
+  side: back
+- ref: U5
+  x: 74.77
+  y: 50.22
+  rot: -90.0
+  side: back
+- ref: U6
+  x: 82.0
+  y: 42.35
+  side: back
+- ref: U7
+  x: 87.38
+  y: 43.97
+  rot: -90.0
+  side: back
+- ref: U8
+  x: 70.06
+  y: 54.04
+  rot: 180.0
+  side: back
+- ref: U9
+  x: 64.68
+  y: 52.42
+  rot: 90.0
+  side: back

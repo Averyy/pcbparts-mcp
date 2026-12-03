@@ -1,0 +1,257 @@
+name: Ikoka Nano Meshtastic
+slug: ikoka-nano-meshtastic
+source: ndoo/ikoka-nano-meshtastic-device
+format: kicad9
+description: 'Meshtastic node: XIAO nRF52840 BLE board with SX1262 LoRa 1 W PA module (E22-900M30S) on a 5.2 V boost rail
+  (MT3608B)'
+tags: [battery-charging, bluetooth, energy-harvesting, lora, power-supply]
+key_ics: [E22-900M30S, MT3608B, nRF52840, SX1262]
+outline:
+  width_mm: 40.0
+  height_mm: 40.0
+design_rules:
+  layers: 2
+  min_trace: 0.16mm
+  min_clearance: 0.16mm
+  min_drill: 0.3mm
+  min_via: 0.45mm
+components:
+- ref: C1
+  value: 47uF
+  footprint: 0805
+- ref: C2
+  value: 47uF
+  footprint: 0805
+- ref: C3
+  value: 22uF
+  footprint: '0603'
+  mpn: CL10A226MQ8NRNC
+  lcsc: C59461
+- ref: C4
+  value: 22uF
+  footprint: '0603'
+  mpn: CL10A226MQ8NRNC
+  lcsc: C59461
+  decouples: U2
+- ref: D1
+  value: DSK26
+  footprint: SOD-123F
+  lcsc: C7502712
+  description: Schottky diode
+- ref: D2
+  value: DSK26
+  footprint: SOD-123F
+  lcsc: C7502712
+  description: Schottky diode
+- ref: J1
+  value: Qwiic connector
+  footprint: JST_SH_SM04B-SRSS-TB_1x04
+  prod_id: CONN-13694
+  lcsc: C2845363
+  pin_count: 5
+- ref: J2
+  value: 1x2 1.25mm header
+  footprint: Molex_PicoBlade_53261-0271
+  lcsc: C2845379
+  pin_count: 3
+- ref: J3
+  value: 1x2 1.25mm header
+  footprint: Molex_PicoBlade_53261-0271
+  lcsc: C2845379
+  pin_count: 3
+- ref: J4
+  value: 1x2 1.25mm header
+  footprint: Molex_PicoBlade_53398-0271
+  lcsc: C2845388
+  pin_count: 3
+- ref: L1
+  value: 2.2uH
+  footprint: L_Changjiang_FXL0420
+  mpn: FXL0420-2R2-M
+- ref: Q1
+  value: AO3401A
+  footprint: SOT-23
+  lcsc: C15127
+  description: -4.0A Id, -30V Vds, P-Channel MOSFET, SOT-23
+  pin_count: 3
+- ref: R1
+  value: 300kohm
+  footprint: '0603'
+  pullup: U3.FB
+- ref: R2
+  value: 39kohm
+  footprint: '0603'
+  pulldown: U3.FB
+- ref: R3
+  value: 300kohm
+  footprint: '0603'
+  pulldown: SX126X_RESET
+- ref: U1
+  value: Seeed Studio XIAO nRF52840
+  footprint: XIAO-nRF52840-SMD
+  lcsc: C17209540
+  pin_count: 22
+  nc_pins: {P1.11_D6_TX: '7', GND@16: '16', NFC1: '17', NFC2: '18', PA31_SWDIO: '19', PA30_SWCLK: '20', RESET: '21', GND@22: '22'}
+- ref: U2
+  value: E22-900M30S
+  footprint: XCVR_E22-900M30S
+  manufacturer: EBYTE
+  mpn: E22-900M30S
+  lcsc: C411294
+  description: SX1262 868/915 MHz 1w SPI LoRa Module
+  pin_count: 22
+  nc_pins: {ANT: '21'}
+- ref: U3
+  value: MT3608B
+  footprint: SOT-23-6
+  description: High Efficiency 1.2MHz 2A Step Up Converter, 2-24V Vin, 28V Vout, 4A current
+  pin_count: 6
+  nc_pins: {NC: '6'}
+nets:
+- name: 3V3
+  pins: [J1.Pin_2, U1.3V3]
+- name: BOOST_IN
+  pins: [C3.1, D1.K, L1.1, Q1.S, U3.IN]
+- name: GND
+  pins:
+  - C1.1
+  - C2.1
+  - C3.2
+  - C4.2
+  - J1.MountPin@MP
+  - J1.Pin_1
+  - J2.MountPin@MP
+  - J2.Pin_2
+  - J3.MountPin@MP
+  - J3.Pin_2
+  - J4.MountPin@MP
+  - J4.Pin_2
+  - R2.2
+  - R3.2
+  - U1.GND@13
+  - U2.GND@1
+  - U2.GND@11
+  - U2.GND@12
+  - U2.GND@2
+  - U2.GND@20
+  - U2.GND@22
+  - U2.GND@3
+  - U2.GND@4
+  - U2.GND@5
+  - U3.GND
+- name: I2C_SCL
+  pins: [J1.Pin_4, U1.P0.05_A5_D5_SCL]
+- name: I2C_SDA
+  pins: [J1.Pin_3, U1.P0.04_A4_D4_SDA]
+- name: Net-(U3-FB)
+  pins: [R1.1, R2.1, U3.FB]
+- name: SPI_MISO
+  pins: [U1.P1.14_D9_MISO, U2.MISO]
+- name: SPI_MOSI
+  pins: [U1.P1.15_D10_MOSI, U2.MOSI]
+- name: SPI_SCK
+  pins: [U1.P1.13_D8_SCK, U2.SCK]
+- name: SW
+  pins: [D2.A, L1.2, U3.SW]
+- name: SX126X_BUSY
+  pins: [U1.P0.28_A2_D2, U2.BUSY]
+- name: SX126X_CS
+  pins: [U1.P0.02_A0_D0, U2.NSS]
+- name: SX126X_DIO1
+  pins: [U1.P0.03_A1_D1, U2.DIO1]
+- name: SX126X_RESET
+  pins: [R3.1, U1.P0.29_A3_D3, U2.nRST, U3.EN]
+- name: SX126X_RXEN
+  pins: [U1.P1.12_D7_RX, U2.RXEN]
+- name: SX126X_TXEN/DIO2
+  pins: [U2.DIO2, U2.TXEN]
+- name: VBAT
+  pins: [J3.Pin_1, J4.Pin_1, Q1.D, U1.BAT]
+- name: VBUS
+  pins: [D1.A, J2.Pin_1, Q1.G, U1.5V]
+- name: VCC_E22
+  pins:
+  - C1.2
+  - C2.2
+  - C4.1
+  - D2.K
+  - R1.2
+  - U2.VCC@10
+  - U2.VCC@9
+positions:
+- ref: C1
+  x: 136.0
+  y: 88.5
+- ref: C2
+  x: 136.0
+  y: 91.0
+- ref: C3
+  x: 133.0
+  y: 106.5
+  rot: 90.0
+- ref: C4
+  x: 137.0
+  y: 102.5
+  rot: -90.0
+- ref: D1
+  x: 140.5
+  y: 110.75
+- ref: D2
+  x: 140.5
+  y: 102.25
+- ref: J1
+  x: 150.0
+  y: 117.25
+- ref: J2
+  x: 158.25
+  y: 117.25
+- ref: J3
+  x: 141.75
+  y: 117.25
+- ref: J4
+  x: 154.45
+  y: 107.0
+  rot: 90.0
+- ref: L1
+  x: 140.5
+  y: 106.5
+  rot: 90.0
+- ref: Q1
+  x: 135.5
+  y: 111.0
+  rot: 180.0
+- ref: R1
+  x: 135.0
+  y: 102.5
+  rot: 90.0
+- ref: R2
+  x: 133.0
+  y: 102.5
+  rot: -90.0
+- ref: R3
+  x: 144.0
+  y: 106.5
+  rot: -90.0
+- ref: U1
+  x: 150.0
+  y: 90.5
+- ref: U2
+  x: 150.0
+  y: 100.0
+  rot: 180.0
+  side: back
+- ref: U3
+  x: 136.0
+  y: 106.5
+  rot: -90.0
+copper_pours:
+- net: BOOST_IN
+  layers: [F.Cu]
+- net: GND
+  layers: [B.Cu, F.Cu]
+- net: SW
+  layers: [F.Cu]
+- net: VBAT
+  layers: [F.Cu]
+- net: VCC_E22
+  layers: [B.Cu, F.Cu]

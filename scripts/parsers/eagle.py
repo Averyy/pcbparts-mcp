@@ -21,10 +21,10 @@ except ImportError:
 from parse_boards import (
     Component, Net, Position, BoardOutline, DesignRules, CopperPour,
     normalize_footprint, normalize_value,
-    extract_inline_specs, normalize_connector_value,
+    extract_inline_specs, normalize_connector_value, value_from_part_number,
 )
 from parsers.common import (
-    is_useful_description, truncate, build_attributes, value_or_symbol, keep_source_specs,
+    is_useful_description, truncate, build_attributes, value_or_symbol, keep_source_specs, unfitted_by_field,
 )
 
 log = logging.getLogger(__name__)
@@ -33,8 +33,9 @@ log = logging.getLogger(__name__)
 # because it does NOT skip test points — those get filtered by package)
 _JUNK_REF_PREFIXES = ("FRAME", "LOGO", "FID", "STANDOFF")
 
-# Eagle library names that contain only aesthetic/non-electrical parts
-_JUNK_LIBRARIES = {"SparkFun-Aesthetics"}
+# Eagle library names that contain only aesthetic/non-electrical parts; "wirepad" holds bare wire pads
+# (watterott-candiy-shield's 28)
+_JUNK_LIBRARIES = {"SparkFun-Aesthetics", "wirepad"}
 
 # Deviceset name substrings that indicate non-electrical parts
 _JUNK_DEVICESET_SUBSTRINGS = ("LOGO", "PASSER", "FIDUCIAL", "STAND-OFF", "STANDOFF")
@@ -196,6 +197,14 @@ def parse_schematic(sch_path: Path) -> tuple[list[Component], list[Net]]:
             lib_packages[urn] = {ds.get("name", ""): {dev.get("name", ""): dev.get("package", "")
                                   for dev in ds.iter("device")} for ds in lib_elem.iter("deviceset")}
 
+    # Packages with no pad or SMD land connect to nothing: nrf9160-feather's ASSEMBLY1, PCB1 and SOLDER1
+    # (cost placeholders on its PLACEHOLDER package), the Metro ESP32-P4's HYDRA_ART silkscreen art
+    padless: set[tuple[str, str]] = set()
+    for lib_name, lib_elem in lib_elements.items():
+        for pkg in lib_elem.iter("package"):
+            if pkg.find("pad") is None and pkg.find("smd") is None:
+                padless.add((lib_name, pkg.get("name", "")))
+
     # Pre-build lookup tables for tech attributes and descriptions (O(1) per part)
     tech_lookup, desc_lookup = _build_library_lookups(lib_elements)
 
@@ -212,6 +221,12 @@ def parse_schematic(sch_path: Path) -> tuple[list[Component], list[Net]]:
         # SparkFun's named solder jumpers (MEAS, VE) and 5 mm LED bulbs were dropped for having none.
         # A jumper's default state is in its device name: SparkFun's SOLDERJUMPER, device NO
         full_name = f"{deviceset}_{device.strip('-_')}" if "JUMPER" in deviceset.upper() and device else deviceset
+        # A deviceset name with wildcards is completed by the part's technology ("*") and package variant ("?",
+        # or appended): openinverter's IC9 "74*1G00" is 74AHC1G00DCK, PX4's Q601 "MMBT3906*" MMBT3906LT1SMD
+        if "*" in deviceset or "?" in deviceset:
+            tech = part.get("technology", "")
+            full_name = deviceset.replace("*", tech) if "*" in deviceset else deviceset + tech
+            full_name = full_name.replace("?", device) if "?" in deviceset else full_name + device
         value = value_or_symbol(part.get("value", full_name), full_name)
 
         # Look up package
@@ -221,18 +236,19 @@ def parse_schematic(sch_path: Path) -> tuple[list[Component], list[Net]]:
         except KeyError:
             pass
 
-        # Skip supply symbols (no package)
-        if not package:
-            log.debug("Skipping supply/no-package: %s (%s)", name, deviceset)
+        # Skip supply symbols (no package) and parts on a package with no lands
+        if not package or (lib, package) in padless:
+            log.debug("Skipping supply/no-package/padless: %s (%s)", name, deviceset)
             continue
 
         # Extract technology attributes (PROD_ID, MPN, BOM, etc.)
         tech_attrs = tech_lookup.get((lib, deviceset, device, part.get("technology", "")), {})
         instance_attrs = {a.get("name", ""): a.get("value", "") for a in part.findall("attribute")}
 
-        # Skip non-electrical parts
-        if _is_junk_part(name, part.get("library", ""), deviceset, tech_attrs.get("BOM")):
-            log.debug("Skipping non-electrical: %s (lib=%s, ds=%s)", name, lib, deviceset)
+        # Skip non-electrical parts, and parts a do-not-fit attribute marks unfitted
+        if (_is_junk_part(name, part.get("library", ""), deviceset, tech_attrs.get("BOM"))
+                or unfitted_by_field({**tech_attrs, **instance_attrs})):
+            log.debug("Skipping non-electrical or unfitted: %s (lib=%s, ds=%s)", name, lib, deviceset)
             continue
 
         part_names.add(name)
@@ -281,9 +297,16 @@ def parse_schematic(sch_path: Path) -> tuple[list[Component], list[Net]]:
         if (deviceset.upper().startswith("I2C_STANDARD") and re.search(r"(?:^|_)1MM(?:_|$)", package, re.I)
                 and value.upper() in ("SMD", "I2C", "I2C_STANDARD", deviceset.upper())):
             value = "QWIIC"
+        # A value left as the library's device name that embeds the part's MPN after a category word
+        # (nrf9160-feather's "IC-BQ25170JDSGR", "MOD-NRF9160-SICA-R") is that MPN
+        if part.get("value") is None and attrs.get("mpn"):
+            mpn = attrs["mpn"].strip()
+            if re.fullmatch(r"[A-Z]+(?:-[A-Z]+)*-" + re.escape(mpn) + r"(?:-[A-Z0-9]+)?", value, re.IGNORECASE):
+                value = mpn
         val = normalize_value(value, ref)
         keep_source_specs(placed, val, ref, attrs)
         val = normalize_connector_value(val, package, ref)
+        val = value_from_part_number(val, ref, attrs)
 
         components.append(Component(
             ref=ref,
