@@ -250,6 +250,12 @@ components:
   lcsc: C231420
   pin_count: 35
   nc_pins: {NC@2: '2', NC@4: '4', NC@6: '6', NC@21: '21', NC@23: '23', NC@25: '25', NC@27: '27', CASE_1: '34', CASE_2: '35'}
+- ref: JP1
+  value: VBAT_GPIO2
+  footprint: SJ-2
+- ref: JP2
+  value: RTCINT_GPIO1
+  footprint: SJ-2
 - ref: L1
   value: 4.7uH
   footprint: L_Taiyo-Yuden_NR-50xx
@@ -327,7 +333,7 @@ components:
   value: 150kohm
   footprint: '0603'
   lcsc: C22807
-  pulldown: C23.2
+  pulldown: JP1.B
 - ref: R23
   value: 1Mohm
   footprint: '0603'
@@ -575,12 +581,16 @@ nets:
   - U10.VCOM
   - U3.VCOM
   - U6.VCOM
+- name: /GPIO_1
+  pins: [JP1.A, U8.GPIO1/TOUCH1/ADC1_CH0]
+- name: /GPIO_2
+  pins: [JP2.B, U8.GPIO2/TOUCH2/ADC1_CH1]
 - name: /IO0
   pins: [Q4.C, R15.1, U8.GPIO0/BOOT]
 - name: /LEH
   pins: [J4.LEH, U10.XLE, U6.XLE, U8.MTMS/GPIO42]
 - name: /RTC_INT
-  pins: [R32.1, U7.nINT]
+  pins: [JP2.A, R32.1, U7.nINT]
 - name: /SCL
   pins: [R6.2, U2.SCL, U3.SCL, U7.SCL, U8.MTDO/GPIO40/CLK_OUT2]
 - name: /SDA
@@ -776,7 +786,7 @@ nets:
 - name: Net-(J1-CC2)
   pins: [J1.CC2, R2.1]
 - name: Net-(JP1-B)
-  pins: [C23.2, R21.2, R22.1]
+  pins: [C23.2, JP1.B, R21.2, R22.1]
 - name: Net-(Q3-B)
   pins: [Q3.B, R1.1]
 - name: Net-(Q4-B)
@@ -1037,6 +1047,14 @@ positions:
 - ref: J4
   x: 106.8
   y: 17.22
+- ref: JP1
+  x: 80.77
+  y: 55.37
+  rot: -90.0
+- ref: JP2
+  x: 82.5
+  y: 51.0
+  rot: -90.0
 - ref: L1
   x: 57.66
   y: 37.08

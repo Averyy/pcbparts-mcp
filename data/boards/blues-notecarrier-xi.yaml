@@ -1,0 +1,1426 @@
+name: Blues Notecarrier-XI
+slug: blues-notecarrier-xi
+source: blues/note-hardware
+format: kicad9
+description: 'Cellular Notecard M.2 Key E carrier with a second M.2 socket for the Starnote satellite module: supercapacitor
+  charger/balancer (LTC3128) with two series 10 F supercapacitors'
+tags: [battery-charging, cellular, power-supply]
+key_ics: [LTC3128, ISL9122AIRNZ, BQ25628E]
+outline:
+  width_mm: 74.12
+  height_mm: 95.45
+design_rules:
+  layers: 4
+  min_trace: 0.15mm
+  min_clearance: 0.15mm
+  min_drill: 0.2mm
+  min_via: 0.35mm
+components:
+- ref: ANT1
+  value: NN03-310
+  footprint: XCVR_NN03-310
+  manufacturer: Ignion
+  mpn: NN03-310
+  description: Multiport top performance chip antenna component for GSM, UMTS, LTE, 5G, GNSS
+  pin_count: 7
+  nc_pins: {NC: '4', FEED_GNSS_BT: '7'}
+- ref: C1
+  value: 10nF
+  footprint: '1206'
+  manufacturer: YAGEO
+  mpn: CS1206KKX7RCBB103
+  digikey: 311-3578-1-ND
+  description: "Capacitor ceramic 10n \xB110% X7R 1000V 1206"
+  voltage: 1000V
+- ref: C10
+  value: 47nF
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: CC0402KRX7R9BB473
+  digikey: 311-3815-2-ND
+  description: Capacitor ceramic 47n 10% X7R 50V 0402
+  voltage: 50V
+- ref: C11
+  value: 100nF
+  footprint: '0603'
+  manufacturer: KEMET
+  mpn: C0603C104K5RACTU
+  description: "Capacitor ceramic 100n \xB110% X7R 50V 0603"
+- ref: C12
+  value: 10uF
+  footprint: '1206'
+  manufacturer: Taiyo Yuden
+  mpn: GMK316AB7106KL-TR
+  description: "Capacitor ceramic 10u \xB110% X7R 35V 1206"
+- ref: C13
+  value: 10uF
+  footprint: '1206'
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL31B106KOHNNNE
+  digikey: 1276-1137-1-ND
+  description: "Capacitor ceramic 10u \xB110% X7R 16V 1206"
+- ref: C14
+  value: BCAP0010_P300_X12
+  footprint: BCAP0010P300X12
+  mouser: 723-BCAP0010P300X12
+  manufacturer: Maxwell Technologies
+  mpn: BCAP0010 P300 X12
+  description: 10 F Capacitor 3 V Radial, Can 25mOhm
+- ref: C15
+  value: 10uF
+  footprint: '1206'
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL31B106KOHNNNE
+  digikey: 1276-1137-1-ND
+  description: "Capacitor ceramic 10u \xB110% X7R 16V 1206"
+- ref: C16
+  value: 10uF
+  footprint: '1206'
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL31B106KOHNNNE
+  digikey: 1276-1137-1-ND
+  description: "Capacitor ceramic 10u \xB110% X7R 16V 1206"
+- ref: C17
+  value: 10nF
+  footprint: '1206'
+  manufacturer: YAGEO
+  mpn: CS1206KKX7RCBB103
+  digikey: 311-3578-1-ND
+  description: "Capacitor ceramic 10n \xB110% X7R 1000V 1206"
+  voltage: 1000V
+- ref: C18
+  value: 10uF
+  footprint: '1206'
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL31B106KOHNNNE
+  digikey: 1276-1137-1-ND
+  description: "Capacitor ceramic 10u \xB110% X7R 16V 1206"
+- ref: C19
+  value: 10uF
+  footprint: '1206'
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL31B106KOHNNNE
+  digikey: 1276-1137-1-ND
+  description: "Capacitor ceramic 10u \xB110% X7R 16V 1206"
+- ref: C2
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Murata Electronics
+  digikey: 490-3261-1-ND
+  mpn: GRM155R71C104KA88D
+  description: "Capacitor ceramic 100n \xB110% X7R 16V 0402"
+- ref: C20
+  value: 10uF
+  footprint: '1206'
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL31B106KOHNNNE
+  digikey: 1276-1137-1-ND
+  description: "Capacitor ceramic 10u \xB110% X7R 16V 1206"
+- ref: C21
+  value: BCAP0010_P300_X12
+  footprint: BCAP0010P300X12
+  mouser: 723-BCAP0010P300X12
+  manufacturer: Maxwell Technologies
+  mpn: BCAP0010 P300 X12
+  description: 10 F Capacitor 3 V Radial, Can 25mOhm
+- ref: C22
+  value: 10uF
+  footprint: '1206'
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL31B106KOHNNNE
+  digikey: 1276-1137-1-ND
+  description: "Capacitor ceramic 10u \xB110% X7R 16V 1206"
+- ref: C23
+  value: 220pF
+  footprint: '0402'
+  manufacturer: Murata Electronics
+  mpn: GRM1555C1H221JA01D
+  description: "Capacitor ceramic 220p \xB15% C0G 50V 0402"
+- ref: C24
+  value: 2.2pF
+  footprint: MN_0402_0603
+  manufacturer: Murata
+  mpn: GJM1555C1H2R2WB01D
+  description: "Capacitor ceramic 2.2p \xB15% C0G 50V 0402"
+- ref: C25
+  value: 1pF
+  footprint: MN_0402_0603
+  manufacturer: Murata
+  mpn: GJM1555C1H1R0WB01J
+  description: "Capacitor ceramic 1p \xB15% C0G 50V 0402"
+- ref: C26
+  value: 0.5pF
+  footprint: MN_0402_0603
+  manufacturer: Murata
+  mpn: GJM1555C1HR50WB01D
+  description: "Capacitor ceramic 0.5p \xB15% C0G 50V 0402"
+- ref: C27
+  value: 4.7uF
+  footprint: '0603'
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL10A475KP8NNNC
+  description: "Capacitor ceramic 4u7 \xB110% X5R 10V 0603"
+- ref: C28
+  value: 10uF
+  footprint: 0805
+  manufacturer: Murata Electronics
+  mpn: GRM21BR61E106MA73L
+  digikey: 490-10748-1-ND
+  description: "Capacitor ceramic 10u \xB120% X5R 25V 0805"
+- ref: C29
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL05A104KA5NNNC
+  digikey: 1276-1043-1-ND
+  description: "Capacitor ceramic 100n \xB110% X5R 25V 0402"
+- ref: C3
+  value: 33pF
+  footprint: '0402'
+  manufacturer: Samsung Electro-Mechanics
+  digikey: 1276-1272-1-ND
+  mpn: CL05C330JB5NNNC
+  description: "Capacitor ceramic 33p \xB15% C0G 50V 0402"
+- ref: C30
+  value: 4.7uF
+  footprint: '0603'
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL10A475KP8NNNC
+  description: "Capacitor ceramic 4u7 \xB110% X5R 10V 0603"
+- ref: C31
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Murata Electronics
+  mpn: GRM155R71C104KA88D
+  digikey: 490-3261-1-ND
+  description: "Capacitor ceramic 100n \xB110% X7R 16V 0402"
+- ref: C4
+  value: 33pF
+  footprint: '0402'
+  manufacturer: Samsung Electro-Mechanics
+  digikey: 1276-1272-1-ND
+  mpn: CL05C330JB5NNNC
+  description: "Capacitor ceramic 33p \xB15% C0G 50V 0402"
+- ref: C5
+  value: 33pF
+  footprint: '0402'
+  manufacturer: Samsung Electro-Mechanics
+  digikey: 1276-1272-1-ND
+  mpn: CL05C330JB5NNNC
+  description: "Capacitor ceramic 33p \xB15% C0G 50V 0402"
+- ref: C6
+  value: 22uF
+  footprint: 0805
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL21A226KOQNNNG
+  description: "Capacitor ceramic 22u \xB110% X5R 16V 0805"
+- ref: C7
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Murata Electronics
+  mpn: GRM155R71C104KA88D
+  digikey: 490-3261-1-ND
+  description: "Capacitor ceramic 100n \xB110% X7R 16V 0402"
+- ref: C8
+  value: 22uF
+  footprint: 0805
+  manufacturer: Samsung Electro-Mechanics
+  mpn: CL21A226KOQNNNG
+  description: "Capacitor ceramic 22u \xB110% X5R 16V 0805"
+- ref: C9
+  value: 10uF
+  footprint: '1206'
+  manufacturer: Taiyo Yuden
+  mpn: GMK316AB7106KL-TR
+  description: "Capacitor ceramic 10u \xB110% X7R 35V 1206"
+- ref: D1
+  value: PESD5V0X1UB,135
+  footprint: SOD-523F
+  manufacturer: Nexperia
+  mpn: PESD5V0X1UB,135
+  digikey: 1727-5906-1-ND
+  description: TVS DIODE 5VWM 8VC SOD523
+- ref: D2
+  value: FSV1045V
+  footprint: DIO_FSV1045V
+  manufacturer: onsemi
+  mpn: FSV1045V
+  pin_count: 3
+- ref: D3
+  value: DFLS1100-7
+  footprint: DIO_DFLS1100-7
+  manufacturer: Diodes Inc.
+  mpn: DFLS1100-7
+- ref: D4
+  value: DFLS1100-7
+  footprint: DIO_DFLS1100-7
+  manufacturer: Diodes Inc.
+  mpn: DFLS1100-7
+- ref: D5
+  value: PESD5V0X1UB,135
+  footprint: SOD-523F
+  manufacturer: Nexperia
+  mpn: PESD5V0X1UB,135
+  digikey: 1727-5906-1-ND
+  description: TVS DIODE 5VWM 8VC SOD523
+- ref: J1
+  value: 1x4 header
+  footprint: Header 2.54mm 1X4
+  manufacturer: Wurth
+  mpn: '61300411121'
+  description: 2.54mm pitch 4 pin (1x4) top entry wire to board connector THT
+  pin_count: 4
+- ref: J2
+  value: JST SH 4-pin
+  footprint: JST SM04B-SRSS-TB
+  mpn: SM04B-SRSS-TB(LF)(SN)
+  digikey: 455-1804-1-ND
+  manufacturer: JST Sales America Inc.
+  description: CONN HEADER SH 4POS SIDE 1MM TIN
+  pin_count: 4
+- ref: J3
+  value: JST PH 2-pin
+  footprint: Conn S2B-PH-SM4
+  manufacturer: JST
+  mpn: S2B-PH-SM4-K-TB(LF)(SN)
+  description: 2.00mm pitch 2 pin side entry wire to board connector, SMD
+  pin_count: 3
+  nc_pins: {M@M: M}
+- ref: J4
+  value: MDT420E03001
+  footprint: J-75-0050-MOS-M2 - TELITWIFIV2
+  manufacturer: Amphenol ICC (FCI)
+  mpn: MDT420E03001
+  digikey: MDT420E03001CT-ND
+  pin_count: 67
+  nc_pins: {XP_ENABLE: '1', NC15: '15', NC17: '17', NC19: '19', NC21: '21', NC23: '23', NC35: '35', NC37: '37', NC44: '44',
+    NC53: '53', NC55: '55', NC59: '59', NC61: '61', NC63: '63', NC66: '66', NC68: '68', NC69: '69', XP_MODEM_VSEL: '75'}
+- ref: J5
+  value: SF72S006VBDR2500
+  footprint: J-NANOSIM-SF72S006VBA
+  digikey: 670-2967-1-ND
+  mpn: SF72S006VBDR2500
+  manufacturer: JAE Electronics
+  description: "CONN. NANOSIM 8P F/90\xB0 PUSH-PUSH SF72S006VBAR2500 JAE ELECTRONICS SMT"
+  pin_count: 18
+  nc_pins: {VPP: '6'}
+- ref: J6
+  value: MDT420E03001
+  footprint: J-75-0050-MOS-M2 - STARNOTEIV3
+  manufacturer: Amphenol ICC (FCI)
+  mpn: MDT420E03001
+  digikey: MDT420E03001CT-ND
+  pin_count: 67
+  nc_pins: {XP_ENABLE: '1', SIM_VCC: '8', SIM_RST: '10', SIM_IO: '12', SIM_CLK: '14', NC15: '15', nSIM_PRESENT: '16', NC17: '17',
+    NC19: '19', VACT_GPS_OUT: '20', NC21: '21', VACT_GPS_IN: '22', NC23: '23', ALT_DFU_BOOT: '32', ALT_DFU_RESET: '34', NC35: '35',
+    nALT_DFU_ACTIVE: '36', NC37: '37', AUX_CHARGING: '38', SCL_P: '40', ALT_DFU_RX: '41', SDA_P: '42', ALT_DFU_TX: '43', NC44: '44',
+    AUX1: '46', RTX: '47', AUX2: '48', CTX: '49', AUX3: '50', AUX4: '52', NC53: '53', ATTN_P: '54', NC55: '55', NC59: '59',
+    NC61: '61', NC63: '63', NC66: '66', NC68: '68', NC69: '69', XP_MODEM_VSEL: '75'}
+- ref: J7
+  value: U.FL-R-SMT-1
+  footprint: HRS_U.FL-R-SMT-1(10)
+  mpn: U.FL-R-SMT-1(10)
+  manufacturer: Hirose
+  description: U.FL Series 6 Ghz 50 Ohm Ultra-small SMT Coaxial Cable Receptacle
+  pin_count: 3
+- ref: J8
+  value: B2B-PH-SM4-TBT (LF)
+  footprint: CONN2_B2B-PH-SM4_JST
+  mpn: B2B-PH-SM4-TBT
+  manufacturer: JST Sales America Inc.
+  description: CONN HEADER SH 2POS VERT 2MM TIN
+  pin_count: 3
+  nc_pins: {M@M: M}
+- ref: J9
+  value: STRIP 5Px2 - MDT
+  footprint: J-5X2-0254-MDT
+  mpn: TSW-105-07-F-D
+  manufacturer: Samtec
+  description: STRIP 2P M/D DOPPIA FILA P=2.54 DORATO CH81802V100
+  pin_count: 10
+- ref: L1
+  value: 1uH
+  footprint: '0603'
+  mpn: MCKK1608T1R0MN
+  manufacturer: Taiyo Yuden
+  digikey: 587-5973-1-ND
+- ref: L2
+  value: 3.3uH
+  footprint: IND_SRP7050_BRN
+  manufacturer: Bourns Electronics
+  mpn: SRP7050WA-3R3M
+  description: "3.3 \xB5H Inductor Shielded 11.5 A 15mohm max"
+- ref: L3
+  value: 2.3nH
+  footprint: MN_0402_0603
+  mpn: LQW15AN2N3G80D
+  manufacturer: Murata
+  description: 2.3 nH Inductor 2.53 A 22mOhm Max 0402
+- ref: L4
+  value: 10nH
+  footprint: MN_0402_0603
+  mpn: LQW18AN10NG80D
+  manufacturer: Murata
+  description: 10 nH Inductor 1.6 A 52mOhm Max 0603
+- ref: L5
+  value: 8.4nH
+  footprint: MN_0402_0603
+  mpn: LQW18AN8N4G80D
+  manufacturer: Murata
+  description: 8.4 nH Inductor 1.6 A 52mOhm Max 0603
+- ref: L6
+  value: 12nH
+  footprint: MN_0402_0603
+  mpn: LQW18AN12NG80D
+  manufacturer: Murata
+  description: 12 nH Inductor 1.6 A 52mOhm Max 0603
+- ref: L7
+  value: 1.5uH
+  footprint: IND_XFL4020
+  mpn: XFL4020-152MEC
+  manufacturer: Coilcraft
+- ref: LD1
+  value: SML-P12WTT86R
+  footprint: '0402'
+  manufacturer: ROHM Semiconductor
+  mpn: SML-P12WTT86R
+- ref: OBJ1
+  value: 9774025151R
+  footprint: DIST-WASMSIM0250
+  digikey: 732-7078-1-ND
+  manufacturer: "W\xFCrth Elektronik"
+  mpn: 9774025151R
+  description: DISTANZ. CIL. METALLO 5.1X2.5 9774025151R W.E SMT
+- ref: OBJ2
+  value: 9774025151R
+  footprint: DIST-WASMSIM0250
+  digikey: 732-7078-1-ND
+  manufacturer: "W\xFCrth Elektronik"
+  mpn: 9774025151R
+  description: DISTANZ. CIL. METALLO 5.1X2.5 9774025151R W.E SMT
+- ref: P1
+  value: 1x16 header
+  footprint: Header 2.54mm 1X16
+  description: 2.54mm pitch 16 pin (1x16) top entry wire to board connector THT
+  pin_count: 16
+- ref: P2
+  value: 1x16 header
+  footprint: Header 2.54mm 1X16
+  description: 2.54mm pitch 16 pin (1x16) top entry wire to board connector THT
+  pin_count: 16
+- ref: P4
+  value: 12402012E212A
+  footprint: CONN_12402012E212A
+  manufacturer: Amphenol
+  mpn: 12402012E212A
+  digikey: 664-12402012E212ATR-ND
+  description: CONN RCP USB2.0 TYP C 24P SMD RA
+  pin_count: 17
+  nc_pins: {SBU1: A8, SBU2: B8}
+- ref: P5
+  value: 12402012E212A
+  footprint: CONN_12402012E212A
+  manufacturer: Amphenol
+  mpn: 12402012E212A
+  digikey: 664-12402012E212ATR-ND
+  description: CONN RCP USB2.0 TYP C 24P SMD RA
+  pin_count: 17
+  nc_pins: {SBU1: A8, SBU2: B8}
+- ref: R1
+  value: 5.1kohm
+  footprint: '0402'
+  mpn: RC0402FR-075K1L
+  manufacturer: YAGEO
+  digikey: P5.10KLCT-ND
+  pulldown: P4.CC1
+- ref: R10
+  value: 0ohm
+  footprint: '0603'
+  mpn: RC0603JR-070RL
+  manufacturer: YAGEO
+- ref: R11
+  value: 100kohm
+  footprint: '0402'
+  mpn: RC0402FR-07100KL
+  manufacturer: YAGEO
+- ref: R12
+  value: 732kohm
+  footprint: '0402'
+  mpn: RC0402FR-07732KL
+  manufacturer: YAGEO
+- ref: R14
+  value: 100kohm
+  footprint: '0402'
+  mpn: RC0402FR-07100KL
+  manufacturer: YAGEO
+  pulldown: /Power/CHG_FB
+- ref: R15
+  value: 5.1kohm
+  footprint: '0402'
+  mpn: RC0402FR-075K1L
+  manufacturer: YAGEO
+  digikey: P5.10KLCT-ND
+  pulldown: P5.CC1
+- ref: R16
+  value: 5.1kohm
+  footprint: '0402'
+  mpn: RC0402FR-075K1L
+  manufacturer: YAGEO
+  digikey: P5.10KLCT-ND
+  pulldown: P5.CC2
+- ref: R17
+  value: 1Mohm
+  footprint: '1206'
+  mpn: CRG1206F1M0
+  manufacturer: TE Connectivity Passive Product
+- ref: R18
+  value: 7.32kohm
+  footprint: '0402'
+  mpn: RC0402FR-077K32L
+  manufacturer: YAGEO
+  pulldown: /Power/CHG_RPROG
+- ref: R19
+  value: 135kohm
+  footprint: '0402'
+  mpn: RN73H1ETTP1353F50
+  manufacturer: KOA Speer Electronics, Inc.
+  pulldown: /Power/CHG_MAXV
+- ref: R2
+  value: 5.1kohm
+  footprint: '0402'
+  mpn: RC0402FR-075K1L
+  manufacturer: YAGEO
+  digikey: P5.10KLCT-ND
+  pulldown: P4.CC2
+- ref: R20
+  value: 0ohm
+  footprint: MN_0402_0603
+  mpn: RC0603JR-070RL
+  manufacturer: YAGEO
+- ref: R21
+  value: 0ohm
+  footprint: MN_0402_0603
+  mpn: RC0603JR-070RL
+  manufacturer: YAGEO
+- ref: R22
+  value: 0ohm
+  footprint: MN_0402_0603
+  mpn: RC0603JR-070RL
+  manufacturer: YAGEO
+- ref: R23
+  value: 0ohm
+  footprint: MN_0402_0603
+  mpn: RC0603JR-070RL
+  manufacturer: YAGEO
+- ref: R24
+  value: 0ohm
+  footprint: '0603'
+  mpn: RC0603JR-070RL
+  manufacturer: YAGEO
+- ref: R25
+  value: 0ohm
+  footprint: '0603'
+  mpn: RC0603JR-070RL
+  manufacturer: YAGEO
+- ref: R26
+  value: 0ohm
+  footprint: '0603'
+  mpn: RC0603JR-070RL
+  manufacturer: YAGEO
+- ref: R27
+  value: 0ohm
+  footprint: '0603'
+  mpn: RC0603JR-070RL
+  manufacturer: YAGEO
+- ref: R28
+  value: 0ohm
+  footprint: '0603'
+  mpn: RC0603JR-070RL
+  manufacturer: YAGEO
+- ref: R29
+  value: 3kohm
+  footprint: '0402'
+  manufacturer: YAGEO
+- ref: R3
+  value: 1Mohm
+  footprint: '1206'
+  mpn: CRG1206F1M0
+  manufacturer: TE Connectivity Passive Product
+- ref: R30
+  value: 3kohm
+  footprint: '0402'
+  manufacturer: YAGEO
+  pulldown: U3.ILIM
+- ref: R31
+  value: 11kohm
+  footprint: '0402'
+  mpn: RC0402FR-0711KP
+  manufacturer: YAGEO
+- ref: R32
+  value: 15kohm
+  footprint: '0402'
+  manufacturer: Panasonic Electronic Components
+  mpn: ERJ-2RKF1502X
+  digikey: P15.0KLCT-ND
+  pulldown: U3.TS
+- ref: R4
+  value: 0ohm
+  footprint: '0603'
+  mpn: RC0603JR-070RL
+  manufacturer: YAGEO
+- ref: R5
+  value: 22ohm
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: RC0402FR-0722RL
+  digikey: 311-22.0LRCT-ND
+- ref: R6
+  value: 22ohm
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: RC0402FR-0722RL
+  digikey: 311-22.0LRCT-ND
+- ref: R7
+  value: 15kohm
+  footprint: '0402'
+  manufacturer: Panasonic Electronic Components
+  mpn: ERJ-2RKF1502X
+  digikey: P15.0KLCT-ND
+- ref: R8
+  value: 22ohm
+  footprint: '0402'
+  manufacturer: YAGEO
+  mpn: RC0402FR-0722RL
+  digikey: 311-22.0LRCT-ND
+- ref: R9
+  value: 10Mohm
+  footprint: '0402'
+  mpn: RC0402FR-0710ML
+  manufacturer: YAGEO
+  digikey: RC0402FR-0710ML
+- ref: SW1
+  value: EVP-BB2A9B000
+  footprint: SW_EVP-BB2A9B000
+  manufacturer: Panasonic Electronic Components
+  mpn: EVP-BB2A9B000
+  description: SWITCH TACTILE SPST-NO 0.05A 15V
+- ref: SW2
+  value: EVP-BB2A9B000
+  footprint: SW_EVP-BB2A9B000
+  manufacturer: Panasonic Electronic Components
+  mpn: EVP-BB2A9B000
+  description: SWITCH TACTILE SPST-NO 0.05A 15V
+- ref: TVS1
+  value: PESD5V0L5UV,125
+  footprint: SOT666
+  manufacturer: Nexperia
+  mpn: PESD5V0L5UV,125
+  digikey: 1727-5797-1-ND
+  description: PESD Series 25 W 5 V Uni-Directional Fivefold ESD Protection Diode Array SOT-666
+  pin_count: 6
+- ref: U1
+  value: ISL9122AIRNZ-T
+  footprint: DFN50P200X300x75-8T180X165
+  mpn: ISL9122AIRNZ-T
+  manufacturer: Renesas
+  description: IC CON BUCK-BOOST ADJ 0.5A DFN-8
+  pin_count: 9
+- ref: U2
+  value: LTC3128EUFD#PBF
+  footprint: QFN50P400X500X80-21N-D
+  manufacturer: Analog Devices
+  mpn: LTC3128EUFD#PBF
+  description: IC REG BuckBoost Supercapacitor Charger and Balancer ADJ 3A 20QFN
+  pin_count: 21
+  nc_pins: {nPFO: '8'}
+- ref: U3
+  value: BQ25628ERYKR
+  footprint: QFN40P300X150X80-18N
+  mpn: BQ25628ERYKR
+  manufacturer: Texas Instruments
+  digikey: 296-BQ25628ERYKRCT-ND - Cut Tape (CT)
+  pin_count: 18
+  nc_pins: {PG: '3', QON: '7', INT: '11'}
+nets:
+- name: +VACT_GPS_IN
+  pins: [J4.VACT_GPS_IN, P1.10, R4.1]
+- name: +VACT_GPS_OUT
+  pins: [J4.VACT_GPS_OUT, P1.9, R4.2]
+- name: +VBAT
+  pins: [C27.2, J3.1, P1.1, U3.BAT]
+- name: +VBUS
+  pins:
+  - C11.2
+  - C12.1
+  - D2.K
+  - D3.K
+  - D4.K
+  - R29.2
+  - U3.VBUS
+- name: +VIO
+  pins:
+  - C8.2
+  - J2.2
+  - J4.VIO_P@2
+  - J4.VIO_P@4
+  - J6.VIO_P@2
+  - J6.VIO_P@4
+  - P1.4
+  - SW2.B@2
+  - U1.VOUT
+- name: +VMAIN
+  pins:
+  - C13.1
+  - C16.2
+  - C18.2
+  - C19.2
+  - C6.2
+  - J4.VMODEM_P@70
+  - J4.VMODEM_P@72
+  - J4.VMODEM_P@74
+  - L7.2
+  - P1.3
+  - R9.1
+  - U1.VIN
+  - U2.PFI
+  - U2.RUN
+  - U2.VIN
+  - U3.SYS
+- name: +VMODEM
+  pins: [J6.VMODEM_P@70, J6.VMODEM_P@72, J6.VMODEM_P@74, R10.2]
+- name: +VSOLAR
+  pins: [C9.2, D2.A1, D2.A2, J1.1, J1.2, J8.1]
+- name: +VUSB
+  pins:
+  - D3.A
+  - J4.VUSB
+  - P1.2
+  - P4.VBUS@A4
+  - P4.VBUS@A9
+  - P4.VBUS@B4
+  - P4.VBUS@B9
+- name: +VUSB_S
+  pins: [D4.A, J6.VUSB, P5.VBUS@A4, P5.VBUS@A9, P5.VBUS@B4, P5.VBUS@B9]
+- name: /Notecard Connection/LTE_50
+  pins: [J7.SIG, R20.1]
+- name: /Notecard Connection/LTE_50_A
+  pins: [R20.2, R21.1]
+- name: /Notecard Connection/LTE_50_B
+  pins: [C24.2, C25.2, L4.2, R21.2]
+- name: /Notecard Connection/LTE_50_C
+  pins: [C24.1, L3.2, L5.2]
+- name: /Notecard Connection/LTE_50_D
+  pins: [ANT1.FEED_LTE, L3.1]
+- name: /Notecard Connection/SIM_CLK
+  pins: [J4.SIM_CLK, R6.1]
+- name: /Notecard Connection/SIM_IO
+  pins: [J4.SIM_IO, R8.1]
+- name: /Notecard Connection/SIM_NPRESENT
+  pins: [J4.nSIM_PRESENT, J5.DSW, TVS1.C3]
+- name: /Notecard Connection/SIM_RST
+  pins: [J4.SIM_RST, R5.1]
+- name: /Notecard Connection/SIM_VCC
+  pins: [C2.2, J4.SIM_VCC, J5.VCC, R7.2, TVS1.C1]
+- name: /Power/CHG_FB
+  pins: [R12.1, R14.2, U2.FB]
+- name: /Power/CHG_MAXV
+  pins: [R19.2, U2.MAXV]
+- name: /Power/CHG_MID
+  pins: [C14.-, C15.1, C21.+, C22.2, U2.MID]
+- name: /Power/CHG_PGOOD
+  pins: [R11.2, U2.PGOOD]
+- name: /Power/CHG_RPROG
+  pins: [C23.2, R18.2, U2.PROG]
+- name: /Power/CHG_RSENS
+  pins: [C20.2, U2.RSENP, U2.RSENS]
+- name: /Power/CHG_SW1
+  pins: [L2.2, U2.SW1_1, U2.SW1_2]
+- name: /Power/CHG_SW2
+  pins: [L2.1, U2.SW2_1, U2.SW2_2]
+- name: /Power/SW
+  pins: [C10.2, L7.1, U3.SW]
+- name: /Starnote Connection/S_AUX_EN
+  pins: [J6.AUX_EN_P, J9.5, R26.1]
+- name: /Starnote Connection/S_AUX_RX
+  pins: [J6.AUX_RX_P, J9.1, R24.1]
+- name: /Starnote Connection/S_AUX_TX
+  pins: [J6.AUX_TX_P, J9.3, R25.1]
+- name: /Starnote Connection/S_BOOT
+  pins: [C31.1, D5.K, J6.BOOT, J9.7, R27.1, SW2.A@1]
+- name: /Starnote Connection/S_NRST
+  pins: [D1.K, J6.nRST, J9.9, R28.1, SW1.A@1]
+- name: /Starnote Connection/USB_S_D_N
+  pins: [J6.USB_DN, P5.D-@A7, P5.D-@B7]
+- name: /Starnote Connection/USB_S_D_P
+  pins: [J6.USB_DP, P5.D+@A6, P5.D+@B6]
+- name: ALT_DFU_BOOT
+  pins: [J4.ALT_DFU_BOOT, P1.13]
+- name: ALT_DFU_IDLE
+  pins: [J4.nALT_DFU_ACTIVE, P1.11]
+- name: ALT_DFU_NRESET
+  pins: [J4.ALT_DFU_RESET, P1.12]
+- name: ALT_DFU_RX
+  pins: [J4.ALT_DFU_RX, P1.15]
+- name: ALT_DFU_TX
+  pins: [J4.ALT_DFU_TX, P1.14]
+- name: ATTN
+  pins: [J4.ATTN_P, P2.9]
+- name: AUX1
+  pins: [J4.AUX1, J9.6, P2.8, R26.2]
+- name: AUX2
+  pins: [J4.AUX2, P2.7]
+- name: AUX3
+  pins: [J4.AUX3, J9.8, P2.6, R27.2]
+- name: AUX4
+  pins: [J4.AUX4, J9.10, P2.5, R28.2]
+- name: AUX_EN
+  pins: [J4.AUX_EN_P, P2.4]
+- name: AUX_NCHARGING
+  pins: [J4.AUX_CHARGING, LD1.K, P1.7, U3.STAT@10]
+- name: AUX_RX
+  pins: [J4.AUX_RX_P, J9.4, P2.3, R25.2]
+- name: AUX_TX
+  pins: [J4.AUX_TX_P, J9.2, P2.2, R24.2]
+- name: BOOT
+  pins: [J4.BOOT, P1.5]
+- name: CTX
+  pins: [J4.CTX, P2.10]
+- name: GND
+  pins:
+  - C1.2
+  - C11.1
+  - C12.2
+  - C13.2
+  - C16.1
+  - C17.2
+  - C18.1
+  - C19.1
+  - C2.1
+  - C20.1
+  - C21.-
+  - C22.1
+  - C23.1
+  - C25.1
+  - C27.1
+  - C28.1
+  - C29.1
+  - C3.1
+  - C30.1
+  - C31.2
+  - C4.1
+  - C5.1
+  - C6.1
+  - C7.2
+  - C8.1
+  - C9.1
+  - D1.A
+  - D5.A
+  - J1.3
+  - J1.4
+  - J2.1
+  - J3.2
+  - J4.GND@11
+  - J4.GND@18
+  - J4.GND@3
+  - J4.GND@33
+  - J4.GND@39
+  - J4.GND@45
+  - J4.GND@5
+  - J4.GND@51
+  - J4.GND@57
+  - J4.GND@6
+  - J4.GND@71
+  - J4.GND@73
+  - J5.CSW
+  - J5.GND@11
+  - J5.GND@12
+  - J5.GND@14
+  - J5.GND@15
+  - J5.GND@16
+  - J5.GND@17
+  - J5.GND@18
+  - J5.GND@19
+  - J5.GND@5
+  - J5.GND@8
+  - J5.GND@9
+  - J6.GND@11
+  - J6.GND@18
+  - J6.GND@3
+  - J6.GND@33
+  - J6.GND@39
+  - J6.GND@45
+  - J6.GND@5
+  - J6.GND@51
+  - J6.GND@57
+  - J6.GND@6
+  - J6.GND@71
+  - J6.GND@73
+  - J7.GND@1
+  - J7.GND@3
+  - J8.2
+  - L4.1
+  - L5.1
+  - OBJ1.1@1
+  - OBJ2.1@1
+  - P1.16
+  - P2.1
+  - P2.16
+  - P4.GND@A1
+  - P4.GND@A12
+  - P4.GND@B1
+  - P4.GND@B12
+  - P5.GND@A1
+  - P5.GND@A12
+  - P5.GND@B1
+  - P5.GND@B12
+  - R1.1
+  - R14.1
+  - R15.1
+  - R16.2
+  - R17.2
+  - R18.1
+  - R19.1
+  - R2.2
+  - R3.2
+  - R30.1
+  - R32.1
+  - SW1.B@2
+  - TVS1.A2
+  - U1.EP
+  - U1.GND
+  - U1.SCL
+  - U1.SDA
+  - U2.GND
+  - U2.NC_1
+  - U2.NC_2
+  - U3.CE@14
+  - U3.GND
+- name: NC_RX
+  pins: [J4.RX_P, J6.TX_P, P2.13]
+- name: NC_TX
+  pins: [J4.TX_P, J6.RX_P, P2.12]
+- name: NRST
+  pins: [J4.nRST, P1.6]
+- name: Net-(ANT1-MN1-A)
+  pins: [ANT1.MN1-A, C26.1, L6.2]
+- name: Net-(ANT1-MN1-B)
+  pins: [ANT1.MN1-B, C26.2, L6.1]
+- name: Net-(ANT1-MN2-A)
+  pins: [ANT1.MN2-A, R22.1, R23.1]
+- name: Net-(ANT1-MN2-B)
+  pins: [ANT1.MN2-B, R22.2, R23.2]
+- name: Net-(C14-+)
+  pins:
+  - C14.+
+  - C15.2
+  - R10.1
+  - R11.1
+  - R12.2
+  - U2.VOUTP_1
+  - U2.VOUTP_2
+  - U2.VOUTS
+- name: Net-(J5-CLK)
+  pins: [C4.2, J5.CLK, R6.2, TVS1.C6]
+- name: Net-(J5-IO)
+  pins: [C5.2, J5.IO, R7.1, R8.2, TVS1.A5]
+- name: Net-(J5-RST)
+  pins: [C3.2, J5.RST, R5.2, TVS1.C4]
+- name: Net-(LD1-A)
+  pins: [LD1.A, R29.1]
+- name: Net-(P4-CC1)
+  pins: [P4.CC1, R1.2]
+- name: Net-(P4-CC2)
+  pins: [P4.CC2, R2.1]
+- name: Net-(P5-CC1)
+  pins: [P5.CC1, R15.2]
+- name: Net-(P5-CC2)
+  pins: [P5.CC2, R16.1]
+- name: Net-(U1-LX1)
+  pins: [L1.1, U1.LX1]
+- name: Net-(U1-LX2)
+  pins: [L1.2, U1.LX2]
+- name: Net-(U3-BTST)
+  pins: [C10.1, U3.BTST@1]
+- name: Net-(U3-ILIM)
+  pins: [R30.2, U3.ILIM]
+- name: Net-(U3-PMID)
+  pins: [C28.2, C29.2, U3.PMID]
+- name: Net-(U3-REGN)
+  pins: [C30.2, U3.REGN]
+- name: Net-(U3-TS)
+  pins: [R31.2, R32.2, U3.TS]
+- name: Net-(U3-TS_BIAS)
+  pins: [R31.1, U3.TS_BIAS@5]
+- name: RTX
+  pins: [J4.RTX, P2.11]
+- name: SCL
+  pins: [J2.4, J4.SCL_P, P2.14, U3.SCL]
+- name: SDA
+  pins: [J2.3, J4.SDA_P, P2.15, U3.SDA]
+- name: USB_D_N
+  pins: [J4.USB_DN, P4.D-@A7, P4.D-@B7]
+- name: USB_D_P
+  pins: [J4.USB_DP, P4.D+@A6, P4.D+@B6]
+- name: USB_SHIELD
+  pins: [C1.1, P4.M@M, R3.1]
+- name: USB_SHIELD_2
+  pins: [C17.1, P5.M@M, R17.1]
+- name: VIO_EN
+  pins: [C7.1, P1.8, R9.2, U1.EN]
+positions:
+- ref: ANT1
+  x: 183.34
+  y: 130.03
+  rot: -90.0
+- ref: C1
+  x: 116.79
+  y: 131.28
+  rot: 180.0
+- ref: C10
+  x: 129.79
+  y: 108.38
+  side: back
+- ref: C11
+  x: 128.92
+  y: 109.73
+  side: back
+- ref: C12
+  x: 129.94
+  y: 111.88
+  rot: 180.0
+  side: back
+- ref: C13
+  x: 126.24
+  y: 102.98
+  rot: 180.0
+  side: back
+- ref: C14
+  x: 114.84
+  y: 100.73
+- ref: C15
+  x: 131.14
+  y: 61.23
+  side: back
+- ref: C16
+  x: 124.34
+  y: 69.93
+  rot: -90.0
+  side: back
+- ref: C17
+  x: 164.94
+  y: 64.03
+  side: back
+- ref: C18
+  x: 121.34
+  y: 69.93
+  rot: -90.0
+  side: back
+- ref: C19
+  x: 118.34
+  y: 69.93
+  rot: -90.0
+  side: back
+- ref: C2
+  x: 112.99
+  y: 131.28
+  rot: -90.0
+- ref: C20
+  x: 130.54
+  y: 75.93
+  rot: 90.0
+  side: back
+- ref: C21
+  x: 125.44
+  y: 100.73
+- ref: C22
+  x: 125.74
+  y: 61.23
+  side: back
+- ref: C23
+  x: 127.18
+  y: 74.43
+  rot: 90.0
+  side: back
+- ref: C24
+  x: 170.67
+  y: 119.23
+  rot: -90.0
+- ref: C25
+  x: 169.94
+  y: 122.83
+- ref: C26
+  x: 181.09
+  y: 118.32
+  rot: -90.0
+- ref: C27
+  x: 123.14
+  y: 105.78
+  rot: -90.0
+  side: back
+- ref: C28
+  x: 123.74
+  y: 112.68
+  side: back
+- ref: C29
+  x: 124.39
+  y: 111.08
+  side: back
+- ref: C3
+  x: 125.59
+  y: 141.98
+  rot: 180.0
+  side: back
+- ref: C30
+  x: 126.54
+  y: 110.6
+  rot: 90.0
+  side: back
+- ref: C31
+  x: 174.59
+  y: 62.33
+  rot: -90.0
+- ref: C4
+  x: 125.59
+  y: 137.28
+  rot: 180.0
+  side: back
+- ref: C5
+  x: 125.59
+  y: 139.08
+  rot: 180.0
+  side: back
+- ref: C6
+  x: 135.84
+  y: 136.93
+  side: back
+- ref: C7
+  x: 134.29
+  y: 138.98
+  rot: 90.0
+  side: back
+- ref: C8
+  x: 137.39
+  y: 141.23
+  side: back
+- ref: C9
+  x: 143.34
+  y: 65.93
+  side: back
+- ref: D1
+  x: 165.69
+  y: 60.08
+  rot: -90.0
+- ref: D2
+  x: 146.34
+  y: 71.53
+  side: back
+- ref: D3
+  x: 138.44
+  y: 106.43
+  rot: 90.0
+  side: back
+- ref: D4
+  x: 135.69
+  y: 106.43
+  rot: 90.0
+  side: back
+- ref: D5
+  x: 174.59
+  y: 60.08
+  rot: -90.0
+- ref: J1
+  x: 146.99
+  y: 61.29
+  rot: 180.0
+- ref: J2
+  x: 114.25
+  y: 126.19
+  rot: 90.0
+- ref: J3
+  x: 116.41
+  y: 108.63
+  rot: 90.0
+- ref: J4
+  x: 126.09
+  y: 133.68
+  rot: 90.0
+- ref: J5
+  x: 118.19
+  y: 127.73
+  rot: 90.0
+  side: back
+- ref: J6
+  x: 139.59
+  y: 87.68
+  rot: 90.0
+- ref: J7
+  x: 170.64
+  y: 131.53
+  rot: 180.0
+- ref: J8
+  x: 134.69
+  y: 108.6
+  rot: 90.0
+- ref: J9
+  x: 164.77
+  y: 112.1
+  rot: 180.0
+- ref: L1
+  x: 140.64
+  y: 138.93
+  rot: -90.0
+  side: back
+- ref: L2
+  x: 138.14
+  y: 70.23
+  rot: -90.0
+- ref: L3
+  x: 171.36
+  y: 115.63
+  rot: 180.0
+- ref: L4
+  x: 169.94
+  y: 121.33
+- ref: L5
+  x: 169.94
+  y: 117.13
+- ref: L6
+  x: 179.69
+  y: 118.29
+  rot: 90.0
+- ref: L7
+  x: 131.19
+  y: 105.29
+  rot: 90.0
+  side: back
+- ref: LD1
+  x: 117.84
+  y: 103.18
+  rot: 180.0
+- ref: OBJ1
+  x: 160.84
+  y: 133.68
+- ref: OBJ2
+  x: 181.09
+  y: 87.68
+- ref: P1
+  x: 159.68
+  y: 150.19
+  rot: 180.0
+- ref: P2
+  x: 159.69
+  y: 117.18
+  rot: 180.0
+- ref: P4
+  x: 116.44
+  y: 140.18
+  rot: -90.0
+- ref: P5
+  x: 155.94
+  y: 62.33
+  side: back
+- ref: R1
+  x: 115.74
+  y: 139.98
+  side: back
+- ref: R10
+  x: 114.89
+  y: 98.08
+  rot: 90.0
+  side: back
+- ref: R11
+  x: 128.64
+  y: 66.13
+  rot: -90.0
+  side: back
+- ref: R12
+  x: 127.64
+  y: 66.13
+  rot: 90.0
+  side: back
+- ref: R14
+  x: 126.64
+  y: 66.13
+  rot: -90.0
+  side: back
+- ref: R15
+  x: 154.64
+  y: 66.88
+  rot: 90.0
+  side: back
+- ref: R16
+  x: 157.79
+  y: 66.88
+  rot: -90.0
+  side: back
+- ref: R17
+  x: 164.94
+  y: 66.73
+  side: back
+- ref: R18
+  x: 128.54
+  y: 74.43
+  rot: 90.0
+  side: back
+- ref: R19
+  x: 125.64
+  y: 66.13
+  rot: -90.0
+  side: back
+- ref: R2
+  x: 115.74
+  y: 140.88
+  rot: 180.0
+  side: back
+- ref: R20
+  x: 170.64
+  y: 127.7
+  rot: 90.0
+- ref: R21
+  x: 170.64
+  y: 125.0
+  rot: 90.0
+- ref: R22
+  x: 181.09
+  y: 141.8
+  rot: -90.0
+- ref: R23
+  x: 179.59
+  y: 141.8
+  rot: -90.0
+- ref: R24
+  x: 164.74
+  y: 109.2
+  rot: 90.0
+  side: back
+- ref: R25
+  x: 162.19
+  y: 109.2
+  rot: 90.0
+  side: back
+- ref: R26
+  x: 159.69
+  y: 109.2
+  rot: 90.0
+  side: back
+- ref: R27
+  x: 157.14
+  y: 109.2
+  rot: 90.0
+  side: back
+- ref: R28
+  x: 154.64
+  y: 109.2
+  rot: 90.0
+  side: back
+- ref: R29
+  x: 117.84
+  y: 103.18
+  side: back
+- ref: R3
+  x: 116.79
+  y: 133.63
+  rot: 180.0
+- ref: R30
+  x: 124.39
+  y: 109.93
+  side: back
+- ref: R31
+  x: 123.94
+  y: 108.38
+  rot: 90.0
+  side: back
+- ref: R32
+  x: 122.79
+  y: 108.38
+  rot: 90.0
+  side: back
+- ref: R4
+  x: 138.14
+  y: 146.68
+  rot: 90.0
+  side: back
+- ref: R5
+  x: 125.59
+  y: 140.88
+  rot: 180.0
+  side: back
+- ref: R6
+  x: 125.59
+  y: 138.18
+  rot: 180.0
+  side: back
+- ref: R7
+  x: 122.54
+  y: 136.13
+  rot: 180.0
+  side: back
+- ref: R8
+  x: 125.59
+  y: 139.98
+  rot: 180.0
+  side: back
+- ref: R9
+  x: 135.19
+  y: 138.98
+  rot: -90.0
+  side: back
+- ref: SW1
+  x: 168.29
+  y: 60.03
+- ref: SW2
+  x: 172.17
+  y: 60.05
+  rot: 180.0
+- ref: TVS1
+  x: 125.94
+  y: 134.33
+  rot: -90.0
+  side: back
+- ref: U1
+  x: 137.64
+  y: 138.93
+  rot: 180.0
+  side: back
+- ref: U2
+  x: 129.54
+  y: 70.03
+  rot: 90.0
+  side: back
+- ref: U3
+  x: 126.29
+  y: 106.98
+  rot: 90.0
+  side: back
+copper_pours:
+- net: +VBAT
+  layers: [B.Cu, F.Cu, In2.Cu]
+- net: +VBUS
+  layers: [B.Cu, F.Cu, In2.Cu]
+- net: +VIO
+  layers: [B.Cu, F.Cu, In2.Cu]
+- net: +VMAIN
+  layers: [B.Cu, In2.Cu]
+- net: +VMODEM
+  layers: [B.Cu, F.Cu]
+- net: +VSOLAR
+  layers: [B.Cu, F.Cu]
+- net: +VUSB
+  layers: [B.Cu, F.Cu, In2.Cu]
+- net: +VUSB_S
+  layers: [B.Cu, In2.Cu]
+- net: /Power/CHG_MID
+  layers: [B.Cu, In2.Cu]
+- net: /Power/CHG_RSENS
+  layers: [B.Cu]
+- net: /Power/CHG_SW1
+  layers: [B.Cu, F.Cu]
+- net: /Power/CHG_SW2
+  layers: [B.Cu, F.Cu]
+- net: /Power/SW
+  layers: [B.Cu]
+- net: GND
+  layers: [B.Cu, F.Cu, In1.Cu, In2.Cu]
+- net: ''
+  layers: [B.Cu, F.Cu, In1.Cu, In2.Cu]
+  keepout: true

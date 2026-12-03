@@ -1,0 +1,294 @@
+name: Preamp Two MDAC Attenuator
+slug: preamp-two-mdac-attenuator
+source: FutureSharks/preamp-two
+format: kicad_legacy
+description: 'Stereo digitally controlled volume attenuator: dual 16-bit multiplying DAC (DAC8812ICPWG4) on SPI as the attenuator'
+tags: [adc-dac, signal-conditioning]
+key_ics: [DAC8812ICPWG4, AD8599]
+outline:
+  width_mm: 45.72
+  height_mm: 52.07
+design_rules:
+  layers: 2
+  min_trace: 0.152mm
+  min_clearance: 0.152mm
+  min_drill: 0.33mm
+  min_via: 0.686mm
+components:
+- ref: C1A1
+  value: 2pF
+  footprint: 0805
+- ref: C1B1
+  value: 2pF
+  footprint: 0805
+- ref: C2_SMD1
+  value: 100uF
+  footprint: Electrolytic-8x10
+- ref: C2_TH1
+  value: 100uF
+  footprint: CP_Radial_D10.0mm_P5.00mm
+- ref: C3_SMD1
+  value: 100uF
+  footprint: Electrolytic-8x10
+- ref: C3_TH1
+  value: 100uF
+  footprint: CP_Radial_D10.0mm_P5.00mm
+- ref: C4
+  value: 100nF
+  footprint: '1206'
+  decouples: U1
+- ref: C5_SMD1
+  value: 100uF
+  footprint: Electrolytic-8x10
+- ref: C5_TH1
+  value: 100uF
+  footprint: CP_Radial_D10.0mm_P5.00mm
+  decouples: U2
+- ref: C6
+  value: 100nF
+  footprint: '1206'
+- ref: C7
+  value: 100nF
+  footprint: '1206'
+  decouples: U2
+- ref: IN1
+  value: 1x3 2.54mm header
+  footprint: Molex_KK-254_AE-6410-03A_1x03
+  pin_count: 3
+- ref: J1
+  value: 1x6 2.54mm header
+  footprint: Molex_KK-254_AE-6410-06A_1x06
+  pin_count: 6
+- ref: J2
+  value: 1x6 2.54mm header
+  footprint: 1X6_P2.54mm
+  pin_count: 6
+- ref: LED1
+  value: LED
+  footprint: '1206'
+- ref: OUT1
+  value: 1x3 2.54mm header
+  footprint: Molex_KK-254_AE-6410-03A_1x03
+  pin_count: 3
+- ref: PWR1
+  value: 1x3 2.54mm header
+  footprint: Molex_KK-254_AE-6410-03A_1x03
+  pin_count: 3
+- ref: R1
+  value: resistor
+  footprint: '1206'
+- ref: R1A1
+  value: 91ohm
+  footprint: '1206'
+- ref: R1B1
+  value: 91ohm
+  footprint: '1206'
+- ref: R2A1
+  value: 120ohm
+  footprint: '1206'
+- ref: R2B1
+  value: 120ohm
+  footprint: '1206'
+- ref: R3A1
+  value: 360ohm
+  footprint: '1206'
+- ref: R3B1
+  value: 360ohm
+  footprint: '1206'
+- ref: R4A1
+  value: 120ohm
+  footprint: '1206'
+- ref: R4B1
+  value: 120ohm
+  footprint: '1206'
+- ref: U1
+  value: AD8599
+  footprint: SOIC-8
+  mpn: AD8599ARZ
+  pin_count: 8
+- ref: U2
+  value: DAC8812ICPWG4
+  footprint: TSSOP-16
+  pin_count: 16
+nets:
+- name: +15V
+  pins: [C3_SMD1.1, C3_TH1.1, C4.1, PWR1.3, U1.8]
+- name: -15V
+  pins: [C2_SMD1.2, C2_TH1.2, C6.2, PWR1.1, U1.4]
+- name: /CS
+  pins: [J1.5, J2.5, U2.11]
+- name: /MOSI
+  pins: [J1.6, J2.6, U2.9]
+- name: /SCK
+  pins: [J1.4, J2.4, U2.16]
+- name: GNDA
+  pins:
+  - C2_SMD1.1
+  - C2_TH1.1
+  - C3_SMD1.2
+  - C3_TH1.2
+  - C4.2
+  - C5_SMD1.2
+  - C5_TH1.2
+  - C6.1
+  - C7.2
+  - IN1.2
+  - J1.1
+  - J2.1
+  - OUT1.2
+  - PWR1.2
+  - R1.2
+  - R2A1.2
+  - R2B1.1
+  - U1.3
+  - U1.5
+  - U2.12
+  - U2.14
+  - U2.15
+  - U2.4
+  - U2.5
+- name: Net-(C1A1-Pad1)
+  pins: [C1A1.1, U1.6, U2.3]
+- name: Net-(C1A1-Pad2)
+  pins: [C1A1.2, R2A1.1, R3A1.2, U2.1]
+- name: Net-(C1B1-Pad1)
+  pins: [C1B1.1, R2B1.2, R3B1.1, U2.8]
+- name: Net-(C1B1-Pad2)
+  pins: [C1B1.2, U1.2, U2.6]
+- name: Net-(IN1-Pad1)
+  pins: [IN1.1, R1B1.1]
+- name: Net-(IN1-Pad3)
+  pins: [IN1.3, R1A1.2]
+- name: Net-(J1-Pad3)
+  pins: [J1.3, J2.3]
+- name: Net-(LED1-Pad1)
+  pins: [LED1.1, R1.1]
+- name: Net-(OUT1-Pad1)
+  pins: [OUT1.1, R4B1.1]
+- name: Net-(OUT1-Pad3)
+  pins: [OUT1.3, R4A1.1]
+- name: Net-(R1A1-Pad1)
+  pins: [R1A1.1, U2.2]
+- name: Net-(R1B1-Pad2)
+  pins: [R1B1.2, U2.7]
+- name: Net-(R3A1-Pad1)
+  pins: [R3A1.1, R4A1.2, U1.7]
+- name: Net-(R3B1-Pad2)
+  pins: [R3B1.2, R4B1.2, U1.1]
+- name: VDD
+  pins:
+  - C5_SMD1.1
+  - C5_TH1.1
+  - C7.1
+  - J1.2
+  - J2.2
+  - LED1.2
+  - U2.10
+  - U2.13
+positions:
+- ref: C1A1
+  x: 148.59
+  y: 102.23
+- ref: C1B1
+  x: 143.51
+  y: 102.23
+- ref: C2_SMD1
+  x: 130.81
+  y: 95.25
+  rot: 270.0
+- ref: C2_TH1
+  x: 130.81
+  y: 92.71
+  rot: 270.0
+- ref: C3_SMD1
+  x: 161.29
+  y: 95.17
+  rot: 270.0
+- ref: C3_TH1
+  x: 161.29
+  y: 92.71
+  rot: 270.0
+- ref: C4
+  x: 147.32
+  y: 95.89
+  rot: 180.0
+  side: back
+- ref: C5_SMD1
+  x: 161.04
+  y: 110.49
+- ref: C5_TH1
+  x: 158.5
+  y: 110.49
+- ref: C6
+  x: 144.78
+  y: 99.76
+  rot: 180.0
+  side: back
+- ref: C7
+  x: 146.05
+  y: 111.51
+  rot: 180.0
+  side: back
+- ref: IN1
+  x: 143.51
+  y: 85.09
+- ref: J1
+  x: 152.4
+  y: 121.28
+  rot: 180.0
+- ref: J2
+  x: 152.4
+  y: 118.75
+  rot: 270.0
+- ref: LED1
+  x: 155.96
+  y: 120.65
+  rot: 270.0
+- ref: OUT1
+  x: 143.51
+  y: 91.44
+- ref: PWR1
+  x: 143.51
+  y: 78.74
+- ref: R1
+  x: 158.75
+  y: 120.65
+  rot: 270.0
+- ref: R1A1
+  x: 152.4
+  y: 105.41
+- ref: R1B1
+  x: 139.7
+  y: 105.41
+- ref: R2A1
+  x: 153.67
+  y: 102.23
+- ref: R2B1
+  x: 138.43
+  y: 102.23
+- ref: R3A1
+  x: 152.4
+  y: 97.79
+  rot: 270.0
+- ref: R3B1
+  x: 139.7
+  y: 97.79
+  rot: 90.0
+- ref: R4A1
+  x: 152.4
+  y: 92.08
+  rot: 270.0
+- ref: R4B1
+  x: 139.7
+  y: 92.08
+  rot: 270.0
+- ref: U1
+  x: 146.05
+  y: 97.79
+- ref: U2
+  x: 146.05
+  y: 108.58
+  rot: 270.0
+copper_pours:
+- net: GNDA
+  layers: [B.Cu, F.Cu]

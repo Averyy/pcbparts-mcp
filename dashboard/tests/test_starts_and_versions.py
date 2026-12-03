@@ -319,6 +319,52 @@ def test_each_hour_says_which_tools_failed_and_why(store):
     assert len(hours) == 17 and hours[16] is None
 
 
+def test_each_hour_counts_the_other_notices_events(store):
+    """hour_counts: what the page's hour traces need besides failed calls, nested as in a day record:
+    per-address refusals, distributor holds and refusals, services' error answers (2xx and our own
+    cancellations left out), datasheet links and snapshot fallbacks."""
+    lo = snap("2026-11-27") | {"per_ip_refusals": {"total": 3}, "upstream_status": {"digikey": {"2xx": 50, "timeout": 1}},
+                               "distributor_limits": {"mouser": {"held_back": {"address_blocked": 2}, "refusals": {"daily": 1}}},
+                               "lcsc_lookups": {"jlc_stock_check": {"live": 9, "fallback": 0}}}
+    hi = snap("2026-11-27") | {"per_ip_refusals": {"total": 10}, "upstream_status": {"digikey": {"2xx": 90, "timeout": 6, "cancelled": 2}},
+                               "distributor_limits": {"mouser": {"held_back": {"address_blocked": 31}, "refusals": {"daily": 1}}},
+                               "lcsc_lookups": {"jlc_stock_check": {"live": 12, "fallback": 2}}, "datasheet_links": {"failed": 1}}
+    store.add_snapshot(lo, "2026-11-27T17:00:30Z")
+    store.add_snapshot(hi, "2026-11-27T18:00:30Z")
+    store.merge_day(hi, "2026-11-27T18:00:30Z")
+    day = EasternRecords(store, dt("2026-11-27T18:00:30Z")).eastern_day("2026-11-27")
+    assert day["hour_counts"][12] == {
+        "from": "2026-11-27T17:00:30Z", "to": "2026-11-27T18:00:30Z",
+        "per_ip_refusals": {"total": 7}, "upstream_status": {"digikey": {"timeout": 5}},
+        "distributor_limits": {"mouser": {"held_back": {"address_blocked": 29}}},
+        "lcsc_lookups": {"jlc_stock_check": {"fallback": 2}}, "datasheet_links": {"failed": 1},
+    }
+    assert day["hour_counts"][11] is None and day["hour_problems"] is None
+
+
+def test_hour_counts_that_went_down_give_totals_only(store):
+    store.add_snapshot(snap("2026-11-27") | {"per_ip_refusals": {"total": 9}}, "2026-11-27T17:00:30Z")
+    store.add_snapshot(snap("2026-11-27") | {"per_ip_refusals": {"total": 4}}, "2026-11-27T18:00:30Z")
+    store.merge_day(snap("2026-11-27") | {"per_ip_refusals": {"total": 4}}, "2026-11-27T18:00:30Z")
+    assert EasternRecords(store, dt("2026-11-27T18:00:30Z")).eastern_day("2026-11-27")["hour_counts"] is None
+
+
+def test_saved_days_without_hour_counts_get_them_from_a_poll(store, settings):
+    from pcbparts_dashboard import eastern
+
+    for hour in range(24):
+        store.add_snapshot(snap("2026-11-27") | {"per_ip_refusals": {"total": hour}}, f"2026-11-27T{hour:02d}:00:30Z")
+    store.merge_day(snap("2026-11-27") | {"per_ip_refusals": {"total": 23}}, "2026-11-28T00:00:30Z")
+    store.merge_day(snap("2026-11-28"), "2026-11-29T00:00:30Z")
+    as_of = dt("2026-11-29T00:00:30Z")
+    saved = EasternRecords(store, as_of).eastern_day("2026-11-27")
+    store.save_eastern_day({k: v for k, v in saved.items() if k != "hour_counts"}, "2026-11-29T00:00:30Z",
+                           rules_version=eastern.RULES_VERSION)
+    assert store.eastern_index()["2026-11-27"][-1] is None
+    eastern.persist_eastern_days(store, as_of, settings)
+    assert store.eastern_day("2026-11-27")["hour_counts"][0]["per_ip_refusals"] == {"total": 1}
+
+
 def test_a_day_rebuilt_from_daily_totals_has_no_hourly_breakdown(store):
     record = snap("2026-11-27", {"cse_search": {"cse_lookup_failed": 7}})
     store.merge_day(snap("2026-11-26"), "2026-11-27T00:00:30Z")

@@ -397,8 +397,8 @@ components:
   value: USB-C
   footprint: USB-C
   manufacturer: GCT
-  mpn: USB4105-GF-A
   lcsc: C167321
+  mpn: USB4105-GF-A
   pin_count: 17
   nc_pins: {A8: A8, B8: B8}
 - ref: J4
@@ -757,7 +757,7 @@ components:
   value: 74HC4067BQ
   footprint: Texas_RGY_R-PVQFN-N24_EP2.05x3.1mm
   manufacturer: Nexperia USA Inc.
-  mpn: 74HC4067BQ\\,118
+  mpn: 74HC4067BQ\,118
   pin_count: 24
 nets:
 - name: /DRAM/RAM_VDD

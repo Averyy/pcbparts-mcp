@@ -756,12 +756,12 @@ nets:
   pins: [U1.G$2.PA06/I6/VREFC/AIN0.6/SERCOM0.1/TC1.0/PTC, U3.GPIO26]
 - name: A_B
   pins: [Q11.A.B, Q11.A.C, Q11.B.B, R98.2]
+- name: A_IN1N
+  pins: [R25.2, R26.1, U2.A.-IN1]
+- name: A_IN1P
+  pins: [R24.1, U2.A.+IN1]
 - name: A_OUT1
   pins: [R26.2, U2.A.OUT1, U2.B.+IN2]
-- name: A__IN1
-  pins: [R24.1, U2.A.+IN1]
-- name: A__IN1_2
-  pins: [R25.2, R26.1, U2.A.-IN1]
 - name: BUTTON1
   pins: [K1.2, R49.1, U1.G$3.PC26/I10/TRACEDATA.1]
 - name: BUTTON2
@@ -772,10 +772,10 @@ nets:
   pins: [R5.1, U1.G$3.PD11/I6/SERCOM7+6.3/TCC0.4]
 - name: B_C
   pins: [Q10.G, Q11.B.C, R97.2]
+- name: B_IN2N
+  pins: [R27.1, R28.2, U2.B.-IN2]
 - name: B_OUT2
   pins: [C55.1, R27.2, U2.B.OUT2]
-- name: B__IN2
-  pins: [R27.1, R28.2, U2.B.-IN2]
 - name: CS
   pins: [R74.1, U4.CS]
 - name: DAC0

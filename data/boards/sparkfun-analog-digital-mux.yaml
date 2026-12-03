@@ -1,0 +1,109 @@
+name: SparkFun Analog/Digital MUX
+slug: sparkfun-analog-digital-mux
+source: sparkfun/Analog_Digital_MUX_Breakout
+format: eagle
+description: 16-channel analog/digital mux/demux (CD74HC4067) breakout, 4-bit address + enable
+key_ics: [CD74HC4067]
+outline:
+  width_mm: 17.78
+  height_mm: 40.64
+design_rules:
+  layers: 2
+  min_trace: 8mil
+  min_clearance: 8mil
+  min_drill: 20mil
+  min_via: 10mil
+components:
+- ref: C1
+  value: 100nF
+  footprint: '0603'
+  decouples: U1
+- ref: JP1
+  value: 1x16 header
+  footprint: 1X16
+  description: 1x16
+  pin_count: 16
+- ref: JP3
+  value: 1x8 header
+  footprint: 1X08
+  pin_count: 8
+- ref: R1
+  value: 10kohm
+  footprint: '0603'
+  pulldown: EN
+- ref: U1
+  value: CD74HC4067
+  footprint: SSOP24
+  pin_count: 24
+nets:
+- name: C0
+  pins: [JP1.1, U1.CHAN0]
+- name: C1
+  pins: [JP1.2, U1.CHAN1]
+- name: C10
+  pins: [JP1.11, U1.CHAN10]
+- name: C11
+  pins: [JP1.12, U1.CHAN11]
+- name: C12
+  pins: [JP1.13, U1.CHAN12]
+- name: C13
+  pins: [JP1.14, U1.CHAN13]
+- name: C14
+  pins: [JP1.15, U1.CHAN14]
+- name: C15
+  pins: [JP1.16, U1.CHAN15]
+- name: C2
+  pins: [JP1.3, U1.CHAN2]
+- name: C3
+  pins: [JP1.4, U1.CHAN3]
+- name: C4
+  pins: [JP1.5, U1.CHAN4]
+- name: C5
+  pins: [JP1.6, U1.CHAN5]
+- name: C6
+  pins: [JP1.7, U1.CHAN6]
+- name: C7
+  pins: [JP1.8, U1.CHAN7]
+- name: C8
+  pins: [JP1.9, U1.CHAN8]
+- name: C9
+  pins: [JP1.10, U1.CHAN9]
+- name: EN
+  pins: [JP3.3, R1.2, U1.EN]
+- name: GND
+  pins: [C1.2, JP3.1, R1.1, U1.GND]
+- name: S0
+  pins: [JP3.4, U1.S0]
+- name: S1
+  pins: [JP3.5, U1.S1]
+- name: S2
+  pins: [JP3.6, U1.S2]
+- name: S3
+  pins: [JP3.7, U1.S3]
+- name: SIG
+  pins: [JP3.8, U1.COM]
+- name: VCC
+  pins: [C1.1, JP3.2, U1.VCC]
+positions:
+- ref: C1
+  x: 11.43
+  y: 11.43
+  rot: 270.0
+- ref: JP1
+  x: 1.27
+  y: 1.27
+  rot: 90.0
+- ref: JP3
+  x: 16.51
+  y: 11.43
+  rot: 90.0
+- ref: R1
+  x: 11.43
+  y: 26.67
+  rot: 270.0
+- ref: U1
+  x: 8.89
+  y: 20.32
+copper_pours:
+- net: GND
+  layers: [B.Cu, F.Cu]

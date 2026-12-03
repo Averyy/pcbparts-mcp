@@ -1,0 +1,1569 @@
+name: 16n Faderbank 16nx
+slug: 16n-faderbank-16nx
+source: 16n-faderbank/16nx
+format: kicad8
+description: 'RP2040 USB-MIDI fader bank (RP2040): 16 Alps 60 mm faders read through one analog mux (CD74HC4067M) and amplified
+  to 0-5 V CV on 16 output jacks by quad op-amps (MCP6004)'
+tags: [power-supply, signal-conditioning]
+key_ics: [RP2040, CD74HC4067M, MCP6004, W25Q16JVUXIQ]
+outline:
+  width_mm: 248.92
+  height_mm: 120.65
+design_rules:
+  layers: 2
+  min_trace: 0.127mm
+  min_clearance: 0.127mm
+  min_drill: 0.3mm
+  min_via: 0.6mm
+components:
+- ref: C1
+  value: 100nF
+  footprint: '0402'
+  decouples: U1
+- ref: C10
+  value: 100nF
+  footprint: '0402'
+  decouples: U5
+- ref: C11
+  value: 100nF
+  footprint: '0402'
+  decouples: U5
+- ref: C12
+  value: 100nF
+  footprint: '0402'
+  decouples: U5
+- ref: C13
+  value: 100nF
+  footprint: '0402'
+  decouples: U5
+- ref: C14
+  value: 100nF
+  footprint: '0402'
+  decouples: U5
+- ref: C15
+  value: 100nF
+  footprint: '0402'
+  decouples: U5
+- ref: C16
+  value: 100nF
+  footprint: '0402'
+  decouples: U5
+- ref: C17
+  value: 1uF
+  footprint: '0402'
+  decouples: U5
+- ref: C18
+  value: 1uF
+  footprint: '0402'
+  decouples: U5
+- ref: C19
+  value: 100nF
+  footprint: '0402'
+  decouples: U7
+- ref: C2
+  value: 100nF
+  footprint: '0402'
+  decouples: U2
+- ref: C20
+  value: 100nF
+  footprint: '0402'
+  decouples: U8
+- ref: C21
+  value: 47uF
+  footprint: Electrolytic-5x5.4
+  decouples: U8
+- ref: C22
+  value: 1uF
+  footprint: '0402'
+  decouples: U8
+- ref: C23
+  value: 1uF
+  footprint: '0402'
+  decouples: U8
+- ref: C3
+  value: 100nF
+  footprint: '0402'
+  decouples: U3
+- ref: C4
+  value: 100nF
+  footprint: '0402'
+  decouples: U4
+- ref: C5
+  value: 27pF
+  footprint: '0402'
+- ref: C6
+  value: 27pF
+  footprint: '0402'
+- ref: C7
+  value: 100nF
+  footprint: '0402'
+  decouples: U6
+- ref: C8
+  value: 100nF
+  footprint: '0402'
+  decouples: U5
+- ref: C9
+  value: 100nF
+  footprint: '0402'
+  decouples: U5
+- ref: D1
+  value: BAT54S
+  footprint: SOT-23
+  pin_count: 3
+- ref: D2
+  value: BAT54S
+  footprint: SOT-23
+  pin_count: 3
+- ref: D3
+  value: LED
+  footprint: 0805
+- ref: J1
+  value: AudioJack3_SwitchT
+  footprint: Schurter 4832.2330
+  pin_count: 4
+  nc_pins: {TN: TN}
+- ref: J10
+  value: AudioJack2_SwitchT
+  footprint: Thonkiconn
+  pin_count: 3
+  nc_pins: {TN: TN}
+- ref: J11
+  value: AudioJack2_SwitchT
+  footprint: Thonkiconn
+  pin_count: 3
+  nc_pins: {TN: TN}
+- ref: J12
+  value: AudioJack2_SwitchT
+  footprint: Thonkiconn
+  pin_count: 3
+  nc_pins: {TN: TN}
+- ref: J13
+  value: AudioJack2_SwitchT
+  footprint: Thonkiconn
+  pin_count: 3
+  nc_pins: {TN: TN}
+- ref: J14
+  value: AudioJack2_SwitchT
+  footprint: Thonkiconn
+  pin_count: 3
+  nc_pins: {TN: TN}
+- ref: J15
+  value: AudioJack2_SwitchT
+  footprint: Thonkiconn
+  pin_count: 3
+  nc_pins: {TN: TN}
+- ref: J16
+  value: AudioJack2_SwitchT
+  footprint: Thonkiconn
+  pin_count: 3
+  nc_pins: {TN: TN}
+- ref: J17
+  value: AudioJack2_SwitchT
+  footprint: Thonkiconn
+  pin_count: 3
+  nc_pins: {TN: TN}
+- ref: J18
+  value: AudioJack2_SwitchT
+  footprint: Thonkiconn
+  pin_count: 3
+  nc_pins: {TN: TN}
+- ref: J19
+  value: AudioJack2_SwitchT
+  footprint: Thonkiconn
+  pin_count: 3
+  nc_pins: {TN: TN}
+- ref: J2
+  value: AudioJack3_SwitchT
+  footprint: Schurter 4832.2330
+  pin_count: 4
+  nc_pins: {TN: TN}
+- ref: J20
+  value: AudioJack2_SwitchT
+  footprint: Thonkiconn
+  pin_count: 3
+  nc_pins: {TN: TN}
+- ref: J3
+  value: USB-C
+  footprint: USB-C
+  pin_count: 17
+  nc_pins: {SBU1: A8, SBU2: B8, SHIELD@S1: S1}
+- ref: J4
+  value: 1x3 header
+  footprint: JST_SM03B-SRSS-TB(LF)(SN)
+  pin_count: 3
+- ref: J5
+  value: AudioJack2_SwitchT
+  footprint: Thonkiconn
+  pin_count: 3
+  nc_pins: {TN: TN}
+- ref: J6
+  value: AudioJack2_SwitchT
+  footprint: Thonkiconn
+  pin_count: 3
+  nc_pins: {TN: TN}
+- ref: J7
+  value: AudioJack2_SwitchT
+  footprint: Thonkiconn
+  pin_count: 3
+  nc_pins: {TN: TN}
+- ref: J8
+  value: AudioJack2_SwitchT
+  footprint: Thonkiconn
+  pin_count: 3
+  nc_pins: {TN: TN}
+- ref: J9
+  value: AudioJack2_SwitchT
+  footprint: Thonkiconn
+  pin_count: 3
+  nc_pins: {TN: TN}
+- ref: JP1
+  value: solder jumper (NO)
+  footprint: SJ-2
+  description: Solder Jumper, 2-pole, open
+- ref: JP2
+  value: solder jumper (NO)
+  footprint: SJ-2
+  description: Solder Jumper, 2-pole, open
+- ref: R1
+  value: 1kohm
+  footprint: '0402'
+  pulldown: R2.2
+- ref: R10
+  value: 1kohm
+  footprint: '0402'
+  pulldown: R11.2
+- ref: R11
+  value: 10kohm
+  footprint: '0402'
+- ref: R12
+  value: 5.6kohm
+  footprint: '0402'
+- ref: R13
+  value: 1kohm
+  footprint: '0402'
+  pulldown: R14.2
+- ref: R14
+  value: 10kohm
+  footprint: '0402'
+- ref: R15
+  value: 5.6kohm
+  footprint: '0402'
+- ref: R16
+  value: 1kohm
+  footprint: '0402'
+  pulldown: R17.2
+- ref: R17
+  value: 10kohm
+  footprint: '0402'
+- ref: R18
+  value: 5.6kohm
+  footprint: '0402'
+- ref: R19
+  value: 1kohm
+  footprint: '0402'
+  pulldown: R20.2
+- ref: R2
+  value: 10kohm
+  footprint: '0402'
+- ref: R20
+  value: 10kohm
+  footprint: '0402'
+- ref: R21
+  value: 5.6kohm
+  footprint: '0402'
+- ref: R22
+  value: 1kohm
+  footprint: '0402'
+  pulldown: R23.2
+- ref: R23
+  value: 10kohm
+  footprint: '0402'
+- ref: R24
+  value: 5.6kohm
+  footprint: '0402'
+- ref: R25
+  value: 1kohm
+  footprint: '0402'
+  pulldown: R26.2
+- ref: R26
+  value: 10kohm
+  footprint: '0402'
+- ref: R27
+  value: 5.6kohm
+  footprint: '0402'
+- ref: R28
+  value: 1kohm
+  footprint: '0402'
+  pulldown: R29.2
+- ref: R29
+  value: 10kohm
+  footprint: '0402'
+- ref: R3
+  value: 5.6kohm
+  footprint: '0402'
+- ref: R30
+  value: 5.6kohm
+  footprint: '0402'
+- ref: R31
+  value: 1kohm
+  footprint: '0402'
+  pulldown: R32.2
+- ref: R32
+  value: 10kohm
+  footprint: '0402'
+- ref: R33
+  value: 5.6kohm
+  footprint: '0402'
+- ref: R34
+  value: 1kohm
+  footprint: '0402'
+  pulldown: R35.2
+- ref: R35
+  value: 10kohm
+  footprint: '0402'
+- ref: R36
+  value: 5.6kohm
+  footprint: '0402'
+- ref: R37
+  value: 1kohm
+  footprint: '0402'
+  pulldown: R38.2
+- ref: R38
+  value: 10kohm
+  footprint: '0402'
+- ref: R39
+  value: 5.6kohm
+  footprint: '0402'
+- ref: R4
+  value: 1kohm
+  footprint: '0402'
+  pulldown: R5.2
+- ref: R40
+  value: 1kohm
+  footprint: '0402'
+  pulldown: R41.2
+- ref: R41
+  value: 10kohm
+  footprint: '0402'
+- ref: R42
+  value: 5.6kohm
+  footprint: '0402'
+- ref: R43
+  value: 1kohm
+  footprint: '0402'
+  pulldown: R44.2
+- ref: R44
+  value: 10kohm
+  footprint: '0402'
+- ref: R45
+  value: 5.6kohm
+  footprint: '0402'
+- ref: R46
+  value: 1kohm
+  footprint: '0402'
+  pulldown: R47.2
+- ref: R47
+  value: 10kohm
+  footprint: '0402'
+- ref: R48
+  value: 5.6kohm
+  footprint: '0402'
+- ref: R49
+  value: 27.4ohm
+  footprint: '0402'
+- ref: R5
+  value: 10kohm
+  footprint: '0402'
+- ref: R50
+  value: 27.4ohm
+  footprint: '0402'
+- ref: R51
+  value: 1kohm
+  footprint: '0402'
+- ref: R53
+  value: 1kohm
+  footprint: '0402'
+- ref: R54
+  value: 47ohm
+  footprint: '0402'
+- ref: R55
+  value: 47ohm
+  footprint: '0402'
+- ref: R56
+  value: 4.7kohm
+  footprint: '0402'
+- ref: R57
+  value: 4.7kohm
+  footprint: '0402'
+- ref: R58
+  value: 5.1kohm
+  footprint: '0402'
+  pulldown: J3.CC1
+- ref: R59
+  value: 5.1kohm
+  footprint: '0402'
+  pulldown: J3.CC2
+- ref: R6
+  value: 5.6kohm
+  footprint: '0402'
+- ref: R61
+  value: 1kohm
+  footprint: '0402'
+- ref: R62
+  value: 100ohm
+  footprint: '0402'
+- ref: R63
+  value: 100ohm
+  footprint: '0402'
+- ref: R64
+  value: 1kohm
+  footprint: '0402'
+- ref: R65
+  value: 1kohm
+  footprint: '0402'
+- ref: R66
+  value: 1kohm
+  footprint: '0402'
+- ref: R67
+  value: 1kohm
+  footprint: '0402'
+- ref: R68
+  value: 1kohm
+  footprint: '0402'
+- ref: R69
+  value: 1kohm
+  footprint: '0402'
+- ref: R7
+  value: 1kohm
+  footprint: '0402'
+  pulldown: R8.2
+- ref: R70
+  value: 1kohm
+  footprint: '0402'
+- ref: R71
+  value: 1kohm
+  footprint: '0402'
+- ref: R72
+  value: 1kohm
+  footprint: '0402'
+- ref: R73
+  value: 1kohm
+  footprint: '0402'
+- ref: R74
+  value: 1kohm
+  footprint: '0402'
+- ref: R75
+  value: 1kohm
+  footprint: '0402'
+- ref: R76
+  value: 1kohm
+  footprint: '0402'
+- ref: R77
+  value: 1kohm
+  footprint: '0402'
+- ref: R78
+  value: 1kohm
+  footprint: '0402'
+- ref: R79
+  value: 1kohm
+  footprint: '0402'
+- ref: R8
+  value: 10kohm
+  footprint: '0402'
+- ref: R9
+  value: 5.6kohm
+  footprint: '0402'
+- ref: RV1
+  value: potentiometer
+  footprint: Alps_60mm_Fader
+  mpn: RS6011SP6003
+  manufacturer: Alps
+  pin_count: 3
+- ref: RV10
+  value: potentiometer
+  footprint: Alps_60mm_Fader
+  mpn: RS6011SP6003
+  manufacturer: Alps
+  pin_count: 3
+- ref: RV11
+  value: potentiometer
+  footprint: Alps_60mm_Fader
+  mpn: RS6011SP6003
+  manufacturer: Alps
+  pin_count: 3
+- ref: RV12
+  value: potentiometer
+  footprint: Alps_60mm_Fader
+  mpn: RS6011SP6003
+  manufacturer: Alps
+  pin_count: 3
+- ref: RV13
+  value: potentiometer
+  footprint: Alps_60mm_Fader
+  mpn: RS6011SP6003
+  manufacturer: Alps
+  pin_count: 3
+- ref: RV14
+  value: potentiometer
+  footprint: Alps_60mm_Fader
+  mpn: RS6011SP6003
+  manufacturer: Alps
+  pin_count: 3
+- ref: RV15
+  value: potentiometer
+  footprint: Alps_60mm_Fader
+  mpn: RS6011SP6003
+  manufacturer: Alps
+  pin_count: 3
+- ref: RV16
+  value: potentiometer
+  footprint: Alps_60mm_Fader
+  mpn: RS6011SP6003
+  manufacturer: Alps
+  pin_count: 3
+- ref: RV2
+  value: potentiometer
+  footprint: Alps_60mm_Fader
+  mpn: RS6011SP6003
+  manufacturer: Alps
+  pin_count: 3
+- ref: RV3
+  value: potentiometer
+  footprint: Alps_60mm_Fader
+  mpn: RS6011SP6003
+  manufacturer: Alps
+  pin_count: 3
+- ref: RV4
+  value: potentiometer
+  footprint: Alps_60mm_Fader
+  mpn: RS6011SP6003
+  manufacturer: Alps
+  pin_count: 3
+- ref: RV5
+  value: potentiometer
+  footprint: Alps_60mm_Fader
+  mpn: RS6011SP6003
+  manufacturer: Alps
+  pin_count: 3
+- ref: RV6
+  value: potentiometer
+  footprint: Alps_60mm_Fader
+  mpn: RS6011SP6003
+  manufacturer: Alps
+  pin_count: 3
+- ref: RV7
+  value: potentiometer
+  footprint: Alps_60mm_Fader
+  mpn: RS6011SP6003
+  manufacturer: Alps
+  pin_count: 3
+- ref: RV8
+  value: potentiometer
+  footprint: Alps_60mm_Fader
+  mpn: RS6011SP6003
+  manufacturer: Alps
+  pin_count: 3
+- ref: RV9
+  value: potentiometer
+  footprint: Alps_60mm_Fader
+  mpn: RS6011SP6003
+  manufacturer: Alps
+  pin_count: 3
+- ref: SW1
+  value: switch
+  footprint: SW_E-Switch_EG2211_DPDT
+  pin_count: 6
+- ref: SW3
+  value: tactile switch
+  footprint: SW_SPST_EVQP2
+- ref: U1
+  value: MCP6004
+  footprint: SOIC-14
+  pin_count: 14
+- ref: U2
+  value: MCP6004
+  footprint: SOIC-14
+  pin_count: 14
+- ref: U3
+  value: MCP6004
+  footprint: SOIC-14
+  pin_count: 14
+- ref: U4
+  value: MCP6004
+  footprint: SOIC-14
+  pin_count: 14
+- ref: U5
+  value: RP2040
+  footprint: RP2040-QFN-56
+  pin_count: 57
+  nc_pins: {GPIO0: '2', GPIO1: '3', GPIO3: '5', GPIO5: '7', GPIO6: '8', GPIO7: '9', GPIO8: '11', GPIO9: '12', GPIO12: '15',
+    GPIO13: '16', GPIO14: '17', GPIO15: '18', RUN: '26', GPIO16: '27', GPIO17: '28', GPIO22: '34', GPIO23: '35', GPIO24: '36',
+    GPIO25: '37', GPIO27_ADC1: '39', GPIO28_ADC2: '40', GPIO29_ADC3: '41'}
+- ref: U6
+  value: W25Q16JVUXIQ
+  footprint: USON-8_L3.0-W2.0-P0.50-BL
+  pin_count: 8
+- ref: U7
+  value: CD74HC4067M
+  footprint: SSOP-24
+  pin_count: 24
+- ref: U8
+  value: AP2112K-3.3
+  footprint: SOT-23-5
+  pin_count: 5
+  nc_pins: {NC: '4'}
+- ref: Y1
+  value: X322512MSB4SI
+  footprint: SMD3225
+  pin_count: 4
+nets:
+- name: +1V1
+  pins: [C18.1, C8.1, C9.1, U5.DVDD@23, U5.DVDD@50, U5.VREG_VOUT]
+- name: +3V3
+  pins:
+  - C10.1
+  - C11.1
+  - C12.1
+  - C13.1
+  - C14.1
+  - C15.1
+  - C16.1
+  - C17.1
+  - C19.1
+  - C23.1
+  - C7.1
+  - D1.2
+  - D2.2
+  - JP1.B
+  - JP2.B
+  - R54.2
+  - RV1.1
+  - RV10.1
+  - RV11.1
+  - RV12.1
+  - RV13.1
+  - RV14.1
+  - RV15.1
+  - RV16.1
+  - RV2.1
+  - RV3.1
+  - RV4.1
+  - RV5.1
+  - RV6.1
+  - RV7.1
+  - RV8.1
+  - RV9.1
+  - U5.ADC_AVDD
+  - U5.IOVDD@1
+  - U5.IOVDD@10
+  - U5.IOVDD@22
+  - U5.IOVDD@33
+  - U5.IOVDD@42
+  - U5.IOVDD@49
+  - U5.USB_VDD
+  - U5.VREG_IN
+  - U6.VCC
+  - U7.VCC
+  - U8.VOUT
+- name: +5V
+  pins:
+  - C1.1
+  - C2.1
+  - C20.1
+  - C21.1
+  - C22.1
+  - C3.1
+  - C4.1
+  - J3.VBUS@A4
+  - J3.VBUS@A9
+  - J3.VBUS@B4
+  - J3.VBUS@B9
+  - U1.V+
+  - U2.V+
+  - U3.V+
+  - U4.V+
+  - U8.EN
+  - U8.VIN
+- name: /A_IN
+  pins: [U5.GPIO26_ADC0, U7.COM]
+- name: /Faders & Analog Outs/CV0
+  pins: [R3.1, R64.1, U1.7]
+- name: /Faders & Analog Outs/CV1
+  pins: [R6.1, R66.1, U1.1]
+- name: /Faders & Analog Outs/CV10
+  pins: [R33.1, R69.1, U3.14]
+- name: /Faders & Analog Outs/CV11
+  pins: [R36.1, R71.1, U3.8]
+- name: /Faders & Analog Outs/CV12
+  pins: [R39.1, R73.1, U4.7]
+- name: /Faders & Analog Outs/CV13
+  pins: [R42.1, R75.1, U4.1]
+- name: /Faders & Analog Outs/CV14
+  pins: [R45.1, R77.1, U4.14]
+- name: /Faders & Analog Outs/CV15
+  pins: [R48.1, R79.1, U4.8]
+- name: /Faders & Analog Outs/CV2
+  pins: [R68.1, R9.1, U1.14]
+- name: /Faders & Analog Outs/CV3
+  pins: [R12.1, R70.1, U1.8]
+- name: /Faders & Analog Outs/CV4
+  pins: [R15.1, R72.1, U2.7]
+- name: /Faders & Analog Outs/CV5
+  pins: [R18.1, R74.1, U2.1]
+- name: /Faders & Analog Outs/CV6
+  pins: [R21.1, R76.1, U2.14]
+- name: /Faders & Analog Outs/CV7
+  pins: [R24.1, R78.1, U2.8]
+- name: /Faders & Analog Outs/CV8
+  pins: [R27.1, R65.1, U3.7]
+- name: /Faders & Analog Outs/CV9
+  pins: [R30.1, R67.1, U3.1]
+- name: /Faders & Analog Outs/W10
+  pins: [RV11.2, U3.+@12, U7.I10]
+- name: /Faders & Analog Outs/W11
+  pins: [RV12.2, U3.+@10, U7.I11]
+- name: /Faders & Analog Outs/W12
+  pins: [RV13.2, U4.+@5, U7.I12]
+- name: /Faders & Analog Outs/W13
+  pins: [RV14.2, U4.+@3, U7.I13]
+- name: /Faders & Analog Outs/W14
+  pins: [RV15.2, U4.+@12, U7.I14]
+- name: /Faders & Analog Outs/W15
+  pins: [RV16.2, U4.+@10, U7.I15]
+- name: /Faders & Analog Outs/W8
+  pins: [RV9.2, U3.+@5, U7.I8]
+- name: /Faders & Analog Outs/W9
+  pins: [RV10.2, U3.+@3, U7.I9]
+- name: /MIDI_OUT
+  pins: [R55.2, U5.GPIO4]
+- name: /M_3V3
+  pins: [R54.1, SW1.A@4, SW1.C@3]
+- name: /M_OUT
+  pins: [R55.1, SW1.A@1, SW1.C@6]
+- name: /RP2040 + key components/LED
+  pins: [R61.1, U5.GPIO2]
+- name: /RP2040 + key components/QSPI_SCLK
+  pins: [U5.QSPI_SCLK, U6.CLK]
+- name: /RP2040 + key components/QSPI_SD0
+  pins: [U5.QSPI_SD0, U6.DI(IO0)]
+- name: /RP2040 + key components/QSPI_SD1
+  pins: [U5.QSPI_SD1, U6.DO(IO1)]
+- name: /RP2040 + key components/QSPI_SD2
+  pins: [U5.QSPI_SD2, U6.IO2]
+- name: /RP2040 + key components/QSPI_SD3
+  pins: [U5.QSPI_SD3, U6.IO3]
+- name: /RP2040 + key components/QSPI_SS
+  pins: [R53.2, U5.QSPI_SS, U6.nCS]
+- name: /RP2040 + key components/nUSB_BOOT
+  pins: [R53.1, SW3.2@2]
+- name: /S0
+  pins: [U5.GPIO18, U7.S0]
+- name: /S1
+  pins: [U5.GPIO19, U7.S1]
+- name: /S2
+  pins: [U5.GPIO20, U7.S2]
+- name: /S3
+  pins: [U5.GPIO21, U7.S3]
+- name: /SCL2
+  pins: [D2.3, J2.R, R57.1, U5.GPIO11]
+- name: /SDA2
+  pins: [D1.3, J2.T, R56.1, U5.GPIO10]
+- name: /SWCLK
+  pins: [R62.1, U5.SWCLK]
+- name: /SWD
+  pins: [R63.1, U5.SWD]
+- name: /USB_D+
+  pins: [J3.D+@A6, J3.D+@B6, R49.1]
+- name: /USB_D-
+  pins: [J3.D-@A7, J3.D-@B7, R50.1]
+- name: /W0
+  pins: [RV1.2, U1.+@5, U7.I7]
+- name: /W1
+  pins: [RV2.2, U1.+@3, U7.I6]
+- name: /W2
+  pins: [RV3.2, U1.+@12, U7.I5]
+- name: /W3
+  pins: [RV4.2, U1.+@10, U7.I4]
+- name: /W4
+  pins: [RV5.2, U2.+@5, U7.I3]
+- name: /W5
+  pins: [RV6.2, U2.+@3, U7.I2]
+- name: /W6
+  pins: [RV7.2, U2.+@12, U7.I1]
+- name: /W7
+  pins: [RV8.2, U2.+@10, U7.I0]
+- name: GND
+  pins:
+  - C1.2
+  - C10.2
+  - C11.2
+  - C12.2
+  - C13.2
+  - C14.2
+  - C15.2
+  - C16.2
+  - C17.2
+  - C18.2
+  - C19.2
+  - C2.2
+  - C20.2
+  - C21.2
+  - C22.2
+  - C23.2
+  - C3.2
+  - C4.2
+  - C5.1
+  - C6.1
+  - C7.2
+  - C8.2
+  - C9.2
+  - D1.1
+  - D2.1
+  - D3.K
+  - J1.S
+  - J10.S
+  - J11.S
+  - J12.S
+  - J13.S
+  - J14.S
+  - J15.S
+  - J16.S
+  - J17.S
+  - J18.S
+  - J19.S
+  - J2.S
+  - J20.S
+  - J3.GND@A1
+  - J3.GND@A12
+  - J3.GND@B1
+  - J3.GND@B12
+  - J4.Pin_2
+  - J5.S
+  - J6.S
+  - J7.S
+  - J8.S
+  - J9.S
+  - R1.2
+  - R10.2
+  - R13.2
+  - R16.2
+  - R19.2
+  - R22.2
+  - R25.2
+  - R28.2
+  - R31.2
+  - R34.2
+  - R37.2
+  - R4.2
+  - R40.2
+  - R43.2
+  - R46.2
+  - R58.2
+  - R59.2
+  - R7.2
+  - RV1.3
+  - RV10.3
+  - RV11.3
+  - RV12.3
+  - RV13.3
+  - RV14.3
+  - RV15.3
+  - RV16.3
+  - RV2.3
+  - RV3.3
+  - RV4.3
+  - RV5.3
+  - RV6.3
+  - RV7.3
+  - RV8.3
+  - RV9.3
+  - SW3.1@1
+  - U1.V-
+  - U2.V-
+  - U3.V-
+  - U4.V-
+  - U5.GND@57
+  - U5.TESTEN
+  - U6.GND
+  - U7.GND
+  - U7.nE
+  - U8.GND
+  - Y1.2
+  - Y1.4
+- name: Net-(C6-Pad2)
+  pins: [C6.2, R51.2, Y1.1]
+- name: Net-(D3-A)
+  pins: [D3.A, R61.2]
+- name: Net-(J10-PadT)
+  pins: [J10.T, R69.2]
+- name: Net-(J11-PadT)
+  pins: [J11.T, R70.2]
+- name: Net-(J12-PadT)
+  pins: [J12.T, R71.2]
+- name: Net-(J13-PadT)
+  pins: [J13.T, R72.2]
+- name: Net-(J14-PadT)
+  pins: [J14.T, R73.2]
+- name: Net-(J15-PadT)
+  pins: [J15.T, R74.2]
+- name: Net-(J16-PadT)
+  pins: [J16.T, R75.2]
+- name: Net-(J17-PadT)
+  pins: [J17.T, R76.2]
+- name: Net-(J18-PadT)
+  pins: [J18.T, R77.2]
+- name: Net-(J19-PadT)
+  pins: [J19.T, R78.2]
+- name: Net-(J20-PadT)
+  pins: [J20.T, R79.2]
+- name: Net-(J3-CC1)
+  pins: [J3.CC1, R58.1]
+- name: Net-(J3-CC2)
+  pins: [J3.CC2, R59.1]
+- name: Net-(J4-Pin_1)
+  pins: [J4.Pin_1, R62.2]
+- name: Net-(J4-Pin_3)
+  pins: [J4.Pin_3, R63.2]
+- name: Net-(J5-PadT)
+  pins: [J5.T, R64.2]
+- name: Net-(J6-PadT)
+  pins: [J6.T, R65.2]
+- name: Net-(J7-PadT)
+  pins: [J7.T, R66.2]
+- name: Net-(J8-PadT)
+  pins: [J8.T, R67.2]
+- name: Net-(J9-PadT)
+  pins: [J9.T, R68.2]
+- name: Net-(JP1-A)
+  pins: [JP1.A, R56.2]
+- name: Net-(JP2-A)
+  pins: [JP2.A, R57.2]
+- name: Net-(R1-Pad1)
+  pins: [R1.1, R2.2]
+- name: Net-(R10-Pad1)
+  pins: [R10.1, R11.2]
+- name: Net-(R13-Pad1)
+  pins: [R13.1, R14.2]
+- name: Net-(R16-Pad1)
+  pins: [R16.1, R17.2]
+- name: Net-(R19-Pad1)
+  pins: [R19.1, R20.2]
+- name: Net-(R22-Pad1)
+  pins: [R22.1, R23.2]
+- name: Net-(R25-Pad1)
+  pins: [R25.1, R26.2]
+- name: Net-(R28-Pad1)
+  pins: [R28.1, R29.2]
+- name: Net-(R31-Pad1)
+  pins: [R31.1, R32.2]
+- name: Net-(R34-Pad1)
+  pins: [R34.1, R35.2]
+- name: Net-(R37-Pad1)
+  pins: [R37.1, R38.2]
+- name: Net-(R4-Pad1)
+  pins: [R4.1, R5.2]
+- name: Net-(R40-Pad1)
+  pins: [R40.1, R41.2]
+- name: Net-(R43-Pad1)
+  pins: [R43.1, R44.2]
+- name: Net-(R46-Pad1)
+  pins: [R46.1, R47.2]
+- name: Net-(R7-Pad1)
+  pins: [R7.1, R8.2]
+- name: Net-(SW1A-B)
+  pins: [J1.T, SW1.B@2]
+- name: Net-(SW1B-B)
+  pins: [J1.R, SW1.B@5]
+- name: Net-(U1A--)
+  pins: [R5.1, R6.2, U1.-@2]
+- name: Net-(U1B--)
+  pins: [R2.1, R3.2, U1.-@6]
+- name: Net-(U1C--)
+  pins: [R11.1, R12.2, U1.-@9]
+- name: Net-(U1D--)
+  pins: [R8.1, R9.2, U1.-@13]
+- name: Net-(U2A--)
+  pins: [R17.1, R18.2, U2.-@2]
+- name: Net-(U2B--)
+  pins: [R14.1, R15.2, U2.-@6]
+- name: Net-(U2C--)
+  pins: [R23.1, R24.2, U2.-@9]
+- name: Net-(U2D--)
+  pins: [R20.1, R21.2, U2.-@13]
+- name: Net-(U3A--)
+  pins: [R29.1, R30.2, U3.-@2]
+- name: Net-(U3B--)
+  pins: [R26.1, R27.2, U3.-@6]
+- name: Net-(U3C--)
+  pins: [R35.1, R36.2, U3.-@9]
+- name: Net-(U3D--)
+  pins: [R32.1, R33.2, U3.-@13]
+- name: Net-(U4A--)
+  pins: [R41.1, R42.2, U4.-@2]
+- name: Net-(U4B--)
+  pins: [R38.1, R39.2, U4.-@6]
+- name: Net-(U4C--)
+  pins: [R47.1, R48.2, U4.-@9]
+- name: Net-(U4D--)
+  pins: [R44.1, R45.2, U4.-@13]
+- name: Net-(U5-USB_DM)
+  pins: [R50.2, U5.USB_DM]
+- name: Net-(U5-USB_DP)
+  pins: [R49.2, U5.USB_DP]
+- name: Net-(U5-XIN)
+  pins: [C5.2, U5.XIN, Y1.3]
+- name: Net-(U5-XOUT)
+  pins: [R51.1, U5.XOUT]
+positions:
+- ref: C1
+  x: 102.06
+  y: 168.96
+- ref: C10
+  x: 56.3
+  y: 170.71
+  rot: 90.0
+- ref: C11
+  x: 59.6
+  y: 170.71
+  rot: 90.0
+- ref: C12
+  x: 65.31
+  y: 176.81
+- ref: C13
+  x: 59.85
+  y: 182.14
+  rot: -90.0
+- ref: C14
+  x: 56.3
+  y: 182.14
+  rot: -90.0
+- ref: C15
+  x: 50.94
+  y: 177.21
+  rot: 180.0
+- ref: C16
+  x: 50.94
+  y: 176.2
+  rot: 180.0
+- ref: C17
+  x: 52.59
+  y: 172.39
+  rot: 180.0
+- ref: C18
+  x: 52.59
+  y: 174.01
+  rot: 180.0
+- ref: C19
+  x: 84.63
+  y: 172.24
+  rot: 180.0
+- ref: C2
+  x: 142.85
+  y: 168.96
+- ref: C20
+  x: 40.11
+  y: 166.65
+  rot: -90.0
+- ref: C21
+  x: 42.69
+  y: 172.26
+- ref: C22
+  x: 42.87
+  y: 175.82
+- ref: C23
+  x: 45.69
+  y: 166.65
+  rot: -90.0
+- ref: C3
+  x: 181.66
+  y: 168.86
+- ref: C4
+  x: 238.15
+  y: 168.71
+- ref: C5
+  x: 64.68
+  y: 178.71
+  rot: -90.0
+- ref: C6
+  x: 70.69
+  y: 179.22
+  rot: 90.0
+- ref: C7
+  x: 44.04
+  y: 179.78
+  rot: 180.0
+- ref: C8
+  x: 65.31
+  y: 175.79
+- ref: C9
+  x: 50.94
+  y: 178.71
+  rot: 180.0
+- ref: D1
+  x: 44.45
+  y: 107.36
+  rot: 90.0
+- ref: D2
+  x: 29.46
+  y: 106.68
+  rot: 90.0
+- ref: D3
+  x: 28.77
+  y: 179.4
+- ref: J1
+  x: 270.76
+  y: 84.45
+  rot: 90.0
+- ref: J10
+  x: 189.23
+  y: 73.41
+- ref: J11
+  x: 82.55
+  y: 73.41
+- ref: J12
+  x: 204.47
+  y: 73.41
+- ref: J13
+  x: 97.79
+  y: 73.41
+- ref: J14
+  x: 219.71
+  y: 73.41
+- ref: J15
+  x: 113.03
+  y: 73.41
+- ref: J16
+  x: 234.95
+  y: 73.41
+- ref: J17
+  x: 128.27
+  y: 73.41
+- ref: J18
+  x: 250.19
+  y: 73.41
+- ref: J19
+  x: 143.51
+  y: 73.41
+- ref: J2
+  x: 31.5
+  y: 84.45
+  rot: -90.0
+- ref: J20
+  x: 265.43
+  y: 73.41
+- ref: J3
+  x: 29.24
+  y: 172.72
+  rot: -90.0
+- ref: J4
+  x: 66.69
+  y: 182.94
+- ref: J5
+  x: 36.83
+  y: 73.41
+- ref: J6
+  x: 158.75
+  y: 73.41
+- ref: J7
+  x: 52.07
+  y: 73.41
+- ref: J8
+  x: 173.99
+  y: 73.41
+- ref: J9
+  x: 67.31
+  y: 73.41
+- ref: JP1
+  x: 44.45
+  y: 103.27
+  rot: -90.0
+- ref: JP2
+  x: 29.46
+  y: 102.73
+  rot: -90.0
+- ref: R1
+  x: 95.39
+  y: 174.73
+  rot: 180.0
+- ref: R10
+  x: 109.23
+  y: 174.73
+- ref: R11
+  x: 109.23
+  y: 175.75
+- ref: R12
+  x: 109.23
+  y: 176.76
+  rot: 180.0
+- ref: R13
+  x: 136.22
+  y: 174.75
+  rot: 180.0
+- ref: R14
+  x: 136.22
+  y: 175.77
+  rot: 180.0
+- ref: R15
+  x: 136.22
+  y: 176.78
+- ref: R16
+  x: 136.22
+  y: 173.74
+  rot: 180.0
+- ref: R17
+  x: 136.22
+  y: 172.72
+  rot: 180.0
+- ref: R18
+  x: 136.22
+  y: 171.7
+- ref: R19
+  x: 149.3
+  y: 173.86
+- ref: R2
+  x: 95.39
+  y: 175.75
+  rot: 180.0
+- ref: R20
+  x: 149.3
+  y: 172.85
+- ref: R21
+  x: 149.3
+  y: 171.7
+  rot: 180.0
+- ref: R22
+  x: 149.3
+  y: 174.88
+- ref: R23
+  x: 149.3
+  y: 175.9
+- ref: R24
+  x: 149.3
+  y: 176.91
+  rot: 180.0
+- ref: R25
+  x: 175.59
+  y: 174.75
+  rot: 180.0
+- ref: R26
+  x: 175.59
+  y: 175.79
+  rot: 180.0
+- ref: R27
+  x: 175.59
+  y: 176.81
+- ref: R28
+  x: 175.59
+  y: 173.64
+  rot: 180.0
+- ref: R29
+  x: 175.59
+  y: 172.62
+  rot: 180.0
+- ref: R3
+  x: 95.4
+  y: 176.76
+- ref: R30
+  x: 175.59
+  y: 171.6
+- ref: R31
+  x: 188.54
+  y: 173.74
+- ref: R32
+  x: 188.54
+  y: 172.72
+- ref: R33
+  x: 188.55
+  y: 171.7
+  rot: 180.0
+- ref: R34
+  x: 188.54
+  y: 174.75
+- ref: R35
+  x: 188.54
+  y: 175.77
+- ref: R36
+  x: 188.54
+  y: 176.78
+  rot: 180.0
+- ref: R37
+  x: 230.96
+  y: 174.5
+  rot: 180.0
+- ref: R38
+  x: 230.96
+  y: 175.51
+  rot: 180.0
+- ref: R39
+  x: 230.96
+  y: 176.53
+- ref: R4
+  x: 95.39
+  y: 173.72
+  rot: 180.0
+- ref: R40
+  x: 230.96
+  y: 173.48
+  rot: 180.0
+- ref: R41
+  x: 230.96
+  y: 172.47
+  rot: 180.0
+- ref: R42
+  x: 230.96
+  y: 171.45
+- ref: R43
+  x: 245.44
+  y: 173.48
+- ref: R44
+  x: 245.44
+  y: 172.47
+- ref: R45
+  x: 245.44
+  y: 171.45
+  rot: 180.0
+- ref: R46
+  x: 245.44
+  y: 174.5
+- ref: R47
+  x: 245.44
+  y: 175.51
+- ref: R48
+  x: 245.44
+  y: 176.53
+  rot: 180.0
+- ref: R49
+  x: 48.72
+  y: 175.54
+- ref: R5
+  x: 95.39
+  y: 172.7
+  rot: 180.0
+- ref: R50
+  x: 48.72
+  y: 174.4
+- ref: R51
+  x: 71.83
+  y: 179.22
+  rot: -90.0
+- ref: R53
+  x: 29.03
+  y: 161.82
+- ref: R54
+  x: 268.61
+  y: 173.86
+  rot: -90.0
+- ref: R55
+  x: 268.61
+  y: 168.4
+  rot: -90.0
+- ref: R56
+  x: 44.52
+  y: 100.19
+- ref: R57
+  x: 29.46
+  y: 100.2
+- ref: R58
+  x: 35.94
+  y: 171.45
+- ref: R59
+  x: 35.81
+  y: 174.12
+- ref: R6
+  x: 95.39
+  y: 171.68
+- ref: R61
+  x: 33.6
+  y: 179.4
+  rot: 180.0
+- ref: R62
+  x: 62.87
+  y: 183.77
+  rot: -90.0
+- ref: R63
+  x: 70.48
+  y: 183.77
+  rot: -90.0
+- ref: R64
+  x: 40.51
+  y: 79.12
+  rot: 180.0
+- ref: R65
+  x: 155.06
+  y: 79.25
+  rot: 180.0
+- ref: R66
+  x: 48.51
+  y: 79.12
+  rot: 180.0
+- ref: R67
+  x: 170.43
+  y: 79.25
+  rot: 180.0
+- ref: R68
+  x: 63.75
+  y: 79.12
+  rot: 180.0
+- ref: R69
+  x: 185.67
+  y: 79.25
+  rot: 180.0
+- ref: R7
+  x: 109.23
+  y: 173.72
+- ref: R70
+  x: 78.99
+  y: 79.12
+  rot: 180.0
+- ref: R71
+  x: 200.91
+  y: 79.25
+  rot: 180.0
+- ref: R72
+  x: 94.23
+  y: 79.12
+  rot: 180.0
+- ref: R73
+  x: 216.16
+  y: 79.25
+  rot: 180.0
+- ref: R74
+  x: 109.47
+  y: 79.25
+  rot: 180.0
+- ref: R75
+  x: 231.39
+  y: 79.25
+  rot: 180.0
+- ref: R76
+  x: 124.71
+  y: 79.25
+  rot: 180.0
+- ref: R77
+  x: 247.4
+  y: 79.25
+  rot: 180.0
+- ref: R78
+  x: 139.95
+  y: 79.25
+  rot: 180.0
+- ref: R79
+  x: 261.87
+  y: 79.25
+  rot: 180.0
+- ref: R8
+  x: 109.23
+  y: 172.7
+- ref: R9
+  x: 109.23
+  y: 171.68
+  rot: 180.0
+- ref: RV1
+  x: 36.83
+  y: 127.64
+  rot: -90.0
+- ref: RV10
+  x: 173.99
+  y: 127.64
+  rot: -90.0
+- ref: RV11
+  x: 189.23
+  y: 127.64
+  rot: -90.0
+- ref: RV12
+  x: 204.47
+  y: 127.64
+  rot: -90.0
+- ref: RV13
+  x: 219.71
+  y: 127.64
+  rot: -90.0
+- ref: RV14
+  x: 234.95
+  y: 127.64
+  rot: -90.0
+- ref: RV15
+  x: 250.19
+  y: 127.64
+  rot: -90.0
+- ref: RV16
+  x: 265.43
+  y: 127.64
+  rot: -90.0
+- ref: RV2
+  x: 52.07
+  y: 127.64
+  rot: -90.0
+- ref: RV3
+  x: 67.31
+  y: 127.64
+  rot: -90.0
+- ref: RV4
+  x: 82.55
+  y: 127.64
+  rot: -90.0
+- ref: RV5
+  x: 97.79
+  y: 127.64
+  rot: -90.0
+- ref: RV6
+  x: 113.03
+  y: 127.64
+  rot: -90.0
+- ref: RV7
+  x: 128.27
+  y: 127.64
+  rot: -90.0
+- ref: RV8
+  x: 143.51
+  y: 127.64
+  rot: -90.0
+- ref: RV9
+  x: 158.75
+  y: 127.64
+  rot: -90.0
+- ref: SW1
+  x: 272.43
+  y: 171.16
+  rot: 90.0
+- ref: SW3
+  x: 29.43
+  y: 157.32
+  rot: -90.0
+- ref: U1
+  x: 102.24
+  y: 174.12
+- ref: U2
+  x: 142.77
+  y: 174.12
+- ref: U3
+  x: 181.86
+  y: 174.12
+- ref: U4
+  x: 238.2
+  y: 174.12
+- ref: U5
+  x: 58.85
+  y: 176.58
+  rot: 90.0
+- ref: U6
+  x: 43.97
+  y: 181.64
+  rot: -90.0
+- ref: U7
+  x: 81.54
+  y: 177.53
+- ref: U8
+  x: 42.77
+  y: 167.12
+- ref: Y1
+  x: 67.85
+  y: 179.47
+  rot: 180.0
+copper_pours:
+- net: +1V1
+  layers: [F.Cu]
+- net: +3V3
+  layers: [F.Cu]
+- net: GND
+  layers: [B.Cu]

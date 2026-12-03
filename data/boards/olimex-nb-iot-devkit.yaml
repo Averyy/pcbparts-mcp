@@ -1,0 +1,1317 @@
+name: Olimex NB-IoT DevKit
+slug: olimex-nb-iot-devkit
+source: OLIMEX/NB-IoT
+format: kicad_legacy
+description: NB-IoT modem module (BC66) devkit with two level shifters (TXB0108), I2C level shifter (PCA9306)
+tags: [battery-charging, cellular, level-shifting, power-supply, usb]
+key_ics: [BC66, TXB0108, PCA9306, CH340T]
+outline:
+  width_mm: 25.4
+  height_mm: 40.64
+design_rules:
+  layers: 4
+  min_trace: 0.127mm
+  min_clearance: 0.127mm
+  min_drill: 0.4mm
+  min_via: 0.6mm
+components:
+- ref: 3.3V/VCCB1
+  value: Soldered/Opened
+  footprint: SJ-2
+  pin_count: 3
+- ref: 3.3V_E1
+  value: Soldered
+  footprint: SJ-1
+- ref: ANT1
+  value: U.FL-R-SMT-1
+  footprint: U.FL-R-SMT-1
+- ref: BAT/EXT1
+  value: BAT:Soldered/EXT:Opened
+  footprint: SJ-2
+  pin_count: 3
+- ref: BAT1
+  value: DW02S
+  footprint: LIPO_BAT_VERTICAL_DW02S
+- ref: C1
+  value: 1nF
+  footprint: '0402'
+  voltage: 50V
+  tolerance: 10%
+  dielectric: X7R
+- ref: C11
+  value: 27pF
+  footprint: '0402'
+  voltage: 50V
+  tolerance: 5%
+  dielectric: C0G
+- ref: C12
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  tolerance: 10%
+  dielectric: X5R
+- ref: C15
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  tolerance: 10%
+  dielectric: X5R
+  decouples: U4
+- ref: C16
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  tolerance: 10%
+  dielectric: X5R
+- ref: C17
+  value: 4.7uF
+  footprint: '0603'
+  voltage: 6.3V
+  tolerance: 20%
+  dielectric: X5R
+  decouples: U6
+- ref: C18
+  value: 47uF
+  footprint: 0805
+  voltage: 6.3V
+  tolerance: 20%
+  dielectric: X5R
+  decouples: U6
+- ref: C19
+  value: 47uF
+  footprint: 0805
+  voltage: 6.3V
+  tolerance: 20%
+  dielectric: X5R
+  decouples: U6
+- ref: C2
+  value: 22uF
+  footprint: '0603'
+  voltage: 6.3V
+  tolerance: 20%
+  dielectric: X5R
+  decouples: U2
+- ref: C20
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  tolerance: 10%
+  dielectric: X5R
+  decouples: U6
+- ref: C21
+  value: 33pF
+  footprint: '0402'
+  voltage: 50V
+  tolerance: 5%
+  decouples: U6
+- ref: C23
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  tolerance: 10%
+  dielectric: X5R
+  decouples: U5
+- ref: C24
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  tolerance: 10%
+  dielectric: X5R
+- ref: C25
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  tolerance: 10%
+  dielectric: X5R
+- ref: C26
+  value: 33pF
+  footprint: '0402'
+  voltage: 50V
+  tolerance: 5%
+- ref: C27
+  value: 22uF
+  footprint: '0603'
+  voltage: 6.3V
+  tolerance: 20%
+  dielectric: X5R
+  decouples: U3
+- ref: C28
+  value: 22uF
+  footprint: '0603'
+  voltage: 6.3V
+  tolerance: 20%
+  dielectric: X5R
+  decouples: U4
+- ref: C29
+  value: 33pF
+  footprint: '0402'
+  voltage: 50V
+  tolerance: 5%
+- ref: C3
+  value: 22uF
+  footprint: '0603'
+  voltage: 6.3V
+  tolerance: 20%
+  dielectric: X5R
+- ref: C30
+  value: 33pF
+  footprint: '0402'
+  voltage: 50V
+  tolerance: 5%
+- ref: C4
+  value: 22uF
+  footprint: '0603'
+  voltage: 6.3V
+  tolerance: 20%
+  dielectric: X5R
+- ref: C5
+  value: 22uF
+  footprint: '0603'
+  voltage: 6.3V
+  tolerance: 20%
+  dielectric: X5R
+  decouples: U3
+- ref: C6
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  tolerance: 10%
+  dielectric: X5R
+  decouples: U3
+- ref: C8
+  value: 27pF
+  footprint: '0402'
+  voltage: 50V
+  tolerance: 5%
+  dielectric: C0G
+- ref: C9
+  value: 22uF
+  footprint: '0603'
+  voltage: 6.3V
+  tolerance: 20%
+  dielectric: X5R
+- ref: CHRG1
+  value: LED/YELLOW/0603
+  footprint: '0603'
+- ref: D1
+  value: 1N5819S4
+  footprint: SOD-123_1C-2A_KA
+- ref: D2
+  value: 1N5819S4
+  footprint: SOD-123_1C-2A_KA
+- ref: D3
+  value: 1N5819S4
+  footprint: SOD-123_1C-2A_KA
+- ref: D4
+  value: BAT54A
+  footprint: SOT-23-3
+  pin_count: 3
+- ref: D5
+  value: 1N5819S4
+  footprint: SOD-123_1C-2A_KA
+- ref: EXT1
+  value: HN1x10
+  footprint: HN1x10
+  pin_count: 10
+- ref: EXT2
+  value: HN1x10
+  footprint: HN1x10
+  pin_count: 10
+- ref: EXT3
+  value: HN1x6
+  footprint: HN1x6
+  pin_count: 6
+- ref: EXT4
+  value: HN1x3
+  footprint: HN1x3
+  pin_count: 3
+- ref: FET1
+  value: WPM2015-3/TR
+  footprint: SOT23
+  pin_count: 3
+- ref: FET2
+  value: WPM2015-3/TR
+  footprint: SOT23
+  pin_count: 3
+- ref: FET3
+  value: WPM2015-3/TR
+  footprint: SOT23
+  pin_count: 3
+- ref: FET4
+  value: BSS138
+  footprint: SOT23
+  pin_count: 3
+- ref: FET5
+  value: BSS138
+  footprint: SOT23
+  pin_count: 3
+- ref: L1
+  value: 2.2uH
+  footprint: CD32
+  current: 1.5A
+  tolerance: 20%
+  mpn: NR3015T2R2M
+- ref: L2
+  value: FB0603 600R 200mA(160808-601)
+  footprint: '0603'
+- ref: L3
+  value: 0ohm
+  footprint: '0402'
+- ref: LED_Netlight1
+  value: LED/Green/0603
+  footprint: '0603'
+- ref: PWR_KEY1
+  value: IT1185AU2
+  footprint: IT1185AU2_V2
+- ref: Q1
+  value: 12MHz 20pF
+  footprint: TSX-3.2x2.5mm_GND(3)
+  tolerance: 10ppm
+  pin_count: 3
+- ref: R1
+  value: 100kohm
+  footprint: '0402'
+- ref: R10
+  value: 2.2kohm
+  footprint: '0402'
+  pulldown: U2.5
+- ref: R11
+  value: 100ohm
+  footprint: '0402'
+- ref: R12
+  value: 100ohm
+  footprint: '0402'
+- ref: R13
+  value: 1Mohm
+  footprint: '0402'
+- ref: R14
+  value: 1.5kohm
+  footprint: '0402'
+- ref: R15
+  value: 4.7kohm
+  footprint: '0402'
+- ref: R16
+  value: 10kohm
+  footprint: '0402'
+- ref: R17
+  value: 1.5kohm
+  footprint: '0402'
+  pullup: /RxD_MAIN
+- ref: R18
+  value: 4.7kohm
+  footprint: '0402'
+  pullup: U3.4
+- ref: R19
+  value: 1.5kohm
+  footprint: '0402'
+  pullup: /I2C0_SCL(EINT)
+- ref: R2
+  value: 1Mohm
+  footprint: '0402'
+- ref: R20
+  value: 1.5kohm
+  footprint: '0402'
+  pullup: /I2C0_SDA(EINT)
+- ref: R21
+  value: 4.7kohm
+  footprint: '0402'
+- ref: R22
+  value: 4.7kohm
+  footprint: '0402'
+- ref: R23
+  value: 220kohm
+  footprint: '0402'
+- ref: R25
+  value: 1Mohm
+  footprint: '0402'
+- ref: R26
+  value: 10kohm
+  footprint: '0402'
+- ref: R27
+  value: 22ohm
+  footprint: '0402'
+- ref: R28
+  value: 22ohm
+  footprint: '0402'
+- ref: R29
+  value: 22ohm
+  footprint: '0402'
+- ref: R3
+  value: 1Mohm
+  footprint: '0402'
+- ref: R30
+  value: 1.5kohm
+  footprint: '0402'
+- ref: R31
+  value: 100kohm
+  footprint: '0402'
+  pulldown: D5.1
+- ref: R32
+  value: 1Mohm
+  footprint: '0402'
+- ref: R33
+  value: 1Mohm
+  footprint: '0402'
+- ref: R4
+  value: 470kohm
+  footprint: '0402'
+  pulldown: /ADC0
+- ref: R5
+  value: 470kohm
+  footprint: '0402'
+  pulldown: /CTS_AUX\PWR-SENS
+- ref: R6
+  value: 10kohm
+  footprint: '0402'
+  pulldown: +5V_EXT
+- ref: R7
+  value: 2.2kohm
+  footprint: '0402'
+- ref: R8
+  value: 220kohm
+  footprint: '0402'
+- ref: R9
+  value: 49.9kohm
+  footprint: '0402'
+  tolerance: 1%
+  pulldown: U1.5
+- ref: RST_KEY1
+  value: IT1185AU2
+  footprint: IT1185AU2_V2
+- ref: SIM1
+  value: SIMNANO-6P-1.3H
+  footprint: SIMNANO-6P-1.3H
+  pin_count: 7
+  nc_pins: {'6': '6'}
+- ref: Start_E1
+  value: Soldered
+  footprint: SJ-1
+- ref: T1
+  value: BSS138
+  footprint: SOT23
+  pin_count: 3
+- ref: T2
+  value: BC817
+  footprint: SOT23
+  pin_count: 3
+- ref: T3
+  value: BC817
+  footprint: SOT23
+  pin_count: 3
+- ref: T4
+  value: BSS138
+  footprint: SOT23
+  pin_count: 3
+- ref: T5
+  value: BSS138
+  footprint: SOT23
+  pin_count: 3
+- ref: U1
+  value: SY8089AAAC
+  footprint: SOT-23-5
+  pin_count: 5
+- ref: U2
+  value: BL4054B
+  footprint: SOT-23-5
+  mpn: BL4054B-42TPRN
+  pin_count: 5
+- ref: U3
+  value: CH340T
+  footprint: SSOP-20W
+  pin_count: 20
+  nc_pins: {'1': '1', '2': '2', '11': '11', '12': '12', '13': '13', '14': '14', '17': '17', '18': '18', '20': '20'}
+- ref: U4
+  value: PCA9306
+  footprint: VSSOP-8_Pitch-0.50mm_Pad-0.25mm_Dimensions-2.30x2.00x1.00mm
+  mpn: PCA9306DCUR
+  pin_count: 8
+- ref: U5
+  value: TXB0108PWR
+  footprint: TSSOP20_Pitch-0.65mm_6.6x4.5x1.2
+  pin_count: 20
+- ref: U6
+  value: Quectel_NB-IoT_BC66_Module
+  footprint: Quectel_NB-IoT_BC66_Module-17.7mmx15.8mmx2.0mm
+  pin_count: 59
+  nc_pins: {'2': '2', '8': '8', '25': '25', '44': '44', '45': '45', '46': '46', '47': '47', '48': '48', '49': '49', '50': '50',
+    '51': '51', '52': '52', '53': '53', '54': '54', '55': '55', '56': '56', '57': '57', '58': '58', fid: fid}
+- ref: U7
+  value: TXB0108PWR
+  footprint: TSSOP20_Pitch-0.65mm_6.6x4.5x1.2
+  pin_count: 20
+- ref: USB-UART1
+  value: MISB-SWMM-5B-LF
+  footprint: USB-MICRO_MISB-SWMM-5B_LF
+  pin_count: 6
+  nc_pins: {'4': '4'}
+- ref: VR1
+  value: AP1231-1.8V
+  footprint: SOT-23-5
+  pin_count: 5
+  nc_pins: {'4': '4'}
+- ref: mUEXT1
+  value: HAB-VCR-010-LF
+  footprint: HAB-VCR-010-LF
+  pin_count: 10
+nets:
+- name: +1.8V
+  pins:
+  - C15.2
+  - C23.2
+  - C28.1
+  - FET4.1
+  - R17.2
+  - R19.2
+  - R20.2
+  - R25.2
+  - T1.1
+  - U4.2
+  - U5.10
+  - U5.2
+  - U7.10
+  - U7.2
+  - VR1.5
+- name: +3V3
+  pins:
+  - 3.3V/VCCB1.3
+  - 3.3V_E1.1
+  - C18.1
+  - C19.1
+  - C20.1
+  - C21.1
+  - C27.1
+  - C5.1
+  - C6.1
+  - R13.2
+  - R18.1
+  - Start_E1.2
+  - U3.19
+  - U3.5
+  - U6.42
+  - U6.43
+  - VR1.1
+  - mUEXT1.1
+- name: +5V
+  pins:
+  - C2.1
+  - CHRG1.2
+  - D1.1
+  - D2.2
+  - EXT4.1
+  - FET2.2
+  - FET3.1
+  - LED_Netlight1.2
+  - R2.1
+  - U2.4
+- name: +5V_EXT
+  pins: [D1.2, EXT1.1, FET2.1, R6.2]
+- name: +5V_USB
+  pins: [FET2.3, USB-UART1.1]
+- name: /ADC0
+  pins: [C1.1, R3.2, R4.1, U6.9]
+- name: /ADC0toEXT
+  pins: [BAT/EXT1.3, EXT1.7]
+- name: /CH340(TxD)
+  pins: [D4.1, U3.3]
+- name: /CTS-AUX
+  pins: [EXT2.8, U7.20]
+- name: /CTS_AUX\PWR-SENS
+  pins: [R2.2, R5.1, U6.22, U7.1]
+- name: /DTR
+  pins: [R30.1, T3.2, U3.15]
+- name: /GPIO1
+  pins: [EXT2.1, U7.12]
+- name: /GPIO1(EINT)
+  pins: [U6.26, U7.9]
+- name: /GPIO2
+  pins: [EXT2.2, U7.13]
+- name: /GPIO2(EINT)
+  pins: [U6.30, U7.8]
+- name: /GPIO3
+  pins: [EXT2.3, U7.14]
+- name: /GPIO3(PWM3)
+  pins: [U6.31, U7.7]
+- name: /GPIO4
+  pins: [EXT2.4, U7.15]
+- name: /GPIO4(EINT)
+  pins: [U6.32, U7.6]
+- name: /GPIO5
+  pins: [EXT2.5, U7.16]
+- name: /GPIO5(EINT)
+  pins: [U6.33, U7.5]
+- name: /I2C0-SCL(RI)
+  pins: [EXT3.1, R21.1, U4.6, mUEXT1.5]
+- name: /I2C0-SDA(DCD)
+  pins: [EXT3.2, R22.1, U4.5, mUEXT1.6]
+- name: /I2C0_SCL(EINT)
+  pins: [R19.1, U4.3, U6.20]
+- name: /I2C0_SDA(EINT)
+  pins: [R20.1, U4.4, U6.21]
+- name: /Netlight
+  pins: [EXT2.6, U7.17]
+- name: /Netlight(PWM0)
+  pins: [R33.1, T4.1, U6.16, U7.4]
+- name: /PSM_EINT
+  pins: [T5.3, U6.19]
+- name: /PSM_EINTn
+  pins: [EXT1.10, R32.1, T5.1]
+- name: /PWR_KEY
+  pins: [EXT1.8, R11.1, U6.7]
+- name: /RST_KEY
+  pins: [EXT1.9, R12.1, U6.15]
+- name: /RTS
+  pins: [R14.1, T2.2, U3.16]
+- name: /RTS-AUX
+  pins: [EXT2.7, U7.18]
+- name: /RTS_AUX(PWM2)
+  pins: [U6.23, U7.3]
+- name: /RxD
+  pins: [D3.1, EXT4.2, FET4.3, R15.1]
+- name: /RxD-AUX
+  pins: [EXT2.10, U5.13, mUEXT1.4]
+- name: /RxD-DBG
+  pins: [EXT1.5, U5.18]
+- name: /RxD_AUX(EINT)
+  pins: [U5.8, U6.28]
+- name: /RxD_DBG(EINT)
+  pins: [U5.3, U6.38]
+- name: /RxD_MAIN
+  pins: [D4.3, R17.1, U6.18]
+- name: /SIM_CLK
+  pins: [R28.2, U6.13]
+- name: /SIM_DATA
+  pins: [R26.2, R29.2, U6.11]
+- name: /SIM_RST
+  pins: [R27.2, U6.12]
+- name: /SIM_VDD
+  pins: [C25.1, R26.1, SIM1.1, U6.14]
+- name: /SPI-CS
+  pins: [EXT3.6, R13.1, U5.17, mUEXT1.10]
+- name: /SPI-MISO
+  pins: [EXT3.3, U5.14, mUEXT1.7]
+- name: /SPI-MOSI
+  pins: [EXT3.4, U5.15, mUEXT1.8]
+- name: /SPI-SCLK
+  pins: [EXT3.5, U5.16, mUEXT1.9]
+- name: /SPI_CS(EINT)
+  pins: [U5.4, U6.6]
+- name: /SPI_MISO(EINT)
+  pins: [U5.7, U6.3]
+- name: /SPI_MOSI(EINT)
+  pins: [U5.6, U6.4]
+- name: /SPI_SCLK(EINT)
+  pins: [U5.5, U6.5]
+- name: /TxD
+  pins: [D4.2, EXT4.3]
+- name: /TxD-AUX
+  pins: [EXT2.9, U5.12, mUEXT1.3]
+- name: /TxD-DBG
+  pins: [EXT1.6, U5.20]
+- name: /TxD_AUX(EINT)
+  pins: [U5.9, U6.29]
+- name: /TxD_DBG(EINT)
+  pins: [U5.1, U6.39]
+- name: /TxD_MAIN
+  pins: [FET4.2, U6.17]
+- name: /USB_D+
+  pins: [U3.6, USB-UART1.3]
+- name: /USB_D-
+  pins: [U3.7, USB-UART1.2]
+- name: /VCCB
+  pins:
+  - C16.2
+  - C24.2
+  - FET1.3
+  - R15.2
+  - R21.2
+  - R22.2
+  - R23.2
+  - U5.19
+  - U7.19
+- name: /VCCB(3.3V)
+  pins: [3.3V/VCCB1.1, EXT1.3]
+- name: GND
+  pins:
+  - ANT1.2
+  - BAT1.2
+  - C1.2
+  - C11.2
+  - C12.2
+  - C15.1
+  - C16.1
+  - C17.1
+  - C18.2
+  - C19.2
+  - C2.2
+  - C20.2
+  - C21.2
+  - C23.1
+  - C24.1
+  - C25.2
+  - C26.1
+  - C27.2
+  - C28.2
+  - C29.1
+  - C3.2
+  - C30.1
+  - C4.2
+  - C5.2
+  - C6.2
+  - C8.2
+  - D5.2
+  - EXT1.4
+  - FET5.2
+  - L2.2
+  - PWR_KEY1.2
+  - Q1.3
+  - R10.2
+  - R25.1
+  - R31.1
+  - R32.2
+  - R33.2
+  - R4.2
+  - R5.2
+  - R6.1
+  - R9.2
+  - RST_KEY1.2
+  - SIM1.0
+  - SIM1.5
+  - T1.2
+  - T4.2
+  - T5.2
+  - U1.2
+  - U2.2
+  - U3.8
+  - U4.1
+  - U5.11
+  - U6.1
+  - U6.10
+  - U6.27
+  - U6.34
+  - U6.36
+  - U6.37
+  - U6.40
+  - U6.41
+  - U7.11
+  - USB-UART1.5
+  - VR1.2
+  - mUEXT1.2
+- name: Net-(3.3V/VCCB1-Pad2)
+  pins: [3.3V/VCCB1.2, FET1.2, R1.1]
+- name: Net-(3.3V_E1-Pad2)
+  pins: [3.3V_E1.2, C4.1, L1.2, R8.2]
+- name: Net-(ANT1-Pad1)
+  pins: [ANT1.1, L3.2]
+- name: Net-(BAT/EXT1-Pad2)
+  pins: [BAT/EXT1.2, R3.1]
+- name: Net-(C11-Pad1)
+  pins: [C11.1, Q1.2, U3.10]
+- name: Net-(C12-Pad1)
+  pins: [C12.1, R23.1, U4.7, U4.8]
+- name: Net-(C14-Pad2)
+  pins: [L3.1, U6.35]
+- name: Net-(C26-Pad2)
+  pins: [C26.2, R27.1, SIM1.2]
+- name: Net-(C29-Pad2)
+  pins: [C29.2, R28.1, SIM1.3]
+- name: Net-(C3-Pad1)
+  pins: [C3.1, D2.1, FET3.2, U1.1, U1.4]
+- name: Net-(C30-Pad2)
+  pins: [C30.2, R29.1, SIM1.7]
+- name: Net-(C8-Pad1)
+  pins: [C8.1, Q1.1, U3.9]
+- name: Net-(C9-Pad1)
+  pins: [C9.1, Start_E1.1]
+- name: Net-(C9-Pad2)
+  pins: [C9.2, D5.1, FET5.1, R31.2]
+- name: Net-(CHRG1-Pad1)
+  pins: [CHRG1.1, R7.1]
+- name: Net-(D3-Pad2)
+  pins: [D3.2, R18.2, U3.4]
+- name: Net-(FET1-Pad1)
+  pins: [FET1.1, R1.2, T1.3]
+- name: Net-(FET5-Pad3)
+  pins: [FET5.3, PWR_KEY1.1, R11.2, T2.3]
+- name: Net-(L1-Pad1)
+  pins: [L1.1, U1.3]
+- name: Net-(L2-Pad1)
+  pins: [L2.1, USB-UART1.0]
+- name: Net-(LED_Netlight1-Pad1)
+  pins: [LED_Netlight1.1, R16.1]
+- name: Net-(R10-Pad1)
+  pins: [R10.1, U2.5]
+- name: Net-(R12-Pad2)
+  pins: [R12.2, RST_KEY1.1, T3.3]
+- name: Net-(R14-Pad2)
+  pins: [R14.2, T3.1]
+- name: Net-(R16-Pad2)
+  pins: [R16.2, T4.3]
+- name: Net-(R30-Pad2)
+  pins: [R30.2, T2.1]
+- name: Net-(R7-Pad2)
+  pins: [R7.2, U2.1]
+- name: Net-(R8-Pad1)
+  pins: [R8.1, R9.1, U1.5]
+- name: VBAT
+  pins: [BAT/EXT1.1, BAT1.1, EXT1.2, FET3.3, U2.3]
+- name: VDD_1.8V
+  pins: [C17.2, U6.24, VR1.3]
+positions:
+- ref: 3.3V/VCCB1
+  x: 133.86
+  y: 67.31
+  rot: 270.0
+- ref: 3.3V_E1
+  x: 137.92
+  y: 91.57
+  rot: 270.0
+- ref: ANT1
+  x: 146.94
+  y: 63.37
+  rot: 90.0
+- ref: BAT/EXT1
+  x: 134.49
+  y: 91.38
+  rot: 90.0
+  side: back
+- ref: BAT1
+  x: 140.72
+  y: 96.52
+  rot: 180.0
+- ref: C1
+  x: 136.78
+  y: 78.74
+  rot: 90.0
+  side: back
+- ref: C11
+  x: 143.13
+  y: 93.09
+  rot: 270.0
+  side: back
+- ref: C12
+  x: 143.0
+  y: 84.58
+  side: back
+- ref: C15
+  x: 145.67
+  y: 79.5
+  rot: 180.0
+  side: back
+- ref: C16
+  x: 152.34
+  y: 79.5
+  side: back
+- ref: C17
+  x: 152.15
+  y: 82.55
+  rot: 180.0
+  side: back
+- ref: C18
+  x: 142.75
+  y: 65.02
+- ref: C19
+  x: 142.75
+  y: 62.99
+- ref: C2
+  x: 136.72
+  y: 97.41
+  rot: 90.0
+  side: back
+- ref: C20
+  x: 139.7
+  y: 65.53
+  rot: 180.0
+- ref: C21
+  x: 139.7
+  y: 64.64
+  rot: 180.0
+- ref: C23
+  x: 147.7
+  y: 71.63
+  rot: 180.0
+  side: back
+- ref: C24
+  x: 151.51
+  y: 71.63
+  side: back
+- ref: C25
+  x: 140.34
+  y: 76.33
+  rot: 270.0
+  side: back
+- ref: C26
+  x: 138.56
+  y: 76.33
+  rot: 90.0
+  side: back
+- ref: C27
+  x: 140.34
+  y: 89.15
+  rot: 90.0
+- ref: C28
+  x: 134.75
+  y: 88.9
+  rot: 90.0
+- ref: C29
+  x: 137.67
+  y: 76.33
+  rot: 90.0
+  side: back
+- ref: C3
+  x: 143.38
+  y: 95.0
+  rot: 90.0
+- ref: C30
+  x: 134.49
+  y: 75.82
+  side: back
+- ref: C4
+  x: 138.81
+  y: 93.22
+- ref: C5
+  x: 152.15
+  y: 84.07
+  side: back
+- ref: C6
+  x: 149.73
+  y: 94.49
+  side: back
+- ref: C8
+  x: 143.13
+  y: 91.06
+  rot: 90.0
+  side: back
+- ref: C9
+  x: 148.34
+  y: 98.55
+  rot: 180.0
+  side: back
+- ref: CHRG1
+  x: 134.62
+  y: 62.61
+  rot: 90.0
+- ref: D1
+  x: 132.08
+  y: 98.8
+  rot: 90.0
+  side: back
+- ref: D2
+  x: 141.73
+  y: 95.12
+  rot: 180.0
+  side: back
+- ref: D3
+  x: 147.07
+  y: 83.82
+  side: back
+- ref: D4
+  x: 140.04
+  y: 79.12
+  rot: 180.0
+  side: back
+- ref: D5
+  x: 147.07
+  y: 81.79
+  side: back
+- ref: EXT1
+  x: 132.08
+  y: 73.66
+  rot: 270.0
+  side: back
+- ref: EXT2
+  x: 154.94
+  y: 73.66
+  rot: 270.0
+  side: back
+- ref: EXT3
+  x: 154.94
+  y: 93.98
+  rot: 270.0
+  side: back
+- ref: EXT4
+  x: 132.08
+  y: 90.17
+  rot: 270.0
+  side: back
+- ref: FET1
+  x: 136.97
+  y: 91.28
+  rot: 90.0
+  side: back
+- ref: FET2
+  x: 135.32
+  y: 95.12
+  rot: 90.0
+  side: back
+- ref: FET3
+  x: 143.19
+  y: 98.39
+  rot: 90.0
+  side: back
+- ref: FET4
+  x: 140.08
+  y: 82.17
+  rot: 180.0
+  side: back
+- ref: FET5
+  x: 135.51
+  y: 80.39
+  rot: 180.0
+  side: back
+- ref: L1
+  x: 135.19
+  y: 92.33
+- ref: L2
+  x: 152.4
+  y: 92.33
+  rot: 90.0
+  side: back
+- ref: L3
+  x: 150.88
+  y: 65.41
+  rot: 180.0
+- ref: LED_Netlight1
+  x: 136.78
+  y: 62.61
+  rot: 90.0
+- ref: PWR_KEY1
+  x: 134.24
+  y: 100.14
+- ref: Q1
+  x: 141.1
+  y: 92.08
+  rot: 270.0
+  side: back
+- ref: R1
+  x: 139.0
+  y: 88.84
+  rot: 90.0
+  side: back
+- ref: R10
+  x: 137.79
+  y: 95.5
+  rot: 180.0
+  side: back
+- ref: R11
+  x: 136.78
+  y: 81.92
+  rot: 270.0
+  side: back
+- ref: R12
+  x: 135.51
+  y: 88.96
+  rot: 180.0
+  side: back
+- ref: R13
+  x: 152.02
+  y: 89.79
+  rot: 90.0
+  side: back
+- ref: R14
+  x: 137.16
+  y: 87.69
+  rot: 180.0
+  side: back
+- ref: R15
+  x: 141.73
+  y: 83.57
+  side: back
+- ref: R16
+  x: 136.78
+  y: 65.02
+- ref: R17
+  x: 141.35
+  y: 80.64
+  rot: 270.0
+  side: back
+- ref: R18
+  x: 150.11
+  y: 83.69
+  rot: 90.0
+  side: back
+- ref: R19
+  x: 142.88
+  y: 76.33
+  rot: 90.0
+  side: back
+- ref: R2
+  x: 137.79
+  y: 93.73
+  side: back
+- ref: R20
+  x: 143.76
+  y: 76.33
+  rot: 90.0
+  side: back
+- ref: R21
+  x: 153.03
+  y: 87.76
+  rot: 270.0
+  side: back
+- ref: R22
+  x: 153.03
+  y: 89.79
+  rot: 90.0
+  side: back
+- ref: R23
+  x: 143.13
+  y: 83.06
+  rot: 270.0
+  side: back
+- ref: R25
+  x: 145.8
+  y: 71.69
+  side: back
+- ref: R26
+  x: 134.49
+  y: 76.83
+  side: back
+- ref: R27
+  x: 139.45
+  y: 76.33
+  rot: 270.0
+  side: back
+- ref: R28
+  x: 136.78
+  y: 76.33
+  rot: 270.0
+  side: back
+- ref: R29
+  x: 135.89
+  y: 76.33
+  rot: 270.0
+  side: back
+- ref: R3
+  x: 137.67
+  y: 78.74
+  rot: 270.0
+  side: back
+- ref: R30
+  x: 136.72
+  y: 85.03
+  rot: 90.0
+  side: back
+- ref: R31
+  x: 145.67
+  y: 80.39
+  rot: 180.0
+  side: back
+- ref: R32
+  x: 141.29
+  y: 84.58
+  rot: 180.0
+  side: back
+- ref: R33
+  x: 148.59
+  y: 63.82
+  side: back
+- ref: R4
+  x: 135.25
+  y: 78.23
+  rot: 180.0
+  side: back
+- ref: R5
+  x: 137.79
+  y: 94.61
+  rot: 180.0
+  side: back
+- ref: R6
+  x: 131.44
+  y: 95.0
+  rot: 270.0
+  side: back
+- ref: R7
+  x: 133.54
+  y: 64.2
+  rot: 270.0
+- ref: R8
+  x: 139.45
+  y: 91.38
+  rot: 180.0
+- ref: R9
+  x: 141.22
+  y: 93.47
+  rot: 180.0
+- ref: RST_KEY1
+  x: 134.24
+  y: 96.27
+- ref: SIM1
+  x: 139.45
+  y: 68.64
+  rot: 270.0
+  side: back
+- ref: Start_E1
+  x: 150.75
+  y: 98.42
+  side: back
+- ref: T1
+  x: 138.87
+  y: 86.07
+  rot: 90.0
+  side: back
+- ref: T2
+  x: 135.47
+  y: 83.44
+  rot: 180.0
+  side: back
+- ref: T3
+  x: 135.47
+  y: 86.48
+  rot: 180.0
+  side: back
+- ref: T4
+  x: 146.94
+  y: 62.67
+  rot: 180.0
+  side: back
+- ref: T5
+  x: 142.05
+  y: 87.12
+  rot: 270.0
+  side: back
+- ref: U1
+  x: 140.34
+  y: 95.5
+  rot: 180.0
+- ref: U2
+  x: 139.57
+  y: 97.79
+  side: back
+- ref: U3
+  x: 147.57
+  y: 89.28
+  rot: 180.0
+  side: back
+- ref: U4
+  x: 143.19
+  y: 79.63
+  side: back
+- ref: U5
+  x: 148.59
+  y: 75.56
+  rot: 90.0
+  side: back
+- ref: U6
+  x: 143.51
+  y: 76.2
+- ref: U7
+  x: 149.35
+  y: 67.69
+  rot: 90.0
+  side: back
+- ref: USB-UART1
+  x: 149.1
+  y: 98.04
+  rot: 270.0
+- ref: VR1
+  x: 137.41
+  y: 88.9
+- ref: mUEXT1
+  x: 147.57
+  y: 90.17
+copper_pours:
+- net: +1.8V
+  layers: [B.Cu, In1.Cu]
+- net: +3V3
+  layers: [B.Cu, In2.Cu]
+- net: +5V
+  layers: [In2.Cu]
+- net: +5V_EXT
+  layers: [In1.Cu]
+- net: /ADC0toEXT
+  layers: [B.Cu, In1.Cu]
+- net: /CTS-AUX
+  layers: [F.Cu]
+- net: /CTS_AUX\PWR-SENS
+  layers: [F.Cu, In1.Cu]
+- net: /DTR
+  layers: [B.Cu, In2.Cu]
+- net: /GPIO1(EINT)
+  layers: [B.Cu, F.Cu]
+- net: /GPIO2(EINT)
+  layers: [B.Cu, F.Cu]
+- net: /GPIO3(PWM3)
+  layers: [B.Cu, F.Cu]
+- net: /GPIO4
+  layers: [B.Cu]
+- net: /GPIO4(EINT)
+  layers: [F.Cu]
+- net: /GPIO5(EINT)
+  layers: [B.Cu]
+- net: /I2C0-SCL(RI)
+  layers: [B.Cu]
+- net: /I2C0-SDA(DCD)
+  layers: [B.Cu, F.Cu]
+- net: /I2C0_SCL(EINT)
+  layers: [B.Cu, F.Cu]
+- net: /I2C0_SDA(EINT)
+  layers: [B.Cu, F.Cu]
+- net: /Netlight(PWM0)
+  layers: [B.Cu, F.Cu, In1.Cu]
+- net: /PSM_EINTn
+  layers: [B.Cu, F.Cu]
+- net: /PWR_KEY
+  layers: [F.Cu, In2.Cu]
+- net: /RST_KEY
+  layers: [B.Cu, F.Cu]
+- net: /RTS
+  layers: [B.Cu, In2.Cu]
+- net: /RTS_AUX(PWM2)
+  layers: [B.Cu, F.Cu]
+- net: /RxD
+  layers: [F.Cu, In2.Cu]
+- net: /RxD-AUX
+  layers: [B.Cu, F.Cu]
+- net: /RxD-DBG
+  layers: [B.Cu, F.Cu, In2.Cu]
+- net: /RxD_AUX(EINT)
+  layers: [B.Cu, F.Cu]
+- net: /RxD_DBG(EINT)
+  layers: [B.Cu, F.Cu]
+- net: /RxD_MAIN
+  layers: [F.Cu]
+- net: /SIM_CLK
+  layers: [B.Cu, F.Cu]
+- net: /SIM_DATA
+  layers: [B.Cu]
+- net: /SIM_RST
+  layers: [B.Cu, F.Cu]
+- net: /SPI-CS
+  layers: [B.Cu, F.Cu, In1.Cu]
+- net: /SPI-MISO
+  layers: [B.Cu, F.Cu, In1.Cu]
+- net: /SPI-MOSI
+  layers: [B.Cu, F.Cu, In1.Cu]
+- net: /SPI-SCLK
+  layers: [B.Cu, F.Cu, In1.Cu]
+- net: /SPI_CS(EINT)
+  layers: [F.Cu]
+- net: /SPI_MISO(EINT)
+  layers: [B.Cu, F.Cu]
+- net: /SPI_MOSI(EINT)
+  layers: [B.Cu, F.Cu]
+- net: /SPI_SCLK(EINT)
+  layers: [B.Cu, F.Cu]
+- net: /TxD
+  layers: [B.Cu]
+- net: /TxD-AUX
+  layers: [B.Cu, F.Cu]
+- net: /TxD-DBG
+  layers: [B.Cu, F.Cu, In2.Cu]
+- net: /TxD_AUX(EINT)
+  layers: [B.Cu, F.Cu]
+- net: /TxD_DBG(EINT)
+  layers: [B.Cu, F.Cu]
+- net: /TxD_MAIN
+  layers: [B.Cu]
+- net: /VCCB
+  layers: [B.Cu]
+- net: /VCCB(3.3V)
+  layers: [F.Cu]
+- net: GND
+  layers: [B.Cu, F.Cu, In1.Cu]
+- net: VBAT
+  layers: [B.Cu, In1.Cu]
+- net: ''
+  layers: [F.Cu]
+  keepout: true

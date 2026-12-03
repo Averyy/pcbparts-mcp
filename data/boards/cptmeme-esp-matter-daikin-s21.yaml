@@ -1,0 +1,363 @@
+name: Cptmeme ESP-Matter Daikin S21
+slug: cptmeme-esp-matter-daikin-s21
+source: Cptmeme/ESP-Matter-Daikin-S21
+format: kicad10
+description: 'Matter adapter for Daikin S21 heat-pump serial port: ESP32-C6 module (WT0132C6-S5), BSS138PS dual N-MOSFET level
+  shifter'
+tags: [esd-protection, level-shifting, power-supply]
+key_ics: [WT0132C6-S5, TPS562246, ESP32-C6]
+outline:
+  width_mm: 31.56
+  height_mm: 19.82
+design_rules:
+  layers: 2
+  min_trace: 0.2mm
+  min_clearance: 0.1mm
+  min_drill: 0.3mm
+  min_via: 0.5mm
+components:
+- ref: Boot1
+  value: Tactile Button, 160gf
+  footprint: SW-SMD_L3.9-W3.0-P4.45
+  lcsc: C720477
+  manufacturer: XUNPU
+  mpn: TS-1088-AR02016
+- ref: C1
+  value: 100nF
+  footprint: '0402'
+  lcsc: C1525
+  decouples: U2
+- ref: C15
+  value: 47uF
+  footprint: 0805
+  lcsc: C16780
+  voltage: 6.3V
+  decouples: U2
+- ref: C16
+  value: 100nF
+  footprint: '0402'
+  lcsc: C307331
+  voltage: 25V
+- ref: C17
+  value: 22uF
+  footprint: 0805
+  lcsc: C45783
+  voltage: 25V
+- ref: C18
+  value: 100nF
+  footprint: '0402'
+  lcsc: C1525
+- ref: C19
+  value: 18pF
+  footprint: '0402'
+  lcsc: C1549
+- ref: C2
+  value: 100nF
+  footprint: '0402'
+  lcsc: C1525
+  decouples: U2
+- ref: C3
+  value: 100nF
+  footprint: '0402'
+  lcsc: C307331
+  voltage: 25V
+- ref: C4
+  value: 100nF
+  footprint: '0402'
+  lcsc: C1525
+  decouples: U2
+- ref: C5
+  value: 100nF
+  footprint: '0402'
+  lcsc: C1525
+  decouples: U2
+- ref: C6
+  value: 1uF
+  footprint: '0603'
+  lcsc: C15849
+- ref: C7
+  value: 100nF
+  footprint: '0402'
+  lcsc: C1525
+  decouples: U2
+- ref: C8
+  value: 100nF
+  footprint: '0402'
+  lcsc: C1525
+- ref: D2
+  value: ES05D1MC10
+  footprint: DFN1006-2L_L1.0-W0.6-P0.65-BI
+  lcsc: C5137770
+- ref: D3
+  value: ES05D1MC10
+  footprint: DFN1006-2L_L1.0-W0.6-P0.65-BI
+  lcsc: C5137770
+- ref: D4
+  value: TPNSR05F40NXT5G
+  footprint: D0402
+  lcsc: C28642302
+- ref: J2
+  value: 1x7 2.54mm header
+  footprint: 1X7_P2.54mm_Horizontal
+  pin_count: 7
+- ref: L1
+  value: 4.7uH
+  footprint: IND-SMD_L4.9-W4.9_NRS50XX
+  lcsc: C307876
+- ref: Matter1
+  value: Tactile Button, 160gf
+  footprint: SW-SMD_L3.9-W3.0-P4.45
+  lcsc: C720477
+  manufacturer: XUNPU
+  mpn: TS-1088-AR02016
+- ref: Q1
+  value: BSS138PS
+  footprint: SOT-363_L2.0-W1.3-P0.65-LS2.1-BR
+  lcsc: C193381
+  description: 60 V, 320 mA dual N-channel Trench MOSFET
+  pin_count: 6
+- ref: R1
+  value: 10kohm
+  footprint: '0402'
+  lcsc: C25744
+- ref: R2
+  value: 10kohm
+  footprint: '0402'
+  lcsc: C25744
+  pullup: D4.A
+- ref: R3
+  value: 10kohm
+  footprint: '0402'
+  lcsc: C25744
+  pullup: U2.EN
+- ref: R5
+  value: 150kohm
+  footprint: '0603'
+  lcsc: C22807
+  tolerance: 1%
+- ref: R6
+  value: 150kohm
+  footprint: '0603'
+  lcsc: C22807
+  tolerance: 1%
+  pullup: U1.VFB
+- ref: R8
+  value: 33kohm
+  footprint: '0402'
+  lcsc: C25779
+  tolerance: 1%
+  pulldown: U1.VFB
+- ref: R9
+  value: 220ohm
+  footprint: '0402'
+  lcsc: C25091
+- ref: Reset1
+  value: Tactile Button, 160gf
+  footprint: SW-SMD_L3.9-W3.0-P4.45
+  lcsc: C720477
+  manufacturer: XUNPU
+  mpn: TS-1088-AR02016
+- ref: U1
+  value: TPS562246
+  footprint: SOT-5X3-6_L1.6-W1.2-P0.50-LS1.6-BR
+  lcsc: C41833479
+  description: 2A Synchronous Step-Down Voltage Regulator 580kHz, adjustable output voltage
+  pin_count: 6
+- ref: U2
+  value: WT0132C6-S5
+  footprint: WT0132C6-S5
+  lcsc: C9900241604
+  pin_count: 22
+  nc_pins: {GPIO0: '1', GPIO1: '2', GPIO2: '4', GPIO4: '5', GPIO5: '6', GPIO6: '7', GPIO7: '10', GPIO8: '11', GPIO10: '13',
+    GPIO3: '14', GPIO18: '17', GPIO19: '18', GPIO22: '21'}
+nets:
+- name: 3V3
+  pins:
+  - C1.2
+  - C15.1
+  - C19.2
+  - C2.2
+  - C4.2
+  - C5.2
+  - C7.2
+  - L1.2
+  - R2.1
+  - R3.1
+  - R6.1
+  - U2.3V3
+- name: GND
+  pins:
+  - Boot1.B
+  - C1.1
+  - C15.2
+  - C16.2
+  - C17.2
+  - C2.1
+  - C3.2
+  - C4.1
+  - C5.1
+  - C6.2
+  - C7.1
+  - C8.2
+  - D2.1
+  - D3.1
+  - J2.Pin_1
+  - Matter1.B
+  - Q1.DP
+  - Q1.SN
+  - R8.2
+  - Reset1.B
+  - U1.GND
+  - U2.GND
+- name: Net-(Boot1-A)
+  pins: [Boot1.A, U2.GPIO9]
+- name: Net-(D4-A)
+  pins: [D4.A, R2.2]
+- name: Net-(D4-K)
+  pins: [D3.2, D4.K, J2.Pin_4, Q1.GN]
+- name: Net-(J2-Pin_3)
+  pins: [D2.2, J2.Pin_3, Q1.SP, R1.2]
+- name: Net-(J2-Pin_5)
+  pins: [J2.Pin_5, R1.1]
+- name: Net-(Matter1-A)
+  pins: [Matter1.A, U2.GPIO23]
+- name: Net-(Reset1-A)
+  pins: [C8.1, R9.1, Reset1.A]
+- name: Net-(U1-EN)
+  pins: [R5.1, U1.EN]
+- name: Net-(U1-SW)
+  pins: [C18.2, L1.1, U1.SW]
+- name: Net-(U1-VBST)
+  pins: [C18.1, U1.VBST]
+- name: Net-(U1-VFB)
+  pins: [C19.1, R6.2, R8.1, U1.VFB]
+- name: Net-(U2-EN)
+  pins: [C6.1, R3.2, R9.2, U2.EN]
+- name: RX0
+  pins: [J2.Pin_7, U2.RXD]
+- name: RX1
+  pins: [Q1.DN, U2.GPIO20]
+- name: TX0
+  pins: [J2.Pin_6, U2.TXD]
+- name: TX1
+  pins: [Q1.GP, U2.GPIO21]
+- name: V_in
+  pins: [C16.1, C17.1, C3.1, J2.Pin_2, R5.2, U1.VIN]
+positions:
+- ref: Boot1
+  x: 160.14
+  y: 105.24
+  rot: 90.0
+- ref: C1
+  x: 159.82
+  y: 98.94
+  rot: 90.0
+- ref: C15
+  x: 165.07
+  y: 99.54
+  rot: -90.0
+- ref: C16
+  x: 170.29
+  y: 93.47
+  rot: 90.0
+- ref: C17
+  x: 173.13
+  y: 93.35
+  rot: 90.0
+- ref: C18
+  x: 166.95
+  y: 96.01
+  rot: 90.0
+- ref: C19
+  x: 169.87
+  y: 97.85
+  rot: -90.0
+- ref: C2
+  x: 161.01
+  y: 98.94
+  rot: 90.0
+- ref: C3
+  x: 171.48
+  y: 93.46
+  rot: 90.0
+- ref: C4
+  x: 162.22
+  y: 98.92
+  rot: 90.0
+- ref: C5
+  x: 163.43
+  y: 99.0
+  rot: 90.0
+- ref: C6
+  x: 159.49
+  y: 91.79
+  rot: 90.0
+- ref: C7
+  x: 166.75
+  y: 100.31
+  rot: 90.0
+- ref: C8
+  x: 157.73
+  y: 96.18
+  rot: -90.0
+- ref: D2
+  x: 170.39
+  y: 103.64
+  rot: 180.0
+- ref: D3
+  x: 172.71
+  y: 104.17
+- ref: D4
+  x: 172.82
+  y: 99.92
+  rot: 180.0
+- ref: J2
+  x: 175.63
+  y: 92.0
+- ref: L1
+  x: 163.15
+  y: 94.56
+  rot: -90.0
+- ref: Matter1
+  x: 165.21
+  y: 107.29
+  rot: 180.0
+- ref: Q1
+  x: 169.96
+  y: 101.95
+- ref: R1
+  x: 173.48
+  y: 101.47
+  rot: 90.0
+- ref: R2
+  x: 170.75
+  y: 99.9
+- ref: R3
+  x: 159.88
+  y: 94.74
+  rot: 90.0
+- ref: R5
+  x: 171.53
+  y: 96.2
+  rot: 90.0
+- ref: R6
+  x: 167.68
+  y: 98.19
+- ref: R8
+  x: 172.47
+  y: 98.43
+- ref: R9
+  x: 158.18
+  y: 94.2
+- ref: Reset1
+  x: 156.6
+  y: 100.54
+  rot: -90.0
+- ref: U1
+  x: 168.68
+  y: 95.0
+  rot: 90.0
+- ref: U2
+  x: 163.76
+  y: 99.72
+  side: back

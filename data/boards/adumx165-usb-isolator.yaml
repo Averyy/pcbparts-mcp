@@ -18,12 +18,10 @@ components:
 - ref: C1
   value: 100nF
   footprint: '0402'
-  description: Unpolarized capacitor, small symbol
   decouples: U1
 - ref: C10
   value: 1uF
   footprint: '0402'
-  description: Unpolarized capacitor, small symbol
 - ref: C11
   value: 22uF
   footprint: '0603'
@@ -31,25 +29,20 @@ components:
 - ref: C12
   value: 100nF
   footprint: '0402'
-  description: Unpolarized capacitor, small symbol
 - ref: C13
   value: 100nF
   footprint: '0402'
-  description: Unpolarized capacitor, small symbol
 - ref: C14
   value: 22uF
   footprint: '0402'
-  description: Unpolarized capacitor, small symbol
   voltage: 10V
   decouples: U5
 - ref: C15
   value: 10uF
   footprint: '0402'
-  description: Unpolarized capacitor, small symbol
 - ref: C16
   value: 1uF
   footprint: '0402'
-  description: Unpolarized capacitor, small symbol
   decouples: U6
 - ref: C18
   value: 100uF
@@ -59,65 +52,50 @@ components:
 - ref: C19
   value: 100nF
   footprint: '0402'
-  description: Unpolarized capacitor, small symbol
 - ref: C2
   value: 12pF
   footprint: '0402'
-  description: Unpolarized capacitor, small symbol
 - ref: C20
   value: 100nF
   footprint: '0402'
-  description: Unpolarized capacitor, small symbol
 - ref: C21
   value: 100nF
   footprint: '0402'
-  description: Unpolarized capacitor, small symbol
 - ref: C22
   value: 100nF
   footprint: '0402'
-  description: Unpolarized capacitor, small symbol
 - ref: C3
   value: 12pF
   footprint: '0402'
-  description: Unpolarized capacitor, small symbol
 - ref: C4
   value: 100nF
   footprint: '0402'
-  description: Unpolarized capacitor, small symbol
 - ref: C5
   value: 100nF
   footprint: '0402'
-  description: Unpolarized capacitor, small symbol
 - ref: C6
   value: 100nF
   footprint: '0402'
-  description: Unpolarized capacitor, small symbol
   decouples: U3
 - ref: C7
   value: 100nF
   footprint: '0402'
-  description: Unpolarized capacitor, small symbol
   decouples: U6
 - ref: C8
   value: 100nF
   footprint: '0402'
-  description: Unpolarized capacitor, small symbol
 - ref: C9
   value: 100nF
   footprint: '0402'
-  description: Unpolarized capacitor, small symbol
 - ref: D1
   value: MBR120VLSF
   footprint: SOD-123F
-  description: Schottky diode, small symbol, filled shape
 - ref: D2
   value: MBR120VLSF
   footprint: SOD-123F
-  description: Schottky diode, small symbol, filled shape
 - ref: D3
   value: LED
   footprint: '0402'
-  description: Light emitting diode, small symbol, filled shape
 - ref: F1
   value: 1A
   footprint: '0603'
@@ -141,23 +119,18 @@ components:
 - ref: FB1
   value: 120R@100M
   footprint: '0603'
-  description: Ferrite bead, small symbol
 - ref: FB2
   value: 120R@100M
   footprint: '0402'
-  description: Ferrite bead, small symbol
 - ref: FB3
   value: 120R@100M
   footprint: '0402'
-  description: Ferrite bead, small symbol
 - ref: FB4
   value: 120R@100M
   footprint: '0402'
-  description: Ferrite bead, small symbol
 - ref: FB5
   value: 120R@100M
   footprint: '0402'
-  description: Ferrite bead, small symbol
 - ref: J1
   value: XKB_U262-16XN-4BVC11
   footprint: USB-C
@@ -192,45 +165,36 @@ components:
 - ref: R1
   value: 5.1kohm
   footprint: '0402'
-  description: Resistor, small symbol
   pulldown: J1.CC1
 - ref: R2
   value: 5.1kohm
   footprint: '0402'
-  description: Resistor, small symbol
   pulldown: J1.CC2
 - ref: R3
   value: 5.1kohm
   footprint: '0402'
-  description: Resistor, small symbol
   pulldown: J2.CC2
 - ref: R4
   value: 5.1kohm
   footprint: '0402'
-  description: Resistor, small symbol
   pulldown: J2.CC1
 - ref: R5
   value: 33kohm
   footprint: '0402'
-  description: Resistor, small symbol
 - ref: R6
   value: 10kohm
   footprint: '0402'
-  description: Resistor, small symbol
   pulldown: U5.PR1
 - ref: R7
   value: 2kohm
   footprint: '0402'
-  description: Resistor, small symbol
 - ref: R8
   value: 110kohm
   footprint: '0402'
-  description: Resistor, small symbol
   pullup: U4.FB
 - ref: R9
   value: 20kohm
   footprint: '0402'
-  description: Resistor, small symbol
   pulldown: U4.FB
 - ref: T1
   value: DA2303-AL
@@ -301,7 +265,6 @@ components:
 - ref: Y2
   value: CSTxE12M
   footprint: Resonator_SMD_Murata_CSTxExxV-3Pin_3.0x1.1
-  description: Three pin ceramic resonator, small symbol
   pin_count: 3
 nets:
 - name: +5V

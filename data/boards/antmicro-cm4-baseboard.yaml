@@ -2,8 +2,16 @@ name: Antmicro CM4 Baseboard
 slug: antmicro-cm4-baseboard
 source: antmicro/cm4-baseboard
 format: kicad9
-description: 'Industrial CM4 carrier: USB-C PD (15V 3A), PoE'
-tags: [ethernet, nfc-rfid, usb-pd, video]
+description: 'Industrial CM4/CM5 carrier (rev 1.1.1): USB-C PD 15 V 3 A input with a USB to 4x UART/I2C bridge (FT4233HPQ)'
+tags:
+- ethernet
+- isolation
+- level-shifting
+- nfc-rfid
+- power-supply
+- rtc
+- usb-pd
+- video
 key_ics: [FT4233H, PN7160, MCP23017, TPS2372, DS1338]
 outline:
   width_mm: 107.0
@@ -379,12 +387,78 @@ components:
   mpn: GCM1555C1H100GA16D
   manufacturer: Murata
   voltage: 50V
+- ref: C811
+  value: 12pF
+  footprint: '0402'
+  mpn: CGA2B2C0G1H120J050BA
+  manufacturer: TDK
+  description: "SMD Multilayer Ceramic Capacitor, 12 pF, 50 V, 0402 [1005 Metric], \xB1 5%, C0G /"
+- ref: C812
+  value: 1nF
+  footprint: '0402'
+  mpn: GRM1555C1H102JA01D
+  manufacturer: Murata
+  voltage: 50V
+  description: "SMD Multilayer Ceramic Capacitor, 1000 pF, 50 V, 0402 [1005 Metric], \xB1 5%, C0G"
+- ref: C813
+  value: 1nF
+  footprint: '0402'
+  mpn: GRM1555C1H102JA01D
+  manufacturer: Murata
+  voltage: 50V
+  description: "SMD Multilayer Ceramic Capacitor, 1000 pF, 50 V, 0402 [1005 Metric], \xB1 5%, C0G"
+- ref: C814
+  value: 12pF
+  footprint: '0402'
+  mpn: CGA2B2C0G1H120J050BA
+  manufacturer: TDK
+  description: "SMD Multilayer Ceramic Capacitor, 12 pF, 50 V, 0402 [1005 Metric], \xB1 5%, C0G /"
 - ref: C815
   value: 10pF
   footprint: '0402'
   mpn: GCM1555C1H100GA16D
   manufacturer: Murata
   voltage: 50V
+- ref: C818
+  value: 470pF
+  footprint: '0402'
+  mpn: GRM1555C2A471JE01D
+  manufacturer: Murata
+  voltage: 100V
+  description: MLCC, SMD/SMT, 100V, 470pF, C0G/NP0, 0402 5%
+- ref: C819
+  value: 470pF
+  footprint: '0402'
+  mpn: GRM1555C2A471JE01D
+  manufacturer: Murata
+  voltage: 100V
+  description: MLCC, SMD/SMT, 100V, 470pF, C0G/NP0, 0402 5%
+- ref: C821
+  value: 36pF
+  footprint: '0402'
+  mpn: 04023A360JAT2A
+  manufacturer: KYOCERA AVX
+  voltage: 25V
+  description: Multilayer Ceramic Capacitors MLCC, 36 pF, 25V, 0402, C0G, 5%
+- ref: C822
+  value: 36pF
+  footprint: '0402'
+  mpn: 04023A360JAT2A
+  manufacturer: KYOCERA AVX
+  voltage: 25V
+  description: Multilayer Ceramic Capacitors MLCC, 36 pF, 25V, 0402, C0G, 5%
+- ref: C824
+  value: 39pF
+  footprint: '0402'
+  mpn: 04025A390JAT2A
+  manufacturer: KYOCERA AVX
+  description: "SMD Multilayer Ceramic Capacitor, 39 pF, 50 V, 0402 [1005 Metric], \xB1 5%, C0G /"
+- ref: C825
+  value: 39pF
+  footprint: '0402'
+  mpn: 04025A390JAT2A
+  manufacturer: KYOCERA AVX
+  description: "SMD Multilayer Ceramic Capacitor, 39 pF, 50 V, 0402 [1005 Metric], \xB1 5%, C0G /"
 - ref: C828
   value: 100nF
   footprint: '0402'
@@ -632,11 +706,6 @@ components:
   mpn: KP-1608CGCK
   manufacturer: Kingbright
 - ref: D206
-  value: green LED
-  footprint: '0603'
-  mpn: KP-1608CGCK
-  manufacturer: Kingbright
-- ref: D207
   value: green LED
   footprint: '0603'
   mpn: KP-1608CGCK
@@ -1075,11 +1144,107 @@ components:
   footprint: L_Coilcraft-XAL6030
   manufacturer: Coilcraft
   mpn: XAL6030-182MEC
+- ref: L801
+  value: 160nH
+  footprint: '0603'
+  manufacturer: TE Connectivity
+  mpn: 36501JR16JTDG
+  description: RF Inductor - 160 nH, 5%, 280 mA, 0603
+- ref: L802
+  value: 160nH
+  footprint: '0603'
+  manufacturer: TE Connectivity
+  mpn: 36501JR16JTDG
+  description: RF Inductor - 160 nH, 5%, 280 mA, 0603
 - ref: L901
   value: 1uH
   footprint: L_Bourns-SRP3212A
   manufacturer: Bourns
   mpn: SRP3212A-1R0M
+- ref: Q201
+  value: PJE138K
+  footprint: SOT-523
+  mpn: PJE138K_R1_00001
+  manufacturer: PANJIT
+  pin_count: 3
+- ref: Q202
+  value: SSM3J332R
+  footprint: SOT-23-3
+  mpn: SSM3J332R,LF
+  manufacturer: Toshiba
+  pin_count: 3
+- ref: Q203
+  value: SSM3J332R
+  footprint: SOT-23-3
+  mpn: SSM3J332R,LF
+  manufacturer: Toshiba
+  pin_count: 3
+- ref: Q204
+  value: SSM3J332R
+  footprint: SOT-23-3
+  mpn: SSM3J332R,LF
+  manufacturer: Toshiba
+  pin_count: 3
+- ref: Q205
+  value: SSM3J332R
+  footprint: SOT-23-3
+  mpn: SSM3J332R,LF
+  manufacturer: Toshiba
+  pin_count: 3
+- ref: Q206
+  value: SSM3J332R
+  footprint: SOT-23-3
+  mpn: SSM3J332R,LF
+  manufacturer: Toshiba
+  pin_count: 3
+- ref: Q207
+  value: PJE138K
+  footprint: SOT-523
+  mpn: PJE138K_R1_00001
+  manufacturer: PANJIT
+  pin_count: 3
+- ref: Q208
+  value: PJE138K
+  footprint: SOT-523
+  mpn: PJE138K_R1_00001
+  manufacturer: PANJIT
+  pin_count: 3
+- ref: Q209
+  value: PJE138K
+  footprint: SOT-523
+  mpn: PJE138K_R1_00001
+  manufacturer: PANJIT
+  pin_count: 3
+- ref: Q210
+  value: PJE138K
+  footprint: SOT-523
+  mpn: PJE138K_R1_00001
+  manufacturer: PANJIT
+  pin_count: 3
+- ref: Q211
+  value: PJE138K
+  footprint: SOT-523
+  mpn: PJE138K_R1_00001
+  manufacturer: PANJIT
+  pin_count: 3
+- ref: Q212
+  value: SSM3J332R
+  footprint: SOT-23-3
+  mpn: SSM3J332R,LF
+  manufacturer: Toshiba
+  pin_count: 3
+- ref: Q213
+  value: PJE138K
+  footprint: SOT-523
+  mpn: PJE138K_R1_00001
+  manufacturer: PANJIT
+  pin_count: 3
+- ref: Q214
+  value: PJE138K
+  footprint: SOT-523
+  mpn: PJE138K_R1_00001
+  manufacturer: PANJIT
+  pin_count: 3
 - ref: Q301
   value: DZDH0401DW
   footprint: SOT-363
@@ -1101,13 +1266,79 @@ components:
   manufacturer: Diodes Incorporated
   pin_count: 6
   nc_pins: {NC@1: '1', NC@5: '5'}
+- ref: Q304
+  value: SQS401EN-T1_BE3
+  footprint: Vishay_PowerPAK_1212-8_Single
+  mpn: SQS401EN-T1_BE3
+  manufacturer: Vishay
+  pin_count: 5
+- ref: Q305
+  value: SQS401EN-T1_BE3
+  footprint: Vishay_PowerPAK_1212-8_Single
+  mpn: SQS401EN-T1_BE3
+  manufacturer: Vishay
+  pin_count: 5
+- ref: Q306
+  value: SQS401EN-T1_BE3
+  footprint: Vishay_PowerPAK_1212-8_Single
+  mpn: SQS401EN-T1_BE3
+  manufacturer: Vishay
+  pin_count: 5
+- ref: Q307
+  value: SQS401EN-T1_BE3
+  footprint: Vishay_PowerPAK_1212-8_Single
+  mpn: SQS401EN-T1_BE3
+  manufacturer: Vishay
+  pin_count: 5
+- ref: Q401
+  value: PJE138K
+  footprint: SOT-523
+  mpn: PJE138K_R1_00001
+  manufacturer: PANJIT
+  pin_count: 3
+- ref: Q901
+  value: PJE138K
+  footprint: SOT-523
+  mpn: PJE138K_R1_00001
+  manufacturer: PANJIT
+  pin_count: 3
+- ref: Q902
+  value: SQS401EN-T1_BE3
+  footprint: Vishay_PowerPAK_1212-8_Single
+  mpn: SQS401EN-T1_BE3
+  manufacturer: Vishay
+  pin_count: 5
+- ref: Q903
+  value: SSM3J332R
+  footprint: SOT-23-3
+  mpn: SSM3J332R,LF
+  manufacturer: Toshiba
+  pin_count: 3
+- ref: Q904
+  value: PJE138K
+  footprint: SOT-523
+  mpn: PJE138K_R1_00001
+  manufacturer: PANJIT
+  pin_count: 3
+- ref: Q905
+  value: PJE138K
+  footprint: SOT-523
+  mpn: PJE138K_R1_00001
+  manufacturer: PANJIT
+  pin_count: 3
+- ref: Q906
+  value: PJE138K
+  footprint: SOT-523
+  mpn: PJE138K_R1_00001
+  manufacturer: PANJIT
+  pin_count: 3
 - ref: R1
   value: 100kohm
   footprint: '0402'
   manufacturer: Bourns
   mpn: CR0402-FX-1003GLF
   tolerance: 1%
-  pullup: R2.2
+  pullup: Q206.G
 - ref: R2
   value: 0ohm
   footprint: '0402'
@@ -1126,6 +1357,7 @@ components:
   mpn: CR0402-FX-1003GLF
   manufacturer: Bourns
   tolerance: 1%
+  pullup: Q201.D
 - ref: R204
   value: 100kohm
   footprint: '0402'
@@ -1171,7 +1403,7 @@ components:
   manufacturer: Bourns
   mpn: CR0402-FX-1003GLF
   tolerance: 1%
-  pulldown: R211.2
+  pulldown: Q207.G
 - ref: R215
   value: 2.2kohm
   footprint: '0402'
@@ -1309,17 +1541,17 @@ components:
   current: 1A
   manufacturer: Panasonic
   mpn: ERJ2GE0R00X
+- ref: R240
+  value: 0ohm
+  footprint: '0402'
+  current: 1A
+  manufacturer: Panasonic
+  mpn: ERJ2GE0R00X
 - ref: R241
   value: 2.2kohm
   footprint: '0402'
   mpn: CR0402-FX-2201GLF
   manufacturer: Bourns
-  tolerance: 1%
-- ref: R242
-  value: 200ohm
-  footprint: '0402'
-  manufacturer: Bourns
-  mpn: CR0402-FX-2000GLF
   tolerance: 1%
 - ref: R243
   value: 2.2kohm
@@ -1426,7 +1658,7 @@ components:
   manufacturer: Bourns
   mpn: CR0402-FX-4701GLF
   tolerance: 1%
-  pulldown: C301.1
+  pulldown: Q307.G
 - ref: R310
   value: 10kohm
   footprint: '0402'
@@ -1800,6 +2032,34 @@ components:
   manufacturer: Bourns
   tolerance: 1%
   pulldown: U801.I2C_ADR1
+- ref: R807
+  value: 2.2kohm
+  footprint: '0402'
+  mpn: CR0402-FX-2201GLF
+  manufacturer: Bourns
+  tolerance: 1%
+  description: "SMD Chip Resistor, 2.2 kohm, \xB1 1%, 62.5 mW, 0402 [1005 Metric], Thick Film"
+- ref: R808
+  value: 2.2kohm
+  footprint: '0402'
+  mpn: CR0402-FX-2201GLF
+  manufacturer: Bourns
+  tolerance: 1%
+  description: "SMD Chip Resistor, 2.2 kohm, \xB1 1%, 62.5 mW, 0402 [1005 Metric], Thick Film"
+- ref: R809
+  value: 0ohm
+  footprint: '0402'
+  current: 1A
+  mpn: ERJ2GE0R00X
+  manufacturer: Panasonic
+  description: SMD Chip Resistor, Jumper, 0 ohm, 100 mW, 0402 [1005 Metric], Thick Film
+- ref: R810
+  value: 0ohm
+  footprint: '0402'
+  current: 1A
+  mpn: ERJ2GE0R00X
+  manufacturer: Panasonic
+  description: SMD Chip Resistor, Jumper, 0 ohm, 100 mW, 0402 [1005 Metric], Thick Film
 - ref: R811
   value: 2.2kohm
   footprint: '0402'
@@ -1964,14 +2224,14 @@ components:
   manufacturer: Bourns
   mpn: CR0402-FX-4701GLF
   tolerance: 1%
-  pulldown: C930.1
+  pulldown: Q903.G
 - ref: R928
   value: 10kohm
   footprint: '0402'
   manufacturer: Bourns
   mpn: CR0402-FX-1002GLF
   tolerance: 1%
-  pullup: C930.1
+  pullup: Q903.G
 - ref: R929
   value: 10kohm
   footprint: '0402'
@@ -2003,7 +2263,7 @@ components:
   manufacturer: Bourns
   mpn: CR0402-FX-1002GLF
   tolerance: 1%
-  pulldown: R933.2
+  pulldown: Q906.G
 - ref: S201
   value: switch
   footprint: SW_KMR211NGLFS_SMD
@@ -2190,7 +2450,7 @@ components:
   pin_count: 4
 nets:
 - name: +1V8
-  pins: [J201.88, J201.90, R262.2]
+  pins: [J201.88, J201.90, Q210.G, R262.2]
 - name: +3V3
   pins:
   - C206.2
@@ -2204,7 +2464,6 @@ nets:
   - C828.1
   - C935.2
   - C936.2
-  - D207.A
   - D504.A
   - D711.A
   - D801.CH1@1
@@ -2219,6 +2478,7 @@ nets:
   - J801.1
   - J801.17
   - J802.2
+  - Q206.S
   - R1.2
   - R234.2
   - R235.2
@@ -2265,6 +2525,11 @@ nets:
   - J201.87
   - J801.2
   - J801.4
+  - Q202.S
+  - Q203.S
+  - Q204.S
+  - Q205.S
+  - Q903.S
   - R203.1
   - R3.2
   - R324.2
@@ -2410,7 +2675,7 @@ nets:
 - name: /Compute module/ETHERNET.LED_LINK
   pins: [J201.17, R412.2]
 - name: /Compute module/ExpanderINT
-  pins: [R234.1, U204.INTA]
+  pins: [Q213.G, R234.1, U204.INTA]
 - name: /Compute module/GPIO.0/SDA0
   pins: [D803.CH3@4, D803.CH3@7, J201.36, J801.27, R239.1, R243.1]
 - name: /Compute module/GPIO.1/SCL0
@@ -2430,7 +2695,7 @@ nets:
 - name: /Compute module/GPIO.16
   pins: [D810.CH2@2, D810.CH2@9, J201.29, J801.36]
 - name: /Compute module/GPIO.17
-  pins: [D802.CH1@1, D802.CH1@10, J201.50, J801.11]
+  pins: [D802.CH1@1, D802.CH1@10, J201.50, J801.11, Q212.D]
 - name: /Compute module/GPIO.18
   pins: [D807.CH4@5, D807.CH4@6, J201.49, J801.12, R258.2]
 - name: /Compute module/GPIO.19
@@ -2444,7 +2709,7 @@ nets:
 - name: /Compute module/GPIO.22
   pins: [D802.CH3@4, D802.CH3@7, J201.46, J801.15]
 - name: /Compute module/GPIO.23
-  pins: [D808.CH2@2, D808.CH2@9, J201.47, J801.16, R238.2]
+  pins: [D808.CH2@2, D808.CH2@9, J201.47, J801.16, Q213.D, R238.2]
 - name: /Compute module/GPIO.24
   pins: [D808.CH3@4, D808.CH3@7, J201.45, J801.18]
 - name: /Compute module/GPIO.25
@@ -2501,6 +2766,8 @@ nets:
   pins: [U204.GPA0, U801.VEN/nRST]
 - name: /Compute module/NFC.IRQ
   pins: [U204.GPA1, U801.IRQ]
+- name: /Compute module/NFC.WKUP_REQ
+  pins: [R240.2, U801.WKUP_REQ]
 - name: /Compute module/NVMe.CLK_N
   pins: [J202.12, J501.REFCLK_N]
 - name: /Compute module/NVMe.CLK_P
@@ -2543,8 +2810,16 @@ nets:
   pins: [J202.9, J501.nPERST, R501.1]
 - name: /Compute module/NVMe_EN
   pins: [U204.GPB5, U301.EN]
+- name: /Compute module/Pf_5V.CEC
+  pins: [J202.49, Q205.D]
+- name: /Compute module/Pf_5V.HPD
+  pins: [J202.43, Q202.D]
+- name: /Compute module/Pf_5V.SCL
+  pins: [J202.47, Q204.D]
+- name: /Compute module/Pf_5V.SDA
+  pins: [J202.45, Q203.D]
 - name: /Compute module/PolarfireID
-  pins: [J201.43, R204.2, R260.2]
+  pins: [J201.43, Q201.G, Q211.G, R204.2, R260.2]
 - name: /Compute module/R1_N
   pins: [J202.54, R219.2]
 - name: /Compute module/R1_P
@@ -2557,6 +2832,8 @@ nets:
   pins: [J202.66, R223.2]
 - name: /Compute module/R3_P
   pins: [J202.64, R222.2]
+- name: /Compute module/RUN_PG
+  pins: [J201.92, Q209.S]
 - name: /Compute module/SDIO.CD
   pins: [D501.CH1@1, D501.CH1@10, R505.2, U204.GPB4]
 - name: /Compute module/SDIO.CLK
@@ -2604,7 +2881,7 @@ nets:
 - name: /Compute module/USB.D_P
   pins: [J202.5, T901.2]
 - name: /Compute module/USB.OTGID
-  pins: [J202.1, R924.2, S203.1, U906.ID]
+  pins: [J202.1, Q901.G, R924.2, S203.1, U906.ID]
 - name: /Compute module/USBA_VBUS
   pins:
   - C901.1
@@ -2614,6 +2891,7 @@ nets:
   - J901.VBUS@A9
   - J901.VBUS@B4
   - J901.VBUS@B9
+  - Q212.S
   - R261.2
   - R901.2
   - R903.1
@@ -2622,8 +2900,10 @@ nets:
   pins: [U204.GPB7, U402.1]
 - name: /Compute module/nPWR_LED
   pins: [J201.95, R2.1]
+- name: /Compute module/nRPi_BOOT
+  pins: [J201.93, Q207.D]
 - name: /Compute module/nRPi_RST
-  pins: [J201.99, R215.2]
+  pins: [J201.99, Q208.D, R215.2]
 - name: /Display/CEC
   pins: [J702.CEC, R701.R3.2]
 - name: /Display/HPD
@@ -2659,12 +2939,15 @@ nets:
   - C410.1
   - C411.1
   - Q302.D
+  - Q305.D
   - U403.SENSE+
   - U403.VOUT+
 - name: /Ethernet/POE_ACTIVE
-  pins: [R408.1, R415.1, R416.2, U402.4]
+  pins: [Q401.G, R408.1, R415.1, R416.2, U402.4]
 - name: /Ethernet/REF
   pins: [R402.2, U401.REF]
+- name: /Ethernet/ULS-12_CTRL
+  pins: [Q401.D, U403.CTRL]
 - name: /Ethernet/VDD
   pins:
   - C401.2
@@ -2716,16 +2999,36 @@ nets:
   pins: [C310.1, L303.1, U303.SW]
 - name: /Supply/SW_M2
   pins: [C308.1, L301.1, U301.SW]
+- name: /Supply/VBUS
+  pins: [Q303.D, Q306.D, Q902.D]
 - name: /Supply/VCC_5V
   pins: [C311.2, R315.1, U303.VCC]
 - name: /Supply/VCC_IN
-  pins: [C301.2, Q301.S, Q302.S, Q303.S, R307.2]
+  pins:
+  - C301.2
+  - Q301.S
+  - Q302.S
+  - Q303.S
+  - Q304.S@1
+  - Q304.S@2
+  - Q304.S@3
+  - Q305.S@1
+  - Q305.S@2
+  - Q305.S@3
+  - Q306.S@1
+  - Q306.S@2
+  - Q306.S@3
+  - Q307.S@1
+  - Q307.S@2
+  - Q307.S@3
+  - R307.2
 - name: /USB/+5VCAP
   pins:
   - C904.1
   - C928.1
   - C929.1
   - C930.2
+  - Q903.D
   - R914.1
   - R915.2
   - R925.1
@@ -2767,7 +3070,7 @@ nets:
 - name: /USB/USBA_CC2
   pins: [D901.CH2@2, D901.CH2@9, J901.CC2, U906.CC2]
 - name: /USB/USBA_OUT_EN
-  pins: [R914.2, U901.EN]
+  pins: [Q901.D, R914.2, U901.EN]
 - name: /USB/USBD.D_N
   pins: [T902.3, U905.DM]
 - name: /USB/USBD.D_P
@@ -2776,6 +3079,8 @@ nets:
   pins: [D902.CH1@1, D902.CH1@10, J902.CC1, U905.PD1_CC1]
 - name: /USB/USBD_CC2
   pins: [D902.CH2@2, D902.CH2@9, J902.CC2, U905.PD1_CC2]
+- name: /USB/USBD_IN_EN
+  pins: [Q904.G, U905.GPIO3]
 - name: /USB/USBD_SVBUS
   pins: [C909.1, R916.2, R917.2, U905.PD1_SVBUS]
 - name: /USB/USBD_VBUS
@@ -2788,6 +3093,9 @@ nets:
   - J902.VBUS@A9
   - J902.VBUS@B4
   - J902.VBUS@B9
+  - Q902.S@1
+  - Q902.S@2
+  - Q902.S@3
   - R904.1
   - R909.2
   - R916.1
@@ -2917,6 +3225,10 @@ nets:
   - C809.2
   - C810.1
   - C815.1
+  - C818.1
+  - C819.2
+  - C824.1
+  - C825.2
   - C828.2
   - C901.2
   - C902.1
@@ -3140,6 +3452,17 @@ nets:
   - J902.GND@B1
   - J902.GND@B12
   - J902.SH@SH
+  - Q201.S
+  - Q207.S
+  - Q208.S
+  - Q210.S
+  - Q211.S
+  - Q213.S
+  - Q214.S
+  - Q901.S
+  - Q904.S
+  - Q905.S
+  - Q906.S
   - R204.1
   - R210.1
   - R212.1
@@ -3224,6 +3547,7 @@ nets:
   - C406.1
   - C407.1
   - D404.C
+  - Q401.S
   - R416.1
   - R418.1
   - U401.RTNA
@@ -3233,22 +3557,34 @@ nets:
   pins: [BT801.+, R811.1]
 - name: Net-(C403-Pad1)
   pins: [C403.1, J401.SHIELD@19, J401.SHIELD@20, R413.2]
+- name: Net-(C811-Pad2)
+  pins: [C811.2, C821.2, C824.2, R809.1]
+- name: Net-(C812-Pad2)
+  pins: [C812.2, R807.2]
+- name: Net-(C813-Pad2)
+  pins: [C813.2, R808.1]
+- name: Net-(C814-Pad2)
+  pins: [C814.2, C822.2, C825.1, R810.1]
+- name: Net-(C816-Pad2)
+  pins: [C818.2, C821.1, L801.2, R807.1]
+- name: Net-(C817-Pad1)
+  pins: [C819.1, C822.1, L802.2, R808.2]
 - name: Net-(D201-C)
   pins: [D201.C, R207.2]
+- name: Net-(D202-A)
+  pins: [D202.A, Q206.D]
 - name: Net-(D202-C)
   pins: [D202.C, R210.2]
 - name: Net-(D203-A)
-  pins: [C201.2, D203.A, R212.2, S201.3, S201.4]
+  pins: [C201.2, D203.A, Q208.G, R212.2, S201.3, S201.4]
 - name: Net-(D204-A)
-  pins: [C202.2, D204.A, R213.2, S202.3, S202.4]
+  pins: [C202.2, D204.A, Q209.G, R213.2, S202.3, S202.4]
 - name: Net-(D205-C)
   pins: [D205.C, R224.2]
 - name: Net-(D206-C)
   pins: [D206.C, R229.2]
-- name: Net-(D207-C)
-  pins: [D207.C, R242.2]
 - name: Net-(D301-C)
-  pins: [D301.C, J301.1, Q301.D]
+  pins: [D301.C, J301.1, Q301.D, Q304.D]
 - name: Net-(D302-A)
   pins: [D302.A, R310.1]
 - name: Net-(D304-A)
@@ -3290,6 +3626,8 @@ nets:
   pins: [D905.A, R901.1]
 - name: Net-(D906-A)
   pins: [D906.A, R902.1]
+- name: Net-(D906-C)
+  pins: [D906.C, Q906.D]
 - name: Net-(D907-A)
   pins: [D907.A, R918.1]
 - name: Net-(D908-C)
@@ -3318,32 +3656,48 @@ nets:
   pins: [J502.CD1, R512.1]
 - name: Net-(J502-CD2)
   pins: [J502.CD2, R505.1, R513.1]
+- name: Net-(J804-Pad1)
+  pins: [J804.1, R810.2]
+- name: Net-(J804-Pad2)
+  pins: [J804.2, R809.2]
+- name: Net-(Q201-D)
+  pins: [Q201.D, Q202.G, Q203.G, Q204.G, Q205.G, R203.2]
 - name: Net-(Q206-G)
-  pins: [R1.1, R2.2]
+  pins: [Q206.G, R1.1, R2.2]
 - name: Net-(Q207-G)
-  pins: [R211.2, R214.1]
+  pins: [Q207.G, R211.2, R214.1]
+- name: Net-(Q209-D)
+  pins: [Q209.D, R215.1]
+- name: Net-(Q210-D)
+  pins: [Q210.D, R224.1]
+- name: Net-(Q211-D)
+  pins: [Q211.D, Q212.G, R261.1]
+- name: Net-(Q214-D)
+  pins: [Q214.D, R229.1]
 - name: Net-(Q301-BIAS)
-  pins: [Q301.BIAS, R304.2]
+  pins: [Q301.BIAS, Q304.G, R304.2]
 - name: Net-(Q301-REF)
   pins: [Q301.REF, R301.2]
 - name: Net-(Q302-BIAS)
-  pins: [Q302.BIAS, R305.2]
+  pins: [Q302.BIAS, Q305.G, R305.2]
 - name: Net-(Q302-REF)
   pins: [Q302.REF, R302.2]
 - name: Net-(Q303-BIAS)
-  pins: [Q303.BIAS, R306.2]
+  pins: [Q303.BIAS, Q306.G, R306.2]
 - name: Net-(Q303-REF)
   pins: [Q303.REF, R303.2]
 - name: Net-(Q307-G)
-  pins: [C301.1, C302.1, R307.1, R309.2]
+  pins: [C301.1, C302.1, Q307.G, R307.1, R309.2]
+- name: Net-(Q902-G)
+  pins: [Q902.G, Q904.D, R904.2]
 - name: Net-(Q903-G)
-  pins: [C930.1, C931.1, R927.2, R928.1]
+  pins: [C930.1, C931.1, Q903.G, R927.2, R928.1]
 - name: Net-(Q905-D)
-  pins: [R930.2, U907.OE]
+  pins: [Q905.D, R930.2, U907.OE]
 - name: Net-(Q905-G)
-  pins: [R929.1, R931.1, U904.OE]
+  pins: [Q905.G, R929.1, R931.1, U904.OE]
 - name: Net-(Q906-G)
-  pins: [R933.2, R934.1]
+  pins: [Q906.G, R933.2, R934.1]
 - name: Net-(R211-Pad1)
   pins: [R211.1, S203.2]
 - name: Net-(R418-Pad2)
@@ -3373,7 +3727,7 @@ nets:
 - name: Net-(U204-A2)
   pins: [R231.2, U204.A2]
 - name: Net-(U204-GPA3)
-  pins: [R242.1, U204.GPA3]
+  pins: [R240.1, U204.GPA3]
 - name: Net-(U204-nRESET)
   pins: [R235.1, U204.nRESET]
 - name: Net-(U301-BST)
@@ -3392,14 +3746,26 @@ nets:
   pins: [R603.2, U602.FLG]
 - name: Net-(U602-ISET)
   pins: [R605.2, U602.ISET]
+- name: Net-(U801-ANT1)
+  pins: [C811.1, U801.ANT1]
+- name: Net-(U801-ANT2)
+  pins: [C814.1, U801.ANT2]
 - name: Net-(U801-CLK_XTAL1)
   pins: [C815.2, U801.CLK_XTAL1, Y801.3]
 - name: Net-(U801-I2C_ADR0)
   pins: [R804.2, U801.I2C_ADR0]
 - name: Net-(U801-I2C_ADR1)
   pins: [R806.2, U801.I2C_ADR1]
+- name: Net-(U801-RXN)
+  pins: [C813.1, U801.RXN]
+- name: Net-(U801-RXP)
+  pins: [C812.1, U801.RXP]
 - name: Net-(U801-TVDD_IN)
   pins: [C807.1, C808.1, U801.TVDD_IN, U801.TVDD_IN2, U801.VDD(TX)]
+- name: Net-(U801-TX1)
+  pins: [L801.1, U801.TX1]
+- name: Net-(U801-TX2)
+  pins: [L802.1, U801.TX2]
 - name: Net-(U801-VDD(A))
   pins: [C805.1, C806.1, U801.VDD, U801.VDD(A), U801.VDD(D)]
 - name: Net-(U801-VDD(UP))
@@ -3446,6 +3812,7 @@ nets:
   - C306.1
   - C307.1
   - D303.C
+  - Q307.D
   - R310.2
   - R311.2
   - R313.2
@@ -3457,6 +3824,7 @@ nets:
   - C203.2
   - C204.2
   - J201.78
+  - Q214.G
   - R201.1
   - R238.1
   - R241.2
@@ -3744,10 +4112,52 @@ positions:
   x: 74.62
   y: 178.24
   rot: 180.0
+- ref: C811
+  x: 61.44
+  y: 179.14
+  rot: 180.0
+- ref: C812
+  x: 66.22
+  y: 177.19
+  rot: 180.0
+  side: back
+- ref: C813
+  x: 66.22
+  y: 176.24
+  rot: 180.0
+  side: back
+- ref: C814
+  x: 61.44
+  y: 174.27
+  rot: 180.0
 - ref: C815
   x: 76.62
   y: 176.62
   rot: 90.0
+- ref: C818
+  x: 65.09
+  y: 177.7
+  rot: -90.0
+- ref: C819
+  x: 65.09
+  y: 175.7
+  rot: -90.0
+- ref: C821
+  x: 63.62
+  y: 178.2
+  rot: 180.0
+- ref: C822
+  x: 63.62
+  y: 175.23
+  rot: 180.0
+- ref: C824
+  x: 62.12
+  y: 177.69
+  rot: -90.0
+- ref: C825
+  x: 62.12
+  y: 175.73
+  rot: -90.0
 - ref: C828
   x: 117.8
   y: 173.0
@@ -3911,10 +4321,6 @@ positions:
 - ref: D206
   x: 75.52
   y: 152.56
-  rot: 180.0
-- ref: D207
-  x: 76.52
-  y: 173.21
   rot: 180.0
 - ref: D301
   x: 40.55
@@ -4245,9 +4651,69 @@ positions:
   y: 157.19
   rot: -90.0
   side: back
+- ref: L801
+  x: 68.35
+  y: 176.79
+  rot: -90.0
+- ref: L802
+  x: 66.74
+  y: 174.05
+  rot: 180.0
 - ref: L901
   x: 90.67
   y: 125.82
+  rot: -90.0
+  side: back
+- ref: Q201
+  x: 101.92
+  y: 149.62
+  rot: -90.0
+- ref: Q202
+  x: 107.49
+  y: 152.69
+- ref: Q203
+  x: 107.47
+  y: 148.47
+- ref: Q204
+  x: 104.84
+  y: 150.59
+- ref: Q205
+  x: 104.89
+  y: 154.79
+- ref: Q206
+  x: 67.86
+  y: 146.08
+- ref: Q207
+  x: 141.73
+  y: 128.08
+  rot: 180.0
+- ref: Q208
+  x: 79.79
+  y: 169.84
+  rot: 90.0
+- ref: Q209
+  x: 82.12
+  y: 169.54
+  rot: 90.0
+- ref: Q210
+  x: 74.34
+  y: 150.62
+  rot: 90.0
+  side: back
+- ref: Q211
+  x: 86.72
+  y: 156.62
+- ref: Q212
+  x: 83.97
+  y: 157.12
+  rot: -90.0
+- ref: Q213
+  x: 90.69
+  y: 157.69
+  rot: 90.0
+- ref: Q214
+  x: 74.8
+  y: 152.9
   rot: -90.0
   side: back
 - ref: Q301
@@ -4261,6 +4727,55 @@ positions:
 - ref: Q303
   x: 52.99
   y: 163.61
+  side: back
+- ref: Q304
+  x: 42.6
+  y: 163.28
+  rot: -90.0
+  side: back
+- ref: Q305
+  x: 56.92
+  y: 163.32
+  rot: -90.0
+  side: back
+- ref: Q306
+  x: 49.77
+  y: 163.31
+  rot: -90.0
+  side: back
+- ref: Q307
+  x: 44.62
+  y: 156.17
+  rot: 90.0
+  side: back
+- ref: Q401
+  x: 54.72
+  y: 135.32
+  rot: -90.0
+- ref: Q901
+  x: 98.22
+  y: 130.04
+  rot: -90.0
+- ref: Q902
+  x: 75.34
+  y: 129.69
+  rot: -90.0
+- ref: Q903
+  x: 101.67
+  y: 129.72
+  rot: 90.0
+- ref: Q904
+  x: 75.64
+  y: 128.27
+  rot: 180.0
+  side: back
+- ref: Q905
+  x: 102.47
+  y: 146.27
+  rot: -90.0
+- ref: Q906
+  x: 86.5
+  y: 120.09
   side: back
 - ref: R1
   x: 66.34
@@ -4391,15 +4906,15 @@ positions:
   x: 140.14
   y: 132.68
   rot: 180.0
+- ref: R240
+  x: 76.7
+  y: 170.07
+  rot: -90.0
 - ref: R241
   x: 78.77
   y: 151.24
   rot: 180.0
   side: back
-- ref: R242
-  x: 77.65
-  y: 170.07
-  rot: -90.0
 - ref: R243
   x: 78.77
   y: 152.22
@@ -4706,6 +5221,23 @@ positions:
 - ref: R806
   x: 72.87
   y: 167.41
+- ref: R807
+  x: 65.24
+  y: 178.17
+  side: back
+- ref: R808
+  x: 65.24
+  y: 175.29
+  rot: 180.0
+  side: back
+- ref: R809
+  x: 58.99
+  y: 177.33
+  rot: 180.0
+- ref: R810
+  x: 58.99
+  y: 176.33
+  rot: 180.0
 - ref: R811
   x: 127.3
   y: 178.2

@@ -6,12 +6,6 @@ description: "High-voltage isolated flyback (4\u20136V\u2192180V output), LT3957
 tags: [isolation]
 key_ics: [LT3957AEUHE#PBF]
 netlist_source: schematic
-design_rules:
-  layers: 2
-  min_trace: 0.152mm
-  min_clearance: 0.152mm
-  min_drill: 0.254mm
-  min_via: 0.508mm
 components:
 - ref: C1
   value: 100uF
@@ -62,12 +56,10 @@ components:
   value: PESD5V0L1BSLAZ
   footprint: SOD-882
   mpn: PESD5V0L1BSLAZ
-  description: Bidirectional transient-voltage-suppression diode
 - ref: D2
   value: PESD5V0L1BSLAZ
   footprint: SOD-882
   mpn: PESD5V0L1BSLAZ
-  description: Bidirectional transient-voltage-suppression diode
 - ref: D3
   value: MMSZ5258B
   footprint: SOD-123F

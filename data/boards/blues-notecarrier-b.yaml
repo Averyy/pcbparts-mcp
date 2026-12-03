@@ -1,7 +1,7 @@
 name: Blues Notecarrier-B
 slug: blues-notecarrier-b
 source: blues/note-hardware
-format: kicad7
+format: kicad9
 description: MCP73831 LiPo charging, MAX17225 energy harvesting
 tags: [battery-charging, energy-harvesting]
 key_ics: [MCP73831, MAX17225, TPS62748]
@@ -27,9 +27,10 @@ components:
   description: CHIP CAP.CER. 100nF 16V 10% X7R 0402
   voltage: 16V
 - ref: C112
-  value: 10n 1kV
+  value: 10nF
   footprint: '1206'
   description: CHIP CAP.CER. 10nF 1000V 10% X7R 1206
+  voltage: 1000V
 - ref: C115
   value: 100nF
   footprint: '0402'
@@ -57,22 +58,30 @@ components:
   dielectric: X5R
   decouples: U5
 - ref: C13
-  value: 47u 16V-X5R
+  value: 47uF
   footprint: '1206'
   description: CHIP CAP.CER. 47uF 16V 20% X5R 1206
+  voltage: 16V
+  dielectric: X5R
 - ref: C14
-  value: 4.7u 6.3V-X5R
+  value: 4.7uF
   footprint: '0402'
   description: CHIP CAP.CER. 4.7uF 6.3V 20% X5R 0402
+  voltage: 6.3V
+  dielectric: X5R
 - ref: C15
-  value: 10u 10V-X5R
+  value: 10uF
   footprint: '0603'
   description: CHIP CAP.CER. 10uF 10V 10% X5R 0603
+  voltage: 10V
+  dielectric: X5R
   decouples: U4
 - ref: C16
-  value: 10u 10V-X5R
+  value: 10uF
   footprint: '0603'
   description: CHIP CAP.CER. 10uF 10V 10% X5R 0603
+  voltage: 10V
+  dielectric: X5R
   decouples: U4
 - ref: C7
   value: 100nF
@@ -81,16 +90,20 @@ components:
   voltage: 16V
   decouples: U3
 - ref: C8
-  value: 10u 6.3V-X5R
+  value: 10uF
   footprint: '0402'
   temp_range: "-55\xB0..+85\xB0"
   description: CHIP CAP.CER. 10uF 6.3V 20% X5R 0402
+  voltage: 6.3V
+  dielectric: X5R
   decouples: U3
 - ref: C9
-  value: 10u 6.3V-X5R
+  value: 10uF
   footprint: '0402'
   temp_range: "-55\xB0..+85\xB0"
   description: CHIP CAP.CER. 10uF 6.3V 20% X5R 0402
+  voltage: 6.3V
+  dielectric: X5R
   decouples: U3
 - ref: DS14
   value: STPS3H100U
@@ -112,11 +125,13 @@ components:
   footprint: '0603'
   temp_range: "-40\xB0..+105\xB0"
   mpn: SF-0603F150-2
+  description: FUSE FAST 1.5A 32V 0603 SF-0603F150-2 BOURNS SMT
 - ref: F2
   value: 3.5A/32V
   footprint: '0603'
   mpn: 0603SFV350F/32-2
   temp_range: "-55\xB0..+125\xB0"
+  description: FUSE FAST 3.5A 32V 0603 0603SFV350F/32-2 LITTELFUSE SMT
 - ref: J19
   value: MICROUSB-B
   footprint: J-5-0065-FOS-MICROUSB10118192
@@ -622,5 +637,5 @@ copper_pours:
 - net: VUSB
   layers: [B.Cu]
 - net: ''
-  layers: [B.Cu, F&B.Cu, F.Cu]
+  layers: [B.Cu, F.Cu]
   keepout: true

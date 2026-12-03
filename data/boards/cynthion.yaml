@@ -2,9 +2,9 @@ name: Cynthion
 slug: cynthion
 source: greatscottgadgets/cynthion-hardware
 format: kicad7
-description: USB 2.0 HS PHY (USB3343-CP), Lattice FPGA (LFE5U-12F)
-tags: [fpga]
-key_ics: [USB3343-CP, LFE5U-12F]
+description: 'USB 2.0 analysis and development platform: Lattice FPGA (LFE5U-12F), three USB 2.0 HS ULPI PHYs (USB3343-CP)'
+tags: [fpga, power-protection]
+key_ics: [LFE5U-12F, USB3343-CP, FUSB302B, ATSAMD11, PAC1954]
 outline:
   width_mm: 56.0
   height_mm: 56.0
@@ -98,7 +98,7 @@ components:
   manufacturer: Samsung
   mpn: CL10A225KP8NNNC
   description: CAP CER 2.2UF 10V X5R 0603
-  decouples: U12
+  decouples: U11
 - ref: C20
   value: 2.2uF
   footprint: '0603'
@@ -250,7 +250,7 @@ components:
   manufacturer: Samsung
   mpn: CL10A225KP8NNNC
   description: CAP CER 2.2UF 10V X5R 0603
-  decouples: U15
+  decouples: IC1
 - ref: C40
   value: 100nF
   footprint: '0402'
@@ -258,12 +258,59 @@ components:
   manufacturer: Samsung
   description: CAP CER 0.1UF 25V X5R 0402
   decouples: U1
+- ref: C41
+  value: 1uF
+  footprint: '0402'
+  mpn: CL05A105MQ5NNNC
+  manufacturer: Samsung
+  description: CAP CER 1UF 6.3V X5R 0402 20%
+  decouples: U2
+- ref: C42
+  value: 1uF
+  footprint: '0402'
+  mpn: CL05A105MQ5NNNC
+  manufacturer: Samsung
+  description: CAP CER 1UF 6.3V X5R 0402 20%
+  decouples: U9
+- ref: C43
+  value: 1uF
+  footprint: '0402'
+  mpn: CL05A105MQ5NNNC
+  manufacturer: Samsung
+  description: CAP CER 1UF 6.3V X5R 0402 20%
+- ref: C44
+  value: 100nF
+  footprint: '0402'
+  mpn: CL05A104KA5NNNC
+  manufacturer: Samsung
+  description: CAP CER 0.1UF 25V X5R 0402
+  decouples: U9
+- ref: C45
+  value: 100nF
+  footprint: '0402'
+  mpn: CL05A104KA5NNNC
+  manufacturer: Samsung
+  description: CAP CER 0.1UF 25V X5R 0402
+- ref: C46
+  value: 100nF
+  footprint: '0402'
+  mpn: CL05A104KA5NNNC
+  manufacturer: Samsung
+  description: CAP CER 0.1UF 25V X5R 0402
+  decouples: U11
 - ref: C47
   value: 330pF
   footprint: '0402'
   mpn: CL05C331JB5NNNC
   manufacturer: Samsung
   description: CAP CER 330PF 50V C0G/NP0 0402
+- ref: C48
+  value: 1uF
+  footprint: '0402'
+  mpn: CL05A105MQ5NNNC
+  manufacturer: Samsung
+  description: CAP CER 1UF 6.3V X5R 0402 20%
+  decouples: U11
 - ref: C49
   value: 1uF
   footprint: '0402'
@@ -278,6 +325,12 @@ components:
   manufacturer: Samsung
   description: CAP CER 1UF 6.3V X5R 0402 20%
   decouples: U10
+- ref: C50
+  value: 1uF
+  footprint: '0402'
+  mpn: CL05A105MQ5NNNC
+  manufacturer: Samsung
+  description: CAP CER 1UF 6.3V X5R 0402 20%
 - ref: C51
   value: 100nF
   footprint: '0402'
@@ -296,6 +349,31 @@ components:
   mpn: CL05C331JB5NNNC
   manufacturer: Samsung
   description: CAP CER 330PF 50V C0G/NP0 0402
+- ref: C54
+  value: 330pF
+  footprint: '0402'
+  mpn: CL05C331JB5NNNC
+  manufacturer: Samsung
+  description: CAP CER 330PF 50V C0G/NP0 0402
+- ref: C55
+  value: 330pF
+  footprint: '0402'
+  mpn: CL05C331JB5NNNC
+  manufacturer: Samsung
+  description: CAP CER 330PF 50V C0G/NP0 0402
+- ref: C56
+  value: 1uF
+  footprint: '0402'
+  mpn: CL05A105MQ5NNNC
+  manufacturer: Samsung
+  description: CAP CER 1UF 6.3V X5R 0402 20%
+  decouples: U13
+- ref: C57
+  value: 100nF
+  footprint: '0402'
+  mpn: CL05A104KA5NNNC
+  manufacturer: Samsung
+  description: CAP CER 0.1UF 25V X5R 0402
 - ref: C58
   value: 1uF
   footprint: '0402'
@@ -309,7 +387,7 @@ components:
   mpn: CL05A105MQ5NNNC
   manufacturer: Samsung
   description: CAP CER 1UF 6.3V X5R 0402 20%
-  decouples: U15
+  decouples: U2
 - ref: C6
   value: 1uF
   footprint: '0402'
@@ -323,7 +401,7 @@ components:
   mpn: CL05A105MQ5NNNC
   manufacturer: Samsung
   description: CAP CER 1UF 6.3V X5R 0402 20%
-  decouples: U15
+  decouples: U10
 - ref: C61
   value: 100nF
   footprint: '0402'
@@ -357,6 +435,20 @@ components:
   manufacturer: Samsung
   description: CAP CER 0.1UF 25V X5R 0402
   decouples: U10
+- ref: C66
+  value: 100nF
+  footprint: '0402'
+  mpn: CL05A104KA5NNNC
+  manufacturer: Samsung
+  description: CAP CER 0.1UF 25V X5R 0402
+  decouples: U11
+- ref: C67
+  value: 100nF
+  footprint: '0402'
+  mpn: CL05A104KA5NNNC
+  manufacturer: Samsung
+  description: CAP CER 0.1UF 25V X5R 0402
+  decouples: U9
 - ref: C7
   value: 100nF
   footprint: '0402'
@@ -446,7 +538,7 @@ components:
   description: CAP CER 0.1UF 25V X5R 0402
   decouples: IC1
 - ref: D1
-  value: D
+  value: U1D
   footprint: SOD-123FL
   manufacturer: Yangzhou Yangjie
   mpn: U1D
@@ -481,11 +573,6 @@ components:
   footprint: DFN1006-2
   manufacturer: Nexperia
   mpn: BZX884-B24,315
-- ref: D16
-  value: 6.2V zener
-  footprint: DFN1006-2
-  manufacturer: Nexperia
-  mpn: BZX884-B6V2,315
 - ref: D17
   value: 5.6V zener
   footprint: DFN1006-2
@@ -506,11 +593,6 @@ components:
   footprint: '0603'
   mpn: OSR50603C1E
   manufacturer: OptoSupply
-- ref: D20
-  value: 6.2V zener
-  footprint: DFN1006-2
-  manufacturer: Nexperia
-  mpn: BZX884-B6V2,315
 - ref: D21
   value: 5.6V zener
   footprint: DFN1006-2
@@ -591,7 +673,7 @@ components:
   mpn: OSVX0603C1E
   manufacturer: OptoSupply
 - ref: D8
-  value: D
+  value: U1D
   footprint: SOD-123FL
   manufacturer: Yangzhou Yangjie
   mpn: U1D
@@ -630,7 +712,7 @@ components:
   description: CMC 130MA 2LN 28 OHM SMD
   pin_count: 4
 - ref: IC1
-  value: ECP5
+  value: LFE5U-12F-6BG256C
   footprint: lattice_cabga256
   manufacturer: Lattice
   mpn: LFE5U-12F-6BG256C
@@ -693,8 +775,8 @@ components:
   value: USB-A
   footprint: USB_A_Kycon_KUSBXHT-SB-AS1N-B30-NF_Horizontal
   manufacturer: Jing Extension of the Electronic Co.
-  description: USB A TYPE RECEPTACLE, SHORT BODY
   lcsc: C42411
+  description: USB A TYPE RECEPTACLE, SHORT BODY
   pin_count: 5
 - ref: J4
   value: USB-C
@@ -711,14 +793,6 @@ components:
   description: CONN RCPT 30POS SMD GOLD
   pin_count: 31
   nc_pins: {Pin_1: '1', Pin_30: '30'}
-- ref: J6
-  value: MCU_SWD
-  footprint: SWD_CONNECTOR_LARGE_BOX
-  manufacturer: Samtec
-  mpn: FTSH-105-01-F-D-K
-  description: CONN HEADER VERT 10POS 1.27MM
-  pin_count: 10
-  nc_pins: {SWO/TDO: '6', KEY: '7', NC/TDI: '8'}
 - ref: J7
   value: 2x6 2.54mm header
   footprint: 2X6_P2.54mm
@@ -961,12 +1035,6 @@ components:
   mpn: RC0402FR-070RL
   manufacturer: Yageo
   description: RES 0 OHM JUMPER 1/16W 0402
-- ref: R117
-  value: 0ohm
-  footprint: '0402'
-  mpn: RC0402FR-070RL
-  manufacturer: Yageo
-  description: RES 0 OHM JUMPER 1/16W 0402
 - ref: R118
   value: 1kohm
   footprint: '0402'
@@ -1026,6 +1094,19 @@ components:
   manufacturer: Yageo
   mpn: RC0402JR-0720KL
   description: RES SMD 20K OHM 5% 1/16W 0402
+- ref: R18
+  value: 8.06kohm
+  footprint: '0402'
+  manufacturer: Panasonic
+  mpn: ERJ-2RKF8061X
+  description: RES SMD 8.06K OHM 1% 1/10W 0402
+  pulldown: /TARGET Port/TARGET PHY/RBIAS
+- ref: R19
+  value: 20kohm
+  footprint: '0402'
+  manufacturer: Yageo
+  mpn: RC0402JR-0720KL
+  description: RES SMD 20K OHM 5% 1/16W 0402
 - ref: R2
   value: 20mohm
   footprint: '0603'
@@ -1033,6 +1114,19 @@ components:
   mpn: ERJ-3BWFR020V
   description: RES 0.02 OHM 1% 1/3W 0603
   pin_count: 4
+- ref: R20
+  value: 8.06kohm
+  footprint: '0402'
+  manufacturer: Panasonic
+  mpn: ERJ-2RKF8061X
+  description: RES SMD 8.06K OHM 1% 1/10W 0402
+  pulldown: /AUX Port/AUX PHY/RBIAS
+- ref: R21
+  value: 20kohm
+  footprint: '0402'
+  manufacturer: Yageo
+  mpn: RC0402JR-0720KL
+  description: RES SMD 20K OHM 5% 1/16W 0402
 - ref: R22
   value: 10kohm
   footprint: '0402'
@@ -1040,6 +1134,20 @@ components:
   manufacturer: Yageo
   description: RES 10K OHM 5% 1/16W 0402
   pulldown: /CONTROL Port/CONTROL_PHY.nRESET
+- ref: R23
+  value: 10kohm
+  footprint: '0402'
+  mpn: RC0402JR-0710KL
+  manufacturer: Yageo
+  description: RES 10K OHM 5% 1/16W 0402
+  pulldown: /FPGA Banks 6 and 7/TARGET_PHY.nRESET
+- ref: R24
+  value: 10kohm
+  footprint: '0402'
+  mpn: RC0402JR-0710KL
+  manufacturer: Yageo
+  description: RES 10K OHM 5% 1/16W 0402
+  pulldown: /AUX Port/AUX_PHY.nRESET
 - ref: R25
   value: 820kohm
   footprint: '0402'
@@ -1116,6 +1224,12 @@ components:
   manufacturer: Yageo
   description: RES 5.1K OHM 5% 1/16W 0402
   pulldown: /CONTROL Port/CONTROL_CC2
+- ref: R36
+  value: 0ohm
+  footprint: '0402'
+  mpn: RC0402FR-070RL
+  manufacturer: Yageo
+  description: RES 0 OHM JUMPER 1/16W 0402
 - ref: R38
   value: 2.2kohm
   footprint: '0402'
@@ -1123,13 +1237,6 @@ components:
   manufacturer: Yageo
   description: RES 2.2K OHM 5% 1/16W 0402
   pullup: /AUX Port/AUX_TYPE_C.SCL
-- ref: R39
-  value: 10kohm
-  footprint: '0402'
-  mpn: RC0402JR-0710KL
-  manufacturer: Yageo
-  description: RES 10K OHM 5% 1/16W 0402
-  pullup: /AUX Port/AUX_TYPE_C.nINT
 - ref: R4
   value: 8.06kohm
   footprint: '0402'
@@ -1351,7 +1458,7 @@ components:
   manufacturer: Panasonic
   mpn: ERJ-2GEJ333X
   description: RES SMD 33K OHM 5% 1/10W 0402
-  pulldown: D16.A
+  pulldown: Q10.C1
 - ref: R71
   value: 2.2kohm
   footprint: '0402'
@@ -1396,7 +1503,7 @@ components:
   manufacturer: Panasonic
   mpn: ERJ-2GEJ333X
   description: RES SMD 33K OHM 5% 1/10W 0402
-  pulldown: D20.A
+  pulldown: Q10.C2
 - ref: R78
   value: 2.2kohm
   footprint: '0402'
@@ -1423,20 +1530,6 @@ components:
   mpn: ERJ-2RKF1872X
   description: RES SMD 18.7K OHM 1% 1/10W 0402
   pulldown: D21.A
-- ref: R81
-  value: 57.6kohm
-  footprint: '0402'
-  manufacturer: Yageo
-  mpn: RC0402FR-0757K6L
-  description: RES 57.6K OHM 1% 1/16W 0402
-  pullup: U3.ADJ/NC
-- ref: R82
-  value: 18.7kohm
-  footprint: '0402'
-  manufacturer: Panasonic
-  mpn: ERJ-2RKF1872X
-  description: RES SMD 18.7K OHM 1% 1/10W 0402
-  pulldown: U3.ADJ/NC
 - ref: R83
   value: 2.2kohm
   footprint: '0402'
@@ -1451,20 +1544,6 @@ components:
   manufacturer: Yageo
   description: RES 2.2K OHM 5% 1/16W 0402
   pullup: /FPGA Banks 0 and 1/MON.SDA
-- ref: R85
-  value: 10kohm
-  footprint: '0402'
-  mpn: RC0402JR-0710KL
-  manufacturer: Yageo
-  description: RES 10K OHM 5% 1/16W 0402
-  pullup: /FPGA Banks 0 and 1/MON.SLOW
-- ref: R86
-  value: 10kohm
-  footprint: '0402'
-  mpn: RC0402JR-0710KL
-  manufacturer: Yageo
-  description: RES 10K OHM 5% 1/16W 0402
-  pullup: /FPGA Banks 0 and 1/MON.GPIO
 - ref: R87
   value: 5.1kohm
   footprint: '0402'
@@ -1538,19 +1617,54 @@ components:
   manufacturer: Panasonic
   description: RES SMD 100K OHM 5% 1/10W 0402
   pulldown: D29.A
-- ref: R99
-  value: 10kohm
+- ref: R97
+  value: 2.2kohm
   footprint: '0402'
-  mpn: RC0402JR-0710KL
+  mpn: RC0402JR-072K2L
   manufacturer: Yageo
-  description: RES 10K OHM 5% 1/16W 0402
-  pullup: /AUX Port/AUX_TYPE_C.nFAULT
+  description: RES 2.2K OHM 5% 1/16W 0402
+  pullup: /FPGA Banks 0 and 1/TARGET_C.SDA
+- ref: R98
+  value: 2.2kohm
+  footprint: '0402'
+  mpn: RC0402JR-072K2L
+  manufacturer: Yageo
+  description: RES 2.2K OHM 5% 1/16W 0402
+  pullup: /FPGA Banks 0 and 1/TARGET_C.SCL
 - ref: RN1
   value: 33ohm
   footprint: R_Array_Convex_4x0402
   manufacturer: Yageo
   mpn: YC124-JR-0733RL
   description: RES ARRAY 4 RES 33 OHM 0804
+  pin_count: 8
+- ref: RN10
+  value: 0ohm
+  footprint: R_Array_Convex_4x0402
+  manufacturer: Yageo
+  mpn: YC124-JR-070RL
+  description: RES ARRAY 4 RES ZERO OHM 0804
+  pin_count: 8
+- ref: RN11
+  value: 0ohm
+  footprint: R_Array_Convex_4x0402
+  manufacturer: Yageo
+  mpn: YC124-JR-070RL
+  description: RES ARRAY 4 RES ZERO OHM 0804
+  pin_count: 8
+- ref: RN12
+  value: 0ohm
+  footprint: R_Array_Convex_4x0402
+  manufacturer: Yageo
+  mpn: YC124-JR-070RL
+  description: RES ARRAY 4 RES ZERO OHM 0804
+  pin_count: 8
+- ref: RN13
+  value: 0ohm
+  footprint: R_Array_Convex_4x0402
+  manufacturer: Yageo
+  mpn: YC124-JR-070RL
+  description: RES ARRAY 4 RES ZERO OHM 0804
   pin_count: 8
 - ref: RN2
   value: 33ohm
@@ -1594,23 +1708,40 @@ components:
   mpn: YC124-JR-070RL
   description: RES ARRAY 4 RES ZERO OHM 0804
   pin_count: 8
+- ref: RN8
+  value: 0ohm
+  footprint: R_Array_Convex_4x0402
+  manufacturer: Yageo
+  mpn: YC124-JR-070RL
+  description: RES ARRAY 4 RES ZERO OHM 0804
+  pin_count: 8
+- ref: RN9
+  value: 0ohm
+  footprint: R_Array_Convex_4x0402
+  manufacturer: Yageo
+  mpn: YC124-JR-070RL
+  description: RES ARRAY 4 RES ZERO OHM 0804
+  pin_count: 8
 - ref: SW1
   value: BTN_PROGRAM
   footprint: SW_Tactile_SPST_Angled_TC-1109DE-B-F
   manufacturer: XKB
   mpn: TC-1109DE-B-F
+  description: SWITCH TACTILE SPST-NO 0.05A 12V
   pin_count: 3
 - ref: SW2
   value: BTN_RESET
   footprint: SW_Tactile_SPST_Angled_TC-1109DE-B-F
   manufacturer: XKB
   mpn: TC-1109DE-B-F
+  description: SWITCH TACTILE SPST-NO 0.05A 12V
   pin_count: 3
 - ref: SW3
   value: BTN_USER
   footprint: SW_Tactile_SPST_Angled_TC-1109DE-B-F
   manufacturer: XKB
   mpn: TC-1109DE-B-F
+  description: SWITCH TACTILE SPST-NO 0.05A 12V
   pin_count: 3
 - ref: U1
   value: PAC1954
@@ -1627,6 +1758,14 @@ components:
   description: DRAM 64Mb HyperRAM x8, 166MHz, Ind temp, 3.0V
   pin_count: 24
   nc_pins: {RFU@A2: A2, RFU@A5: A5, RFU/PSC: B5, RFU@C2: C2, RFU/nPSC: C5}
+- ref: U11
+  value: USB3343-CP
+  footprint: VQFN-24-1EP_4x4
+  manufacturer: Microchip
+  mpn: USB3343-CP
+  description: IC TRANSCEIVER 1/1 24QFN
+  pin_count: 25
+  nc_pins: {XO: '20'}
 - ref: U12
   value: FUSB302B
   footprint: WQFN-14-1EP_2.5x2.5
@@ -1634,6 +1773,13 @@ components:
   mpn: FUSB302BMPX
   description: IC USB TYPE C CTLR PROGR 14-MLP
   pin_count: 15
+- ref: U13
+  value: DPO2036
+  footprint: Diodes_UQFN2020-12_Type-B
+  manufacturer: Diodes Inc.
+  mpn: DPO2036DBB-7
+  description: DATALINE OVER VOLTAGE PROTECTION
+  pin_count: 13
 - ref: U14
   value: DPO2036
   footprint: Diodes_UQFN2020-12_Type-B
@@ -1641,14 +1787,6 @@ components:
   mpn: DPO2036DBB-7
   description: DATALINE OVER VOLTAGE PROTECTION
   pin_count: 13
-- ref: U15
-  value: 1V8REG
-  footprint: SOT-23-5
-  manufacturer: Microchip
-  mpn: MIC5504-1.8YM5-TR
-  description: IC REG LINEAR 1.8V 300MA SOT23-5
-  pin_count: 5
-  nc_pins: {NC: '4'}
 - ref: U16
   value: PI3USB102G
   footprint: Diodes_10-TQFN_ZL
@@ -1656,6 +1794,13 @@ components:
   mpn: PI3USB102GZLEX
   description: IC USB 2.0 SWITCH 2:1 10TQFN
   pin_count: 10
+- ref: U2
+  value: FUSB302B
+  footprint: WQFN-14-1EP_2.5x2.5
+  manufacturer: onsemi
+  mpn: FUSB302BMPX
+  description: IC USB TYPE C CTLR PROGR 14-MLP
+  pin_count: 15
 - ref: U3
   value: 3V3REG
   footprint: DFN-8-1EP_3x3
@@ -1695,6 +1840,14 @@ components:
   description: IC FLASH 32M SPI 133MHZ 8SOIC
   pin_count: 8
 - ref: U8
+  value: USB3343-CP
+  footprint: VQFN-24-1EP_4x4
+  manufacturer: Microchip
+  mpn: USB3343-CP
+  description: IC TRANSCEIVER 1/1 24QFN
+  pin_count: 25
+  nc_pins: {XO: '20'}
+- ref: U9
   value: USB3343-CP
   footprint: VQFN-24-1EP_4x4
   manufacturer: Microchip
@@ -1757,10 +1910,18 @@ nets:
   - C39.1
   - C4.1
   - C40.1
+  - C41.1
+  - C42.1
+  - C44.1
+  - C46.1
+  - C48.1
   - C49.1
+  - C56.1
   - C58.1
   - C59.1
   - C61.1
+  - C66.1
+  - C67.1
   - C73.1
   - C74.1
   - C79.1
@@ -1808,7 +1969,6 @@ nets:
   - IC1.VCCIO8
   - J5.Pin_15
   - J5.Pin_16
-  - J6.VTref
   - J7.Pin_12
   - J7.Pin_6
   - J8.Pin_12
@@ -1825,8 +1985,8 @@ nets:
   - R25.1
   - R32.2
   - R33.1
+  - R36.2
   - R38.1
-  - R39.1
   - R4.1
   - R43.1
   - R52.1
@@ -1834,21 +1994,25 @@ nets:
   - R6.1
   - R7.1
   - R8.1
-  - R81.1
   - R83.1
   - R84.1
-  - R85.1
-  - R86.1
   - R87.1
   - R9.1
-  - R99.1
+  - R97.1
+  - R98.1
   - U1.VDD
+  - U11.CLKOUT
+  - U11.ID
+  - U11.VBAT
+  - U11.VDD33
+  - U11.VDDIO
   - U12.VDD@3
   - U12.VDD@4
+  - U13.VSYS
   - U14.VSYS
-  - U15.EN
-  - U15.VIN
   - U16.VCC
+  - U2.VDD@3
+  - U2.VDD@4
   - U3.OUT
   - U4.EN
   - U4.VIN
@@ -1861,6 +2025,11 @@ nets:
   - U8.VBAT
   - U8.VDD33
   - U8.VDDIO
+  - U9.CLKOUT
+  - U9.ID
+  - U9.VBAT
+  - U9.VDD33
+  - U9.VDDIO
   - Y1.EN
   - Y1.VDD
 - name: +5V
@@ -1872,8 +2041,42 @@ nets:
   - D9.K
   - U3.EN
   - U3.IN
+- name: /AUX Port/AUX PHY/CLK
+  pins: [RN8.R1.2, U11.REFCLK/XI]
+- name: /AUX Port/AUX PHY/DATA0
+  pins: [RN9.R1.2, U11.DATA0]
+- name: /AUX Port/AUX PHY/DATA1
+  pins: [RN9.R2.2, U11.DATA1]
+- name: /AUX Port/AUX PHY/DATA2
+  pins: [RN9.R3.2, U11.DATA2]
+- name: /AUX Port/AUX PHY/DATA3
+  pins: [RN9.R4.2, U11.DATA3]
+- name: /AUX Port/AUX PHY/DATA4
+  pins: [RN10.R1.2, U11.DATA4]
+- name: /AUX Port/AUX PHY/DATA5
+  pins: [RN10.R2.2, U11.DATA5]
+- name: /AUX Port/AUX PHY/DATA6
+  pins: [RN10.R3.2, U11.DATA6]
+- name: /AUX Port/AUX PHY/DATA7
+  pins: [RN10.R4.2, U11.DATA7]
+- name: /AUX Port/AUX PHY/DIR
+  pins: [RN8.R3.2, U11.DIR]
+- name: /AUX Port/AUX PHY/NXT
+  pins: [RN8.R4.2, U11.NXT]
+- name: /AUX Port/AUX PHY/PHY_D+
+  pins: [FL1.1, U11.D+]
+- name: /AUX Port/AUX PHY/PHY_D-
+  pins: [FL1.3, U11.D-]
+- name: /AUX Port/AUX PHY/RBIAS
+  pins: [R20.2, U11.RBIAS]
+- name: /AUX Port/AUX PHY/STP
+  pins: [RN8.R2.2, U11.STP]
 - name: /AUX Port/AUX PHY/VBUS_CLAMPED
-  pins: [D15.K, R44.1, U12.VBUS]
+  pins: [D15.K, R21.1, R44.1, U12.VBUS]
+- name: /AUX Port/AUX PHY/VBUS_SENSE
+  pins: [R21.2, U11.VBUS]
+- name: /AUX Port/AUX PHY/VDD18
+  pins: [C50.1, U11.VDD18]
 - name: /AUX Port/AUX Type C Controller/CC1
   pins: [C52.1, J1.CC1, U14.CC1C]
 - name: /AUX Port/AUX Type C Controller/CC1S
@@ -1888,6 +2091,32 @@ nets:
   pins: [FL1.2, J1.D+@A6, J1.D+@B6]
 - name: /AUX Port/AUX_D-
   pins: [FL1.4, J1.D-@A7, J1.D-@B7]
+- name: /AUX Port/AUX_PHY.CLK
+  pins: [IC1.PR8A, RN8.R1.1]
+- name: /AUX Port/AUX_PHY.DATA0
+  pins: [IC1.PR14A, RN9.R1.1]
+- name: /AUX Port/AUX_PHY.DATA1
+  pins: [IC1.PR14B, RN9.R2.1]
+- name: /AUX Port/AUX_PHY.DATA2
+  pins: [IC1.PR20A, RN9.R3.1]
+- name: /AUX Port/AUX_PHY.DATA3
+  pins: [IC1.PR20B, RN9.R4.1]
+- name: /AUX Port/AUX_PHY.DATA4
+  pins: [IC1.PR23B, RN10.R1.1]
+- name: /AUX Port/AUX_PHY.DATA5
+  pins: [IC1.PR23A, RN10.R2.1]
+- name: /AUX Port/AUX_PHY.DATA6
+  pins: [IC1.PR23D, RN10.R3.1]
+- name: /AUX Port/AUX_PHY.DATA7
+  pins: [IC1.PR23C, RN10.R4.1]
+- name: /AUX Port/AUX_PHY.DIR
+  pins: [IC1.PR11D, RN8.R3.1]
+- name: /AUX Port/AUX_PHY.NXT
+  pins: [IC1.PR11C, RN8.R4.1]
+- name: /AUX Port/AUX_PHY.STP
+  pins: [IC1.PR8B, RN8.R2.1]
+- name: /AUX Port/AUX_PHY.nRESET
+  pins: [IC1.PR17C, R24.1, U11.nRESET]
 - name: /AUX Port/AUX_SBU1
   pins: [J1.SBU1, U14.SBU2C]
 - name: /AUX Port/AUX_SBU2
@@ -1901,9 +2130,9 @@ nets:
 - name: /AUX Port/AUX_TYPE_C.SDA
   pins: [IC1.PR14C, R33.2, U12.SDA]
 - name: /AUX Port/AUX_TYPE_C.nFAULT
-  pins: [IC1.PR20C, R99.2, U14.FAULTB]
+  pins: [IC1.PR20C, U14.FAULTB]
 - name: /AUX Port/AUX_TYPE_C.nINT
-  pins: [IC1.PR14D, R39.2, U12.INT_N]
+  pins: [IC1.PR14D, U12.INT_N]
 - name: /CONTROL Port/CONTROL PHY/CLK
   pins: [RN5.R1.2, U8.REFCLK/XI]
 - name: /CONTROL Port/CONTROL PHY/DATA0
@@ -2011,13 +2240,11 @@ nets:
 - name: /Debugger/LED14
   pins: [D14.K, U6.PA27]
 - name: /Debugger/MCU_SWCLK
-  pins: [J6.SWCLK/TCK, R111.2, U6.PA30/SWCLK]
-- name: /Debugger/MCU_SWDIO
-  pins: [J6.SWDIO/TMS, U6.PA31/SWDIO]
+  pins: [R111.2, U6.PA30/SWCLK]
 - name: /Debugger/nBTN_PROGRAM
   pins: [C76.1, R104.1, U6.PA02]
 - name: /Debugger/nBTN_RESET
-  pins: [J6.nRESET, R105.1, R25.2, SW2.1]
+  pins: [R105.1, R25.2, SW2.1]
 - name: /Expansion Interfaces/A1
   pins: [J7.Pin_1, RN1.R1.2]
 - name: /Expansion Interfaces/A10
@@ -2159,15 +2386,27 @@ nets:
 - name: /FPGA Banks 0 and 1/LED5
   pins: [IC1.PT49B, R26.2]
 - name: /FPGA Banks 0 and 1/MON.GPIO
-  pins: [IC1.PT20B, R86.2, U1.GPIO/nALERT2]
+  pins: [IC1.PT20B, U1.GPIO/nALERT2]
 - name: /FPGA Banks 0 and 1/MON.SCL
   pins: [IC1.PT24B, R83.2, U1.SCL]
 - name: /FPGA Banks 0 and 1/MON.SDA
   pins: [IC1.PT27A, R84.2, U1.SDA]
 - name: /FPGA Banks 0 and 1/MON.SLOW
-  pins: [IC1.PT22A, R85.2, U1.SLOW/nALERT]
+  pins: [IC1.PT22A, U1.SLOW/nALERT]
 - name: /FPGA Banks 0 and 1/MON.nPWRDN
   pins: [IC1.PT13B, R87.2, U1.nPWRDN]
+- name: /FPGA Banks 0 and 1/TARGET_C.SBU1S
+  pins: [IC1.PT4A, U13.SBU1S]
+- name: /FPGA Banks 0 and 1/TARGET_C.SBU2S
+  pins: [IC1.PT9A, U13.SBU2S]
+- name: /FPGA Banks 0 and 1/TARGET_C.SCL
+  pins: [IC1.PT6B, R98.2, U2.SCL]
+- name: /FPGA Banks 0 and 1/TARGET_C.SDA
+  pins: [IC1.PT11A, R97.2, U2.SDA]
+- name: /FPGA Banks 0 and 1/TARGET_C.nFAULT
+  pins: [IC1.PT9B, U13.FAULTB]
+- name: /FPGA Banks 0 and 1/TARGET_C.nINT
+  pins: [IC1.PT6A, U2.INT_N]
 - name: /FPGA Banks 2 and 3/nAUX_VBUS_IN_EN
   pins: [IC1.PR29C, R78.2]
 - name: /FPGA Banks 2 and 3/nBTN_USER
@@ -2212,6 +2451,32 @@ nets:
   pins: [IC1.PL38A, R58.2]
 - name: /FPGA Banks 6 and 7/TARGET_FS_MONITOR_D-
   pins: [IC1.PL38B, R57.2]
+- name: /FPGA Banks 6 and 7/TARGET_PHY.CLK
+  pins: [IC1.PL44B, RN11.R1.1]
+- name: /FPGA Banks 6 and 7/TARGET_PHY.DATA0
+  pins: [IC1.PL38C, RN12.R1.1]
+- name: /FPGA Banks 6 and 7/TARGET_PHY.DATA1
+  pins: [IC1.PL35B, RN12.R2.1]
+- name: /FPGA Banks 6 and 7/TARGET_PHY.DATA2
+  pins: [IC1.PL32B, RN12.R3.1]
+- name: /FPGA Banks 6 and 7/TARGET_PHY.DATA3
+  pins: [IC1.PL35A, RN12.R4.1]
+- name: /FPGA Banks 6 and 7/TARGET_PHY.DATA4
+  pins: [IC1.PL35D, RN13.R1.1]
+- name: /FPGA Banks 6 and 7/TARGET_PHY.DATA5
+  pins: [IC1.PL32A, RN13.R2.1]
+- name: /FPGA Banks 6 and 7/TARGET_PHY.DATA6
+  pins: [IC1.PL26D, RN13.R3.1]
+- name: /FPGA Banks 6 and 7/TARGET_PHY.DATA7
+  pins: [IC1.PL26C, RN13.R4.1]
+- name: /FPGA Banks 6 and 7/TARGET_PHY.DIR
+  pins: [IC1.PL41B, RN11.R3.1]
+- name: /FPGA Banks 6 and 7/TARGET_PHY.NXT
+  pins: [IC1.PL38D, RN11.R4.1]
+- name: /FPGA Banks 6 and 7/TARGET_PHY.STP
+  pins: [IC1.PL41D, RN11.R2.1]
+- name: /FPGA Banks 6 and 7/TARGET_PHY.nRESET
+  pins: [IC1.PL41C, R23.1, U9.nRESET]
 - name: /Power Distribution and Monitoring/nPOWER_GOOD
   pins:
   - Q16.C1
@@ -2221,14 +2486,57 @@ nets:
   - R114.2
   - R115.2
   - R116.2
-  - R117.2
   - R43.2
+- name: /TARGET Port/TARGET PHY/CLK
+  pins: [RN11.R1.2, U9.REFCLK/XI]
+- name: /TARGET Port/TARGET PHY/DATA0
+  pins: [RN12.R1.2, U9.DATA0]
+- name: /TARGET Port/TARGET PHY/DATA1
+  pins: [RN12.R2.2, U9.DATA1]
+- name: /TARGET Port/TARGET PHY/DATA2
+  pins: [RN12.R3.2, U9.DATA2]
+- name: /TARGET Port/TARGET PHY/DATA3
+  pins: [RN12.R4.2, U9.DATA3]
+- name: /TARGET Port/TARGET PHY/DATA4
+  pins: [RN13.R1.2, U9.DATA4]
+- name: /TARGET Port/TARGET PHY/DATA5
+  pins: [RN13.R2.2, U9.DATA5]
+- name: /TARGET Port/TARGET PHY/DATA6
+  pins: [RN13.R3.2, U9.DATA6]
+- name: /TARGET Port/TARGET PHY/DATA7
+  pins: [RN13.R4.2, U9.DATA7]
+- name: /TARGET Port/TARGET PHY/DIR
+  pins: [RN11.R3.2, U9.DIR]
+- name: /TARGET Port/TARGET PHY/NXT
+  pins: [RN11.R4.2, U9.NXT]
 - name: /TARGET Port/TARGET PHY/PHY_D+
-  pins: [FL2.1, FL4.1]
+  pins: [FL2.1, FL4.1, U9.D+]
 - name: /TARGET Port/TARGET PHY/PHY_D-
-  pins: [FL2.3, FL4.3]
+  pins: [FL2.3, FL4.3, U9.D-]
+- name: /TARGET Port/TARGET PHY/RBIAS
+  pins: [R18.2, U9.RBIAS]
+- name: /TARGET Port/TARGET PHY/STP
+  pins: [RN11.R2.2, U9.STP]
 - name: /TARGET Port/TARGET PHY/VBUS_CLAMPED
-  pins: [D18.K, R45.1]
+  pins: [D18.K, R19.1, R45.1, U2.VBUS]
+- name: /TARGET Port/TARGET PHY/VBUS_SENSE
+  pins: [R19.2, U9.VBUS]
+- name: /TARGET Port/TARGET PHY/VDD18
+  pins: [C43.1, U9.VDD18]
+- name: /TARGET Port/TARGET Type C Controller/CC1
+  pins: [C54.1, J4.CC1, U13.CC1C]
+- name: /TARGET Port/TARGET Type C Controller/CC1S
+  pins: [U13.CC1S, U2.CC1@10, U2.CC1@11]
+- name: /TARGET Port/TARGET Type C Controller/CC2
+  pins: [C55.1, J4.CC2, U13.CC2C]
+- name: /TARGET Port/TARGET Type C Controller/CC2S
+  pins: [U13.CC2S, U2.CC2@1, U2.CC2@14]
+- name: /TARGET Port/TARGET Type C Controller/SBU1
+  pins: [J4.SBU1, U13.SBU1C]
+- name: /TARGET Port/TARGET Type C Controller/SBU2
+  pins: [J4.SBU2, U13.SBU2C]
+- name: /TARGET Port/TARGET Type C Controller/VCONN
+  pins: [C45.1, R36.1, U2.VCONN@12, U2.VCONN@13]
 - name: /TARGET Port/TARGET_A_D+
   pins: [FL2.2, J3.D+, R58.1]
 - name: /TARGET Port/TARGET_A_D-
@@ -2245,7 +2553,6 @@ nets:
   pins: [D25.K, J1.VBUS@A4, J1.VBUS@A9, J1.VBUS@B4, J1.VBUS@B9, R42.4]
 - name: AUX_VBUS_IN
   pins:
-  - D20.K
   - Q10.E2
   - Q12.S
   - Q4.D
@@ -2261,7 +2568,6 @@ nets:
   pins: [D23.K, J2.VBUS@A4, J2.VBUS@A9, J2.VBUS@B4, J2.VBUS@B9, R1.1]
 - name: CONTROL_VBUS_IN
   pins:
-  - D16.K
   - Q1.D
   - Q10.E1
   - Q9.S
@@ -2306,12 +2612,24 @@ nets:
   - C39.2
   - C4.2
   - C40.2
+  - C41.2
+  - C42.2
+  - C43.2
+  - C44.2
+  - C45.2
+  - C46.2
   - C47.2
+  - C48.2
   - C49.2
   - C5.2
+  - C50.2
   - C51.2
   - C52.2
   - C53.2
+  - C54.2
+  - C55.2
+  - C56.2
+  - C57.2
   - C58.2
   - C59.2
   - C6.2
@@ -2321,6 +2639,8 @@ nets:
   - C63.2
   - C64.2
   - C65.2
+  - C66.2
+  - C67.2
   - C7.2
   - C73.2
   - C74.2
@@ -2417,22 +2737,22 @@ nets:
   - J5.Pin_17
   - J5.Pin_2
   - J5.Pin_29
-  - J6.GND@3
-  - J6.GND@5
-  - J6.GNDDetect
   - J7.Pin_11
   - J7.Pin_5
   - J8.Pin_11
   - J8.Pin_5
   - Q16.E1
   - R102.2
-  - R117.1
   - R119.2
   - R12.2
   - R120.1
   - R14.2
   - R16.1
+  - R18.1
+  - R20.1
   - R22.2
+  - R23.2
+  - R24.2
   - R34.1
   - R35.1
   - R41.2
@@ -2446,7 +2766,6 @@ nets:
   - R77.2
   - R79.2
   - R80.2
-  - R82.2
   - R89.2
   - R90.1
   - R91.1
@@ -2465,14 +2784,19 @@ nets:
   - U10.VSS
   - U10.VSSQ@C1
   - U10.VSSQ@E5
+  - U11.GND
   - U12.GND@15
   - U12.GND@8
   - U12.GND@9
+  - U13.GND@11
+  - U13.GND@13
   - U14.GND@11
   - U14.GND@13
-  - U15.GND
   - U16.GND
   - U16.nOE
+  - U2.GND@15
+  - U2.GND@8
+  - U2.GND@9
   - U3.GND@4
   - U3.GND@9
   - U4.GND
@@ -2480,6 +2804,7 @@ nets:
   - U6.GND
   - U7.GND
   - U8.GND
+  - U9.GND
   - Y1.GND
 - name: Net-(D1-A)
   pins: [D1.A, Q12.D]
@@ -2494,7 +2819,7 @@ nets:
 - name: Net-(D14-A)
   pins: [D14.A, R11.2]
 - name: Net-(D16-A)
-  pins: [D16.A, Q10.C1, Q9.G, R68.2, R70.1]
+  pins: [Q10.C1, Q9.G, R68.2, R70.1]
 - name: Net-(D17-A)
   pins: [D17.A, R73.1]
 - name: Net-(D17-K)
@@ -2502,7 +2827,7 @@ nets:
 - name: Net-(D2-K)
   pins: [D2.K, R26.1]
 - name: Net-(D20-A)
-  pins: [D20.A, Q10.C2, Q12.G, R75.2, R77.1]
+  pins: [Q10.C2, Q12.G, R75.2, R77.1]
 - name: Net-(D21-A)
   pins: [D21.A, R80.1]
 - name: Net-(D21-K)
@@ -2593,14 +2918,14 @@ nets:
   pins: [R101.2, R104.2, SW1.1]
 - name: Net-(R106-Pad2)
   pins: [R106.2, R107.2, SW3.1]
+- name: Net-(U13-CB)
+  pins: [C57.1, U13.CB]
 - name: Net-(U14-CB)
   pins: [C63.1, U14.CB]
 - name: Net-(U16-1D+)
   pins: [FL3.4, U16.1D+]
 - name: Net-(U16-1D-)
   pins: [FL3.2, U16.1D-]
-- name: Net-(U3-ADJ/NC)
-  pins: [R81.2, R82.1, U3.ADJ/NC]
 - name: Net-(U6-PA03)
   pins: [R118.2, U6.PA03]
 - name: Net-(U6-PA07)
@@ -2652,7 +2977,6 @@ nets:
   - U10.VCC
   - U10.VCCQ@D1
   - U10.VCCQ@E4
-  - U15.VOUT
 positions:
 - ref: C1
   x: 125.1
@@ -2810,9 +3134,41 @@ positions:
   x: 134.2
   y: 107.9
   rot: 90.0
+- ref: C41
+  x: 143.5
+  y: 107.9
+  rot: 180.0
+- ref: C42
+  x: 147.5
+  y: 82.9
+  rot: 180.0
+  side: back
+- ref: C43
+  x: 144.6
+  y: 81.5
+  rot: -90.0
+  side: back
+- ref: C44
+  x: 148.6
+  y: 82.4
+  rot: 90.0
+- ref: C45
+  x: 146.9
+  y: 109.1
+  rot: 90.0
+  side: back
+- ref: C46
+  x: 115.5
+  y: 98.6
+  side: back
 - ref: C47
   x: 110.2
   y: 85.2
+  rot: 90.0
+  side: back
+- ref: C48
+  x: 117.2
+  y: 100.7
   rot: 90.0
   side: back
 - ref: C49
@@ -2822,6 +3178,11 @@ positions:
 - ref: C5
   x: 145.4
   y: 97.7
+  side: back
+- ref: C50
+  x: 118.5
+  y: 98.1
+  rot: 180.0
   side: back
 - ref: C51
   x: 115.7
@@ -2838,6 +3199,24 @@ positions:
   y: 109.7
   rot: 90.0
   side: back
+- ref: C54
+  x: 153.8
+  y: 109.7
+  rot: 90.0
+  side: back
+- ref: C55
+  x: 153.8
+  y: 107.8
+  rot: -90.0
+  side: back
+- ref: C56
+  x: 149.4
+  y: 112.3
+  rot: 180.0
+- ref: C57
+  x: 149.4
+  y: 108.3
+  rot: 180.0
 - ref: C58
   x: 114.5
   y: 104.7
@@ -2872,6 +3251,15 @@ positions:
   x: 146.8
   y: 97.5
   rot: -90.0
+  side: back
+- ref: C66
+  x: 116.7
+  y: 102.6
+  rot: -90.0
+- ref: C67
+  x: 145.1
+  y: 84.5
+  rot: 90.0
   side: back
 - ref: C7
   x: 132.7
@@ -2967,10 +3355,6 @@ positions:
   y: 103.3
   rot: -90.0
   side: back
-- ref: D16
-  x: 108.1
-  y: 92.5
-  side: back
 - ref: D17
   x: 109.9
   y: 90.0
@@ -2988,11 +3372,6 @@ positions:
   x: 114.5
   y: 112.0
   rot: -90.0
-- ref: D20
-  x: 109.7
-  y: 100.8
-  rot: -90.0
-  side: back
 - ref: D21
   x: 107.7
   y: 101.8
@@ -3136,9 +3515,6 @@ positions:
   x: 127.3
   y: 105.7
   rot: 180.0
-- ref: J6
-  x: 137.1
-  y: 68.6
 - ref: J7
   x: 126.92
   y: 115.5
@@ -3307,10 +3683,6 @@ positions:
   y: 91.9
   rot: 90.0
   side: back
-- ref: R117
-  x: 151.7
-  y: 75.7
-  side: back
 - ref: R118
   x: 128.2
   y: 79.91
@@ -3354,15 +3726,44 @@ positions:
   x: 113.0
   y: 87.4
   side: back
+- ref: R18
+  x: 146.6
+  y: 81.0
+  rot: 90.0
+  side: back
+- ref: R19
+  x: 147.8
+  y: 79.91
+  rot: -90.0
+  side: back
 - ref: R2
   x: 154.8
   y: 88.5
+  rot: 90.0
+  side: back
+- ref: R20
+  x: 119.0
+  y: 100.1
+  side: back
+- ref: R21
+  x: 117.7
+  y: 104.9
   rot: 90.0
   side: back
 - ref: R22
   x: 117.9
   y: 89.5
   rot: 90.0
+  side: back
+- ref: R23
+  x: 145.6
+  y: 81.5
+  rot: -90.0
+  side: back
+- ref: R24
+  x: 118.5
+  y: 99.1
+  rot: 180.0
   side: back
 - ref: R25
   x: 150.1
@@ -3424,15 +3825,15 @@ positions:
   y: 85.2
   rot: -90.0
   side: back
+- ref: R36
+  x: 145.8
+  y: 108.51
+  rot: 90.0
+  side: back
 - ref: R38
   x: 120.8
   y: 105.3
   rot: 180.0
-  side: back
-- ref: R39
-  x: 121.5
-  y: 106.9
-  rot: 90.0
   side: back
 - ref: R4
   x: 145.91
@@ -3644,16 +4045,6 @@ positions:
   x: 108.5
   y: 102.9
   side: back
-- ref: R81
-  x: 116.3
-  y: 68.33
-  rot: 180.0
-  side: back
-- ref: R82
-  x: 115.1
-  y: 69.4
-  rot: 180.0
-  side: back
 - ref: R83
   x: 133.5
   y: 109.6
@@ -3662,16 +4053,6 @@ positions:
 - ref: R84
   x: 133.5
   y: 110.6
-  rot: 180.0
-  side: back
-- ref: R85
-  x: 135.0
-  y: 110.09
-  rot: 90.0
-  side: back
-- ref: R86
-  x: 135.6
-  y: 111.8
   rot: 180.0
   side: back
 - ref: R87
@@ -3724,16 +4105,32 @@ positions:
   x: 149.9
   y: 104.5
   side: back
-- ref: R99
-  x: 120.3
-  y: 106.9
-  rot: 90.0
+- ref: R97
+  x: 140.4
+  y: 104.2
+  side: back
+- ref: R98
+  x: 140.39
+  y: 105.3
   side: back
 - ref: RN1
   x: 130.45
   y: 113.9
   rot: -90.0
   side: back
+- ref: RN10
+  x: 121.6
+  y: 92.9
+  rot: 180.0
+- ref: RN11
+  x: 141.5
+  y: 81.7
+- ref: RN12
+  x: 141.1
+  y: 84.3
+- ref: RN13
+  x: 141.1
+  y: 87.2
 - ref: RN2
   x: 129.0
   y: 111.2
@@ -3761,6 +4158,14 @@ positions:
   x: 121.4
   y: 83.5
   rot: 180.0
+- ref: RN8
+  x: 121.6
+  y: 98.4
+  rot: 180.0
+- ref: RN9
+  x: 121.6
+  y: 95.45
+  rot: 180.0
 - ref: SW1
   x: 106.7
   y: 70.5
@@ -3781,19 +4186,28 @@ positions:
   x: 146.0
   y: 98.5
   rot: 180.0
+- ref: U11
+  x: 117.0
+  y: 99.0
+  rot: -90.0
 - ref: U12
   x: 118.7
   y: 106.7
   rot: 90.0
+- ref: U13
+  x: 149.4
+  y: 110.3
+  rot: 180.0
 - ref: U14
   x: 114.5
   y: 106.7
-- ref: U15
-  x: 145.6
-  y: 105.3
 - ref: U16
   x: 115.2
   y: 83.2
+- ref: U2
+  x: 145.2
+  y: 110.3
+  rot: -90.0
 - ref: U3
   x: 113.6
   y: 67.5
@@ -3818,6 +4232,9 @@ positions:
   x: 118.0
   y: 88.0
   rot: 180.0
+- ref: U9
+  x: 145.5
+  y: 83.0
 - ref: Y1
   x: 137.3
   y: 106.5

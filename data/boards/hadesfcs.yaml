@@ -284,22 +284,22 @@ components:
   value: SD103AWS
   footprint: SOD-323
 - ref: FB1
-  value: Ferrite_Bead_Small
+  value: ferrite bead
   footprint: '0402'
 - ref: FB2
-  value: Ferrite_Bead_Small
+  value: ferrite bead
   footprint: '0402'
 - ref: FB3
-  value: Ferrite_Bead_Small
+  value: ferrite bead
   footprint: '0402'
 - ref: FB4
-  value: Ferrite_Bead_Small
+  value: ferrite bead
   footprint: '0402'
 - ref: FB5
-  value: Ferrite_Bead_Small
+  value: ferrite bead
   footprint: '0402'
 - ref: FB6
-  value: Ferrite_Bead_Small
+  value: ferrite bead
   footprint: '0402'
 - ref: FCC1
   value: STM32H753VITx
@@ -607,7 +607,7 @@ components:
 - ref: REG1
   value: MIC26903YJL-TR
   footprint: MIC24054YJLTR
-  description: Switching Voltage Regulators 28V, 9A HyperLight Load  Synchronous DC/DC Buck Regulator SuperSwitcher IIG
+  description: Switching Voltage Regulators 28V, 9A HyperLight Load Synchronous DC/DC Buck Regulator SuperSwitcher IIG
   height: '2'
   manufacturer: Micrel
   mpn: MIC26903YJL-TR

@@ -1,0 +1,1235 @@
+name: CH32V307 Gigabit PHY
+slug: ch32v307-gigabit-phy
+source: cnlohr/cnhardware
+format: kicad8
+description: 'RISC-V MCU (CH32V307WCU6) with Gigabit Ethernet PHY (RTL8211E) on RGMII: gigabit magnetics and RJ45'
+tags: [esd-protection, ethernet, isolation, power-supply]
+key_ics: [CH32V307WCU6, RTL8211E, LM5160]
+outline:
+  width_mm: 90.0
+  height_mm: 60.0
+design_rules:
+  layers: 2
+  min_trace: 0.195mm
+  min_clearance: 0.195mm
+  min_drill: 0.25mm
+  min_via: 0.4mm
+components:
+- ref: C1
+  value: 4.7uF
+  footprint: '0402'
+  lcsc: C368809
+- ref: C10
+  value: 100nF
+  footprint: '0402'
+  lcsc: C1525
+  decouples: U1
+- ref: C11
+  value: 100nF
+  footprint: '0402'
+  lcsc: C1525
+  decouples: U1
+- ref: C12
+  value: 4.7uF
+  footprint: '0402'
+  lcsc: C368809
+- ref: C13
+  value: 100nF
+  footprint: '0402'
+  lcsc: C1525
+- ref: C14
+  value: 100nF
+  footprint: '0402'
+  lcsc: C1525
+- ref: C15
+  value: 100nF
+  footprint: '0402'
+  lcsc: C1525
+- ref: C16
+  value: 4.7uF
+  footprint: '0402'
+  lcsc: C368809
+  decouples: U5
+- ref: C17
+  value: 100nF
+  footprint: '0402'
+  lcsc: C1525
+  decouples: U2
+- ref: C18
+  value: 100nF
+  footprint: '0402'
+  lcsc: C1525
+  decouples: U2
+- ref: C19
+  value: 100nF
+  footprint: '0402'
+  lcsc: C1525
+  decouples: U2
+- ref: C2
+  value: 1uF
+  footprint: '0402'
+  lcsc: C52923
+  decouples: U2
+- ref: C20
+  value: 10nF
+  footprint: '0402'
+  lcsc: C15195
+- ref: C21
+  value: 4.7uF
+  footprint: '0402'
+  lcsc: C368809
+- ref: C24
+  value: 10nF
+  footprint: '0402'
+  lcsc: C15195
+- ref: C25
+  value: 100nF
+  footprint: '0402'
+  lcsc: C1525
+- ref: C26
+  value: 1uF
+  footprint: '0402'
+  lcsc: C52923
+- ref: C29
+  value: 25v10u
+  footprint: 0805
+  lcsc: C15850
+- ref: C3
+  value: 4.7uF
+  footprint: '0402'
+  lcsc: C368809
+  decouples: U3
+- ref: C30
+  value: 25v10u
+  footprint: 0805
+  lcsc: C15850
+- ref: C31
+  value: 22nF
+  footprint: '0402'
+  lcsc: C1532
+- ref: C32
+  value: 4.7uF
+  footprint: '0402'
+  lcsc: C368809
+  decouples: U5
+- ref: C33
+  value: 100nF
+  footprint: '0402'
+  lcsc: C1525
+- ref: C34
+  value: 2.2u100v
+  footprint: '1206'
+  lcsc: C920964
+- ref: C35
+  value: 2.2u100v
+  footprint: '1206'
+  lcsc: C920964
+- ref: C36
+  value: 100v100n
+  footprint: 0805
+  lcsc: C28233
+- ref: C37
+  value: 100nF
+  footprint: '0402'
+  lcsc: C1525
+  decouples: U2
+- ref: C38
+  value: 100nF
+  footprint: '0402'
+  lcsc: C1525
+  decouples: U3
+- ref: C4
+  value: 100nF
+  footprint: '0402'
+  lcsc: C1525
+  decouples: U2
+- ref: C7
+  value: 10nF
+  footprint: '0402'
+  lcsc: C15195
+- ref: C8
+  value: 4.7uF
+  footprint: '0402'
+  lcsc: C368809
+  decouples: U1
+- ref: C9
+  value: 100nF
+  footprint: '0402'
+  lcsc: C1525
+  decouples: U1
+- ref: D1
+  value: USBLC6-2P6-TVS
+  footprint: SOT-666
+  lcsc: C2827693
+  pin_count: 6
+- ref: D2
+  value: 1N4148WS
+  footprint: SOD-323
+  lcsc: C2128
+- ref: D3
+  value: RMBF
+  footprint: TO-269AA
+  lcsc: C7450442
+  pin_count: 4
+- ref: D4
+  value: RMBF
+  footprint: TO-269AA
+  lcsc: C7450442
+  pin_count: 4
+- ref: D5
+  value: 1N4148WS
+  footprint: SOD-323
+  lcsc: C2128
+- ref: D6
+  value: SK34WA
+  footprint: SOD-123F
+  lcsc: C122863
+- ref: D7
+  value: SK34WA
+  footprint: SOD-123F
+  lcsc: C122863
+- ref: D8
+  value: WS2812B
+  footprint: LED_WS2812B-2020_PLCC4_2.0x2.0
+  lcsc: C3646929
+  mpn: WS2812B-2020
+  pin_count: 4
+  nc_pins: {DOUT: '1'}
+- ref: J1
+  value: USB-C
+  footprint: USB-C
+  lcsc: C709358
+  pin_count: 17
+  nc_pins: {SBU1: A8, SBU2: B8}
+- ref: J10
+  value: Barrel
+  footprint: BarrelJack_GCT_DCJ200-10-A_Horizontal
+  lcsc: C136744
+  pin_count: 3
+  nc_pins: {Pin_3: '3'}
+- ref: J11
+  value: USBBYPASS
+  footprint: 1X2_P2.54mm
+  lcsc: C492401
+- ref: J2
+  value: 1x6 2.54mm header
+  footprint: 1X6_P2.54mm
+  lcsc: C37208
+  pin_count: 6
+- ref: J3
+  value: R-RJ45R08P-C000
+  footprint: R-RJ45R08P-C000
+  lcsc: C386757
+  pin_count: 12
+- ref: J4
+  value: 2x10 2.54mm header
+  footprint: 2X10_P2.54mm
+  lcsc: C7501280
+  pin_count: 20
+- ref: J5
+  value: 2x10 2.54mm header
+  footprint: 2X10_P2.54mm
+  lcsc: C7501280
+  pin_count: 20
+- ref: L1
+  value: 2.2uH
+  footprint: L_Taiyo-Yuden_MD-3030
+  lcsc: C19734
+  current: 1.6A
+- ref: L2
+  value: 6.8uH
+  footprint: L_Taiyo-Yuden_MD-4040
+  lcsc: C97036
+  current: 2A
+- ref: R1
+  value: 22ohm
+  footprint: '0402'
+  lcsc: C25092
+- ref: R10
+  value: 4.7kohm
+  footprint: '0402'
+  lcsc: C25900
+  pulldown: RXDLY
+- ref: R11
+  value: 5.1kohm
+  footprint: '0402'
+  lcsc: C258132
+- ref: R17
+  value: 4.7kohm
+  footprint: '0402'
+  lcsc: C25900
+  pulldown: U2.PB2/BOOT1
+- ref: R18
+  value: 4.7kohm
+  footprint: '0402'
+  lcsc: C25900
+  pulldown: U2.BOOT0
+- ref: R2
+  value: 22ohm
+  footprint: '0402'
+  lcsc: C25092
+- ref: R20
+  value: 0ohm
+  footprint: '0402'
+  lcsc: C17168
+- ref: R21
+  value: 0ohm
+  footprint: '0402'
+  lcsc: C17168
+- ref: R22
+  value: 390kohm
+  footprint: '0402'
+  lcsc: C162853
+- ref: R23
+  value: 390kohm
+  footprint: '0402'
+  lcsc: C162853
+- ref: R24
+  value: 25kohm
+  footprint: '0402'
+  lcsc: C25874
+- ref: R25
+  value: 22ohm
+  footprint: '0402'
+  lcsc: C25092
+- ref: R26
+  value: 2.49kohm
+  footprint: '0402'
+  lcsc: C145071
+  tolerance: 1%
+- ref: R27
+  value: 10kohm
+  footprint: '0402'
+  lcsc: C25744
+- ref: R28
+  value: 0ohm
+  footprint: '0402'
+  lcsc: C17168
+- ref: R29
+  value: 2.49kohm
+  footprint: '0402'
+  lcsc: C145071
+  tolerance: 1%
+  pulldown: U7.FB
+- ref: R3
+  value: 5.1kohm
+  footprint: '0402'
+  lcsc: C258132
+  pulldown: J1.CC2
+- ref: R30
+  value: 18kohm
+  footprint: '0402'
+  lcsc: C138044
+  tolerance: 1%
+  pullup: U7.FB
+- ref: R33
+  value: 4.7kohm
+  footprint: '0402'
+  lcsc: C25900
+  pullup: GMII_MDIO
+- ref: R4
+  value: 5.1kohm
+  footprint: '0402'
+  lcsc: C258132
+  pulldown: J1.CC1
+- ref: R5
+  value: 25kohm
+  footprint: '0402'
+  lcsc: C25874
+- ref: R6
+  value: 2.49kohm
+  footprint: '0402'
+  lcsc: C145071
+  tolerance: 1%
+  pulldown: U1.RSET
+- ref: R7
+  value: 0ohm
+  footprint: '0402'
+  lcsc: C17168
+- ref: R8
+  value: 1kohm
+  footprint: '0402'
+  lcsc: C11702
+- ref: R9
+  value: 1kohm
+  footprint: '0402'
+  lcsc: C11702
+- ref: T1
+  value: TNK-TSA021-POE-TRANSFORMER
+  footprint: TNK-TSA021-POE-TRANSFORMER
+  lcsc: C465987
+  pin_count: 8
+- ref: U1
+  value: RTL8211E-VB-CG
+  footprint: QFN-48-1EP_6x6
+  lcsc: C90735
+  pin_count: 49
+  nc_pins: {NC: '12'}
+- ref: U2
+  value: CH32V307WCU6
+  footprint: QFN-68-0.2mmpads-1EP_8x8
+  lcsc: C5142795
+  pin_count: 69
+- ref: U3
+  value: SSP7615-33DFR
+  footprint: xdfn-reg
+  lcsc: C3011523
+  pin_count: 5
+- ref: U4
+  value: G2406S-Gigabit-Magnetics-Transformer
+  footprint: Transformer_Ethernet_YDS_30F-51NL_SO-24_7.1x15.1
+  lcsc: C2827276
+  pin_count: 24
+- ref: U5
+  value: SSP7615-33DFR
+  footprint: xdfn-reg
+  lcsc: C3011523
+  pin_count: 5
+- ref: U6
+  value: LM5160ADNTR
+  footprint: DFN-12-1EP_4x4
+  lcsc: C473375
+  pin_count: 13
+- ref: U7
+  value: MT2492
+  footprint: SOT-23-6
+  lcsc: C89358
+  pin_count: 6
+- ref: Y2
+  value: 8MHz12pF
+  footprint: SMD3225
+  lcsc: C403948
+  pin_count: 4
+nets:
+- name: +12V
+  pins: [C29.1, C30.1, D6.K, J10.Pin_1, R28.2]
+- name: +3.3VA
+  pins: [C16.1, C17.1, C37.1, U2.VDDA, U2.VIO_4, U5.OUT]
+- name: +3V3
+  pins:
+  - C10.1
+  - C11.1
+  - C18.1
+  - C19.1
+  - C2.1
+  - C3.1
+  - C4.1
+  - C8.1
+  - C9.1
+  - D8.VDD
+  - J3.10
+  - J4.Pin_2
+  - R33.2
+  - U1.AVDD33@41
+  - U1.AVDD33@6
+  - U1.DVDD33@15
+  - U1.DVDD33@21
+  - U1.DVDD33@37
+  - U1.ENSWREG
+  - U1.VDDREG@44
+  - U1.VDDREG@45
+  - U2.VDD_1
+  - U2.VDD_2
+  - U2.VDD_3
+  - U2.VIO_1
+  - U2.VIO_2
+  - U2.VIO_3
+  - U3.OUT
+- name: +5V
+  pins:
+  - C1.1
+  - C32.1
+  - C38.1
+  - D7.K
+  - J11.Pin_2
+  - J2.Pin_2
+  - L2.2
+  - R30.2
+  - U3.EN
+  - U3.IN
+  - U5.EN
+  - U5.IN
+- name: CT1
+  pins: [D4.1, U4.MCT4]
+- name: CT2
+  pins: [D3.1, U4.MCT1]
+- name: CT3
+  pins: [D4.2, U4.MCT2]
+- name: CT4
+  pins: [D3.2, U4.MCT3]
+- name: D+
+  pins: [D1.IO1@1, D1.IO1@6, R2.2, U2.PB7/USB2DP]
+- name: D-
+  pins: [D1.IO2@3, D1.IO2@4, R1.2, U2.PB6/USB2DM]
+- name: EPA10
+  pins: [J5.Pin_1, U2.PA10]
+- name: EPA11
+  pins: [J4.Pin_17, U2.PA11/USB1DM]
+- name: EPA12
+  pins: [J4.Pin_18, U2.PA12/USB1DP]
+- name: EPA15
+  pins: [J4.Pin_15, U2.PA15]
+- name: EPA4
+  pins: [J5.Pin_18, U2.PA4/ADC4/DAC0]
+- name: EPA5
+  pins: [J5.Pin_17, U2.PA5/ADC5/DAC1]
+- name: EPA6
+  pins: [J5.Pin_16, U2.PA6/ADC6]
+- name: EPA9
+  pins: [J2.Pin_1, J5.Pin_2, U2.PA9]
+- name: EPB10
+  pins: [J5.Pin_15, U2.PB10]
+- name: EPB11
+  pins: [J5.Pin_14, U2.PB11]
+- name: EPB14
+  pins: [J5.Pin_9, U2.PB14]
+- name: EPB15
+  pins: [D8.DIN, J5.Pin_8, U2.PB15]
+- name: EPB3
+  pins: [J4.Pin_12, U2.PB3]
+- name: EPB4
+  pins: [J4.Pin_9, U2.PB4]
+- name: EPB5
+  pins: [J4.Pin_10, U2.PB5]
+- name: EPB8
+  pins: [J4.Pin_7, U2.PB8]
+- name: EPB9
+  pins: [J4.Pin_8, U2.PB9]
+- name: EPC10
+  pins: [J4.Pin_16, U2.PC10]
+- name: EPC11
+  pins: [J4.Pin_13, U2.PC11]
+- name: EPC12
+  pins: [J4.Pin_14, U2.PC12]
+- name: EPC13
+  pins: [J4.Pin_6, U2.PC13]
+- name: EPC14
+  pins: [J4.Pin_3, U2.PC14]
+- name: EPC15
+  pins: [J4.Pin_4, U2.PC15]
+- name: EPC7
+  pins: [J5.Pin_6, R20.2, U2.PC7/RXN]
+- name: EPC8
+  pins: [J5.Pin_5, U2.PC8/TXP]
+- name: EPC9
+  pins: [J5.Pin_4, U2.PC9/TXN]
+- name: EPD2
+  pins: [J4.Pin_11, U2.PD2]
+- name: EPD8
+  pins: [J5.Pin_13, U2.PD8]
+- name: EPD9
+  pins: [J5.Pin_12, U2.PD9]
+- name: EPE0
+  pins: [J4.Pin_5, U2.PE0]
+- name: GMII_CLK125
+  pins: [U1.CLK125, U2.PB1/ADC9]
+- name: GMII_MDC
+  pins: [J5.Pin_11, U1.MDC, U2.PB12]
+- name: GMII_MDIO
+  pins: [J5.Pin_10, R33.1, U1.MDIO, U2.PB13]
+- name: GMII_RXC
+  pins: [U1.RXC, U2.PC0/ADC10]
+- name: GMII_RXCTL
+  pins: [U1.RXCTL/PHY_AD, U2.PC1/ADC11]
+- name: GMII_RXD0
+  pins: [U1.RXD0/SELRGV, U2.PC2/ADC12]
+- name: GMII_RXD1
+  pins: [U1.RXD1/TXDLY, U2.PC3/ADC13]
+- name: GMII_RXD2
+  pins: [U1.RXD2/AN0, U2.PA0/ADC0]
+- name: GMII_RXD3
+  pins: [U1.RXD3/AN1, U2.PA1/ADC1]
+- name: GMII_TXC
+  pins: [U1.TXC, U2.PA2/ADC2]
+- name: GMII_TXCTL
+  pins: [R21.1, U2.PA3/ADC3]
+- name: GMII_TXD0
+  pins: [U1.TXD0, U2.PA7/ADC7]
+- name: GMII_TXD1
+  pins: [U1.TXD1, U2.PC4/ADC14]
+- name: GMII_TXD2
+  pins: [U1.TXD2, U2.PC5/ADC15]
+- name: GMII_TXD3
+  pins: [U1.TXD3, U2.PB0/ADC8]
+- name: GND
+  pins:
+  - C1.2
+  - C10.2
+  - C11.2
+  - C12.2
+  - C13.2
+  - C14.2
+  - C15.2
+  - C16.2
+  - C17.2
+  - C18.2
+  - C19.2
+  - C2.2
+  - C21.2
+  - C29.2
+  - C3.2
+  - C30.2
+  - C32.2
+  - C33.2
+  - C37.2
+  - C38.2
+  - C4.2
+  - C7.2
+  - C8.2
+  - C9.2
+  - D1.GND
+  - D8.VSS
+  - J1.GND@A1
+  - J1.GND@A12
+  - J1.GND@B1
+  - J1.GND@B12
+  - J1.SHIELD@S1
+  - J10.Pin_2
+  - J2.Pin_6
+  - J3.11
+  - J4.Pin_1
+  - J4.Pin_19
+  - J4.Pin_20
+  - J5.Pin_19
+  - J5.Pin_20
+  - R10.2
+  - R17.1
+  - R18.2
+  - R29.1
+  - R3.2
+  - R4.2
+  - R6.2
+  - T1.SECA-
+  - T1.SECB-
+  - U1.GND@47
+  - U1.GND@49
+  - U2.GND
+  - U2.VSSA
+  - U2.VSS_1
+  - U2.VSS_2
+  - U3.GND@2
+  - U3.GND@5
+  - U5.GND@2
+  - U5.GND@5
+  - U7.GND
+  - Y2.2
+  - Y2.4
+- name: LED0
+  pins: [J3.9, R9.1]
+- name: LED1
+  pins: [J3.12, R8.1]
+- name: NRST
+  pins: [J2.Pin_5, U2.NRST]
+- name: Net-(D2-A)
+  pins: [D2.A, D5.A, T1.BIAS+]
+- name: Net-(D2-K)
+  pins: [C20.2, D2.K, R27.2]
+- name: Net-(D5-K)
+  pins: [D5.K, R25.2]
+- name: Net-(J1-CC1)
+  pins: [J1.CC1, R4.1]
+- name: Net-(J1-CC2)
+  pins: [J1.CC2, R3.1]
+- name: Net-(J1-D+-PadA6)
+  pins: [J1.D+@A6, J1.D+@B6, R2.1]
+- name: Net-(J1-D--PadA7)
+  pins: [J1.D-@A7, J1.D-@B7, R1.1]
+- name: Net-(T1-PRI+)
+  pins: [C24.2, T1.PRI+, U6.SW@11, U6.SW@12]
+- name: Net-(U1-CKXTAL1)
+  pins: [R7.2, U1.CKXTAL1]
+- name: Net-(U1-INTB)
+  pins: [R20.1, U1.INTB]
+- name: Net-(U1-LED0/PHY_AD0)
+  pins: [R9.2, U1.LED0/PHY_AD0]
+- name: Net-(U1-LED1/PHY_AD1)
+  pins: [R8.2, U1.LED1/PHY_AD1]
+- name: Net-(U1-MDI[0]+)
+  pins: ['U1.MDI[0]+', U4.TX1+]
+- name: Net-(U1-MDI[0]-)
+  pins: ['U1.MDI[0]-', U4.TX1-]
+- name: Net-(U1-MDI[1]+)
+  pins: ['U1.MDI[1]+', U4.TX2+]
+- name: Net-(U1-MDI[1]-)
+  pins: ['U1.MDI[1]-', U4.TX2-]
+- name: Net-(U1-MDI[2]+)
+  pins: ['U1.MDI[2]+', U4.TX3+]
+- name: Net-(U1-MDI[2]-)
+  pins: ['U1.MDI[2]-', U4.TX3-]
+- name: Net-(U1-MDI[3]+)
+  pins: ['U1.MDI[3]+', U4.TX4+]
+- name: Net-(U1-MDI[3]-)
+  pins: ['U1.MDI[3]-', U4.TX4-]
+- name: Net-(U1-REG_OUT)
+  pins: [L1.1, U1.REG_OUT]
+- name: Net-(U1-RSET)
+  pins: [R6.1, U1.RSET]
+- name: Net-(U1-TXCTL)
+  pins: [R21.2, U1.TXCTL]
+- name: Net-(U2-BOOT0)
+  pins: [R18.1, U2.BOOT0]
+- name: Net-(U2-PB2/BOOT1)
+  pins: [R17.2, U2.PB2/BOOT1]
+- name: Net-(U2-VBAT)
+  pins: [C21.1, U2.VBAT]
+- name: Net-(U4-MD1+)
+  pins: [J3.1, U4.MD1+]
+- name: Net-(U4-MD1-)
+  pins: [J3.2, U4.MD1-]
+- name: Net-(U4-MD2+)
+  pins: [J3.3, U4.MD2+]
+- name: Net-(U4-MD2-)
+  pins: [J3.6, U4.MD2-]
+- name: Net-(U4-MD3+)
+  pins: [J3.4, U4.MD3+]
+- name: Net-(U4-MD3-)
+  pins: [J3.5, U4.MD3-]
+- name: Net-(U4-MD4+)
+  pins: [J3.7, U4.MD4+]
+- name: Net-(U4-MD4-)
+  pins: [J3.8, U4.MD4-]
+- name: Net-(U4-TCT1)
+  pins: [C7.1, U4.TCT1, U4.TCT2, U4.TCT3, U4.TCT4]
+- name: Net-(U6-BST)
+  pins: [C24.1, U6.BST]
+- name: Net-(U6-EN/UVLO)
+  pins: [R23.2, R24.1, U6.EN/UVLO]
+- name: Net-(U6-FB)
+  pins: [R26.2, R27.1, U6.FB]
+- name: Net-(U6-FPWM)
+  pins: [C26.1, R25.1, U6.FPWM, U6.VCC]
+- name: Net-(U6-RON)
+  pins: [R22.2, U6.RON]
+- name: Net-(U6-SS)
+  pins: [C25.1, U6.SS]
+- name: Net-(U7-BS)
+  pins: [C31.1, U7.BS]
+- name: Net-(U7-EN)
+  pins: [R11.1, U7.EN]
+- name: Net-(U7-FB)
+  pins: [R29.2, R30.1, U7.FB]
+- name: Net-(U7-SW)
+  pins: [C31.2, L2.1, U7.SW]
+- name: Net-(U7-VIN)
+  pins: [C33.1, R11.2, R28.1, U7.VIN]
+- name: OSCI
+  pins: [U2.PD0/OSCIN, Y2.3]
+- name: OSCO
+  pins: [U2.PD1/OSCOUT, Y2.1]
+- name: PHY_10
+  pins:
+  - C12.1
+  - C13.1
+  - C14.1
+  - C15.1
+  - L1.2
+  - U1.AVDD10@3
+  - U1.AVDD10@40
+  - U1.AVDD10@9
+  - U1.DVDD10@28
+  - U1.DVDD10@36
+- name: PHY_CKTAL
+  pins: [J5.Pin_3, R7.1, U2.PA8]
+- name: PHY_RSTB
+  pins: [J5.Pin_7, U1.PHYRSTB, U2.PC6/RXP]
+- name: POE+
+  pins:
+  - C34.1
+  - C35.1
+  - C36.1
+  - D3.+
+  - D4.+
+  - R22.1
+  - R23.1
+  - R5.1
+  - U6.VIN
+- name: POE-
+  pins:
+  - C20.1
+  - C25.2
+  - C26.2
+  - C34.2
+  - C35.2
+  - C36.2
+  - D3.-
+  - D4.-
+  - R24.2
+  - R26.1
+  - R5.2
+  - T1.BIAS-
+  - T1.PRI-
+  - U6.AGND@1
+  - U6.AGND@13
+  - U6.PGND
+- name: POE-MO
+  pins: [D6.A, T1.SECA+, T1.SECB+]
+- name: RXDLY
+  pins: [R10.1, U1.LED2/RXDLY]
+- name: SWCLK
+  pins: [J2.Pin_4, U2.PA14/SWCLK]
+- name: SWIO
+  pins: [J2.Pin_3, U2.PA13/SWIO]
+- name: VB
+  pins:
+  - D1.VB
+  - D7.A
+  - J1.VBUS@A4
+  - J1.VBUS@A9
+  - J1.VBUS@B4
+  - J1.VBUS@B9
+  - J11.Pin_1
+positions:
+- ref: C1
+  x: 109.99
+  y: 79.88
+  rot: 180.0
+- ref: C10
+  x: 151.65
+  y: 63.05
+  rot: 90.0
+- ref: C11
+  x: 146.56
+  y: 61.35
+  rot: -90.0
+- ref: C12
+  x: 154.07
+  y: 59.89
+  rot: 180.0
+- ref: C13
+  x: 154.8
+  y: 54.24
+  rot: 60.0
+- ref: C14
+  x: 148.71
+  y: 61.82
+  rot: -90.0
+- ref: C15
+  x: 143.97
+  y: 55.53
+  rot: 180.0
+- ref: C16
+  x: 130.94
+  y: 79.34
+  rot: 180.0
+- ref: C17
+  x: 135.27
+  y: 53.78
+- ref: C18
+  x: 123.99
+  y: 58.44
+  rot: 90.0
+- ref: C19
+  x: 132.98
+  y: 60.37
+- ref: C2
+  x: 135.51
+  y: 66.04
+  rot: 90.0
+- ref: C20
+  x: 177.22
+  y: 87.07
+  rot: -90.0
+- ref: C21
+  x: 134.43
+  y: 59.91
+  rot: -90.0
+- ref: C24
+  x: 181.37
+  y: 77.25
+  rot: 180.0
+- ref: C25
+  x: 177.76
+  y: 83.15
+- ref: C26
+  x: 180.64
+  y: 84.11
+  rot: 180.0
+- ref: C29
+  x: 150.74
+  y: 78.36
+  rot: -90.0
+- ref: C3
+  x: 135.47
+  y: 76.12
+  rot: 180.0
+- ref: C30
+  x: 152.95
+  y: 78.36
+  rot: -90.0
+- ref: C31
+  x: 111.59
+  y: 83.46
+- ref: C32
+  x: 126.99
+  y: 80.37
+- ref: C33
+  x: 114.87
+  y: 85.38
+  rot: 90.0
+- ref: C34
+  x: 178.45
+  y: 72.96
+- ref: C35
+  x: 173.48
+  y: 73.04
+  rot: 180.0
+- ref: C36
+  x: 174.92
+  y: 83.1
+- ref: C37
+  x: 133.52
+  y: 50.02
+  rot: 180.0
+- ref: C38
+  x: 133.85
+  y: 78.78
+  rot: 90.0
+- ref: C4
+  x: 127.08
+  y: 49.69
+  rot: 90.0
+- ref: C7
+  x: 159.32
+  y: 65.7
+- ref: C8
+  x: 148.2
+  y: 51.31
+  rot: 90.0
+- ref: C9
+  x: 151.02
+  y: 51.33
+  rot: 90.0
+- ref: D1
+  x: 110.89
+  y: 57.09
+  rot: 180.0
+- ref: D2
+  x: 175.77
+  y: 86.49
+  rot: 90.0
+- ref: D3
+  x: 180.36
+  y: 69.02
+- ref: D4
+  x: 172.53
+  y: 69.02
+- ref: D5
+  x: 179.29
+  y: 85.89
+  rot: 180.0
+- ref: D6
+  x: 152.58
+  y: 75.3
+- ref: D7
+  x: 108.74
+  y: 53.1
+  rot: 180.0
+- ref: D8
+  x: 116.34
+  y: 53.68
+  rot: 180.0
+- ref: J1
+  x: 98.73
+  y: 56.71
+  rot: -90.0
+- ref: J10
+  x: 142.9
+  y: 75.9
+- ref: J11
+  x: 107.56
+  y: 49.0
+  rot: 90.0
+- ref: J2
+  x: 98.68
+  y: 65.13
+- ref: J3
+  x: 179.44
+  y: 56.18
+  rot: 90.0
+- ref: J4
+  x: 132.87
+  y: 67.35
+  rot: -90.0
+- ref: J5
+  x: 110.13
+  y: 41.93
+  rot: 90.0
+- ref: L1
+  x: 153.96
+  y: 62.17
+- ref: L2
+  x: 115.03
+  y: 81.82
+  rot: 90.0
+- ref: R1
+  x: 108.06
+  y: 56.47
+- ref: R10
+  x: 141.81
+  y: 58.21
+  rot: -90.0
+- ref: R11
+  x: 114.55
+  y: 87.99
+- ref: R17
+  x: 129.14
+  y: 46.36
+  rot: -90.0
+- ref: R18
+  x: 128.91
+  y: 62.82
+  rot: -130.0
+- ref: R2
+  x: 106.0
+  y: 57.52
+- ref: R20
+  x: 137.13
+  y: 43.66
+  rot: 180.0
+- ref: R21
+  x: 142.41
+  y: 54.55
+- ref: R22
+  x: 174.94
+  y: 81.42
+- ref: R23
+  x: 175.63
+  y: 79.81
+  rot: -90.0
+- ref: R24
+  x: 174.06
+  y: 79.19
+- ref: R25
+  x: 181.49
+  y: 85.77
+  rot: -90.0
+- ref: R26
+  x: 180.7
+  y: 83.14
+- ref: R27
+  x: 181.94
+  y: 87.23
+  rot: 180.0
+- ref: R28
+  x: 116.15
+  y: 86.79
+- ref: R29
+  x: 109.04
+  y: 86.64
+  rot: -90.0
+- ref: R3
+  x: 104.92
+  y: 59.3
+  rot: -90.0
+- ref: R30
+  x: 108.94
+  y: 88.11
+  rot: 180.0
+- ref: R33
+  x: 125.77
+  y: 47.65
+  rot: -90.0
+- ref: R4
+  x: 104.57
+  y: 54.28
+  rot: 90.0
+- ref: R5
+  x: 182.02
+  y: 72.88
+  rot: 180.0
+- ref: R6
+  x: 147.74
+  y: 61.37
+  rot: -90.0
+- ref: R7
+  x: 145.22
+  y: 66.95
+- ref: R8
+  x: 164.32
+  y: 66.01
+  rot: 180.0
+- ref: R9
+  x: 164.3
+  y: 67.15
+  rot: 180.0
+- ref: T1
+  x: 163.51
+  y: 83.01
+- ref: U1
+  x: 149.49
+  y: 56.35
+  rot: 180.0
+- ref: U2
+  x: 129.31
+  y: 55.29
+  rot: 180.0
+- ref: U3
+  x: 136.35
+  y: 78.62
+  rot: 180.0
+- ref: U4
+  x: 161.96
+  y: 56.45
+  rot: 180.0
+- ref: U5
+  x: 130.97
+  y: 81.09
+  rot: 180.0
+- ref: U6
+  x: 179.24
+  y: 80.24
+- ref: U7
+  x: 111.79
+  y: 85.8
+- ref: Y2
+  x: 138.3
+  y: 60.04
+  rot: 90.0
+copper_pours:
+- net: +12V
+  layers: [F.Cu]
+- net: +3.3VA
+  layers: [B.Cu, F.Cu]
+- net: +3V3
+  layers: [B.Cu, F.Cu]
+- net: +5V
+  layers: [B.Cu, F.Cu]
+- net: CT1
+  layers: [B.Cu, F.Cu]
+- net: CT2
+  layers: [B.Cu, F.Cu]
+- net: CT3
+  layers: [B.Cu, F.Cu]
+- net: CT4
+  layers: [B.Cu, F.Cu]
+- net: D+
+  layers: [B.Cu, F.Cu]
+- net: D-
+  layers: [B.Cu, F.Cu]
+- net: EPA10
+  layers: [F.Cu]
+- net: EPA11
+  layers: [F.Cu]
+- net: EPA12
+  layers: [F.Cu]
+- net: EPA15
+  layers: [F.Cu]
+- net: EPA4
+  layers: [B.Cu, F.Cu]
+- net: EPA5
+  layers: [B.Cu, F.Cu]
+- net: EPA6
+  layers: [B.Cu, F.Cu]
+- net: EPA9
+  layers: [B.Cu, F.Cu]
+- net: EPB10
+  layers: [F.Cu]
+- net: EPB11
+  layers: [F.Cu]
+- net: EPB14
+  layers: [F.Cu]
+- net: EPB15
+  layers: [B.Cu, F.Cu]
+- net: EPB3
+  layers: [F.Cu]
+- net: EPB4
+  layers: [F.Cu]
+- net: EPB5
+  layers: [F.Cu]
+- net: EPB8
+  layers: [F.Cu]
+- net: EPB9
+  layers: [F.Cu]
+- net: EPC10
+  layers: [F.Cu]
+- net: EPC11
+  layers: [F.Cu]
+- net: EPC12
+  layers: [F.Cu]
+- net: EPC13
+  layers: [F.Cu]
+- net: EPC14
+  layers: [F.Cu]
+- net: EPC15
+  layers: [F.Cu]
+- net: EPC7
+  layers: [F.Cu]
+- net: EPC8
+  layers: [F.Cu]
+- net: EPC9
+  layers: [F.Cu]
+- net: EPD2
+  layers: [F.Cu]
+- net: EPD8
+  layers: [F.Cu]
+- net: EPD9
+  layers: [F.Cu]
+- net: EPE0
+  layers: [F.Cu]
+- net: GMII_CLK125
+  layers: [B.Cu, F.Cu]
+- net: GMII_MDC
+  layers: [B.Cu, F.Cu]
+- net: GMII_MDIO
+  layers: [B.Cu, F.Cu]
+- net: GMII_RXC
+  layers: [B.Cu, F.Cu]
+- net: GMII_RXCTL
+  layers: [B.Cu, F.Cu]
+- net: GMII_RXD0
+  layers: [B.Cu, F.Cu]
+- net: GMII_RXD1
+  layers: [B.Cu, F.Cu]
+- net: GMII_RXD2
+  layers: [B.Cu, F.Cu]
+- net: GMII_RXD3
+  layers: [B.Cu, F.Cu]
+- net: GMII_TXC
+  layers: [B.Cu, F.Cu]
+- net: GMII_TXCTL
+  layers: [B.Cu, F.Cu]
+- net: GMII_TXD0
+  layers: [B.Cu, F.Cu]
+- net: GMII_TXD1
+  layers: [B.Cu, F.Cu]
+- net: GMII_TXD2
+  layers: [B.Cu, F.Cu]
+- net: GMII_TXD3
+  layers: [B.Cu, F.Cu]
+- net: GND
+  layers: [B.Cu, F&B.Cu, F.Cu]
+- net: LED0
+  layers: [F.Cu]
+- net: LED1
+  layers: [F.Cu]
+- net: NRST
+  layers: [B.Cu, F.Cu]
+- net: OSCI
+  layers: [F.Cu]
+- net: OSCO
+  layers: [F.Cu]
+- net: PHY_10
+  layers: [B.Cu, F.Cu]
+- net: PHY_CKTAL
+  layers: [B.Cu, F.Cu]
+- net: PHY_RSTB
+  layers: [B.Cu, F.Cu]
+- net: POE+
+  layers: [F.Cu]
+- net: POE-
+  layers: [B.Cu, F&B.Cu, F.Cu]
+- net: POE-MO
+  layers: [F.Cu]
+- net: RXDLY
+  layers: [F.Cu]
+- net: SWCLK
+  layers: [B.Cu, F.Cu]
+- net: SWIO
+  layers: [B.Cu, F.Cu]
+- net: TCXOO
+  layers: [F.Cu]
+- net: VB
+  layers: [B.Cu, F.Cu]
+- net: ''
+  layers: [F&B.Cu]
+  keepout: true

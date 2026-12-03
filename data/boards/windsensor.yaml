@@ -1,0 +1,1430 @@
+name: Windsensor
+slug: windsensor
+source: kristofkatzenberger/windsensor
+format: kicad9
+description: 'ESP32-S3 battery sensor node on USB-C (ESP32-S3-WROOM-1): Li-ion charger with power path (BQ25628E)'
+tags:
+- battery-charging
+- display
+- esd-protection
+- power-supply
+- pressure-sensor
+- sensors
+- usb-pd
+key_ics: [ESP32-S3-WROOM-1, BQ25628E, TPS63805, AP33772, DPS368, BMI270]
+outline:
+  width_mm: 70.0
+  height_mm: 70.0
+design_rules:
+  layers: 4
+  min_trace: 0.2mm
+  min_clearance: 0.15mm
+  min_drill: 0.15mm
+  min_via: 0.3mm
+components:
+- ref: C1
+  value: 10uF
+  footprint: '0402'
+- ref: C10
+  value: 47nF
+  footprint: '0402'
+- ref: C11
+  value: 100nF
+  footprint: '0402'
+- ref: C12
+  value: 10uF
+  footprint: '0402'
+- ref: C13
+  value: 4.7uF
+  footprint: '0402'
+- ref: C14
+  value: 22uF
+  footprint: '0402'
+  decouples: U1
+- ref: C15
+  value: 1uF
+  footprint: '0402'
+- ref: C16
+  value: 1uF
+  footprint: '0402'
+  decouples: IC2
+- ref: C17
+  value: 1uF
+  footprint: '0402'
+  decouples: IC2
+- ref: C18
+  value: 22uF
+  footprint: '0402'
+  decouples: U14
+- ref: C19
+  value: 100nF
+  footprint: '0402'
+  decouples: U3
+- ref: C2
+  value: 100nF
+  footprint: '0402'
+- ref: C20
+  value: 1uF
+  footprint: '0402'
+- ref: C21
+  value: 100nF
+  footprint: '0402'
+- ref: C22
+  value: 100nF
+  footprint: '0402'
+  decouples: U4
+- ref: C23
+  value: 100nF
+  footprint: '0402'
+  decouples: U5
+- ref: C24
+  value: 100nF
+  footprint: '0402'
+  decouples: U6
+- ref: C25
+  value: 100nF
+  footprint: '0402'
+  decouples: U4
+- ref: C26
+  value: 100nF
+  footprint: '0402'
+  decouples: U5
+- ref: C27
+  value: 100nF
+  footprint: '0402'
+  decouples: U6
+- ref: C28
+  value: 100nF
+  footprint: '0402'
+  decouples: U7
+- ref: C29
+  value: 100nF
+  footprint: '0402'
+  decouples: U8
+- ref: C3
+  value: 1uF
+  footprint: '0402'
+- ref: C30
+  value: 100nF
+  footprint: '0402'
+  decouples: U9
+- ref: C31
+  value: 100nF
+  footprint: '0402'
+  decouples: U7
+- ref: C32
+  value: 100nF
+  footprint: '0402'
+  decouples: U8
+- ref: C33
+  value: 100nF
+  footprint: '0402'
+  decouples: U9
+- ref: C34
+  value: 100nF
+  footprint: '0402'
+  decouples: U10
+- ref: C35
+  value: 100nF
+  footprint: '0402'
+  decouples: U11
+- ref: C36
+  value: 100nF
+  footprint: '0402'
+  decouples: U10
+- ref: C37
+  value: 100nF
+  footprint: '0402'
+  decouples: U11
+- ref: C38
+  value: 100nF
+  footprint: '0402'
+  decouples: U12
+- ref: C39
+  value: 100nF
+  footprint: '0402'
+  decouples: U12
+- ref: C4
+  value: 10uF
+  footprint: '0402'
+  decouples: IC1
+- ref: C40
+  value: 100nF
+  footprint: '0402'
+  decouples: U13
+- ref: C41
+  value: 100nF
+  footprint: '0402'
+  decouples: U13
+- ref: C42
+  value: 2.2uF
+  footprint: '0402'
+- ref: C43
+  value: 100nF
+  footprint: '0402'
+  decouples: IC3
+- ref: C44
+  value: 100nF
+  footprint: '0402'
+  decouples: IC3
+- ref: C45
+  value: 100nF
+  footprint: '0402'
+  decouples: U14
+- ref: C46
+  value: 1uF
+  footprint: '0402'
+  decouples: U3
+- ref: C47
+  value: 100nF
+  footprint: '0402'
+  decouples: U3
+- ref: C5
+  value: 100nF
+  footprint: '0402'
+- ref: C6
+  value: 100nF
+  footprint: '0402'
+- ref: C7
+  value: 10uF
+  footprint: '0402'
+  decouples: U2
+- ref: C8
+  value: 22uF
+  footprint: '0402'
+  decouples: U2
+- ref: C9
+  value: 10uF
+  footprint: '0402'
+- ref: D1
+  value: LED WHITE
+  footprint: '0603'
+- ref: D2
+  value: LED RED
+  footprint: '0603'
+- ref: D3
+  value: LESD5D5.0CT1G
+  footprint: LESD5D50CT1G
+  height: '0.7'
+  manufacturer: LRC
+  mpn: LESD5D5.0CT1G
+  description: Transient Voltage Suppressors for ESD Protection
+- ref: D4
+  value: LESD5D5.0CT1G
+  footprint: LESD5D50CT1G
+  height: '0.7'
+  manufacturer: LRC
+  mpn: LESD5D5.0CT1G
+  description: Transient Voltage Suppressors for ESD Protection
+- ref: IC1
+  value: AP33772SDKZ-13-FA01
+  footprint: AP33772SDKZ13FA01
+  height: '0.8'
+  manufacturer: Diodes Incorporated
+  mpn: AP33772SDKZ-13-FA01
+  mouser: 621-P33772SDKZ13FA01
+  description: USB, Type-C Controller PMIC W-QFN4040-24 (Type A1)
+  pin_count: 25
+  nc_pins: {NC_1: '2', FLIP: '6', NC_2: '7', INT: '9', NC_3: '10', NC_4: '11', NC_5: '14', NC_6: '21'}
+- ref: IC2
+  value: LP5910-1.8DRVR
+  footprint: SON65P200X200X80-7N
+  height: '0.8'
+  mouser: 595-LP5910-1.8DRVR
+  manufacturer: Texas Instruments
+  mpn: LP5910-1.8DRVR
+  description: 300-mA low-noise low-IQ low-dropout (LDO) linear regulator
+  pin_count: 7
+- ref: IC3
+  value: BMI270
+  footprint: BMI270
+  height: '0.87'
+  mouser: 262-BMI270
+  manufacturer: BOSCH
+  mpn: BMI270
+  description: IMUs - Inertial Measurement Units Smart Ultra-Low Power Inertial Measurement
+  pin_count: 14
+  nc_pins: {ASDX: '2', ASCX: '3', INT1: '4', INT2: '9', OCSB: '10', OSDO: '11'}
+- ref: J1
+  value: USB-C
+  footprint: USB-C
+  description: USB 2.0-only 16P Type-C Receptacle connector
+  pin_count: 17
+  nc_pins: {SBU1: A8, SBU2: B8}
+- ref: J3
+  value: JST ZH 2-pin
+  footprint: JST_ZH_B2B-ZR-SM4-TF_1x02
+- ref: J7
+  value: JST GH 13-pin
+  footprint: JST_SM13B-GHS-TB
+  manufacturer: JST
+  mpn: SM13B-GHS-TB
+  pin_count: 15
+- ref: JP1
+  value: solder jumper (NO)
+  footprint: SJ-2
+  description: Solder Jumper, 2-pole, open
+- ref: JP2
+  value: solder jumper (NO)
+  footprint: SJ-2
+  description: Solder Jumper, 2-pole, open
+- ref: L1
+  value: 470nH
+  footprint: L_Murata_DFE201610P
+- ref: L2
+  value: 1uH
+  footprint: '1008'
+- ref: Q1
+  value: DMN3008SFG
+  footprint: Diodes_PowerDI3333-8
+  description: 17.6A Id, 30V Vds, N-Channel Power MOSFET, 4.4mOhm Ron, 86nC Qg (typ)
+  pin_count: 5
+- ref: Q2
+  value: DMN3008SFG
+  footprint: Diodes_PowerDI3333-8
+  description: 17.6A Id, 30V Vds, N-Channel Power MOSFET, 4.4mOhm Ron, 86nC Qg (typ)
+  pin_count: 5
+- ref: R1
+  value: 6.2kohm
+  footprint: '0402'
+- ref: R10
+  value: 10kohm
+  footprint: '0402'
+  pullup: CHG_STAT
+- ref: R11
+  value: 511kohm
+  footprint: '0402'
+  pullup: U2.FB
+- ref: R12
+  value: 1.5kohm
+  footprint: '0402'
+  pulldown: U1.ILIM
+- ref: R14
+  value: 91kohm
+  footprint: '0402'
+  pulldown: U2.FB
+- ref: R15
+  value: 4.7kohm
+  footprint: '0402'
+  pullup: SCL
+- ref: R16
+  value: 4.7kohm
+  footprint: '0402'
+  pullup: SDA
+- ref: R17
+  value: 10kohm
+  footprint: '0402'
+  pullup: U3.EN
+- ref: R18
+  value: 100kohm
+  footprint: '0402'
+  pulldown: U7.SDO
+- ref: R19
+  value: 100kohm
+  footprint: '0402'
+  pulldown: U8.SDO
+- ref: R2
+  value: 100ohm
+  footprint: '0402'
+- ref: R20
+  value: 100kohm
+  footprint: '0402'
+  pulldown: U9.SDO
+- ref: R21
+  value: 100kohm
+  footprint: '0402'
+  pulldown: U12.SDO
+- ref: R22
+  value: 4.7kohm
+  footprint: '0402'
+  pullup: SCL0
+- ref: R23
+  value: 4.7kohm
+  footprint: '0402'
+  pullup: SDA0
+- ref: R24
+  value: 4.7kohm
+  footprint: '0402'
+  pullup: SCL1
+- ref: R25
+  value: 4.7kohm
+  footprint: '0402'
+  pullup: SDA1
+- ref: R26
+  value: 4.7kohm
+  footprint: '0402'
+  pullup: SCL2
+- ref: R27
+  value: 4.7kohm
+  footprint: '0402'
+  pullup: SDA2
+- ref: R28
+  value: 4.7kohm
+  footprint: '0402'
+  pullup: SCL3
+- ref: R29
+  value: 4.7kohm
+  footprint: '0402'
+  pullup: SDA3
+- ref: R3
+  value: 5mohm
+  footprint: '1206'
+  tolerance: 1%
+- ref: R30
+  value: 4.7kohm
+  footprint: '0402'
+  pullup: SCL4
+- ref: R31
+  value: 4.7kohm
+  footprint: '0402'
+  pullup: SDA4
+- ref: R32
+  value: 10kohm
+  footprint: '0402'
+  pullup: U14.nRESET
+- ref: R33
+  value: 50ohm
+  footprint: '0402'
+- ref: R34
+  value: 50ohm
+  footprint: '0402'
+- ref: R35
+  value: 50ohm
+  footprint: '0402'
+- ref: R36
+  value: 50ohm
+  footprint: '0402'
+- ref: R37
+  value: 50ohm
+  footprint: '0402'
+- ref: R38
+  value: 50ohm
+  footprint: '0402'
+- ref: R39
+  value: 10kohm
+  footprint: '0402'
+  pullup: SD_DAT1
+- ref: R4
+  value: 5.1kohm
+  footprint: '0402'
+  pulldown: CC1
+- ref: R40
+  value: 10kohm
+  footprint: '0402'
+  pullup: SD_DAT0
+- ref: R41
+  value: 10kohm
+  footprint: '0402'
+  pullup: SD_CLK
+- ref: R42
+  value: 10kohm
+  footprint: '0402'
+  pullup: SD_CMD
+- ref: R43
+  value: 10kohm
+  footprint: '0402'
+  pullup: SD_DAT3
+- ref: R44
+  value: 10kohm
+  footprint: '0402'
+  pullup: SD_DAT2
+- ref: R5
+  value: 5.1kohm
+  footprint: '0402'
+  pulldown: CC2
+- ref: R6
+  value: 10kohm
+  footprint: '0402'
+- ref: R7
+  value: 10kohm
+  footprint: '0402'
+- ref: R8
+  value: 30.1kohm
+  footprint: '0402'
+  pulldown: U1.TS
+- ref: R9
+  value: 5.23kohm
+  footprint: '0402'
+- ref: TF1
+  value: TF-012
+  footprint: TF-SMD_TF-012
+  mpn: TF-012
+  manufacturer: "HANBO(\u6C49\u535A)"
+  lcsc: C410350
+  description: Card Connection Mode:Push-Push Card Type:MicroSD Card (TF Card) Connector
+  pin_count: 13
+- ref: TH1
+  value: SDNT1608X103F3950FTF
+  footprint: '0603'
+  description: Temperature dependent resistor, negative temperature coefficient
+- ref: U1
+  value: BQ25628ERYKR
+  footprint: WQFN-HR18__RYK
+  pin_count: 18
+  nc_pins: {'*PG': '3', '*QON': '7', '*INT': '11'}
+- ref: U10
+  value: DPS368
+  footprint: LGA8S145X65P2X4_200X250X110
+  description: Digital Barometric Pressure Sensor for Portable Devices
+  pin_count: 8
+  nc_pins: {CSB_N: '2', SDO: '5'}
+- ref: U11
+  value: DPS368
+  footprint: LGA8S145X65P2X4_200X250X110
+  description: Digital Barometric Pressure Sensor for Portable Devices
+  pin_count: 8
+  nc_pins: {CSB_N: '2', SDO: '5'}
+- ref: U12
+  value: DPS368
+  footprint: LGA8S145X65P2X4_200X250X110
+  description: Digital Barometric Pressure Sensor for Portable Devices
+  pin_count: 8
+  nc_pins: {CSB_N: '2'}
+- ref: U13
+  value: BMM350
+  footprint: BGA9_BMM350_BOS
+  pin_count: 9
+  nc_pins: {INT: A1}
+- ref: U14
+  value: TCA9548APWR
+  footprint: TSSOP-24
+  description: Low voltage 8-channel I2C switch with reset, TSSOP-24
+  pin_count: 24
+- ref: U2
+  value: TPS63805YFFR
+  footprint: YFF0015AHAN
+  pin_count: 15
+  nc_pins: {PG: E1}
+- ref: U3
+  value: ESP32-S3-WROOM-1
+  footprint: ESP32-S3-WROOM-1
+  description: RF Module, ESP32-S3 SoC, Wi-Fi 802.11b/g/n, Bluetooth, BLE, 32-bit, 3.3V
+  pin_count: 41
+  nc_pins: {IO4: '4', IO15: '8', IO16: '9', IO17: '10', IO18: '11', IO3: '15', IO46: '16', IO21: '23', IO47: '24', IO45: '26',
+    IO42: '35', IO1: '39'}
+- ref: U4
+  value: DPS368
+  footprint: LGA8S145X65P2X4_200X250X110
+  description: Digital Barometric Pressure Sensor for Portable Devices
+  pin_count: 8
+  nc_pins: {CSB_N: '2', SDO: '5'}
+- ref: U5
+  value: DPS368
+  footprint: LGA8S145X65P2X4_200X250X110
+  description: Digital Barometric Pressure Sensor for Portable Devices
+  pin_count: 8
+  nc_pins: {CSB_N: '2', SDO: '5'}
+- ref: U6
+  value: DPS368
+  footprint: LGA8S145X65P2X4_200X250X110
+  description: Digital Barometric Pressure Sensor for Portable Devices
+  pin_count: 8
+  nc_pins: {CSB_N: '2', SDO: '5'}
+- ref: U7
+  value: DPS368
+  footprint: LGA8S145X65P2X4_200X250X110
+  description: Digital Barometric Pressure Sensor for Portable Devices
+  pin_count: 8
+  nc_pins: {CSB_N: '2'}
+- ref: U8
+  value: DPS368
+  footprint: LGA8S145X65P2X4_200X250X110
+  description: Digital Barometric Pressure Sensor for Portable Devices
+  pin_count: 8
+  nc_pins: {CSB_N: '2'}
+- ref: U9
+  value: DPS368
+  footprint: LGA8S145X65P2X4_200X250X110
+  description: Digital Barometric Pressure Sensor for Portable Devices
+  pin_count: 8
+  nc_pins: {CSB_N: '2'}
+nets:
+- name: +1V8
+  pins: [C17.1, C41.1, IC2.OUT, U13.VDD]
+- name: +3.3V
+  pins:
+  - C16.1
+  - C18.1
+  - C19.1
+  - C22.1
+  - C23.1
+  - C24.1
+  - C25.1
+  - C26.1
+  - C27.1
+  - C28.1
+  - C29.1
+  - C30.1
+  - C31.1
+  - C32.1
+  - C33.1
+  - C34.1
+  - C35.1
+  - C36.1
+  - C37.1
+  - C38.1
+  - C39.1
+  - C40.1
+  - C43.1
+  - C44.1
+  - C45.2
+  - C46.1
+  - C47.1
+  - C8.1
+  - IC2.EN
+  - IC2.IN
+  - IC3.CSB
+  - IC3.VDD
+  - IC3.VDDIO
+  - J7.13
+  - R10.1
+  - R11.1
+  - R15.1
+  - R16.1
+  - R17.1
+  - R22.1
+  - R23.1
+  - R24.1
+  - R25.1
+  - R26.1
+  - R27.1
+  - R28.1
+  - R29.1
+  - R30.1
+  - R31.1
+  - R32.1
+  - R39.1
+  - R40.1
+  - R41.1
+  - R42.1
+  - R43.1
+  - R44.1
+  - TF1.VDD
+  - U10.VDD
+  - U10.VDDIO
+  - U11.VDD
+  - U11.VDDIO
+  - U12.VDD
+  - U12.VDDIO
+  - U13.VDDIO
+  - U14.VCC
+  - U2.VOUT@E2
+  - U2.VOUT@E3
+  - U3.3V3
+  - U4.VDD
+  - U4.VDDIO
+  - U5.VDD
+  - U5.VDDIO
+  - U6.VDD
+  - U6.VDDIO
+  - U7.VDD
+  - U7.VDDIO
+  - U8.VDD
+  - U8.VDDIO
+  - U9.VDD
+  - U9.VDDIO
+- name: CC1
+  pins: [IC1.CC1, J1.CC1, R4.1]
+- name: CC2
+  pins: [IC1.CC2, J1.CC2, R5.1]
+- name: CHG_STAT
+  pins: [R10.2, U1.STAT@10, U3.IO41]
+- name: GND
+  pins:
+  - C1.2
+  - C11.1
+  - C12.1
+  - C13.1
+  - C14.1
+  - C15.1
+  - C16.2
+  - C17.2
+  - C18.2
+  - C19.2
+  - C2.2
+  - C20.2
+  - C21.2
+  - C22.2
+  - C23.2
+  - C24.2
+  - C25.2
+  - C26.2
+  - C27.2
+  - C28.2
+  - C29.2
+  - C3.2
+  - C30.2
+  - C31.2
+  - C32.2
+  - C33.2
+  - C34.2
+  - C35.2
+  - C36.2
+  - C37.2
+  - C38.2
+  - C39.2
+  - C4.2
+  - C40.2
+  - C41.2
+  - C42.1
+  - C43.2
+  - C44.2
+  - C45.1
+  - C46.2
+  - C47.2
+  - C5.2
+  - C6.2
+  - C7.2
+  - C8.2
+  - C9.1
+  - D1.K
+  - D2.K
+  - D3.2
+  - D4.1
+  - IC1.GND_1
+  - IC1.GND_2
+  - IC2.EP
+  - IC2.GND
+  - IC2.NC_1
+  - IC2.NC_2
+  - IC3.GND
+  - IC3.GNDIO
+  - IC3.SDO
+  - J1.GND@A1
+  - J1.GND@A12
+  - J1.GND@B1
+  - J1.GND@B12
+  - J1.SHIELD@S1
+  - J3.Pin_2
+  - J7.12
+  - J7.SHIELD
+  - J7.SHIELD__1
+  - R12.1
+  - R14.2
+  - R18.2
+  - R19.2
+  - R20.2
+  - R21.2
+  - R33.2
+  - R34.2
+  - R35.2
+  - R36.2
+  - R37.2
+  - R38.2
+  - R4.2
+  - R5.2
+  - R8.1
+  - TF1.10
+  - TF1.11
+  - TF1.12
+  - TF1.13
+  - TF1.VSS
+  - TH1.2
+  - U1.*CE@14
+  - U1.GND
+  - U10.GND_1
+  - U10.GND_2
+  - U11.GND_1
+  - U11.GND_2
+  - U12.GND_1
+  - U12.GND_2
+  - U13.ADSEL
+  - U13.BYPASS
+  - U13.GND
+  - U14.A0
+  - U14.A1
+  - U14.A2
+  - U14.GND
+  - U2.AGND
+  - U2.GND@C2
+  - U2.GND@C3
+  - U2.MODE
+  - U3.GND@1
+  - U3.GND@40
+  - U3.GND@41
+  - U4.GND_1
+  - U4.GND_2
+  - U5.GND_1
+  - U5.GND_2
+  - U6.GND_1
+  - U6.GND_2
+  - U7.GND_1
+  - U7.GND_2
+  - U8.GND_1
+  - U8.GND_2
+  - U9.GND_1
+  - U9.GND_2
+- name: L1_B2
+  pins: [L1.2, U2.L1@B2, U2.L1@B3]
+- name: L2_D2
+  pins: [L1.1, U2.L2@D2, U2.L2@D3]
+- name: LCD_BL
+  pins: [J7.5, U3.IO2]
+- name: LCD_CLK
+  pins: [J7.9, U3.IO10]
+- name: LCD_CS
+  pins: [J7.8, U3.IO9]
+- name: LCD_DC
+  pins: [J7.7, U3.IO8]
+- name: LCD_MISO
+  pins: [J7.11, U3.IO12]
+- name: LCD_MOSI
+  pins: [J7.10, U3.IO11]
+- name: LCD_RST
+  pins: [J7.6, U3.IO14]
+- name: Net-(D1-A)
+  pins: [D1.A, R6.2]
+- name: Net-(D2-A)
+  pins: [D2.A, R7.2]
+- name: Net-(IC1-IFB)
+  pins: [C5.1, IC1.IFB]
+- name: Net-(IC1-LED)
+  pins: [IC1.LED, JP2.A]
+- name: Net-(IC1-OTP)
+  pins: [IC1.OTP, TH1.1]
+- name: Net-(IC1-PWR_EN)
+  pins: [IC1.PWR_EN, R1.1]
+- name: Net-(IC1-V18)
+  pins: [C6.1, IC1.V18]
+- name: Net-(IC1-V5V)
+  pins: [C3.1, IC1.V5V]
+- name: Net-(IC1-VCC)
+  pins: [IC1.VCC, Q1.S@1, Q1.S@2, Q1.S@3, R3.1]
+- name: Net-(IC1-VOUT)
+  pins: [IC1.VOUT, R2.2]
+- name: Net-(J2-Pin_1)
+  pins: [R8.2, R9.1, U1.TS]
+- name: Net-(J3-Pin_1)
+  pins: [C9.2, J3.Pin_1, U1.BAT]
+- name: Net-(J6-Pin_1)
+  pins: [C20.1, C21.1, R17.2, U3.EN]
+- name: Net-(JP1-B)
+  pins: [JP1.B, R6.1]
+- name: Net-(JP2-B)
+  pins: [JP2.B, R7.1]
+- name: Net-(Q1-D)
+  pins: [Q1.D, Q2.D]
+- name: Net-(Q1-G)
+  pins: [Q1.G, Q2.G, R1.2]
+- name: Net-(U1-BTST)
+  pins: [C10.1, U1.BTST@1]
+- name: Net-(U1-ILIM)
+  pins: [R12.2, U1.ILIM]
+- name: Net-(U1-PMID)
+  pins: [C11.2, C12.2, U1.PMID]
+- name: Net-(U1-REGN)
+  pins: [C13.2, U1.REGN]
+- name: Net-(U1-SW)
+  pins: [C10.2, L2.2, U1.SW]
+- name: Net-(U1-TS_BIAS)
+  pins: [R9.2, U1.TS_BIAS@5]
+- name: Net-(U12-SDO)
+  pins: [R21.1, U12.SDO]
+- name: Net-(U13-CRST)
+  pins: [C42.2, U13.CRST]
+- name: Net-(U14-SC5)
+  pins: [R38.1, U14.SC5]
+- name: Net-(U14-SC6)
+  pins: [R36.1, U14.SC6]
+- name: Net-(U14-SC7)
+  pins: [R34.1, U14.SC7]
+- name: Net-(U14-SD5)
+  pins: [R37.1, U14.SD5]
+- name: Net-(U14-SD6)
+  pins: [R35.1, U14.SD6]
+- name: Net-(U14-SD7)
+  pins: [R33.1, U14.SD7]
+- name: Net-(U14-nRESET)
+  pins: [R32.2, U14.nRESET]
+- name: Net-(U2-FB)
+  pins: [R11.2, R14.1, U2.FB]
+- name: Net-(U7-SDO)
+  pins: [R18.1, U7.SDO]
+- name: Net-(U8-SDO)
+  pins: [R19.1, U8.SDO]
+- name: Net-(U9-SDO)
+  pins: [R20.1, U9.SDO]
+- name: SCL
+  pins:
+  - IC1.SCL
+  - IC3.SCX
+  - J7.3
+  - R15.2
+  - U1.SCL
+  - U13.SCK
+  - U14.SCL
+  - U3.IO7
+- name: SCL0
+  pins: [R22.2, U14.SC0, U4.SCK, U7.SCK]
+- name: SCL1
+  pins: [R24.2, U14.SC1, U5.SCK, U8.SCK]
+- name: SCL2
+  pins: [R26.2, U14.SC2, U6.SCK, U9.SCK]
+- name: SCL3
+  pins: [R28.2, U10.SCK, U12.SCK, U14.SC3]
+- name: SCL4
+  pins: [R30.2, U11.SCK, U14.SC4]
+- name: SDA
+  pins:
+  - IC1.SDA
+  - IC3.SDX
+  - J7.4
+  - R16.2
+  - U1.SDA
+  - U13.SDA
+  - U14.SDA
+  - U3.IO6
+- name: SDA0
+  pins: [R23.2, U14.SD0, U4.SDI, U7.SDI]
+- name: SDA1
+  pins: [R25.2, U14.SD1, U5.SDI, U8.SDI]
+- name: SDA2
+  pins: [R27.2, U14.SD2, U6.SDI, U9.SDI]
+- name: SDA3
+  pins: [R29.2, U10.SDI, U12.SDI, U14.SD3]
+- name: SDA4
+  pins: [R31.2, U11.SDI, U14.SD4]
+- name: SD_CD
+  pins: [TF1.CD, U3.IO48]
+- name: SD_CLK
+  pins: [R41.2, TF1.CLX, U3.IO36]
+- name: SD_CMD
+  pins: [R42.2, TF1.CMD, U3.IO35]
+- name: SD_DAT0
+  pins: [R40.2, TF1.DAT0, U3.IO37]
+- name: SD_DAT1
+  pins: [R39.2, TF1.DAT1, U3.IO38]
+- name: SD_DAT2
+  pins: [R44.2, TF1.DAT2, U3.IO39]
+- name: SD_DAT3
+  pins: [R43.2, TF1.CD/DAT3, U3.IO40]
+- name: TP_INT
+  pins: [J7.2, U3.IO5]
+- name: TP_RST
+  pins: [J7.1, U3.IO13]
+- name: USB_D+
+  pins: [D4.2, IC1.DP, J1.D+@A6, J1.D+@B6, U3.USB_D+]
+- name: USB_D-
+  pins: [D3.1, IC1.DN, J1.D-@A7, J1.D-@B7, U3.USB_D-]
+- name: VBUS
+  pins:
+  - C4.1
+  - IC1.ISENP
+  - J1.VBUS@A4
+  - J1.VBUS@A9
+  - J1.VBUS@B4
+  - J1.VBUS@B9
+  - JP1.A
+  - R3.2
+- name: VPD
+  pins:
+  - C1.1
+  - C15.2
+  - C2.1
+  - Q2.S@1
+  - Q2.S@2
+  - Q2.S@3
+  - R2.1
+  - U1.VBUS
+- name: VSYS
+  pins:
+  - C14.2
+  - C7.1
+  - L2.1
+  - U1.SYS
+  - U2.EN
+  - U2.VIN@A2
+  - U2.VIN@A3
+positions:
+- ref: C1
+  x: 156.4
+  y: 120.0
+  rot: -90.0
+- ref: C10
+  x: 137.3
+  y: 112.6
+  rot: -90.0
+  side: back
+- ref: C11
+  x: 139.9
+  y: 114.02
+  rot: 90.0
+  side: back
+- ref: C12
+  x: 140.9
+  y: 113.98
+  rot: 90.0
+  side: back
+- ref: C13
+  x: 136.82
+  y: 111.15
+  side: back
+- ref: C14
+  x: 141.28
+  y: 107.67
+  rot: -90.0
+  side: back
+- ref: C15
+  x: 138.9
+  y: 113.53
+  rot: 90.0
+  side: back
+- ref: C16
+  x: 136.5
+  y: 84.57
+  rot: -90.0
+- ref: C17
+  x: 141.05
+  y: 84.05
+  rot: 90.0
+- ref: C18
+  x: 163.69
+  y: 111.3
+  side: back
+- ref: C19
+  x: 163.67
+  y: 110.25
+  side: back
+- ref: C2
+  x: 156.9
+  y: 118.5
+- ref: C20
+  x: 160.3
+  y: 111.25
+  rot: 180.0
+  side: back
+- ref: C21
+  x: 160.27
+  y: 112.3
+  rot: 180.0
+  side: back
+- ref: C22
+  x: 139.6
+  y: 99.07
+  rot: 90.0
+  side: back
+- ref: C23
+  x: 169.46
+  y: 77.01
+  rot: -135.0
+- ref: C24
+  x: 127.01
+  y: 80.41
+  rot: -45.0
+- ref: C25
+  x: 139.6
+  y: 100.97
+  rot: 90.0
+  side: back
+- ref: C26
+  x: 170.81
+  y: 75.64
+  rot: -135.0
+- ref: C27
+  x: 125.56
+  y: 79.01
+  rot: -45.0
+- ref: C28
+  x: 172.81
+  y: 119.36
+  rot: 135.0
+- ref: C29
+  x: 180.04
+  y: 97.58
+  rot: 180.0
+- ref: C3
+  x: 146.9
+  y: 122.78
+  rot: -90.0
+  side: back
+- ref: C30
+  x: 147.55
+  y: 69.77
+  rot: -90.0
+- ref: C31
+  x: 174.16
+  y: 120.71
+  rot: 135.0
+- ref: C32
+  x: 181.96
+  y: 97.58
+  rot: 180.0
+- ref: C33
+  x: 147.55
+  y: 67.83
+  rot: -90.0
+- ref: C34
+  x: 130.56
+  y: 122.94
+  rot: 45.0
+- ref: C35
+  x: 152.87
+  y: 130.35
+- ref: C36
+  x: 129.11
+  y: 124.39
+  rot: 45.0
+- ref: C37
+  x: 152.4
+  y: 131.83
+  rot: 90.0
+- ref: C38
+  x: 120.09
+  y: 102.4
+- ref: C39
+  x: 118.02
+  y: 102.4
+- ref: C4
+  x: 152.4
+  y: 124.0
+  rot: 180.0
+- ref: C40
+  x: 144.85
+  y: 83.58
+  rot: -90.0
+- ref: C41
+  x: 142.35
+  y: 84.95
+  rot: -90.0
+- ref: C42
+  x: 143.4
+  y: 84.93
+  rot: 90.0
+- ref: C43
+  x: 149.68
+  y: 83.95
+  rot: -90.0
+- ref: C44
+  x: 147.55
+  y: 84.65
+- ref: C45
+  x: 154.96
+  y: 108.22
+- ref: C46
+  x: 155.0
+  y: 98.4
+  rot: 90.0
+- ref: C47
+  x: 156.0
+  y: 98.38
+  rot: 90.0
+- ref: C5
+  x: 150.6
+  y: 125.08
+  rot: -90.0
+  side: back
+- ref: C6
+  x: 153.48
+  y: 123.3
+  side: back
+- ref: C7
+  x: 131.58
+  y: 109.0
+  rot: 180.0
+  side: back
+- ref: C8
+  x: 130.82
+  y: 112.6
+  rot: 180.0
+  side: back
+- ref: C9
+  x: 140.28
+  y: 107.67
+  rot: -90.0
+  side: back
+- ref: D1
+  x: 159.3
+  y: 121.5
+  rot: 180.0
+- ref: D2
+  x: 159.3
+  y: 119.8
+  rot: 180.0
+- ref: D3
+  x: 149.0
+  y: 110.75
+  side: back
+- ref: D4
+  x: 145.94
+  y: 110.75
+  side: back
+- ref: IC1
+  x: 150.0
+  y: 121.47
+  rot: -90.0
+  side: back
+- ref: IC2
+  x: 138.9
+  y: 83.9
+  rot: 180.0
+- ref: IC3
+  x: 147.5
+  y: 82.74
+- ref: J1
+  x: 150.0
+  y: 131.29
+  rot: 180.0
+  side: back
+- ref: J3
+  x: 132.0
+  y: 100.0
+  rot: -90.0
+  side: back
+- ref: J7
+  x: 164.0
+  y: 100.4
+  rot: 90.0
+- ref: JP1
+  x: 155.2
+  y: 123.9
+- ref: JP2
+  x: 155.2
+  y: 121.4
+  side: back
+- ref: L1
+  x: 129.35
+  y: 110.78
+  rot: 90.0
+- ref: L2
+  x: 140.18
+  y: 110.73
+  rot: -90.0
+- ref: Q1
+  x: 149.18
+  y: 119.03
+- ref: Q2
+  x: 153.5
+  y: 119.03
+  rot: 180.0
+- ref: R1
+  x: 146.6
+  y: 118.21
+  rot: -90.0
+- ref: R10
+  x: 143.09
+  y: 109.05
+  rot: 180.0
+  side: back
+- ref: R11
+  x: 133.8
+  y: 111.9
+  rot: 180.0
+  side: back
+- ref: R12
+  x: 136.79
+  y: 110.1
+  side: back
+- ref: R14
+  x: 133.8
+  y: 110.9
+  side: back
+- ref: R15
+  x: 155.24
+  y: 110.25
+  side: back
+- ref: R16
+  x: 157.35
+  y: 110.25
+  rot: 180.0
+  side: back
+- ref: R17
+  x: 161.35
+  y: 110.25
+  rot: 180.0
+  side: back
+- ref: R18
+  x: 169.94
+  y: 119.99
+  rot: -135.0
+- ref: R19
+  x: 178.32
+  y: 100.14
+  rot: -90.0
+- ref: R2
+  x: 154.5
+  y: 121.5
+  rot: 180.0
+- ref: R20
+  x: 149.97
+  y: 71.67
+- ref: R21
+  x: 121.78
+  y: 99.99
+  rot: 90.0
+- ref: R22
+  x: 146.61
+  y: 110.55
+- ref: R23
+  x: 146.56
+  y: 109.18
+- ref: R24
+  x: 147.3
+  y: 112.55
+- ref: R25
+  x: 146.79
+  y: 111.55
+- ref: R26
+  x: 147.31
+  y: 114.55
+- ref: R27
+  x: 147.3
+  y: 113.55
+- ref: R28
+  x: 147.31
+  y: 116.6
+- ref: R29
+  x: 147.31
+  y: 115.55
+- ref: R3
+  x: 150.46
+  y: 122.2
+- ref: R30
+  x: 157.96
+  y: 116.5
+  rot: 180.0
+- ref: R31
+  x: 156.91
+  y: 117.5
+  rot: 180.0
+- ref: R32
+  x: 152.3
+  y: 111.1
+  rot: 180.0
+  side: back
+- ref: R33
+  x: 157.97
+  y: 111.45
+- ref: R34
+  x: 158.01
+  y: 110.45
+- ref: R35
+  x: 157.97
+  y: 113.45
+- ref: R36
+  x: 157.97
+  y: 112.45
+- ref: R37
+  x: 157.96
+  y: 115.5
+- ref: R38
+  x: 157.97
+  y: 114.45
+- ref: R39
+  x: 153.39
+  y: 94.6
+  rot: 180.0
+- ref: R4
+  x: 152.11
+  y: 125.1
+- ref: R40
+  x: 153.39
+  y: 95.6
+  rot: 180.0
+- ref: R41
+  x: 153.4
+  y: 97.8
+  rot: 180.0
+- ref: R42
+  x: 153.41
+  y: 100.0
+  rot: 180.0
+- ref: R43
+  x: 153.4
+  y: 101.1
+  rot: 180.0
+- ref: R44
+  x: 153.41
+  y: 102.2
+  rot: 180.0
+- ref: R5
+  x: 146.44
+  y: 125.35
+  rot: 180.0
+- ref: R6
+  x: 156.7
+  y: 121.5
+- ref: R7
+  x: 157.8
+  y: 121.5
+  side: back
+- ref: R8
+  x: 138.5
+  y: 107.05
+  side: back
+- ref: R9
+  x: 138.51
+  y: 108.1
+  rot: 180.0
+  side: back
+- ref: TF1
+  x: 146.0
+  y: 100.0
+  rot: -90.0
+- ref: TH1
+  x: 152.57
+  y: 124.9
+  side: back
+- ref: U1
+  x: 140.1
+  y: 110.6
+  side: back
+- ref: U10
+  x: 128.08
+  y: 121.92
+  rot: 45.0
+- ref: U11
+  x: 150.0
+  y: 131.0
+  rot: 90.0
+- ref: U12
+  x: 119.0
+  y: 100.0
+- ref: U13
+  x: 143.35
+  y: 82.95
+- ref: U14
+  x: 152.54
+  y: 112.97
+- ref: U2
+  x: 131.7
+  y: 110.8
+  rot: 180.0
+  side: back
+- ref: U3
+  x: 159.0
+  y: 100.0
+  rot: 90.0
+  side: back
+- ref: U4
+  x: 142.0
+  y: 100.0
+  rot: 90.0
+  side: back
+- ref: U5
+  x: 171.92
+  y: 78.08
+  rot: -135.0
+- ref: U6
+  x: 128.08
+  y: 78.08
+  rot: -45.0
+- ref: U7
+  x: 171.92
+  y: 121.92
+  rot: 135.0
+- ref: U8
+  x: 181.0
+  y: 100.0
+  rot: 180.0
+- ref: U9
+  x: 150.0
+  y: 69.0
+  rot: -90.0
+copper_pours:
+- net: +3.3V
+  layers: [In1.Cu]
+- net: GND
+  layers: [B.Cu, F.Cu, In2.Cu]
+- net: ''
+  layers: [B.Cu, F.Cu, In1.Cu, In2.Cu]
+  keepout: true

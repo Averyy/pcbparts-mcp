@@ -67,6 +67,11 @@ components:
 - ref: C9
   value: 10uF
   footprint: 0805
+- ref: JP1
+  value: solder jumper (NO)
+  footprint: SJ-2
+  description: Solder Jumper, 3-pole, open
+  pin_count: 3
 - ref: Q1
   value: T2N7002AK,LM
   footprint: SOT-23
@@ -168,9 +173,11 @@ nets:
   - U1.RESP_MODP/IN3P
   - U1.RLDIN/RLDREF
 - name: /CLKSEL
-  pins: [R17.1, U1.CLKSEL]
+  pins: [JP1.A, R17.1, U1.CLKSEL]
 - name: /ECG2P
   pins: [C14.1, C15.2, R15.2, R6.2, U1.IN2P]
+- name: /IO2
+  pins: [JP1.C, U1.GPIO2/RCLK2]
 - name: /L
   pins: [Q5.G, R1.1, R3.1]
 - name: /R
@@ -187,6 +194,7 @@ nets:
   pins:
   - C3.2
   - C4.2
+  - JP1.B
   - Q1.S
   - Q6.S
   - R11.1
@@ -313,6 +321,9 @@ positions:
   x: 125.1
   y: 77.6
   rot: -90.0
+- ref: JP1
+  x: 136.68
+  y: 77.95
 - ref: Q1
   x: 129.7
   y: 64.22

@@ -15,24 +15,6 @@ design_rules:
   min_drill: 0.4mm
   min_via: 0.8mm
 components:
-- ref: +1V1
-  value: TESTPAD
-  footprint: TESTPAD_40-ROUND
-- ref: +3.3V1
-  value: TESTPAD
-  footprint: TESTPAD_40-ROUND
-- ref: +3.3VA1
-  value: TESTPAD
-  footprint: TESTPAD_40-ROUND
-- ref: +5V1
-  value: TESTPAD
-  footprint: TESTPAD_40-ROUND
-- ref: +5VA1
-  value: TESTPAD
-  footprint: TESTPAD_40-ROUND
-- ref: +5V_USB1
-  value: TESTPAD
-  footprint: TESTPAD_40-ROUND
 - ref: AMP_SHDN_E1
   value: Opened
   footprint: SJ
@@ -487,24 +469,28 @@ components:
   voltage: 6.3V
   tolerance: 10%
   dielectric: X5R
+  decouples: U11
 - ref: C85
   value: 10uF
   footprint: '0402'
   voltage: 6.3V
   tolerance: 20%
   dielectric: X5R
+  decouples: U11
 - ref: C87
   value: 1uF
   footprint: '0402'
   voltage: 6.3V
   tolerance: 10%
   dielectric: X5R
+  decouples: U11
 - ref: C88
   value: 10uF
   footprint: '0402'
   voltage: 6.3V
   tolerance: 20%
   dielectric: X5R
+  decouples: U11
 - ref: C9
   value: 100nF
   footprint: '0402'
@@ -599,26 +585,11 @@ components:
   value: BSS138
   footprint: SOT23
   pin_count: 3
-- ref: GND1
-  value: TESTPAD
-  footprint: TEST_PAD40x70_SQUARE
-- ref: GND2
-  value: TESTPAD
-  footprint: TESTPAD_40-ROUND
-- ref: GNDA1
-  value: TESTPAD
-  footprint: TESTPAD_40-ROUND
 - ref: HEADSETS1
   value: PJ-W47S-05D2-LF
   footprint: PJ-W47S-05D2-LF_5PIN_V2_LongerPads
   pin_count: 5
   nc_pins: {'4': '4'}
-- ref: HSCL1
-  value: TESTPAD
-  footprint: TESTPAD_40-ROUND
-- ref: HSDA1
-  value: TESTPAD
-  footprint: TESTPAD_40-ROUND
 - ref: L1
   value: FB0805 600R
   footprint: 0805
@@ -845,9 +816,11 @@ components:
 - ref: R44
   value: 2.2kohm
   footprint: '0402'
+  pullup: U8.CCLK/SCL
 - ref: R45
   value: 2.2kohm
   footprint: '0402'
+  pullup: U8.CDATA/SDA
 - ref: R46
   value: 33ohm
   footprint: '0402'
@@ -882,7 +855,6 @@ components:
 - ref: R57
   value: 10kohm
   footprint: '0402'
-  pulldown: +3.3VA
 - ref: R58
   value: 5.1kohm
   footprint: '0402'
@@ -966,6 +938,7 @@ components:
 - ref: R80
   value: 220kohm
   footprint: '0402'
+  pullup: /AMP-VOL
 - ref: R81
   value: 10kohm
   footprint: '0402'
@@ -975,6 +948,7 @@ components:
 - ref: R83
   value: 27kohm
   footprint: '0402'
+  pullup: /AMP-SHDN#
 - ref: R84
   value: 2.2kohm
   footprint: '0402'
@@ -1071,7 +1045,7 @@ components:
   footprint: SOT-23-5
   pin_count: 5
 - ref: U3
-  value: RP2350B
+  value: RP2350B-A4
   footprint: QFN-80
   pin_count: 81
 - ref: U4
@@ -1118,21 +1092,15 @@ components:
   pin_count: 17
   nc_pins: {DP1: A6, DN1: A7, SBU1: A8, DP2: B6, DN2: B7, SBU2: B8}
 - ref: USB_HOST1-2
-  value: USB-B
+  value: dual USB-A
   footprint: USB_TWO_LEVEL
   mpn: USBB1-FRWH-4A
   pin_count: 9
 - ref: USB_HOST3-4
-  value: USB-B
+  value: dual USB-A
   footprint: USB_TWO_LEVEL
   mpn: USBB1-FRWH-4A
   pin_count: 9
-- ref: VBAT1
-  value: TESTPAD
-  footprint: TESTPAD_40-ROUND
-- ref: VBUS1
-  value: TESTPAD
-  footprint: TESTPAD_40-ROUND
 - ref: VR1
   value: AP1231-3.3V
   footprint: SOT-23-5
@@ -1141,7 +1109,6 @@ components:
 nets:
 - name: +3.3V
   pins:
-  - +3.3V1.Pad
   - C1.2
   - C10.1
   - C11.1
@@ -1197,7 +1164,6 @@ nets:
   - UEXT2.1
 - name: +3.3VA
   pins:
-  - +3.3VA1.Pad
   - C56.1
   - FET2.G
   - FET3.G
@@ -1209,7 +1175,6 @@ nets:
   - VR1.VOUT
 - name: +5V
   pins:
-  - +5V1.Pad
   - C25.1
   - C32.1
   - C36.1
@@ -1224,7 +1189,6 @@ nets:
   - U6.V5
 - name: +5VA
   pins:
-  - +5VA1.Pad
   - C23.1
   - C24.2
   - C84.2
@@ -1241,7 +1205,6 @@ nets:
   - U11.PVDDR
 - name: +5V_USB
   pins:
-  - +5V_USB1.Pad
   - C2.1
   - CHARGING1.A
   - D1.K@1
@@ -1257,7 +1220,6 @@ nets:
   - USB-PWR1.VBUS@B9
 - name: /+1V1
   pins:
-  - +1V1.Pad
   - C15.1
   - C16.1
   - C17.1
@@ -1433,9 +1395,9 @@ nets:
 - name: /HP_DET
   pins: [HEADSETS1.1, R79.1]
 - name: /HSCL
-  pins: [DVI1.15, FET4.D, HSCL1.Pad, R51.1]
+  pins: [DVI1.15, FET4.D, R51.1]
 - name: /HSDA
-  pins: [DVI1.16, FET5.D, HSDA1.Pad, R52.1]
+  pins: [DVI1.16, FET5.D, R52.1]
 - name: /HUB_DRV
   pins: [LED_HOST1.A, LED_HOST2.A, LED_HOST3.K, LED_HOST4.K, R33.1, U6.DRV]
 - name: /HUB_LED1
@@ -1563,8 +1525,6 @@ nets:
   - DVI1.23@0
   - DVI1.5
   - DVI1.8
-  - GND1.Pad
-  - GND2.Pad
   - MICRO_SD1.10
   - MICRO_SD1.11
   - MICRO_SD1.12
@@ -1653,7 +1613,6 @@ nets:
   - C90.1
   - C91.2
   - C93.1
-  - GNDA1.Pad
   - HEADSETS1.5
   - LSPK1.P0@0
   - Line-In1.5
@@ -1802,45 +1761,10 @@ nets:
 - name: Net-(VR1-VIN)
   pins: [C48.1, R43.2, VR1.VIN]
 - name: VBAT
-  pins: [BAT1.P1, D2.A@2, FET1.3, R36.1, U2.VBAT, VBAT1.Pad]
+  pins: [BAT1.P1, D2.A@2, FET1.3, R36.1, U2.VBAT]
 - name: VBUS
-  pins:
-  - D1.A@2
-  - T1.B
-  - USB-PGM1.VBUS@A4
-  - USB-PGM1.VBUS@A9
-  - USB-PGM1.VBUS@B4
-  - USB-PGM1.VBUS@B9
-  - VBUS1.Pad
+  pins: [D1.A@2, T1.B, USB-PGM1.VBUS@A4, USB-PGM1.VBUS@A9, USB-PGM1.VBUS@B4, USB-PGM1.VBUS@B9]
 positions:
-- ref: +1V1
-  x: 162.69
-  y: 99.44
-  side: back
-- ref: +3.3V1
-  x: 140.5
-  y: 62.0
-  rot: 90.0
-  side: back
-- ref: +3.3VA1
-  x: 180.34
-  y: 98.55
-  rot: 180.0
-  side: back
-- ref: +5V1
-  x: 138.0
-  y: 62.0
-  rot: 90.0
-  side: back
-- ref: +5VA1
-  x: 180.34
-  y: 94.36
-  side: back
-- ref: +5V_USB1
-  x: 123.75
-  y: 62.0
-  rot: -90.0
-  side: back
 - ref: AMP_SHDN_E1
   x: 165.23
   y: 62.23
@@ -2225,34 +2149,10 @@ positions:
   x: 146.7
   y: 79.8
   rot: -90.0
-- ref: GND1
-  x: 111.5
-  y: 117.0
-  rot: 180.0
-- ref: GND2
-  x: 121.25
-  y: 62.0
-  rot: 180.0
-  side: back
-- ref: GNDA1
-  x: 160.5
-  y: 62.0
-  rot: 180.0
-  side: back
 - ref: HEADSETS1
   x: 171.0
   y: 68.5
   rot: -90.0
-- ref: HSCL1
-  x: 143.0
-  y: 62.0
-  rot: 180.0
-  side: back
-- ref: HSDA1
-  x: 145.5
-  y: 62.0
-  rot: 90.0
-  side: back
 - ref: L1
   x: 150.8
   y: 74.2
@@ -2760,15 +2660,6 @@ positions:
 - ref: USB_HOST3-4
   x: 154.0
   y: 119.0
-- ref: VBAT1
-  x: 130.0
-  y: 62.0
-  side: back
-- ref: VBUS1
-  x: 135.5
-  y: 62.0
-  rot: 90.0
-  side: back
 - ref: VR1
   x: 154.0
   y: 82.1

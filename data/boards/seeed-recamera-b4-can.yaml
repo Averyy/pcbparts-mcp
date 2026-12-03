@@ -2,9 +2,9 @@ name: Seeed reCamera B4 CAN
 slug: seeed-recamera-b4-can
 source: Seeed-Studio/OSHW-reCamera-Series
 format: kicad8
-description: SPI CAN FD controller (MCP2518FD+MCP2558FD), common mode choke
-tags: [can-bus]
-key_ics: [MCP2518FD, MCP2558FD]
+description: 'reCamera gimbal base board: SPI CAN FD controller (MCP2518FD) with 40 MHz crystal and transceiver (MCP2558FD)'
+tags: [can-bus, power-supply]
+key_ics: [MCP2518FD, MCP2558FD, MP2315, TPS22916, RQ3E120ATTB]
 outline:
   width_mm: 30.0
   height_mm: 30.0
@@ -930,10 +930,10 @@ nets:
   pins:
   - ANT1.GND1
   - ANT1.GND2
-  - ANT2.2
-  - ANT2.3
-  - ANT2.4
-  - ANT2.5
+  - ANT2.2@5
+  - ANT2.3@4
+  - ANT2.4@3
+  - ANT2.5@2
   - C1.2
   - C11.2
   - C13.2

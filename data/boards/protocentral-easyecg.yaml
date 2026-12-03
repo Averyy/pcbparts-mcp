@@ -1,0 +1,488 @@
+name: ProtoCentral EasyECG
+slug: protocentral-easyecg
+source: Protocentral/protocentral_easyecg_hardware
+format: kicad10
+description: 'Single-lead ECG front end: instrumentation amp (INA333) and op-amp gain/filter stages (OPA2333) with right-leg
+  drive'
+tags: [adc-dac, esd-protection, level-shifting, power-supply, signal-conditioning]
+key_ics: [INA333, OPA2333, TLA2024IRUGR]
+outline:
+  width_mm: 40.0
+  height_mm: 28.78
+design_rules:
+  layers: 2
+  min_trace: 0.2mm
+  min_clearance: 0.2mm
+  min_drill: 0.3mm
+  min_via: 0.5mm
+components:
+- ref: C1
+  value: 1uF
+  footprint: '0402'
+  decouples: U1
+- ref: C10
+  value: 100nF
+  footprint: '0402'
+  decouples: U9
+- ref: C11
+  value: 100nF
+  footprint: '0402'
+  decouples: U8
+- ref: C12
+  value: 10pF
+  footprint: '0402'
+- ref: C13
+  value: 1uF
+  footprint: '0402'
+- ref: C14
+  value: 1nF
+  footprint: '0402'
+- ref: C15
+  value: 100pF
+  footprint: '0402'
+- ref: C16
+  value: 100pF
+  footprint: '0402'
+- ref: C17
+  value: 100nF
+  footprint: '0402'
+  decouples: U3
+- ref: C2
+  value: 2.2uF
+  footprint: '0402'
+  decouples: U1
+- ref: C4
+  value: 100nF
+  footprint: '0402'
+  decouples: U4
+- ref: C6
+  value: 1uF
+  footprint: '0402'
+- ref: C7
+  value: 100nF
+  footprint: '0402'
+  decouples: U7
+- ref: C8
+  value: 100nF
+  footprint: '0402'
+- ref: C9
+  value: 100nF
+  footprint: '0402'
+- ref: J3
+  value: AudioJack3
+  footprint: Jack_3.5mm_CUI_SJ-3523-SMT_Horizontal
+  description: Audio Jack, 3 Poles (Stereo / TRS)
+  pin_count: 3
+- ref: J4
+  value: 1x4 2.54mm header
+  footprint: 1X4_P2.54mm
+  pin_count: 4
+- ref: JP1
+  value: ADDR
+  footprint: SJ-2
+  description: 3-pole Solder Jumper, pins 1+2 closed/bridged
+  pin_count: 3
+- ref: QW1
+  value: Qwiic connector
+  footprint: JST_SH_SM04B-SRSS-TB_1x04
+  prod_id: CONN-13694
+  description: 4 pin JST 1mm polarized connector for I2C
+  pin_count: 5
+- ref: QW2
+  value: Qwiic connector
+  footprint: JST_SH_SM04B-SRSS-TB_1x04
+  prod_id: CONN-13694
+  description: 4 pin JST 1mm polarized connector for I2C
+  pin_count: 5
+- ref: R1
+  value: 10kohm
+  footprint: '0402'
+  pullup: SDA
+- ref: R10
+  value: 10kohm
+  footprint: '0402'
+  tolerance: 1%
+- ref: R11
+  value: 10kohm
+  footprint: '0402'
+- ref: R12
+  value: 10kohm
+  footprint: '0402'
+- ref: R13
+  value: 324kohm
+  footprint: '0402'
+  tolerance: 1%
+- ref: R14
+  value: 100kohm
+  footprint: '0402'
+  tolerance: 1%
+- ref: R15
+  value: 100kohm
+  footprint: '0402'
+  pullup: U9.+@3
+- ref: R16
+  value: 100kohm
+  footprint: '0402'
+  pulldown: U9.+@3
+- ref: R17
+  value: 33kohm
+  footprint: '0402'
+- ref: R18
+  value: 33kohm
+  footprint: '0402'
+- ref: R19
+  value: 2.1kohm
+  footprint: '0402'
+  tolerance: 1%
+- ref: R2
+  value: 10kohm
+  footprint: '0402'
+  pullup: SCL_3V3
+- ref: R20
+  value: 10Mohm
+  footprint: '0402'
+- ref: R21
+  value: 100Mohm
+  footprint: '0402'
+- ref: R22
+  value: 390kohm
+  footprint: '0402'
+- ref: R23
+  value: 10Mohm
+  footprint: '0402'
+- ref: R24
+  value: 10kohm
+  footprint: '0402'
+- ref: R25
+  value: 10kohm
+  footprint: '0402'
+- ref: R3
+  value: 10kohm
+  footprint: '0402'
+  pullup: SCL
+- ref: R4
+  value: 10kohm
+  footprint: '0402'
+  pullup: SDA_3V3
+- ref: U1
+  value: AP2112K-3.3
+  footprint: SOT-23-5
+  description: 600mA low dropout linear regulator, with enable pin, 3.8V-6V input voltage
+  pin_count: 5
+  nc_pins: {NC: '4'}
+- ref: U2
+  value: BSS138DW-7-F
+  footprint: SOT-363_SC-70-6
+  pin_count: 6
+- ref: U3
+  value: USBLC6-4
+  footprint: SOT-23-6
+  description: Very low capacitance ESD protection diode, 4 data-line, SOT-23-6
+  mpn: USBLC6-4SC6
+  pin_count: 6
+  nc_pins: {I/O4: '6'}
+- ref: U4
+  value: TLA2024IRUGR
+  footprint: IC_TLA2024IRUGR
+  manufacturer: Texas Instruments
+  pin_count: 10
+  nc_pins: {NC: '2'}
+- ref: U7
+  value: INA333xxDGK
+  footprint: VSSOP-8
+  description: Zero Drift, Micropower Instrumentation Amplifier G = 1 + 100kOhm/Rg, VSSOP-8
+  pin_count: 8
+- ref: U8
+  value: OPA2333xxDGK
+  footprint: VSSOP-8
+  description: Dual 1.8V, microPower, CMOS Operational Amplifiers, Zero-Drift Series, VSSOP-8
+  pin_count: 8
+- ref: U9
+  value: OPA2333xxDGK
+  footprint: VSSOP-8
+  description: Dual 1.8V, microPower, CMOS Operational Amplifiers, Zero-Drift Series, VSSOP-8
+  pin_count: 8
+nets:
+- name: +3V3
+  pins:
+  - C10.2
+  - C11.2
+  - C17.1
+  - C2.1
+  - C4.2
+  - C7.2
+  - JP1.A
+  - QW1.3V3
+  - QW2.3V3
+  - R15.1
+  - R2.1
+  - R4.1
+  - U1.VOUT
+  - U2.G1
+  - U2.G2
+  - U3.VBUS
+  - U4.VDD
+  - U7.V+
+  - U8.V+
+  - U9.V+
+- name: DRL
+  pins: [C12.1, R21.2, R22.1, R24.2, U9.7]
+- name: GND
+  pins:
+  - C1.2
+  - C10.1
+  - C11.1
+  - C13.2
+  - C15.2
+  - C16.2
+  - C17.2
+  - C2.2
+  - C4.1
+  - C7.1
+  - J4.Pin_4
+  - JP1.B
+  - QW1.GND
+  - QW1.MP@MP
+  - QW2.GND
+  - QW2.MP@MP
+  - R16.2
+  - U1.GND
+  - U3.GND
+  - U4.GND
+  - U7.V-
+  - U8.V-
+  - U9.V-
+- name: INA_INN
+  pins: [C14.2, C16.1, R12.2, R23.1, U7.-]
+- name: INA_INP
+  pins: [C14.1, C15.1, R11.2, R20.1, U7.+]
+- name: INA_OUT
+  pins: [C6.2, R25.2, U7.6]
+- name: LA
+  pins: [J3.S, R11.1, U3.I/O1]
+- name: Net-(C8-Pad2)
+  pins: [C8.2, R17.1, R18.2]
+- name: Net-(JP1-C)
+  pins: [JP1.C, U4.ADDR]
+- name: Net-(R14-Pad1)
+  pins: [R14.1, R17.2, U8.7]
+- name: Net-(U4-AIN2)
+  pins: [R24.1, U4.AIN2]
+- name: Net-(U4-AIN3)
+  pins: [R25.1, U4.AIN3]
+- name: Net-(U8A-+)
+  pins: [C9.1, R18.1, U8.+@3]
+- name: Net-(U8B-+)
+  pins: [C6.1, R13.2, U8.+@5]
+- name: Net-(U8B--)
+  pins: [R14.2, R19.1, U8.-@6]
+- name: Net-(U9A-+)
+  pins: [C13.1, R15.2, R16.1, U9.+@3]
+- name: Net-(U9B--)
+  pins: [C12.2, R20.2, R21.1, R23.2, U9.-@6]
+- name: OUT
+  pins: [C8.1, U4.AIN0, U8.-@2, U8.1]
+- name: RA
+  pins: [J3.R, R12.1, U3.I/O2]
+- name: RL
+  pins: [J3.T, R22.2, U3.I/O3]
+- name: Rg
+  pins: [R10.1, U7.Rg@8]
+- name: Rg_2
+  pins: [R10.2, U7.Rg@1]
+- name: SCL
+  pins: [J4.Pin_1, R3.2, U2.D1]
+- name: SCL_3V3
+  pins: [QW1.SCL, QW2.SCL, R2.2, U2.S1, U4.SCL]
+- name: SDA
+  pins: [J4.Pin_2, R1.2, U2.D2]
+- name: SDA_3V3
+  pins: [QW1.SDA, QW2.SDA, R4.2, U2.S2, U4.SDA]
+- name: VIN
+  pins: [C1.1, J4.Pin_3, R1.1, R3.1, U1.EN, U1.VIN]
+- name: VMID
+  pins:
+  - C9.2
+  - R13.1
+  - R19.2
+  - U4.AIN1
+  - U7.Ref
+  - U9.+@5
+  - U9.-@2
+  - U9.1
+positions:
+- ref: C1
+  x: 138.47
+  y: 118.97
+  rot: -90.0
+- ref: C10
+  x: 147.25
+  y: 113.28
+- ref: C11
+  x: 153.53
+  y: 108.03
+- ref: C12
+  x: 150.1
+  y: 114.0
+- ref: C13
+  x: 140.56
+  y: 116.55
+  rot: -90.0
+- ref: C14
+  x: 167.4
+  y: 111.1
+  rot: -90.0
+- ref: C15
+  x: 170.75
+  y: 112.2
+  rot: -90.0
+- ref: C16
+  x: 167.4
+  y: 113.15
+  rot: -90.0
+- ref: C17
+  x: 160.58
+  y: 129.65
+  rot: 180.0
+- ref: C2
+  x: 144.43
+  y: 120.88
+  rot: -90.0
+- ref: C4
+  x: 146.38
+  y: 121.35
+- ref: C6
+  x: 158.99
+  y: 110.78
+- ref: C7
+  x: 159.44
+  y: 112.28
+  rot: 90.0
+- ref: C8
+  x: 152.65
+  y: 112.6
+  rot: 90.0
+- ref: C9
+  x: 155.3
+  y: 116.78
+  rot: -90.0
+- ref: J3
+  x: 166.6
+  y: 119.9
+  rot: -90.0
+- ref: J4
+  x: 135.8
+  y: 113.44
+- ref: JP1
+  x: 158.1
+  y: 127.6
+- ref: QW1
+  x: 147.45
+  y: 127.95
+- ref: QW2
+  x: 147.55
+  y: 105.92
+  rot: 180.0
+- ref: R1
+  x: 138.57
+  y: 114.47
+  rot: 180.0
+- ref: R10
+  x: 163.45
+  y: 113.7
+- ref: R11
+  x: 169.6
+  y: 112.2
+  rot: 90.0
+- ref: R12
+  x: 168.55
+  y: 112.2
+  rot: 90.0
+- ref: R13
+  x: 158.99
+  y: 109.75
+  rot: 180.0
+- ref: R14
+  x: 154.7
+  y: 105.5
+  rot: 90.0
+- ref: R15
+  x: 141.5
+  y: 114.51
+  rot: -90.0
+- ref: R16
+  x: 141.51
+  y: 116.53
+  rot: -90.0
+- ref: R17
+  x: 151.55
+  y: 112.59
+  rot: 90.0
+- ref: R18
+  x: 150.45
+  y: 112.58
+  rot: -90.0
+- ref: R19
+  x: 156.3
+  y: 106.0
+- ref: R2
+  x: 150.47
+  y: 123.17
+  rot: 180.0
+- ref: R20
+  x: 150.05
+  y: 116.0
+  rot: 180.0
+- ref: R21
+  x: 150.05
+  y: 114.95
+  rot: 180.0
+- ref: R22
+  x: 157.8
+  y: 113.6
+- ref: R23
+  x: 150.05
+  y: 117.05
+  rot: 180.0
+- ref: R24
+  x: 147.15
+  y: 118.85
+  rot: 90.0
+- ref: R25
+  x: 146.15
+  y: 118.85
+  rot: 90.0
+- ref: R3
+  x: 138.57
+  y: 113.42
+  rot: 180.0
+- ref: R4
+  x: 145.78
+  y: 123.03
+  rot: 90.0
+- ref: U1
+  x: 141.5
+  y: 121.34
+- ref: U2
+  x: 140.49
+  y: 124.78
+  rot: -90.0
+- ref: U3
+  x: 164.16
+  y: 127.65
+  rot: 180.0
+- ref: U4
+  x: 148.94
+  y: 120.75
+  rot: 180.0
+- ref: U7
+  x: 163.45
+  y: 111.1
+  rot: 180.0
+- ref: U8
+  x: 155.0
+  y: 112.15
+  rot: 90.0
+- ref: U9
+  x: 145.6
+  y: 115.7

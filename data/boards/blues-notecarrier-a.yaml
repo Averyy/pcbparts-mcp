@@ -1,7 +1,7 @@
 name: Blues Notecarrier-A
 slug: blues-notecarrier-a
 source: blues/note-hardware
-format: kicad7
+format: kicad9
 description: BQ24210 LiPo+solar charger, MAX17225 boost
 tags: [battery-charging, esd-protection, power-supply]
 key_ics: [BQ24210, TPS62748, MAX17225]
@@ -32,26 +32,33 @@ components:
   pin_count: 4
   nc_pins: {M1: '1', FEED-BT: '3'}
 - ref: C1
-  value: 47u 16V-X5R
+  value: 47uF
   footprint: '1206'
   description: CHIP CAP.CER. 47uF 16V 20% X5R 1206
+  voltage: 16V
+  dielectric: X5R
 - ref: C10
   value: 100nF
   footprint: '0402'
   description: CHIP CAP.CER. 100nF 16V 10% X7R 0402
   voltage: 16V
 - ref: C11
-  value: 10n 1kV
+  value: 10nF
   footprint: '1206'
   description: CHIP CAP.CER. 10nF 1000V 10% X7R 1206
+  voltage: 1000V
 - ref: C12
-  value: 10u 25V-X5R
+  value: 10uF
   footprint: '1206'
   description: CHIP CAP.CER. 10uF 25V X5R 10% 1206
+  voltage: 25V
+  dielectric: X5R
 - ref: C13
-  value: 1u 16V-X5R
+  value: 1uF
   footprint: '0402'
   description: CHIP CAP.CER. 1uF 16V 10% X5R 0402
+  voltage: 16V
+  dielectric: X5R
   decouples: U3
 - ref: C16
   value: 100nF
@@ -59,74 +66,98 @@ components:
   description: CHIP CAP.CER. 100nF 16V 10% X7R 0402
   voltage: 16V
 - ref: C17
-  value: 33p 50V-C0G
+  value: 33pF
   footprint: '0402'
   description: CHIP CAP.CER. 33pF 50V 5% C0G 0402
+  voltage: 50V
+  dielectric: C0G
 - ref: C18
-  value: 33p 50V-C0G
+  value: 33pF
   footprint: '0402'
   description: CHIP CAP.CER. 33pF 50V 5% C0G 0402
+  voltage: 50V
+  dielectric: C0G
 - ref: C19
-  value: 33p 50V-C0G
+  value: 33pF
   footprint: '0402'
   description: CHIP CAP.CER. 33pF 50V 5% C0G 0402
+  voltage: 50V
+  dielectric: C0G
 - ref: C2
-  value: 4.7u 6.3V-X5R
+  value: 4.7uF
   footprint: '0402'
   description: CHIP CAP.CER. 4.7uF 6.3V 20% X5R 0402
+  voltage: 6.3V
+  dielectric: X5R
 - ref: C21
   value: 1nF
   footprint: FRACTUS-0404_NO-SILK
   description: CHIP CAP.CER. 1nF 50V 10% X7R 0402
   voltage: 50V
 - ref: C22
-  value: 1u 16V-X5R
+  value: 1uF
   footprint: '0402'
   description: CHIP CAP.CER. 1uF 16V 10% X5R 0402
+  voltage: 16V
+  dielectric: X5R
 - ref: C23
   value: 100nF
   footprint: '0402'
   description: CHIP CAP.CER. 100nF 16V 10% X7R 0402
   voltage: 16V
 - ref: C25
-  value: 0.5p 50V-C0G
+  value: 0.5pF
   footprint: FRACTUS-0404_NO-SILK
   mpn: GJM1555C1HR50WB01
   temp_range: "-55\xB0..+125\xB0"
   description: "CHIP CAP.CER. 0.5pF 50V \xB10.05pF C0G 0603 GJM1555C1HR50WB01 MURATA"
+  voltage: 50V
+  dielectric: C0G
 - ref: C26
-  value: 1p 50V-C0G
+  value: 1pF
   footprint: FRACTUS-0404_NO-SILK
   mpn: GJM1555C1H1R0WB01
   temp_range: "-55\xB0..+125\xB0"
   description: "CHIP CAP.CER. 1pF 50V \xB10.05pF C0G 0603 GJM1555C1H1R0WB01 MURATA"
+  voltage: 50V
+  dielectric: C0G
 - ref: C27
-  value: 2.2p 50V-C0G
+  value: 2.2pF
   footprint: FRACTUS-0404_NO-SILK
   mpn: GJM1555C1H2R2WB01
   temp_range: "-55\xB0..+125\xB0"
   description: "CHIP CAP.CER. 2.2pF 50V \xB10.05pF C0G 0603 GJM1555C1H2R2WB01 MURATA"
+  voltage: 50V
+  dielectric: C0G
 - ref: C28
-  value: 4.6p 50V-C0G
+  value: 4.6pF
   footprint: FRACTUS-0404_NO-SILK
   mpn: GJM1555C1H4R6WB01D
   temp_range: "-55\xB0..+125\xB0"
   description: "CHIP CAP.CER. 4.6pF 50V \xB10.05pF C0G 0402 GJM1555C1H4R6WB01D MURATA"
+  voltage: 50V
+  dielectric: C0G
 - ref: C29
-  value: 1.1p 50V-C0G
+  value: 1.1pF
   footprint: FRACTUS-0404_NO-SILK
   mpn: GJM1555C1H1R1WB01D
   temp_range: "-55\xB0..+125\xB0"
   description: "CHIP CAP.CER. 1.1pF 50V \xB10.05pF C0G 0402 GJM1555C1H1R1WB01D MURATA"
+  voltage: 50V
+  dielectric: C0G
 - ref: C3
-  value: 10u 10V-X5R
+  value: 10uF
   footprint: '0603'
   description: CHIP CAP.CER. 10uF 10V 10% X5R 0603
+  voltage: 10V
+  dielectric: X5R
   decouples: U1
 - ref: C4
-  value: 10u 10V-X5R
+  value: 10uF
   footprint: '0603'
   description: CHIP CAP.CER. 10uF 10V 10% X5R 0603
+  voltage: 10V
+  dielectric: X5R
   decouples: U1
 - ref: C5
   value: 100nF
@@ -140,16 +171,20 @@ components:
   voltage: 16V
   decouples: U2
 - ref: C7
-  value: 10u 6.3V-X5R
+  value: 10uF
   footprint: '0402'
   temp_range: "-55\xB0..+85\xB0"
   description: CHIP CAP.CER. 10uF 6.3V 20% X5R 0402
+  voltage: 6.3V
+  dielectric: X5R
   decouples: U2
 - ref: C8
-  value: 10u 6.3V-X5R
+  value: 10uF
   footprint: '0402'
   temp_range: "-55\xB0..+85\xB0"
   description: CHIP CAP.CER. 10uF 6.3V 20% X5R 0402
+  voltage: 6.3V
+  dielectric: X5R
   decouples: U2
 - ref: C9
   value: 100nF
@@ -188,11 +223,13 @@ components:
   footprint: '0603'
   temp_range: "-40\xB0..+105\xB0"
   mpn: SF-0603F150-2
+  description: FUSE FAST 1.5A 32V 0603 SF-0603F150-2 BOURNS SMT
 - ref: F2
   value: 3.5A/32V
   footprint: '0603'
   mpn: 0603SFV350F/32-2
   temp_range: "-55\xB0..+125\xB0"
+  description: FUSE FAST 3.5A 32V 0603 0603SFV350F/32-2 LITTELFUSE SMT
 - ref: J10
   value: '00711'
   footprint: J-3-0254-FDT_H0508
@@ -322,14 +359,6 @@ components:
   value: 9774025151R
   footprint: DIST-WASMSIM0250
   description: DISTANZ. CIL. METALLO 5.1X2.5 9774025151R W.E SMT
-- ref: PAD1
-  value: TPS
-  footprint: PAD-THT-CAS-0100
-  description: CASTELLATED EDGE VIAS
-- ref: PAD2
-  value: TPS
-  footprint: PAD-THT-CAS-0100
-  description: CASTELLATED EDGE VIAS
 - ref: Q1
   value: AO3420
   footprint: SOT23
@@ -618,8 +647,6 @@ nets:
   - L7.2
   - L8.2
   - OBJ1.1
-  - PAD1.1@1
-  - PAD2.1@1
   - Q1.S
   - R10.1
   - R21.1
@@ -947,14 +974,6 @@ positions:
   x: 98.3
   y: 129.59
   rot: -90.0
-- ref: PAD1
-  x: 130.0
-  y: 87.87
-  rot: 90.0
-- ref: PAD2
-  x: 55.0
-  y: 87.87
-  rot: 90.0
 - ref: Q1
   x: 78.25
   y: 98.54

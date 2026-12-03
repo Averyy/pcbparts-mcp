@@ -164,7 +164,6 @@ components:
   footprint: SMA
   lcsc: C19077540
   manufacturer: Littelfuse
-  description: Bidirectional transient-voltage-suppression diode
 - ref: D5
   value: red LED
   footprint: '0603'
@@ -174,7 +173,6 @@ components:
   footprint: SMA
   lcsc: C19077540
   manufacturer: Littelfuse
-  description: Bidirectional transient-voltage-suppression diode
 - ref: J1
   value: USB-C
   footprint: USB-C
@@ -357,7 +355,7 @@ components:
   pin_count: 4
   nc_pins: {'2': '2'}
 - ref: TH1
-  value: Thermistor_NTC
+  value: NTC thermistor
   footprint: '0402'
   lcsc: C77131
 - ref: U1

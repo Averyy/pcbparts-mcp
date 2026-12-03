@@ -16,11 +16,12 @@ design_rules:
   min_via: 0.5mm
 components:
 - ref: C1
-  value: 4n7 1kV
+  value: 4.7nF
   footprint: '1206'
   digikey: 732-12074-2-ND
   mouser: 710-885342208020
   tme: 1206B472K102CT
+  voltage: 1000V
 - ref: C10
   value: 100nF
   footprint: '0603'
@@ -1046,12 +1047,14 @@ components:
   digikey: P9.09KDACT-ND
   mouser: 667-ERJ-PB6B9091V
   tme: ERA6AEB9091V
+  tolerance: 0.1%
 - ref: R14
   value: 9.09kohm
   footprint: 0805
   digikey: P9.09KDACT-ND
   mouser: 667-ERJ-PB6B9091V
   tme: ERA6AEB9091V
+  tolerance: 0.1%
   pulldown: IC16.+IN
 - ref: R15
   value: 9.09kohm
@@ -1059,30 +1062,35 @@ components:
   digikey: P9.09KDACT-ND
   mouser: 667-ERJ-PB6B9091V
   tme: ERA6AEB9091V
+  tolerance: 0.1%
 - ref: R16
   value: 9.09kohm
   footprint: 0805
   digikey: P9.09KDACT-ND
   mouser: 667-ERJ-PB6B9091V
   tme: ERA6AEB9091V
+  tolerance: 0.1%
 - ref: R17
   value: 9.09kohm
   footprint: 0805
   digikey: P9.09KDACT-ND
   mouser: 667-ERJ-PB6B9091V
   tme: ERA6AEB9091V
+  tolerance: 0.1%
 - ref: R18
   value: 9.09kohm
   footprint: 0805
   digikey: P9.09KDACT-ND
   mouser: 667-ERJ-PB6B9091V
   tme: ERA6AEB9091V
+  tolerance: 0.1%
 - ref: R19
   value: 75kohm
   footprint: 0805
   digikey: P75KDACT-ND
   mouser: 667-ERA-6AEB753V
   tme: ERA6AEB753V
+  tolerance: 0.1%
   pulldown: IC19.+IN@5
 - ref: R2
   value: 470kohm
@@ -1097,6 +1105,7 @@ components:
   digikey: P75KDACT-ND
   mouser: 667-ERA-6AEB753V
   tme: ERA6AEB753V
+  tolerance: 0.1%
   pulldown: IC19.+IN@3
 - ref: R21
   value: 75kohm
@@ -1104,12 +1113,14 @@ components:
   digikey: P75KDACT-ND
   mouser: 667-ERA-6AEB753V
   tme: ERA6AEB753V
+  tolerance: 0.1%
 - ref: R22
   value: 75kohm
   footprint: 0805
   digikey: P75KDACT-ND
   mouser: 667-ERA-6AEB753V
   tme: ERA6AEB753V
+  tolerance: 0.1%
 - ref: R23
   value: 180ohm
   footprint: 0805
@@ -1432,6 +1443,9 @@ components:
   tme: 4D03WGJ0330T
   pin_count: 8
   nc_pins: {1@1: '1', 2@8: '8'}
+- ref: SH1
+  value: SHORTNOHOLE
+  footprint: NetTie-2_SMD_Pad0.5mm
 - ref: TR1
   value: WE-750315371
   footprint: MURATA_78615
@@ -1670,7 +1684,7 @@ nets:
 - name: -5V_ISO
   pins: [C4.2, D2.A, D4.A, X6.Pin_15]
 - name: -VSENSE
-  pins: [IC12.-VSENSE, IC13.-VSENSE, IC23.D@2, IC23.D@7]
+  pins: [IC12.-VSENSE, IC13.-VSENSE, IC23.D@2, IC23.D@7, SH1.2]
 - name: /ADIB, PWM, AFE connectors/AFE1N
   pins: [IC23.S@3, X5.Pin_3, X6.Pin_25]
 - name: /ADIB, PWM, AFE connectors/AFE1P
@@ -2059,6 +2073,7 @@ nets:
   - R47.1
   - R49.1
   - R53.2
+  - SH1.1
   - TR1.5
   - TVS1.1
   - TVS2.1
@@ -3237,6 +3252,10 @@ positions:
   x: 179.64
   y: 83.1
   rot: -135.0
+- ref: SH1
+  x: 93.85
+  y: 106.15
+  rot: 180.0
 - ref: TR1
   x: 208.66
   y: 131.8

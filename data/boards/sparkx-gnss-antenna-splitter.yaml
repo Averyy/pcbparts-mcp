@@ -1,0 +1,183 @@
+name: SparkX GNSS Antenna Splitter
+slug: sparkx-gnss-antenna-splitter
+source: sparkfunX/GNSS_Splitter
+format: eagle
+description: '1:2 GNSS antenna splitter around the BP2G1+ power divider: 47 pF DC-block capacitors with solder jumpers to
+  pass the active-antenna bias'
+tags: [esd-protection, gps-gnss]
+key_ics: [BP2G1+]
+outline:
+  width_mm: 25.4
+  height_mm: 25.4
+design_rules:
+  layers: 2
+  min_trace: 7mil
+  min_clearance: 5mil
+  min_drill: 0.3mm
+  min_via: 7mil
+components:
+- ref: '1'
+  value: SMA antenna
+  footprint: SMA-EDGE
+  prod_id: CONN-08289
+  description: SMA Antenna Connector w/ Ground
+  pin_count: 5
+- ref: '2'
+  value: SMA antenna
+  footprint: SMA-EDGE
+  prod_id: CONN-08289
+  description: SMA Antenna Connector w/ Ground
+  pin_count: 5
+- ref: C1
+  value: 47pF
+  footprint: '0603'
+  voltage: 50V
+  tolerance: 5%
+  prod_id: CAP-08913
+- ref: C2
+  value: 47pF
+  footprint: '0603'
+  voltage: 50V
+  tolerance: 5%
+  prod_id: CAP-08913
+- ref: C3
+  value: 47pF
+  footprint: '0603'
+  voltage: 50V
+  tolerance: 5%
+  prod_id: CAP-08913
+- ref: D1
+  value: PESD0402
+  footprint: '0402'
+  digikey: PESD0402-140CT-ND
+  mouser: 650-PESD0402-140
+  prod_id: DIO-15359
+  description: ESD protection diode
+- ref: FB1
+  value: 30ohm
+  footprint: '0603'
+  prod_id: NDUC-13805
+  current: 1.8A
+- ref: ILIM
+  value: solder jumper (NO)
+  footprint: SJ-2
+  description: Normally open jumper
+- ref: J1
+  value: Qwiic connector
+  footprint: JST04_1MM_RA
+  prod_id: CONN-13694
+  description: SparkFun I2C Standard Qwiic Connector
+  pin_count: 4
+  nc_pins: {'3': '3', '4': '4'}
+- ref: J2
+  value: 1x2 header
+  footprint: 1X02
+- ref: JP1
+  value: solder jumper (NC)
+  footprint: SJ-2
+  description: Normally closed trace jumper
+- ref: JP2
+  value: solder jumper (NO)
+  footprint: SJ-2
+  description: Normally open jumper
+- ref: R1
+  value: 10ohm
+  footprint: '0603'
+  tolerance: 1%
+  prod_id: RES-12581
+- ref: S
+  value: SMA antenna
+  footprint: SMA-EDGE
+  prod_id: CONN-08289
+  description: SMA Antenna Connector w/ Ground
+  pin_count: 5
+- ref: U1
+  value: BP2G1+_POWER_SPLITTER
+  footprint: XX21
+  prod_id: IC-17198
+  description: BP2G1+
+  pin_count: 8
+nets:
+- name: GND
+  pins:
+  - 1.GND
+  - 2.GND
+  - C3.1
+  - D1.2
+  - J1.1
+  - J2.2
+  - S.GND
+  - U1.GND
+- name: N$1
+  pins: [C1.1, JP1.1, U1.1]
+- name: N$2
+  pins: [C3.2, FB1.1, ILIM.2, R1.1]
+- name: N$3
+  pins: [C2.2, JP2.2, U1.2]
+- name: N$5
+  pins: [2.SIGNAL, C2.1, JP2.1]
+- name: N$6
+  pins: [1.SIGNAL, C1.2, JP1.2]
+- name: RF
+  pins: [D1.1, FB1.2, S.SIGNAL, U1.S]
+- name: VCC
+  pins: [ILIM.1, J1.2, J2.1, R1.2]
+positions:
+- ref: '1'
+  x: 20.64
+  y: 4.76
+  rot: 225.0
+- ref: '2'
+  x: 4.76
+  y: 4.76
+  rot: 135.0
+- ref: C1
+  x: 16.51
+  y: 6.86
+- ref: C2
+  x: 8.89
+  y: 6.86
+- ref: C3
+  x: 10.03
+  y: 17.02
+  rot: 270.0
+- ref: D1
+  x: 13.34
+  y: 18.54
+- ref: FB1
+  x: 12.45
+  y: 16.13
+- ref: ILIM
+  x: 7.11
+  y: 16.13
+  rot: 180.0
+- ref: J1
+  x: 5.08
+  y: 12.7
+  rot: 270.0
+- ref: J2
+  x: 24.13
+  y: 11.43
+  rot: 90.0
+- ref: JP1
+  x: 16.51
+  y: 6.86
+  rot: 180.0
+- ref: JP2
+  x: 8.89
+  y: 6.86
+  rot: 180.0
+- ref: R1
+  x: 7.11
+  y: 16.13
+  rot: 180.0
+- ref: S
+  x: 12.7
+  y: 21.72
+- ref: U1
+  x: 12.7
+  y: 11.43
+  rot: 180.0
+copper_pours:
+- net: GND
+  layers: [B.Cu, F.Cu]

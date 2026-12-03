@@ -4,7 +4,7 @@ source: OLIMEX/ESP32-ADF
 format: kicad_legacy
 description: ES8388 audio codec, PAM8003 Class D amp
 tags: [audio]
-key_ics: ['ESP32-WROVER(_PCB,_IPEX,-xB)_and_ESP-WROOM-32-Universal', AP1231-33, BAT54C, SY8089AAAC, BL4054B]
+key_ics: [ESP32-WROVER, AP1231-33, BAT54C, SY8089AAAC, BL4054B]
 outline:
   width_mm: 83.0
   height_mm: 52.0
@@ -51,9 +51,11 @@ components:
 - ref: C14
   value: 47uF
   footprint: 0805
+  decouples: U1
 - ref: C15
   value: 47uF
   footprint: 0805
+  decouples: U1
 - ref: C16
   value: 47uF
   footprint: 0805
@@ -214,6 +216,7 @@ components:
 - ref: C9
   value: 10uF
   footprint: '0603'
+  decouples: U1
 - ref: CHARGING1
   value: LED/YELLOW/0603
   footprint: '0603'
@@ -252,9 +255,6 @@ components:
   value: WPM2015-3/TR
   footprint: SOT23
   pin_count: 3
-- ref: GND1
-  value: TESTPAD
-  footprint: TESTPAD_40-ROUND
 - ref: L1
   value: FB0805 600R
   footprint: 0805
@@ -332,9 +332,6 @@ components:
   footprint: '0603'
   tolerance: 1%
   pullup: U2.5
-- ref: R2
-  value: n.a.
-  footprint: '0402'
 - ref: R20
   value: 1.1kohm
   footprint: '0603'
@@ -365,9 +362,11 @@ components:
 - ref: R28
   value: 1kohm
   footprint: '0402'
+  pullup: C25.1
 - ref: R29
   value: 1kohm
   footprint: '0402'
+  pullup: C26.1
 - ref: R3
   value: 10kohm
   footprint: '0402'
@@ -452,18 +451,6 @@ components:
 - ref: SJ1
   value: if closed - PA disabled
   footprint: SJ
-- ref: TESTPAD1
-  value: TESTPAD
-  footprint: TP_SMD_10.00x5.00
-- ref: TESTPAD2
-  value: TESTPAD
-  footprint: TP_SMD_10.00x5.00
-- ref: TESTPAD3
-  value: TESTPAD
-  footprint: TP_SMD_10.00x5.00
-- ref: TESTPAD4
-  value: TESTPAD
-  footprint: TP_SMD_10.00x5.00
 - ref: U1
   value: AP1231-33
   footprint: SOT-23-5
@@ -478,10 +465,11 @@ components:
   footprint: SOT-23-5
   pin_count: 5
 - ref: U3
-  value: ESP32-WROVER(_PCB,_IPEX,-xB)_and_ESP-WROOM-32-Universal
+  value: ESP32-WROVER
   footprint: ESP32-WROVER_MODULE_
-  pin_count: 40
-  nc_pins: {'17': '17', '18': '18', '19': '19', '20': '20', '21': '21', '22': '22', '27': '27', '28': '28', '32': '32', Past: Past}
+  description: ESP32-WROVER module, 4 MB flash
+  pin_count: 39
+  nc_pins: {'17': '17', '18': '18', '19': '19', '20': '20', '21': '21', '22': '22', '27': '27', '28': '28', '32': '32'}
 - ref: U4
   value: BL4054B
   footprint: SOT-23-5
@@ -495,8 +483,8 @@ components:
 - ref: U6
   value: ES8388
   footprint: QFN28_EP(29)_4.076x4.076x0.9
-  pin_count: 30
-  nc_pins: {'9': '9', '21': '21', '22': '22', '25': '25', Past: Past}
+  pin_count: 29
+  nc_pins: {'9': '9', '21': '21', '22': '22', '25': '25'}
 - ref: U7
   value: PAM8003
   footprint: SO-16
@@ -509,8 +497,7 @@ components:
 - ref: UEXT1
   value: BH10S
   footprint: GBH-254-SMT-10_Smaller
-  pin_count: 11
-  nc_pins: {'11': '11'}
+  pin_count: 10
 - ref: USB-UART1
   value: MISB-SWMM-5B-LF
   footprint: USB-MICRO_MISB-SWMM-5B_LF
@@ -549,7 +536,6 @@ nets:
   - R10.1
   - R12.1
   - R19.2
-  - R2.1
   - R24.1
   - R44.1
   - R45.1
@@ -833,21 +819,13 @@ nets:
 - name: Net-(R19-Pad1)
   pins: [R19.1, R20.1, U2.5]
 - name: Net-(R2-Pad2)
-  pins: [R2.2, R3.1, U6.26]
+  pins: [R3.1, U6.26]
 - name: Net-(R31-Pad1)
   pins: [R31.1, U7.7]
 - name: Net-(R32-Pad1)
   pins: [R32.1, U7.10]
-- name: Net-(R34-Pad1)
-  pins: [R34.1, TESTPAD1.1]
 - name: Net-(R35-Pad1)
   pins: [R35.1, U5.3]
-- name: Net-(R36-Pad1)
-  pins: [R36.1, TESTPAD2.1]
-- name: Net-(R38-Pad1)
-  pins: [R38.1, TESTPAD3.1]
-- name: Net-(R39-Pad1)
-  pins: [R39.1, TESTPAD4.1]
 - name: Net-(R40-Pad1)
   pins: [R40.1, U5.4]
 - name: Net-(R8-Pad1)
@@ -1155,9 +1133,6 @@ positions:
   x: 81.6
   y: 51.21
   rot: 90.0
-- ref: R2
-  x: 90.25
-  y: 61.96
 - ref: R20
   x: 79.9
   y: 54.1
@@ -1286,18 +1261,6 @@ positions:
   x: 109.2
   y: 55.35
   side: back
-- ref: TESTPAD1
-  x: 96.73
-  y: 80.62
-- ref: TESTPAD2
-  x: 96.73
-  y: 74.54
-- ref: TESTPAD3
-  x: 108.18
-  y: 80.62
-- ref: TESTPAD4
-  x: 108.18
-  y: 74.53
 - ref: U1
   x: 85.9
   y: 52.2

@@ -19,11 +19,11 @@ from pathlib import Path
 from parse_boards import (
     Component, Net, Position, BoardOutline, DesignRules, CopperPour,
     normalize_footprint, normalize_value,
-    extract_inline_specs, normalize_connector_value,
+    extract_inline_specs, normalize_connector_value, value_from_part_number,
 )
 from parsers.common import (
     is_junk_ref, is_useful_description, truncate, build_attributes, value_from_properties, value_or_symbol,
-    keep_source_specs,
+    keep_source_specs, unfitted_by_field, is_test_point,
 )
 
 log = logging.getLogger(__name__)
@@ -31,10 +31,26 @@ log = logging.getLogger(__name__)
 # Power symbol library names — symbols from these are supply markers, not components
 _POWER_LIBS = {"power", "power_flag"}
 
+# Footprints that are bare copper: excluded from the BOM (nothing to buy) but on the board with their nets.
+# TMF8829's JP1, RockBLOCK's JP1-JP9 and ZSWatch's debug-header jumpers are solder jumpers; the Winglet's
+# Mini PCIe and ThunderScope's PCIe x4 edges are card-edge fingers; net ties join two nets.
+_COPPER_ONLY_FOOTPRINT = re.compile(
+    r"Solder_?Jumper|^Jumper_\d|^SJ_|^SMT-JUMPER|Net_?-?Tie|solder-switch|"
+    r"(?:PCIe|PCI_?Express|Card_?Edge|Edge_?Card|Gold_?Finger)(?!.*(?:socket|slot|receptacle))", re.IGNORECASE)
+
 
 # ---------------------------------------------------------------------------
 # S-expression tokenizer + parser
 # ---------------------------------------------------------------------------
+
+_ESCAPES = {"n": "\n", "r": "\r", "t": "\t"}
+
+
+def _unescape(quoted: str) -> str:
+    """A quoted string's text: KiCad writes a line break in a field as \\n or \\r, which stayed
+    in the parts as the two characters (CANberry's DigiKey numbers ended in "\\r")."""
+    return re.sub(r"\\(.)", lambda m: _ESCAPES.get(m[1], m[1]), quoted, flags=re.DOTALL)
+
 
 def _tokenize(text: str):
     """Yield tokens from KiCad S-expression text.
@@ -63,7 +79,7 @@ def _tokenize(text: str):
                     break
                 else:
                     j += 1
-            yield text[i + 1:j].replace('\\"', '"').replace('\\\\', '\\')
+            yield _unescape(text[i + 1:j])
             i = j + 1
         else:
             # Unquoted token — read until whitespace or paren
@@ -137,13 +153,15 @@ def _get_property(node: list, name: str) -> str:
 # ---------------------------------------------------------------------------
 
 def parse_schematic(sch_path: Path, *, repo_root: Path | None = None,
-                    property_aliases: dict | None = None) -> tuple[list[Component], list[Net]]:
+                    property_aliases: dict | None = None,
+                    layout: dict[str, dict] | None = None) -> tuple[list[Component], list[Net]]:
     """Parse a KiCad S-expression schematic file.
 
     Returns (components, []) — nets come from PCB file.
     Multi-sheet schematics are handled by recursively parsing sub-sheets.
     ``repo_root`` bounds the path traversal check for sub-sheets (defaults to
-    sch_path's parent when not given).
+    sch_path's parent when not given). ``layout`` (from ``layout_parts``) gives the layout's reference and
+    footprint for a symbol the schematic leaves unannotated or without a footprint.
     """
     components: list[Component] = []
     seen_uuids: set[str] = set()
@@ -158,9 +176,14 @@ def parse_schematic(sch_path: Path, *, repo_root: Path | None = None,
     root_uuid = _get_str(root, "uuid")
 
     boundary = (repo_root or sch_path.parent).resolve()
+    if layout is not None:
+        layout = {**layout, "seen": set(), "pending": []}
     _parse_schematic_recursive(sch_path, components, seen_uuids, seen_refs,
                                 root_uuid=root_uuid, inst_path=f"/{root_uuid}",
-                                _cached=(root, text), boundary=boundary, property_aliases=property_aliases)
+                                _cached=(root, text), boundary=boundary, property_aliases=property_aliases,
+                                legacy_refs=_symbol_instance_refs(root), layout=layout)
+    if layout is not None:
+        _place_from_layout(layout, components, seen_uuids, seen_refs)
 
     log.info("Parsed KiCad schematic: %d components", len(components))
     return components, []
@@ -171,7 +194,9 @@ def _parse_schematic_recursive(sch_path: Path, components: list[Component],
                                 root_uuid: str = "", inst_path: str = "",
                                 _cached: tuple | None = None,
                                 boundary: Path | None = None,
-                                property_aliases: dict | None = None) -> None:
+                                property_aliases: dict | None = None,
+                                legacy_refs: dict[str, str] | None = None,
+                                layout: dict[str, dict] | None = None) -> None:
     """Parse a single .kicad_sch file, recursing into sub-sheets."""
     if _cached:
         root, text = _cached
@@ -186,17 +211,24 @@ def _parse_schematic_recursive(sch_path: Path, components: list[Component],
     # Power symbols and flags are marked (power) in the sheet's library: Olimex's are in its own
     # OLIMEX_Power library, which a library-name check misses.
     power_symbols: set[str] = set()
+    # A library symbol with no pins connects to nothing: SmartKnob's BOM-only Z5-Z10 (no_pin:no_pin on
+    # bom_only_no_pin and ViewKeepouts3d footprints), screws, logos, frames; dropped unless it names a part
+    pinless_symbols: set[str] = set()
     lib_symbols = _find(root, "lib_symbols")
     if lib_symbols:
         for lib_sym in _find_all(lib_symbols, "symbol"):
             if len(lib_sym) >= 2 and any(child == "power" or (isinstance(child, list) and child[:1] == ["power"])
                                          for child in lib_sym[2:]):
                 power_symbols.add(lib_sym[1])
+            if len(lib_sym) >= 2 and not _has_node(lib_sym, "pin"):
+                pinless_symbols.add(lib_sym[1])
 
     # Parse symbol instances (actual placed components, not lib_symbols)
     for sym in _find_all(root, "symbol"):
         _process_symbol(sym, components, seen_uuids, seen_refs, inst_path=inst_path,
-                        property_aliases=property_aliases, power_symbols=power_symbols)
+                        property_aliases=property_aliases, power_symbols=power_symbols,
+                        legacy_refs=legacy_refs, legacy_path=inst_path.removeprefix(f"/{root_uuid}"),
+                        pinless_symbols=pinless_symbols, layout=layout)
 
     # Recurse into sub-sheets
     for sheet in _find_all(root, "sheet"):
@@ -214,9 +246,84 @@ def _parse_schematic_recursive(sch_path: Path, components: list[Component],
                 _parse_schematic_recursive(sub_path, components, seen_uuids, seen_refs,
                                             root_uuid=root_uuid,
                                             inst_path=sub_inst_path,
-                                            boundary=boundary, property_aliases=property_aliases)
+                                            boundary=boundary, property_aliases=property_aliases,
+                                            legacy_refs=legacy_refs, layout=layout)
             else:
                 log.debug("Sub-sheet not found: %s", sub_path)
+
+
+def _place_from_layout(layout: dict, components: list[Component], seen_uuids: set[str],
+                       seen_refs: set[str]) -> None:
+    """Symbols the schematic left unannotated or without a footprint, placed on the layout by a footprint
+    that no symbol in the schematic links to (the symbol was redrawn after the layout was updated):
+    stillpoint's radar chip U1 (no footprint in the schematic, U1 on the layout) and uSMU's inductor "L?"
+    (L1 on the layout, the only orphaned inductor footprint with its footprint and value)."""
+    seen = layout["seen"]
+    orphans = [(path, entry) for path, entry in layout["paths"].items() if path not in seen]
+    for sym, kwargs, ref, footprint, value in layout["pending"]:
+        resolved = None
+        if not ref.endswith("?"):
+            name, path = layout["refs"].get(ref, ("", ""))
+            if name and path not in seen:
+                resolved = (ref, name)
+        else:
+            stem = ref.rstrip("?")
+            matches = [entry for _, entry in orphans
+                       if entry[0] not in seen_refs and re.fullmatch(re.escape(stem) + r"\d+", entry[0])
+                       and (not footprint or entry[1] == footprint) and (not entry[2] or entry[2] == value)]
+            if stem and len(matches) == 1:
+                resolved = matches[0][:2]
+        if resolved:
+            seen_uuids.discard(f"{kwargs['inst_path']}/{_get_str(sym, 'uuid')}")
+            _process_symbol(sym, components, seen_uuids, seen_refs, resolved=resolved, **kwargs)
+        elif ref.endswith("?"):
+            log.warning("Excluding unannotated reference %s (value=%s)", ref, value)
+
+
+def _symbol_kwargs(scope: dict) -> dict:
+    """_process_symbol's keyword arguments, from its local scope, to process a deferred symbol again."""
+    return {key: scope[key] for key in ("inst_path", "property_aliases", "power_symbols", "legacy_refs",
+                                        "legacy_path", "pinless_symbols", "layout")}
+
+
+def _has_node(node: list, tag: str) -> bool:
+    """Whether a (tag ...) list appears anywhere inside node."""
+    return any(isinstance(child, list) and (child[:1] == [tag] or _has_node(child, tag)) for child in node[1:])
+
+
+def layout_parts(pcb_path: Path) -> dict[str, dict]:
+    """The layout's footprints, by schematic symbol path ({"/sheet/symbol": (ref, footprint, value)}) and by
+    reference ({ref: (footprint, path)}), for symbols the schematic leaves unannotated or without a footprint."""
+    text = pcb_path.read_text(encoding="utf-8", errors="replace")
+    tree = _parse_sexpr(text)
+    root = tree[0] if tree and isinstance(tree[0], list) and tree[0] and tree[0][0] == "kicad_pcb" else tree
+    by_path: dict[str, tuple[str, str, str]] = {}
+    by_ref: dict[str, tuple[str, str]] = {}
+    for fp in _iter_footprints(root):
+        ref = _get_fp_ref(fp)
+        name = fp[1] if len(fp) >= 2 and isinstance(fp[1], str) else ""
+        if not ref or not name or "?" in ref:
+            continue
+        path = _get_str(fp, "path")
+        value = _get_property(fp, "Value") or next(
+            (c[2] for c in _find_all(fp, "fp_text") if len(c) >= 3 and c[1] == "value" and isinstance(c[2], str)), "")
+        if path:
+            by_path[path] = (ref, name, value)
+        by_ref.setdefault(ref, (name, path))
+    return {"paths": by_path, "refs": by_ref}
+
+
+def _symbol_instance_refs(root: list) -> dict[str, str]:
+    """KiCad 6's references, kept in the root sheet's (symbol_instances (path "/sheet/symbol"
+    (reference "R8") ...)) rather than in each symbol: a sheet placed several times (the 10BASE-T1L
+    switch's PHY, 7 times) has one Reference property but a reference per copy here."""
+    table = _find(root, "symbol_instances")
+    refs: dict[str, str] = {}
+    for path_node in _find_all(table, "path") if table else []:
+        ref_node = _find(path_node, "reference")
+        if len(path_node) >= 2 and ref_node and len(ref_node) >= 2:
+            refs[path_node[1]] = ref_node[1]
+    return refs
 
 
 def _resolve_instance_ref(sym: list, inst_path: str) -> str | None:
@@ -243,8 +350,12 @@ def _resolve_instance_ref(sym: list, inst_path: str) -> str | None:
 def _process_symbol(sym: list, components: list[Component],
                      seen_uuids: set[str], seen_refs: set[str], *,
                      inst_path: str = "", property_aliases: dict | None = None,
-                     power_symbols: set[str] | None = None) -> None:
-    """Process a single (symbol ...) block into a Component."""
+                     power_symbols: set[str] | None = None,
+                     legacy_refs: dict[str, str] | None = None, legacy_path: str = "",
+                     pinless_symbols: set[str] | None = None, layout: dict | None = None,
+                     resolved: tuple[str, str] | None = None) -> None:
+    """Process a single (symbol ...) block into a Component. ``resolved`` is the (ref, footprint) the
+    layout gives a symbol that the first pass deferred."""
     lib_id = _get_str(sym, "lib_id")
 
     # Skip power symbols: the power library, or any symbol its sheet marks (power)
@@ -253,21 +364,41 @@ def _process_symbol(sym: list, components: list[Component],
             or _get_str(sym, "lib_name") in (power_symbols or ())):
         return
 
+    # A pinless symbol connects to nothing (screws, logos, frames); it's kept only as a BOM line with a part
+    # number, checked below (PSLab's CR1225 cell, ScaleNode's CM4 module, the LLC converter's fuse clips)
+    pinless = (_get_str(sym, "lib_name") or lib_id) in (pinless_symbols or ())
+
     # Skip DNP
     if _get_str(sym, "dnp") == "yes":
         return
 
-    # Skip not-in-BOM components
-    if _get_str(sym, "in_bom") == "no":
+    # Skip not-in-BOM components, except bare copper (solder jumpers, net ties, card-edge fingers): nothing
+    # to buy, but on the board with their nets
+    if (_get_str(sym, "in_bom") == "no"
+            and not _COPPER_ONLY_FOOTPRINT.search(_get_property(sym, "Footprint").split(":")[-1])):
         return
 
-    uuid = _get_str(sym, "uuid")
+    # A sheet placed several times (OpenESC's four MCU channels, FanPico's fan channels) repeats its
+    # symbols' uuids in every copy, each copy with its own references: keyed by uuid alone, only the
+    # first copy's parts were kept.
+    sym_uuid = _get_str(sym, "uuid")
+    uuid = f"{inst_path}/{sym_uuid}"
     if uuid in seen_uuids:
         return
     seen_uuids.add(uuid)
+    if layout is not None:
+        layout["seen"].add(f"{legacy_path}/{sym_uuid}")
 
-    # Resolve project-specific ref from instances block, fall back to property
-    ref = _resolve_instance_ref(sym, inst_path) or _get_property(sym, "Reference")
+    # Resolve project-specific ref from instances block (KiCad 7+) or the root's symbol_instances
+    # (KiCad 6), fall back to property
+    ref = (_resolve_instance_ref(sym, inst_path) or (legacy_refs or {}).get(f"{legacy_path}/{sym_uuid}")
+           or _get_property(sym, "Reference"))
+    # The layout knows the symbol by its path: an unannotated "R?" takes the layout's reference
+    placed = (layout or {}).get("paths", {}).get(f"{legacy_path}/{sym_uuid}")
+    if resolved:
+        ref = resolved[0]
+    elif ref and ref.endswith("?") and placed:
+        ref = placed[0]
 
     # Multi-unit components (e.g. resistor arrays) have multiple (symbol ...) blocks
     # with different (unit N) but the same Reference — deduplicate by ref
@@ -277,23 +408,45 @@ def _process_symbol(sym: list, components: list[Component],
     # ref already resolved above
     value = _get_property(sym, "Value")
     footprint_raw = _get_property(sym, "Footprint")
+    # A symbol with no footprint that the layout places is fitted: PocketSDR's USB-C J2, nRFMicro's crystal X1.
+    # Found by its symbol path, or by its reference on a footprint linked to no other symbol.
+    if not footprint_raw or not footprint_raw.split(":")[-1].strip():
+        by_ref = (layout or {}).get("refs", {}).get(ref)
+        if resolved and resolved[1]:
+            footprint_raw = resolved[1]
+        elif placed and placed[0] == ref:
+            footprint_raw = placed[1]
+        elif by_ref and not by_ref[1]:
+            footprint_raw = by_ref[0]
+        elif by_ref and layout is not None and not ref.endswith("?"):
+            # Linked to another symbol path: placed here if no symbol in the schematic has that path
+            layout["pending"].append((sym, _symbol_kwargs(locals()), ref, "", _get_property(sym, "Value")))
+            return
+    if ref and ref.endswith("?") and layout is not None and not resolved:
+        layout["pending"].append((sym, _symbol_kwargs(locals()), ref, footprint_raw, _get_property(sym, "Value")))
+        return
     description = _get_property(sym, "Description")
     # A fitted part with no value ("~") is named by its symbol: Twisted Fields U16 is
     # Isolator:SFH617A-1X007T, the T41 SDR's audio converters PCM1808_module/PCM5102_module,
     # PocketPD's BOOT button SW5 Button_Side_TS24CA, OpenAirScope's RF-match shunts C53/C54 Device:C.
     # DNP and not-in-BOM parts were skipped above; an empty value dropped these with their nets.
     value = value_or_symbol(value, lib_id, footprint_raw)
+    # A test point is one whatever signal its value names (uSMU's "+1", "AmpOut1")
+    if is_test_point(lib_id, footprint_raw):
+        value = "test point"
 
     # Skip power symbols by ref prefix (#PWR, #FLG)
     if ref.startswith("#"):
         return
 
-    # Skip symbols with no footprint (virtual/power symbols)
-    if not footprint_raw:
+    # Skip symbols with no footprint (virtual/power symbols). EasyEDA Pro exports give sheet-frame and
+    # shield symbols a library with no footprint name ("ProPrj_Seg-easyedapro:"): Keycard's nine
+    # "Sort_Symbol" frames, the Wio LR1121's "RF Shielding", neither on the layout.
+    if not footprint_raw or not footprint_raw.split(":")[-1].strip():
         return
 
     # Skip junk references
-    if is_junk_ref(ref):
+    if is_junk_ref(ref, value, footprint_raw, lib_id):
         if "?" in ref:
             log.warning("Excluding unannotated reference %s (value=%s)", ref, value)
         return
@@ -319,9 +472,15 @@ def _process_symbol(sym: list, components: list[Component],
             if val and val != "~":
                 raw_attrs[key] = val
 
+    # A do-not-fit field (KiBoM's DNF "X" on LibreSolar's R59, GSG's DNP "DNP")
+    if unfitted_by_field(raw_attrs):
+        return
+
     attrs = build_attributes(raw_attrs, property_aliases, ref)
+    if pinless and not any(attrs.get(k) for k in ("mpn", "lcsc", "digikey", "mouser", "manufacturer")):
+        return
     value = value_from_properties(value, ref, raw_attrs, attrs, symbol=lib_id)
-    placed = value
+    placed_value = value
 
     # Add description if useful
     if description and is_useful_description(description) and "description" not in attrs:
@@ -338,8 +497,9 @@ def _process_symbol(sym: list, components: list[Component],
         value = cleaned_val
 
     val = normalize_value(value, ref)
-    keep_source_specs(placed, val, ref, attrs)
+    keep_source_specs(placed_value, val, ref, attrs)
     val = normalize_connector_value(val, package, ref)
+    val = value_from_part_number(val, ref, attrs)
 
     components.append(Component(
         ref=ref,
@@ -431,7 +591,36 @@ def _pin_label(pad_num: str, pinfunc: str, counts: dict[str, int]) -> str:
     return pad_num
 
 
-def _footprint_net_pins(fp_node: list) -> list[tuple[str, str, str]]:
+# KiCad 9's PCB format; later files (KiCad 10) write a pad's pin name with its pad number appended
+# ("GPIO9_15", "~_1" for an unnamed pin), so nets read U1.GPIO9_15 instead of U1.GPIO9.
+_KICAD9_PCB_VERSION = 20241229
+
+
+def _pads_name_with_number(root: list) -> bool:
+    """Whether this layout writes pin names with the pad number appended: newer than KiCad 9's format and
+    every named pad ending in "_<its number>". Not every KiCad 10 file does (ZSWatch's connector pins are
+    plain "Pin_1"), and stripping those made "Pin@1"."""
+    version = _get_str(root, "version")
+    if not (version.isdigit() and int(version) > _KICAD9_PCB_VERSION):
+        return False
+    named = [(str(pad[1]), _get_str(pad, "pinfunction")) for fp in _iter_footprints(root)
+             for pad in _find_all(fp, "pad") if len(pad) >= 2 and _get_str(pad, "pinfunction")]
+    # Only generic "Pin_<n>" names on pad <n> can't tell the two formats apart: keep them whole
+    return (bool(named) and all(name.endswith(f"_{num}") for num, name in named)
+            and any(not re.fullmatch(r"Pin_\d+", name) for _, name in named))
+
+
+def _pad_function(pad: list, strip_number: bool = False) -> str:
+    """A pad's pin name, without the pad number KiCad 10 appends; "" for an unnamed pin."""
+    name = _get_str(pad, "pinfunction")
+    if strip_number and len(pad) >= 2 and isinstance(pad[1], str) and name.endswith(f"_{pad[1]}"):
+        name = name[:-len(pad[1]) - 1]
+        if name == "~":
+            name = ""
+    return name
+
+
+def _footprint_net_pins(fp_node: list, strip_number: bool = False) -> list[tuple[str, str, str]]:
     """(pad number, pin label, net name) for each pad on a net."""
     # Pass 1: collect (pad_num, pinfunction, net_name) tuples
     pad_info: list[tuple[str, str, str]] = []
@@ -440,13 +629,19 @@ def _footprint_net_pins(fp_node: list) -> list[tuple[str, str, str]]:
             continue
         net_name = _pad_net(pad)
         if net_name:
-            pad_info.append((pad[1], _get_str(pad, "pinfunction"), net_name))
+            pad_info.append((pad[1], _pad_function(pad, strip_number), net_name))
 
     # Pass 2: detect duplicate pin labels, disambiguate with @pad_num
     label_counts: dict[str, int] = {}
     for pad_num, pinfunc, _ in pad_info:
         label = pinfunc if pinfunc else pad_num
         label_counts[label] = label_counts.get(label, 0) + 1
+    # A pin named like another pad reads as that pad: an Artix-7's mode pin M1 is ball U10, while
+    # ball M1 is an unused I/O. Such names get "@pad" too ("M1@U10").
+    pad_numbers = {str(p[1]) for p in _find_all(fp_node, "pad") if len(p) >= 2}
+    for pad_num, pinfunc, _ in pad_info:
+        if pinfunc and pinfunc != pad_num and pinfunc in pad_numbers:
+            label_counts[pinfunc] = max(label_counts.get(pinfunc, 0), 2)
     return [(pad_num, _pin_label(pad_num, pinfunc, label_counts), net_name)
             for pad_num, pinfunc, net_name in pad_info]
 
@@ -458,12 +653,13 @@ def _extract_nets(root: list, part_names: set[str]) -> list[Net]:
     (e.g., after schematic edits). We merge all pins under the same name.
     """
     net_pins: dict[str, set[str]] = {}
+    strip_number = _pads_name_with_number(root)
 
     for fp_node in _iter_footprints(root):
         ref = _get_fp_ref(fp_node)
         if not ref or ref not in part_names:
             continue
-        for _, label, net_name in _footprint_net_pins(fp_node):
+        for _, label, net_name in _footprint_net_pins(fp_node, strip_number):
             net_pins.setdefault(net_name, set()).add(f"{ref}.{label}")
 
     nets: list[Net] = []
@@ -489,6 +685,9 @@ def _align_footprint_refs(root: list, reference_paths: dict[str, str] | None) ->
                 prop[2] = ref
 
 
+_NON_COPPER_LAYER = re.compile(r"\.(?:Paste|Mask|SilkS|Adhes|CrtYd|Fab)$", re.IGNORECASE)
+
+
 def extract_part_pins(pcb_path: Path, part_names: set[str],
                       *, reference_paths: dict[str, str] | None = None
                       ) -> tuple[dict[str, dict[str, str]], dict[str, set[str]]]:
@@ -505,6 +704,7 @@ def extract_part_pins(pcb_path: Path, part_names: set[str],
     root = tree[0] if tree and isinstance(tree[0], list) and tree[0] and tree[0][0] == "kicad_pcb" else tree
     _align_footprint_refs(root, reference_paths)
     marks_pins = "(pintype " in text  # "~" numbers an unnumbered pad (a fiducial) in KiCad 5
+    strip_number = _pads_name_with_number(root)
     # Distinct pads on each net across the whole board (a pad split in pieces counts once)
     net_pads: dict[str, set[tuple[int, str]]] = {}
     for index, fp_node in enumerate(_iter_footprints(root)):
@@ -517,7 +717,7 @@ def extract_part_pins(pcb_path: Path, part_names: set[str],
         ref = _get_fp_ref(fp_node)
         if not ref or ref not in part_names or ref in parts:
             continue
-        net_labels = _footprint_net_pins(fp_node)
+        net_labels = _footprint_net_pins(fp_node, strip_number)
         wired[ref] = {label for _, label, net in net_labels if len(net_pads.get(net, ())) >= 2}
         on_nets = {pad_num: label for pad_num, label, _ in net_labels}
         others: list[tuple[str, str]] = []
@@ -528,7 +728,13 @@ def extract_part_pins(pcb_path: Path, part_names: set[str],
                 continue
             if marks_pins and _find(pad, "pintype") is None:
                 continue
-            others.append((pad[1], _get_str(pad, "pinfunction")))
+            # A paste- or mask-only pad (Olimex's "PAST" aperture pads on a QFN) has no copper: no pin. Copper
+            # layers can be renamed (Crazyflie's Front_L1), so only known non-copper layers rule a pad out.
+            layers = _find(pad, "layers")
+            if layers is not None and len(layers) > 1 and all(_NON_COPPER_LAYER.search(str(layer))
+                                                               for layer in layers[1:]):
+                continue
+            others.append((pad[1], _pad_function(pad, strip_number)))
         names = [f for _, f in others] + [label.split("@")[0] for label in on_nets.values()]
         counts = {n: names.count(n) for n in set(names)}
         pins = {label: pad_num for pad_num, label in on_nets.items() if pad_num not in ("", "~")}
@@ -704,68 +910,75 @@ def _legacy_arc_extent(start: list | None, end: list | None, sweep: float) -> tu
             [cy + radius * math.sin(math.radians(a)) for a in angles])
 
 
+def _edge_extent(elem: list, kind: str) -> tuple[list[float], list[float], float]:
+    """Points bounding one Edge.Cuts graphic (line, rect, arc, circle or poly), in its own coordinates, and a
+    circle's radius (its one point is then the centre)."""
+    xs: list[float] = []
+    ys: list[float] = []
+    if kind in ("line", "rect"):
+        for pt_tag in ("start", "end"):
+            pt = _find(elem, pt_tag)
+            if pt and len(pt) >= 3:
+                xs.append(float(pt[1]))
+                ys.append(float(pt[2]))
+    elif kind == "arc":
+        angle = _find(elem, "angle")
+        if angle and len(angle) >= 2:
+            return (*_legacy_arc_extent(_find(elem, "start"), _find(elem, "end"), float(angle[1])), 0.0)
+        # KiCad 6+ arcs have start, mid, end points
+        for pt_tag in ("start", "mid", "end"):
+            pt = _find(elem, pt_tag)
+            if pt and len(pt) >= 3:
+                xs.append(float(pt[1]))
+                ys.append(float(pt[2]))
+    elif kind == "circle":
+        center = _find(elem, "center")
+        end = _find(elem, "end")
+        if center and end and len(center) >= 3 and len(end) >= 3:
+            cx, cy = float(center[1]), float(center[2])
+            ex, ey = float(end[1]), float(end[2])
+            return [cx], [cy], ((ex - cx) ** 2 + (ey - cy) ** 2) ** 0.5
+    elif kind == "poly":
+        pts = _find(elem, "pts")
+        if pts:
+            for xy in _find_all(pts, "xy"):
+                if len(xy) >= 3:
+                    xs.append(float(xy[1]))
+                    ys.append(float(xy[2]))
+    return xs, ys, 0.0
+
+
 def _extract_outline(root: list) -> BoardOutline | None:
-    """Extract board dimensions from Edge.Cuts layer graphics."""
+    """Extract board dimensions from Edge.Cuts layer graphics, the board's own and those drawn inside a
+    footprint (SparkFun's RedBoard ESP32-P4, Feather nRF7002 and OpenESC draw their outline in one)."""
     xs: list[float] = []
     ys: list[float] = []
 
-    for tag in ("gr_line", "gr_rect", "gr_arc", "gr_circle", "gr_poly"):
-        for elem in _find_all(root, tag):
-            layer = _get_str(elem, "layer")
-            if layer != "Edge.Cuts":
-                continue
+    def add(pxs: list[float], pys: list[float], radius: float, at: list | None = None) -> None:
+        if at:
+            # Footprint graphics are relative to the footprint and unrotated
+            fx, fy = float(at[1]), float(at[2])
+            theta = math.radians(float(at[3])) if len(at) > 3 else 0.0
+            cos, sin = math.cos(theta), math.sin(theta)
+            points = [(fx + x * cos + y * sin, fy - x * sin + y * cos) for x, y in zip(pxs, pys)]
+        else:
+            points = list(zip(pxs, pys))
+        for x, y in points:
+            xs.extend([x - radius, x + radius])
+            ys.extend([y - radius, y + radius])
 
-            if tag == "gr_line":
-                start = _find(elem, "start")
-                end = _find(elem, "end")
-                if start and len(start) >= 3:
-                    xs.append(float(start[1]))
-                    ys.append(float(start[2]))
-                if end and len(end) >= 3:
-                    xs.append(float(end[1]))
-                    ys.append(float(end[2]))
-
-            elif tag == "gr_rect":
-                start = _find(elem, "start")
-                end = _find(elem, "end")
-                if start and len(start) >= 3:
-                    xs.append(float(start[1]))
-                    ys.append(float(start[2]))
-                if end and len(end) >= 3:
-                    xs.append(float(end[1]))
-                    ys.append(float(end[2]))
-
-            elif tag == "gr_arc":
-                angle = _find(elem, "angle")
-                if angle and len(angle) >= 2:
-                    arc_xs, arc_ys = _legacy_arc_extent(_find(elem, "start"), _find(elem, "end"), float(angle[1]))
-                    xs.extend(arc_xs)
-                    ys.extend(arc_ys)
-                    continue
-                # KiCad 6+ arcs have start, mid, end points
-                for pt_tag in ("start", "mid", "end"):
-                    pt = _find(elem, pt_tag)
-                    if pt and len(pt) >= 3:
-                        xs.append(float(pt[1]))
-                        ys.append(float(pt[2]))
-
-            elif tag == "gr_circle":
-                center = _find(elem, "center")
-                end = _find(elem, "end")
-                if center and end and len(center) >= 3 and len(end) >= 3:
-                    cx, cy = float(center[1]), float(center[2])
-                    ex, ey = float(end[1]), float(end[2])
-                    r = ((ex - cx) ** 2 + (ey - cy) ** 2) ** 0.5
-                    xs.extend([cx - r, cx + r])
-                    ys.extend([cy - r, cy + r])
-
-            elif tag == "gr_poly":
-                pts = _find(elem, "pts")
-                if pts:
-                    for xy in _find_all(pts, "xy"):
-                        if len(xy) >= 3:
-                            xs.append(float(xy[1]))
-                            ys.append(float(xy[2]))
+    for kind in ("line", "rect", "arc", "circle", "poly"):
+        for elem in _find_all(root, f"gr_{kind}"):
+            if _get_str(elem, "layer") == "Edge.Cuts":
+                add(*_edge_extent(elem, kind))
+    for fp in _iter_footprints(root):
+        at = _find(fp, "at")
+        if not at or len(at) < 3:
+            continue
+        for kind in ("line", "rect", "arc", "circle", "poly"):
+            for elem in _find_all(fp, f"fp_{kind}"):
+                if _get_str(elem, "layer") == "Edge.Cuts":
+                    add(*_edge_extent(elem, kind), at=at)
 
     if not xs or not ys:
         return None
@@ -800,9 +1013,14 @@ def _extract_design_rules(root: list) -> DesignRules | None:
     if layers_node:
         for child in layers_node:
             if isinstance(child, list) and len(child) >= 3:
+                # KiCad 6+ names copper F.Cu, In<n>.Cu, B.Cu, but KiCad 4/5 and imports name them freely
+                # ("Top", "GND", "Route2": PocketBeagle, the 16-layer PLC77 Glitcher), so a copper type
+                # counts too. KiCad 9 types its User.1-User.9 drawing layers "signal" as well (a 4-layer
+                # charger read as 13 layers).
                 name = child[1] if isinstance(child[1], str) else ""
-                layer_type = child[2] if len(child) > 2 and isinstance(child[2], str) else ""
-                if layer_type in ("signal", "power") or name.endswith(".Cu"):
+                layer_type = child[2] if isinstance(child[2], str) else ""
+                if name.endswith(".Cu") or (layer_type in ("signal", "power", "mixed", "jumper")
+                                            and not re.fullmatch(r"User\.\d+", name)):
                     layer_count += 1
 
     if layer_count == 0:

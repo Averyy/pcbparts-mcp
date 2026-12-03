@@ -1,0 +1,1704 @@
+name: Particle Boron
+slug: particle-boron
+source: particle-iot/boron
+format: eagle
+description: u-blox LTE-M/NB-IoT modem (SARA-R4) with BLE MCU (nRF52840), single-cell charger and power-path PMIC (BQ24195L)
+tags: [battery-charging, battery-management, bluetooth, cellular, nfc-rfid, power-supply]
+key_ics:
+- SARA-R4
+- nRF52840
+- BQ24195L
+- MAX1704X
+- XC9258
+- SKY13351-378
+- FSA2567MPX
+outline:
+  width_mm: 22.86
+  height_mm: 50.8
+design_rules:
+  layers: 8
+  min_trace: 4mil
+  min_clearance: 6mil
+  min_drill: 0.2mm
+  min_via: 4mil
+components:
+- ref: ANT1
+  value: AT5020
+  footprint: AT5020
+  description: AT5020 Series 2
+- ref: C1
+  value: 10uF
+  footprint: '0603'
+  voltage: 10V
+  decouples: U1
+- ref: C10
+  value: 100nF
+  footprint: C0201_B
+- ref: C11
+  value: 100nF
+  footprint: C0201_B
+  decouples: U15
+- ref: C12
+  value: 100nF
+  footprint: C0201_B
+  decouples: U15
+- ref: C13
+  value: 1uF
+  footprint: '0402'
+  decouples: U10
+- ref: C14
+  value: 47pF
+  footprint: C0201_B
+- ref: C15
+  value: 47pF
+  footprint: C0201_B
+- ref: C16
+  value: 47pF
+  footprint: C0201_B
+- ref: C17
+  value: 47nF
+  footprint: C0201_B
+- ref: C18
+  value: 820pF
+  footprint: C0201_B
+- ref: C19
+  value: 100nF
+  footprint: C0402_B
+- ref: C2
+  value: 10uF
+  footprint: '0603'
+  voltage: 10V
+  decouples: U2
+- ref: C20
+  value: 10nF
+  footprint: C0402_B
+- ref: C21
+  value: 68pF
+  footprint: C0402_B
+- ref: C22
+  value: 15pF
+  footprint: C0402_B
+- ref: C23
+  value: 100nF
+  footprint: C0201_B
+  decouples: U6
+- ref: C24
+  value: 100nF
+  footprint: C0201_B
+  decouples: U9
+- ref: C25
+  value: 4.7uF
+  footprint: '0402'
+- ref: C26
+  value: 4.7uF
+  footprint: '0402'
+  decouples: U10
+- ref: C27
+  value: 100pF
+  footprint: C0201_B
+- ref: C28
+  value: 100nF
+  footprint: C0201_B
+  decouples: U10
+- ref: C29
+  value: 12pF
+  footprint: C0201_B
+- ref: C3
+  value: 100nF
+  footprint: '0603'
+  decouples: U1
+- ref: C32
+  value: 1uF
+  footprint: '0402'
+- ref: C35
+  value: 220uF
+  footprint: '1210'
+- ref: C36
+  value: 33pF
+  footprint: C0201_B
+- ref: C37
+  value: 15pF
+  footprint: C0402_B
+- ref: C38
+  value: 100nF
+  footprint: C0201_B
+- ref: C39
+  value: 100nF
+  footprint: C0201_B
+- ref: C4
+  value: 47pF
+  footprint: C0201_B
+- ref: C40
+  value: 0.8pF
+  footprint: C0201_B
+- ref: C41
+  value: 33pF
+  footprint: C0201_B
+- ref: C42
+  value: 12pF
+  footprint: C0201_B
+- ref: C43
+  value: 100nF
+  footprint: C0201_B
+- ref: C44
+  value: 10pF
+  footprint: C0201_B
+- ref: C45
+  value: 12pF
+  footprint: C0201_B
+- ref: C46
+  value: 12pF
+  footprint: C0201_B
+- ref: C47
+  value: 1nF
+  footprint: C0402_B
+  voltage: 10V
+- ref: C48
+  value: 47nF
+  footprint: C0201_B
+- ref: C49
+  value: 100nF
+  footprint: C0201_B
+- ref: C5
+  value: 47pF
+  footprint: C0201_B
+- ref: C50
+  value: 100nF
+  footprint: C0201_B
+- ref: C51
+  value: 100nF
+  footprint: C0201_B
+- ref: C54
+  value: 10nF
+  footprint: C0402_B
+- ref: C55
+  value: 1uF
+  footprint: C0402_B
+- ref: C56
+  value: 10uF
+  footprint: C0603_B
+  voltage: 25V
+  dielectric: X5R
+- ref: C57
+  value: 10uF
+  footprint: C0603_B
+  voltage: 25V
+  dielectric: X5R
+  decouples: U14
+- ref: C58
+  value: 10uF
+  footprint: C0603_B
+- ref: C59
+  value: 10uF
+  footprint: C0603_B
+- ref: C6
+  value: 47pF
+  footprint: C0201_B
+- ref: C60
+  value: 1uF
+  footprint: C0603_B
+  voltage: 25V
+  dielectric: X5R
+  decouples: U14
+- ref: C62
+  value: 10uF
+  footprint: C0603_B
+  voltage: 25V
+  dielectric: X5R
+- ref: C63
+  value: 10uF
+  footprint: C0603_B
+- ref: C64
+  value: 10uF
+  footprint: C0603_B
+  voltage: 25V
+  dielectric: X5R
+  decouples: U14
+- ref: C65
+  value: 4.7uF
+  footprint: C0603_B
+- ref: C68
+  value: 0.5pF
+  footprint: C0201_B
+- ref: C7
+  value: 100nF
+  footprint: C0402_B
+  decouples: U15
+- ref: C70
+  value: 10pF
+  footprint: C0201_B
+- ref: C71
+  value: 0R JUMPER
+  footprint: C0201_B
+- ref: C72
+  value: 2.7pF
+  footprint: C0201_B
+- ref: C74
+  value: 3.9nH
+  footprint: C0201_B
+- ref: C8
+  value: 100nF
+  footprint: C0201_B
+  decouples: U1
+- ref: C9
+  value: 4.7uF
+  footprint: '0402'
+  decouples: U3
+- ref: CONN1
+  value: SIM-NANO-4FF
+  footprint: GCT-SIM8100
+  description: SIM NANO 4FF
+  pin_count: 6
+  nc_pins: {VPP: C6}
+- ref: CONN2
+  value: M12
+  footprint: 1X12
+  description: Header 12
+  pin_count: 12
+- ref: CONN4
+  value: CONN5X2
+  footprint: CONN5X2_1.27
+  description: 5x2 pin JTAG connector for Particle mesh dev kits
+  pin_count: 10
+  nc_pins: {'7': '7', '8': '8'}
+- ref: CONN6
+  value: M16
+  footprint: 1X16
+  pin_count: 16
+  nc_pins: {'1': '1'}
+- ref: D3
+  value: P1.03
+  footprint: '0603'
+  prod_id: DIO-00819
+  description: Red SMD LED
+- ref: D4
+  value: DIODE
+  footprint: DIODE-DO-220AA_NT(SMP)
+- ref: D5
+  value: P1.03
+  footprint: '0603'
+  prod_id: DIO-00819
+  description: Red SMD LED
+- ref: J3
+  value: 1x2 header
+  footprint: JST-2-SMD
+  prod_id: CONN-11443
+- ref: L1
+  value: 4.7uH
+  footprint: INDUCTOR-VLS-E
+  mpn: VLS3012ET-4R7M
+- ref: L2
+  value: 10uH
+  footprint: RESC0603_L
+- ref: L3
+  value: 15nH
+  footprint: C0402_B
+- ref: L4
+  value: MURATA LQG15HN39NJ02
+  footprint: C0402_B
+- ref: L5
+  value: 3.3nH
+  footprint: C0402_B
+- ref: L7
+  value: 2.2uH
+  footprint: '4040'
+- ref: R1
+  value: 10kohm
+  footprint: C0201_B
+  pullup: U1.CE
+- ref: R10
+  value: 1kohm
+  footprint: C0201_B
+- ref: R11
+  value: 1kohm
+  footprint: C0201_B
+- ref: R12
+  value: 1kohm
+  footprint: C0201_B
+- ref: R13
+  value: 10kohm
+  footprint: C0201_B
+  pullup: '!NRF_RESET'
+- ref: R14
+  value: 10kohm
+  footprint: C0201_B
+- ref: R16
+  value: 10kohm
+  footprint: C0201_B
+  pullup: PWR_ON_UB_NRF
+- ref: R18
+  value: 10kohm
+  footprint: C0201_B
+  pulldown: RXD_UB
+- ref: R19
+  value: 1kohm
+  footprint: C0201_B
+- ref: R2
+  value: 10kohm
+  footprint: C0201_B
+  pullup: '!P0.05/BAT_INT'
+- ref: R20
+  value: BLM18EG221
+  footprint: '0603'
+- ref: R21
+  value: 10kohm
+  footprint: C0201_B
+  pulldown: CTS_UB
+- ref: R22
+  value: 10kohm
+  footprint: C0201_B
+  pullup: P0.23/QSPI_HOLD
+- ref: R23
+  value: 10kohm
+  footprint: C0201_B
+  pullup: P0.22/QSPI_WP
+- ref: R24
+  value: 100kohm
+  footprint: C0201_B
+  pullup: P0.17/QSPI_CS
+- ref: R25
+  value: 10kohm
+  footprint: C0201_B
+  pulldown: ANT_SELECT
+- ref: R26
+  value: 10kohm
+  footprint: C0201_B
+  pulldown: P1.05/TXD_UB_NRF
+- ref: R27
+  value: 10kohm
+  footprint: C0201_B
+  pulldown: P1.07/RTS_UB_NRF
+- ref: R28
+  value: 150ohm
+  footprint: '0402'
+- ref: R29
+  value: 1kohm
+  footprint: '0402'
+- ref: R30
+  value: 4.7kohm
+  footprint: C0201_B
+  pullup: P1.09/SCL
+- ref: R31
+  value: 0ohm
+  footprint: C0201_B
+- ref: R33
+  value: 333ohm
+  footprint: R0402_B
+- ref: R34
+  value: 10kohm
+  footprint: R0402_B
+  pulldown: TS
+- ref: R35
+  value: 5.6kohm
+  footprint: R0402_B
+- ref: R36
+  value: 4.7kohm
+  footprint: C0201_B
+  pullup: P0.24/SDA
+- ref: R37
+  value: 10kohm
+  footprint: C0201_B
+  pulldown: U8.A
+- ref: R38
+  value: 10kohm
+  footprint: C0201_B
+  pulldown: DSR_UB
+- ref: R39
+  value: 10kohm
+  footprint: C0201_B
+  pulldown: UBLOX_PWR_DETECT
+- ref: R4
+  value: 100kohm
+  footprint: C0201_B
+- ref: R43
+  value: 10kohm
+  footprint: C0201_B
+- ref: R44
+  value: 1kohm
+  footprint: C0201_B
+- ref: R5
+  value: 33ohm
+  footprint: C0201_B
+- ref: R6
+  value: 33ohm
+  footprint: C0201_B
+- ref: R7
+  value: 10kohm
+  footprint: C0201_B
+  pullup: OTG
+- ref: R8
+  value: 10kohm
+  footprint: C0201_B
+  pulldown: '!CE'
+- ref: R9
+  value: 10kohm
+  footprint: C0201_B
+  pullup: '!RESET_UB_NRF'
+- ref: S1
+  value: TAC_SWITCH
+  footprint: TACTILE_SWITCH_SMD
+  description: SMD Tactiile Switch
+  pin_count: 4
+- ref: S2
+  value: TAC_SWITCH
+  footprint: TACTILE_SWITCH_SMD
+  description: SMD Tactiile Switch
+  pin_count: 4
+- ref: U$6
+  value: RGB-LED-CLMVB-FKA
+  footprint: PLCC4-2MM-RGB
+  description: CREE CLMVB-FKA RGB LED 2mm x 2mm
+  pin_count: 4
+- ref: U$7
+  value: SKY13351-378
+  footprint: MLPD-6-1X1
+  mpn: SKY13351-378LF
+  pin_count: 8
+- ref: U1
+  value: XC9258
+  footprint: USP-6C
+  pin_count: 7
+- ref: U10
+  value: NRF52840
+  footprint: AQFN50P700X700X85_HS-74N
+  pin_count: 83
+  nc_pins: {DCCH@AB2: P$AB2}
+- ref: U11
+  value: SN74LVC1G04
+  footprint: SC70-5
+  description: Texas Instruments Single Inverter Gate
+  pin_count: 4
+- ref: U12
+  value: SN74AVC4T774
+  footprint: UFQFN-16
+  pin_count: 16
+- ref: U13
+  value: MAX1704X
+  footprint: TDFN-8
+  description: 'MAX17043/MAX17044: Battery Fuel Guage (43 is 1cell, 44 is 2cell)'
+  pin_count: 9
+- ref: U14
+  value: BQ24195L
+  footprint: QFN24
+  pin_count: 34
+- ref: U15
+  value: TPS22942DCKR
+  footprint: SC70-5
+  description: LOAD SWITCHES
+  pin_count: 5
+  nc_pins: {OC: '3'}
+- ref: U2
+  value: XC8107
+  footprint: SOT25
+  pin_count: 5
+  nc_pins: {FLG: '3'}
+- ref: U3
+  value: SN74LVC1G07
+  footprint: SC-70-5
+  pin_count: 4
+- ref: U4
+  value: FSA2567MPX
+  footprint: MLP16
+  description: Low power dual SIM card analog switch
+  pin_count: 16
+  nc_pins: {NC: '10'}
+- ref: U5
+  value: U-BLOX-SARA-R4
+  footprint: U-BLOX-SARA-U2
+  description: ublox SARA-R4 series LTE CATm1/ NB1 modules
+  pin_count: 96
+  nc_pins: {RI: '7', DCD: '8', DTR: '9', GPIO6: '19', GPIO3: '24', GPIO4: '25', SDA: '26', SCL: '27', RSVD@31: '31', RSVD@33: '33',
+    RSVD@34: '34', RSVD@35: '35', RSVD@36: '36', RSVD@37: '37', SIM_DET: '42', SDIO_D2: '44', SDIO_CLK: '45', SDIO_CMD: '46',
+    SDIO_D0: '47', SDIO_D3: '48', SDIO_D1: '49', ANT_DET: '62'}
+- ref: U6
+  value: SN74LVC1G07
+  footprint: SC-70-5
+  pin_count: 4
+- ref: U7
+  value: ESIM
+  footprint: MFF2
+  pin_count: 8
+- ref: U8
+  value: SN74LV1T34
+  footprint: SC70-5
+  description: Texas Instruments Single Power Supply Single Buffer GATE CMOS Logic Level
+  pin_count: 4
+- ref: U9
+  value: SPI flash
+  footprint: USON8-3X4
+  pin_count: 10
+- ref: USB
+  value: USB Micro-B
+  footprint: MICRO_USB
+  description: Micro-USB
+  pin_count: 9
+  nc_pins: {ID: '4'}
+- ref: X3
+  value: IPEX-20279-001E
+  footprint: IPEX-20279-001E
+  description: Ultra Miniature Coaxial SMT RF Receptacle
+  pin_count: 3
+- ref: X4
+  value: IPEX-20279-001E
+  footprint: IPEX-20279-001E
+  description: Ultra Miniature Coaxial SMT RF Receptacle
+  pin_count: 3
+- ref: X5
+  value: IPEX-20279-001E
+  footprint: IPEX-20279-001E
+  description: Ultra Miniature Coaxial SMT RF Receptacle
+  pin_count: 3
+- ref: XT1
+  value: 32.768kHz
+  footprint: '3215'
+- ref: XT2
+  value: XTAL_32MHZ
+  footprint: BT-XTAL_2016_N
+  pin_count: 4
+  nc_pins: {'2': '2', '4': '4'}
+nets:
+- name: '!ANT_SELECT'
+  pins: [C41.1, U$7.VCTL2, U11.!A]
+  trace_width: '0.1524'
+- name: '!CE'
+  pins: [R8.2, U14.!CE]
+  trace_width: '0.1524'
+- name: '!NRF_RESET'
+  pins:
+  - C51.1
+  - CONN4.10
+  - CONN6.16
+  - R13.2
+  - S2.3
+  - S2.4
+  - U10.P0.18/RESET@AC13
+  trace_width: '0.1524'
+- name: '!P0.05/BAT_INT'
+  pins: [R2.2, U10.P0.05/AIN3@K2, U13.ALT, U14.INT]
+  trace_width: '0.1524'
+- name: '!RESET_UB'
+  pins: [U3.B, U5.RESET_N]
+  trace_width: '0.1524'
+- name: '!RESET_UB_NRF'
+  pins: [R9.1, U10.P0.12@U1, U3.A]
+  trace_width: '0.1524'
+- name: +3V3
+  pins:
+  - C1.1
+  - C11.1
+  - C12.1
+  - C13.1
+  - C23.1
+  - C24.1
+  - C28.1
+  - C7.1
+  - C8.1
+  - C9.1
+  - CONN4.1
+  - CONN6.15
+  - L1.2
+  - R13.1
+  - R16.2
+  - R2.1
+  - R22.1
+  - R23.1
+  - R24.1
+  - R28.2
+  - R30.1
+  - R36.1
+  - R7.1
+  - R9.2
+  - U$6.1
+  - U1.VOUT
+  - U10.VDD@A22
+  - U10.VDD@AD14
+  - U10.VDD@AD23
+  - U10.VDD@B1
+  - U10.VDD@W1
+  - U10.VDDH@Y2
+  - U11.VCC
+  - U15.VIN
+  - U3.VCC
+  - U6.VCC
+  - U8.VCC
+  - U9.VCC
+  trace_width: '0.1524'
+- name: A
+  pins: [R31.1, R37.2, U8.A]
+  trace_width: '0.1524'
+- name: ANT
+  pins: [C44.2, C68.1, L5.2]
+  class: RF
+  trace_width: '0.3302'
+- name: ANT_H23
+  pins: [C40.1, L5.1, U10.ANT@H23]
+  class: RF
+  trace_width: '0.3302'
+- name: ANT_SELECT
+  pins: [C36.1, R25.2, U$7.VCTL1, U10.P0.07@M2, U11.A]
+  trace_width: '0.1524'
+- name: ANT_UB
+  pins: [C37.1, U5.ANT]
+  class: RF
+  trace_width: '0.3302'
+- name: BAT
+  pins: [C63.1, CONN2.1, J3.1, R29.2, U14.BAT@13, U14.BAT@14]
+  class: BAT
+- name: BTST
+  pins: [C17.1, U14.BTST]
+  trace_width: '0.1524'
+- name: CE
+  pins: [R1.2, U1.CE]
+  trace_width: '0.1524'
+- name: CELL
+  pins: [C55.1, R29.1, U13.CELL]
+  trace_width: '0.1524'
+- name: CTS_UB
+  pins: [R21.2, U12.B3, U5.CTS]
+  trace_width: '0.1524'
+- name: DCC
+  pins: [L2.1, U10.DCC@B3]
+  trace_width: '0.1524'
+- name: DEC1_C1
+  pins: [C10.1, U10.DEC1@C1]
+  trace_width: '0.1524'
+- name: DEC2
+  pins: [C32.1, C48.1, L3.2, U10.DEC4@B5, U10.DEC6@E24]
+  trace_width: '0.1524'
+- name: DEC3
+  pins: [C27.1, U10.DEC3@D23]
+  trace_width: '0.1524'
+- name: DEC3V3
+  pins: [C25.1, U10.DEC3V3@AC5]
+  trace_width: '0.1524'
+- name: DEC5
+  pins: [C18.1, U10.DEC5@N24]
+  trace_width: '0.1524'
+- name: DIR1
+  pins: [C38.1, U12.DIR1, U12.DIR2, U12.VCCA, U15.VOUT]
+  trace_width: '0.1524'
+- name: DSR_UB
+  pins: [R38.1, U5.DSR]
+  trace_width: '0.1524'
+- name: GND
+  pins:
+  - C1.2
+  - C10.2
+  - C11.2
+  - C12.2
+  - C13.2
+  - C14.2
+  - C15.2
+  - C16.2
+  - C18.2
+  - C19.2
+  - C2.2
+  - C20.2
+  - C21.2
+  - C22.2
+  - C23.2
+  - C24.2
+  - C25.2
+  - C26.2
+  - C27.2
+  - C28.2
+  - C29.2
+  - C3.2
+  - C32.2
+  - C35.2
+  - C36.2
+  - C38.2
+  - C39.2
+  - C4.2
+  - C40.2
+  - C41.2
+  - C42.2
+  - C43.2
+  - C45.2
+  - C46.2
+  - C47.2
+  - C48.2
+  - C49.2
+  - C5.2
+  - C50.2
+  - C51.2
+  - C54.2
+  - C55.2
+  - C56.2
+  - C57.2
+  - C58.2
+  - C59.2
+  - C6.2
+  - C60.2
+  - C62.2
+  - C63.2
+  - C64.2
+  - C65.2
+  - C68.2
+  - C7.2
+  - C74.2
+  - C8.2
+  - C9.2
+  - CONN1.GND
+  - CONN4.3
+  - CONN4.5
+  - CONN4.9
+  - CONN6.13
+  - J3.2
+  - L4.2
+  - R18.1
+  - R19.1
+  - R21.1
+  - R25.1
+  - R26.1
+  - R27.1
+  - R33.2
+  - R34.2
+  - R37.1
+  - R38.2
+  - R39.1
+  - R8.1
+  - S1.1
+  - S1.2
+  - S2.1
+  - S2.2
+  - U$7.GND
+  - U1.VSS@2
+  - U1.VSS@5
+  - U10.VSS@B7
+  - U10.VSS_PA@F23
+  - U10.VSS_PAD
+  - U11.GND
+  - U12.!OE
+  - U12.DIR3
+  - U12.DIR4
+  - U12.GND
+  - U13.CTG
+  - U13.GND@4
+  - U13.GND@EP
+  - U13.QST
+  - U14.PAD
+  - U14.PGND@17
+  - U14.PGND@18
+  - U15.GND
+  - U2.VSS
+  - U3.GND
+  - U4.GND
+  - U5.GND65...96
+  - U5.GND@1
+  - U5.GND@14
+  - U5.GND@20
+  - U5.GND@21
+  - U5.GND@22
+  - U5.GND@3
+  - U5.GND@30
+  - U5.GND@32
+  - U5.GND@43
+  - U5.GND@5
+  - U5.GND@50
+  - U5.GND@54
+  - U5.GND@55
+  - U5.GND@57
+  - U5.GND@58
+  - U5.GND@59
+  - U5.GND@60
+  - U5.GND@61
+  - U5.GND@63
+  - U5.GND@64
+  - U6.GND
+  - U7.GND
+  - U7.NA1
+  - U7.NA2
+  - U7.VPP
+  - U8.GND
+  - U9.GND
+  - U9.GND1
+  - USB.GND
+  - USB.GND1
+  - USB.GND3
+  - USB.GND4
+  - USB.GND5
+  - X3.GND@1
+  - X4.GND@1
+  trace_width: '0.1524'
+- name: ILIM
+  pins: [R33.1, U14.ILIM]
+  trace_width: '0.1524'
+- name: INPUT
+  pins: [C44.1, U$7.INPUT]
+  class: RF
+  trace_width: '0.3302'
+- name: LX
+  pins: [L1.1, U1.LX]
+  trace_width: '0.1524'
+- name: MFF2_CLK
+  pins: [C4.1, U4.2CLK, U7.CLK]
+  trace_width: '0.1524'
+- name: MFF2_DATA
+  pins: [C5.1, U4.2DATA, U7.IO]
+  trace_width: '0.1524'
+- name: MFF2_RST
+  pins: [C14.1, U4.2RST, U7.RST]
+  trace_width: '0.1524'
+- name: MFF2_VSIM
+  pins: [C49.1, U4.2VSIM, U7.VCC]
+  trace_width: '0.1524'
+- name: N$1
+  pins: [C37.2, L4.1, X3.1]
+  class: RF
+  trace_width: '0.3302'
+- name: N$16
+  pins: [D5.A, R44.1]
+  trace_width: '0.1524'
+- name: N$24
+  pins: [D3.C, R19.2]
+  trace_width: '0.1524'
+- name: N$3
+  pins: [R12.2, U$6.2]
+  trace_width: '0.1524'
+- name: N$32
+  pins: [C70.2, X4.1]
+  class: RF
+  trace_width: '0.3302'
+- name: N$34
+  pins: [C71.2, C72.1]
+  class: RF
+  trace_width: '0.3302'
+- name: N$37
+  pins: [ANT1.SIGNAL, C72.2, C74.1]
+  class: RF
+  trace_width: '0.3302'
+- name: N$41
+  pins: [C54.1, R28.1, U13.VDD]
+  trace_width: '0.1524'
+- name: N$5
+  pins: [R11.2, U$6.3]
+  trace_width: '0.1524'
+- name: N$7
+  pins: [R10.2, U$6.4]
+  trace_width: '0.1524'
+- name: N$83
+  pins: [L2.2, L3.1]
+  trace_width: '0.1524'
+- name: NANO_CLK
+  pins: [C15.1, CONN1.CLK, U4.1CLK]
+  trace_width: '0.1524'
+- name: NANO_DATA
+  pins: [C16.1, CONN1.I/O, U4.1DATA]
+  trace_width: '0.1524'
+- name: NANO_RST
+  pins: [C6.1, CONN1.RST, U4.1RST]
+  trace_width: '0.1524'
+- name: NANO_VSIM
+  pins: [C50.1, CONN1.VCC, U4.1VSIM]
+  trace_width: '0.1524'
+- name: NFC1
+  pins: [U10.P0.09/NFC1@L24, X5.GND@1]
+  trace_width: '0.1524'
+- name: NFC2
+  pins: [U10.P0.10/NFC2@J24, X5.1]
+  trace_width: '0.1524'
+- name: NRF_USB_N
+  pins: [R6.2, U10.D-@AD4]
+  trace_width: '0.1524'
+- name: NRF_USB_NN
+  pins: [R6.1, U14.!PG, USB.D-]
+  trace_width: '0.1524'
+- name: NRF_USB_P
+  pins: [R5.2, U10.D+@AD6]
+  trace_width: '0.1524'
+- name: NRF_USB_PP
+  pins: [R5.1, U14.PSEL, USB.D+]
+  trace_width: '0.1524'
+- name: OTG
+  pins: [R7.2, U14.OTG]
+  trace_width: '0.1524'
+- name: OUT1
+  pins: [C70.1, U$7.OUT1]
+  class: RF
+  trace_width: '0.3302'
+- name: OUT2
+  pins: [C71.1, U$7.OUT2]
+  class: RF
+  trace_width: '0.3302'
+- name: P0.03/A0
+  pins: [CONN6.12, U10.P0.03/AIN1@B13]
+  trace_width: '0.1524'
+- name: P0.04/A1
+  pins: [CONN6.11, U10.P0.04/AIN2@J1]
+  trace_width: '0.1524'
+- name: P0.06/TX
+  pins: [CONN6.2, U10.P0.06@L1]
+  trace_width: '0.1524'
+- name: P0.08/RX
+  pins: [CONN6.3, U10.P0.08@N1]
+  trace_width: '0.1524'
+- name: P0.11/MODE
+  pins: [CONN6.14, S1.3, S1.4, U10.P0.11@T2]
+  trace_width: '0.1524'
+- name: P0.17/QSPI_CS
+  pins: [R24.2, U10.P0.17@AD12, U9./CS]
+  trace_width: '0.1524'
+- name: P0.19/QSPI_CLK
+  pins: [U10.P0.19@AC15, U9.CLK]
+  trace_width: '0.1524'
+- name: P0.20/QSPI_MOSI
+  pins: [U10.P0.20@AD16, U9.SI]
+  trace_width: '0.1524'
+- name: P0.21/QSPI_MISO
+  pins: [U10.P0.21@AC17, U9.SO]
+  trace_width: '0.1524'
+- name: P0.22/QSPI_WP
+  pins: [R23.2, U10.P0.22@AD18, U9./WP]
+  trace_width: '0.1524'
+- name: P0.23/QSPI_HOLD
+  pins: [R22.2, U10.P0.23@AC19, U9./HOLD]
+  trace_width: '0.1524'
+- name: P0.24/SDA
+  pins: [R36.2, U10.P0.24@AD20, U13.SDA, U14.SDA]
+  trace_width: '0.1524'
+- name: P0.25/BUFF_PWR
+  pins: [U10.P0.25@AC21, U15.ON]
+  trace_width: '0.1524'
+- name: P0.26/SDA
+  pins: [CONN2.12, U10.P0.26@G1]
+  trace_width: '0.1524'
+- name: P0.27/SCL
+  pins: [CONN2.11, U10.P0.27@H2]
+  trace_width: '0.1524'
+- name: P0.28/A2
+  pins: [CONN6.10, U10.P0.28/AIN4@B11]
+  trace_width: '0.1524'
+- name: P0.29/A3
+  pins: [CONN6.9, U10.P0.29/AIN5@A10]
+  trace_width: '0.1524'
+- name: P0.30/A4
+  pins: [CONN6.8, U10.P0.30/AIN6@B9]
+  trace_width: '0.1524'
+- name: P0.31/A5
+  pins: [CONN6.7, U10.P0.31/AIN7@A8]
+  trace_width: '0.1524'
+- name: P1.01/0
+  pins: [CONN2.10, U10.P1.01@Y23]
+  trace_width: '0.1524'
+- name: P1.02/1
+  pins: [CONN2.9, U10.P1.02@W24]
+  trace_width: '0.1524'
+- name: P1.03/6
+  pins: [CONN2.4, U10.P1.03@V23]
+  trace_width: '0.1524'
+- name: P1.04/RXD_UB_NRF
+  pins: [U10.P1.04@U24, U12.A4]
+  trace_width: '0.1524'
+- name: P1.05/TXD_UB_NRF
+  pins: [R26.2, U10.P1.05@T23, U12.A2]
+  trace_width: '0.1524'
+- name: P1.06/CTS_UB_NRF
+  pins: [U10.P1.06@R24, U12.A3]
+  trace_width: '0.1524'
+- name: P1.07/RTS_UB_NRF
+  pins: [R27.2, U10.P1.07@P23, U12.A1]
+  trace_width: '0.1524'
+- name: P1.08/2
+  pins: [CONN2.8, U10.P1.08@P2]
+  trace_width: '0.1524'
+- name: P1.09/SCL
+  pins: [R30.2, U10.P1.09@R1, U13.SCL, U14.SCL]
+  trace_width: '0.1524'
+- name: P1.10/3
+  pins: [CONN2.7, U10.P1.10@A20]
+  trace_width: '0.1524'
+- name: P1.11/4
+  pins: [CONN2.6, U10.P1.11@B19]
+  trace_width: '0.1524'
+- name: P1.12/5
+  pins: [CONN2.5, D3.A, U10.P1.12@B17]
+  trace_width: '0.1524'
+- name: P1.13/MOSI
+  pins: [CONN6.5, U10.P1.13@A16]
+  trace_width: '0.1524'
+- name: P1.14/MISO
+  pins: [CONN6.4, U10.P1.14@B15]
+  trace_width: '0.1524'
+- name: P1.15/SCK
+  pins: [CONN6.6, U10.P1.15@A14]
+  trace_width: '0.1524'
+- name: PMIC_SYS
+  pins:
+  - C47.1
+  - C58.1
+  - C59.1
+  - L7.2
+  - R4.2
+  - R44.2
+  - U14.SYS@15
+  - U14.SYS@16
+  - U2.VIN
+  trace_width: '0.1524'
+- name: PMID
+  pins: [C56.1, C62.1, U14.PMID]
+  trace_width: '0.1524'
+- name: PWR_ON_UB
+  pins: [R43.2, U5.PWR_ON, U6.B]
+  trace_width: '0.1524'
+- name: PWR_ON_UB_NRF
+  pins: [R16.1, U10.P0.16@AC11, U6.A]
+  trace_width: '0.1524'
+- name: REGN
+  pins: [C65.1, R35.1, U14.REGN]
+  trace_width: '0.1524'
+- name: RGB_BLUE
+  pins: [R12.1, U10.P0.15@AD10]
+  trace_width: '0.1524'
+- name: RGB_GREEN
+  pins: [R11.1, U10.P0.14@AC9]
+  trace_width: '0.1524'
+- name: RGB_RED
+  pins: [R10.1, U10.P0.13@AD8]
+  trace_width: '0.1524'
+- name: RSVD
+  pins: [R43.1, U5.RSVD@2]
+  trace_width: '0.1524'
+- name: RTS_UB
+  pins: [U12.B1, U5.RTS]
+  trace_width: '0.1524'
+- name: RXD_UB
+  pins: [R18.2, U12.B4, U5.RXD]
+  trace_width: '0.1524'
+- name: SIM_CLK
+  pins: [U4.CLK, U5.SIM_CLK]
+  trace_width: '0.1524'
+- name: SIM_IO
+  pins: [U4.DATA, U5.SIM_IO]
+  trace_width: '0.1524'
+- name: SIM_RST
+  pins: [U4.RST, U5.SIM_RST]
+  trace_width: '0.1524'
+- name: SIM_SELECT
+  pins: [R14.1, U4.SEL, U5.GPIO2]
+  trace_width: '0.1524'
+- name: SIM_VCC
+  pins: [U4.VSIM, U5.VSIM]
+  trace_width: '0.1524'
+- name: STAT
+  pins: [D5.C, U14.STAT]
+  trace_width: '0.1524'
+- name: SW1
+  pins: [C17.2, L7.1, U14.SW@19, U14.SW@20]
+  trace_width: '0.1524'
+- name: SWDCLK
+  pins: [CONN4.4, U10.SWDCLK@AA24]
+  trace_width: '0.1524'
+- name: SWDIO
+  pins: [CONN4.2, U10.SWDIO@AC24]
+  trace_width: '0.1524'
+- name: SWO
+  pins: [CONN4.6, U10.P1.00@AD22]
+  trace_width: '0.1524'
+- name: SYS_PWR_EN
+  pins: [CONN2.2, R4.1, U2.CE]
+  trace_width: '0.1524'
+- name: TS
+  pins: [R34.1, R35.2, U14.!QON, U14.TS]
+  trace_width: '0.1524'
+- name: TXD_UB
+  pins: [U12.B2, U5.TXD]
+  trace_width: '0.1524'
+- name: UBLOX_PWR_DETECT
+  pins: [R39.2, U10.P0.02/AIN0@A12, U8.Y]
+  trace_width: '0.1524'
+- name: VBUS_NRF
+  pins: [C26.1, D4.ANODE, U10.VBUS@AD2, USB.VBUS]
+  trace_width: '0.1524'
+- name: VCC
+  pins: [R20.1, U5.VCC@51, U5.VCC@52, U5.VCC@53]
+  trace_width: '0.1524'
+- name: VIN
+  pins:
+  - C57.1
+  - C60.1
+  - C64.1
+  - CONN2.3
+  - D4.CATHODE
+  - U14.VBUS@1
+  - U14.VBUS@24
+  class: vcc
+- name: VSYS
+  pins:
+  - C19.1
+  - C2.1
+  - C20.1
+  - C21.1
+  - C22.1
+  - C3.1
+  - C35.1
+  - R1.1
+  - R20.2
+  - U1.VIN
+  - U2.VOUT
+  trace_width: '0.1524'
+- name: V_INT
+  pins:
+  - C39.1
+  - C43.1
+  - R14.2
+  - R31.2
+  - U12.VCCB
+  - U4.VCC
+  - U5.V_INT
+  trace_width: '0.1524'
+- name: XC1
+  pins: [C46.1, U10.XC1@B24, XT2.1]
+  trace_width: '0.1524'
+- name: XC2
+  pins: [C45.1, U10.XC2@A23, XT2.3]
+  trace_width: '0.1524'
+- name: XL1
+  pins: [C29.1, U10.P0.00/XL1@D2, XT1.2]
+  trace_width: '0.1524'
+- name: XL2
+  pins: [C42.1, U10.P0.01/XL2@F2, XT1.1]
+  trace_width: '0.1524'
+positions:
+- ref: ANT1
+  x: 7.21
+  y: 1.37
+  rot: 180.0
+- ref: C1
+  x: 18.34
+  y: 34.24
+  rot: 180.0
+- ref: C10
+  x: 8.89
+  y: 16.92
+- ref: C11
+  x: 15.49
+  y: 8.59
+- ref: C12
+  x: 16.31
+  y: 12.34
+  rot: 180.0
+- ref: C13
+  x: 7.57
+  y: 18.49
+  rot: 90.0
+- ref: C14
+  x: 10.62
+  y: 28.04
+- ref: C15
+  x: 19.35
+  y: 45.16
+  rot: 90.0
+- ref: C16
+  x: 15.09
+  y: 45.16
+  rot: 90.0
+- ref: C17
+  x: 7.42
+  y: 31.6
+  rot: 270.0
+- ref: C18
+  x: 11.84
+  y: 8.48
+  rot: 270.0
+- ref: C19
+  x: 4.27
+  y: 9.14
+- ref: C2
+  x: 18.34
+  y: 29.11
+- ref: C20
+  x: 4.27
+  y: 9.86
+- ref: C21
+  x: 4.27
+  y: 10.62
+- ref: C22
+  x: 4.27
+  y: 11.38
+- ref: C23
+  x: 16.31
+  y: 16.92
+  rot: 90.0
+- ref: C24
+  x: 14.22
+  y: 20.83
+  rot: 270.0
+- ref: C25
+  x: 15.44
+  y: 19.41
+  rot: 180.0
+- ref: C26
+  x: 15.44
+  y: 18.29
+  rot: 180.0
+- ref: C27
+  x: 8.64
+  y: 8.48
+- ref: C28
+  x: 7.32
+  y: 11.13
+- ref: C29
+  x: 9.19
+  y: 19.96
+  rot: 180.0
+- ref: C3
+  x: 18.34
+  y: 30.33
+- ref: C32
+  x: 5.28
+  y: 17.02
+- ref: C35
+  x: 4.93
+  y: 14.12
+  rot: 90.0
+- ref: C36
+  x: 15.75
+  y: 6.2
+  rot: 270.0
+- ref: C37
+  x: 12.65
+  y: 3.25
+- ref: C38
+  x: 16.76
+  y: 10.97
+  rot: 90.0
+- ref: C39
+  x: 16.66
+  y: 7.06
+  rot: 270.0
+- ref: C4
+  x: 9.35
+  y: 28.04
+- ref: C40
+  x: 10.16
+  y: 8.59
+- ref: C41
+  x: 12.19
+  y: 5.49
+  rot: 270.0
+- ref: C42
+  x: 11.13
+  y: 20.02
+- ref: C43
+  x: 5.99
+  y: 20.27
+  rot: 270.0
+- ref: C44
+  x: 13.51
+  y: 6.86
+- ref: C45
+  x: 6.55
+  y: 10.46
+- ref: C46
+  x: 6.55
+  y: 7.11
+  rot: 180.0
+- ref: C47
+  x: 16.36
+  y: 29.21
+  rot: 90.0
+- ref: C48
+  x: 8.64
+  y: 7.06
+- ref: C49
+  x: 12.4
+  y: 28.04
+  rot: 180.0
+- ref: C5
+  x: 9.35
+  y: 20.73
+- ref: C50
+  x: 17.02
+  y: 45.16
+  rot: 90.0
+- ref: C51
+  x: 4.72
+  y: 46.18
+  rot: 180.0
+- ref: C54
+  x: 8.03
+  y: 42.32
+  rot: 270.0
+- ref: C55
+  x: 8.03
+  y: 43.99
+  rot: 90.0
+- ref: C56
+  x: 3.76
+  y: 29.46
+- ref: C57
+  x: 3.76
+  y: 30.68
+- ref: C58
+  x: 10.26
+  y: 33.68
+- ref: C59
+  x: 10.26
+  y: 34.85
+- ref: C6
+  x: 17.83
+  y: 45.16
+  rot: 90.0
+- ref: C60
+  x: 3.76
+  y: 31.85
+- ref: C62
+  x: 3.76
+  y: 28.24
+- ref: C63
+  x: 8.94
+  y: 39.93
+  rot: 90.0
+- ref: C64
+  x: 3.76
+  y: 33.02
+- ref: C65
+  x: 6.4
+  y: 31.04
+  rot: 270.0
+- ref: C68
+  x: 12.6
+  y: 7.16
+  rot: 90.0
+- ref: C7
+  x: 16.41
+  y: 13.51
+  rot: 90.0
+- ref: C70
+  x: 16.14
+  y: 4.69
+  rot: 225.0
+- ref: C71
+  x: 13.46
+  y: 4.17
+  rot: 270.0
+- ref: C72
+  x: 13.22
+  y: 1.59
+  rot: 315.0
+- ref: C74
+  x: 11.89
+  y: 1.07
+  rot: 270.0
+- ref: C8
+  x: 18.08
+  y: 33.32
+  rot: 180.0
+- ref: C9
+  x: 13.36
+  y: 17.68
+  rot: 90.0
+- ref: CONN1
+  x: 16.21
+  y: 41.1
+  rot: 270.0
+- ref: CONN2
+  x: 21.59
+  y: 20.32
+  rot: 180.0
+- ref: CONN4
+  x: 6.86
+  y: 41.15
+  rot: 90.0
+- ref: CONN6
+  x: 1.27
+  y: 25.4
+- ref: D3
+  x: 16.76
+  y: 48.77
+  rot: 270.0
+- ref: D4
+  x: 11.79
+  y: 39.83
+  rot: 90.0
+- ref: D5
+  x: 6.1
+  y: 48.77
+  rot: 90.0
+- ref: J3
+  x: 19.3
+  y: 39.88
+  rot: 270.0
+- ref: L1
+  x: 14.78
+  y: 32.51
+  rot: 90.0
+- ref: L2
+  x: 5.64
+  y: 18.9
+- ref: L3
+  x: 5.64
+  y: 17.88
+  rot: 180.0
+- ref: L4
+  x: 13.87
+  y: 2.74
+  rot: 270.0
+- ref: L5
+  x: 11.09
+  y: 7.53
+  rot: 220.0
+- ref: L7
+  x: 10.41
+  y: 30.89
+  rot: 180.0
+- ref: R1
+  x: 19.56
+  y: 32.82
+  rot: 270.0
+- ref: R10
+  x: 9.6
+  y: 31.24
+- ref: R11
+  x: 11.43
+  y: 31.19
+- ref: R12
+  x: 13.26
+  y: 31.19
+  rot: 180.0
+- ref: R13
+  x: 19.46
+  y: 32.77
+  rot: 180.0
+- ref: R14
+  x: 3.2
+  y: 22.71
+  rot: 90.0
+- ref: R16
+  x: 17.73
+  y: 17.63
+- ref: R18
+  x: 18.85
+  y: 7.06
+- ref: R19
+  x: 16.76
+  y: 46.63
+  rot: 90.0
+- ref: R2
+  x: 4.11
+  y: 40.18
+  rot: 270.0
+- ref: R20
+  x: 4.32
+  y: 7.26
+  rot: 90.0
+- ref: R21
+  x: 19.15
+  y: 6.2
+- ref: R22
+  x: 19.46
+  y: 22.71
+- ref: R23
+  x: 13.67
+  y: 25.3
+  rot: 90.0
+- ref: R24
+  x: 13.67
+  y: 24.18
+  rot: 270.0
+- ref: R25
+  x: 15.04
+  y: 6.2
+  rot: 90.0
+- ref: R26
+  x: 19.25
+  y: 10.97
+  rot: 270.0
+- ref: R27
+  x: 18.08
+  y: 11.23
+  rot: 180.0
+- ref: R28
+  x: 8.84
+  y: 42.37
+  rot: 270.0
+- ref: R29
+  x: 8.84
+  y: 43.94
+  rot: 90.0
+- ref: R30
+  x: 3.51
+  y: 45.16
+  rot: 270.0
+- ref: R31
+  x: 3.91
+  y: 26.87
+  rot: 270.0
+- ref: R33
+  x: 6.15
+  y: 40.34
+  rot: 90.0
+- ref: R34
+  x: 7.72
+  y: 40.34
+  rot: 90.0
+- ref: R35
+  x: 6.96
+  y: 40.34
+  rot: 270.0
+- ref: R36
+  x: 4.37
+  y: 45.16
+  rot: 270.0
+- ref: R37
+  x: 6.4
+  y: 29.21
+- ref: R38
+  x: 19.46
+  y: 21.59
+  rot: 90.0
+- ref: R39
+  x: 6.91
+  y: 25.6
+  rot: 90.0
+- ref: R4
+  x: 15.54
+  y: 26.21
+  rot: 90.0
+- ref: R43
+  x: 19.51
+  y: 14.78
+  rot: 90.0
+- ref: R44
+  x: 6.05
+  y: 46.63
+  rot: 270.0
+- ref: R5
+  x: 10.92
+  y: 44.75
+  rot: 180.0
+- ref: R6
+  x: 10.92
+  y: 44.04
+  rot: 180.0
+- ref: R7
+  x: 4.78
+  y: 40.18
+  rot: 270.0
+- ref: R8
+  x: 5.44
+  y: 40.18
+  rot: 270.0
+- ref: R9
+  x: 15.04
+  y: 20.83
+  rot: 90.0
+- ref: S1
+  x: 6.6
+  y: 33.27
+- ref: S2
+  x: 16.26
+  y: 33.27
+- ref: U$6
+  x: 11.43
+  y: 33.27
+  rot: 180.0
+- ref: U$7
+  x: 13.82
+  y: 5.64
+  rot: 90.0
+- ref: U1
+  x: 17.93
+  y: 32.0
+  rot: 180.0
+- ref: U10
+  x: 11.58
+  y: 12.75
+  rot: 270.0
+- ref: U11
+  x: 10.41
+  y: 5.13
+  rot: 90.0
+- ref: U12
+  x: 17.88
+  y: 8.84
+  rot: 180.0
+- ref: U13
+  x: 5.49
+  y: 43.18
+- ref: U14
+  x: 6.6
+  y: 35.92
+  rot: 180.0
+- ref: U15
+  x: 18.34
+  y: 12.95
+  rot: 90.0
+- ref: U2
+  x: 17.98
+  y: 26.87
+  rot: 270.0
+- ref: U3
+  x: 17.98
+  y: 19.46
+  rot: 180.0
+- ref: U4
+  x: 5.69
+  y: 22.91
+  rot: 180.0
+- ref: U5
+  x: 11.43
+  y: 17.27
+  rot: 180.0
+- ref: U6
+  x: 17.98
+  y: 15.7
+  rot: 180.0
+- ref: U7
+  x: 10.26
+  y: 24.38
+  rot: 90.0
+- ref: U8
+  x: 6.05
+  y: 27.58
+  rot: 180.0
+- ref: U9
+  x: 16.26
+  y: 23.37
+  rot: 270.0
+- ref: USB
+  x: 11.43
+  y: 46.23
+- ref: X3
+  x: 16.36
+  y: 1.68
+- ref: X4
+  x: 16.36
+  y: 1.68
+- ref: X5
+  x: 11.43
+  y: 49.02
+  rot: 180.0
+- ref: XT1
+  x: 10.16
+  y: 18.64
+- ref: XT2
+  x: 6.55
+  y: 8.79
+  rot: 90.0
+copper_pours:
+- net: +3V3
+  layers: [B.Cu, In3.Cu, In4.Cu]
+- net: BAT
+  layers: [B.Cu, F.Cu]
+- net: GND
+  layers:
+  - B.Cu
+  - F.Cu
+  - In1.Cu
+  - In2.Cu
+  - In3.Cu
+  - In4.Cu
+  - In5.Cu
+  - In6.Cu
+- net: PMIC_SYS
+  layers: [B.Cu]
+- net: SW1
+  layers: [B.Cu]
+- net: VBUS_NRF
+  layers: [F.Cu]
+- net: VIN
+  layers: [B.Cu, In4.Cu]
+- net: VSYS
+  layers: [B.Cu]

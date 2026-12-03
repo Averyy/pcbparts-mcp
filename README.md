@@ -11,7 +11,7 @@ MCP server that gives Claude, Cursor and other AI assistants electronic componen
 - **Alternatives:** replacements checked against compatibility rules for 120+ part types, with no-assembly-fee parts first
 - **Part details:** lookup by LCSC code or manufacturer part number, with price tiers, datasheet PDFs, pinouts and EasyEDA footprints
 - **KiCad files:** symbols and footprints from SamacSys
-- **Reference boards:** ~300 open-source boards and Espressif DevKits, showing how real designs wire an IC (decoupling, crystals, pull-ups)
+- **Reference boards:** ~470 open-source boards and Espressif DevKits, showing how real designs wire an IC (decoupling, crystals, pull-ups)
 - **Sensors:** 1,600+ sensor ICs and modules by what they measure, their bus and the platforms with drivers
 - **Design rules:** 46 reference files on power, protection, interfaces, MCUs, layout and EMC
 

@@ -207,38 +207,124 @@ h3 small { font: 400 12px var(--font-body); color: var(--silk-dim); margin-left:
 .split.wide { grid-template-columns: repeat(auto-fit, minmax(min(520px, 100%), 1fr)); }
 .empty { color: var(--silk-dim); font-size: 13.5px; padding: 8px 0; }
 
-/* ---------- worth a look: one quiet box ---------- */
+/* ---------- worth a look: one row per service, like a logic analyzer's channels ---------- */
 .attention {
   margin-bottom: 14px; padding: 12px 18px 13px;
   background: var(--card); border: 1px solid var(--trace); border-radius: var(--radius);
 }
-.attention-head { display: flex; align-items: baseline; gap: 12px; margin: 0 0 6px; }
+.attention-head { display: flex; align-items: center; gap: 14px; margin: 0 0 10px; }
 .attention h2 { margin: 0; font: 700 0.8rem/1.4 var(--font-head); color: var(--silk); }
 .attention h2:focus { outline: none; }
-.attention ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
-/* each line whole: the explanation follows the finding and wraps, never cut to an ellipsis; the
-   dismiss control sits at the line's end, out of the way of the text */
-.attention li { display: grid; grid-template-columns: 8px minmax(0, 1fr) auto; gap: 2px 10px; align-items: baseline; font-size: 13.5px; line-height: 1.5; max-width: 140ch; padding: 1px 0; }
-.attention li:hover .dismiss, .attention li .dismiss:focus-visible { color: var(--silk); border-color: var(--trace); }
+/* is anything wrong right now (today only): green, or the failing services' names with a lit LED */
+.now-state { display: inline-flex; align-items: center; gap: 7px; font: 400 11.5px/1 var(--font-head); color: var(--silk-dim); }
+.now-state i { width: 7px; height: 7px; border-radius: 50%; background: var(--good); box-shadow: 0 0 0 2px rgba(63, 191, 95, 0.15); }
+.now-state[data-state="critical"], .now-state[data-state="warning"] { color: var(--silk); }
+.now-state[data-state="critical"] i { background: var(--critical); box-shadow: 0 0 0 2px rgba(229, 83, 75, 0.2), 0 0 8px rgba(229, 83, 75, 0.6); }
+.now-state[data-state="warning"] i { background: var(--warning); box-shadow: 0 0 0 2px rgba(250, 178, 25, 0.2), 0 0 8px rgba(250, 178, 25, 0.5); }
+
+/* the rows share one grid: LED, name, trace, words, last event, dismiss */
+.attention .trace-axis, .attention .trace-row {
+  display: grid; grid-template-columns: 14px 84px 432px minmax(0, 1fr) 118px 74px; column-gap: 16px; align-items: center;
+}
+.attention .trace-axis .ticks { grid-column: 3; position: relative; height: 15px; font: 400 10px/1 var(--font-head); color: var(--silk-dim); }
+.attention .trace-axis .ticks span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.attention .trace-axis .ticks span.start { transform: none; }
+.attention .trace-axis .ticks span.end { transform: translateX(-100%); }
+.attention .trace-axis .ticks span.now { color: var(--copper-bright); }
+.attention ul.traces { list-style: none; margin: 0; padding: 0; }
+.attention .trace-row { border-top: 1px solid var(--trace-dim); padding: 9px 0; }
+.attention ul.traces > .trace-row:first-child { border-top-color: var(--trace); }
+.attention .led-cell { display: flex; justify-content: center; }
+.attention .trace-led { width: 9px; height: 9px; border-radius: 50%; box-sizing: border-box; }
+.attention .trace-led.earlier { border: 1.5px solid var(--critical); }
+.attention .trace-row[data-level="warning"] .trace-led.earlier { border-color: var(--warning); }
+.attention .trace-led.now { background: var(--critical); box-shadow: 0 0 0 3px rgba(229, 83, 75, 0.18), 0 0 10px rgba(229, 83, 75, 0.55); }
+.attention .trace-row[data-level="warning"] .trace-led.now { background: var(--warning); box-shadow: 0 0 0 3px rgba(250, 178, 25, 0.16), 0 0 10px rgba(250, 178, 25, 0.5); }
+.attention .trace-led.info { background: var(--silk-dim); opacity: 0.5; }
+.attention .trace-row .name { font: 700 12.5px/1.2 var(--font-head); color: var(--silk); letter-spacing: 0.02em; }
+.attention .trace-row[data-level="info"] .name, .attention .trace-row[data-level="info"] .what { color: var(--silk-dim); }
+.attention .trace { line-height: 0; }
+.attention .row-text { font-size: 13.5px; line-height: 1.45; }
+.attention .last { font: 400 11.5px/1.3 var(--font-head); color: var(--silk-dim); white-space: nowrap; }
+.attention .last b { font-weight: 400; color: var(--copper-bright); }
+.attention .last b.now { color: var(--critical); }
+.attention .trace-row[data-level="info"] .last b { color: var(--silk-dim); }
+.attention .trace-row .dismiss { justify-self: end; }
+/* the row's count since the latest deploy, under its last event */
+.attention .last .since { display: block; margin-top: 3px; font-size: 10.5px; }
+/* a row's words fold: closed, one line cut to fit; open, every notice in full */
+.attention .trace-row:has(details.row-text[open]) { align-items: start; }
+.attention .trace-row:has(details.row-text[open]) > .led-cell { padding-top: 6px; }
+.attention .trace-row:has(details.row-text[open]) > .name, .attention .trace-row:has(details.row-text[open]) > .last { padding-top: 3px; }
+.attention details.row-text > summary {
+  display: block; list-style: none; cursor: pointer; position: relative; padding-left: 16px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.attention details.row-text > summary::-webkit-details-marker { display: none; }
+/* a small copper caret, turned down when open */
+.attention details.row-text > summary::before {
+  content: ""; position: absolute; left: 2px; top: 0.5em; width: 0; height: 0;
+  border-left: 5px solid var(--copper); border-top: 4px solid transparent; border-bottom: 4px solid transparent;
+  transition: transform 0.15s;
+}
+.attention details.row-text[open] > summary { white-space: normal; }
+.attention details.row-text[open] > summary::before { transform: rotate(90deg); }
+.attention details.row-text > summary:hover .what, .attention details.row-text > summary:focus-visible .what { color: var(--copper-bright); }
+.attention details.row-text > summary:focus-visible { outline: 1px solid var(--copper); outline-offset: 2px; }
+.attention details.row-text > .detail { margin: 4px 0 0 16px; }
+.attention details.row-text .notices { margin: 6px 0 2px 16px; padding: 6px 0 0 10px; border-left: 1px solid var(--trace); }
+.attention details.row-text .notices p { margin: 0 0 4px; font-size: 13px; line-height: 1.45; }
+@media (prefers-reduced-motion: reduce) { .attention details.row-text > summary::before { transition: none; } }
+.attention .trace-row:hover .dismiss, .attention .trace-row .dismiss:focus-visible { color: var(--silk); border-color: var(--trace); }
+
+/* the trace: a low line through the range, a pulse where something happened (short: information) */
+.trace-svg { display: block; overflow: visible; }
+.trace-svg .grid { stroke: var(--trace-dim); stroke-width: 1; }
+.trace-svg .base { stroke: var(--trace); stroke-width: 1.5; }
+.trace-svg .future { stroke: var(--trace-dim); stroke-width: 1.5; stroke-dasharray: 2 3; }
+.trace-svg .nowline { stroke: var(--copper); stroke-width: 1; stroke-opacity: 0.85; }
+.trace-svg .pulse { fill: none; stroke-width: 1.5; stroke-linejoin: miter; }
+.trace-svg .critical .pulse { stroke: var(--critical); }
+.trace-svg .critical rect { fill: var(--critical); fill-opacity: 0.22; }
+.trace-svg .warning .pulse, .trace-svg .serious .pulse { stroke: var(--warning); }
+.trace-svg .warning rect, .trace-svg .serious rect { fill: var(--warning); fill-opacity: 0.2; }
+.trace-svg .info .pulse { stroke: var(--silk-dim); stroke-opacity: 0.8; }
+.trace-svg .info rect { fill: var(--silk-dim); fill-opacity: 0.16; }
+/* a day the hourly checks can't place: its whole width, dashed */
+.trace-svg .band .pulse { stroke-dasharray: 3 2; }
+.trace-svg .band rect { fill-opacity: 0.08; }
+.trace-svg g:hover rect { fill-opacity: 0.45; }
+
+/* live state (no hour of its own) above the rows; the dashboard's own notes under them */
+.attention .live, .attention .note {
+  display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; column-gap: 16px; align-items: center; font-size: 13.5px; line-height: 1.45;
+}
+.attention .live { padding: 8px 10px 8px 0; margin: 0 0 10px; border: 1px solid rgba(250, 178, 25, 0.35); border-radius: var(--radius); background: rgba(250, 178, 25, 0.06); }
+.attention .live[data-level="critical"] { border-color: rgba(229, 83, 75, 0.45); background: rgba(229, 83, 75, 0.07); }
+.attention .live .dot, .attention .note .dot { justify-self: center; }
+.attention .note { margin: 4px 0 0; font-size: 12.5px; }
+.attention .note .what { color: var(--silk-dim); }
+
+.attention .what { color: var(--silk); }
+.attention .detail { color: var(--silk-dim); font-size: 13px; }
 .attention .since { color: var(--copper-bright); font-size: 12.5px; }
 .attention .since.none { color: var(--silk-dim); }
-.attention ul.dismissed { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--trace-dim); }
-/* dismissed notices in the muted silkscreen colour (about 6:1 on the card), not faded */
-.attention ul.dismissed li .what { color: var(--silk-dim); }
+.attention ul.dismissed { margin-top: 8px; padding-top: 2px; border-top: 1px dashed var(--trace-dim); }
+.attention ul.dismissed > .trace-row:first-child { border-top: 0; }
+/* dismissed rows in the muted silkscreen colour (about 6:1 on the card), not faded */
+.attention ul.dismissed .what, .attention ul.dismissed .name { color: var(--silk-dim); }
 .attention .undo { margin: 8px 0 0; font-size: 12.5px; color: var(--silk-dim); display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-.attention .foot { margin: 8px 0 0; font-size: 12px; color: var(--silk-dim); max-width: 120ch; }
+.attention .foot { margin: 10px 0 0; font-size: 12px; color: var(--silk-dim); max-width: 120ch; }
 /* small text controls: Dismiss, Undo, Show dismissed */
 button.quiet, button.dismiss { padding: 3px 7px; font-size: 10px; letter-spacing: 0.08em; border-color: transparent; color: var(--silk-dim); white-space: nowrap; }
 button.quiet { border-color: var(--trace-dim); }
 button.quiet:hover, button.dismiss:hover { color: var(--copper-bright); border-color: var(--copper); }
 .attention-head button.quiet { margin-left: auto; }
-.attention .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--silk-dim); transform: translateY(-1px); }
-.attention li[data-level="critical"] .dot { background: var(--critical); }
-.attention li[data-level="serious"] .dot { background: var(--serious); }
-.attention li[data-level="warning"] .dot { background: var(--warning); }
-.attention .what { color: var(--silk); }
-.attention .detail { color: var(--silk-dim); font-size: 13px; }
-.attention .clear { margin: 0; font-size: 13.5px; color: var(--silk-dim); }
+.attention .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--silk-dim); }
+.attention [data-level="critical"] > .dot { background: var(--critical); }
+.attention [data-level="serious"] > .dot { background: var(--serious); }
+.attention [data-level="warning"] > .dot { background: var(--warning); }
+.attention .clear { margin: 0 0 8px; font-size: 13.5px; color: var(--silk-dim); }
 /* notes under a table: one sentence each, wrapping as whole sentences */
 .chart-sub.notes { gap: 2px 16px; }
 
@@ -468,6 +554,19 @@ tr.detail-row > td:first-child { position: static; }
 @media (max-width: 900px) {
   .bartrack { width: 56px; }
 }
+@media (max-width: 1180px) {
+  /* the trace takes a line of its own, the words go under it */
+  .attention .trace-axis, .attention .trace-row { grid-template-columns: 14px minmax(0, 1fr) auto auto; row-gap: 6px; }
+  .attention .trace-axis > span { display: none; }
+  .attention .trace-axis .ticks { grid-column: 1 / -1; width: 432px; max-width: 100%; margin-left: 30px; }
+  .attention .trace-row .trace { grid-column: 1 / -1; grid-row: 2; padding-left: 30px; }
+  .attention .trace-row .row-text { grid-column: 1 / -1; grid-row: 3; padding-left: 30px; }
+  .attention .trace-axis { display: none; }
+}
+@media (max-width: 520px) {
+  .attention .trace-row .trace, .attention .trace-row .row-text { padding-left: 0; }
+  .trace-svg { width: 100%; height: auto; }
+}
 @media (max-width: 1000px) {
   .kpis { grid-template-columns: 1fr; }
   .hero .spark { max-width: 520px; }
@@ -477,8 +576,6 @@ tr.detail-row > td:first-child { position: static; }
   /* two across; the app's name and the budget tiles get a row each, the rest fill in around them */
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense; }
   .tiles .tile.wide { grid-column: 1 / -1; }
-  .attention li { grid-template-columns: 8px minmax(0, 1fr); }
-  .attention li .dismiss { grid-column: 2; justify-self: start; margin: 0 0 2px -7px; }
   .topbar-inner { gap: 12px; padding: 10px 14px; row-gap: 6px; }
   .logo img { height: 26px; }
   .logo-text { display: none; }

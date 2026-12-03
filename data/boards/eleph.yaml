@@ -1,0 +1,609 @@
+name: Eleph
+slug: eleph
+source: FeruzTopalov/eleph
+format: kicad_legacy
+description: LoRa module (RFM9X), GNSS module (GN-801)
+tags: [battery-charging, display, gps-gnss, lora, power-supply]
+key_ics: [RFM9X, GN-801, STM32F103C8T6, TP4056]
+outline:
+  width_mm: 36.0
+  height_mm: 100.0
+design_rules:
+  layers: 2
+  min_trace: 0.2mm
+  min_clearance: 0.2mm
+  min_drill: 0.3mm
+  min_via: 0.4mm
+components:
+- ref: C1
+  value: 100nF
+  footprint: 0805
+- ref: C10
+  value: 100nF
+  footprint: 0805
+  decouples: U6
+- ref: C11
+  value: 100nF
+  footprint: 0805
+  decouples: U7
+- ref: C12
+  value: 100nF
+  footprint: 0805
+- ref: C13
+  value: 10uF
+  footprint: C_tantA
+- ref: C2
+  value: 20pF
+  footprint: 0805
+- ref: C3
+  value: 20pF
+  footprint: 0805
+- ref: C4
+  value: 10nF
+  footprint: 0805
+- ref: C5
+  value: 10uF
+  footprint: C_tantA
+  decouples: U3
+- ref: C6
+  value: 100nF
+  footprint: 0805
+  decouples: U4
+- ref: C7
+  value: 100nF
+  footprint: 0805
+  decouples: U4
+- ref: C8
+  value: 100nF
+  footprint: 0805
+  decouples: U4
+- ref: C9
+  value: 100nF
+  footprint: 0805
+  decouples: U4
+- ref: D1
+  value: green LED
+  footprint: D1206
+- ref: D2
+  value: red LED
+  footprint: D1206
+- ref: LS1
+  value: Buzzer
+  footprint: Buzzer_pitch7.6mm
+- ref: Q1
+  value: AO3407A
+  footprint: SOT-23
+  pin_count: 3
+- ref: Q2
+  value: AO3400
+  footprint: SOT-23
+  pin_count: 3
+- ref: R1
+  value: 4.7kohm
+  footprint: 0805
+  pullup: I2C_SCL
+- ref: R13
+  value: 100kohm
+  footprint: 0805
+  pulldown: BOOT1
+- ref: R14
+  value: 100kohm
+  footprint: 0805
+  pulldown: BOOT0
+- ref: R2
+  value: 4.7kohm
+  footprint: 0805
+  pullup: I2C_SDA
+- ref: R3
+  value: 100kohm
+  footprint: 0805
+- ref: R4
+  value: 100kohm
+  footprint: 0805
+  pulldown: HOLD
+- ref: R5
+  value: 100kohm
+  footprint: 0805
+- ref: R6
+  value: 100kohm
+  footprint: 0805
+  pulldown: BAT_ADC
+- ref: R7
+  value: 1kohm
+  footprint: 0805
+- ref: R8
+  value: 1kohm
+  footprint: 0805
+- ref: R9
+  value: 1kohm
+  footprint: 0805
+- ref: SW1
+  value: Power On
+  footprint: 52x52switch_smd_lowprofile
+  pin_count: 4
+  nc_pins: {'1': '1', '3': '3'}
+- ref: SW2
+  value: LCK
+  footprint: 6x6switch_smd
+  pin_count: 4
+  nc_pins: {'2': '2', '3': '3'}
+- ref: SW3
+  value: ESC
+  footprint: 6x6switch_smd
+  pin_count: 4
+  nc_pins: {'2': '2', '3': '3'}
+- ref: SW4
+  value: OK
+  footprint: 6x6switch_smd
+  pin_count: 4
+  nc_pins: {'2': '2', '3': '3'}
+- ref: SW5
+  value: UP
+  footprint: 6x6switch_smd
+  pin_count: 4
+  nc_pins: {'2': '2', '3': '3'}
+- ref: SW6
+  value: DN
+  footprint: 6x6switch_smd
+  pin_count: 4
+  nc_pins: {'2': '2', '3': '3'}
+- ref: U1
+  value: TP4056
+  footprint: TP4056
+  pin_count: 6
+  nc_pins: {'1': '1', '2': '2'}
+- ref: U2
+  value: M24C64WMN
+  footprint: SOIC-8
+  pin_count: 8
+- ref: U3
+  value: TPS73633DBV
+  footprint: SOT-23-5
+  pin_count: 5
+- ref: U4
+  value: STM32F103C8T6
+  footprint: LQFP-48
+  pin_count: 48
+- ref: U5
+  value: RFM9X
+  footprint: RFM9X
+  pin_count: 16
+  nc_pins: {'7': '7', '11': '11', '12': '12'}
+- ref: U6
+  value: GN-801
+  footprint: GN-801
+  pin_count: 6
+  nc_pins: {'6': '6'}
+- ref: U7
+  value: 0.96_OLED_SSD1306
+  footprint: 0.96_OLED_SSD1306_7pin
+  pin_count: 7
+- ref: X1
+  value: Pad_oval
+  footprint: Pad_oval
+- ref: X2
+  value: Pad_oval
+  footprint: Pad_oval
+- ref: X3
+  value: Pad_round
+  footprint: Pad_round
+- ref: X4
+  value: Pad_round
+  footprint: Pad_round
+- ref: X5
+  value: 1x6 header
+  footprint: 1x6header
+  pin_count: 6
+- ref: X6
+  value: Pad_round
+  footprint: Pad_round
+- ref: X7
+  value: Pad_round
+  footprint: Pad_round
+- ref: X8
+  value: Pad_round
+  footprint: Pad_round
+- ref: X9
+  value: Pad_oval
+  footprint: Antenna_terminal
+- ref: XTAL1
+  value: 8MHz
+  footprint: HC49SM
+nets:
+- name: +3V3
+  pins:
+  - C10.1
+  - C11.1
+  - C12.2
+  - C13.1
+  - C4.1
+  - C5.1
+  - C6.1
+  - C7.1
+  - C8.1
+  - C9.1
+  - R1.1
+  - R2.1
+  - U2.8
+  - U3.5
+  - U4.1
+  - U4.24
+  - U4.36
+  - U4.48
+  - U4.9
+  - U5.13
+  - U6.2
+  - U7.2
+  - X5.1
+- name: +BATT
+  pins: [Q1.3, R5.1, U3.1, U3.3]
+- name: /GPS_CONF
+  pins: [U4.30, U6.4]
+- name: /GPS_NMEA
+  pins: [U4.31, U6.3]
+- name: /GPS_PPS
+  pins: [U4.32, U6.5]
+- name: /LCD_CS
+  pins: [U4.25, U7.7]
+- name: /LCD_DC
+  pins: [U4.27, U7.6]
+- name: /LCD_RES
+  pins: [U4.29, U7.5]
+- name: /LCD_SCK
+  pins: [U4.26, U7.3]
+- name: /LCD_SDA
+  pins: [U4.28, U7.4]
+- name: /RF_CS
+  pins: [U4.38, U5.5]
+- name: /RF_IRQ0
+  pins: [U4.45, U5.14]
+- name: /RF_IRQ1
+  pins: [U4.43, U5.15]
+- name: /RF_IRQ2
+  pins: [U4.42, U5.16]
+- name: /RF_MISO
+  pins: [U4.40, U5.2]
+- name: /RF_MOSI
+  pins: [U4.41, U5.3]
+- name: /RF_RES
+  pins: [U4.33, U5.6]
+- name: /RF_SCK
+  pins: [U4.39, U5.4]
+- name: BAT_ADC
+  pins: [C1.1, R5.2, R6.1, U4.10]
+- name: BOOT0
+  pins: [R14.2, U4.44]
+- name: BOOT1
+  pins: [R13.1, U4.20]
+- name: BTN_DN
+  pins: [SW6.1, U4.12]
+- name: BTN_ESC
+  pins: [SW3.1, U4.15]
+- name: BTN_LCK
+  pins: [SW2.1, U4.14]
+- name: BTN_OK
+  pins: [SW4.1, U4.13]
+- name: BTN_PWR
+  pins: [Q1.1, Q2.3, R3.2, SW1.2]
+- name: BTN_UP
+  pins: [SW5.1, U4.11]
+- name: BUZZER_N
+  pins: [LS1.2, U4.17]
+- name: BUZZER_P
+  pins: [R9.1, U4.16]
+- name: GND
+  pins:
+  - C1.2
+  - C10.2
+  - C11.2
+  - C12.1
+  - C13.2
+  - C2.1
+  - C3.1
+  - C5.2
+  - C6.2
+  - C7.2
+  - C8.2
+  - C9.2
+  - D1.1
+  - D2.1
+  - Q2.2
+  - R13.2
+  - R14.1
+  - R4.2
+  - R6.2
+  - SW1.4
+  - SW2.4
+  - SW3.4
+  - SW4.4
+  - SW5.4
+  - SW6.4
+  - U1.3
+  - U2.1
+  - U2.2
+  - U2.3
+  - U2.4
+  - U2.7
+  - U3.2
+  - U4.23
+  - U4.35
+  - U4.47
+  - U4.8
+  - U5.1
+  - U5.10
+  - U5.8
+  - U6.1
+  - U7.1
+  - X5.2
+  - X5.6
+- name: HOLD
+  pins: [Q2.1, R4.1, U4.46]
+- name: I2C_SCL
+  pins: [R1.2, U2.6, U4.21, X3.1]
+- name: I2C_SDA
+  pins: [R2.2, U2.5, U4.22, X4.1]
+- name: LED_GRN
+  pins: [R7.1, U4.18]
+- name: LED_RED
+  pins: [R8.1, U4.19]
+- name: Net-(C2-Pad2)
+  pins: [C2.2, U4.5, XTAL1.1]
+- name: Net-(C3-Pad2)
+  pins: [C3.2, U4.6, XTAL1.2]
+- name: Net-(C4-Pad2)
+  pins: [C4.2, U3.4]
+- name: Net-(D1-Pad2)
+  pins: [D1.2, R7.2]
+- name: Net-(D2-Pad2)
+  pins: [D2.2, R8.2]
+- name: Net-(LS1-Pad1)
+  pins: [LS1.1, R9.2]
+- name: Net-(Q1-Pad2)
+  pins: [Q1.2, R3.1, U1.6]
+- name: Net-(U1-Pad4)
+  pins: [U1.4, X2.1]
+- name: Net-(U1-Pad5)
+  pins: [U1.5, X1.1]
+- name: Net-(U4-Pad2)
+  pins: [U4.2, X6.1]
+- name: Net-(U4-Pad3)
+  pins: [U4.3, X7.1]
+- name: Net-(U4-Pad4)
+  pins: [U4.4, X8.1]
+- name: Net-(U5-Pad9)
+  pins: [U5.9, X9.1]
+- name: RESET
+  pins: [U4.7, X5.5]
+- name: SWCLK
+  pins: [U4.37, X5.3]
+- name: SWDIO
+  pins: [U4.34, X5.4]
+positions:
+- ref: C1
+  x: 139.75
+  y: 107.0
+  rot: 180.0
+  side: back
+- ref: C10
+  x: 158.0
+  y: 80.75
+- ref: C11
+  x: 143.0
+  y: 80.75
+  rot: 180.0
+- ref: C12
+  x: 152.7
+  y: 50.8
+  rot: 315.0
+  side: back
+- ref: C13
+  x: 156.0
+  y: 50.25
+  rot: 135.0
+  side: back
+- ref: C2
+  x: 133.0
+  y: 104.5
+  side: back
+- ref: C3
+  x: 133.0
+  y: 85.5
+  side: back
+- ref: C4
+  x: 163.5
+  y: 94.0
+  rot: 180.0
+  side: back
+- ref: C5
+  x: 163.0
+  y: 91.25
+  rot: 180.0
+  side: back
+- ref: C6
+  x: 140.25
+  y: 93.0
+  rot: 180.0
+  side: back
+- ref: C7
+  x: 150.5
+  y: 87.75
+  side: back
+- ref: C8
+  x: 153.25
+  y: 99.0
+  side: back
+- ref: C9
+  x: 144.0
+  y: 101.25
+  rot: 180.0
+  side: back
+- ref: D1
+  x: 141.5
+  y: 45.5
+  rot: 90.0
+- ref: D2
+  x: 154.5
+  y: 45.5
+  rot: 90.0
+- ref: LS1
+  x: 148.0
+  y: 133.0
+  rot: 180.0
+  side: back
+- ref: Q1
+  x: 138.0
+  y: 130.5
+  rot: 270.0
+  side: back
+- ref: Q2
+  x: 158.0
+  y: 132.5
+  rot: 90.0
+  side: back
+- ref: R1
+  x: 156.5
+  y: 75.5
+  side: back
+- ref: R13
+  x: 144.0
+  y: 86.25
+  rot: 180.0
+  side: back
+- ref: R14
+  x: 149.0
+  y: 103.75
+  rot: 180.0
+  side: back
+- ref: R2
+  x: 156.5
+  y: 78.0
+  side: back
+- ref: R3
+  x: 140.0
+  y: 132.4
+  rot: 90.0
+  side: back
+- ref: R4
+  x: 156.0
+  y: 132.5
+  rot: 90.0
+  side: back
+- ref: R5
+  x: 144.0
+  y: 107.0
+  rot: 180.0
+  side: back
+- ref: R6
+  x: 139.75
+  y: 104.5
+  rot: 180.0
+  side: back
+- ref: R7
+  x: 139.0
+  y: 45.0
+  rot: 90.0
+- ref: R8
+  x: 157.0
+  y: 45.0
+  rot: 90.0
+- ref: R9
+  x: 147.05
+  y: 133.0
+- ref: SW1
+  x: 145.0
+  y: 113.0
+- ref: SW2
+  x: 133.0
+  y: 114.0
+- ref: SW3
+  x: 133.0
+  y: 126.0
+- ref: SW4
+  x: 144.0
+  y: 120.0
+- ref: SW5
+  x: 155.0
+  y: 114.0
+- ref: SW6
+  x: 155.0
+  y: 126.0
+- ref: U1
+  x: 130.75
+  y: 126.0
+  side: back
+- ref: U2
+  x: 156.5
+  y: 67.5
+  rot: 270.0
+  side: back
+- ref: U3
+  x: 163.4
+  y: 101.5
+  rot: 90.0
+  side: back
+- ref: U4
+  x: 143.0
+  y: 97.25
+  side: back
+- ref: U5
+  x: 145.0
+  y: 69.75
+  rot: 45.0
+  side: back
+- ref: U6
+  x: 163.0
+  y: 79.0
+  rot: 180.0
+- ref: U7
+  x: 134.0
+  y: 82.5
+- ref: X1
+  x: 164.0
+  y: 121.5
+  side: back
+- ref: X2
+  x: 164.0
+  y: 113.5
+  side: back
+- ref: X3
+  x: 162.0
+  y: 67.5
+  side: back
+- ref: X4
+  x: 162.0
+  y: 72.75
+  side: back
+- ref: X5
+  x: 164.25
+  y: 63.0
+  rot: 90.0
+  side: back
+- ref: X6
+  x: 139.25
+  y: 102.0
+  side: back
+- ref: X7
+  x: 139.25
+  y: 99.5
+  side: back
+- ref: X8
+  x: 139.25
+  y: 97.0
+  side: back
+- ref: X9
+  x: 148.0
+  y: 43.25
+  side: back
+- ref: XTAL1
+  x: 134.0
+  y: 99.5
+  rot: 90.0
+  side: back
+copper_pours:
+- net: +3V3
+  layers: [B.Cu, F.Cu]
+- net: GND
+  layers: [B.Cu, F.Cu]
+- net: ''
+  layers: [B.Cu, F.Cu]
+  keepout: true

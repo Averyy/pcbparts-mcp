@@ -482,9 +482,6 @@ components:
   tolerance: 1%
   manufacturer: YAGEO
   temp_range: "-55\xB0C to 125\xB0C"
-- ref: SH1
-  value: RF Shielding
-  footprint: ''
 - ref: U1
   value: SKY13373-460
   footprint: QFN12_0D5_2X2X0

@@ -96,7 +96,7 @@ components:
   value: 33pF
   footprint: '0402'
 - ref: C30
-  value: 1.2nF
+  value: 1.2nH
   footprint: '0402'
 - ref: C31
   value: 100nF

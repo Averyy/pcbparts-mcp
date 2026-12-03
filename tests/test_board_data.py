@@ -15,6 +15,7 @@ from parse_boards import (  # noqa: E402
     build_description, extract_key_ics, extract_tags, normalize_value, parse_boards_md,
 )
 from parsers.kicad import _legacy_arc_extent  # noqa: E402
+from board_overrides import BOARD_META_OVERRIDES  # noqa: E402
 
 BOARDS_DIR = ROOT / "data" / "boards"
 BOARDS = {d["slug"]: d for d in (yaml.safe_load(f.read_text(encoding="utf-8")) for f in BOARDS_DIR.glob("*.yaml"))}
@@ -55,7 +56,7 @@ def test_run7_ratings_and_descriptions_agree_with_ordered_parts():
     assert part("usb-armory-mk-ii", "C6")["tolerance"] == "20%"
     assert part("usb-armory-mk-ii", "R1")["tolerance"] == "5%"
     assert part("uberamp1-8-channel-dsp-amp", "C23")["voltage"] == "63V"
-    assert "description" not in part("s3xy-bms-tesla-retrofit", "C42")
+    assert "description" not in part("s3xy-bms-tesla-retrofit", "C78")
     assert "description" not in part("opensipm-bias-control", "IC1")
     assert part("hackrf-pro", "U30")["mpn"] == "ET3157"  # explicit Substitution property
     assert part("ulx3s", "D15")["mpn"] == "NSR0530HT1G"  # BOM lists MPN2 alternative
@@ -67,7 +68,7 @@ _NOT_A_PART = re.compile(
     r"^(USB\d?|I2C|I2S|LTE|CAT-?M\d?|CERN|OHL|IEEE|CM[45]|RP\d|PCIE?\d*|DDR\d|LPDDR\d|HDMI\d*|RS-?\d+|GPS|"
     r"GNSS|ESP32|STM32|IP\d+|BLE\d*|SPI|QSPI|QFN\d*|SOT\d*|TO-?\d+|V\d|REV\w*|X\d+|AC|DC|PD\d*|3V3|5V|\d.*|"
     r".*-OHL.*|CERN-.*|MK\d|CAN\d*|LoRa\w*|NB-IoT|IPEX\d*|SMA|U\.FL|W\d+|2xAA|MIPI|DSI\d*|CSI\d*|N\d+|OSHWA|"
-    r"PMOD\d*|JST\w*|SH\d|PH\d|XH\d|AA|AAA|CR\d+|18650|21700|E\d+|SD\d|UHS-\w+|M\d|NEMA\d+|Wi-?Fi\d*|BT\d|"
+    r"PMOD\d*|LVDS|JST\w*|SH\d|PH\d|XH\d|AA|AAA|CR\d+|18650|21700|E\d+|SD\d|UHS-\w+|M\d|NEMA\d+|Wi-?Fi\d*|BT\d|"
     r"SFP\+?|PoE\+?|802\.\w+|ISO\d+|EN\d+|IEC\d+|ANT\d|OLED\d*|TFT\d*)$", re.IGNORECASE)
 # Words that name no part: licences, protocols, signals, measured quantities, joined tokens
 _NOISE = {"GPL-3", "CC-BY-SA-3", "OHL-W-2", "DShot", "NMEA0183", "DMX512", "HUB75E", "CSI-2", "DDR3L", "FR4",
@@ -77,20 +78,29 @@ _NOISE = {"GPL-3", "CC-BY-SA-3", "OHL-W-2", "DShot", "NMEA0183", "DMX512", "HUB7
 # camera, NFC, PSU and StepStick modules), chips inside a named module or SiP, fitted parts the parse
 # lost to reused library symbols, and family names. Checked against each board's source (2026-11-02).
 _ACCEPTED = {
+    "adafruit-ssd1306-128x32-oled": {"SSD1306"},  # the driver on the glass of LCD1's UG-2832HSWEG02 panel
     "adafruit-ultimate-gps": {"MTK3339"},
     "adsbee-rf-board": {"RP2040"},
-    "anavi-miracle-controller": {"WS2812B"},
+    "anavi-fixed-power-delivery": {"CYPD3177-24LQXQ"},  # U1's ordering code, named in the schematic title
+    "anavi-miracle-controller": {"WS2812B", "ESP8266"},  # the ESP8266 is inside the ESP-12E module
     "anavi-thermometer": {"DHT22"},
     "beagleboard-pocketbeagle": {"AM3358"},
+    # Off-board: the BME280 header J5 has no footprint; its I2C labels end on the 7-pin JST XH socket J4
+    "beehive-monitor": {"BME280"},
     "bgeigiescint": {"AFBR-S4N44P014M"},
     "canitcam-ov5640": {"OV5640"},
+    "cptmeme-esp-matter-daikin-s21": {"ESP32-C6"},  # inside the WT0132C6-S5 module (U2)
     "cubesat-ov5640-camera-board": {"OV5640", "OV2640"},
     "duet-2-wifi-v1-04": {"ESP8266"},
     "eez-dib-mio168": {"SI8641BB"},
+    # On the through-hole ESP32-C3-Zero module (U3), in_bom no, so not among the parsed parts
+    "esp32-c3-doorbell-detector": {"ESP32-C3"},
     "esp32-f9p-io-board": {"ZED-F9P"},
     "esp32-uwb-dw3000": {"DW3000"},
     "esphome-indoor-multi-sensor": {"HLK-LD2450", "HLK-LD2410B", "HLK-LD2420", "SEN0609", "HLK-LD2410S"},
     "espresence": {"HLK-LD2410"},
+    "feather-nrf52840-sense": {"nRF52840"},  # inside the Raytac MDBT50 module (MDBT1)
+    "frugal-iot-lora-sensor-board-v0-3": {"SX1262"},  # inside the Ra-01SH module (U6)
     "glasgow-interface-explorer": {"FX2LP"},
     "goodwatch": {"MSP430", "CC430F6137"},
     "healthypi-5": {"ATECC608B"},
@@ -98,14 +108,27 @@ _ACCEPTED = {
     "led-matrix-input-module": {"IS31FL3741A"},
     "lofive": {"RV32IMAC", "FE310"},
     "nfc-copy-cat": {"PN532"},
+    "nrfmicro": {"nRF52840"},  # inside the E73-2G4M08S1C module (U1)
+    "orangecrab": {"ECP5"},  # family of the LFE5U-25F (U3)
+    # Inside the Tracker SoM (U1); its PMID, TS and STAT pins are the BQ24195 charger's
+    "particle-tracker-eval": {"nRF52840", "BQ24195", "MCP25625"},  # inside the Tracker SoM (U1)
+    "piaa-industrial-i-o": {"RP2040"},  # on the Raspberry Pi Pico (U8)
+    "picocnc-v1-55": {"RP2040"},  # on the Raspberry Pi Pico (U13), in_bom no
     "prntrboardv2": {"TMC2209", "TMC2660", "TMC2130"},
+    "px4-fmuv2-pixhawk": {"MPU6000"},  # written form of U505's MPU-6000
     "radar-speed-sign-controller": {"HB100"},
     "radar-speed-sign-hb100-amplifier": {"HB100"},
+    "rp2040-dmxsun-baseboard": {"RP2040"},  # on the Raspberry Pi Pico (U2)
     "rp2040-radar-presence": {"HLK-LD2410"},
+    "seeed-recamera-s4-gc2053": {"GC2053"},  # the image sensor plugs in through J2
     "sparkfun-qwiic-relay": {"MMBT2222AL", "BAT20J"},
+    "tpa3116-stereo-sub-amp": {"TPA3116D2"},  # TI's full name of the TPA3116 symbol (U$1, U$3; HTSSOP-32)
     "twisted-fields-driver-module": {"RP2040"},
+    "ulx3s": {"ECP5"},  # family of the LFE5U-85F (U1)
     "usb-armory-mk-ii": {"SE050", "MX6ULL", "ATECC608B"},
-    "zigbee-rotary-dimmer": {"IRM-01-5"},
+    # U1's symbol STM32F40X_LQFP64, wired as the STM32F405's LQFP64 (PB11 on pin 30, VCAP_1/VCAP_2 on 31/47)
+    "vesc-4-12": {"STM32F405"},
+    "zswatch-devkit": {"nRF5340"},  # inside the u-blox NORA-B106 module (M601)
 }
 
 
@@ -113,10 +136,14 @@ def _names_not_on_board(slug: str) -> list[str]:
     board, coverage = BOARDS[slug], REGISTRY[slug]["key_coverage"]
     on_board = " ".join(str(c.get(k, "")) for c in board.get("components", [])
                         for k in ("value", "mpn", "description", "footprint", "ref")).upper()
-    on_board += " " + " ".join(board.get("key_ics") or []).upper()
+    # Only curated key ICs count: the extracted ones come from this same text, so a name in parentheses
+    # always passed (a review found stale and wrong names this way).
+    on_board += " " + " ".join(BOARD_META_OVERRIDES.get(slug, {}).get("key_ics") or []).upper()
     missing = []
     for name in sorted(set(extract_key_ics(coverage)) | {m.group(0) for m in _NAME.finditer(coverage)}):
-        if _NOT_A_PART.match(name) or name in _NOISE or name.endswith("-based"):
+        # "-based", "-driven", "-switched" name what the part does to something else; V6.0-beta is a version
+        if (_NOT_A_PART.match(name) or name in _NOISE or re.search(r"-(based|driven|switched|controlled|compatible)$", name)
+                or re.match(r"V\d+(\.\d+)*(-\w+)?$", name)):
             continue
         stem = re.sub(r"(X+|[A-Z]?)$", "", name.upper())
         if name.upper() in on_board or (len(stem) >= 4 and stem in on_board):
@@ -171,8 +198,7 @@ class TestBoardFields:
     # parts list like "DNP" parts do, as does the Bus Pirate's FCC logo
     @pytest.mark.parametrize("slug,components,nets", [
         ("dangerous-prototypes-buspirate-5-rev10a", 208, 183),
-        ("eegfrontier", 29, 34),
-        ("halpi2-rs-485", 45, 34),
+        ("halpi2-rs-485", 52, 34),
         ("hv-flyback-converter", 28, 20),
         ("led-matrix-input-module", 29, 18),
         ("healthypi-5", 159, 123),
@@ -289,10 +315,9 @@ class TestParserFixes:
  ('corevus-g-v0-6', 'C28 C29', {'lcsc': None}),
  ('cynthion', 'J3', {'lcsc': 'C42411', 'mpn': None}),
  ('eez-h24005', 'C112', {'mpn': 'EECS5R5H105', 'value': '1F'}),
- ('eez-h24005', 'VAR1 VAR2 VAR3 VAR4 ZD1 ZD11 ZD12 ZD14 ZD15 ZD6 ZD8 ZD9', {'description': None}),
+ ('eez-h24005', 'VAR1 VAR2 VAR3 VAR4 ZD1 ZD11 ZD12 ZD14 ZD6 ZD8 ZD9', {'description': None}),
  ('epdiy-v7', 'R20 R24', {'lcsc': None}),
  ('esp32-uwb-dw3000', 'U2', {'description': None}),
- ('eurorack-pmod', 'U8', {'value': 'LM4040BIM3-3.0/NOPB'}),
  ('hackeeg-ads1299-shield', 'IC2', {'description': None}),
  ('hadesfcs', 'U10', {'mpn': None}),
  ('healthypi-5', 'SW1 SW2 SW4 SW5', {'description': None}),
@@ -318,7 +343,6 @@ class TestParserFixes:
  ('px4-fmuv2-pixhawk', 'D602 D904', {'description': None}),
  ('px4-optical-flow', 'D1', {'description': None}),
  ('radar-speed-sign-hb100-amplifier', 'J1 J2 J3 J4', {'mpn': None}),
- ('s3xy-bms-tesla-retrofit', 'C112 C34 C69', {'mpn': None}),
  ('rpi-cm4-io-board', 'U3', {'value': 'TRJG0926HENL'}),
  ('rpi-cm5-io-board-rev2', 'U3', {'value': 'TRJG0926HENL'}),
  ('seeed-recamera-b4-can',

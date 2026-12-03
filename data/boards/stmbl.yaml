@@ -19,231 +19,256 @@ components:
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C10
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C100
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C101
   value: 2.2uF
   footprint: '0603'
   voltage: 35V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C102
   value: 2.2uF
   footprint: '0603'
   voltage: 35V
-  tolerance: X5R
+  dielectric: X5R
   decouples: U27
 - ref: C103
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
   decouples: U13
 - ref: C104
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
   decouples: U27
 - ref: C105
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C106
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C107
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
   decouples: U2
 - ref: C108
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C109
   value: 10uF
   footprint: 0805
   voltage: 25V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C11
   value: 18pF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C110
   value: 10uF
   footprint: 0805
   voltage: 25V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C111
   value: 10uF
   footprint: 0805
   voltage: 25V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C112
   value: 100nF
   footprint: '0603'
-  tolerance: X5R
   voltage: 50V
+  dielectric: X5R
+- ref: C113
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  dielectric: X5R
+- ref: C114
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  dielectric: X5R
+- ref: C115
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  dielectric: X5R
 - ref: C116
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C117
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C118
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C119
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C12
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C120
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
   decouples: U28
 - ref: C121
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C122
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C123
   value: 10uF
   footprint: 0805
   voltage: 25V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C124
   value: 10uF
   footprint: 0805
   voltage: 25V
-  tolerance: X5R
+  dielectric: X5R
+- ref: C125
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  dielectric: X5R
 - ref: C126
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C127
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C128
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C129
   value: 2.2uF
   footprint: '0603'
   voltage: 35V
-  tolerance: X5R
+  dielectric: X5R
+- ref: C13
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  dielectric: X5R
 - ref: C130
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C131
   value: 10uF
   footprint: 0805
   voltage: 25V
-  tolerance: X5R
+  dielectric: X5R
   decouples: U2
 - ref: C132
   value: 10uF
   footprint: 0805
   voltage: 25V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C133
   value: 2.2uF
   footprint: '0603'
   voltage: 35V
-  tolerance: X5R
+  dielectric: X5R
   decouples: U28
 - ref: C134
   value: 2.2uF
   footprint: '0603'
   voltage: 35V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C135
   value: 2.2uF
   footprint: '0603'
   voltage: 35V
-  tolerance: X5R
+  dielectric: X5R
   decouples: U2
 - ref: C136
   value: 2.2uF
   footprint: '0603'
   voltage: 35V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C137
   value: 2.2uF
   footprint: '0603'
   voltage: 35V
-  tolerance: X5R
+  dielectric: X5R
   decouples: U13
 - ref: C138
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C139
   value: 2.2uF
   footprint: '0603'
   voltage: 35V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C14
   value: 10uF
   footprint: 0805
   voltage: 25V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C140
   value: 2.2uF
   footprint: '0603'
   voltage: 35V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C141
   value: 2.2uF
   footprint: '0603'
   voltage: 35V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C142
   value: 2.2uF
   footprint: '0603'
   voltage: 35V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C143
   value: 22uF
   footprint: Radial
@@ -253,56 +278,56 @@ components:
   value: 2.2uF
   footprint: '0603'
   voltage: 35V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C145
   value: 10uF
   footprint: 0805
   voltage: 25V
-  tolerance: X5R
+  dielectric: X5R
   decouples: U4
 - ref: C147
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C15
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C16
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
   decouples: U1
 - ref: C17
   value: 100nF
   footprint: '0603'
-  tolerance: X5R
   voltage: 50V
+  dielectric: X5R
 - ref: C18
   value: 2.2uF
   footprint: '0603'
   voltage: 35V
-  tolerance: X5R
+  dielectric: X5R
   decouples: U2
 - ref: C19
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
   decouples: U3
 - ref: C2
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C20
   value: 18pF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C21
   value: 270uF
   footprint: Radial
@@ -319,413 +344,453 @@ components:
   value: 18pF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C24
   value: 18pF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
+- ref: C25
+  value: 18pF
+  footprint: '0603'
+  voltage: 50V
+  dielectric: X5R
 - ref: C26
   value: 18pF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
+- ref: C27
+  value: 18pF
+  footprint: '0603'
+  voltage: 50V
+  dielectric: X5R
 - ref: C28
   value: 150nF
   footprint: '1808'
   mpn: C1808W154KCRACTU
   voltage: 500V
-  tolerance: X7R
   manufacturer: KEMET
+  dielectric: X7R
 - ref: C29
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C3
   value: 150nF
   footprint: '1808'
   mpn: C1808W154KCRACTU
   voltage: 500V
-  tolerance: X7R
   manufacturer: KEMET
+  dielectric: X7R
 - ref: C30
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C31
   value: 18pF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C32
   value: 18pF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C33
   value: 18pF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C34
   value: 150nF
   footprint: '1808'
   mpn: C1808W154KCRACTU
   voltage: 500V
-  tolerance: X7R
   manufacturer: KEMET
+  dielectric: X7R
 - ref: C35
   value: 10uF
   footprint: 0805
   voltage: 25V
-  tolerance: X5R
+  dielectric: X5R
+- ref: C36
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  dielectric: X5R
 - ref: C37
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C38
   value: 150nF
   footprint: '1808'
   mpn: C1808W154KCRACTU
   voltage: 500V
-  tolerance: X7R
   manufacturer: KEMET
+  dielectric: X7R
 - ref: C39
   value: 18pF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C4
   value: 10uF
   footprint: 0805
   voltage: 25V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C40
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C41
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C42
   value: 2.2uF
   footprint: '0603'
   voltage: 35V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C43
   value: 2.2uF
   footprint: '0603'
   voltage: 35V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C44
   value: 2.2uF
   footprint: '0603'
   voltage: 35V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C45
   value: 18pF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C46
   value: 1nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
+- ref: C47
+  value: 1nF
+  footprint: '0603'
+  voltage: 50V
+  dielectric: X5R
+- ref: C48
+  value: 1nF
+  footprint: '0603'
+  voltage: 50V
+  dielectric: X5R
 - ref: C49
   value: 1nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C5
   value: 18pF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C50
   value: 2.2uF
   footprint: '0603'
   voltage: 35V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C51
   value: 10uF
   footprint: 0805
   voltage: 25V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C52
   value: 1nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C53
   value: 100nF
   footprint: '0603'
-  tolerance: X5R
   voltage: 50V
+  dielectric: X5R
 - ref: C54
   value: 100nF
   footprint: '0603'
-  tolerance: X5R
   voltage: 50V
+  dielectric: X5R
 - ref: C55
   value: 100nF
   footprint: '0603'
-  tolerance: X5R
   voltage: 50V
+  dielectric: X5R
 - ref: C56
   value: 100nF
   footprint: '0603'
-  tolerance: X5R
   voltage: 50V
+  dielectric: X5R
 - ref: C57
   value: 18pF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C58
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
   decouples: U4
 - ref: C59
   value: 1nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C6
   value: 18pF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C60
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C61
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
   decouples: U20
 - ref: C62
   value: 2.2uF
   footprint: '0603'
   voltage: 35V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C63
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C64
   value: 1nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C65
   value: 2.2uF
   footprint: '0603'
   voltage: 35V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C66
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
   decouples: U22
 - ref: C67
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
   decouples: U23
 - ref: C68
   value: 10uF
   footprint: 0805
   voltage: 25V
-  tolerance: X5R
+  dielectric: X5R
   decouples: U4
 - ref: C69
   value: 10uF
   footprint: 0805
   voltage: 25V
-  tolerance: X5R
+  dielectric: X5R
   decouples: U4
 - ref: C7
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C70
   value: 10uF
   footprint: 0805
   voltage: 25V
-  tolerance: X5R
+  dielectric: X5R
   decouples: U4
 - ref: C71
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
+- ref: C72
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  dielectric: X5R
 - ref: C73
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
+- ref: C74
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  dielectric: X5R
+- ref: C75
+  value: 100nF
+  footprint: '0603'
+  voltage: 50V
+  dielectric: X5R
 - ref: C76
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C77
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
   decouples: U23
 - ref: C78
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C79
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C8
   value: 2.2uF
   footprint: '0603'
   voltage: 35V
-  tolerance: X5R
+  dielectric: X5R
   decouples: U2
 - ref: C80
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
   decouples: U23
 - ref: C81
   value: 1nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C82
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C83
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C84
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
   decouples: U23
 - ref: C85
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
   decouples: U26
 - ref: C86
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
   decouples: U1
 - ref: C87
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
   decouples: U26
 - ref: C88
   value: 2.2uF
   footprint: '0603'
   voltage: 35V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C89
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
   decouples: U26
 - ref: C9
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C90
   value: 2.2uF
   footprint: '0603'
   voltage: 35V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C91
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
   decouples: U28
 - ref: C92
   value: 150nF
   footprint: '1808'
   mpn: C1808W154KCRACTU
   voltage: 500V
-  tolerance: X7R
   manufacturer: KEMET
+  dielectric: X7R
 - ref: C93
   value: 150nF
   footprint: '1808'
   mpn: C1808W154KCRACTU
   voltage: 500V
-  tolerance: X7R
   manufacturer: KEMET
+  dielectric: X7R
 - ref: C94
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
   decouples: U28
 - ref: C95
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C96
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
   decouples: U2
 - ref: C97
   value: 10uF
   footprint: 0805
   voltage: 25V
-  tolerance: X5R
+  dielectric: X5R
   decouples: U4
 - ref: C98
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
 - ref: C99
   value: 100nF
   footprint: '0603'
   voltage: 50V
-  tolerance: X5R
+  dielectric: X5R
   decouples: U2
 - ref: D1
   value: red LED
@@ -843,6 +908,12 @@ components:
   mpn: AJT34L8813-011
   manufacturer: METZ CONNECT
   pin_count: 13
+- ref: J2
+  value: RJ45_LED
+  footprint: RJ45_LED
+  mpn: AJT34L8813-011
+  manufacturer: METZ CONNECT
+  pin_count: 13
 - ref: J3
   value: RJ45_LED
   footprint: RJ45_LED
@@ -852,6 +923,10 @@ components:
 - ref: JP1
   value: solder jumper (NO)
   footprint: SOLDER_JUMPER
+- ref: JP2
+  value: solder jumper (NC)
+  footprint: SOLDER_JUMPER_3_NC
+  pin_count: 3
 - ref: JP3
   value: solder jumper (NC)
   footprint: SOLDER_JUMPER_3_NC
@@ -871,20 +946,23 @@ components:
   value: solder jumper (NO)
   footprint: SOLDER_JUMPER
 - ref: L1
-  value: 220r 700mA
+  value: 220r
   footprint: '0603'
   mpn: BLM18AG221SN1
   manufacturer: Murata
+  current: 700mA
 - ref: L10
-  value: 220r 700mA
+  value: 220r
   footprint: '0603'
   mpn: BLM18AG221SN1
   manufacturer: Murata
+  current: 700mA
 - ref: L11
-  value: 220r 700mA
+  value: 220r
   footprint: '0603'
   mpn: BLM18AG221SN1
   manufacturer: Murata
+  current: 700mA
 - ref: L12
   value: 4.7uH
   footprint: SMD_INDUCTOR_32x25
@@ -892,15 +970,17 @@ components:
   manufacturer: Murata
   current: 1.5A
 - ref: L2
-  value: 1m 250mA
+  value: 1mH
   footprint: NPI31W
   mpn: DT3316P-105
   manufacturer: Coilcraft
+  current: 250mA
 - ref: L3
-  value: 220r 700mA
+  value: 220r
   footprint: '0603'
   mpn: BLM18AG221SN1
   manufacturer: Murata
+  current: 700mA
 - ref: L4
   value: 10uH
   footprint: SMD_INDUCTOR_32x25
@@ -920,10 +1000,23 @@ components:
   manufacturer: Murata
   current: 1A
 - ref: L7
-  value: 220r 700mA
+  value: 220r
   footprint: '0603'
   mpn: BLM18AG221SN1
   manufacturer: Murata
+  current: 700mA
+- ref: L8
+  value: 220r
+  footprint: '0603'
+  mpn: BLM18AG221SN1
+  manufacturer: Murata
+  current: 700mA
+- ref: L9
+  value: 220r
+  footprint: '0603'
+  mpn: BLM18AG221SN1
+  manufacturer: Murata
+  current: 700mA
 - ref: P1
   value: USB_OTG
   footprint: USB_Micro-B
@@ -1081,6 +1174,10 @@ components:
   footprint: '0603'
   tolerance: 1%
   pulldown: /ctrl/f4/IO_AIN1
+- ref: R109
+  value: 120ohm
+  footprint: '0603'
+  tolerance: 1%
 - ref: R11
   value: 22ohm
   footprint: '0603'
@@ -1089,11 +1186,19 @@ components:
   value: 120ohm
   footprint: '0603'
   tolerance: 1%
+- ref: R111
+  value: 120ohm
+  footprint: '0603'
+  tolerance: 1%
 - ref: R112
   value: 120ohm
   footprint: '0603'
   tolerance: 1%
 - ref: R113
+  value: 120ohm
+  footprint: '0603'
+  tolerance: 1%
+- ref: R114
   value: 120ohm
   footprint: '0603'
   tolerance: 1%
@@ -1133,16 +1238,27 @@ components:
   value: 1kohm
   footprint: '0603'
   tolerance: 1%
+  pullup: /ctrl/f4/A_5V
 - ref: R122
   value: 1kohm
   footprint: '0603'
   tolerance: 1%
   pulldown: /ctrl/f4/A_5V
+- ref: R123
+  value: 1kohm
+  footprint: '0603'
+  tolerance: 1%
+  pulldown: /ctrl/FB0/E12
 - ref: R124
   value: 1kohm
   footprint: '0603'
   tolerance: 1%
   pulldown: /ctrl/FB1/E12
+- ref: R125
+  value: 1kohm
+  footprint: '0603'
+  tolerance: 1%
+  pulldown: /ctrl/FB0/E36
 - ref: R126
   value: 1kohm
   footprint: '0603'
@@ -1153,6 +1269,11 @@ components:
   footprint: '0603'
   tolerance: 1%
   pulldown: /ctrl/FB1/E45
+- ref: R128
+  value: 1kohm
+  footprint: '0603'
+  tolerance: 1%
+  pulldown: /ctrl/FB0/E45
 - ref: R129
   value: 1kohm
   footprint: '0603'
@@ -1162,6 +1283,10 @@ components:
   footprint: '0603'
   tolerance: 1%
   pulldown: Q2.1
+- ref: R130
+  value: 120ohm
+  footprint: '0603'
+  tolerance: 1%
 - ref: R131
   value: 120ohm
   footprint: '0603'
@@ -1177,6 +1302,19 @@ components:
   tolerance: 1%
 - ref: R134
   value: 470ohm
+  footprint: '0603'
+  tolerance: 1%
+- ref: R135
+  value: 10kohm
+  footprint: '0603'
+  tolerance: 1%
+- ref: R136
+  value: 1kohm
+  footprint: '0603'
+  tolerance: 1%
+  pulldown: /ctrl/FB0/A78
+- ref: R137
+  value: 10kohm
   footprint: '0603'
   tolerance: 1%
 - ref: R138
@@ -1224,6 +1362,10 @@ components:
   footprint: '0603'
   tolerance: 1%
   pullup: R97.1
+- ref: R147
+  value: 22ohm
+  footprint: '0603'
+  tolerance: 1%
 - ref: R148
   value: 22ohm
   footprint: '0603'
@@ -1350,6 +1492,14 @@ components:
   value: 120ohm
   footprint: '0603'
   tolerance: 1%
+- ref: R24
+  value: 120ohm
+  footprint: '0603'
+  tolerance: 1%
+- ref: R25
+  value: 120ohm
+  footprint: '0603'
+  tolerance: 1%
 - ref: R26
   value: 120ohm
   footprint: '0603'
@@ -1369,6 +1519,10 @@ components:
   footprint: '0603'
   tolerance: 1%
   pulldown: /hv/f3/A_U
+- ref: R3
+  value: 470ohm
+  footprint: '0603'
+  tolerance: 1%
 - ref: R30
   value: 1kohm
   footprint: '0603'
@@ -1398,11 +1552,19 @@ components:
   footprint: '0603'
   tolerance: 1%
   pulldown: U13.4
+- ref: R36
+  value: 10kohm
+  footprint: '0603'
+  tolerance: 1%
 - ref: R37
   value: 10kohm
   footprint: '0603'
   tolerance: 1%
 - ref: R38
+  value: 10kohm
+  footprint: '0603'
+  tolerance: 1%
+- ref: R39
   value: 10kohm
   footprint: '0603'
   tolerance: 1%
@@ -1418,7 +1580,15 @@ components:
   value: 10kohm
   footprint: '0603'
   tolerance: 1%
+- ref: R42
+  value: 10kohm
+  footprint: '0603'
+  tolerance: 1%
 - ref: R43
+  value: 10kohm
+  footprint: '0603'
+  tolerance: 1%
+- ref: R44
   value: 10kohm
   footprint: '0603'
   tolerance: 1%
@@ -1431,6 +1601,10 @@ components:
   value: 470ohm
   footprint: '0603'
   tolerance: 1%
+- ref: R47
+  value: 15kohm
+  footprint: '0603'
+  tolerance: 1%
 - ref: R48
   value: 15kohm
   footprint: '0603'
@@ -1441,6 +1615,10 @@ components:
   tolerance: 1%
 - ref: R5
   value: 470ohm
+  footprint: '0603'
+  tolerance: 1%
+- ref: R50
+  value: 15kohm
   footprint: '0603'
   tolerance: 1%
 - ref: R51
@@ -1462,6 +1640,14 @@ components:
   value: 15kohm
   footprint: '0603'
   tolerance: 1%
+- ref: R55
+  value: 15kohm
+  footprint: '0603'
+  tolerance: 1%
+- ref: R56
+  value: 15kohm
+  footprint: '0603'
+  tolerance: 1%
 - ref: R57
   value: 15kohm
   footprint: '0603'
@@ -1475,6 +1661,10 @@ components:
   footprint: '0603'
   tolerance: 1%
   pulldown: U27.4
+- ref: R6
+  value: 470ohm
+  footprint: '0603'
+  tolerance: 1%
 - ref: R60
   value: 51kohm
   footprint: '0603'
@@ -1602,11 +1792,19 @@ components:
   value: 470ohm
   footprint: '0603'
   tolerance: 1%
+- ref: R86
+  value: 22ohm
+  footprint: '0603'
+  tolerance: 1%
 - ref: R87
   value: 22ohm
   footprint: '0603'
   tolerance: 1%
 - ref: R88
+  value: 22ohm
+  footprint: '0603'
+  tolerance: 1%
+- ref: R89
   value: 22ohm
   footprint: '0603'
   tolerance: 1%
@@ -1626,7 +1824,15 @@ components:
   value: 15kohm
   footprint: '0603'
   tolerance: 1%
+- ref: R93
+  value: 470ohm
+  footprint: '0603'
+  tolerance: 1%
 - ref: R94
+  value: 470ohm
+  footprint: '0603'
+  tolerance: 1%
+- ref: R95
   value: 470ohm
   footprint: '0603'
   tolerance: 1%
@@ -1679,6 +1885,12 @@ components:
   manufacturer: Active-Semi
   pin_count: 6
   nc_pins: {'3': '3'}
+- ref: U14
+  value: SN65176B
+  footprint: SOIC-8-N
+  mpn: SN65176B
+  manufacturer: Texas Instruments
+  pin_count: 8
 - ref: U15
   value: SN65176B
   footprint: SOIC-8-N
@@ -1686,6 +1898,18 @@ components:
   manufacturer: Texas Instruments
   pin_count: 8
 - ref: U16
+  value: SN65176B
+  footprint: SOIC-8-N
+  mpn: SN65176B
+  manufacturer: Texas Instruments
+  pin_count: 8
+- ref: U17
+  value: SN65176B
+  footprint: SOIC-8-N
+  mpn: SN65176B
+  manufacturer: Texas Instruments
+  pin_count: 8
+- ref: U18
   value: SN65176B
   footprint: SOIC-8-N
   mpn: SN65176B
@@ -1790,6 +2014,12 @@ components:
   mpn: LNK304DN
   manufacturer: Power Integrations
   pin_count: 7
+- ref: U6
+  value: LM358
+  footprint: SOIC-8-N
+  mpn: LM358AD
+  manufacturer: Texas Instruments
+  pin_count: 8
 - ref: U7
   value: LM358
   footprint: SOIC-8-N
@@ -1829,6 +2059,7 @@ nets:
   - C110.1
   - C132.1
   - C136.1
+  - JP2.3
   - JP3.1
   - JP5.3
   - L6.2
@@ -1965,16 +2196,20 @@ nets:
 - name: +5F
   pins:
   - C112.1
+  - C115.2
   - C118.2
   - C122.1
   - C123.1
   - C124.1
   - C134.1
+  - JP2.1
   - JP4.1
   - JP5.1
   - L11.1
   - L12.2
   - L7.2
+  - L9.1
+  - R137.2
   - R140.2
   - R144.1
 - name: +5V
@@ -1996,15 +2231,25 @@ nets:
   - U20.5
   - U22.5
 - name: +5VA
-  pins: [C116.2, JP6.2, L10.1, R121.1]
+  pins: [C113.2, C116.2, JP6.2, L10.1, L8.1, R121.1]
+- name: /ctrl/FB0/A12
+  pins: [C47.1, R86.1, R93.1, U26.31]
+- name: /ctrl/FB0/A35
+  pins: [C48.1, R89.1, R95.1, U26.32]
 - name: /ctrl/FB0/A78
-  pins: [U23.1, U26.17]
+  pins: [C125.1, R135.2, R136.1, U23.1, U26.17]
 - name: /ctrl/FB0/D12
-  pins: [U26.59, U26.64, U26.79]
+  pins: [U14.1, U14.4, U26.59, U26.64, U26.79]
 - name: /ctrl/FB0/D36
-  pins: [U26.60, U26.65, U26.78]
+  pins: [U17.1, U17.4, U26.60, U26.65, U26.78]
 - name: /ctrl/FB0/D45
-  pins: [U26.61, U26.63, U26.80]
+  pins: [U18.1, U18.4, U26.61, U26.63, U26.80]
+- name: /ctrl/FB0/E12
+  pins: [R123.1, U14.2, U14.3, U26.58]
+- name: /ctrl/FB0/E36
+  pins: [R125.1, U17.2, U17.3, U26.57]
+- name: /ctrl/FB0/E45
+  pins: [R128.1, U18.2, U18.3, U26.62]
 - name: /ctrl/FB1/A12
   pins: [C46.1, R87.1, R94.1, U26.29]
 - name: /ctrl/FB1/A35
@@ -2095,6 +2340,10 @@ nets:
   pins: [J3.10, U26.87]
 - name: /ctrl/f4/EN_5V
   pins: [U26.7, U28.3]
+- name: /ctrl/f4/FB0_L1
+  pins: [J2.12, U26.55]
+- name: /ctrl/f4/FB0_L2
+  pins: [J2.10, U26.56]
 - name: /ctrl/f4/FB1_L1
   pins: [J1.12, U26.38]
 - name: /ctrl/f4/FB1_L2
@@ -2183,6 +2432,9 @@ nets:
   - C110.2
   - C111.2
   - C112.2
+  - C113.1
+  - C114.2
+  - C115.1
   - C116.1
   - C117.2
   - C118.1
@@ -2192,7 +2444,9 @@ nets:
   - C122.2
   - C123.2
   - C124.2
+  - C125.2
   - C126.2
+  - C13.2
   - C130.2
   - C131.2
   - C132.2
@@ -2213,8 +2467,11 @@ nets:
   - C29.1
   - C31.2
   - C32.2
+  - C36.1
   - C37.1
   - C46.2
+  - C47.2
+  - C48.2
   - C49.2
   - C52.2
   - C53.2
@@ -2229,7 +2486,10 @@ nets:
   - C66.2
   - C67.2
   - C71.2
+  - C72.2
   - C73.2
+  - C74.2
+  - C75.2
   - C76.2
   - C77.1
   - C8.2
@@ -2253,6 +2513,7 @@ nets:
   - D22.2
   - D9.2
   - J1.8
+  - J2.8
   - P1.5
   - P10.8
   - P10.9
@@ -2275,12 +2536,16 @@ nets:
   - R12.2
   - R120.2
   - R122.2
+  - R123.2
   - R124.2
+  - R125.2
   - R126.2
   - R127.2
+  - R128.2
   - R13.2
   - R132.2
   - R134.2
+  - R136.2
   - R139.2
   - R14.2
   - R149.2
@@ -2290,13 +2555,16 @@ nets:
   - R158.2
   - R17.2
   - R18.2
+  - R25.2
   - R26.2
+  - R3.2
   - R31.2
   - R35.2
   - R4.2
   - R45.2
   - R5.2
   - R59.2
+  - R6.2
   - R61.1
   - R64.2
   - R67.2
@@ -2305,15 +2573,20 @@ nets:
   - R76.2
   - R83.2
   - R85.2
+  - R93.2
   - R94.2
+  - R95.2
   - R96.2
   - R99.2
   - U1.2
   - U10.5
   - U11.5
   - U13.5
+  - U14.5
   - U15.5
   - U16.5
+  - U17.5
+  - U18.5
   - U19.5
   - U2.1
   - U20.2
@@ -2336,11 +2609,12 @@ nets:
   - U27.5
   - U28.5
   - U3.4
+  - U6.4
   - U7.4
   - U8.5
   - U9.5
 - name: GNDD
-  pins: [C17.1, J1.13, J3.13, R31.1]
+  pins: [C17.1, J1.13, J2.13, J3.13, R31.1]
 - name: GNDPWR
   pins:
   - C10.1
@@ -2433,6 +2707,8 @@ nets:
   pins: [C106.1, U27.6]
 - name: Net-(C106-Pad2)
   pins: [C106.2, D12.1, L6.1, U27.1]
+- name: Net-(C114-Pad1)
+  pins: [C114.1, J2.7, JP2.2, R135.1, R137.1]
 - name: Net-(C117-Pad1)
   pins: [C117.1, J1.7, JP5.2, R138.1, R140.1]
 - name: Net-(C119-Pad2)
@@ -2443,6 +2719,8 @@ nets:
   pins: [C121.1, U28.6]
 - name: Net-(C121-Pad2)
   pins: [C121.2, D13.1, L12.1, U28.1]
+- name: Net-(C13-Pad1)
+  pins: [C13.1, R147.1, R24.2, R47.1, R50.1]
 - name: Net-(C139-Pad1)
   pins: [C139.1, C140.1, C142.1, C144.1, R154.2, R160.2]
 - name: Net-(C141-Pad2)
@@ -2455,14 +2733,24 @@ nets:
   pins: [C24.1, R37.1, R49.2, U7.5]
 - name: Net-(C24-Pad2)
   pins: [C24.2, R38.1, R57.2, U7.6]
+- name: Net-(C25-Pad1)
+  pins: [C25.1, R36.1, R50.2, U6.5]
+- name: Net-(C25-Pad2)
+  pins: [C25.2, R39.1, R56.2, U6.6]
 - name: Net-(C26-Pad1)
   pins: [C26.1, R41.1, R48.2, U7.3]
 - name: Net-(C26-Pad2)
   pins: [C26.2, R43.1, R54.2, U7.2]
+- name: Net-(C27-Pad1)
+  pins: [C27.1, R42.1, R47.2, U6.3]
+- name: Net-(C27-Pad2)
+  pins: [C27.2, R44.1, R55.2, U6.2]
 - name: Net-(C31-Pad1)
   pins: [C31.1, U26.12, Y2.1]
 - name: Net-(C32-Pad1)
   pins: [C32.1, R153.2, Y2.2]
+- name: Net-(C36-Pad2)
+  pins: [C36.2, L8.2, R130.1, U6.8]
 - name: Net-(C37-Pad2)
   pins: [C37.2, L10.2, R131.1, U7.8]
 - name: Net-(C41-Pad1)
@@ -2514,6 +2802,15 @@ nets:
   - U15.8
   - U16.8
   - U19.8
+- name: Net-(C72-Pad1)
+  pins:
+  - C72.1
+  - C74.1
+  - C75.1
+  - L9.2
+  - U14.8
+  - U17.8
+  - U18.8
 - name: Net-(C88-Pad1)
   pins: [C88.1, U26.49]
 - name: Net-(C90-Pad1)
@@ -2568,6 +2865,22 @@ nets:
   pins: [J1.6, R112.2, R38.2, U16.7]
 - name: Net-(J1-Pad9)
   pins: [J1.9, R5.1]
+- name: Net-(J2-Pad1)
+  pins: [J2.1, R109.1, R42.2, U14.6]
+- name: Net-(J2-Pad11)
+  pins: [J2.11, R3.1]
+- name: Net-(J2-Pad2)
+  pins: [J2.2, R109.2, R44.2, U14.7]
+- name: Net-(J2-Pad3)
+  pins: [J2.3, R111.1, R36.2, U17.6]
+- name: Net-(J2-Pad4)
+  pins: [J2.4, R114.2, U18.7]
+- name: Net-(J2-Pad5)
+  pins: [J2.5, R114.1, U18.6]
+- name: Net-(J2-Pad6)
+  pins: [J2.6, R111.2, R39.2, U17.7]
+- name: Net-(J2-Pad9)
+  pins: [J2.9, R6.1]
 - name: Net-(J3-Pad1)
   pins: [J3.1, R62.2, R63.1, U8.6]
 - name: Net-(J3-Pad11)
@@ -2624,6 +2937,8 @@ nets:
   pins: [R118.1, U25.6]
 - name: Net-(R129-Pad2)
   pins: [R129.2, U25.38]
+- name: Net-(R130-Pad2)
+  pins: [R130.2, R24.1]
 - name: Net-(R131-Pad2)
   pins: [R131.2, R23.1]
 - name: Net-(R132-Pad1)
@@ -2638,6 +2953,8 @@ nets:
   pins: [R145.2, R60.1]
 - name: Net-(R146-Pad2)
   pins: [R146.2, R97.1]
+- name: Net-(R147-Pad2)
+  pins: [R147.2, R25.1]
 - name: Net-(R148-Pad2)
   pins: [R148.2, R26.1]
 - name: Net-(R15-Pad1)
@@ -2660,6 +2977,10 @@ nets:
   pins: [R51.2, R52.1]
 - name: Net-(R54-Pad1)
   pins: [R54.1, R87.2, U7.1]
+- name: Net-(R55-Pad1)
+  pins: [R55.1, R86.2, U6.1]
+- name: Net-(R56-Pad1)
+  pins: [R56.1, R89.2, U6.7]
 - name: Net-(R57-Pad1)
   pins: [R57.1, R88.2, U7.7]
 - name: Net-(R59-Pad1)
@@ -2739,6 +3060,18 @@ positions:
 - ref: C112
   x: 188.75
   y: 51.25
+- ref: C113
+  x: 170.25
+  y: 76.0
+  rot: 270.0
+- ref: C114
+  x: 192.0
+  y: 70.0
+  rot: 180.0
+- ref: C115
+  x: 188.75
+  y: 67.75
+  rot: 180.0
 - ref: C116
   x: 170.25
   y: 92.5
@@ -2777,6 +3110,9 @@ positions:
   x: 105.5
   y: 91.25
   rot: 180.0
+- ref: C125
+  x: 129.75
+  y: 88.0
 - ref: C126
   x: 129.75
   y: 89.25
@@ -2791,6 +3127,10 @@ positions:
   x: 166.25
   y: 117.75
   rot: 270.0
+- ref: C13
+  x: 168.75
+  y: 73.25
+  rot: 90.0
 - ref: C130
   x: 111.5
   y: 53.75
@@ -2906,9 +3246,17 @@ positions:
   x: 165.25
   y: 86.25
   rot: 90.0
+- ref: C25
+  x: 165.25
+  y: 69.75
+  rot: 90.0
 - ref: C26
   x: 163.5
   y: 96.0
+  rot: 180.0
+- ref: C27
+  x: 163.5
+  y: 79.5
   rot: 180.0
 - ref: C28
   x: 150.0
@@ -2944,6 +3292,10 @@ positions:
   x: 191.25
   y: 124.5
   rot: 90.0
+- ref: C36
+  x: 161.75
+  y: 69.75
+  rot: 270.0
 - ref: C37
   x: 161.75
   y: 86.25
@@ -2984,6 +3336,14 @@ positions:
   rot: 270.0
 - ref: C46
   x: 138.0
+  y: 92.5
+  rot: 270.0
+- ref: C47
+  x: 140.5
+  y: 92.5
+  rot: 270.0
+- ref: C48
+  x: 141.75
   y: 92.5
   rot: 270.0
 - ref: C49
@@ -3081,9 +3441,21 @@ positions:
   x: 182.75
   y: 95.25
   rot: 90.0
+- ref: C72
+  x: 182.75
+  y: 78.75
+  rot: 90.0
 - ref: C73
   x: 182.75
   y: 89.75
+  rot: 90.0
+- ref: C74
+  x: 182.75
+  y: 73.25
+  rot: 90.0
+- ref: C75
+  x: 182.75
+  y: 67.75
   rot: 90.0
 - ref: C76
   x: 182.75
@@ -3267,6 +3639,11 @@ positions:
   y: 92.5
   rot: 90.0
   side: back
+- ref: J2
+  x: 201.0
+  y: 76.0
+  rot: 90.0
+  side: back
 - ref: J3
   x: 201.0
   y: 59.5
@@ -3276,6 +3653,10 @@ positions:
   x: 176.0
   y: 112.75
   side: back
+- ref: JP2
+  x: 196.75
+  y: 73.75
+  rot: 270.0
 - ref: JP3
   x: 124.25
   y: 65.0
@@ -3333,6 +3714,14 @@ positions:
   x: 184.25
   y: 51.25
   rot: 90.0
+- ref: L8
+  x: 170.25
+  y: 78.75
+  rot: 270.0
+- ref: L9
+  x: 184.25
+  y: 67.75
+  rot: 270.0
 - ref: P1
   x: 160.5
   y: 51.5
@@ -3459,12 +3848,20 @@ positions:
 - ref: R108
   x: 126.75
   y: 59.0
+- ref: R109
+  x: 182.75
+  y: 81.5
+  rot: 90.0
 - ref: R11
   x: 110.0
   y: 69.75
 - ref: R110
   x: 182.75
   y: 98.0
+  rot: 90.0
+- ref: R111
+  x: 182.75
+  y: 76.0
   rot: 90.0
 - ref: R112
   x: 182.75
@@ -3473,6 +3870,10 @@ positions:
 - ref: R113
   x: 182.75
   y: 87.0
+  rot: 90.0
+- ref: R114
+  x: 182.75
+  y: 70.5
   rot: 90.0
 - ref: R115
   x: 168.0
@@ -3506,9 +3907,17 @@ positions:
   x: 122.5
   y: 90.5
   rot: 90.0
+- ref: R123
+  x: 173.25
+  y: 83.0
+  rot: 270.0
 - ref: R124
   x: 173.25
   y: 99.25
+  rot: 270.0
+- ref: R125
+  x: 173.25
+  y: 77.5
   rot: 270.0
 - ref: R126
   x: 173.25
@@ -3518,12 +3927,20 @@ positions:
   x: 173.25
   y: 88.5
   rot: 270.0
+- ref: R128
+  x: 173.25
+  y: 72.0
+  rot: 270.0
 - ref: R129
   x: 179.25
   y: 118.0
 - ref: R13
   x: 110.0
   y: 75.25
+- ref: R130
+  x: 168.75
+  y: 78.75
+  rot: 90.0
 - ref: R131
   x: 168.75
   y: 95.25
@@ -3539,6 +3956,16 @@ positions:
 - ref: R134
   x: 122.0
   y: 52.25
+- ref: R135
+  x: 195.75
+  y: 76.75
+- ref: R136
+  x: 195.75
+  y: 78.0
+  rot: 180.0
+- ref: R137
+  x: 193.75
+  y: 72.0
 - ref: R138
   x: 195.75
   y: 93.25
@@ -3575,6 +4002,10 @@ positions:
   x: 123.0
   y: 70.5
   rot: 270.0
+- ref: R147
+  x: 170.25
+  y: 73.25
+  rot: 90.0
 - ref: R148
   x: 170.25
   y: 89.75
@@ -3685,6 +4116,14 @@ positions:
   x: 168.75
   y: 92.5
   rot: 90.0
+- ref: R24
+  x: 168.75
+  y: 76.0
+  rot: 90.0
+- ref: R25
+  x: 170.25
+  y: 70.5
+  rot: 90.0
 - ref: R26
   x: 170.25
   y: 87.0
@@ -3701,6 +4140,9 @@ positions:
   x: 139.5
   y: 129.75
   rot: 270.0
+- ref: R3
+  x: 188.75
+  y: 82.75
 - ref: R30
   x: 113.0
   y: 132.75
@@ -3725,12 +4167,18 @@ positions:
   x: 121.75
   y: 84.75
   rot: 90.0
+- ref: R36
+  x: 167.5
+  y: 70.5
 - ref: R37
   x: 167.5
   y: 87.0
 - ref: R38
   x: 167.5
   y: 85.5
+- ref: R39
+  x: 167.5
+  y: 69.0
 - ref: R4
   x: 188.75
   y: 99.5
@@ -3741,9 +4189,15 @@ positions:
 - ref: R41
   x: 166.5
   y: 96.0
+- ref: R42
+  x: 166.5
+  y: 79.5
 - ref: R43
   x: 164.5
   y: 97.5
+- ref: R44
+  x: 164.5
+  y: 81.0
 - ref: R45
   x: 134.25
   y: 64.25
@@ -3752,6 +4206,10 @@ positions:
   x: 164.25
   y: 129.0
   rot: 180.0
+- ref: R47
+  x: 167.25
+  y: 76.0
+  rot: 270.0
 - ref: R48
   x: 167.25
   y: 92.5
@@ -3763,6 +4221,10 @@ positions:
 - ref: R5
   x: 188.75
   y: 88.0
+- ref: R50
+  x: 167.25
+  y: 73.25
+  rot: 90.0
 - ref: R51
   x: 131.25
   y: 123.0
@@ -3778,6 +4240,13 @@ positions:
 - ref: R54
   x: 161.75
   y: 97.5
+- ref: R55
+  x: 161.75
+  y: 81.0
+- ref: R56
+  x: 163.25
+  y: 69.75
+  rot: 90.0
 - ref: R57
   x: 163.25
   y: 86.25
@@ -3789,6 +4258,9 @@ positions:
   x: 121.75
   y: 73.25
   rot: 90.0
+- ref: R6
+  x: 188.75
+  y: 71.5
 - ref: R60
   x: 123.0
   y: 84.75
@@ -3899,6 +4371,10 @@ positions:
   x: 137.5
   y: 51.25
   rot: 270.0
+- ref: R86
+  x: 160.25
+  y: 79.0
+  rot: 270.0
 - ref: R87
   x: 160.25
   y: 95.5
@@ -3906,6 +4382,10 @@ positions:
 - ref: R88
   x: 160.25
   y: 87.25
+  rot: 90.0
+- ref: R89
+  x: 160.25
+  y: 70.75
   rot: 90.0
 - ref: R9
   x: 110.0
@@ -3920,10 +4400,18 @@ positions:
   x: 187.0
   y: 146.0
   rot: 180.0
+- ref: R93
+  x: 160.25
+  y: 76.25
+  rot: 90.0
 - ref: R94
   x: 160.25
   y: 92.75
   rot: 90.0
+- ref: R95
+  x: 160.25
+  y: 73.5
+  rot: 270.0
 - ref: R96
   x: 160.25
   y: 90.0
@@ -3955,12 +4443,21 @@ positions:
 - ref: U13
   x: 116.75
   y: 84.5
+- ref: U14
+  x: 178.0
+  y: 81.5
 - ref: U15
   x: 178.0
   y: 98.0
 - ref: U16
   x: 178.0
   y: 92.5
+- ref: U17
+  x: 178.0
+  y: 76.0
+- ref: U18
+  x: 178.0
+  y: 70.5
 - ref: U19
   x: 178.0
   y: 87.0
@@ -4026,6 +4523,10 @@ positions:
 - ref: U5
   x: 179.0
   y: 145.5
+- ref: U6
+  x: 163.75
+  y: 75.0
+  rot: 90.0
 - ref: U7
   x: 163.75
   y: 91.5

@@ -1,0 +1,185 @@
+name: Watterott CAM-M8Q Breakout
+slug: watterott-cam-m8q-breakout
+source: watterott/CAM-M8Q-Breakout
+format: eagle
+description: GNSS antenna module breakout (CAM-M8Q) with RF in/out U.FL connectors, backup battery holder
+tags: [gps-gnss]
+key_ics: [CAM-M8Q]
+outline:
+  width_mm: 37.0
+  height_mm: 28.0
+design_rules:
+  layers: 2
+  min_trace: 0.15mm
+  min_clearance: 0.15mm
+  min_drill: 0.3mm
+  min_via: 0.16mm
+components:
+- ref: BAT
+  value: SMTU1225LF
+  footprint: BAT-SMTU1225LF
+  description: Battery Holder
+- ref: C1
+  value: 4.7uF
+  footprint: '0402'
+- ref: C3
+  value: 100nF
+  footprint: '0402'
+- ref: C4
+  value: 100nF
+  footprint: '0402'
+- ref: D_SEL
+  value: solder jumper (NC)
+  footprint: SJ-2
+  description: 2 Pin Jumpers
+- ref: GPS
+  value: CAM-M8Q
+  footprint: CAM-M8Q
+  description: u-blox CAM-M8Q Multi-GNSS-Antennenmodule
+  pin_count: 29
+- ref: IN
+  value: RF_In
+  footprint: U.FL
+  pin_count: 3
+- ref: J2
+  value: 1x6 header
+  footprint: MA06-1
+  pin_count: 6
+- ref: J3
+  value: 1x6 header
+  footprint: MA06-1
+  pin_count: 6
+- ref: OUT
+  value: RF_Out
+  footprint: U.FL
+  pin_count: 3
+- ref: R3
+  value: 0ohm
+  footprint: '0402'
+- ref: R4
+  value: 220ohm
+  footprint: '0402'
+- ref: R5
+  value: 220ohm
+  footprint: '0402'
+- ref: R6
+  value: 10kohm
+  footprint: '0402'
+  pullup: SCL
+- ref: R7
+  value: 10kohm
+  footprint: '0402'
+  pullup: SDA
+- ref: VCC-VIO
+  value: solder jumper (NC)
+  footprint: SJ-2
+  description: 2 Pin Jumpers
+nets:
+- name: D_SEL
+  pins: [D_SEL.1, GPS.D_SEL]
+- name: EXT_INT
+  pins: [GPS.EXT_INT, J3.5]
+- name: GND
+  pins:
+  - BAT.GND
+  - C1.1
+  - C3.1
+  - C4.1
+  - D_SEL.2
+  - GPS.GND
+  - IN.GND
+  - J2.2
+  - OUT.GND
+- name: LNA_EN
+  pins: [GPS.LNA_EN, J3.4]
+- name: N$1
+  pins: [GPS.TX/MISO, R4.1]
+- name: N$2
+  pins: [GPS.RX/MOSI, R5.1]
+- name: RESET
+  pins: [GPS.!RESET, J3.2]
+- name: RFIN
+  pins: [GPS.RF_IN, R3.1]
+- name: RFOUT
+  pins: [GPS.RF_OUT, R3.2]
+- name: RXD
+  pins: [J2.4, R5.2]
+- name: SAFEBOOT
+  pins: [GPS.!SAFEBOOT, J3.3]
+- name: SCL
+  pins: [GPS.SCL/SCK, J2.5, R6.1]
+- name: SDA
+  pins: [GPS.SDA/!CS, J2.6, R7.1]
+- name: TIMEPULS
+  pins: [GPS.TIMEPULS, J3.6]
+- name: TXD
+  pins: [J2.3, R4.2]
+- name: VBCKP
+  pins: [BAT.VBAT, GPS.VBCKP]
+- name: VCC
+  pins: [C1.2, C4.2, GPS.VCC, J2.1, VCC-VIO.1]
+- name: VCCIO
+  pins: [C3.2, GPS.VIO, J3.1, R6.2, R7.2, VCC-VIO.2]
+positions:
+- ref: BAT
+  x: 25.38
+  y: 15.73
+- ref: C1
+  x: 7.37
+  y: 20.95
+  rot: 270.0
+- ref: C3
+  x: 14.4
+  y: 19.91
+  rot: 90.0
+- ref: C4
+  x: 7.37
+  y: 19.94
+  rot: 270.0
+- ref: D_SEL
+  x: 12.51
+  y: 6.52
+  rot: 90.0
+- ref: GPS
+  x: 8.71
+  y: 14.0
+  rot: 180.0
+- ref: IN
+  x: 8.21
+  y: 4.22
+  rot: 180.0
+- ref: J2
+  x: 34.88
+  y: 14.0
+- ref: J3
+  x: 24.72
+  y: 2.0
+  rot: 90.0
+- ref: OUT
+  x: 2.62
+  y: 4.22
+- ref: R3
+  x: 5.41
+  y: 7.65
+  rot: 270.0
+- ref: R4
+  x: 18.29
+  y: 11.84
+  rot: 90.0
+- ref: R5
+  x: 18.29
+  y: 10.7
+  rot: 90.0
+- ref: R6
+  x: 16.95
+  y: 7.24
+- ref: R7
+  x: 18.1
+  y: 7.24
+- ref: VCC-VIO
+  x: 11.14
+  y: 22.27
+  rot: 90.0
+copper_pours:
+- net: GND
+  layers: [B.Cu, F.Cu]

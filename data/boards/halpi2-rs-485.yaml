@@ -1,87 +1,75 @@
 name: HALPI2 RS-485
 slug: halpi2-rs-485
 source: hatlabs/HALPI2-hardware
-format: kicad9
-description: 'Isolated RS-485: ISO7741 digital isolator + isolated DC-DC (B0505S), SP3485EN transceiver'
+format: kicad10
+description: 'Isolated 4-wire RS-485 (board v1.0.0): receive-only and transmit-only transceivers (SP3485EN-L) with fail-safe
+  bias resistors'
 tags: [isolation, power-supply, rs485]
-key_ics: [B0505S]
+key_ics: [SP3485EN-L, B0505S-1]
 components:
 - ref: C154
   value: 4.7uF
   footprint: '0603'
   lcsc: C19666
-  description: Unpolarized capacitor, small symbol
 - ref: C155
   value: 4.7uF
   footprint: '0603'
   lcsc: C19666
-  description: Unpolarized capacitor, small symbol
 - ref: C156
   value: 1uF
   footprint: '0402'
   lcsc: C52923
-  description: Unpolarized capacitor, small symbol
   decouples: U47
 - ref: C157
   value: 1nF
   footprint: '1808'
   lcsc: C784081
-  description: Unpolarized capacitor, small symbol
 - ref: C158
   value: 4.7uF
   footprint: '0603'
   lcsc: C19666
-  description: Unpolarized capacitor, small symbol
 - ref: C159
   value: 1uF
   footprint: '0402'
   lcsc: C52923
-  description: Unpolarized capacitor, small symbol
 - ref: C160
   value: 4.7uF
   footprint: '0603'
   lcsc: C19666
-  description: Unpolarized capacitor, small symbol
 - ref: C161
   value: 1uF
   footprint: '0402'
   lcsc: C52923
-  description: Unpolarized capacitor, small symbol
 - ref: C162
   value: 100pF
   footprint: '0603'
   lcsc: C14858
-  description: Unpolarized capacitor, small symbol
 - ref: C163
   value: 100pF
   footprint: '0603'
   lcsc: C14858
-  description: Unpolarized capacitor, small symbol
 - ref: C164
   value: 100pF
   footprint: '0603'
   lcsc: C14858
-  description: Unpolarized capacitor, small symbol
 - ref: C165
   value: 100pF
   footprint: '0603'
   lcsc: C14858
-  description: Unpolarized capacitor, small symbol
 - ref: C166
   value: 1uF
   footprint: '0402'
   lcsc: C52923
-  description: Unpolarized capacitor, small symbol
 - ref: D31
   value: SM712
   footprint: SOT-23
-  lcsc: C521963
+  lcsc: C7420375
   description: 7V/12V, 600W Asymmetrical TVS Diode Array, SOT-23
   pin_count: 3
 - ref: D32
   value: SM712
   footprint: SOT-23
-  lcsc: C521963
+  lcsc: C7420375
   description: 7V/12V, 600W Asymmetrical TVS Diode Array, SOT-23
   pin_count: 3
 - ref: D33
@@ -179,42 +167,35 @@ components:
   description: 0.115A Id, 60V Vds, N-Channel MOSFET, SOT-23
   pin_count: 3
 - ref: R103
-  value: 10kohm
+  value: 220ohm
   footprint: '0402'
-  lcsc: C25744
-  description: Resistor, small symbol
+  lcsc: C25091
 - ref: R104
-  value: 10kohm
+  value: 3.3kohm
   footprint: '0402'
-  lcsc: C25744
-  description: Resistor, small symbol
+  lcsc: C25890
   pullup: /RS-485/U_EN
 - ref: R105
   value: 10kohm
   footprint: '0402'
   lcsc: C25744
-  description: Resistor, small symbol
   pulldown: /RS-485/EN_PD
 - ref: R106
   value: 10ohm
   footprint: '0402'
   lcsc: C25077
-  description: Resistor, small symbol
 - ref: R107
   value: 10ohm
   footprint: '0402'
   lcsc: C25077
-  description: Resistor, small symbol
 - ref: R108
   value: 10ohm
   footprint: '0402'
   lcsc: C25077
-  description: Resistor, small symbol
 - ref: R109
   value: 10ohm
   footprint: '0402'
   lcsc: C25077
-  description: Resistor, small symbol
 - ref: R110
   value: 3.3kohm
   footprint: '0402'
@@ -223,6 +204,38 @@ components:
   value: 3.3kohm
   footprint: '0402'
   lcsc: C25890
+- ref: R151
+  value: 100kohm
+  footprint: '0402'
+  lcsc: C25741
+  pulldown: /RS-485/ENMODE
+- ref: R152
+  value: 10kohm
+  footprint: '0402'
+  lcsc: C25744
+- ref: R153
+  value: 10kohm
+  footprint: '0402'
+  lcsc: C25744
+  pulldown: /RS-485/TX_B
+- ref: R155
+  value: 10kohm
+  footprint: '0402'
+  lcsc: C25744
+- ref: R156
+  value: 10kohm
+  footprint: '0402'
+  lcsc: C25744
+  pulldown: /RS-485/RX_A
+- ref: R157
+  value: 20kohm
+  footprint: '0402'
+  lcsc: C25765
+- ref: R158
+  value: 10kohm
+  footprint: '0402'
+  lcsc: C25744
+  pulldown: /RS-485/RX_B
 - ref: U47
   value: "\u03C0141M31"
   footprint: SOIC-16
@@ -259,6 +272,9 @@ nets:
   - L9.2
   - R110.1
   - R111.1
+  - R152.2
+  - R155.2
+  - R157.2
   - U47.EN2
   - U47.VCC2
   - U48.VCC
@@ -267,7 +283,7 @@ nets:
 - name: /RS-485/EN
   pins: [JP4.A, U47.OUTB, U49.DE]
 - name: /RS-485/ENMODE
-  pins: [JP2.C, R103.1]
+  pins: [JP2.C, R103.1, R151.2]
 - name: /RS-485/EN_PD
   pins: [JP4.B, R105.2, U48.nRE]
 - name: /RS-485/RX
@@ -275,7 +291,7 @@ nets:
 - name: /RS-485/RXD_
   pins: [JP3.B, U47.OUTD]
 - name: /RS-485/RX_A
-  pins: [R107.1, U48.A]
+  pins: [R107.1, R155.1, R156.2, U48.A]
 - name: /RS-485/RX_A_
   pins: [C164.1, FL2.4, R107.2]
 - name: /RS-485/RX_A_C
@@ -283,7 +299,7 @@ nets:
 - name: /RS-485/RX_A_C_
   pins: [D31.A2, D33.A1, F3.2, FL2.3]
 - name: /RS-485/RX_B
-  pins: [R106.1, U48.B]
+  pins: [R106.1, R157.1, R158.2, U48.B]
 - name: /RS-485/RX_B_
   pins: [C162.1, FL2.1, R106.2]
 - name: /RS-485/RX_B_C
@@ -293,7 +309,7 @@ nets:
 - name: /RS-485/TX
   pins: [D36.K, U47.OUTA, U49.DI]
 - name: /RS-485/TX_A
-  pins: [R109.1, U49.A]
+  pins: [R109.1, R152.1, U49.A]
 - name: /RS-485/TX_A_
   pins: [C165.1, FL3.4, R109.2]
 - name: /RS-485/TX_A_C
@@ -301,7 +317,7 @@ nets:
 - name: /RS-485/TX_A_C_
   pins: [D32.A2, D34.A1, F5.2, FL3.3]
 - name: /RS-485/TX_B
-  pins: [R108.1, U49.B]
+  pins: [R108.1, R153.2, U49.B]
 - name: /RS-485/TX_B_
   pins: [C163.1, FL3.1, R108.2]
 - name: /RS-485/TX_B_C
@@ -324,6 +340,7 @@ nets:
   - C157.1
   - PS2.-Vin
   - Q9.S
+  - R151.1
   - U47.GND1@2
   - U47.GND1@8
   - U47.INC
@@ -344,6 +361,9 @@ nets:
   - J29.Pin_1
   - PS2.-Vout
   - R105.1
+  - R153.1
+  - R156.1
+  - R158.1
   - U47.GND2@15
   - U47.GND2@9
   - U48.DE

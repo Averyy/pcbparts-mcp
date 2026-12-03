@@ -438,6 +438,36 @@ components:
   footprint: 1X4_P2.54mm
   lcsc: C5116483
   pin_count: 4
+- ref: JP1
+  value: solder jumper (NO)
+  footprint: SJ-2
+- ref: JP10
+  value: solder jumper (NO)
+  footprint: SJ-2
+- ref: JP2
+  value: solder jumper (NO)
+  footprint: SJ-2
+- ref: JP3
+  value: solder jumper (NO)
+  footprint: SJ-2
+- ref: JP4
+  value: solder jumper (NO)
+  footprint: SJ-2
+- ref: JP5
+  value: solder jumper (NO)
+  footprint: SJ-2
+- ref: JP6
+  value: solder jumper (NO)
+  footprint: SJ-2
+- ref: JP7
+  value: solder jumper (NO)
+  footprint: SJ-2
+- ref: JP8
+  value: solder jumper (NO)
+  footprint: SJ-2
+- ref: JP9
+  value: solder jumper (NO)
+  footprint: SJ-2
 - ref: L1
   value: 10uH
   footprint: INDPM178169X700N
@@ -602,7 +632,7 @@ components:
   lcsc: C25804
   pullup: J1.CD/DAT3
 - ref: R3
-  value: 64,9kohm
+  value: 64.9kohm
   footprint: '0603'
   lcsc: C137810
   tolerance: 1%
@@ -849,14 +879,14 @@ nets:
   pins: [C66.2, U11.BST2]
 - name: BST3
   pins: [C65.1, U11.BST3]
-- name: C1
-  pins: [C38.1, U2.C1+]
-- name: C1_2
+- name: C1N
   pins: [C38.2, U2.C1-]
-- name: C2
-  pins: [C39.1, U2.C2+]
-- name: C2_2
+- name: C1P
+  pins: [C38.1, U2.C1+]
+- name: C2N
   pins: [C39.2, U2.C2-]
+- name: C2P
+  pins: [C39.1, U2.C2+]
 - name: CANH
   pins: [L4.3, U14.CANH]
 - name: CANL
@@ -873,6 +903,16 @@ nets:
   pins: [C7.2, IC1.CCREFM, R7.2]
 - name: CCREFP
   pins: [C7.1, IC1.CCREFP, R7.1]
+- name: CELLS0
+  pins: [IC1.CELLS0, JP10.B, JP9.A]
+- name: CELLS1
+  pins: [IC1.CELLS1, JP7.A, JP8.B]
+- name: CELLS2
+  pins: [IC1.CELLS2, JP5.A, JP6.B]
+- name: CHEM0
+  pins: [IC1.CHEM0, JP3.A, JP4.B]
+- name: CHEM1
+  pins: [IC1.CHEM1, JP1.A, JP2.B]
 - name: CLN
   pins: [C12.2, C19.1, IC1.CLN, R13.1]
 - name: CLP
@@ -978,6 +1018,11 @@ nets:
   - J5.7
   - J5.9
   - J6.Pin_4
+  - JP10.A
+  - JP2.A
+  - JP4.A
+  - JP6.A
+  - JP8.A
   - Q1.S2_1
   - Q1.S2_2
   - Q1.S2_3
@@ -1119,18 +1164,31 @@ nets:
   pins: [U1.nRESET, U11.PGOOD]
 - name: UVCLFB
   pins: [C4.1, IC1.UVCLFB, R5.2]
-- name: V
-  pins: [C42.1, U2.V-]
 - name: VBAT
   pins: [C21.1, C24.1, F2.2, IC1.BATSENS, R14.3, R18.2]
 - name: VC
   pins: [R23.1, U11.VC]
 - name: VCC
-  pins: [C17.1, C18.1, D1.A, IC1.DRVCC, IC1.INTVCC, IC1.MPPT]
+  pins:
+  - C17.1
+  - C18.1
+  - D1.A
+  - IC1.DRVCC
+  - IC1.INTVCC
+  - IC1.MPPT
+  - JP1.B
+  - JP3.B
+  - JP5.B
+  - JP7.B
+  - JP9.B
 - name: VC_2
   pins: [C6.1, C9.1, IC1.VC]
+- name: VN
+  pins: [C42.1, U2.V-]
 - name: VOUT
   pins: [C83.1, C84.2, U14.VCC, U3.VOUT]
+- name: VP
+  pins: [C41.2, U2.V+]
 - name: VSOLAR
   pins:
   - C10.1
@@ -1145,8 +1203,6 @@ nets:
   - Q2.S_3
   - R17.2
   - R3.1
-- name: V_2
-  pins: [C41.2, U2.V+]
 - name: Y
   pins: [R19.1, U5.Y, U6.A]
 - name: nCAN_EN
@@ -1502,6 +1558,36 @@ positions:
   x: 104.8
   y: 137.81
   rot: 180.0
+- ref: JP1
+  x: 98.7
+  y: 71.25
+- ref: JP10
+  x: 95.06
+  y: 75.26
+- ref: JP2
+  x: 95.05
+  y: 71.25
+- ref: JP3
+  x: 98.7
+  y: 68.68
+- ref: JP4
+  x: 95.05
+  y: 68.68
+- ref: JP5
+  x: 98.72
+  y: 80.39
+- ref: JP6
+  x: 95.06
+  y: 80.39
+- ref: JP7
+  x: 98.72
+  y: 77.83
+- ref: JP8
+  x: 95.06
+  y: 77.83
+- ref: JP9
+  x: 98.72
+  y: 75.26
 - ref: L1
   x: 139.68
   y: 84.45

@@ -4,11 +4,11 @@
 // dashboard's backend (/api/dismissals) and come back once something new happens after the dismissal.
 import {
   addDays, ago, compact, dateTimeET, dayHourET, dayLabel, dayTimeET, delta, etMidnight, full, h, hourET,
-  latencyText, ms, parseIso, parseQuotaTime, partsET, percent, percentile, resetHour, serverDay, timeET, tzAbbr, weekdayDateET,
+  latencyText, ms, parseIso, parseQuotaTime, partsET, percent, percentile, resetHour, s, serverDay, timeET, tzAbbr, weekdayDateET,
 } from "./format.js";
 import {
   AMOUNT, NOT_NAMED_APPS, RANGES, addressBound, aggregate, allLatency, allStarts, budgetPause, budgetPool, buildView, callsByApp, completeDay,
-  countedFrom, daily, digikeyPaths, heldBackOf, hourly, limitSplit, mouserDayStartHour, namedApps, own, pathsOf, pausedNow, problemHours,
+  countedFrom, daily, digikeyPaths, heldBackOf, hourly, hoursInDay, limitSplit, mouserDayStartHour, namedApps, own, pathsOf, pausedNow, problemHours,
   sumArr, sumObj, totals, trendDays, upstreamCounts,
 } from "./data.js";
 import {
@@ -36,7 +36,7 @@ let dayTimer = null;
 // dismissed on (from /api/dismissals)
 const dismissed = new Map();
 let dismissError = null;
-const state = { range: "today", open: new Set(), sort: { key: "calls", dir: -1 }, tables: new Set(), showDismissed: false, undo: null };
+const state = { range: "today", open: new Set(), sort: { key: "calls", dir: -1 }, tables: new Set(), showDismissed: false, undo: null, openRows: new Set() };
 
 // ---------------------------------------------------------------- loading
 
@@ -136,20 +136,25 @@ async function sendDismissal(key, to) {
   setDismissed(body.dismissals);
 }
 
-/** Set a key back to `to` (a previous dismissal, or none), shown at once and undone if the server refuses. */
-async function setDismissal(key, to, { undo = null, focus = null } = {}) {
-  const was = dismissed.get(key) || null;
-  to ? dismissed.set(key, to) : dismissed.delete(key);
+/**
+ * Set keys back to `to` (a previous dismissal, or none): shown at once, and undone if the server
+ * refuses. changes: [{key, to}], one per notice of the row.
+ */
+async function setDismissals(changes, { undo = null, focus = null } = {}) {
+  const was = changes.map(({ key }) => [key, dismissed.get(key) || null]);
+  for (const { key, to } of changes) to ? dismissed.set(key, to) : dismissed.delete(key);
   state.undo = undo;
   renderAttention(currentView);
   if (focus) ($(focus) || $("attention-head"))?.focus({ preventScroll: true });
   try {
-    await sendDismissal(key, to);
+    for (const { key, to } of changes) await sendDismissal(key, to);
     dismissError = null;
   } catch (e) {
-    was ? dismissed.set(key, was) : dismissed.delete(key);
+    for (const [key, prev] of was) prev ? dismissed.set(key, prev) : dismissed.delete(key);
     state.undo = null;
     dismissError = `Couldn't save that (${e.message || "no answer"}).`;
+    // a row's earlier notices may have been saved: the server's list is the truth
+    if (changes.length > 1) await loadDismissals();
   }
   const keep = document.activeElement?.id || focus;
   renderAttention(currentView);
@@ -158,19 +163,23 @@ async function setDismissal(key, to, { undo = null, focus = null } = {}) {
 }
 
 /**
- * Dismiss a notice as of the data shown: its count on the data's own day is kept, so everything
- * after it (later that day, and every later day) brings the notice back, whatever range is shown.
+ * Dismiss a row's notices as of the data shown: each one's count on the data's own day is kept, so
+ * everything after it (later that day, and every later day) brings it back, whatever range is shown.
  */
-function dismiss(it) {
+function dismissRow(row) {
   const day = partsET(currentView.asOf).key;
   const rec = (payload.edays || []).find((d) => d.date === day);
-  const to = { day, count: rec ? dayCounts(rec).get(it.key) || 0 : 0, at: new Date(Date.now()).toISOString() };
-  return setDismissal(it.key, to, { undo: { key: it.key, what: it.what, prev: dismissed.get(it.key) || null }, focus: "undo-dismiss" });
+  const at = new Date(Date.now()).toISOString();
+  const focusId = row.id ? noticeId(`channel:${row.id}`) : noticeId(row.items[0].key);
+  return setDismissals(row.items.map((it) => ({ key: it.key, to: { day, count: rec ? dayCounts(rec).get(it.key) || 0 : 0, at } })), {
+    undo: { changes: row.items.map((it) => ({ key: it.key, prev: dismissed.get(it.key) || null })), what: rowSummary(row), focusId },
+    focus: "undo-dismiss",
+  });
 }
-const undoDismiss = () => state.undo && setDismissal(state.undo.key, state.undo.prev, { focus: noticeId(state.undo.key) });
-// back in the list: focus the notice's own Dismiss button again
-const restore = (it) => setDismissal(it.key, null, { focus: noticeId(it.key) });
-const noticeId = (key) => `notice-${key}`;
+const undoDismiss = () => state.undo && setDismissals(state.undo.changes.map(({ key, prev }) => ({ key, to: prev })), { focus: state.undo.focusId });
+// back in the list: focus the row's own Dismiss button again
+const restoreRow = (row) => setDismissals(row.items.map((it) => ({ key: it.key, to: null })), { focus: noticeId(`channel:${row.id}`) });
+const noticeId = (key) => `notice-${key.replace(/[^A-Za-z0-9_-]/g, "-")}`;
 
 // ---------------------------------------------------------------- shared bits
 
@@ -532,8 +541,37 @@ function refusalWhat(name, cause, n, split = true) {
 }
 
 /**
- * The notices for the range, most serious first. Count-based ones carry a key (kind and subject) and
- * a count, so a dismissal can hide one until its count grows; live state has neither and clears itself.
+ * The section's rows: one per service the server calls, and one for the server itself. Each notice
+ * belongs to one; the notes the dashboard keeps about itself go under the rows.
+ */
+const CHANNELS = [
+  { id: "jlcpcb", label: "JLCPCB" }, { id: "digikey", label: "DigiKey" }, { id: "mouser", label: "Mouser" },
+  { id: "cse", label: "SamacSys" }, { id: "easyeda", label: "EasyEDA" }, { id: "lcsc", label: "LCSC" }, { id: "server", label: "Server" },
+];
+const channelLabel = (id) => CHANNELS.find((c) => c.id === id)?.label || upstreamLabel(id);
+/** The service a failure reason blames, or the server for its own (crashes, the board database). */
+function reasonChannel(reason) {
+  for (const [src, id] of [["digikey", "digikey"], ["mouser", "mouser"], ["jlcpcb", "jlcpcb"], ["easyeda_components", "easyeda"], ["cse", "cse"]]) {
+    if (linkedFailure(src, reason)) return id;
+  }
+  return reason === "no_pcba_types" ? "jlcpcb" : "server";
+}
+const sourceChannel = (src) => (src === "digikey_ext" ? "digikey" : src.startsWith("easyeda_") ? "easyeda" : src);
+// a reason that only says "the service failed": its row already names the service
+const SERVICE_ONLY_REASONS = new Set(["digikey_failed", "mouser_failed", "easyeda_failed", "jlcpcb_unavailable"]);
+// error answers by status class, as a count of things: "5 timeouts"
+const ERROR_NOUN = {
+  "3xx answer": ["redirect", "redirects"], "429 answer": ["429 answer", "429 answers"], "4xx answer": ["4xx answer", "4xx answers"],
+  "too large": ["answer too large", "answers too large"], "5xx answer": ["5xx answer", "5xx answers"], "timed out": ["timeout", "timeouts"],
+  "connection failed": ["connection failure", "connection failures"], challenge: ["challenge", "challenges"], "other error": ["other error", "other errors"],
+};
+const errorPhrase = (groups) => groups.map(([l, v]) => { const [one, many] = ERROR_NOUN[l] || [l, l]; return plural(v, one, many); }).join(", ");
+
+/**
+ * The notices for the range, most serious first. Count-based ones carry a key (kind and subject), a
+ * count and their row (channel), so a dismissal can hide one until its count grows; live state has
+ * neither and clears itself. `short` is the notice in a few words for its row, `more` its detail,
+ * `label` what one of its events is (for an hour's tooltip).
  */
 function attentionItems(view, sc) {
   const items = [];
@@ -548,7 +586,7 @@ function attentionItems(view, sc) {
     if (!(Date.now() - Date.parse(w.at) < 7 * 86400_000)) continue;
     warned.set(String(w.message).slice(0, 10), w);
   }
-  for (const w of warned.values()) items.push({ key: `warning:${w.at}`, count: 1, level: "warning", what: w.message, detail: `Noted by the dashboard, ${dayTimeET(new Date(w.at))}.` });
+  for (const w of warned.values()) items.push({ key: `warning:${w.at}`, count: 1, level: "warning", channel: "note", what: w.message, detail: `Noted by the dashboard, ${dayTimeET(new Date(w.at))}.` });
   const hl = payload.health;
   const sample = healthSample(view);
   if (lf?.health_error) items.push({ level: "warning", what: `Health update failed: ${lf.health_error}.`, detail: hl ? `Retained health values are from ${sample.label}.` : "No health values are available." });
@@ -568,11 +606,17 @@ function attentionItems(view, sc) {
     if (!(v?.failed > 0)) continue;
     const labels = Object.entries(own(a.reasons, t) || {}).filter(([c, n]) => n > 0 && isFailureReason(c)).sort((x, y) => y[1] - x[1]);
     let rest = v.failed;
-    const add = (reason, n, sinceN) => items.push({
-      key: `failed:${t}:${reason}`, count: n, level: "critical",
-      what: `${plural(n, `${t} call`)} failed${reason === "unlabelled" ? "" : `: ${midSentence(reasonLabel(reason))}`}.`,
-      detail: reason === "unlabelled" ? "No reason was recorded for these (before 0.9.0)." : "", since: since(sinceN),
-    });
+    const add = (reason, n, sinceN) => {
+      const channel = reason === "unlabelled" ? "server" : reasonChannel(reason);
+      const named = reason !== "unlabelled" && !SERVICE_ONLY_REASONS.has(reason);
+      items.push({
+        key: `failed:${t}:${reason}`, count: n, level: "critical", channel, kind: "failed", tool: t, reason,
+        what: `${plural(n, `${t} call`)} failed${reason === "unlabelled" ? "" : `: ${midSentence(reasonLabel(reason))}`}.`,
+        short: `${plural(n, `${t} call`)} failed${named ? ` (${midSentence(reasonLabel(reason))})` : ""}`,
+        label: `${t} calls failed`,
+        detail: reason === "unlabelled" ? "No reason was recorded for these (before 0.9.0)." : "", since: since(sinceN),
+      });
+    };
     for (const [c, n] of labels) {
       if (rest <= 0) break;
       add(c, Math.min(n, rest), own(own(p?.reasons, t), c));
@@ -590,15 +634,15 @@ function attentionItems(view, sc) {
     const groups = ["everyone_else", "platform_ranges", "too_many_clients", "server_busy"].filter((g) => pr[g] > 0);
     const when = whenText(problemHours(view, "refused_hours"), !view.single);
     const bound = addressBound(view.recs, "rate_limited");
+    const short = `${plural(f.refused, "request")}${fromAddresses(bound, f.refused)} turned away by our per-address limit`;
     items.push({
-      key: "per_ip_refusals", count: f.refused, level: "warning",
-      what: `${plural(f.refused, "request")}${fromAddresses(bound, f.refused)} turned away by our per-address limit${when ? ` (${when})` : ""}.`,
+      key: "per_ip_refusals", count: f.refused, level: "warning", channel: "server",
+      what: `${short}${when ? ` (${when})` : ""}.`, short, label: "requests turned away by our per-address limit",
       detail: `${cap1(groups.map((g) => refusalGroupLabel(g)).join("; "))}. The server log's hourly lines name the addresses.`,
       since: since(p?.per_ip_refusals?.total),
     });
   }
-  let blocked = 0, blockedSince = 0;
-  const blockedBy = [];
+  const blockedBound = addressBound(view.recs, "blocked_tried");
   for (const [name, lim] of Object.entries(a.distributor_limits || {})) {
     const who = DISTRIBUTOR_LABEL[name] || name;
     const causes = pathsOf(lim?.held_back, lim?.ext_held_back);
@@ -613,33 +657,36 @@ function attentionItems(view, sc) {
     const reset = resetHour(view.asOf, name === "mouser" ? mouserDayStartHour(payload?.health) : 0);
     for (const [cause, n] of held) {
       const bound = cause === "address_daily" ? addressBound(view.recs, "cap_reached") : null;
+      const short = `${plural(n.all, `${who} lookup`)}${fromAddresses(bound, n.all)} turned away by our limits`;
       items.push({
-        key: `held_back:${name}:${cause}`, count: n.all, level: "warning",
-        what: `${plural(n.all, `${who} lookup`)}${fromAddresses(bound, n.all)} turned away by our limits${when ? ` (${when})` : ""}.`,
+        key: `held_back:${name}:${cause}`, count: n.all, level: "warning", channel: name, kind: "held", cause, who,
+        what: `${short}${when ? ` (${when})` : ""}.`, short, label: "lookups turned away by our limits",
         detail: `Why: ${heldBackLabel(cause, who, resetHour(view.asOf), reset)}.${n.ext ? ` ${n.api ? `${full(n.ext)} of them through ext.` : "All through ext."}` : ""}`,
         since: since(pcauses[cause]?.all),
       });
     }
-    if (causes.address_blocked?.all > 0) {
-      blocked += causes.address_blocked.all;
-      blockedSince += pcauses.address_blocked?.all || 0;
-      blockedBy.push(`${who} ${full(causes.address_blocked.all)}`);
+    const blocked = causes.address_blocked?.all || 0;
+    if (blocked > 0) {
+      // the block list doing its job: information, never a warning
+      const bound = addressesOf(blockedBound, blocked);
+      const whoTried = bound === 1 ? "The blocked address" : bound > 1 ? `Blocked addresses (up to ${full(bound)})` : "Blocked addresses";
+      items.push({ key: `held_back:${name}:address_blocked`, count: blocked, level: "info", channel: name,
+        what: `${whoTried} tried ${plural(blocked, `${who} lookup`)}, none sent.`, short: `${whoTried} tried ${plural(blocked, "lookup")}, none sent`,
+        label: "lookups from the blocked address", detail: bound === 1 ? "The address is on the server's block list." : "Each address is on the server's block list.",
+        since: since(pcauses.address_blocked?.all || 0) });
     }
     const refusals = pathsOf(lim?.refusals, lim?.ext_refusals);
     const prefusals = pathsOf(pl?.refusals, pl?.ext_refusals);
     for (const [cause, n] of Object.entries(refusals)) {
       if (!(n.all > 0)) continue;
-      items.push({ key: `refused:${name}:${cause}`, count: n.all, level: name === "mouser" && cause === "daily" ? "info" : "warning",
-        what: refusalWhat(name, cause, n, limitSplit(view.recs, name, "refusals")), since: since(prefusals[cause]?.all) });
+      const what = refusalWhat(name, cause, n, limitSplit(view.recs, name, "refusals"));
+      const req = plural(n.all, "request");
+      const short = name === "mouser" && cause === "daily" ? `Mouser refused ${req} for its daily limit, as expected`
+        : cause === "daily" || cause === "minute" ? `${who} refused ${req} for its ${cause === "daily" ? "daily" : "per-minute"} limit`
+        : name === "digikey" && cause === "refused" ? `DigiKey refused ${req} (403), pausing lookups` : what.replace(/\.$/, "");
+      items.push({ key: `refused:${name}:${cause}`, count: n.all, level: name === "mouser" && cause === "daily" ? "info" : "warning", channel: name,
+        what, short, label: `requests ${who} refused`, since: since(prefusals[cause]?.all) });
     }
-  }
-  if (blocked) {
-    // the block list doing its job: information, never a warning
-    const bound = addressesOf(addressBound(view.recs, "blocked_tried"), blocked);
-    const who = bound === 1 ? "The blocked address" : bound > 1 ? `Blocked addresses (up to ${full(bound)})` : "Blocked addresses";
-    items.push({ key: "held_back:address_blocked", count: blocked, level: "info",
-      what: `${who} tried ${plural(blocked, "lookup")}, none sent${blockedBy.length > 1 ? ` (${blockedBy.join(", ")})` : ""}.`,
-      detail: bound === 1 ? "The address is on the server's block list." : "Each address is on the server's block list.", since: since(blockedSince) });
   }
   // as in renderUpstreams: days without DigiKey's split (before server 0.10.11) hold both paths' requests
   const dkUnsplit = digikeyPaths(view.recs).unsplit > 0;
@@ -658,34 +705,50 @@ function attentionItems(view, sc) {
     const label = src === "digikey" && dkUnsplit ? DISTRIBUTOR_LABEL.digikey : upstreamLabel(src);
     const lostText = lost > 0 ? `; ${shared ? "about " : ""}${plural(lost, "lookup")} failed` : "";
     const pbad = errorGroups(own(p?.upstream_status, src), { skipMouser429: true, src }).reduce((x, [, v]) => x + v, 0);
-    items.push({ key: `errors:${src}`, count: bad, level: "warning", what: `${label}: ${full(bad)} of ${full(tot)} requests got an error answer.`,
+    const channel = sourceChannel(src);
+    // a row's own service is named by the row; ext and EasyEDA's several services say which one
+    const prefix = src === channel || (src === "digikey" && !dkUnsplit && !own(a.upstream_status, "digikey_ext")) ? "" : `${label}: `;
+    items.push({ key: `errors:${src}`, count: bad, level: "warning", channel, what: `${label}: ${full(bad)} of ${full(tot)} requests got an error answer.`,
+      short: `${prefix}${errorPhrase(groups)} (of ${full(tot)} requests${retryText.replace(/^; /, ", ")})`, label: `error answers from ${label}`, more: "",
       detail: groups.map(([l, v]) => `${l} ${full(v)}`).join(", ") + lostText + retryText + ".", since: since(pbad) });
   }
   const dl = a.datasheet_links, pdl = p?.datasheet_links;
-  if (dl?.refused) items.push({ key: "datasheet:refused", count: dl.refused, level: "warning", what: `${plural(dl.refused, "datasheet link")} turned away.`, detail: "Too many new links were asked for at once.", since: since(pdl?.refused) });
-  if (dl?.failed) items.push({ key: "datasheet:failed", count: dl.failed, level: "warning", what: `${plural(dl.failed, "datasheet link")} failed.`, detail: "JLCPCB didn't answer.", since: since(pdl?.failed) });
+  if (dl?.refused) items.push({ key: "datasheet:refused", count: dl.refused, level: "warning", channel: "server", what: `${plural(dl.refused, "datasheet link")} turned away.`,
+    short: `${plural(dl.refused, "datasheet link")} turned away`, label: "datasheet links turned away", detail: "Too many new links were asked for at once.", since: since(pdl?.refused) });
+  if (dl?.failed) items.push({ key: "datasheet:failed", count: dl.failed, level: "warning", channel: "jlcpcb", what: `${plural(dl.failed, "datasheet link")} failed.`,
+    short: `${plural(dl.failed, "datasheet link")} failed`, label: "datasheet links failed", detail: "JLCPCB didn't answer.", since: since(pdl?.failed) });
   for (const [t, o] of Object.entries(a.lcsc_lookups || {})) {
     const po = own(p?.lcsc_lookups, t);
-    if (o?.live_failed) items.push({ key: `lcsc:${t}:live_failed`, count: o.live_failed, level: "warning", what: `${plural(o.live_failed, "live stock lookup")} in ${t} failed with nothing to fall back on.`, since: since(po?.live_failed) });
-    if (o?.fallback) items.push({ key: `lcsc:${t}:fallback`, count: o.fallback, level: "info", what: `${plural(o.fallback, "live stock lookup")} in ${t} answered from the daily snapshot instead.`, detail: "JLCPCB didn't answer, or not within 10 s: the reply was older data, not an error.", since: since(po?.fallback) });
+    if (o?.live_failed) items.push({ key: `lcsc:${t}:live_failed`, count: o.live_failed, level: "warning", channel: "jlcpcb",
+      what: `${plural(o.live_failed, "live stock lookup")} in ${t} failed with nothing to fall back on.`,
+      short: `${plural(o.live_failed, "live stock lookup")} in ${t} failed with nothing to fall back on`, label: `live stock lookups in ${t} failed`, since: since(po?.live_failed) });
+    if (o?.fallback) items.push({ key: `lcsc:${t}:fallback`, count: o.fallback, level: "info", channel: "jlcpcb", kind: "fallback", group: "fallback", tool: t,
+      what: `${plural(o.fallback, "live stock lookup")} in ${t} answered from the daily snapshot instead.`,
+      short: `${plural(o.fallback, "live stock lookup")} in ${t} answered from the daily snapshot`, label: `stock lookups in ${t} answered from the snapshot`,
+      detail: "JLCPCB didn't answer, or not within 10 s: the reply was older data, not an error.", since: since(po?.fallback) });
   }
   if (a.db_waits?.longest_ms >= 10_000) {
     // its count: the hours with a wait that long, so a later one brings the notice back
     const longHours = view.recs.reduce((n, r) => n + (r.db_waits?.longest_ms_hours || []).filter((v) => v >= 10_000).length, 0);
-    items.push({ key: "db_waits:long", count: longHours || 1, level: "warning", what: `A request waited ${ms(a.db_waits.longest_ms)} for the database.`, detail: `${full(a.db_waits.waited)} of ${full(a.db_waits.jobs)} database jobs had to wait.` });
+    const what = `A request waited ${ms(a.db_waits.longest_ms)} for the database.`;
+    items.push({ key: "db_waits:long", count: longHours || 1, level: "warning", channel: "server", what, short: midSentence(what.replace(/\.$/, "")), label: "hours with a database wait of 10 s or more",
+      detail: `${full(a.db_waits.waited)} of ${full(a.db_waits.jobs)} database jobs had to wait.` });
   }
   const sw = a.jlcpcb_slot_waits;  // from server 0.10.15
   if (sw?.longest_ms >= 10_000) {
     const longHours = view.recs.reduce((n, r) => n + (r.jlcpcb_slot_waits?.longest_ms_hours || []).filter((v) => v >= 10_000).length, 0);
-    items.push({ key: "jlcpcb_slot_waits:long", count: longHours || 1, level: "warning", what: `A JLCPCB request waited ${ms(sw.longest_ms)} for a free request slot.`, detail: `${full(sw.waited)} of ${full(sw.jobs)} JLCPCB requests had to wait: JLCPCB was slow, or a burst of live lookups filled the slots.` });
+    const what = `A JLCPCB request waited ${ms(sw.longest_ms)} for a free request slot.`;
+    items.push({ key: "jlcpcb_slot_waits:long", count: longHours || 1, level: "warning", channel: "jlcpcb", what, short: midSentence(what.replace(/\.$/, "")), label: "hours with a JLCPCB slot wait of 10 s or more",
+      detail: `${full(sw.waited)} of ${full(sw.jobs)} JLCPCB requests had to wait: JLCPCB was slow, or a burst of live lookups filled the slots.` });
   }
   // most serious first; within a level, the order above
   return items.map((it, i) => [it, i]).sort((x, y) => LEVELS[x[0].level] - LEVELS[y[0].level] || x[1] - y[1]).map(([it]) => it);
 }
 
 /**
- * Every count-based notice's count in one record (a day, or days added up), by key: the keys and
- * counts attentionItems gives its notices. recs: the days, for hourly lists the sum doesn't keep.
+ * Every count-based notice's count in one record (a day, days added up, or an hour's differences),
+ * by key: the keys and counts attentionItems gives its notices. recs: the days, for hourly lists the
+ * sum doesn't keep.
  */
 function eventCounts(a, recs) {
   const out = new Map();
@@ -703,7 +766,7 @@ function eventCounts(a, recs) {
   }
   add("per_ip_refusals", a.per_ip_refusals?.total || 0);
   for (const [name, lim] of Object.entries(a.distributor_limits || {})) {
-    for (const [c, n] of Object.entries(pathsOf(lim?.held_back, lim?.ext_held_back))) add(c === "address_blocked" ? "held_back:address_blocked" : `held_back:${name}:${c}`, n.all);
+    for (const [c, n] of Object.entries(pathsOf(lim?.held_back, lim?.ext_held_back))) add(`held_back:${name}:${c}`, n.all);
     for (const [c, n] of Object.entries(pathsOf(lim?.refusals, lim?.ext_refusals))) add(`refused:${name}:${c}`, n.all);
   }
   for (const [src, st] of Object.entries(a.upstream_status || {})) add(`errors:${src}`, errorGroups(st, { skipMouser429: true, src }).reduce((x, [, v]) => x + v, 0));
@@ -742,17 +805,274 @@ function isDismissed(it, view) {
   return d.day ? newSinceDismissed(it.key, d, view) === 0 : it.count <= d.count;
 }
 
-function noticeItem(it, { restoring = false } = {}) {
-  const body = h("div", { class: "body" }, h("span", { class: "what", text: it.what }),
-    it.detail ? " " : null, it.detail ? h("span", { class: "detail", text: it.detail }) : null,
-    it.since ? h("span", { class: /^0 /.test(it.since) ? "since none" : "since", text: ` ${cap1(it.since.replace(/^0 /, "none "))}.` }) : null);
-  const btn = it.key ? h("button", {
-    id: noticeId(it.key), type: "button", class: "dismiss", text: restoring ? "Restore" : "Dismiss",
-    title: restoring ? "Show this notice again" : "Hide this notice until its count grows",
-    "aria-label": `${restoring ? "Restore" : "Dismiss"}: ${it.what}`,
-    onclick: () => (restoring ? restore(it) : dismiss(it)),
-  }) : null;
-  return h("li", { "data-level": it.level }, h("span", { class: "dot", "aria-hidden": "true" }), body, btn);
+/**
+ * One hour's events, by notice key, from the dashboard's hourly checks (an Eastern day's hour_problems
+ * and hour_counts: what changed between two checks) and the day's own hourly lists (refusals, waits).
+ * null where the day has none of them (rebuilt from daily totals, or not worked out yet).
+ */
+function hourEvents(rec, i) {
+  const problems = rec?.hour_problems, counts = rec?.hour_counts, refused = rec?.refused_hours;
+  const heldHours = Object.values(rec?.distributor_limits || {}).some((lim) => Array.isArray(lim?.held_back_hours));
+  if (!Array.isArray(problems) && !Array.isArray(counts) && !Array.isArray(refused) && !heldHours) return null;
+  const hp = problems?.[i], hc = counts?.[i];
+  const hour = { ...(hc || {}) };
+  // the server's own hourly list places per-address refusals exactly, the oldest days' too
+  if (Array.isArray(refused)) hour.per_ip_refusals = { total: refused[i] || 0 };
+  // without the dashboard's counts, a distributor's held-back hours are one cause's when the day had only that one
+  if (!Array.isArray(counts)) {
+    for (const [name, lim] of Object.entries(rec.distributor_limits || {})) {
+      const causes = Object.entries(pathsOf(lim?.held_back, lim?.ext_held_back)).filter(([, n]) => n.all > 0);
+      const n = lim?.held_back_hours?.[i];
+      if (causes.length === 1 && n > 0) hour.distributor_limits = { ...hour.distributor_limits, [name]: { held_back: { [causes[0][0]]: n } } };
+    }
+  }
+  if (hp?.failed) {
+    hour.tools = {}; hour.reasons = {};
+    for (const [t, labels] of Object.entries(hp.failed)) { hour.tools[t] = { failed: sumObj(labels) }; hour.reasons[t] = labels; }
+  }
+  const out = eventCounts(hour, []);
+  if ((rec.db_waits?.longest_ms_hours?.[i] || 0) >= 10_000) out.set("db_waits:long", 1);
+  if ((rec.jlcpcb_slot_waits?.longest_ms_hours?.[i] || 0) >= 10_000) out.set("jlcpcb_slot_waits:long", 1);
+  return out;
+}
+
+/**
+ * The range as cells along a trace: an hour each over a week or less, else a day each. Each cell has
+ * its events by key (null: not known by hour), and future/current for today's.
+ */
+function noticeCells(view) {
+  const byHour = view.dates.length <= 7;
+  const asOf = view.asOf.getTime();
+  const cells = [];
+  for (const date of view.dates) {
+    const rec = view.byDate.get(date) || null;
+    if (!byHour) {
+      cells.push({ ts: etMidnight(date), end: etMidnight(addDays(date, 1)), date, rec, events: rec ? dayCounts(rec) : null, day: true });
+      continue;
+    }
+    const start = rec?.start ? Date.parse(rec.start) : etMidnight(date);
+    const n = hoursInDay(date);
+    for (let i = 0; i < n; i++) {
+      const ts = start + i * HOUR;
+      const future = view.key === "today" && ts >= asOf;
+      // current: the hour holding the moment just before as_of (at 10:00 sharp, 9-10 AM)
+      cells.push({ ts, end: ts + HOUR, date, rec, future, current: view.key === "today" && !future && ts + HOUR >= asOf, events: future ? null : hourEvents(rec, i) });
+    }
+  }
+  return { byHour, cells };
+}
+
+/** "12–1 AM", "11 AM–12 PM": one hour; on a range of several days, its weekday first. */
+function hourRange(ts, withDay) {
+  const a = hourET(new Date(ts)), b = hourET(new Date(ts + HOUR));
+  const [an, am] = a.split(" "), [, bm] = b.split(" ");
+  const text = am === bm ? `${an}–${b}` : `${a}–${b}`;
+  return withDay ? `${weekdayDateET(new Date(ts)).split(",")[0]} ${text}` : text;
+}
+const cellText = (cell, tl, multi) => (cell.day ? dayLabel(cell.date, { weekday: true }) : hourRange(cell.ts, multi));
+
+/**
+ * The notices grouped into their rows, most serious first, then the most recent: each with its
+ * trace (a level per cell, and the cells' tooltips), its last event and whether it's happening now.
+ */
+function channelRows(items, tl, view) {
+  const groups = new Map();
+  for (const it of items) {
+    if (!groups.has(it.channel)) groups.set(it.channel, []);
+    groups.get(it.channel).push(it);
+  }
+  const multi = view.dates.length > 1;
+  const rows = [];
+  for (const [id, list] of groups) {
+    const level = Math.min(...list.map((it) => LEVELS[it.level]));
+    const cells = tl.cells.map((cell) => {
+      const hit = list.map((it) => [it, cell.events?.get(it.key) || 0]).filter(([, n]) => n > 0);
+      if (!hit.length) return null;
+      return { level: Math.min(...hit.map(([it]) => LEVELS[it.level])), tip: hit.map(([it, n]) => `${full(n)} ${it.label || "events"}`).join("; ") };
+    });
+    // a day whose events the hourly checks can't place gets a band over the whole day
+    const bands = [];
+    if (tl.byHour) {
+      for (const date of view.dates) {
+        const idx = tl.cells.map((c, i) => (c.date === date ? i : -1)).filter((i) => i >= 0);
+        const rec = view.byDate.get(date);
+        if (!rec || idx.some((i) => cells[i])) continue;
+        const total = list.reduce((n, it) => n + (dayCounts(rec).get(it.key) || 0), 0);
+        if (total > 0) bands.push({ from: idx[0], to: idx[idx.length - 1], level: Math.min(...list.filter((it) => dayCounts(rec).get(it.key)).map((it) => LEVELS[it.level])), tip: `${dayLabel(date, { weekday: true })}: hours not recorded` });
+      }
+    }
+    // "last": the latest problem, or for a row of information only, its latest event
+    const counts = (c) => (level < LEVELS.info ? c.level < LEVELS.info : true);
+    const lastAt = (pred) => { for (let i = cells.length - 1; i >= 0; i--) if (cells[i] && pred(cells[i])) return i; return -1; };
+    const last = lastAt(counts), lastProblem = lastAt((c) => c.level < LEVELS.info);
+    const lastBand = [...bands].reverse().find(counts) || null;
+    const byBand = lastBand && lastBand.to > last;
+    const lastIndex = byBand ? lastBand.to : last;
+    // happening now: a problem in the current hour, or the hour before it
+    const now = lastProblem >= 0 && (tl.cells[lastProblem].current || !!tl.cells[lastProblem + 1]?.current);
+    rows.push({
+      id, label: channelLabel(id), items: list, level, cells, bands, now,
+      lastText: lastIndex < 0 ? "" : byBand ? dayLabel(tl.cells[lastIndex].date, { weekday: true }) : cellText(tl.cells[lastIndex], tl, multi),
+      lastTs: lastIndex < 0 ? -Infinity : tl.cells[lastIndex].ts,
+    });
+  }
+  const order = (id) => { const i = CHANNELS.findIndex((c) => c.id === id); return i < 0 ? CHANNELS.length : i; };
+  return rows.sort((x, y) => x.level - y.level || y.lastTs - x.lastTs || order(x.id) - order(y.id));
+}
+
+const LEVEL_NAME = Object.fromEntries(Object.entries(LEVELS).map(([k, v]) => [v, k]));
+const TRACE_W = 432, TRACE_H = 28, TRACE_BASE = 22, TRACE_HIGH = 6, TRACE_MID = 14;
+
+/** Where a trace's time labels go: every 6 hours on a day, each day's start on a week, three dates on longer ranges. */
+function traceTicks(tl, view) {
+  const n = tl.cells.length;
+  if (!n) return [];
+  if (!tl.byHour) {
+    const at = [0, Math.floor((n - 1) / 2), n - 1];
+    return [...new Set(at)].map((i) => ({ i, text: dayLabel(tl.cells[i].date), edge: i === 0 ? "start" : i === n - 1 ? "end" : "" }));
+  }
+  if (view.dates.length === 1) {
+    const out = [];
+    tl.cells.forEach((c, i) => { const hr = hourET(new Date(c.ts)); if (/^(12|6) [AP]M$/.test(hr)) out.push({ i, text: hr, grid: i > 0 }); });
+    out.push({ i: n, text: "12 AM", edge: "end" });
+    if (out[0]) out[0].edge = "start";
+    return out;
+  }
+  return view.dates.map((date) => ({ i: tl.cells.findIndex((c) => c.date === date), text: dayLabel(date, { weekday: true }).split(",")[0], grid: date !== view.dates[0] }))
+    .map((t, k) => (k === 0 ? { ...t, edge: "start" } : t));
+}
+
+/** A row's trace: a low line through the range, high where something happened (short for information only). */
+function traceSvg(row, tl, view, ticks) {
+  const n = tl.cells.length;
+  const cw = TRACE_W / Math.max(1, n);
+  const svg = s("svg", { class: "trace-svg", viewBox: `0 0 ${TRACE_W} ${TRACE_H}`, width: TRACE_W, height: TRACE_H, role: "img",
+    "aria-label": row.lastText ? `${row.label}: last ${row.lastText}` : row.label });
+  for (const t of ticks) if (t.grid) svg.append(s("line", { class: "grid", x1: t.i * cw, y1: 0, x2: t.i * cw, y2: TRACE_H }));
+  const nowIndex = tl.cells.findIndex((c) => c.current);
+  const nowX = nowIndex < 0 ? null : (nowIndex + Math.min(1, (view.asOf.getTime() - tl.cells[nowIndex].ts) / HOUR)) * cw;
+  svg.append(s("line", { class: "base", x1: 0, y1: TRACE_BASE, x2: nowX ?? TRACE_W, y2: TRACE_BASE }));
+  if (nowX != null) svg.append(s("line", { class: "future", x1: nowX, y1: TRACE_BASE, x2: TRACE_W, y2: TRACE_BASE }));
+  const inset = Math.min(2, cw * 0.18);
+  const pulse = (from, to, level, tip, cls = "") => {
+    const top = level === LEVELS.info ? TRACE_MID : TRACE_HIGH;
+    const x0 = from * cw + inset, x1 = Math.min((to + 1) * cw - inset, nowX != null && to === nowIndex ? nowX - 1 : Infinity);
+    const g = s("g", { class: `${LEVEL_NAME[level]}${cls}` }, s("title", { text: tip }));
+    g.append(s("rect", { x: x0, y: top, width: Math.max(1, x1 - x0), height: TRACE_BASE - top }),
+      s("polyline", { class: "pulse", points: `${x0 - inset},${TRACE_BASE} ${x0},${TRACE_BASE} ${x0},${top} ${x1},${top} ${x1},${TRACE_BASE} ${x1 + inset},${TRACE_BASE}` }));
+    svg.append(g);
+  };
+  for (const b of row.bands) pulse(b.from, b.to, b.level, b.tip, " band");
+  // neighbouring cells at one level are one pulse, as a logic analyzer draws a signal held high
+  for (let i = 0; i < n; i++) {
+    const c = row.cells[i];
+    if (!c) continue;
+    let j = i;
+    while (j + 1 < n && row.cells[j + 1] && row.cells[j + 1].level === c.level) j++;
+    const multi = view.dates.length > 1;
+    const span = i === j ? cellText(tl.cells[i], tl, multi) : `${cellText(tl.cells[i], tl, multi)} to ${cellText(tl.cells[j], tl, multi)}`;
+    pulse(i, j, c.level, `${span}: ${row.cells.slice(i, j + 1).map((x) => x.tip).filter((x, k, all) => all.indexOf(x) === k).join("; ")}`);
+    i = j;
+  }
+  if (nowX != null) svg.append(s("line", { class: "nowline", x1: nowX, y1: 0, x2: nowX, y2: TRACE_H }));
+  return svg;
+}
+
+/** The axis over the traces: its labels, and "now" on today. */
+function traceAxis(tl, view, ticks) {
+  const cw = TRACE_W / Math.max(1, tl.cells.length);
+  const box = h("div", { class: "ticks", "aria-hidden": "true" });
+  for (const t of ticks) box.append(h("span", { class: t.edge || "", style: { left: `${t.i * cw}px` }, text: t.text }));
+  const nowIndex = tl.cells.findIndex((c) => c.current);
+  if (nowIndex >= 0) box.append(h("span", { class: "now", style: { left: `${(nowIndex + Math.min(1, (view.asOf.getTime() - tl.cells[nowIndex].ts) / HOUR)) * cw}px` }, text: "now" }));
+  return h("div", { class: "trace-axis" }, h("span"), h("span"), box);
+}
+
+// why lookups were held back, in a few words, for a row's one-line summary
+const HELD_SHORT = {
+  minute_cap: "our per-minute limit", daily_count: "our daily budget", address_daily: "address allowances",
+  distributor_daily: "its daily limit", distributor_minute: "its per-minute limit", distributor_refused: "paused after refusals", other: "other limits",
+};
+/** "a 3, b 2", largest first: at most four, then how many more. */
+function tally(pairs) {
+  const sorted = [...pairs].sort((x, y) => y[1] - x[1]);
+  const shown = sorted.slice(0, 4).map(([k, n]) => `${k} ${full(n)}`);
+  return sorted.length > 4 ? `${shown.join(", ")} and ${sorted.length - 4} more` : shown.join(", ");
+}
+
+/**
+ * A row's notices in a few phrases: failed calls are one phrase however many tools and reasons,
+ * held-back lookups one however many causes, snapshot fallbacks one however many tools.
+ */
+function rowPhrases(items) {
+  const out = [], done = new Set();
+  for (const it of items) {
+    if (it.kind && done.has(it.kind)) continue;
+    const same = items.filter((x) => x.kind && x.kind === it.kind);
+    const n = same.reduce((x, y) => x + y.count, 0);
+    if (it.kind === "failed" && same.length > 1) {
+      const tools = new Map();
+      for (const x of same) tools.set(x.tool, (tools.get(x.tool) || 0) + x.count);
+      out.push(tools.size === 1 ? `${plural(n, `${it.tool} call`)} failed` : `${plural(n, "call")} failed (${tally([...tools])})`);
+    } else if (it.kind === "held") {
+      out.push(`${plural(n, `${it.who} lookup`)} turned away by our limits (${same.length === 1 ? HELD_SHORT[it.cause] || midSentence(heldBackLabel(it.cause, it.who)) : tally(same.map((x) => [HELD_SHORT[x.cause] || x.cause, x.count]))})`);
+    } else if (it.kind === "fallback" && same.length > 1) {
+      out.push(`${plural(n, "live stock lookup")} answered from the daily snapshot (${same.map((x) => `${full(x.count)} in ${x.tool}`).join(", ")})`);
+    } else {
+      out.push(it.short || it.what.replace(/\.$/, ""));
+      continue;
+    }
+    done.add(it.kind);
+  }
+  return out;
+}
+
+/**
+ * A row's words, folded: closed, its problems in one line (cut short to fit); open, that line whole,
+ * its information-only notices, and every notice in full (with why, and its resets).
+ */
+function rowText(row) {
+  const problems = row.items.filter((it) => it.level !== "info"), info = row.items.filter((it) => it.level === "info");
+  const said = rowPhrases(problems), quiet = rowPhrases(info);
+  const head = said.length ? h("span", { class: "what", text: `${cap1(said.join("; "))}.` }) : h("span", { class: "detail", text: `${quiet.map(cap1).join(". ")}.` });
+  // kept open across redraws (a poll, a dismissal, another range)
+  return h("details", { class: "row-text", open: state.openRows.has(row.id), ontoggle: (e) => (e.target.open ? state.openRows.add(row.id) : state.openRows.delete(row.id)) },
+    h("summary", { title: "Show every notice in this row" }, head),
+    said.length && quiet.length ? h("p", { class: "detail", text: `${quiet.map(cap1).join(". ")}.` }) : null,
+    h("div", { class: "notices" }, row.items.map((it) => h("p", {}, h("span", { class: "what", text: it.what }), it.detail ? h("span", { class: "detail", text: ` ${it.detail}` }) : null,
+      it.since ? h("span", { class: /^0 /.test(it.since) ? "since none" : "since", text: ` ${cap1(it.since.replace(/^0 /, "none "))}.` }) : null))));
+}
+/** The row's count since the latest deploy, when the range crosses it: "3 since 0.10.17". */
+function rowSince(row) {
+  const with_ = row.items.filter((it) => it.since);
+  if (!with_.length) return null;
+  const n = with_.reduce((x, it) => x + (parseInt(it.since.replace(/,/g, ""), 10) || 0), 0);
+  const label = with_[0].since.replace(/^[\d,]+ /, "");
+  return h("span", { class: n ? "since" : "since none", text: `${n ? full(n) : "none"} ${label}` });
+}
+const rowSummary = (row) => rowPhrases(row.items).join("; ");
+
+function rowItem(row, tl, view, ticks, { restoring = false } = {}) {
+  const led = row.level === LEVELS.info ? "info" : row.now ? "now" : "earlier";
+  const id = noticeId(`channel:${row.id}`);
+  return h("li", { class: "trace-row", "data-level": LEVEL_NAME[row.level], "data-channel": row.id },
+    h("span", { class: "led-cell" }, h("span", { class: `trace-led ${led}`, title: led === "now" ? "Happening now" : led === "earlier" ? "Earlier in the range, not now" : "Nothing to fix" })),
+    h("span", { class: "name", text: row.label }),
+    h("span", { class: "trace" }, traceSvg(row, tl, view, ticks)),
+    rowText(row),
+    h("span", { class: "last" }, row.lastText ? ["last ", h("b", { class: row.now ? "now" : "", text: row.lastText })] : null, rowSince(row)),
+    h("button", { id, type: "button", class: "dismiss", text: restoring ? "Restore" : "Dismiss",
+      title: restoring ? "Show this row again" : "Hide this row until something new happens",
+      "aria-label": `${restoring ? "Restore" : "Dismiss"}: ${row.label}`,
+      onclick: () => (restoring ? restoreRow(row) : dismissRow(row)) }));
+}
+
+/** A notice with no row: live state above the rows, the dashboard's own notes under them. */
+function noticeLine(it, cls) {
+  const btn = it.key ? h("button", { id: noticeId(it.key), type: "button", class: "dismiss", text: "Dismiss", title: "Hide this note",
+    "aria-label": `Dismiss: ${it.what}`, onclick: () => dismissRow({ label: it.what, items: [it] }) }) : null;
+  return h("div", { class: cls, "data-level": it.level }, h("span", { class: "dot", "aria-hidden": "true" }),
+    h("span", { class: "body" }, h("span", { class: "what", text: it.what }), it.detail ? h("span", { class: "detail", text: ` ${it.detail}` }) : null), btn);
 }
 
 function renderAttention(view) {
@@ -760,18 +1080,32 @@ function renderAttention(view) {
   if (!view) return;
   const sc = scope(view);
   const items = attentionItems(view, sc);
-  const shown = items.filter((it) => !isDismissed(it, view)), hidden = items.filter((it) => isDismissed(it, view));
+  const live = items.filter((it) => !it.key);
+  const notes = items.filter((it) => it.channel === "note" && !isDismissed(it, view));
+  const counted = items.filter((it) => it.key && it.channel !== "note");
+  const shown = counted.filter((it) => !isDismissed(it, view)), hidden = counted.filter((it) => isDismissed(it, view));
+  const tl = noticeCells(view);
+  const ticks = traceTicks(tl, view);
+  const rows = channelRows(shown, tl, view), hiddenRows = channelRows(hidden, tl, view);
+
   const head = h("div", { class: "attention-head" }, h("h2", { id: "attention-head", tabindex: -1 }, "Worth a look"));
-  if (hidden.length || state.showDismissed) {
+  if (view.key === "today") {
+    const now = rows.filter((r) => r.now && r.level < LEVELS.info);
+    const bad = now.some((r) => r.level === LEVELS.critical) ? "critical" : now.length ? "warning" : "";
+    const text = now.length ? `${now.map((r) => r.label).join(", ")}: ${bad === "critical" ? "failing now" : "trouble now"}` : "Nothing in the last hour";
+    head.append(h("span", { class: "now-state", "data-state": bad || "ok" }, h("i", { "aria-hidden": "true" }), text));
+  }
+  if (hiddenRows.length || state.showDismissed) {
     head.append(h("button", {
       id: "show-dismissed", type: "button", class: "quiet", "aria-pressed": state.showDismissed ? "true" : "false",
-      text: state.showDismissed ? "Hide dismissed" : `Show dismissed (${hidden.length})`,
+      text: state.showDismissed ? "Hide dismissed" : `Show dismissed (${hiddenRows.length})`,
       // the button leaves once nothing is dismissed: the heading takes the focus then
       onclick: () => { state.showDismissed = !state.showDismissed; renderAttention(currentView); ($("show-dismissed") || $("attention-head"))?.focus({ preventScroll: true }); },
     }));
   }
   box.replaceChildren(head);
-  if (!shown.some((it) => it.level !== "info")) {
+  for (const it of live) box.append(noticeLine(it, "live"));
+  if (!live.length && !rows.some((r) => r.level < LEVELS.info)) {
     const f = figures(view.agg);
     const quiet = hidden.filter((it) => it.level !== "info").length;
     const text = quiet
@@ -779,14 +1113,23 @@ function renderAttention(view) {
       : `Nothing: ${plural(f.calls, "call")}, none failed, none turned away by limits.${f.rejected ? ` ${plural(f.rejected, "call")} had arguments the tool rejected, listed under Reasons.` : ""}`;
     box.append(h("p", { class: "clear", text }));
   }
-  if (shown.length) box.append(h("ul", {}, shown.map((it) => noticeItem(it))));
+  if (rows.length) box.append(traceAxis(tl, view, ticks), h("ul", { class: "traces" }, rows.map((r) => rowItem(r, tl, view, ticks))));
   if (state.undo) {
     box.append(h("p", { class: "undo" }, h("span", { text: `Dismissed: ${state.undo.what}` }), " ",
       h("button", { id: "undo-dismiss", type: "button", class: "quiet", text: "Undo", onclick: undoDismiss })));
   }
-  if (state.showDismissed && hidden.length) box.append(h("ul", { class: "dismissed", "aria-label": "Dismissed notices" }, hidden.map((it) => noticeItem(it, { restoring: true }))));
+  if (state.showDismissed && hiddenRows.length) {
+    box.append(h("ul", { class: "traces dismissed", "aria-label": "Dismissed rows" }, hiddenRows.map((r) => rowItem(r, tl, view, ticks, { restoring: true }))));
+  }
+  const used = new Set(counted.map((it) => it.channel));
+  const quietOnes = CHANNELS.filter((c) => !used.has(c.id)).map((c) => (c.id === "server" ? "the server" : c.label));
+  const foot = [];
+  if (rows.length && quietOnes.length) foot.push(`Nothing from ${quietOnes.length > 1 ? `${quietOnes.slice(0, -1).join(", ")} or ${quietOnes.at(-1)}` : quietOnes[0]}.${rows.length ? " Hover a pulse for its hours." : ""}`);
   const note = items.some((it) => it.since) ? sinceNote(sc) : "";
-  if (note || dismissError) box.append(h("p", { class: "foot" }, [note, dismissError].filter(Boolean).join(" ")));
+  if (note) foot.push(note);
+  if (dismissError) foot.push(dismissError);
+  if (foot.length) box.append(h("p", { class: "foot", text: foot.join(" ") }));
+  for (const it of notes) box.append(noticeLine(it, "note"));
 }
 
 // ---------------------------------------------------------------- headline numbers

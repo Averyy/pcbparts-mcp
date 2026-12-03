@@ -1,10 +1,10 @@
 name: RP-HUB75
 slug: rp-hub75
 source: RoboticsBrno/RP-HUB75
-format: kicad9
-description: HUB75E LED matrix panel driver (RP2350), shift-register scan chain
+format: kicad10
+description: 'HUB75E LED matrix panel driver (RP2350): 2x8 HUB75E output driven straight from GPIO, QSPI flash (ZD25WQ80)'
 tags: [display]
-key_ics: [RP2350]
+key_ics: [RP2350, ZD25WQ80]
 outline:
   width_mm: 45.0
   height_mm: 52.0
@@ -52,7 +52,7 @@ components:
   value: 100nF
   footprint: '0402'
   lcsc: C1525
-  decouples: U3
+  decouples: U1
 - ref: C18
   value: 10pF
   footprint: '0402'
@@ -125,17 +125,11 @@ components:
   value: 1x2 5.08mm screw terminal
   footprint: TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02
   lcsc: C8465
-- ref: J5
-  value: USB-A
-  footprint: USB_A_Kycon_KUSBX-AS1N-B_Horizontal
-  lcsc: C2346
-  description: USB Type A connector
-  pin_count: 5
-- ref: J6
-  value: JST XH 10-pin
-  footprint: JST_XH_S10B-XH-A-1_1x10
-  lcsc: C491718
-  pin_count: 10
+- ref: J8
+  value: ZX-XH2.54-10PWT
+  footprint: JST-XH-SMD-10Pin
+  lcsc: C7429679
+  pin_count: 11
 - ref: L1
   value: 3.3uH
   footprint: '1008'
@@ -180,8 +174,7 @@ components:
   footprint: RP2350-QFN-60-1EP_7x7
   lcsc: C42411118
   pin_count: 61
-  nc_pins: {GPIO14: '18', GPIO15: '19', GPIO16: '27', GPIO17: '28', GPIO25: '37', GPIO26_ADC0: '40', GPIO27_ADC1: '41', GPIO28_ADC2: '42',
-    GPIO29_ADC3: '43'}
+  nc_pins: {GPIO16: '27', GPIO17: '28', GPIO25: '37', GPIO26_ADC0: '40', GPIO27_ADC1: '41', GPIO28_ADC2: '42', GPIO29_ADC3: '43'}
 - ref: U3
   value: ZD25WQ80CTIGT
   footprint: SOIC-8
@@ -239,9 +232,8 @@ nets:
   - J2.VBUS@B4
   - J2.VBUS@B9
   - J3.Pin_2
-  - J5.VBUS
-  - J6.Pin_2
-  - J6.Pin_3
+  - J8.Pin_2
+  - J8.Pin_3
   - U1.VI
 - name: /QSPI_SCLK
   pins: [U2.QSPI_SCLK, U3.CLK]
@@ -274,9 +266,9 @@ nets:
 - name: D
   pins: [J1.Pin_12, U2.GPIO10]
 - name: D+
-  pins: [J2.D+@A6, J2.D+@B6, J5.D+, U2.USB_DP]
+  pins: [J2.D+@A6, J2.D+@B6, U2.USB_DP]
 - name: D-
-  pins: [J2.D-@A7, J2.D-@B7, J5.D-, U2.USB_DM]
+  pins: [J2.D-@A7, J2.D-@B7, U2.USB_DM]
 - name: E
   pins: [J1.Pin_8, U2.GPIO6]
 - name: G1
@@ -313,10 +305,9 @@ nets:
   - J2.GND@B12
   - J2.SHIELD@S1
   - J3.Pin_1
-  - J5.GND
-  - J5.Shield@5
-  - J6.Pin_1
-  - J6.Pin_8
+  - J8.MountPin@MP
+  - J8.Pin_1
+  - J8.Pin_8
   - R2.2
   - R3.2
   - SW1.1
@@ -349,17 +340,17 @@ nets:
 - name: R2
   pins: [J1.Pin_5, U2.GPIO3]
 - name: SPI_CK/D3
-  pins: [J6.Pin_7, U2.GPIO22]
+  pins: [J8.Pin_7, U2.GPIO22]
 - name: SPI_CS/D2
-  pins: [J6.Pin_6, U2.GPIO21]
+  pins: [J8.Pin_6, U2.GPIO21]
 - name: SPI_EX/CK
-  pins: [J6.Pin_10, U2.GPIO24]
+  pins: [J8.Pin_10, U2.GPIO24]
 - name: SPI_RX/D1
-  pins: [J6.Pin_5, U2.GPIO20]
+  pins: [J8.Pin_5, U2.GPIO20]
 - name: SPI_TX/CS
-  pins: [J6.Pin_9, U2.GPIO23]
+  pins: [J8.Pin_9, U2.GPIO23]
 - name: SPI_TX/D0
-  pins: [J6.Pin_4, U2.GPIO19]
+  pins: [J8.Pin_4, U2.GPIO19]
 - name: STATUS
   pins: [R6.1, U2.GPIO18]
 positions:
@@ -379,8 +370,8 @@ positions:
   y: 95.65
   rot: -90.0
 - ref: C13
-  x: 203.7
-  y: 86.3
+  x: 208.85
+  y: 95.65
   rot: -90.0
 - ref: C15
   x: 204.5
@@ -391,8 +382,8 @@ positions:
   y: 111.9
   rot: 90.0
 - ref: C17
-  x: 202.1
-  y: 85.72
+  x: 203.8
+  y: 85.8
   rot: -90.0
 - ref: C18
   x: 197.2
@@ -413,8 +404,8 @@ positions:
   x: 202.1
   y: 90.6
 - ref: C5
-  x: 197.26
-  y: 105.54
+  x: 196.6
+  y: 106.3
   rot: -135.0
 - ref: C6
   x: 206.2
@@ -449,12 +440,9 @@ positions:
   x: 219.87
   y: 119.05
   rot: 90.0
-- ref: J5
-  x: 183.5
-  y: 109.77
-- ref: J6
-  x: 210.25
-  y: 76.35
+- ref: J8
+  x: 198.5
+  y: 76.0
   rot: 180.0
 - ref: L1
   x: 202.1
@@ -478,8 +466,9 @@ positions:
   x: 206.2
   y: 105.5
 - ref: SW1
-  x: 181.6
-  y: 79.3
+  x: 181.0
+  y: 75.5
+  rot: -90.0
 - ref: U1
   x: 208.5
   y: 89.0
@@ -493,6 +482,3 @@ positions:
 - ref: Y1
   x: 200.0
   y: 108.8
-copper_pours:
-- net: GND
-  layers: [B.Cu, F.Cu]

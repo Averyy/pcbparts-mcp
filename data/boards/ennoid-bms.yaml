@@ -770,7 +770,7 @@ components:
   footprint: '0603'
   mpn: RC0603FR-074M7L
 - ref: R29
-  value: 'CSM2F-8518-L100J01 '
+  value: CSM2F-8518-L100J01
   footprint: CSM2F-8518-L100J01
   mpn: CSM2F-8518-L100J01
 - ref: R3

@@ -530,7 +530,6 @@ components:
   value: 2x5 2.54mm header
   footprint: 2X5_P2.54mm
   description: PinHeader_2x05_P2.54mm_Vertical
-  partno: THD-05-R
   mpn: THD-05-R
   manufacturer: Toby
   pin_count: 10
@@ -565,7 +564,6 @@ components:
   value: Barrel_Jack
   footprint: BarrelJack_Horizontal
   description: DC Power Connectors PCB 2.1MM
-  partno: DC-001-A-2.1mm-R
   mpn: DC-001-A-2.1mm-R
   manufacturer: Valcon
   pin_count: 3
@@ -573,7 +571,6 @@ components:
   value: 2x7 2.54mm header
   footprint: 2X7_P2.54mm
   description: PinHeader_2x07_P2.54mm_Vertical
-  partno: THD-07-R
   mpn: THD-07-R
   manufacturer: Toby
   pin_count: 14
@@ -640,7 +637,6 @@ components:
   value: 2x20 2.54mm header
   footprint: 2X20_P2.54mm
   description: PinHeader_2x20_P2.54mm_Vertical
-  partno: THD-20-R
   mpn: THD-20-R
   manufacturer: Toby
   prod_id: UCON00511
@@ -672,7 +668,6 @@ components:
   value: ComputeModule4
   footprint: Raspberry-Pi-4-Compute-Module
   description: 100 Position Connector Receptacle, Center Strip Contacts Surface Mount Gold
-  partno: 2off DF40C-100DS-0.4V
   mpn: 2off DF40C-100DS-0.4V
   manufacturer: Hirose
   pin_count: 200
@@ -681,7 +676,7 @@ components:
 - ref: Q1
   value: DMP3013SFV-7
   footprint: Diodes_PowerDI3333-8
-  description: DMP3013SFV-7 -  Power MOSFET, P Channel, 30 V, 12 A, 0.008 ohm, PowerDI3333, Surface Mount
+  description: DMP3013SFV-7 - Power MOSFET, P Channel, 30 V, 12 A, 0.008 ohm, PowerDI3333, Surface Mount
   partno: '3405192'
   mpn: DMP3013SFV-7
   manufacturer: Diodes
@@ -1656,10 +1651,10 @@ nets:
   pins: [R23.1, U15.COMP]
 - name: CT
   pins: [C1.1, U3.CT@4, U3.CT@5]
-- name: D1
-  pins: [U4.10, U4.D1+]
-- name: D1_2
+- name: D1N
   pins: [U4.9, U4.D1-]
+- name: D1P
+  pins: [U4.10, U4.D1+]
 - name: FB
   pins: [R27.2, R28.1, U16.FB]
 - name: FB_2

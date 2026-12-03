@@ -2,12 +2,12 @@ name: CH32V305 USB Audio DAC
 slug: ch32v305-usb-audio-dac
 source: a5632645/CH32V305-UAC2
 format: kicad9
-description: CH32V305 RISC-V implementing USB Audio Class 2.0, ES9018K2M stereo DAC
-tags: [adc-dac, audio, signal-conditioning]
-key_ics: [ES9018K2M, CH32V305FBP6, ME6210A33M3G, OPA1678]
+description: 'USB-HS Audio Class 2.0 DAC: RISC-V MCU (CH32V305FBP6), stereo DAC (ES9018K2M)'
+tags: [adc-dac, audio, power-supply, signal-conditioning]
+key_ics: [CH32V305FBP6, ES9018K2M, OPA1678, SGM8262, SGM3204]
 outline:
-  width_mm: 70.0
-  height_mm: 24.6
+  width_mm: 70.8
+  height_mm: 23.0
 design_rules:
   layers: 2
   min_trace: 0.2mm
@@ -18,157 +18,160 @@ components:
 - ref: C1
   value: 12pF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
 - ref: C10
   value: 10uF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
 - ref: C11
   value: 100nF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
 - ref: C12
   value: 10uF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
 - ref: C13
   value: 100nF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
-  decouples: U1
+  decouples: U2
 - ref: C14
-  value: 4.7uF
+  value: 10uF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
 - ref: C15
-  value: 4.7uF
+  value: 10uF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
 - ref: C16
-  value: 4.7uF
+  value: 10uF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
 - ref: C17
-  value: 2.7nF
+  value: 150pF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
 - ref: C18
-  value: 2.7nF
+  value: 150pF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
 - ref: C19
-  value: 2.7nF
+  value: 150pF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
 - ref: C2
   value: 12pF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
 - ref: C20
-  value: 2.7nF
+  value: 150pF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
+- ref: C21
+  value: 100nF
+  footprint: '0603'
 - ref: C22
-  value: '?'
+  value: 100pF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
 - ref: C23
-  value: '?'
+  value: 100pF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
 - ref: C24
-  value: '?'
+  value: 100pF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
 - ref: C25
-  value: '?'
+  value: 100pF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
 - ref: C26
-  value: 100nF
+  value: 2.2uF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
 - ref: C27
-  value: 100nF
+  value: 10uF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
+  decouples: U5
 - ref: C28
   value: 100nF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
-  decouples: U4
+  decouples: U3
 - ref: C29
   value: 100nF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
 - ref: C3
   value: 10uF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
   decouples: U2
 - ref: C30
   value: 100nF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
-  decouples: U5
+  decouples: U4
 - ref: C31
   value: 100nF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
 - ref: C32
   value: 100nF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
-  decouples: U5
+  decouples: U7
 - ref: C33
   value: 100nF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
+- ref: C34
+  value: 10uF
+  footprint: '0603'
+  decouples: U5
+- ref: C35
+  value: 100uF
+  footprint: Electrolytic-5x5.4
+- ref: C36
+  value: 100uF
+  footprint: Electrolytic-5x5.4
+- ref: C37
+  value: 10uF
+  footprint: '0603'
+  decouples: U7
+- ref: C38
+  value: 100nF
+  footprint: '0603'
+  decouples: U7
+- ref: C39
+  value: 10uF
+  footprint: '0603'
 - ref: C4
   value: 10uF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
   decouples: U2
+- ref: C40
+  value: 10uF
+  footprint: '0603'
+- ref: C41
+  value: 2.2uF
+  footprint: '0603'
+- ref: C42
+  value: 10uF
+  footprint: '0603'
+- ref: C43
+  value: 2.2uF
+  footprint: '0603'
 - ref: C5
   value: 100nF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
 - ref: C6
   value: 2.2uF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
 - ref: C7
   value: 10uF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
 - ref: C8
   value: 100nF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
 - ref: C9
   value: 100nF
   footprint: '0603'
-  description: Unpolarized capacitor, small symbol
 - ref: D3
   value: Power
-  footprint: 0805
-  description: Light emitting diode, small symbol
+  footprint: LED.0603
 - ref: F1
   value: 500mA
   footprint: '0603'
-  description: Fuse, small symbol
 - ref: FB1
   value: 120ohm
   footprint: '0603'
-  description: Ferrite bead, small symbol
 - ref: FB2
   value: 120ohm
   footprint: '0603'
-  description: Ferrite bead, small symbol
 - ref: FB3
   value: 120ohm
   footprint: '0603'
-  description: Ferrite bead, small symbol
+- ref: FB4
+  value: 120ohm
+  footprint: '0603'
 - ref: IC1
   value: ES9018K2M
   footprint: QFN50P500X500X90-29N-D
@@ -179,15 +182,10 @@ components:
   description: Digital to Analog Converters - DAC Sabre 32 Reference Stereo low power
   pin_count: 29
   nc_pins: {N.C._1: '2', XO: '6', N.C._2: '19', N.C._3: '22', GPIO2: '23', GPIO1: '24'}
-- ref: J1
-  value: JST SH 7-pin
-  footprint: SM07B-SRSS-TB
-  manufacturer: JST (JAPAN SOLDERLESS TERMINALS)
-  mpn: SM07B-SRSS-TB (LF)(SN)
-  arrow: SM07B-SRSS-TB (LF)(SN)
-  description: JST SH Series, 1mm Pitch 7 Way 1 Row Right Angle PCB Header, Solder
-  pin_count: 7
-  nc_pins: {'1': '1', '2': '2', '6': '6', '7': '7'}
+- ref: J2
+  value: SWD
+  footprint: JST_GH_SM03B-GHS-TB_1x03
+  pin_count: 3
 - ref: J3
   value: USB-C
   footprint: USB-C
@@ -196,7 +194,17 @@ components:
   nc_pins: {SBU1: A8, SBU2: B8}
 - ref: PJ1
   value: PJ-327A_C22355751
-  footprint: AUDIO-IN-SMD_PJ-327A_C22355751
+  footprint: PJ327A
+  mpn: PJ-327A
+  manufacturer: "SOFNG(\u7855\u65B9)"
+  lcsc: C22355751
+  description: "\u8FDE\u63A5\u5668\u7C7B\u578B:3.5mm\u8033\u673A\u5EA7;\u989D\u5B9A\u7535\u6D41:250mA;\u989D\u5B9A\u7535\u538B\
+    :12V;\u5DE5\u4F5C\u6E29\u5EA6\u8303\u56F4:-35\xB0C~+75\xB0C;"
+  pin_count: 5
+  nc_pins: {'4': '4'}
+- ref: PJ2
+  value: PJ-327A_C22355751
+  footprint: PJ327A
   mpn: PJ-327A
   manufacturer: "SOFNG(\u7855\u65B9)"
   lcsc: C22355751
@@ -212,122 +220,131 @@ components:
   mpn: SGM3204YN6G/TR
   description: EasyEDA Model Description Charge Pump Negative Adjustable 1 Up to 200mA 950kHz
   pin_count: 6
+- ref: PS2
+  value: SGM3204YN6G
+  footprint: SOT95P280X125-6N
+  height: '1.25'
+  manufacturer: SGMICRO
+  mpn: SGM3204YN6G/TR
+  description: EasyEDA Model Description Charge Pump Negative Adjustable 1 Up to 200mA 950kHz
+  pin_count: 6
 - ref: R1
   value: 10kohm
   footprint: '0603'
-  description: Resistor, small symbol
-  pullup: /NRST
+  pullup: U5.EN
 - ref: R10
-  value: 1kohm
+  value: 2kohm
   footprint: '0603'
-  description: Resistor, small symbol
 - ref: R11
-  value: 1kohm
+  value: 13kohm
   footprint: '0603'
-  description: Resistor, small symbol
 - ref: R12
-  value: 1kohm
+  value: 2kohm
   footprint: '0603'
-  description: Resistor, small symbol
 - ref: R13
-  value: 1kohm
+  value: 3kohm
   footprint: '0603'
-  description: Resistor, small symbol
+  pulldown: U7.+@5
 - ref: R14
-  value: 1kohm
+  value: 2kohm
   footprint: '0603'
-  description: Resistor, small symbol
 - ref: R15
-  value: 1kohm
+  value: 3kohm
   footprint: '0603'
-  description: Resistor, small symbol
-  pulldown: U5.+@5
 - ref: R16
-  value: 1kohm
+  value: 2kohm
   footprint: '0603'
-  description: Resistor, small symbol
+- ref: R17
+  value: 1Mohm
+  footprint: '0603'
 - ref: R18
   value: 10kohm
   footprint: '0603'
-  description: Resistor, small symbol
+- ref: R19
+  value: 0ohm
+  footprint: '0603'
 - ref: R2
   value: 5.1kohm
   footprint: '0603'
-  description: Resistor, small symbol
   pulldown: J3.CC2
 - ref: R20
-  value: 1kohm
+  value: 13kohm
   footprint: '0603'
-  description: Resistor, small symbol
 - ref: R21
-  value: 1kohm
+  value: 13kohm
   footprint: '0603'
-  description: Resistor, small symbol
-  pulldown: U5.+@3
 - ref: R22
-  value: 1kohm
+  value: 3kohm
   footprint: '0603'
-  description: Resistor, small symbol
 - ref: R23
-  value: 1kohm
+  value: 3kohm
   footprint: '0603'
-  description: Resistor, small symbol
+  pulldown: U7.+@3
 - ref: R24
-  value: 51ohm
+  value: 100ohm
   footprint: '0603'
-  description: Resistor, small symbol
 - ref: R25
-  value: 51ohm
+  value: 100ohm
   footprint: '0603'
-  description: Resistor, small symbol
 - ref: R26
   value: 10kohm
   footprint: '0603'
-  description: Resistor, small symbol
   pulldown: IC1.ADDR
 - ref: R27
   value: 4.7kohm
   footprint: '0603'
-  description: Resistor, small symbol
   pullup: /SCL
 - ref: R28
   value: 4.7kohm
   footprint: '0603'
-  description: Resistor, small symbol
   pullup: /SDA
+- ref: R29
+  value: 18kohm
+  footprint: '0603'
+  pullup: /Vref
 - ref: R3
   value: 5.1kohm
   footprint: '0603'
-  description: Resistor, small symbol
   pulldown: J3.CC1
+- ref: R30
+  value: 10kohm
+  footprint: '0603'
+  pulldown: /Vref
+- ref: R31
+  value: 4.7ohm
+  footprint: '0603'
+- ref: R32
+  value: 4.7ohm
+  footprint: '0603'
+- ref: R33
+  value: 10kohm
+  footprint: '0603'
+  pullup: PS2.EN
+- ref: R34
+  value: 0ohm
+  footprint: '0603'
 - ref: R4
   value: 470ohm
   footprint: '0603'
-  description: Resistor, small symbol
 - ref: R5
   value: 470ohm
   footprint: '0603'
-  description: Resistor, small symbol
 - ref: R6
   value: 470ohm
   footprint: '0603'
-  description: Resistor, small symbol
 - ref: R7
-  value: 51ohm
+  value: 100ohm
   footprint: '0603'
-  description: Resistor, small symbol
 - ref: R8
   value: 10kohm
   footprint: '0603'
-  description: Resistor, small symbol
   pullup: PS1.EN
 - ref: R9
-  value: 1kohm
+  value: 13kohm
   footprint: '0603'
-  description: Resistor, small symbol
 - ref: SW1
   value: RST
-  footprint: SW-SMD_L4.0-W3.0-LS4.8-1
+  footprint: "\u5C0F\u9F9F\u8F7B\u89E6\u5F00\u51733_4_22.0MM"
 - ref: U1
   value: CH32V305FBP6
   footprint: TSSOP-20
@@ -349,9 +366,15 @@ components:
   description: Low-Distortion Audio Operational Amplifiers, SOIC-8/VSSOP-8
   pin_count: 8
 - ref: U5
-  value: OPA1678
+  value: LP5907MFX-3.3
+  footprint: SOT-23-5
+  description: 250-mA Ultra-Low-Noise Low-IQ LDO, 3.3V, SOT-23
+  pin_count: 5
+  nc_pins: {NC: '4'}
+- ref: U7
+  value: sgm8262
   footprint: SOIC-8
-  description: Low-Distortion Audio Operational Amplifiers, SOIC-8/VSSOP-8
+  description: Dual operational amplifier
   pin_count: 8
 - ref: X1
   value: 8M
@@ -364,38 +387,48 @@ nets:
   - C13.2
   - C4.1
   - FB1.1
-  - FB2.1
-  - FB3.1
-  - R1.2
-  - R18.1
   - R27.2
   - R28.2
   - U1.VDD33
   - U2.Vout
+- name: +3.3VA
+  pins: [C34.1, FB2.1, FB3.1, R29.1, U5.OUT]
 - name: +5V
   pins:
   - C15.1
-  - C28.2
+  - C27.1
   - C3.1
-  - C30.2
-  - C32.2
+  - C35.1
+  - C39.1
   - F1.2
+  - FB4.1
   - PS1.IN
+  - PS2.IN
+  - R1.1
+  - R18.1
+  - R33.2
   - R8.2
   - U2.VIN
+  - U5.IN
+- name: +5VA
+  pins:
+  - C28.2
+  - C30.2
+  - C32.2
+  - C37.1
+  - C38.1
+  - FB4.2
   - U3.V+
   - U4.V+
-  - U5.V+
+  - U7.V+
 - name: -5V
-  pins:
-  - C16.1
-  - C29.1
-  - C31.1
-  - C33.1
-  - PS1.OUT
-  - U3.V-
-  - U4.V-
-  - U5.V-
+  pins: [C33.1, C36.2, R19.1, U7.V-]
+- name: -5VA
+  pins: [C29.1, C31.1, C40.1, PS2.OUT, U3.V-, U4.V-]
+- name: /AOUT.L
+  pins: [C22.2, R22.2, R25.2, R32.2, U7.1]
+- name: /AOUT.R
+  pins: [C24.2, R15.2, R24.2, R31.2, U7.7]
 - name: /BCK
   pins: [R6.1, U1.I2S2_CK]
 - name: /D+
@@ -415,7 +448,7 @@ nets:
 - name: /LRCK
   pins: [R5.1, U1.I2S2_WS]
 - name: /NRST
-  pins: [C5.1, R1.1, SW1.1, U1.nRST]
+  pins: [C5.2, SW1.2, U1.nRST]
 - name: /OSC_IN
   pins: [C2.1, U1.OSC_IN, X1.3]
 - name: /OSC_OUT
@@ -425,13 +458,24 @@ nets:
 - name: /SCK
   pins: [R7.1, U1.I2S2_MCK]
 - name: /SCL
-  pins: [IC1.SCL, R27.1, U1.I2C2_SCL]
+  pins: [R27.1, R34.1, U1.I2C2_SCL]
 - name: /SDA
   pins: [IC1.SDA, R28.1, U1.I2C2_SDA]
 - name: /SWCLK
-  pins: [J1.4, U1.SWCLK]
+  pins: [J2.Pin_2, U1.SWCLK]
 - name: /SWDIO
-  pins: [J1.3, U1.SWDIO]
+  pins: [J2.Pin_3, U1.SWDIO]
+- name: /Vref
+  pins:
+  - C26.1
+  - C41.1
+  - C43.1
+  - R29.2
+  - R30.1
+  - U3.+@3
+  - U3.+@5
+  - U4.+@3
+  - U4.+@5
 - name: GND
   pins:
   - C1.2
@@ -442,10 +486,11 @@ nets:
   - C15.2
   - C16.2
   - C2.2
+  - C21.2
   - C23.1
   - C25.1
-  - C26.1
-  - C27.1
+  - C26.2
+  - C27.2
   - C28.1
   - C29.2
   - C3.2
@@ -453,8 +498,17 @@ nets:
   - C31.2
   - C32.1
   - C33.2
+  - C34.2
+  - C35.2
+  - C36.1
+  - C37.2
+  - C38.2
+  - C39.2
   - C4.2
-  - C5.2
+  - C40.2
+  - C41.2
+  - C43.2
+  - C5.1
   - C6.2
   - C7.1
   - C8.1
@@ -466,45 +520,38 @@ nets:
   - IC1.DGND_1
   - IC1.DGND_2
   - IC1.EP
-  - J1.5
+  - J2.Pin_1
   - J3.GND@A1
   - J3.GND@A12
   - J3.GND@B1
   - J3.GND@B12
-  - J3.SHIELD@S1
   - PJ1.1
   - PJ1.5
+  - PJ2.1
+  - PJ2.5
   - PS1.GND
-  - R15.1
+  - PS2.GND
+  - R13.1
+  - R17.2
   - R2.2
-  - R21.1
+  - R23.1
   - R26.1
   - R3.2
-  - SW1.2
+  - R30.2
+  - SW1.1
   - U1.VSS
   - U2.GND
-  - U3.+@3
-  - U3.+@5
-  - U4.+@3
-  - U4.+@5
+  - U5.GND
   - X1.2
   - X1.4
 - name: Net-(C17-Pad2)
-  pins: [C17.2, R10.2, R22.1, U3.1]
+  pins: [C17.2, R10.2, R20.1, U3.1]
 - name: Net-(C18-Pad2)
-  pins: [C18.2, R12.2, R20.1, U3.7]
+  pins: [C18.2, R12.2, R21.1, U3.7]
 - name: Net-(C19-Pad2)
   pins: [C19.2, R11.1, R14.2, U4.1]
 - name: Net-(C20-Pad2)
-  pins: [C20.2, R13.1, R16.2, U4.7]
-- name: Net-(C22-Pad2)
-  pins: [C22.2, R23.2, R25.2, U5.1]
-- name: Net-(C24-Pad2)
-  pins: [C24.2, R24.2, R9.2, U5.7]
-- name: Net-(C26-Pad2)
-  pins: [C26.2, PJ1.2, R24.1]
-- name: Net-(C27-Pad2)
-  pins: [C27.2, PJ1.3, R25.1]
+  pins: [C20.2, R16.2, R9.1, U4.7]
 - name: Net-(D3-A)
   pins: [D3.A, R18.2]
 - name: Net-(F1-Pad1)
@@ -523,6 +570,8 @@ nets:
   pins: [C11.2, C12.2, FB1.2, IC1.DVCC]
 - name: Net-(IC1-DVDD)
   pins: [C6.1, IC1.DVDD]
+- name: Net-(IC1-SCL)
+  pins: [IC1.SCL, R34.2]
 - name: Net-(IC1-VCCA)
   pins: [C10.2, C9.2, FB2.2, IC1.VCCA]
 - name: Net-(IC1-XI(MCLK))
@@ -531,295 +580,405 @@ nets:
   pins: [J3.CC1, R3.1]
 - name: Net-(J3-CC2)
   pins: [J3.CC2, R2.1]
+- name: Net-(J3-SHIELD)
+  pins: [C21.1, J3.SHIELD@S1, R17.1]
+- name: Net-(PJ1-Pad2)
+  pins: [PJ1.2, R24.1]
+- name: Net-(PJ1-Pad3)
+  pins: [PJ1.3, R25.1]
+- name: Net-(PJ2-Pad2)
+  pins: [PJ2.2, R31.1]
+- name: Net-(PJ2-Pad3)
+  pins: [PJ2.3, R32.1]
 - name: Net-(PS1-CFLY+)
   pins: [C14.1, PS1.CFLY+]
 - name: Net-(PS1-CFLY-)
   pins: [C14.2, PS1.CFLY-]
 - name: Net-(PS1-EN)
   pins: [PS1.EN, R8.1]
-- name: Net-(U5A-+)
-  pins: [C23.2, R20.2, R21.2, U5.+@3]
-- name: Net-(U5A--)
-  pins: [C22.1, R22.2, R23.1, U5.-@2]
-- name: Net-(U5B-+)
-  pins: [C25.2, R13.2, R15.2, U5.+@5]
-- name: Net-(U5B--)
-  pins: [C24.1, R11.2, R9.1, U5.-@6]
+- name: Net-(PS1-OUT)
+  pins: [C16.1, PS1.OUT, R19.2]
+- name: Net-(PS2-CFLY+)
+  pins: [C42.1, PS2.CFLY+]
+- name: Net-(PS2-CFLY-)
+  pins: [C42.2, PS2.CFLY-]
+- name: Net-(PS2-EN)
+  pins: [PS2.EN, R33.1]
+- name: Net-(U5-EN)
+  pins: [R1.2, U5.EN]
+- name: Net-(U7A-+)
+  pins: [C23.2, R21.2, R23.2, U7.+@3]
+- name: Net-(U7A--)
+  pins: [C22.1, R20.2, R22.1, U7.-@2]
+- name: Net-(U7B-+)
+  pins: [C25.2, R13.2, R9.2, U7.+@5]
+- name: Net-(U7B--)
+  pins: [C24.1, R11.2, R15.1, U7.-@6]
 positions:
 - ref: C1
-  x: 93.51
-  y: 34.16
-  rot: 180.0
+  x: 37.63
+  y: 93.57
 - ref: C10
-  x: 112.92
-  y: 23.41
+  x: 50.79
+  y: 81.76
 - ref: C11
-  x: 109.4
-  y: 21.92
+  x: 47.25
+  y: 80.39
 - ref: C12
-  x: 109.33
-  y: 23.45
+  x: 47.16
+  y: 81.91
 - ref: C13
-  x: 95.93
-  y: 24.91
+  x: 37.9
+  y: 84.92
 - ref: C14
-  x: 105.53
-  y: 38.63
+  x: 71.96
+  y: 80.6
   rot: 90.0
 - ref: C15
-  x: 104.74
-  y: 36.07
-  rot: 180.0
+  x: 69.26
+  y: 76.79
 - ref: C16
-  x: 110.93
-  y: 38.26
-  rot: -90.0
+  x: 71.99
+  y: 77.23
+  rot: 90.0
 - ref: C17
-  x: 119.8
-  y: 22.45
-  rot: -90.0
+  x: 63.31
+  y: 80.61
+  rot: 90.0
 - ref: C18
-  x: 121.27
-  y: 25.9
-  rot: 90.0
-- ref: C19
-  x: 121.28
-  y: 33.03
+  x: 63.31
+  y: 84.04
   rot: -90.0
+- ref: C19
+  x: 64.93
+  y: 88.96
+  rot: 90.0
 - ref: C2
-  x: 96.91
-  y: 34.16
+  x: 41.07
+  y: 93.58
 - ref: C20
-  x: 119.56
-  y: 36.48
-  rot: 90.0
+  x: 63.42
+  y: 92.45
+  rot: -90.0
+- ref: C21
+  x: 29.82
+  y: 97.12
 - ref: C22
-  x: 135.16
-  y: 23.71
-- ref: C23
-  x: 139.56
-  y: 28.89
-  rot: 180.0
-- ref: C24
-  x: 136.16
-  y: 36.74
-- ref: C25
-  x: 139.56
-  y: 31.92
-  rot: 180.0
-- ref: C26
-  x: 142.77
-  y: 37.8
+  x: 78.37
+  y: 84.15
   rot: 90.0
+- ref: C23
+  x: 68.84
+  y: 84.56
+- ref: C24
+  x: 76.84
+  y: 87.58
+  rot: -90.0
+- ref: C25
+  x: 68.87
+  y: 90.04
+- ref: C26
+  x: 62.53
+  y: 78.06
 - ref: C27
-  x: 141.8
-  y: 22.8
+  x: 36.97
+  y: 78.51
   rot: -90.0
 - ref: C28
-  x: 132.78
-  y: 38.36
+  x: 62.59
+  y: 85.89
   rot: 180.0
+  side: back
 - ref: C29
-  x: 120.38
-  y: 30.48
-  rot: 180.0
+  x: 57.96
+  y: 80.23
+  rot: 90.0
+  side: back
 - ref: C3
-  x: 95.51
-  y: 20.39
+  x: 39.01
+  y: 82.29
   rot: -90.0
 - ref: C30
-  x: 130.19
-  y: 30.62
-  rot: 90.0
+  x: 62.57
+  y: 93.53
+  rot: 180.0
+  side: back
 - ref: C31
-  x: 120.5
-  y: 19.91
+  x: 57.01
+  y: 88.5
   rot: 180.0
+  side: back
 - ref: C32
-  x: 139.58
-  y: 33.43
-  rot: 180.0
+  x: 74.14
+  y: 91.55
 - ref: C33
-  x: 130.18
-  y: 27.14
+  x: 73.5
+  y: 80.73
   rot: 90.0
-- ref: C4
-  x: 100.71
-  y: 20.51
+- ref: C34
+  x: 44.37
+  y: 78.36
   rot: -90.0
+- ref: C35
+  x: 80.3
+  y: 92.96
+  rot: -90.0
+- ref: C36
+  x: 78.94
+  y: 79.19
+  rot: 180.0
+- ref: C37
+  x: 71.63
+  y: 94.03
+  rot: 90.0
+- ref: C38
+  x: 73.17
+  y: 93.95
+  rot: 90.0
+- ref: C39
+  x: 52.51
+  y: 96.8
+  rot: 180.0
+- ref: C4
+  x: 41.33
+  y: 84.91
+  rot: 180.0
+- ref: C40
+  x: 49.88
+  y: 95.26
+  rot: 180.0
+- ref: C41
+  x: 59.1
+  y: 85.88
+  side: back
+- ref: C42
+  x: 55.92
+  y: 94.29
+  rot: -90.0
+- ref: C43
+  x: 57.97
+  y: 94.31
+  rot: -90.0
+  side: back
 - ref: C5
-  x: 102.71
-  y: 23.03
+  x: 44.51
+  y: 93.46
+  rot: 180.0
 - ref: C6
-  x: 106.91
-  y: 26.14
+  x: 47.16
+  y: 83.57
   rot: 180.0
 - ref: C7
-  x: 116.49
-  y: 21.94
-  rot: 180.0
+  x: 54.56
+  y: 80.33
 - ref: C8
-  x: 116.49
-  y: 23.42
-  rot: 180.0
+  x: 54.65
+  y: 81.84
 - ref: C9
-  x: 112.97
-  y: 21.76
+  x: 50.9
+  y: 80.21
 - ref: D3
-  x: 95.89
-  y: 23.19
+  x: 37.07
+  y: 82.66
+  rot: 90.0
 - ref: F1
-  x: 100.48
-  y: 37.71
+  x: 34.3
+  y: 83.04
+  rot: 180.0
 - ref: FB1
-  x: 109.28
-  y: 20.43
+  x: 47.2
+  y: 78.71
 - ref: FB2
-  x: 113.08
-  y: 20.15
+  x: 50.83
+  y: 78.71
 - ref: FB3
-  x: 116.48
-  y: 20.27
+  x: 54.56
+  y: 78.75
+- ref: FB4
+  x: 75.48
+  y: 93.99
   rot: 180.0
 - ref: IC1
-  x: 112.92
-  y: 28.98
+  x: 52.64
+  y: 87.0
   rot: 90.0
-- ref: J1
-  x: 93.73
-  y: 17.58
-  rot: 180.0
+- ref: J2
+  x: 30.21
+  y: 79.92
+  rot: -90.0
 - ref: J3
-  x: 86.8
-  y: 30.32
+  x: 31.13
+  y: 89.47
   rot: -90.0
 - ref: PJ1
-  x: 147.41
-  y: 30.62
+  x: 90.12
+  y: 81.27
+  rot: 180.0
+- ref: PJ2
+  x: 89.92
+  y: 92.44
   rot: 180.0
 - ref: PS1
-  x: 108.28
-  y: 38.3
+  x: 69.42
+  y: 79.67
   rot: -90.0
+- ref: PS2
+  x: 53.37
+  y: 93.9
+  rot: 90.0
 - ref: R1
-  x: 102.78
-  y: 24.66
+  x: 38.63
+  y: 78.5
+  rot: -90.0
 - ref: R10
-  x: 121.32
-  y: 22.51
-  rot: -90.0
+  x: 64.95
+  y: 80.66
+  rot: 90.0
 - ref: R11
-  x: 132.8
-  y: 35.18
+  x: 69.73
+  y: 91.58
 - ref: R12
-  x: 119.67
-  y: 25.96
-  rot: 90.0
-- ref: R13
-  x: 132.82
-  y: 36.76
-- ref: R14
-  x: 119.6
-  y: 32.96
+  x: 64.88
+  y: 84.09
   rot: -90.0
-- ref: R15
-  x: 139.49
-  y: 30.39
-  rot: 180.0
-- ref: R16
-  x: 121.22
-  y: 36.51
+- ref: R13
+  x: 68.81
+  y: 88.41
+- ref: R14
+  x: 63.38
+  y: 89.03
   rot: 90.0
+- ref: R15
+  x: 78.36
+  y: 87.5
+  rot: -90.0
+- ref: R16
+  x: 64.95
+  y: 92.36
+  rot: -90.0
+- ref: R17
+  x: 29.91
+  y: 95.58
 - ref: R18
-  x: 99.34
-  y: 22.98
-  rot: 180.0
+  x: 35.51
+  y: 80.29
+  rot: -90.0
+- ref: R19
+  x: 73.57
+  y: 77.32
+  rot: -90.0
 - ref: R2
-  x: 89.98
-  y: 36.87
+  x: 34.38
+  y: 95.54
 - ref: R20
-  x: 131.62
-  y: 23.78
+  x: 66.4
+  y: 85.52
+  rot: -90.0
 - ref: R21
-  x: 139.49
-  y: 27.22
-  rot: 180.0
+  x: 68.78
+  y: 86.06
 - ref: R22
-  x: 131.64
-  y: 22.16
+  x: 76.88
+  y: 84.08
+  rot: 90.0
 - ref: R23
-  x: 135.24
-  y: 22.08
+  x: 68.89
+  y: 83.1
 - ref: R24
-  x: 139.64
-  y: 36.79
+  x: 81.15
+  y: 84.86
   rot: 180.0
 - ref: R25
-  x: 138.84
-  y: 23.71
+  x: 81.15
+  y: 83.25
   rot: 180.0
 - ref: R26
-  x: 106.97
-  y: 32.64
+  x: 53.21
+  y: 91.36
+  rot: 90.0
+  side: back
 - ref: R27
-  x: 105.26
-  y: 23.53
+  x: 40.34
+  y: 89.01
   rot: 90.0
+  side: back
 - ref: R28
-  x: 106.77
-  y: 23.53
+  x: 41.88
+  y: 88.99
   rot: 90.0
+  side: back
+- ref: R29
+  x: 59.2
+  y: 77.32
 - ref: R3
-  x: 89.98
-  y: 38.39
+  x: 34.38
+  y: 97.05
+- ref: R30
+  x: 59.2
+  y: 78.8
+  rot: 180.0
+- ref: R31
+  x: 81.15
+  y: 87.99
+  rot: 180.0
+- ref: R32
+  x: 81.15
+  y: 86.48
+  rot: 180.0
+- ref: R33
+  x: 58.52
+  y: 95.66
+- ref: R34
+  x: 46.54
+  y: 91.76
 - ref: R4
-  x: 107.0
-  y: 27.76
+  x: 47.15
+  y: 86.6
 - ref: R5
-  x: 107.0
-  y: 29.39
+  x: 46.15
+  y: 89.89
 - ref: R6
-  x: 107.0
-  y: 31.08
+  x: 47.15
+  y: 88.38
 - ref: R7
-  x: 107.0
-  y: 34.11
+  x: 47.15
+  y: 85.07
 - ref: R8
-  x: 103.83
-  y: 38.6
+  x: 66.66
+  y: 77.78
   rot: 90.0
 - ref: R9
-  x: 136.2
-  y: 35.14
+  x: 68.87
+  y: 93.15
 - ref: SW1
-  x: 104.5
-  y: 19.78
+  x: 43.99
+  y: 95.97
 - ref: U1
-  x: 98.59
-  y: 29.18
+  x: 40.55
+  y: 89.23
   rot: 180.0
 - ref: U2
-  x: 98.13
-  y: 20.23
+  x: 41.55
+  y: 82.06
   rot: 90.0
 - ref: U3
-  x: 125.53
-  y: 23.62
+  x: 59.88
+  y: 83.36
   rot: -90.0
 - ref: U4
-  x: 125.53
-  y: 34.98
+  x: 59.81
+  y: 90.94
   rot: -90.0
 - ref: U5
-  x: 134.32
-  y: 29.52
+  x: 41.56
+  y: 78.24
+- ref: U7
+  x: 73.33
+  y: 87.0
   rot: -90.0
 - ref: X1
-  x: 95.21
-  y: 36.66
+  x: 39.15
+  y: 96.01
 copper_pours:
 - net: GND
-  layers: [B.Cu, F.Cu]
-- net: ''
-  layers: [B.Cu, F.Cu]
-  keepout: true
+  layers: [B.Cu]

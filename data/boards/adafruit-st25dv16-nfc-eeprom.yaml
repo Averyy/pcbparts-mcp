@@ -45,7 +45,7 @@ components:
   pin_count: 8
   nc_pins: {G$4.1: '4', G$4.2: '5'}
 - ref: RF1
-  value: ST25DVXX
+  value: ST25DV16K
   footprint: TSSOP8-4.4MM
   pin_count: 8
 nets:

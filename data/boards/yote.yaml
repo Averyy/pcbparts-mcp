@@ -1,0 +1,870 @@
+name: Yote
+slug: yote
+source: ninjasource/yote
+format: kicad8
+description: 'Dual-core BLE SoC (NRF5340) with audio DSP (CS47L63) on a 23x12 mm 8-layer board: two IM69D130 PDM MEMS microphones'
+tags: [audio, battery-charging, bluetooth, power-supply]
+key_ics: [NRF5340, CS47L63, NPM1100]
+outline:
+  width_mm: 22.59
+  height_mm: 11.57
+design_rules:
+  layers: 8
+  min_trace: 0.1mm
+  min_clearance: 0.076mm
+  min_drill: 0.15mm
+  min_via: 0.3mm
+components:
+- ref: C1
+  value: 100nF
+  footprint: '0201'
+  manufacturer: Murata Electronics
+  mpn: GRM033R61A104KE15D
+  decouples: U1
+- ref: C10
+  value: 2.2nF
+  footprint: '0201'
+  manufacturer: Murata Electronics
+  mpn: GRM033R71A222KA01D
+- ref: C11
+  value: 0.7pF
+  footprint: '0201'
+  manufacturer: Murata Electronics
+  mpn: GRM0335C1HR70WA01D
+- ref: C13
+  value: 1uF
+  footprint: '0402'
+  manufacturer: Murata Electronics
+  mpn: GRM155R60J105KE19D
+  decouples: U5
+- ref: C14
+  value: 1uF
+  footprint: '0402'
+  manufacturer: Murata Electronics
+  mpn: GRM155R60J105KE19D
+- ref: C15
+  value: 100nF
+  footprint: '0201'
+  manufacturer: Murata Electronics
+  mpn: GRM033R61A104KE15D
+- ref: C16
+  value: 1uF
+  footprint: '0402'
+  manufacturer: Murata Electronics
+  mpn: GRM155R60J105KE19D
+- ref: C19
+  value: 100nF
+  footprint: '0201'
+  manufacturer: Murata Electronics
+  mpn: GRM033R61A104KE15D
+- ref: C2
+  value: 100nF
+  footprint: '0201'
+  manufacturer: Murata Electronics
+  mpn: GRM033R61A104KE15D
+  decouples: U1
+- ref: C20
+  value: 100nF
+  footprint: '0201'
+  manufacturer: Murata Electronics
+  mpn: GRM033R61A104KE15D
+- ref: C21
+  value: 100nF
+  footprint: '0201'
+  manufacturer: Murata Electronics
+  mpn: GRM033R61A104KE15D
+- ref: C22
+  value: 1uF
+  footprint: '0402'
+  manufacturer: Murata Electronics
+  mpn: GRM155R60J105KE19D
+- ref: C23
+  value: 1uF
+  footprint: '0402'
+  manufacturer: Murata Electronics
+  mpn: GRM155R60J105KE19D
+- ref: C24
+  value: 100nF
+  footprint: '0201'
+  manufacturer: Murata Electronics
+  mpn: GRM033R61A104KE15D
+  decouples: U5
+- ref: C25
+  value: 1uF
+  footprint: '0402'
+  manufacturer: Murata Electronics
+  mpn: GRM155R60J105KE19D
+  decouples: U4
+- ref: C26
+  value: 100nF
+  footprint: '0201'
+  manufacturer: Murata Electronics
+  mpn: GRM033R61A104KE15D
+- ref: C27
+  value: 100nF
+  footprint: '0201'
+  manufacturer: Murata Electronics
+  mpn: GRM033R61A104KE15D
+- ref: C28
+  value: 2.2uF
+  footprint: '0402'
+  manufacturer: Murata Electronics
+  mpn: GRM155R61A225KE95D
+- ref: C29
+  value: 10uF
+  footprint: '0603'
+  manufacturer: Murata Electronics
+  mpn: GRM188R61A106KE69D
+- ref: C3
+  value: 100nF
+  footprint: '0201'
+  manufacturer: Murata Electronics
+  mpn: GRM033R61A104KE15D
+  decouples: U1
+- ref: C30
+  value: 2.2uF
+  footprint: '0402'
+  manufacturer: Murata Electronics
+  mpn: GRM155R61A225KE95D
+- ref: C31
+  value: 10uF
+  footprint: '0603'
+  manufacturer: Murata Electronics
+  mpn: GRM188R61A106KE69D
+- ref: C32
+  value: 10uF
+  footprint: '0603'
+  manufacturer: Murata Electronics
+  mpn: GRM188R61A106KE69D
+- ref: C33
+  value: 10uF
+  footprint: '0603'
+  manufacturer: Murata Electronics
+  mpn: GRM188R61A106KE69D
+  decouples: U5
+- ref: C34
+  value: 22uF
+  footprint: '0603'
+  manufacturer: Murata Electronics
+  mpn: GRM188R61A226ME15D
+- ref: C35
+  value: 10uF
+  footprint: '0603'
+  manufacturer: Murata Electronics
+  mpn: GRM188R61A106KE69D
+- ref: C4
+  value: 100nF
+  footprint: '0201'
+  manufacturer: Murata Electronics
+  mpn: GRM033R61A104KE15D
+  decouples: U1
+- ref: C5
+  value: 100nF
+  footprint: '0201'
+  manufacturer: Murata Electronics
+  mpn: GRM033R61A104KE15D
+  decouples: U1
+- ref: C7
+  value: 1uF
+  footprint: '0402'
+  manufacturer: Murata Electronics
+  mpn: GRM155R60J105KE19D
+  decouples: U1
+- ref: C8
+  value: 1uF
+  footprint: '0402'
+  manufacturer: Murata Electronics
+  mpn: GRM155R60J105KE19D
+  decouples: U1
+- ref: C9
+  value: 1uF
+  footprint: '0402'
+  manufacturer: Murata Electronics
+  mpn: GRM155R60J105KE19D
+- ref: D1
+  value: PESD5V0V1BDSF
+  footprint: 0603_1608Metric_Square
+  manufacturer: Nexperia
+  mpn: PESD5V0V1BDSF,315
+- ref: D2
+  value: PESD5V0V1BDSF
+  footprint: 0603_1608Metric_Square
+  manufacturer: Nexperia
+  mpn: PESD5V0V1BDSF,315
+- ref: D3
+  value: green LED
+  footprint: '0402'
+  manufacturer: Everlight Elec
+  mpn: 16-213SYGC/S530-E3/TR8
+- ref: E1
+  value: 2450AT18B100E
+  footprint: 2450AT18B100E
+  manufacturer: Johanson Technology
+  mpn: 2450AT18B100E
+  pin_count: 2
+  nc_pins: {'2': '2'}
+- ref: J1
+  value: Tag-Connect SWD
+  footprint: Tag-Connect_TC2030-IDC-NL_2x03
+  mpn: TC2030-NL
+  pin_count: 6
+- ref: J2
+  value: 2POS_FEMALE_1mm
+  footprint: BC075-02-A-L-A
+  manufacturer: GCT
+  mpn: BC075-02-A-L-A
+- ref: L1
+  value: 10uH
+  footprint: '0603'
+  manufacturer: TDK
+  mpn: MLZ1608M100WTD25
+- ref: L2
+  value: 2.2nH
+  footprint: '0201'
+  manufacturer: Murata Electronics
+  mpn: LQP03HQ2N2B02
+- ref: L4
+  value: 10uH
+  footprint: '0603'
+  manufacturer: TDK
+  mpn: MLZ1608M100WTD25
+- ref: L6
+  value: 2.2uH
+  footprint: '0603'
+  manufacturer: TDK
+  mpn: MLP1608H2R2BT0S1
+- ref: Q1
+  value: TP5001P3
+  footprint: Npn_Transistor_TP5001P3
+  manufacturer: Tech Public
+  mpn: TP5001P3
+  pin_count: 3
+- ref: R1
+  value: 100ohm
+  footprint: '0201'
+  manufacturer: YAGEO
+  mpn: RC0201FR-07100RL
+- ref: R10
+  value: 1kohm
+  footprint: '0201'
+  mpn: RC0201FR-071KL
+  manufacturer: YAGEO
+- ref: R11
+  value: 330ohm
+  footprint: '0201'
+  mpn: RC0201FR-07330RL
+  manufacturer: YAGEO
+- ref: R2
+  value: 100ohm
+  footprint: '0201'
+  manufacturer: YAGEO
+  mpn: RC0201FR-07100RL
+- ref: R3
+  value: 22ohm
+  footprint: '0201'
+  manufacturer: YAGEO
+  mpn: RC0201FR-0722RL
+- ref: R4
+  value: 22ohm
+  footprint: '0201'
+  manufacturer: YAGEO
+  mpn: RC0201FR-0722RL
+- ref: R5
+  value: 100kohm
+  footprint: '0201'
+  manufacturer: YAGEO
+  mpn: RC0201FR-07100KL
+  pullup: /Audio/CTRL_IRQ
+- ref: R6
+  value: 33kohm
+  footprint: '0603'
+  manufacturer: UNI-ROYAL
+  mpn: 0603WAF3302T5E
+  pulldown: /Power/CHG_CURRENT
+- ref: R7
+  value: 1Mohm
+  footprint: '0201'
+  manufacturer: YAGEO
+  mpn: RC0201FR-071ML
+- ref: R8
+  value: 1Mohm
+  footprint: '0201'
+  manufacturer: YAGEO
+  mpn: RC0201FR-071ML
+- ref: R9
+  value: 1Mohm
+  footprint: '0201'
+  manufacturer: YAGEO
+  mpn: RC0201FR-071ML
+- ref: S1
+  value: PUSH_BTN
+  footprint: SW_PTS840GMSMTRLFS
+  description: Switch Tactile N.O. SPST Button Gull Wing 0.05A 12VDC 100000Cycle 1.57N SMD T/R
+  manufacturer: C&K Components
+  mpn: PTS840 GM SMTR LFS
+  pin_count: 5
+  nc_pins: {'2': '2', '3': '3', SHIELD: '5'}
+- ref: TH1
+  value: 10k NTC
+  footprint: '0402'
+  manufacturer: Murata Electronics
+  mpn: NCU15XH103F6SRC
+- ref: U1
+  value: NRF5340
+  footprint: NRF5340-CLAA-R
+  manufacturer: Nordic Semiconductor
+  mpn: NRF5340-CLAA
+  pin_count: 95
+  nc_pins: {D-: A11, D+: A12, P0.30: C4, P0.31: C5, P1.11: C6, P1.12: C7, P1.13: C8, P1.14: C9, P1.15: C10, DECUSB: C11, DCCH: D11,
+    P0.29: E2, P0.28/AIN7: E3, P1.10: E4, P1.08: F3, P0.00/XL1: F11, P0.01/XL2: F12, P1.07: G3, P0.02/NFC1: G11, P0.27/AIN6: H1,
+    P1.09: H2, P0.23: H3, P0.06/AIN2: H10, P0.03/NFC2: H12, P0.26/AIN5: J2, P1.06: J3, P0.07/AIN3: J10, P1.02/I2C: J11, P1.04: K3,
+    P0.13/IO0: K10, P1.03/I2C: K12, P0.25/AIN4: L1, P1.05: L3}
+- ref: U2
+  value: IM69D130_PDM
+  footprint: MIC_IM69D130V01XTSA1_PadFix_Round
+  manufacturer: Infineon Technologies
+  mpn: IM69D130V01XTSA1
+  pin_count: 5
+- ref: U3
+  value: IM69D130_PDM
+  footprint: MIC_IM69D130V01XTSA1_PadFix_Round
+  manufacturer: Infineon Technologies
+  mpn: IM69D130V01XTSA1
+  pin_count: 5
+- ref: U4
+  value: CS47L63
+  footprint: CS47L63-CWZR
+  manufacturer: Cirrus Logic
+  mpn: CS47L63-CWZR
+  pin_count: 61
+  nc_pins: {IN2_PDMDATA: A1, IN2RN: A3, IN1RP: A5, MICBIAS1C: A7, IN2RP: B2, IN1RN: B4, IN2_PDMCLK: C1, IN2LP: C3, IN1LN_1: C5,
+    LDO_FILT: C7, IN2LN: D2, IN1LP_1: D4, MICBIAS1A: D6, IN1LN_2: E3, IN1LP_2: E5, NC@E9: E9, NC@E11: E11, NC@F6: F6, NC@G5: G5,
+    NC@G7: G7, SPI2_SCK/GPIO10: H2, SPI2_MOSI/I2C2_SDA/GPIO12: H4, NC@H6: H6, SPI2_MISO/I2C2_SCL/GPIO11: J1, ASP2_DIN/GPIO6: J3,
+    ASP2_DOUT/GPIO5: J5, ASP2_BCLK/GPIO7: K2, ASP2_FSYNC/GPIO8: K6, NC@L1: L1, MCLK2: L5, NC@L11: L11}
+- ref: U5
+  value: NPM1100-CAAA-R7
+  footprint: NPM1100-CAAA-R7
+  manufacturer: Nordic Semiconductor
+  mpn: NPM1100-CAAA
+  pin_count: 25
+  nc_pins: {D-: A1, D+: A2}
+- ref: U6
+  value: XCL210C12
+  footprint: XCL210C12
+  manufacturer: Torex Semiconductor
+  mpn: XCL210C121GR-G
+  pin_count: 9
+- ref: Y1
+  value: 32Mhz 8pF
+  footprint: MP06003_Crystal
+  manufacturer: Kyocera
+  mpn: CX2016DB32000D0WZRC1
+  pin_count: 4
+nets:
+- name: +1V8
+  pins:
+  - C1.1
+  - C13.1
+  - C2.1
+  - C24.1
+  - C25.1
+  - C3.1
+  - C33.1
+  - C4.1
+  - C5.1
+  - C7.1
+  - C8.1
+  - J1.VCC
+  - L6.2
+  - R5.2
+  - U1.VDD@A3
+  - U1.VDD@B10
+  - U1.VDD@B7
+  - U1.VDD@D2
+  - U1.VDD@E11
+  - U1.VDD@H11
+  - U1.VDD@K1
+  - U1.VDD@L11
+  - U1.VDD@L5
+  - U1.VDDH
+  - U4.VDD_A
+  - U4.VDD_IO
+  - U5.VOUTB
+- name: +BATT
+  pins: [R11.1, U5.VBAT@D1, U5.VBAT@D2]
+- name: /Audio/CTRL_GPIO
+  pins: [U1.P0.20, U4.SPI2_SS/GPIO9]
+- name: /Audio/CTRL_IRQ
+  pins: [R5.1, U1.P0.19, U4.IRQ]
+- name: /Audio/CTRL_RESET
+  pins: [U1.P0.18/CSN, U4.RESET]
+- name: /Audio/HEADPHONE_OUTN
+  pins: [D1.1, J2.1, R4.1, U4.OUTN]
+- name: /Audio/HEADPHONE_OUTP
+  pins: [D2.1, J2.2, R3.1, U4.OUTP]
+- name: /Audio/I2S_BCLK
+  pins: [U1.P0.14/IO1, U4.ASP1_BCLK/GPIO3N]
+- name: /Audio/I2S_DIN
+  pins: [U1.P0.24, U4.ASP1_DIN/GPIO2]
+- name: /Audio/I2S_DOUT
+  pins: [U1.P0.15/IO2, U4.AS1_DOUT/GPIO1]
+- name: /Audio/I2S_FSYNC
+  pins: [U1.P0.16/IO3, U4.ASP1_FSYNC/GPIO4]
+- name: /Audio/I2S_MCLK
+  pins: [U1.P0.12/TRACECLK/DCX, U4.MCLK1]
+- name: /Audio/MIC_PDM_CLOCK
+  pins: [U2.CLOCK, U3.CLOCK, U4.IN1_PDMCLK]
+- name: /Audio/MIC_PDM_DATA
+  pins: [R1.1, R2.1, U4.IN1_PDMDATA]
+- name: /Audio/MIC_PDM_POWER
+  pins: [C20.1, C21.1, U2.VDD, U3.SELECT, U3.VDD, U4.MICBIAS1B]
+- name: /Audio/SPI_CS
+  pins: [U1.P0.17/SCK, U4.SPI1_SS]
+- name: /Audio/SPI_MISO
+  pins: [U1.P0.10/TRACEDATA1/MISO, U4.SPI1_MISO/I2C1_SCL]
+- name: /Audio/SPI_MOSI
+  pins: [U1.P0.09/TRACEDATA2/MOSI, U4.SPI1_MOSI/I2C1_SDA]
+- name: /Audio/SPI_SCK
+  pins: [U1.P0.08/TRACEDATA3/SCK, U4.SPI1_SCK]
+- name: /Audio/VDD_1V2
+  pins:
+  - C22.1
+  - C23.1
+  - C34.1
+  - U4.VDD_D@G1
+  - U4.VDD_D@L7
+  - U6.L2
+  - U6.VOUT
+- name: /MCU/BATT_VOLTAGE
+  pins: [R8.2, R9.1, U1.P0.05/AIN1]
+- name: /MCU/BUTTON1
+  pins: [S1.1, U1.P1.00]
+- name: /MCU/LED
+  pins: [R10.1, U1.P0.04/AIN0]
+- name: /MCU/PMIC_CHG
+  pins: [U1.P0.22, U5.CHG]
+- name: /MCU/PMIC_ERR
+  pins: [U1.P0.21, U5.ERR]
+- name: /MCU/PMIC_ISET
+  pins: [U1.P1.01, U5.ISET]
+- name: /MCU/RESET
+  pins: [C19.1, J1.nRESET, U1.nRESET]
+- name: /MCU/RF
+  pins: [L2.1, U1.ANT]
+- name: /MCU/RF_MATCH
+  pins: [C11.1, E1.1, L2.2]
+- name: /MCU/SWDCLK
+  pins: [J1.SWCLK, U1.SWDCLK]
+- name: /MCU/SWDIO
+  pins: [J1.SWDIO, U1.SWDIO]
+- name: /MCU/SWO
+  pins: [J1.SWO, U1.P0.11/TRACEDATA0/CSN]
+- name: /MCU/XC1
+  pins: [U1.XC1, Y1.1]
+- name: /MCU/XC2
+  pins: [U1.XC2, Y1.3]
+- name: /Power/BAT_NTC
+  pins: [TH1.1, U5.NTC]
+- name: /Power/CHG_CURRENT
+  pins: [R6.1, U5.ICHG]
+- name: /Power/VBUS
+  pins: [C30.1, U5.VBUS@B1, U5.VBUS@B2]
+- name: /Power/VSYS
+  pins:
+  - C32.1
+  - C35.1
+  - R7.1
+  - U5.VSYS@C1
+  - U5.VSYS@C2
+  - U5.VTERMSET
+  - U6.CE
+  - U6.VIN
+- name: GND
+  pins:
+  - C1.2
+  - C10.2
+  - C11.2
+  - C13.2
+  - C14.2
+  - C15.2
+  - C16.2
+  - C19.2
+  - C2.2
+  - C20.2
+  - C21.2
+  - C22.2
+  - C23.2
+  - C24.2
+  - C25.2
+  - C26.2
+  - C27.2
+  - C28.2
+  - C29.2
+  - C3.2
+  - C30.2
+  - C31.2
+  - C32.2
+  - C33.2
+  - C34.2
+  - C35.2
+  - C4.2
+  - C5.2
+  - C7.2
+  - C8.2
+  - C9.2
+  - D1.2
+  - D2.2
+  - J1.GND
+  - Q1.E
+  - R6.2
+  - R9.2
+  - S1.4
+  - TH1.2
+  - U1.AVSS@G5
+  - U1.AVSS@K11
+  - U1.AVSS@K6
+  - U1.VBUS
+  - U1.VSS@A5
+  - U1.VSS@B2
+  - U1.VSS@B9
+  - U1.VSS@C2
+  - U1.VSS@D12
+  - U1.VSS@E5
+  - U1.VSS@E6
+  - U1.VSS@E7
+  - U1.VSS@E8
+  - U1.VSS@F5
+  - U1.VSS@F6
+  - U1.VSS@F7
+  - U1.VSS@F8
+  - U1.VSS@G6
+  - U1.VSS@G7
+  - U1.VSS@G8
+  - U2.GND
+  - U2.SELECT
+  - U3.GND
+  - U4.GND_A@B10
+  - U4.GND_A@C9
+  - U4.GND_D@F2
+  - U4.GND_D@K4
+  - U4.GND_D@K8
+  - U4.GND_SUB
+  - U4.VDD_LDO
+  - U5.AVSS@C4
+  - U5.AVSS@C5
+  - U5.MODE
+  - U5.PVSS
+  - U5.SHPACT
+  - U5.SHPHLD
+  - U5.VOUTBSET0
+  - U5.VOUTBSET1
+  - U6.GND
+  - U6.VSS@2
+  - U6.VSS@5
+  - Y1.2
+  - Y1.4
+- name: Net-(C26-Pad1)
+  pins: [C26.1, R3.2]
+- name: Net-(C27-Pad1)
+  pins: [C27.1, R4.2]
+- name: Net-(D3-A)
+  pins: [D3.A, R11.2]
+- name: Net-(D3-K)
+  pins: [D3.K, Q1.C]
+- name: Net-(Q1-B)
+  pins: [Q1.B, R10.2]
+- name: Net-(R7-Pad2)
+  pins: [R7.2, R8.1]
+- name: Net-(U1-DCC)
+  pins: [L1.1, U1.DCC]
+- name: Net-(U1-DCCD)
+  pins: [L4.1, U1.DCCD]
+- name: Net-(U1-DECA)
+  pins: [C16.1, U1.DECA]
+- name: Net-(U1-DECD)
+  pins: [C14.1, L4.2, U1.DECD]
+- name: Net-(U1-DECN)
+  pins: [C15.1, U1.DECN]
+- name: Net-(U1-DECR)
+  pins: [C9.1, L1.2, U1.DECR]
+- name: Net-(U1-DECRF)
+  pins: [C10.1, U1.DECRF]
+- name: Net-(U2-DATA)
+  pins: [R1.2, U2.DATA]
+- name: Net-(U3-DATA)
+  pins: [R2.2, U3.DATA]
+- name: Net-(U4-VREF1_FILT)
+  pins: [C28.1, U4.VREF1_FILT]
+- name: Net-(U4-VREF2_FILT)
+  pins: [C29.1, U4.VREF2_FILT]
+- name: Net-(U5-DEC)
+  pins: [C31.1, U5.DEC]
+- name: Net-(U5-SW)
+  pins: [L6.1, U5.SW]
+- name: Net-(U6-L1)
+  pins: [U6.L1, U6.LX]
+positions:
+- ref: C1
+  x: 118.1
+  y: 75.84
+  rot: -90.0
+- ref: C10
+  x: 118.89
+  y: 74.7
+- ref: C11
+  x: 120.25
+  y: 73.65
+  rot: -90.0
+- ref: C13
+  x: 112.06
+  y: 72.38
+  rot: 180.0
+- ref: C14
+  x: 114.99
+  y: 75.89
+  rot: 90.0
+- ref: C15
+  x: 117.03
+  y: 75.53
+  rot: 180.0
+- ref: C16
+  x: 113.78
+  y: 75.37
+- ref: C19
+  x: 101.11
+  y: 71.7
+  side: back
+- ref: C2
+  x: 118.62
+  y: 73.97
+  rot: -90.0
+- ref: C20
+  x: 117.52
+  y: 77.24
+  rot: -90.0
+  side: back
+- ref: C21
+  x: 106.98
+  y: 71.46
+  rot: -90.0
+  side: back
+- ref: C22
+  x: 108.0
+  y: 68.87
+  rot: 90.0
+- ref: C23
+  x: 104.68
+  y: 72.28
+  rot: 180.0
+- ref: C24
+  x: 107.7
+  y: 70.85
+  rot: -90.0
+- ref: C25
+  x: 103.86
+  y: 67.91
+- ref: C26
+  x: 102.83
+  y: 67.76
+  side: back
+- ref: C27
+  x: 104.4
+  y: 71.35
+  rot: 90.0
+  side: back
+- ref: C28
+  x: 105.87
+  y: 68.16
+  side: back
+- ref: C29
+  x: 105.94
+  y: 68.26
+- ref: C3
+  x: 113.6
+  y: 70.27
+  rot: 180.0
+- ref: C30
+  x: 109.96
+  y: 68.84
+- ref: C31
+  x: 112.06
+  y: 69.39
+- ref: C32
+  x: 106.9
+  y: 72.25
+  rot: 180.0
+- ref: C33
+  x: 112.46
+  y: 70.97
+  rot: 90.0
+- ref: C34
+  x: 116.22
+  y: 77.2
+  side: back
+- ref: C35
+  x: 113.16
+  y: 74.68
+  rot: -90.0
+  side: back
+- ref: C4
+  x: 118.58
+  y: 71.17
+- ref: C5
+  x: 113.22
+  y: 71.89
+  rot: 90.0
+- ref: C7
+  x: 115.06
+  y: 70.08
+  rot: 180.0
+- ref: C8
+  x: 117.34
+  y: 78.63
+- ref: C9
+  x: 117.24
+  y: 77.27
+  rot: 90.0
+- ref: D1
+  x: 103.07
+  y: 71.35
+  side: back
+- ref: D2
+  x: 103.1
+  y: 68.65
+  side: back
+- ref: D3
+  x: 111.76
+  y: 69.2
+  rot: 180.0
+  side: back
+- ref: E1
+  x: 121.76
+  y: 75.81
+  rot: -90.0
+- ref: J1
+  x: 101.74
+  y: 70.04
+  rot: -90.0
+- ref: J2
+  x: 100.8
+  y: 70.0
+  rot: 90.0
+  side: back
+- ref: L1
+  x: 116.38
+  y: 76.9
+  rot: -90.0
+- ref: L2
+  x: 119.42
+  y: 73.38
+- ref: L4
+  x: 112.87
+  y: 73.88
+  rot: -90.0
+- ref: L6
+  x: 111.47
+  y: 70.95
+  rot: -90.0
+- ref: Q1
+  x: 111.5
+  y: 70.28
+  rot: 180.0
+  side: back
+- ref: R1
+  x: 118.28
+  y: 74.85
+  rot: 180.0
+  side: back
+- ref: R10
+  x: 112.85
+  y: 69.9
+  rot: 180.0
+  side: back
+- ref: R11
+  x: 111.8
+  y: 71.47
+  rot: 90.0
+  side: back
+- ref: R2
+  x: 107.66
+  y: 73.05
+  side: back
+- ref: R3
+  x: 101.14
+  y: 68.2
+  side: back
+- ref: R4
+  x: 103.83
+  y: 72.07
+  side: back
+- ref: R5
+  x: 107.16
+  y: 68.62
+  rot: -90.0
+  side: back
+- ref: R6
+  x: 111.17
+  y: 73.28
+- ref: R7
+  x: 119.81
+  y: 73.95
+  rot: -90.0
+  side: back
+- ref: R8
+  x: 119.27
+  y: 73.95
+  rot: 90.0
+  side: back
+- ref: R9
+  x: 118.72
+  y: 73.94
+  rot: -90.0
+  side: back
+- ref: S1
+  x: 115.52
+  y: 72.22
+  side: back
+- ref: TH1
+  x: 111.85
+  y: 72.75
+  side: back
+- ref: U1
+  x: 115.81
+  y: 72.81
+  rot: 180.0
+- ref: U2
+  x: 119.4
+  y: 77.29
+  rot: 180.0
+  side: back
+- ref: U3
+  x: 108.99
+  y: 70.5
+  side: back
+- ref: U4
+  x: 105.23
+  y: 70.22
+  rot: 90.0
+- ref: U5
+  x: 109.59
+  y: 71.53
+- ref: U6
+  x: 115.86
+  y: 75.52
+  rot: 90.0
+  side: back
+- ref: Y1
+  x: 119.79
+  y: 76.28
+  rot: -90.0
+copper_pours:
+- net: +1V8
+  layers: [F.Cu, In3.Cu]
+- net: /Audio/VDD_1V2
+  layers: [In3.Cu]
+- net: /Power/VBUS
+  layers: [F.Cu, In3.Cu]
+- net: /Power/VSYS
+  layers: [In3.Cu]
+- net: GND
+  layers: [B.Cu, F.Cu, In1.Cu, In4.Cu, In6.Cu]

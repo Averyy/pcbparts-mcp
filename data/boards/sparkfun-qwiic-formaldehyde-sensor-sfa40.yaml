@@ -1,0 +1,147 @@
+name: SparkFun Qwiic Formaldehyde Sensor SFA40
+slug: sparkfun-qwiic-formaldehyde-sensor-sfa40
+source: sparkfun/SparkFun_Qwiic_Formaldehyde_Sensor_SFA40
+format: kicad10
+description: Qwiic formaldehyde, humidity and temperature sensor module (SFA40)
+tags: [sensors]
+key_ics: [SFA40]
+outline:
+  width_mm: 25.4
+  height_mm: 25.4
+design_rules:
+  layers: 2
+  min_trace: 0.152mm
+  min_clearance: 0.152mm
+  min_drill: 0.3mm
+  min_via: 0.5mm
+components:
+- ref: C5
+  value: 100nF
+  footprint: '0603'
+  prod_id: CAP-00810
+  voltage: 25V
+  tolerance: 20%
+  decouples: U3
+- ref: D1
+  value: red LED
+  footprint: '0603'
+  prod_id: DIO-17976
+- ref: J1
+  value: Qwiic connector
+  footprint: JST_1x04
+  prod_id: CONN-13694
+  description: 4 pin JST 1mm polarized connector for I2C
+  pin_count: 6
+  nc_pins: {NC@NC1: NC1, NC@NC2: NC2}
+- ref: J2
+  value: Qwiic connector
+  footprint: JST_1x04
+  prod_id: CONN-13694
+  description: 4 pin JST 1mm polarized connector for I2C
+  pin_count: 6
+  nc_pins: {NC@NC1: NC1, NC@NC2: NC2}
+- ref: J3
+  value: 1x4 2.54mm header
+  footprint: 1x04_P2.54mm
+  description: Basic 0.1" PTH
+  pin_count: 4
+- ref: JP1
+  value: LED
+  footprint: SJ-2
+  description: Solder Jumper, 2-pole, closed/bridged
+- ref: JP2
+  value: "I\xB2C"
+  footprint: SJ-3
+  description: Solder Jumper, 3-pole, pins 1+2+3 closed/bridged
+  pin_count: 3
+- ref: R3
+  value: 4.7kohm
+  footprint: '0603'
+  prod_id: RES-07857
+- ref: R4
+  value: 2.2kohm
+  footprint: '0603'
+  prod_id: RES-08272
+- ref: R5
+  value: 2.2kohm
+  footprint: '0603'
+  prod_id: RES-08272
+- ref: U3
+  value: SFA40
+  footprint: SFA40
+  prod_id: IC-28735
+  description: Formaldehyde Sensor
+  pin_count: 5
+nets:
+- name: 3.3V
+  pins:
+  - C5.1
+  - J1.Pin_2
+  - J2.Pin_2
+  - J3.Pin_2
+  - JP1.B
+  - JP2.B
+  - U3.VDD
+- name: GND
+  pins:
+  - C5.2
+  - D1.K
+  - J1.Pin_1
+  - J2.Pin_1
+  - J3.Pin_1
+  - U3.GND@2
+  - U3.GND@6
+- name: Net-(D1-A)
+  pins: [D1.A, R3.1]
+- name: Net-(JP1-A)
+  pins: [JP1.A, R3.2]
+- name: Net-(JP2-A)
+  pins: [JP2.A, R5.2]
+- name: Net-(JP2-C)
+  pins: [JP2.C, R4.2]
+- name: SCL
+  pins: [J1.Pin_4, J2.Pin_4, J3.Pin_4, R4.1, U3.SCL]
+- name: SDA
+  pins: [J1.Pin_3, J2.Pin_3, J3.Pin_3, R5.1, U3.SDA]
+positions:
+- ref: C5
+  x: 129.93
+  y: 104.14
+  rot: -90.0
+- ref: D1
+  x: 126.12
+  y: 102.87
+- ref: J1
+  x: 143.9
+  y: 98.11
+  rot: 90.0
+- ref: J2
+  x: 128.03
+  y: 98.11
+  rot: -90.0
+- ref: J3
+  x: 132.16
+  y: 109.54
+- ref: JP1
+  x: 129.62
+  y: 103.82
+  side: back
+- ref: JP2
+  x: 135.97
+  y: 103.19
+  rot: 90.0
+  side: back
+- ref: R3
+  x: 126.12
+  y: 104.46
+- ref: R4
+  x: 142.0
+  y: 106.68
+  rot: 180.0
+- ref: R5
+  x: 129.93
+  y: 106.68
+- ref: U3
+  x: 135.97
+  y: 98.11
+  rot: 90.0

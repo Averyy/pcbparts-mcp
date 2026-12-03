@@ -98,9 +98,6 @@ components:
 - ref: C119
   value: 6.8nF
   footprint: '0603'
-- ref: C12
-  value: n.c.
-  footprint: 0805
 - ref: C120
   value: 18pF
   footprint: 0805
@@ -194,9 +191,6 @@ components:
   footprint: '1206'
 - ref: C143
   value: 1nF
-  footprint: '1206'
-- ref: C144
-  value: n.c
   footprint: '1206'
 - ref: C145
   value: 2200uF
@@ -1443,9 +1437,6 @@ components:
   value: 10kohm
   footprint: 0805
   pullup: LCD_RD
-- ref: R14
-  value: n.c.
-  footprint: 0805
 - ref: R140
   value: 49.9ohm
   footprint: 0805
@@ -1545,9 +1536,6 @@ components:
 - ref: R166
   value: 220ohm
   footprint: 0805
-- ref: R167
-  value: n.c.
-  footprint: '1206'
 - ref: R168
   value: 12kohm
   footprint: '1206'
@@ -1601,11 +1589,6 @@ components:
 - ref: R19
   value: 10kohm
   footprint: 0805
-- ref: R2
-  value: n.c.
-  footprint: 0805
-  pin_count: 2
-  nc_pins: {'1': '1'}
 - ref: R20
   value: 316kohm
   footprint: 0805
@@ -1648,9 +1631,6 @@ components:
 - ref: R31
   value: 220ohm
   footprint: 0805
-- ref: R32
-  value: n.c.
-  footprint: 0805
 - ref: R33
   value: 10ohm
   footprint: '1206'
@@ -1672,6 +1652,7 @@ components:
 - ref: R39
   value: 7.5kohm
   footprint: 0805
+  tolerance: 0.1%
 - ref: R4
   value: R010/2W
   footprint: '2512'
@@ -1687,9 +1668,11 @@ components:
 - ref: R43
   value: 100kohm
   footprint: 0805
+  tolerance: 0.1%
 - ref: R44
   value: 24kohm
   footprint: 0805
+  tolerance: 0.1%
 - ref: R45
   value: 2.2kohm
   footprint: 0805
@@ -1720,12 +1703,15 @@ components:
 - ref: R52
   value: 7.5kohm
   footprint: 0805
+  tolerance: 0.1%
 - ref: R53
   value: 100kohm
   footprint: 0805
+  tolerance: 0.1%
 - ref: R54
   value: 24kohm
   footprint: 0805
+  tolerance: 0.1%
 - ref: R55
   value: 1.8kohm
   footprint: 0805
@@ -1738,21 +1724,20 @@ components:
 - ref: R58
   value: 10kohm
   footprint: 0805
-- ref: R59
-  value: n.c.
-  footprint: 0805
 - ref: R6
   value: 1ohm
   footprint: 0805
 - ref: R60
   value: 3.9kohm
   footprint: 0805
+  tolerance: 0.1%
 - ref: R61
   value: 2.2kohm
   footprint: 0805
 - ref: R62
   value: 82ohm
   footprint: 0805
+  tolerance: 0.1%
 - ref: R63
   value: 82mohm
   footprint: '1210'
@@ -1789,9 +1774,11 @@ components:
 - ref: R70
   value: 3.9kohm
   footprint: 0805
+  tolerance: 0.1%
 - ref: R71
   value: 82ohm
   footprint: 0805
+  tolerance: 0.1%
 - ref: R72
   value: 10kohm
   footprint: 0805
@@ -2102,9 +2089,6 @@ components:
 - ref: ZD14
   value: SMAJ18A
   footprint: DO214AC
-- ref: ZD15
-  value: n.c.
-  footprint: DO214AA
 - ref: ZD16
   value: PDZ5.6B
   footprint: SOD323-W
@@ -2490,26 +2474,10 @@ nets:
   - ZD5.1
   trace_width: '0.254'
 - name: AC_IN1
-  pins:
-  - C147.1
-  - C148.2
-  - D24.C
-  - D25.A1
-  - D25.A2
-  - R167.2
-  - X19.-1.1
-  - ZD15.A
+  pins: [C147.1, C148.2, D24.C, D25.A1, D25.A2, X19.-1.1]
   trace_width: '0.254'
 - name: AC_IN2
-  pins:
-  - C142.1
-  - C143.2
-  - C144.1
-  - D22.C
-  - D23.A1
-  - D23.A2
-  - X19.-2.1
-  - ZD15.C
+  pins: [C142.1, C143.2, D22.C, D23.A1, D23.A2, X19.-2.1]
   trace_width: '0.254'
 - name: AC_IN_L
   pins:
@@ -2543,13 +2511,13 @@ nets:
   - X3.-3.1
   trace_width: '0.254'
 - name: ADJ
-  pins: [IC4.ADJ+, R20.2, R22.1]
+  pins: [IC3.ADJ, R21.2, R24.1]
   trace_width: '0.254'
-- name: ADJ_2
+- name: ADJN
   pins: [IC4.ADJ-, R23.2, R25.1]
   trace_width: '0.254'
-- name: ADJ_3
-  pins: [IC3.ADJ, R21.2, R24.1]
+- name: ADJP
+  pins: [IC4.ADJ+, R20.2, R22.1]
   trace_width: '0.254'
 - name: AIN0_REFP1
   pins: [C60.2, IC13.AIN0/REFP1, R77.2]
@@ -2626,6 +2594,24 @@ nets:
 - name: A_I1
   pins: [IC29.A.I1, IC31.!PFO]
   trace_width: '0.254'
+- name: A_INN
+  pins: [C39.1, D8.C, IC5.A.-IN, R51.2, R57.2]
+  trace_width: '0.254'
+- name: A_INN_2
+  pins: [D10.C, IC6.A.-IN, R64.2, R69.2, R72.2]
+  trace_width: '0.254'
+- name: A_INN_3
+  pins: [IC14.A.-IN, IC14.B.+IN, R82.2]
+  trace_width: '0.254'
+- name: A_INP
+  pins: [IC6.A.+IN, R61.2]
+  trace_width: '0.254'
+- name: A_INP_2
+  pins: [IC5.A.+IN, R47.2, R49.2]
+  trace_width: '0.254'
+- name: A_INP_3
+  pins: [IC14.A.+IN, IC14.C.+IN, R85.1, R90.2]
+  trace_width: '0.254'
 - name: A_O
   pins: [IC30.A.O, R164.2]
   trace_width: '0.254'
@@ -2634,24 +2620,6 @@ nets:
   trace_width: '0.254'
 - name: A_O_2
   pins: [C151.1, IC33.A.O, R170.2]
-  trace_width: '0.254'
-- name: A__IN
-  pins: [IC6.A.+IN, R61.2]
-  trace_width: '0.254'
-- name: A__IN_2
-  pins: [IC5.A.+IN, R47.2, R49.2]
-  trace_width: '0.254'
-- name: A__IN_3
-  pins: [C39.1, D8.C, IC5.A.-IN, R51.2, R57.2]
-  trace_width: '0.254'
-- name: A__IN_4
-  pins: [D10.C, IC6.A.-IN, R64.2, R69.2, R72.2]
-  trace_width: '0.254'
-- name: A__IN_5
-  pins: [IC14.A.-IN, IC14.B.+IN, R82.2]
-  trace_width: '0.254'
-- name: A__IN_6
-  pins: [IC14.A.+IN, IC14.C.+IN, R85.1, R90.2]
   trace_width: '0.254'
 - name: BATT_NTC
   pins: [MCU.-ADCL.ADC4, OK5.COL, R151.2]
@@ -2662,35 +2630,32 @@ nets:
 - name: BUZZER
   pins: [MCU.-PWMH.12, Q30.G, R135.2]
   trace_width: '0.254'
-- name: BYP
-  pins: [C25.2, IC4.BYP+]
-  trace_width: '0.254'
 - name: BYPASS
   pins: [C155.2, IC34.BYPASS]
   trace_width: '0.254'
-- name: BYP_2
+- name: BYPN
   pins: [C28.2, IC4.BYP-]
+  trace_width: '0.254'
+- name: BYPP
+  pins: [C25.2, IC4.BYP+]
+  trace_width: '0.254'
+- name: B_INN
+  pins: [IC5.B.-IN, R52.2, R53.1, R58.2]
+  trace_width: '0.254'
+- name: B_INN_2
+  pins: [IC6.B.-IN, IC6.B.OUT, JP2.NC]
+  trace_width: '0.254'
+- name: B_INN_3
+  pins: [IC14.B.-IN, IC14.D.-IN, R91.1, R98.2]
+  trace_width: '0.254'
+- name: B_INP
+  pins: [IC5.B.+IN, R39.2, R40.2, R43.1]
+  trace_width: '0.254'
+- name: B_INP_2
+  pins: [C32.1, IC6.B.+IN, R27.2, R31.1]
   trace_width: '0.254'
 - name: B_O
   pins: [IC29.B.O, X16.-7.1]
-  trace_width: '0.254'
-- name: B__IN
-  pins: [IC5.B.+IN, R39.2, R40.2, R43.1]
-  trace_width: '0.254'
-- name: B__IN_2
-  pins: [IC5.B.-IN, R52.2, R53.1, R58.2]
-  trace_width: '0.254'
-- name: B__IN_3
-  pins: [IC6.B.-IN, IC6.B.OUT, JP2.NC]
-  trace_width: '0.254'
-- name: B__IN_4
-  pins: [C32.1, IC6.B.+IN, R27.2, R31.1]
-  trace_width: '0.254'
-- name: B__IN_5
-  pins: [IC14.B.-IN, IC14.D.-IN, R91.1, R98.2]
-  trace_width: '0.254'
-- name: C
-  pins: [C26.1, IC4.C+, IC4.NC1]
   trace_width: '0.254'
 - name: CAP
   pins: [C7.1, IC1.CAP]
@@ -2777,6 +2742,12 @@ nets:
   - IC23.VDD2
   - X15.-2.1
   trace_width: '0.254'
+- name: CN
+  pins: [C26.2, IC4.C-, IC4.NC2]
+  trace_width: '0.254'
+- name: CP
+  pins: [C26.1, IC4.C+, IC4.NC1]
+  trace_width: '0.254'
 - name: CS_ADC
   pins: [IC13.!CS, X2.-6.1]
   trace_width: '0.254'
@@ -2798,17 +2769,14 @@ nets:
 - name: CV_ACTIVE
   pins: [IC8.GPA5, R84.1, R88.2]
   trace_width: '0.254'
-- name: C_2
-  pins: [C26.2, IC4.C-, IC4.NC2]
+- name: C_INN
+  pins: [IC14.C.-IN, IC14.D.+IN, R102.2]
   trace_width: '0.254'
 - name: C_O
   pins: [IC29.C.O, Q32.G, R154.1]
   trace_width: '0.254'
 - name: C_OUT
   pins: [IC14.C.OUT, IC14.D.OUT, R99.1]
-  trace_width: '0.254'
-- name: C__IN
-  pins: [IC14.C.-IN, IC14.D.+IN, R102.2]
   trace_width: '0.254'
 - name: D+
   pins: [IC16.IO1, R125.1, X11.3, X9.-3.1]
@@ -2869,7 +2837,6 @@ nets:
   - C95.1
   - J2.P$1
   - J3.P$1
-  - R2.2
   - X1.-1.1
   - X12.-3.1
   - X14.-3.1
@@ -2927,7 +2894,7 @@ nets:
   pins: [MCU.-PWMH.13, X16.-5.1]
   trace_width: '0.254'
 - name: FB
-  pins: [IC1.VFB, Q3.S, R13.2, R14.2, R16.1]
+  pins: [IC1.VFB, Q3.S, R13.2, R16.1]
   trace_width: '0.254'
 - name: FB_2
   pins: [IC2.FB, R17.2, R18.1]
@@ -3197,14 +3164,14 @@ nets:
   - SH3.GND_B
   class: gnd
   trace_width: '0.254'
-- name: IN
+- name: INN
   pins: [IC34.IN-, R173.1, R175.2]
+  trace_width: '0.254'
+- name: INP
+  pins: [IC34.IN+, R169.2, R172.1]
   trace_width: '0.254'
 - name: INT_EXP
   pins: [IC8.INTA, JP3.NO]
-  trace_width: '0.254'
-- name: IN_2
-  pins: [IC34.IN+, R169.2, R172.1]
   trace_width: '0.254'
 - name: ISENSE+
   pins: [IC7.A.+IN, R60.2, R62.2]
@@ -3299,7 +3266,7 @@ nets:
 - name: LCD_WR
   pins: [LCD1.WR, MCU.-DIGITAL.40(PD7)]
   trace_width: '0.254'
-- name: LDO
+- name: LDOP
   pins: [C22.1, C23.+, FB2.1, IC4.LDO+, R20.1]
   trace_width: '0.254'
 - name: LED_A
@@ -3563,7 +3530,7 @@ nets:
   pins: [C34.2, R40.1]
   trace_width: '0.254'
 - name: N$34
-  pins: [C19.1, Q2.C, Q3.D, R14.1]
+  pins: [C19.1, Q2.C, Q3.D]
   trace_width: '0.254'
 - name: N$35
   pins: [C11.1, L3.2, L4.1, R7.2, R8.1]
@@ -3650,9 +3617,6 @@ nets:
 - name: N$79
   pins: [C19.2, D2.A, Q2.B, R12.2, R15.1]
   trace_width: '0.254'
-- name: N$8
-  pins: [C144.2, R167.1]
-  trace_width: '0.254'
 - name: N$80
   pins: [K_DOUT.K.C1, Q25.D, ZD6.C]
   trace_width: '0.254'
@@ -3722,7 +3686,6 @@ nets:
   - R15.2
   - R26.2
   - R28.2
-  - R32.1
   - R34.2
   - R83.2
   - X2.-23.1
@@ -3741,7 +3704,6 @@ nets:
   - Q20.E
   - Q34.D
   - R101.1
-  - R59.2
   - X2.-17.1
   - X2.-18.1
   - X2.-19.1
@@ -3810,17 +3772,10 @@ nets:
   pins: [Q16.D, R55.1]
   trace_width: '0.254'
 - name: POUT-
-  pins:
-  - C11.2
-  - C12.2
-  - C13.2
-  - R65.1
-  - R65A.1
-  - R65B.1
-  - SH1.GND_A
+  pins: [C11.2, C13.2, R65.1, R65A.1, R65B.1, SH1.GND_A]
   trace_width: '0.254'
 - name: PREG_OUT
-  pins: [C12.1, C13.1, L4.2, Q4.D, R8.2]
+  pins: [C13.1, L4.2, Q4.D, R8.2]
   trace_width: '0.254'
 - name: PRE_OE
   pins: [IC8.GPA7, Q16.G, R3.2, R75.2]
@@ -3940,10 +3895,10 @@ nets:
   pins: [IC1.SENSE, Q1.S, R4.2]
   trace_width: '0.254'
 - name: SENSE+
-  pins: [C34.1, R32.2, R44.2, R89.1, X2.-22.1]
+  pins: [C34.1, R44.2, R89.1, X2.-22.1]
   trace_width: '0.254'
 - name: SENSE-
-  pins: [C41.1, R54.2, R59.1, R96.2, X2.-21.1]
+  pins: [C41.1, R54.2, R96.2, X2.-21.1]
   trace_width: '0.254'
 - name: SENSE1+
   pins: [K_S1.2.S, X12.-5.1]
@@ -4043,10 +3998,10 @@ nets:
 - name: TRIM_NR
   pins: [C58.1, IC9.TRIM/NR]
   trace_width: '0.254'
-- name: UD
+- name: UDN
   pins: [IC17.UD-, R124.2]
   trace_width: '0.254'
-- name: UD_2
+- name: UDP
   pins: [IC17.UD+, R125.2]
   trace_width: '0.254'
 - name: U_MON
@@ -4101,11 +4056,11 @@ nets:
 - name: VBUS1
   pins: [C82.1, FB5.2, IC17.VBUS1]
   trace_width: '0.254'
-- name: VO
-  pins: [IC34.VO+, R175.1, SP2.+]
-  trace_width: '0.254'
-- name: VO_2
+- name: VON
   pins: [IC34.VO-, R169.1, SP2.-]
+  trace_width: '0.254'
+- name: VOP
+  pins: [IC34.VO+, R175.1, SP2.+]
   trace_width: '0.254'
 - name: WATCHDOG
   pins: [IC31.WDI, MCU.-PWML.5(PE3)]
@@ -4227,9 +4182,6 @@ positions:
 - ref: C119
   x: 241.31
   y: 10.48
-- ref: C12
-  x: 105.98
-  y: 94.68
 - ref: C120
   x: 263.28
   y: 3.49
@@ -4331,10 +4283,6 @@ positions:
   x: 144.59
   y: 130.56
   rot: 90.0
-- ref: C144
-  x: 143.7
-  y: 133.6
-  rot: 180.0
 - ref: C145
   x: 162.5
   y: 129.1
@@ -5444,10 +5392,6 @@ positions:
   x: 320.6
   y: 42.48
   rot: 270.0
-- ref: R14
-  x: 116.52
-  y: 120.78
-  rot: 270.0
 - ref: R140
   x: 236.99
   y: 17.34
@@ -5557,10 +5501,6 @@ positions:
   x: 119.89
   y: 15.24
   rot: 180.0
-- ref: R167
-  x: 148.65
-  y: 133.6
-  rot: 180.0
 - ref: R168
   x: 160.72
   y: 125.73
@@ -5622,9 +5562,6 @@ positions:
   x: 113.09
   y: 146.3
   rot: 270.0
-- ref: R2
-  x: 150.05
-  y: 80.39
 - ref: R20
   x: 104.01
   y: 141.67
@@ -5675,10 +5612,6 @@ positions:
   x: 33.72
   y: 116.9
   rot: 90.0
-- ref: R32
-  x: 50.67
-  y: 118.11
-  rot: 180.0
 - ref: R33
   x: 108.58
   y: 78.87
@@ -5782,9 +5715,6 @@ positions:
 - ref: R58
   x: 56.07
   y: 122.42
-- ref: R59
-  x: 50.67
-  y: 127.06
 - ref: R6
   x: 129.54
   y: 112.52
@@ -6124,10 +6054,6 @@ positions:
   x: 115.76
   y: 29.27
   rot: 90.0
-- ref: ZD15
-  x: 161.48
-  y: 144.02
-  rot: 270.0
 - ref: ZD16
   x: 88.2
   y: 145.86

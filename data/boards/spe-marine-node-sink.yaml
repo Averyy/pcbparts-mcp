@@ -1,0 +1,1231 @@
+name: SPE Marine Node Sink
+slug: spe-marine-node-sink
+source: Scottapotamas/spe-marine-node
+format: kicad7
+description: 10BASE-T1L single-pair Ethernet MAC-PHY (ADIN1110) with Wurth STST transformer and 25 MHz oscillator
+tags: [current-sensing, ethernet, power-supply]
+key_ics: [ADIN1110, TPS26625, TLVM23625RDNR, INA186A3]
+outline:
+  width_mm: 38.0
+  height_mm: 65.0
+design_rules:
+  layers: 2
+  min_trace: 0.25mm
+  min_clearance: 0.15mm
+  min_drill: 0.3mm
+  min_via: 0.5mm
+components:
+- ref: C1
+  value: 56nF
+  footprint: CAPC1608X90N
+  manufacturer: KEMET
+  mpn: C0603C563K5RACTU
+  dielectric: X7R
+- ref: C10
+  value: 22pF
+  footprint: CAPC1608X90N
+  manufacturer: MULTICOMP
+  mpn: MC0603N220K500CT
+  dielectric: X7R
+- ref: C11
+  value: 22pF
+  footprint: CAPC1608X90N
+  manufacturer: MULTICOMP
+  mpn: MC0603N220K500CT
+  dielectric: X7R
+- ref: C12
+  value: 100nF
+  footprint: CAPC1005X60N
+  manufacturer: TDK
+  mpn: CGA2B3X7R1H104K050BB
+  dielectric: X7R
+  decouples: U4
+- ref: C13
+  value: 10nF
+  footprint: CAPC1005X60N
+  manufacturer: KEMET
+  mpn: C0402C103K5RACTU
+  dielectric: X7R
+  decouples: U4
+- ref: C14
+  value: 100nF
+  footprint: CAPC1005X60N
+  manufacturer: TDK
+  mpn: CGA2B3X7R1H104K050BB
+  dielectric: X7R
+  decouples: U4
+- ref: C15
+  value: 10nF
+  footprint: CAPC1005X60N
+  manufacturer: KEMET
+  mpn: C0402C103K5RACTU
+  dielectric: X7R
+  decouples: U4
+- ref: C16
+  value: 100nF
+  footprint: CAPC1005X60N
+  manufacturer: TDK
+  mpn: CGA2B3X7R1H104K050BB
+  dielectric: X7R
+  decouples: U4
+- ref: C17
+  value: 10nF
+  footprint: CAPC1005X60N
+  manufacturer: KEMET
+  mpn: C0402C103K5RACTU
+  dielectric: X7R
+  decouples: U4
+- ref: C18
+  value: 10uF
+  footprint: CAPC2012X110N
+  manufacturer: MULTICOMP
+  mpn: MC0805B106K6R3CT
+  dielectric: X7R
+- ref: C19
+  value: 100nF
+  footprint: CAPC1005X60N
+  manufacturer: TDK
+  mpn: CGA2B3X7R1H104K050BB
+  dielectric: X7R
+  decouples: U5
+- ref: C2
+  value: 10uF
+  footprint: CAPC2012X110N
+  manufacturer: MULTICOMP
+  mpn: MC0805B106K6R3CT
+  dielectric: X7R
+- ref: C20
+  value: 100nF
+  footprint: CAPC1005X60N
+  manufacturer: TDK
+  mpn: CGA2B3X7R1H104K050BB
+  dielectric: X7R
+  decouples: IC1
+- ref: C21
+  value: 10uF
+  footprint: CAPC2012X110N
+  manufacturer: MULTICOMP
+  mpn: MC0805B106K6R3CT
+  dielectric: X7R
+  decouples: U6
+- ref: C22
+  value: 220nF
+  footprint: CAPC1608X90N
+  manufacturer: TDK
+  mpn: C1608X7R1C224K080AC
+  dielectric: X7R
+- ref: C23
+  value: 100nF
+  footprint: CAPC1608X90N
+  manufacturer: KEMET
+  mpn: C0603C104K5RACAUTO
+  dielectric: X7R
+- ref: C24
+  value: 220nF
+  footprint: CAPC1608X90N
+  manufacturer: TDK
+  mpn: C1608X7R1C224K080AC
+  dielectric: X7R
+- ref: C25
+  value: 470nF
+  footprint: CAPC2012X110N
+  manufacturer: AVX
+  mpn: 08051C474K4T4A
+  dielectric: X7R
+  voltage: 100V
+- ref: C26
+  value: 22uF
+  footprint: CAPC2012X110N
+  manufacturer: muRata
+  mpn: GRM21BR61E226ME44L
+  dielectric: X5R
+- ref: C27
+  value: 1uF
+  footprint: CAPC1005X60N
+  manufacturer: TDK
+  mpn: C1005X5R1V105K050BC
+  dielectric: X5R
+- ref: C28
+  value: 1nF
+  footprint: CAPC1005X60N
+  manufacturer: KEMET
+  mpn: C0402C102K5RACTU
+  dielectric: X7R
+- ref: C29
+  value: 1nF
+  footprint: CAPC3216X135N
+  manufacturer: KYOCERA AVX
+  mpn: KGM31AR73D102KU
+  dielectric: X7R
+  voltage: 2000V
+- ref: C3
+  value: 330pF
+  footprint: CAPC1005X60N
+  manufacturer: muRata
+  mpn: GRM155R71H331KA01D
+  dielectric: X7R
+- ref: C30
+  value: 1nF
+  footprint: CAPC3216X135N
+  manufacturer: KYOCERA AVX
+  mpn: KGM31AR73D102KU
+  dielectric: X7R
+  voltage: 2000V
+- ref: C31
+  value: 10uF
+  footprint: CAPC2012X110N
+  manufacturer: Murata Electronics
+  mpn: GRM21BR61H106ME43L
+  dielectric: X5R
+  voltage: 50V
+- ref: C32
+  value: 10nF
+  footprint: CAPC1005X60N
+  manufacturer: KEMET
+  mpn: C0402C103K5RACTU
+  dielectric: X7R
+- ref: C4
+  value: 100nF
+  footprint: CAPC1005X60N
+  manufacturer: TDK
+  mpn: CGA2B3X7R1H104K050BB
+  dielectric: X7R
+- ref: C5
+  value: 22uF
+  footprint: CAPC2012X110N
+  manufacturer: muRata
+  mpn: GRM21BR61E226ME44L
+  dielectric: X5R
+- ref: C6
+  value: 100nF
+  footprint: CAPC1005X60N
+  manufacturer: TDK
+  mpn: CGA2B3X7R1H104K050BB
+  dielectric: X7R
+- ref: C7
+  value: 1uF
+  footprint: CAPC1005X60N
+  manufacturer: TDK
+  mpn: C1005X5R1V105K050BC
+  dielectric: X5R
+- ref: C8
+  value: 100nF
+  footprint: CAPC1005X60N
+  manufacturer: TDK
+  mpn: CGA2B3X7R1H104K050BB
+  dielectric: X7R
+- ref: C9
+  value: 470nF
+  footprint: CAPC1005X60N
+  manufacturer: muRata
+  mpn: GRM155R61A474KE15
+  dielectric: X5R
+- ref: D1
+  value: LED
+  footprint: LEDC1608X80L40N
+  manufacturer: DIALIGHT
+  mpn: 5988070107F
+- ref: D2
+  value: LED
+  footprint: LEDC1608X80L40N
+  manufacturer: DIALIGHT
+  mpn: 5988040107F
+- ref: D3
+  value: LED
+  footprint: LEDC1608X80L40N
+  manufacturer: DIALIGHT
+  mpn: 5988091107F
+- ref: D4
+  value: CD-HD2006L
+  footprint: CD-HD2x(L)
+  manufacturer: Bourns Inc
+  mpn: CD-HD2006L
+  pin_count: 4
+- ref: D5
+  value: LED
+  footprint: LEDC1608X80L40N
+  manufacturer: DIALIGHT
+  mpn: 5988010107F
+- ref: D6
+  value: B240Q-13-F
+  footprint: SODFL5436X262N
+  manufacturer: DIODES
+  mpn: B240Q-13-F
+- ref: D7
+  value: D1213A
+  footprint: SOT95P240X110-3L16N
+  manufacturer: Diodes Incorporated
+  mpn: D1213A-02SOL-7
+  pin_count: 3
+- ref: IC1
+  value: AT24C02C
+  footprint: SOIC127P600X330-8L2N
+  manufacturer: ATMEL
+  mpn: AT24C02C-SSHM
+  pin_count: 8
+- ref: J1
+  value: 1x5 header
+  footprint: CUI_TBL009-254-03
+  manufacturer: CUI Devices
+  mpn: TBL009-254-03GY-2GY
+  pin_count: 3
+- ref: L1
+  value: WE-STST_74930000
+  footprint: WE-STST
+  manufacturer: Wurth Elektronik
+  mpn: '74930000'
+  pin_count: 7
+- ref: L2
+  value: 34uH
+  footprint: WE-MCRI-1040
+  manufacturer: "W\xFCrth Elektronik"
+  mpn: '7448991470'
+  pin_count: 4
+- ref: L3
+  value: 80uH
+  footprint: WE-SL2
+  manufacturer: Wurth Elektronik
+  mpn: '744222'
+  pin_count: 4
+- ref: P2
+  value: 1x2 header
+  footprint: '61300211121'
+  manufacturer: WURTH ELECTRONIK
+  mpn: '61300211121'
+- ref: Q1
+  value: 2N7002P
+  footprint: SOT95P240X110-3L16N
+  manufacturer: Fairchild
+  mpn: 2N7002,215
+  pin_count: 3
+- ref: R1
+  value: 1Mohm
+  footprint: RESC1005X40N
+  manufacturer: VISHAY
+  mpn: CRCW04021M00FKED
+- ref: R10
+  value: 1.5kohm
+  footprint: RESC1005X40N
+  manufacturer: VISHAY
+  mpn: CRCW04021K50FKED
+  pullup: U4.TEST1
+- ref: R11
+  value: 10kohm
+  footprint: RESC1608X50N
+  manufacturer: TE CONNECTIVITY
+  mpn: CRGH0603F10K
+- ref: R12
+  value: 100kohm
+  footprint: RESC1005X40N
+  manufacturer: PANASONIC
+  mpn: ERJ2RKF1003X
+  pullup: IC1.WP
+- ref: R13
+  value: 4K7_QUAD_ARRAY_1608M
+  footprint: R_Array_Concave_4x1608M
+  manufacturer: PANASONIC
+  mpn: EXB38V472JV
+  pin_count: 8
+- ref: R14
+  value: 1.5kohm
+  footprint: RESC1005X40N
+  manufacturer: VISHAY
+  mpn: CRCW04021K50FKED
+  pullup: /Ethernet MAC+PHY/nINT
+- ref: R15
+  value: 4.7kohm
+  footprint: RESC1608X50N
+  manufacturer: MULTICOMP
+  mpn: MC0063W060354K7
+  pullup: SL4.2
+- ref: R16
+  value: 1kohm
+  footprint: RESC1608X50N
+  manufacturer: MULTICOMP
+  mpn: MCHP03W8F1001T5E
+- ref: R17
+  value: 2.4kohm
+  footprint: RESC1608X50N
+  manufacturer: MULTICOMP
+  mpn: MC0063W060312K4
+- ref: R18
+  value: 5.1kohm
+  footprint: RESC1005X40N
+  manufacturer: VISHAY
+  mpn: CRCW04025K10FKED
+- ref: R19
+  value: 4K7_QUAD_ARRAY_1608M
+  footprint: R_Array_Concave_4x1608M
+  manufacturer: PANASONIC
+  mpn: EXB38V472JV
+  pin_count: 8
+  nc_pins: {'4': '4', '5': '5'}
+- ref: R2
+  value: 470kohm
+  footprint: RESC1005X40N
+  manufacturer: PANASONIC
+  mpn: ERJ2GEJ474X
+  pulldown: U2.-
+- ref: R20
+  value: 10.2kohm
+  footprint: RESC1608X50N
+  manufacturer: YAGEO
+  mpn: RC0603FR-0710K2L
+- ref: R21
+  value: 1kohm
+  footprint: RESC1608X50N
+  manufacturer: MULTICOMP
+  mpn: MCHP03W8F1001T5E
+- ref: R22
+  value: 49.9ohm
+  footprint: RESC1005X40N
+  manufacturer: PANASONIC
+  mpn: ERJ-2RKD49R9X
+- ref: R23
+  value: 10.2kohm
+  footprint: RESC1608X50N
+  manufacturer: YAGEO
+  mpn: RC0603FR-0710K2L
+- ref: R24
+  value: 49.9ohm
+  footprint: RESC1005X40N
+  manufacturer: PANASONIC
+  mpn: ERJ-2RKD49R9X
+- ref: R25
+  value: 5.1kohm
+  footprint: RESC1005X40N
+  manufacturer: VISHAY
+  mpn: CRCW04025K10FKED
+- ref: R26
+  value: 100ohm
+  footprint: RESC1608X50N
+  manufacturer: MULTICOMP
+  mpn: MC0063W06035100R
+- ref: R27
+  value: R01_3216M
+  footprint: RESC3216X60N
+  manufacturer: Vishay
+  mpn: WSLP1206R0100FEA
+- ref: R28
+  value: 1kohm
+  footprint: RESC1608X50N
+  manufacturer: MULTICOMP
+  mpn: MCHP03W8F1001T5E
+- ref: R29
+  value: 1Mohm
+  footprint: RESC1608X50N
+  manufacturer: VISHAY DRALORIC
+  mpn: CRCW06031M00FKEA
+- ref: R3
+  value: 10kohm
+  footprint: RESC1005X40N
+  manufacturer: VISHAY
+  mpn: CRCW040210K0FKED
+- ref: R30
+  value: 10kohm
+  footprint: RESC1005X40N
+  manufacturer: VISHAY
+  mpn: CRCW040210K0FKED
+  pulldown: U7.FB
+- ref: R31
+  value: 15kohm
+  footprint: RESC1005X40N
+  manufacturer: PANASONIC
+  mpn: ERJ2RKF1502X
+  pulldown: U7.RT
+- ref: R32
+  value: 26.1kohm
+  footprint: RESC1005X40N
+  manufacturer: Vishay Dale
+  mpn: CRCW040226K1FKEDHP
+- ref: R33
+  value: 40.2kohm
+  footprint: RESC1005X40N
+  manufacturer: Panasonic
+  mpn: ERJ2RKF4022X
+- ref: R34
+  value: 13kohm
+  footprint: RESC1005X40N
+  manufacturer: Yageo
+  mpn: RC0402FR-0713KL
+- ref: R35
+  value: 680kohm
+  footprint: RESC1005X40N
+  manufacturer: Yageo
+  mpn: RC0402FR-07680KL
+- ref: R36
+  value: 36kohm
+  footprint: RESC1005X40N
+  manufacturer: Panasonic
+  mpn: ERA-2AEB363X
+- ref: R4
+  value: 470kohm
+  footprint: RESC1005X40N
+  manufacturer: PANASONIC
+  mpn: ERJ2GEJ474X
+- ref: R5
+  value: 0ohm
+  footprint: RESC1005X40N
+  manufacturer: VISHAY
+  mpn: CRCW04020000Z0ED
+- ref: R6
+  value: 10kohm
+  footprint: RESC1005X40N
+  manufacturer: VISHAY
+  mpn: CRCW040210K0FKED
+  pulldown: Q1.G
+- ref: R7
+  value: 9.09kohm
+  footprint: RESC1608X50N
+  manufacturer: MULTICOMP
+  mpn: MCWF06W9091BTL
+- ref: R8
+  value: 20kohm
+  footprint: RESC1608X50N
+  manufacturer: TE CONNECTIVITY
+  mpn: CPF-A-0603B20KE1
+- ref: R9
+  value: 22ohm
+  footprint: RESC1608X50N
+  manufacturer: MULTICOMP
+  mpn: MC0063W060314R22
+- ref: SL2
+  value: SOLDER-LINK-2-TINY
+  footprint: SJ1005-2N
+- ref: SL3
+  value: SOLDER-LINK-2-TINY
+  footprint: SJ1005-2N
+- ref: SL4
+  value: SOLDER-LINK-2-TINY
+  footprint: SJ1005-2N
+- ref: SL5
+  value: SOLDER-LINK-2-TINY
+  footprint: SJ1005-2N
+- ref: SL6
+  value: SOLDER-LINK-2-TINY
+  footprint: SJ1005-2N
+- ref: SL7
+  value: SOLDER-LINK-2-TINY
+  footprint: SJ1005-2N
+- ref: TEST1
+  value: PROBE_PAD
+  footprint: TP200
+- ref: U1
+  value: AP7375-33
+  footprint: SOT95P240X110-3L16N
+  manufacturer: DIODES INCORPORATED
+  mpn: AP7375-33SA-7
+  pin_count: 3
+- ref: U2
+  value: MCP65R41T
+  footprint: SOT95P240X110-6L16N
+  mpn: MCP65R41T-1202E/CHY
+  manufacturer: Microchip
+  pin_count: 6
+- ref: U3
+  value: ATL431LIB
+  footprint: SOT95P240X110-3L16N
+  manufacturer: TEXAS INSTRUMENTS
+  mpn: ATL431LIBIDBZR
+  pin_count: 3
+- ref: U4
+  value: ADIN1110
+  footprint: QFN50P600X600X100-40T350X350N
+  manufacturer: ANALOG DEVICES
+  mpn: ADIN1110BCPZ-R7
+  pin_count: 41
+  nc_pins: {CLK25_REF: '7', NC@10: '10', NC@11: '11', NC@18: '18', NC@21: '21', TEST2: '27', NC@28: '28', NC@32: '32', NC@34: '34',
+    NC@36: '36', NC@39: '39', TS_CAPT: '40'}
+- ref: U5
+  value: INA186A3
+  footprint: SOT23-8P65_280X145L45X30N
+  manufacturer: TEXAS INSTRUMENTS
+  mpn: INA186A3IDDFR
+  pin_count: 8
+  nc_pins: {NC: '6'}
+- ref: U6
+  value: AP2112K-3.3
+  footprint: SOT95P280X145-5L30N
+  manufacturer: DIODES INCORPORATED
+  mpn: AP2112K-3.3TRG1
+  pin_count: 5
+  nc_pins: {NC: '4'}
+- ref: U7
+  value: TLVM23625RDNR
+  footprint: QFN50P450X350X200-11-FCMOD11
+  manufacturer: TEXAS INSTRUMENTS
+  mpn: TLVM23625RDNR
+  pin_count: 11
+  nc_pins: {PGOOD: '1', SW@5: '5', SW@6: '6', BOOT: '7'}
+- ref: U8
+  value: TPS26625
+  footprint: SON50P300X300X90-11T240X165N_RELIEF
+  manufacturer: Texas Instruments
+  mpn: TPS26625DRCR
+  pin_count: 11
+  nc_pins: {nSHDN: '4', nFLT: '9'}
+- ref: X1
+  value: RH100-25.000-13-F-0715
+  footprint: OSCCC320X250X60L90X100N
+  manufacturer: Raltron Electronics
+  mpn: RH100-25.000-13-F-0715-EXT-TR-NS1
+  pin_count: 4
+- ref: X2
+  value: MICROMOD_FUNCTION_BOARD_EDGE
+  footprint: M.2-MICROMOD-FN-CARD-EDGE
+  pin_count: 44
+  nc_pins: {DFU_FC_TX: '4', DFU_FC_RX: '6', nDFU_ACTIVE: '10', FUNC_TX: '13', FUNC_RX: '15', FUNC_RTS: '16', FUNC_CTS: '18',
+    nI2C_INT: '23', USBHOST_D+: '35', USBHOST_D-: '37', CAN_TX: '41', CAN_RX: '43', F2/PWM: '51', F3: '53', F4: '55', F6: '59',
+    F7: '61', nDFU_BOOT: '66', nDFU_RST: '68', USB_VIN: '70', PWR_EN: '71', 3V3: '73'}
+nets:
+- name: +3.3V
+  pins:
+  - C12.1
+  - C13.1
+  - C14.1
+  - C15.1
+  - C16.1
+  - C17.1
+  - C19.1
+  - C20.1
+  - C21.1
+  - IC1.VCC
+  - R10.1
+  - R12.1
+  - R13.1
+  - R13.2
+  - R13.3
+  - R13.4
+  - R14.1
+  - R15.1
+  - U4.AVDD_H@16
+  - U4.AVDD_H@17
+  - U4.AVDD_L
+  - U4.VDDIO
+  - U5.EN
+  - U5.VCC
+  - U6.VOUT
+- name: +POWER
+  pins:
+  - C18.1
+  - D6.C
+  - P2.P2
+  - R11.1
+  - U6.VIN
+  - X2.VCC@72
+  - X2.VCC@74
+- name: /Ethernet MAC+PHY/CIPO
+  pins: [SL4.1, U4.SDO/SPI_CFG0, X2.SPI_SDO]
+- name: /Ethernet MAC+PHY/CLK
+  pins: [U4.SCLK, X2.SPI_SCK]
+- name: /Ethernet MAC+PHY/COPI
+  pins: [U4.SDI, X2.SPI_SDI]
+- name: /Ethernet MAC+PHY/DATA+
+  pins: [C24.2, D7.A1, R24.1, R25.1]
+- name: /Ethernet MAC+PHY/DATA-
+  pins: [C22.2, D7.C2, R18.1, R22.1]
+- name: /Ethernet MAC+PHY/nCS
+  pins: [U4.nCS, X2.F1/nCS]
+- name: /Ethernet MAC+PHY/nINT
+  pins: [R14.2, U4.nINT, X2.F0/nINT]
+- name: /Ethernet MAC+PHY/nRESET
+  pins: [U4.nRESET, X2.F5]
+- name: /MicroMod Function Board/ANALOG
+  pins: [C28.1, U5.Vout, X2.A0]
+- name: /MicroMod Function Board/SCL
+  pins: [IC1.SCL, X2.I2C_SCL]
+- name: /MicroMod Function Board/SDA
+  pins: [IC1.SDA, X2.I2C_SDA]
+- name: /PoDL Device Handling/PoDL+
+  pins:
+  - C1.1
+  - D4.+
+  - R1.1
+  - R35.1
+  - R9.1
+  - TEST1.PAD
+  - U1.VIN
+  - U8.IN
+- name: Earth
+  pins: [C29.2, C30.1, J1.Pin_1@1, R29.1]
+- name: GND
+  pins:
+  - C1.2
+  - C10.2
+  - C11.2
+  - C12.2
+  - C13.2
+  - C14.2
+  - C15.2
+  - C16.2
+  - C17.2
+  - C18.2
+  - C19.2
+  - C2.2
+  - C20.2
+  - C21.2
+  - C23.2
+  - C26.2
+  - C27.2
+  - C28.2
+  - C3.2
+  - C30.2
+  - C31.2
+  - C4.2
+  - C5.2
+  - C6.2
+  - C7.2
+  - C8.2
+  - C9.2
+  - D1.C
+  - D2.C
+  - D3.C
+  - D4.-
+  - D5.C
+  - D7.3
+  - IC1.GND
+  - P2.P1
+  - Q1.S
+  - R19.1
+  - R19.2
+  - R19.3
+  - R2.2
+  - R29.2
+  - R30.2
+  - R31.2
+  - R6.2
+  - SL2.2
+  - U1.GND
+  - U2.V-
+  - U4.EP(GND)@41
+  - U5.GND
+  - U5.REF
+  - U6.GND
+  - U7.GND
+  - U8.GND
+  - X1.2
+  - X1.4
+  - X2.GND@1
+  - X2.GND@2
+  - X2.GND@33
+  - X2.GND@39
+  - X2.GND@45
+  - X2.GND@75
+  - X2.GND@8
+- name: Net-(C22-Pad1)
+  pins: [C22.1, L1.1]
+- name: Net-(C23-Pad1)
+  pins: [C23.1, L1.5]
+- name: Net-(C24-Pad1)
+  pins: [C24.1, L1.2]
+- name: Net-(C25-Pad1)
+  pins: [C25.1, L1.4]
+- name: Net-(C25-Pad2)
+  pins: [C25.2, L1.3, R26.1]
+- name: Net-(C29-Pad1)
+  pins: [C29.1, R26.2]
+- name: Net-(D1-PadA)
+  pins: [D1.A, R16.1]
+- name: Net-(D2-PadA)
+  pins: [D2.A, R17.1]
+- name: Net-(D3-PadA)
+  pins: [D3.A, R21.1]
+- name: "Net-(D4-\u223F-Pad2)"
+  pins: ["D4.\u223F@2", L2.4]
+- name: "Net-(D4-\u223F-Pad3)"
+  pins: ["D4.\u223F@3", L2.1]
+- name: Net-(D5-PadA)
+  pins: [D5.A, R28.2]
+- name: Net-(IC1-A0)
+  pins: [IC1.A0, X2.EEPROM_A0]
+- name: Net-(IC1-A1)
+  pins: [IC1.A1, X2.EEPROM_A1]
+- name: Net-(IC1-A2)
+  pins: [IC1.A2, X2.EEPROM_A2]
+- name: Net-(IC1-WP)
+  pins: [IC1.WP, R12.2, SL2.1, X2.EEPROM_WP]
+- name: Net-(J1-Pin_2)
+  pins: [J1.Pin_2@2, L3.2]
+- name: Net-(J1-Pin_3)
+  pins: [J1.Pin_3@3, L3.1]
+- name: Net-(L1-Pad6)
+  pins: [L1.6, L2.2, L3.4]
+- name: Net-(L1-Pad7)
+  pins: [L1.7, L2.3, L3.3]
+- name: Net-(Q1-D)
+  pins: [Q1.D, R8.2, U3.A]
+- name: Net-(Q1-G)
+  pins: [Q1.G, R5.2, R6.1]
+- name: Net-(R13-Pad5)
+  pins: [R13.5, SL3.2]
+- name: Net-(R13-Pad6)
+  pins: [R13.6, SL6.2]
+- name: Net-(R13-Pad7)
+  pins: [R13.7, SL7.2]
+- name: Net-(R13-Pad8)
+  pins: [R13.8, SL5.2]
+- name: Net-(R15-Pad2)
+  pins: [R15.2, SL4.2]
+- name: Net-(R4-Pad2)
+  pins: [R4.2, R5.1, U2.1]
+- name: Net-(U1-VOUT)
+  pins: [C2.1, U1.VOUT, U2.V+]
+- name: Net-(U2-+)
+  pins: [R3.2, R4.1, U2.+]
+- name: Net-(U2--)
+  pins: [C3.1, R1.2, R2.1, U2.-]
+- name: Net-(U2-REF)
+  pins: [R3.1, U2.REF]
+- name: Net-(U3-C)
+  pins: [R7.1, R9.2, U3.C]
+- name: Net-(U3-REF)
+  pins: [R7.2, R8.1, U3.REF]
+- name: Net-(U4-CEXT_2)
+  pins: [C6.1, U4.CEXT_2]
+- name: Net-(U4-CEXT_3)
+  pins: [C7.1, U4.CEXT_3]
+- name: Net-(U4-DLDO_1P1)
+  pins: [C8.1, C9.1, U4.DLDO_1P1, U4.DVDD_1P1]
+- name: Net-(U4-LED_0)
+  pins: [R16.2, R19.6, U4.LED_0]
+- name: Net-(U4-LED_1)
+  pins: [R17.2, R19.8, U4.LED_1]
+- name: Net-(U4-LINK_ST)
+  pins: [R19.7, R21.2, U4.LINK_ST]
+- name: Net-(U4-RXN)
+  pins: [R18.2, R20.1, U4.RXN]
+- name: Net-(U4-RXP)
+  pins: [R23.2, R25.2, U4.RXP]
+- name: Net-(U4-SPI_CFG1)
+  pins: [SL3.1, U4.SPI_CFG1]
+- name: Net-(U4-TEST1)
+  pins: [R10.2, U4.TEST1]
+- name: Net-(U4-TS_TIMER/MS_SEL)
+  pins: [SL5.1, U4.TS_TIMER/MS_SEL]
+- name: Net-(U4-TXN)
+  pins: [R22.2, R23.1, U4.TXN]
+- name: Net-(U4-TXP)
+  pins: [R20.2, R24.2, U4.TXP]
+- name: Net-(U4-XTAL_I/CLK_IN)
+  pins: [C10.1, U4.XTAL_I/CLK_IN, X1.3]
+- name: Net-(U4-XTAL_O)
+  pins: [C11.1, U4.XTAL_O, X1.1]
+- name: Net-(U4-nSWPD_EN)
+  pins: [SL6.1, U4.nSWPD_EN]
+- name: Net-(U4-nTX2P4_EN)
+  pins: [SL7.1, U4.nTX2P4_EN]
+- name: Net-(U5-S+)
+  pins: [C26.1, C5.1, R27.1, R33.1, U5.S+, U7.VOUT]
+- name: Net-(U5-S-)
+  pins: [D6.A, R27.2, R28.1, U5.S-]
+- name: Net-(U6-EN)
+  pins: [R11.2, U6.EN]
+- name: Net-(U7-EN)
+  pins: [C31.1, C4.1, U7.EN, U7.VIN, U8.OUT]
+- name: Net-(U7-FB)
+  pins: [R30.1, R33.2, U7.FB]
+- name: Net-(U7-RT)
+  pins: [R31.1, U7.RT]
+- name: Net-(U7-VCC)
+  pins: [C27.1, U7.VCC]
+- name: Net-(U8-EP)
+  pins: [C32.2, R32.2, R34.2, U8.EP@11, U8.RTN]
+- name: Net-(U8-ILIM)
+  pins: [R34.1, U8.ILIM]
+- name: Net-(U8-OVP)
+  pins: [R32.1, R36.2, U8.OVP]
+- name: Net-(U8-ULVO)
+  pins: [R35.2, R36.1, U8.ULVO]
+- name: Net-(U8-dVdT)
+  pins: [C32.1, U8.dVdT]
+positions:
+- ref: C1
+  x: 127.75
+  y: 80.0
+  rot: 90.0
+- ref: C10
+  x: 117.5
+  y: 73.5
+  rot: 180.0
+- ref: C11
+  x: 117.5
+  y: 67.0
+- ref: C12
+  x: 106.25
+  y: 61.75
+  rot: 180.0
+- ref: C13
+  x: 106.25
+  y: 63.0
+  rot: 180.0
+- ref: C14
+  x: 109.75
+  y: 77.75
+  rot: -90.0
+- ref: C15
+  x: 108.5
+  y: 77.75
+  rot: -90.0
+- ref: C16
+  x: 103.75
+  y: 69.0
+  rot: 180.0
+- ref: C17
+  x: 103.75
+  y: 67.75
+  rot: 180.0
+- ref: C18
+  x: 103.0
+  y: 84.75
+- ref: C19
+  x: 113.75
+  y: 94.25
+  rot: 90.0
+- ref: C2
+  x: 121.25
+  y: 77.25
+  rot: -90.0
+- ref: C20
+  x: 102.0
+  y: 97.5
+  rot: 180.0
+- ref: C21
+  x: 103.0
+  y: 77.75
+- ref: C22
+  x: 121.25
+  y: 62.75
+  rot: 180.0
+- ref: C23
+  x: 133.22
+  y: 62.75
+- ref: C24
+  x: 121.25
+  y: 60.75
+  rot: 180.0
+- ref: C25
+  x: 123.75
+  y: 57.25
+  rot: 90.0
+- ref: C26
+  x: 124.25
+  y: 95.5
+  rot: -90.0
+- ref: C27
+  x: 134.25
+  y: 97.75
+- ref: C28
+  x: 119.25
+  y: 94.25
+  rot: -90.0
+- ref: C29
+  x: 119.0
+  y: 56.75
+  rot: 90.0
+- ref: C3
+  x: 119.0
+  y: 81.25
+  rot: -90.0
+- ref: C30
+  x: 116.25
+  y: 56.75
+  rot: -90.0
+- ref: C31
+  x: 134.25
+  y: 89.25
+  rot: 90.0
+- ref: C32
+  x: 123.25
+  y: 90.75
+- ref: C4
+  x: 134.25
+  y: 91.75
+- ref: C5
+  x: 121.75
+  y: 95.5
+  rot: -90.0
+- ref: C6
+  x: 106.25
+  y: 64.25
+  rot: 180.0
+- ref: C7
+  x: 106.25
+  y: 65.5
+  rot: 180.0
+- ref: C8
+  x: 103.75
+  y: 71.5
+  rot: 180.0
+- ref: C9
+  x: 103.75
+  y: 70.25
+  rot: 180.0
+- ref: D1
+  x: 107.5
+  y: 41.75
+  rot: -90.0
+- ref: D2
+  x: 102.5
+  y: 41.75
+  rot: -90.0
+- ref: D3
+  x: 105.0
+  y: 41.75
+  rot: -90.0
+- ref: D4
+  x: 132.0
+  y: 82.25
+  rot: 180.0
+- ref: D5
+  x: 110.0
+  y: 41.75
+  rot: -90.0
+- ref: D6
+  x: 110.5
+  y: 89.0
+- ref: D7
+  x: 117.25
+  y: 61.75
+  rot: -90.0
+- ref: IC1
+  x: 107.5
+  y: 95.5
+  rot: 90.0
+- ref: J1
+  x: 121.54
+  y: 51.58
+  rot: 180.0
+- ref: L1
+  x: 129.26
+  y: 58.85
+- ref: L2
+  x: 129.25
+  y: 70.75
+  rot: 180.0
+- ref: L3
+  x: 131.25
+  y: 47.5
+  rot: -90.0
+- ref: P2
+  x: 103.0
+  y: 90.53
+  rot: 180.0
+- ref: Q1
+  x: 116.0
+  y: 84.5
+  rot: 90.0
+- ref: R1
+  x: 121.5
+  y: 81.25
+  rot: 90.0
+- ref: R10
+  x: 103.75
+  y: 74.5
+- ref: R11
+  x: 106.0
+  y: 81.25
+  rot: -90.0
+- ref: R12
+  x: 102.0
+  y: 96.0
+- ref: R13
+  x: 107.5
+  y: 55.25
+  rot: -90.0
+- ref: R14
+  x: 103.75
+  y: 73.25
+- ref: R15
+  x: 121.3
+  y: 73.5
+  rot: -90.0
+- ref: R16
+  x: 107.5
+  y: 50.0
+  rot: -90.0
+- ref: R17
+  x: 102.5
+  y: 50.0
+  rot: -90.0
+- ref: R18
+  x: 111.97
+  y: 61.75
+  rot: -90.0
+- ref: R19
+  x: 103.25
+  y: 55.25
+  rot: 90.0
+- ref: R2
+  x: 120.25
+  y: 81.25
+  rot: -90.0
+- ref: R20
+  x: 110.75
+  y: 64.0
+  rot: 180.0
+- ref: R21
+  x: 105.0
+  y: 50.0
+  rot: -90.0
+- ref: R22
+  x: 113.25
+  y: 61.75
+  rot: -90.0
+- ref: R23
+  x: 111.5
+  y: 65.75
+  rot: 180.0
+- ref: R24
+  x: 109.5
+  y: 61.75
+  rot: -90.0
+- ref: R25
+  x: 110.75
+  y: 61.75
+  rot: -90.0
+- ref: R26
+  x: 121.25
+  y: 57.5
+  rot: -90.0
+- ref: R27
+  x: 117.0
+  y: 89.75
+  rot: 180.0
+- ref: R28
+  x: 110.0
+  y: 50.0
+  rot: 90.0
+- ref: R29
+  x: 113.75
+  y: 57.5
+  rot: -90.0
+- ref: R3
+  x: 112.75
+  y: 82.5
+  rot: 180.0
+- ref: R30
+  x: 134.25
+  y: 94.75
+- ref: R31
+  x: 134.25
+  y: 93.25
+- ref: R32
+  x: 125.5
+  y: 89.25
+  rot: 180.0
+- ref: R33
+  x: 134.25
+  y: 96.25
+  rot: 180.0
+- ref: R34
+  x: 125.5
+  y: 90.75
+  rot: 180.0
+- ref: R35
+  x: 125.5
+  y: 87.75
+  rot: 180.0
+- ref: R36
+  x: 123.25
+  y: 87.75
+  rot: 180.0
+- ref: R4
+  x: 112.75
+  y: 81.0
+  rot: 180.0
+- ref: R5
+  x: 112.75
+  y: 84.0
+- ref: R6
+  x: 112.75
+  y: 85.5
+  rot: 180.0
+- ref: R7
+  x: 121.25
+  y: 84.5
+  rot: 90.0
+- ref: R8
+  x: 119.25
+  y: 84.5
+  rot: -90.0
+- ref: R9
+  x: 127.75
+  y: 84.5
+  rot: -90.0
+- ref: SL2
+  x: 105.6
+  y: 96.6
+  rot: 180.0
+  side: back
+- ref: SL3
+  x: 105.6
+  y: 58.8
+  side: back
+- ref: SL4
+  x: 119.6
+  y: 76.0
+  side: back
+- ref: SL5
+  x: 105.6
+  y: 62.4
+  side: back
+- ref: SL6
+  x: 105.6
+  y: 60.0
+  side: back
+- ref: SL7
+  x: 105.6
+  y: 61.2
+  side: back
+- ref: TEST1
+  x: 130.75
+  y: 83.5
+  rot: 180.0
+  side: back
+- ref: U1
+  x: 124.5
+  y: 80.0
+  rot: 90.0
+- ref: U2
+  x: 116.0
+  y: 80.0
+  rot: -90.0
+- ref: U3
+  x: 124.5
+  y: 84.5
+  rot: 90.0
+- ref: U4
+  x: 110.0
+  y: 72.0
+  rot: 180.0
+- ref: U5
+  x: 116.5
+  y: 94.25
+- ref: U6
+  x: 103.0
+  y: 81.25
+- ref: U7
+  x: 129.0
+  y: 95.5
+  rot: -90.0
+- ref: U8
+  x: 129.75
+  y: 89.25
+  rot: -90.0
+- ref: X1
+  x: 117.5
+  y: 70.25
+  rot: -90.0
+- ref: X2
+  x: 119.0
+  y: 104.0
+copper_pours:
+- net: +3.3V
+  layers: [F.Cu]
+- net: /PoDL Device Handling/PoDL+
+  layers: [F.Cu]
+- net: GND
+  layers: [B.Cu, F.Cu]
+- net: ''
+  layers: [B.Cu, F.Cu]
+  keepout: true

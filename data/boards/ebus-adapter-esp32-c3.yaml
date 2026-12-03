@@ -1,0 +1,558 @@
+name: eBUS Adapter (ESP32-C3)
+slug: ebus-adapter-esp32-c3
+source: esp-ebus/ebus-adapter-hardware
+format: kicad8
+description: 'Heating-system eBUS-to-WiFi adapter, bus powered: WiFi MCU module (ESP32-C3-MINI-1)'
+tags: [power-supply, signal-conditioning, wifi]
+key_ics: [ESP32-C3-MINI-1, ME3116, LMV358]
+outline:
+  width_mm: 44.2
+  height_mm: 32.6
+design_rules:
+  layers: 2
+  min_trace: 0.2mm
+  min_clearance: 0.2mm
+  min_drill: 0.3mm
+  min_via: 0.4mm
+components:
+- ref: C1
+  value: 100uF
+  footprint: Electrolytic-6.3x7.7
+  lcsc: C240562
+  voltage: 35V
+  decouples: U1
+- ref: C2
+  value: 100pF
+  footprint: '0603'
+  lcsc: C14858
+- ref: C3
+  value: 470uF
+  footprint: Electrolytic-6.3x7.7
+  lcsc: C3354
+  voltage: 6.3V
+  decouples: U3
+- ref: C4
+  value: 470nF
+  footprint: '0603'
+  lcsc: C1623
+  voltage: 25V
+- ref: C5
+  value: 10uF
+  footprint: '0603'
+  lcsc: C19702
+- ref: C6
+  value: 10uF
+  footprint: '0603'
+  lcsc: C19702
+  decouples: U2
+- ref: C7
+  value: 10uF
+  footprint: '0603'
+  lcsc: C19702
+  decouples: U3
+- ref: D1
+  value: LED
+  footprint: '0603'
+  lcsc: C2286
+- ref: D2
+  value: B5819W
+  footprint: SOD-123
+  lcsc: C8598
+- ref: D3
+  value: 9.1V
+  footprint: MELF
+  lcsc: C173488
+- ref: D4
+  value: B5819W
+  footprint: SOD-123
+  lcsc: C8598
+- ref: D5
+  value: LED
+  footprint: '0603'
+  lcsc: C2286
+- ref: D6
+  value: SS34
+  footprint: MELF
+  lcsc: C8678
+- ref: D7
+  value: LED
+  footprint: '0603'
+  lcsc: C2286
+- ref: D8
+  value: LED
+  footprint: '0603'
+  lcsc: C2286
+- ref: D9
+  value: B5819W
+  footprint: SOD-123
+  lcsc: C8598
+- ref: J1
+  value: KF2EDGK
+  footprint: CONN-TH_P5.08_HT508R-5.08-2P
+  lcsc: C577832
+- ref: J2
+  value: 1x5 1.27mm header
+  footprint: 1X5_P1.27mm
+  pin_count: 5
+- ref: J3
+  value: USB-C
+  footprint: USB-C
+  lcsc: C165948
+  pin_count: 17
+  nc_pins: {SBU1: A8, SBU2: B8}
+- ref: J4
+  value: 2x2 2.00mm header
+  footprint: 2X2_P2.00mm
+  lcsc: C541863
+  pin_count: 4
+- ref: JP1
+  value: solder jumper (NC)
+  footprint: SJ-2
+  pin_count: 3
+- ref: L1
+  value: 10uH
+  footprint: L_Bourns-SRN6028
+  lcsc: C9164
+- ref: Q1
+  value: BC817-40
+  footprint: SOT-23
+  lcsc: C2150
+  pin_count: 3
+- ref: R1
+  value: 10kohm
+  footprint: '0603'
+  lcsc: C25804
+  pullup: /FROM_ESP
+- ref: R10
+  value: 33kohm
+  footprint: '0603'
+  lcsc: C4216
+- ref: R11
+  value: 5.1kohm
+  footprint: '0603'
+  lcsc: C23186
+  pulldown: R10.2
+- ref: R12
+  value: 2.2kohm
+  footprint: '0603'
+  lcsc: C4190
+- ref: R13
+  value: 200ohm
+  footprint: '0603'
+  lcsc: C8218
+- ref: R14
+  value: 5.1kohm
+  footprint: '0603'
+  lcsc: C23186
+  pulldown: J3.CC1
+- ref: R15
+  value: 2.2kohm
+  footprint: '0603'
+  lcsc: C4190
+- ref: R16
+  value: 2.2kohm
+  footprint: '0603'
+  lcsc: C4190
+- ref: R17
+  value: 6.8kohm
+  footprint: '0603'
+  lcsc: C23212
+  pulldown: VREF_TTL
+- ref: R18
+  value: 2.2kohm
+  footprint: '0603'
+  lcsc: C4190
+- ref: R19
+  value: 1Mohm
+  footprint: '0603'
+  lcsc: C22935
+- ref: R2
+  value: 1.5kohm
+  footprint: '0603'
+  lcsc: C22843
+- ref: R20
+  value: 2.2kohm
+  footprint: '0603'
+  lcsc: C4190
+  pullup: U3.GPIO8
+- ref: R21
+  value: 5.1kohm
+  footprint: '0603'
+  lcsc: C23186
+  pulldown: J3.CC2
+- ref: R22
+  value: 10kohm
+  footprint: '0603'
+  lcsc: C25804
+- ref: R3
+  value: 4.7kohm
+  footprint: '0603'
+  lcsc: C23162
+- ref: R4
+  value: 3.3kohm
+  footprint: '0603'
+  lcsc: C22978
+  pullup: JP1.B
+- ref: R5
+  value: 33kohm
+  footprint: '0603'
+  lcsc: C4216
+  pullup: U1.FB
+- ref: R6
+  value: 10kohm
+  footprint: '0603'
+  lcsc: C25804
+  pulldown: U1.FB
+- ref: R7
+  value: 2.2kohm
+  footprint: '0603'
+  lcsc: C4190
+  pullup: U3.GPIO2/ADC1_CH2
+- ref: R8
+  value: 2.2kohm
+  footprint: '0603'
+  lcsc: C4190
+- ref: R9
+  value: 2.2kohm
+  footprint: '0603'
+  lcsc: C4190
+- ref: RV1
+  value: 50k
+  footprint: Potentiometer_Bourns_3296W_Vertical
+  pin_count: 3
+- ref: U1
+  value: ME3116
+  footprint: SOT-23-6
+  lcsc: C97643
+  pin_count: 6
+- ref: U2
+  value: LMV358
+  footprint: SOIC-8
+  lcsc: C63813
+  pin_count: 8
+- ref: U3
+  value: ESP32-C3-MINI-1
+  footprint: ESP32-C3-MINI-1
+  lcsc: C2934569
+  pin_count: 36
+  nc_pins: {NC@4: '4', NC@7: '7', NC@9: '9', NC@10: '10', GPIO0/ADC1_CH0/XTAL_32K_P: '12', GPIO1/ADC1_CH1/XTAL_32K_N: '13',
+    NC@15: '15', GPIO10: '16', NC@17: '17', GPIO4/ADC1_CH4: '18', GPIO5/ADC2_CH0: '19', GPIO7: '21', NC@24: '24', NC@25: '25',
+    NC@28: '28', NC@29: '29', NC@32: '32', NC@33: '33', NC@34: '34', NC@35: '35'}
+nets:
+- name: +3V3
+  pins:
+  - C2.1
+  - C3.1
+  - C6.1
+  - C7.1
+  - J2.Pin_5
+  - L1.2
+  - R1.1
+  - R16.2
+  - R18.2
+  - R20.1
+  - R4.2
+  - R5.1
+  - R7.2
+  - U2.V+
+  - U3.3V3
+  - U3.EN/CHIP_PU
+- name: /FROM_ESP
+  pins: [R1.2, R12.1, U2.-@6]
+- name: /PROG
+  pins: [J2.Pin_3, U3.GPIO9]
+- name: /TO_ESP
+  pins: [D1.K, R13.1, U2.1]
+- name: FROM-EBUS
+  pins: [J2.Pin_1, R13.2, U3.GPIO21/U0TXD]
+- name: GND
+  pins:
+  - C1.2
+  - C3.2
+  - C5.2
+  - C6.2
+  - C7.2
+  - D5.K
+  - D6.A
+  - D7.K
+  - D8.K
+  - J1.2
+  - J2.Pin_4
+  - J3.GND@A1
+  - J3.GND@A12
+  - J3.GND@B1
+  - J3.GND@B12
+  - J3.SHIELD@S1
+  - J4.Pin_1
+  - J4.Pin_2
+  - Q1.E
+  - R11.1
+  - R14.2
+  - R17.2
+  - R21.1
+  - R6.2
+  - RV1.1
+  - U1.GND
+  - U2.V-
+  - U3.GND@1
+  - U3.GND@11
+  - U3.GND@14
+  - U3.GND@2
+  - U3.GND@36
+- name: GPIO6
+  pins: [R22.2, U3.GPIO6]
+- name: Net-(D1-A)
+  pins: [D1.A, R16.1]
+- name: Net-(D2-A)
+  pins: [D2.A, D4.A, J1.1]
+- name: Net-(D2-K)
+  pins: [D2.K, D3.K, R10.1, RV1.3]
+- name: Net-(D3-A)
+  pins: [D3.A, Q1.C]
+- name: Net-(D5-A)
+  pins: [D5.A, R9.1]
+- name: Net-(D6-K)
+  pins: [C4.2, D6.K, L1.1, U1.SW]
+- name: Net-(D7-A)
+  pins: [D7.A, R18.1]
+- name: Net-(D8-A)
+  pins: [D8.A, R8.1]
+- name: Net-(D9-A)
+  pins: [D9.A, J3.VBUS@A4, J3.VBUS@A9, J3.VBUS@B4, J3.VBUS@B9]
+- name: Net-(J3-CC1)
+  pins: [J3.CC1, R14.1]
+- name: Net-(J3-CC2)
+  pins: [J3.CC2, R21.2]
+- name: Net-(JP1-A)
+  pins: [C5.1, JP1.A, R22.1]
+- name: Net-(JP1-B)
+  pins: [JP1.B, R3.1, R4.1]
+- name: Net-(Q1-B)
+  pins: [Q1.B, R2.2]
+- name: Net-(R10-Pad2)
+  pins: [R10.2, R11.2, R15.1, RV1.2]
+- name: Net-(R2-Pad1)
+  pins: [R2.1, R9.2, U2.7]
+- name: Net-(U1-BS)
+  pins: [C4.1, U1.BS]
+- name: Net-(U1-EN)
+  pins: [R19.2, U1.EN]
+- name: Net-(U1-FB)
+  pins: [C2.2, R5.2, R6.1, U1.FB]
+- name: Net-(U2A-+)
+  pins: [R15.2, U2.+@3]
+- name: Net-(U3-GPIO2/ADC1_CH2)
+  pins: [R7.1, U3.GPIO2/ADC1_CH2]
+- name: Net-(U3-GPIO3/ADC1_CH3)
+  pins: [R8.2, U3.GPIO3/ADC1_CH3]
+- name: Net-(U3-GPIO8)
+  pins: [R20.2, U3.GPIO8]
+- name: TO-EBUS
+  pins: [J2.Pin_2, R12.2, U3.GPIO20/U0RXD]
+- name: USB_DN
+  pins: [J3.D-@A7, J3.D-@B7, U3.GPIO18/USB_D-]
+- name: USB_DP
+  pins: [J3.D+@A6, J3.D+@B6, U3.GPIO19/USB_D+]
+- name: VBUS
+  pins: [D4.K, J4.Pin_4]
+- name: VCC
+  pins: [C1.1, D9.K, J4.Pin_3, R19.1, U1.IN]
+- name: VREF_BUS
+  pins: [JP1.C, U2.-@2]
+- name: VREF_TTL
+  pins: [R17.1, R3.2, U2.+@5]
+positions:
+- ref: C1
+  x: 184.4
+  y: 130.85
+  rot: 180.0
+- ref: C2
+  x: 177.51
+  y: 125.95
+- ref: C3
+  x: 163.95
+  y: 130.85
+  rot: 180.0
+- ref: C4
+  x: 180.72
+  y: 122.5
+- ref: C5
+  x: 176.05
+  y: 113.97
+  rot: 90.0
+- ref: C6
+  x: 184.05
+  y: 114.83
+  rot: -90.0
+- ref: C7
+  x: 170.27
+  y: 126.36
+  rot: 90.0
+- ref: D1
+  x: 188.55
+  y: 104.21
+  rot: -90.0
+- ref: D2
+  x: 189.35
+  y: 117.1
+- ref: D3
+  x: 191.4
+  y: 114.2
+  rot: 180.0
+- ref: D4
+  x: 193.1
+  y: 118.7
+  rot: 90.0
+- ref: D5
+  x: 190.6
+  y: 104.2
+  rot: -90.0
+- ref: D6
+  x: 177.85
+  y: 131.0
+  rot: -90.0
+- ref: D7
+  x: 192.65
+  y: 104.21
+  rot: -90.0
+- ref: D8
+  x: 161.86
+  y: 126.0
+- ref: D9
+  x: 189.35
+  y: 126.2
+- ref: J1
+  x: 196.3
+  y: 117.59
+  rot: 90.0
+- ref: J2
+  x: 160.52
+  y: 104.01
+  rot: -90.0
+  side: back
+- ref: J3
+  x: 195.41
+  y: 129.05
+  rot: 90.0
+- ref: J4
+  x: 188.3
+  y: 122.2
+  rot: 90.0
+- ref: JP1
+  x: 185.4
+  y: 106.3
+  side: back
+- ref: L1
+  x: 172.4
+  y: 131.2
+  rot: 180.0
+- ref: Q1
+  x: 190.09
+  y: 110.7
+- ref: R1
+  x: 185.6
+  y: 111.75
+  rot: 90.0
+- ref: R10
+  x: 198.1
+  y: 108.65
+  rot: 90.0
+- ref: R11
+  x: 198.1
+  y: 105.53
+  rot: -90.0
+- ref: R12
+  x: 180.41
+  y: 104.75
+  rot: 180.0
+- ref: R13
+  x: 180.41
+  y: 103.15
+  rot: 180.0
+- ref: R14
+  x: 190.7
+  y: 132.07
+  rot: 90.0
+- ref: R15
+  x: 192.85
+  y: 110.74
+  rot: 90.0
+- ref: R16
+  x: 189.75
+  y: 107.46
+  rot: -90.0
+- ref: R17
+  x: 182.5
+  y: 111.78
+  rot: -90.0
+- ref: R18
+  x: 192.85
+  y: 107.67
+  rot: -90.0
+- ref: R19
+  x: 184.3
+  y: 125.33
+  rot: -90.0
+- ref: R2
+  x: 188.25
+  y: 107.44
+  rot: -90.0
+- ref: R20
+  x: 173.55
+  y: 114.72
+  rot: 180.0
+- ref: R21
+  x: 190.7
+  y: 128.93
+  rot: 90.0
+- ref: R22
+  x: 175.28
+  y: 116.4
+  rot: 180.0
+- ref: R3
+  x: 184.05
+  y: 111.78
+  rot: 90.0
+- ref: R4
+  x: 187.15
+  y: 111.76
+  rot: -90.0
+- ref: R5
+  x: 177.51
+  y: 124.3
+- ref: R6
+  x: 177.66
+  y: 122.75
+  rot: 180.0
+- ref: R7
+  x: 167.74
+  y: 126.29
+  rot: -90.0
+- ref: R8
+  x: 165.22
+  y: 125.76
+- ref: R9
+  x: 191.3
+  y: 107.45
+  rot: -90.0
+- ref: RV1
+  x: 196.4
+  y: 104.65
+  rot: 90.0
+- ref: U1
+  x: 181.26
+  y: 125.0
+- ref: U2
+  x: 184.76
+  y: 106.42
+  rot: -90.0
+- ref: U3
+  x: 166.15
+  y: 117.92
+  rot: 90.0
+copper_pours:
+- net: GND
+  layers: [F&B.Cu]
+- net: ''
+  layers: [F&B.Cu]
+  keepout: true

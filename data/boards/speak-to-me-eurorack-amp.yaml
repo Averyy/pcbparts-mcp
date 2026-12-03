@@ -1,0 +1,632 @@
+name: Speak to Me Eurorack Amp
+slug: speak-to-me-eurorack-amp
+source: wntrblm/Speak_to_Me
+format: kicad8
+description: 'Eurorack headphone and speaker amp: headphone amp (MAX97220C), speaker amp (MAX9717)'
+tags: [audio, eurorack, power-supply, signal-conditioning]
+key_ics: [MAX97220C, MAX9717, TL074]
+outline:
+  width_mm: 30.0
+  height_mm: 53.5
+design_rules:
+  layers: 4
+  min_trace: 0.16mm
+  min_clearance: 0.18mm
+  min_drill: 0.3mm
+  min_via: 0.5mm
+components:
+- ref: C1
+  value: 1uF
+  footprint: '0603'
+  voltage: 25V
+  tolerance: 10%
+- ref: C10
+  value: 100nF
+  footprint: '0603'
+  voltage: 25V
+  tolerance: 10%
+  decouples: U3
+- ref: C11
+  value: 100nF
+  footprint: '0603'
+  voltage: 25V
+  tolerance: 10%
+- ref: C12
+  value: 1uF
+  footprint: '0603'
+  voltage: 25V
+  tolerance: 10%
+- ref: C13
+  value: 10uF
+  footprint: '0603'
+  voltage: 25V
+  tolerance: 10%
+  decouples: U4
+- ref: C14
+  value: 100nF
+  footprint: '0603'
+  voltage: 25V
+  tolerance: 10%
+  decouples: U4
+- ref: C15
+  value: 1uF
+  footprint: '0603'
+  voltage: 25V
+  tolerance: 10%
+  decouples: U1
+- ref: C16
+  value: 100nF
+  footprint: '0603'
+  voltage: 25V
+  tolerance: 10%
+- ref: C17
+  value: 1uF
+  footprint: '0603'
+  voltage: 25V
+  tolerance: 10%
+- ref: C18
+  value: 22pF
+  footprint: '0603'
+  voltage: 25V
+  tolerance: 10%
+- ref: C19
+  value: 22pF
+  footprint: '0603'
+  voltage: 25V
+  tolerance: 10%
+- ref: C2
+  value: 22uF
+  footprint: 0805
+  voltage: 25V
+  tolerance: 10%
+  decouples: U3
+- ref: C3
+  value: 1uF
+  footprint: '0603'
+  voltage: 25V
+  tolerance: 10%
+- ref: C4
+  value: 22uF
+  footprint: 0805
+  voltage: 25V
+  tolerance: 10%
+  decouples: U1
+- ref: C5
+  value: 100nF
+  footprint: '0603'
+  voltage: 25V
+  tolerance: 10%
+- ref: C6
+  value: 1uF
+  footprint: '0603'
+  voltage: 25V
+  tolerance: 10%
+- ref: C7
+  value: 1uF
+  footprint: '0603'
+  voltage: 25V
+  tolerance: 10%
+  decouples: U1
+- ref: C8
+  value: 1uF
+  footprint: '0603'
+  voltage: 25V
+  tolerance: 10%
+- ref: C9
+  value: 1uF
+  footprint: '0603'
+  voltage: 25V
+  tolerance: 10%
+- ref: D1
+  value: blue LED
+  footprint: 0805
+  mpn: APT2012VBC/D
+  digikey: 754-1794-1-ND
+  lcsc: C5879386
+- ref: D2
+  value: 30V
+  footprint: SOD-123+SOD-123F
+  current: 500mA
+  mpn: PMEG4005EH,115
+  digikey: 1727-3876-1-ND
+  lcsc: C133636
+- ref: D3
+  value: 30V
+  footprint: SOD-123+SOD-123F
+  current: 500mA
+  mpn: PMEG4005EH,115
+  digikey: 1727-3876-1-ND
+  lcsc: C133636
+- ref: D4
+  value: blue LED
+  footprint: 0805
+  mpn: APT2012VBC/D
+  digikey: 754-1794-1-ND
+  lcsc: C5879386
+- ref: FB1
+  value: 1k @ 100MHz
+  footprint: '0603'
+  current: 1A
+- ref: FB2
+  value: 1k @ 100MHz
+  footprint: '0603'
+  current: 1A
+- ref: J1
+  value: 2x5 header
+  footprint: Eurorack_Power_2x5
+  mpn: 302-S101
+  description: Shrouded, keyed, Eurorack power header, 02x05, 2.54mm spacing
+  pin_count: 10
+- ref: J3
+  value: Left
+  footprint: AudioJack_WQP518MA_Compact_S_LongPads
+  mpn: WQP-WQP518MA
+  description: Eurorack vertical jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)
+  pin_count: 3
+- ref: J4
+  value: Right
+  footprint: AudioJack_WQP518MA_Compact_S_LongPads
+  mpn: WQP-WQP518MA
+  description: Eurorack vertical jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)
+  pin_count: 3
+- ref: J6
+  value: Headphones
+  footprint: Connector_FFC_1x05
+  pin_count: 5
+- ref: LS1
+  value: Speaker
+  footprint: JST_XH_B2B-XH-A_1x02
+  mpn: B2B-XH-A
+- ref: PS1
+  value: V78E05-500-SMT
+  footprint: Converter_DCDC_CUI_V78E05-500-SMT
+  voltage: 5V
+  current: 500mA
+  mpn: V78E05-500-SMT
+  description: 500 mA Output Current, 6.5~36 Vdc Input, SMT, Non-Isolated, Dc-Dc Converter
+  pin_count: 8
+  nc_pins: {Adj: '6', EN: '10'}
+- ref: R1
+  value: 100kohm
+  footprint: '0603'
+  tolerance: 1%
+  power: 100mW
+- ref: R10
+  value: 1kohm
+  footprint: '0603'
+  tolerance: 1%
+  power: 100mW
+  digikey: YAG2323TR-ND
+  lcsc: C375503
+  mpn: RT0603FRE071KL
+- ref: R11
+  value: 1kohm
+  footprint: '0603'
+  tolerance: 1%
+  power: 100mW
+  digikey: YAG2323TR-ND
+  lcsc: C375503
+  mpn: RT0603FRE071KL
+- ref: R12
+  value: 10kohm
+  footprint: '0603'
+  tolerance: 1%
+  power: 100mW
+- ref: R14
+  value: 100kohm
+  footprint: '0603'
+  tolerance: 1%
+  power: 100mW
+  pullup: /Headphone amplifier/SWITCHED_L
+- ref: R15
+  value: 100kohm
+  footprint: '0603'
+  tolerance: 1%
+  power: 100mW
+- ref: R2
+  value: 30kohm
+  footprint: '0603'
+  tolerance: 1%
+  power: 100mW
+- ref: R3
+  value: 27ohm
+  footprint: '0603'
+  tolerance: 1%
+  power: 100mW
+- ref: R4
+  value: 27ohm
+  footprint: '0603'
+  tolerance: 1%
+  power: 100mW
+- ref: R5
+  value: 100kohm
+  footprint: '0603'
+  tolerance: 1%
+  power: 100mW
+- ref: R6
+  value: 30kohm
+  footprint: '0603'
+  tolerance: 1%
+  power: 100mW
+- ref: R7
+  value: 10kohm
+  footprint: '0603'
+  tolerance: 1%
+  power: 100mW
+- ref: R8
+  value: 1kohm
+  footprint: '0603'
+  tolerance: 1%
+  power: 100mW
+  digikey: YAG2323TR-ND
+  lcsc: C375503
+  mpn: RT0603FRE071KL
+- ref: R9
+  value: 10kohm
+  footprint: '0603'
+  tolerance: 1%
+  power: 100mW
+- ref: RV1
+  value: Volume
+  footprint: Potentiometer_Alpha_RD902F-40-00D_Dual_Vertical
+  mpn: Thonk 9mm B10k DUAL GANG
+  pin_count: 6
+- ref: U1
+  value: MAX97220C
+  footprint: TQFN-16-1EP_3x3
+  mpn: MAX97220C, MAX97220D
+  pin_count: 17
+- ref: U2
+  value: 74LVC1G04
+  footprint: SOT-23-5
+  mpn: 74LVC1G04GW, SN74LVC1G04DBV
+  description: Single NOT Gate, Low-Voltage CMOS
+  pin_count: 5
+  nc_pins: {NC: '1'}
+- ref: U3
+  value: TL074
+  footprint: TSSOP-14
+  mpn: TL074CPW
+  description: Low-Power, Quad-Operational Amplifiers, TSSOP-14
+  pin_count: 14
+- ref: U4
+  value: MAX9717x
+  footprint: TDFN-8-1EP_MAX9717xET
+  mpn: MAX9717B, MAX9717C, MAX9717D
+  description: Low cost, mono, 1.4W, BTL Audio Power Amplifier
+  pin_count: 9
+nets:
+- name: +12V
+  pins: [C10.1, C2.1, FB2.1, PS1.Vin@1, PS1.Vin@2, U3.V+]
+- name: +5V
+  pins:
+  - C13.1
+  - C14.1
+  - C15.2
+  - C4.1
+  - C7.2
+  - PS1.Vout@4
+  - PS1.Vout@5
+  - R14.2
+  - U1.PVDD
+  - U1.SVDD
+  - U1.SVDD2
+  - U1.nSHDN
+  - U2.VCC
+  - U4.VCC
+- name: -12V
+  pins: [C11.2, FB1.1, U3.V-]
+- name: /Headphone amplifier/HEADPHONE_L
+  pins: [J6.Pin_3, R4.2]
+- name: /Headphone amplifier/HEADPHONE_R
+  pins: [J6.Pin_4, R3.2]
+- name: /Headphone amplifier/IN_L
+  pins: [C3.1, RV1.5]
+- name: /Headphone amplifier/IN_R
+  pins: [C1.1, RV1.2]
+- name: /Headphone amplifier/SWITCHED_L
+  pins: [C9.1, J6.Pin_2, R14.1, R15.1]
+- name: /Headphone amplifier/SWITCHED_R
+  pins: [C12.2, J6.Pin_1]
+- name: /Headphone amplifier/nHEADPHONE_PRESENT
+  pins: [U2.4, U4.nSHDN]
+- name: /Inputs/L_PRE
+  pins: [C18.2, R10.1, R6.2, RV1.6, U3.8]
+- name: /Inputs/R_PRE
+  pins: [C19.2, R11.1, R2.2, RV1.3, U3.7]
+- name: /Speaker amplifier/SPEAKER+
+  pins: [LS1.1, U4.OUT+]
+- name: /Speaker amplifier/SPEAKER-
+  pins: [LS1.2, U4.OUT-]
+- name: GND
+  pins:
+  - C10.2
+  - C11.1
+  - C13.2
+  - C14.2
+  - C15.1
+  - C16.2
+  - C17.2
+  - C2.2
+  - C4.2
+  - C5.2
+  - C6.1
+  - C7.1
+  - J1.GND@3
+  - J1.GND@4
+  - J1.GND@5
+  - J1.GND@6
+  - J1.GND@7
+  - J1.GND@8
+  - J3.Sleeve
+  - J3.Tip_normalize
+  - J4.Sleeve
+  - J6.Pin_5
+  - PS1.GND@3
+  - PS1.GND@7
+  - R8.2
+  - RV1.1
+  - RV1.4
+  - U1.EP@17
+  - U1.INL-
+  - U1.INR-
+  - U1.PGND
+  - U1.SGND
+  - U2.GND
+  - U3.+@10
+  - U3.+@12
+  - U3.+@3
+  - U3.+@5
+  - U4.EP
+  - U4.GND
+  - U4.nBTL/SE
+- name: Net-(C12-Pad1)
+  pins: [C12.1, R9.2]
+- name: Net-(C16-Pad1)
+  pins: [C16.1, R15.2, U2.2]
+- name: Net-(C9-Pad2)
+  pins: [C9.2, R7.2]
+- name: Net-(D1-A)
+  pins: [D1.A, D4.K, R8.1]
+- name: Net-(D1-K)
+  pins: [D1.K, D4.A, R12.2, U3.1]
+- name: Net-(D2-A)
+  pins: [D2.A, FB1.2]
+- name: Net-(D2-K)
+  pins: [D2.K, J1.-12V@1, J1.-12V@2]
+- name: Net-(D3-A)
+  pins: [D3.A, J1.+12V@10, J1.+12V@9]
+- name: Net-(D3-K)
+  pins: [D3.K, FB2.2]
+- name: Net-(J3-Tip)
+  pins: [J3.Tip, J4.Tip_normalize, R5.1]
+- name: Net-(J4-Tip)
+  pins: [J4.Tip, R1.1]
+- name: Net-(U1-BIAS)
+  pins: [C5.1, U1.BIAS]
+- name: Net-(U1-C1N)
+  pins: [C8.1, U1.C1N]
+- name: Net-(U1-C1P)
+  pins: [C8.2, U1.C1P]
+- name: Net-(U1-INL+)
+  pins: [C3.2, U1.INL+]
+- name: Net-(U1-INR+)
+  pins: [C1.2, U1.INR+]
+- name: Net-(U1-OUTL)
+  pins: [R4.1, U1.OUTL]
+- name: Net-(U1-OUTR)
+  pins: [R3.1, U1.OUTR]
+- name: Net-(U1-PVSS)
+  pins: [C6.2, U1.PVSS]
+- name: Net-(U3A--)
+  pins: [R10.2, R11.2, R12.1, U3.-@2]
+- name: Net-(U3B--)
+  pins: [C19.1, R1.2, R2.1, U3.-@6]
+- name: Net-(U3C--)
+  pins: [C18.1, R5.2, R6.1, U3.-@9]
+- name: Net-(U3D--)
+  pins: [U3.-@13, U3.14]
+- name: Net-(U4-BIAS)
+  pins: [C17.1, U4.BIAS]
+- name: Net-(U4-IN-)
+  pins: [R7.1, R9.1, U4.IN-]
+positions:
+- ref: C1
+  x: 99.1
+  y: 124.3
+  rot: -90.0
+- ref: C10
+  x: 89.7
+  y: 137.9
+  rot: 180.0
+- ref: C11
+  x: 94.1
+  y: 137.9
+  rot: 180.0
+- ref: C12
+  x: 101.0
+  y: 116.7
+  rot: -90.0
+- ref: C13
+  x: 94.5
+  y: 108.24
+  rot: 90.0
+- ref: C14
+  x: 101.0
+  y: 109.1
+  rot: 90.0
+- ref: C15
+  x: 99.1
+  y: 133.0
+  rot: 90.0
+- ref: C16
+  x: 97.2
+  y: 120.5
+  rot: -90.0
+- ref: C17
+  x: 94.5
+  y: 112.0
+  rot: -90.0
+- ref: C18
+  x: 97.2
+  y: 136.9
+  rot: -90.0
+- ref: C19
+  x: 86.7
+  y: 136.4
+  rot: 90.0
+- ref: C2
+  x: 84.65
+  y: 140.5
+  rot: -90.0
+- ref: C3
+  x: 97.2
+  y: 124.3
+  rot: -90.0
+- ref: C4
+  x: 87.7
+  y: 129.6
+- ref: C5
+  x: 101.0
+  y: 124.3
+  rot: 90.0
+- ref: C6
+  x: 97.2
+  y: 133.0
+  rot: 90.0
+- ref: C7
+  x: 95.2
+  y: 124.3
+  rot: -90.0
+- ref: C8
+  x: 94.1
+  y: 128.2
+  rot: 90.0
+- ref: C9
+  x: 101.0
+  y: 120.5
+  rot: 90.0
+- ref: D1
+  x: 86.7
+  y: 126.2
+  rot: -90.0
+- ref: D2
+  x: 78.3
+  y: 107.5
+  rot: 180.0
+- ref: D3
+  x: 82.2
+  y: 121.2
+  rot: 90.0
+- ref: D4
+  x: 88.85
+  y: 126.2
+  rot: -90.0
+- ref: FB1
+  x: 75.1
+  y: 123.1
+  rot: 180.0
+- ref: FB2
+  x: 78.9
+  y: 123.1
+- ref: J1
+  x: 78.4
+  y: 110.7
+  rot: -90.0
+  side: back
+- ref: J3
+  x: 78.85
+  y: 144.6
+  rot: 90.0
+- ref: J4
+  x: 78.85
+  y: 154.05
+  rot: 90.0
+- ref: J6
+  x: 100.63
+  y: 141.1
+  rot: -90.0
+- ref: LS1
+  x: 99.0
+  y: 108.17
+  rot: 180.0
+  side: back
+- ref: PS1
+  x: 79.0
+  y: 131.85
+  rot: 180.0
+- ref: R1
+  x: 86.7
+  y: 140.2
+  rot: 90.0
+- ref: R10
+  x: 93.2
+  y: 124.3
+  rot: -90.0
+- ref: R11
+  x: 91.2
+  y: 124.3
+  rot: -90.0
+- ref: R12
+  x: 91.2
+  y: 128.2
+  rot: -90.0
+- ref: R14
+  x: 97.2
+  y: 116.7
+  rot: 90.0
+- ref: R15
+  x: 99.1
+  y: 120.5
+  rot: -90.0
+- ref: R2
+  x: 86.7
+  y: 132.6
+  rot: 90.0
+- ref: R3
+  x: 101.0
+  y: 129.2
+  rot: -90.0
+- ref: R4
+  x: 101.0
+  y: 133.0
+  rot: -90.0
+- ref: R5
+  x: 84.7
+  y: 149.3
+  rot: 90.0
+- ref: R6
+  x: 99.1
+  y: 136.9
+  rot: -90.0
+- ref: R7
+  x: 99.1
+  y: 116.7
+  rot: -90.0
+- ref: R8
+  x: 87.8
+  y: 123.3
+- ref: R9
+  x: 101.0
+  y: 112.8
+  rot: 90.0
+- ref: RV1
+  x: 84.7
+  y: 118.75
+  rot: 90.0
+- ref: U1
+  x: 97.5
+  y: 128.71
+- ref: U2
+  x: 94.4
+  y: 116.2
+  rot: 90.0
+- ref: U3
+  x: 91.9
+  y: 134.2
+- ref: U4
+  x: 97.75
+  y: 111.67
+copper_pours:
+- net: GND
+  layers: [B.Cu, F.Cu, In1.Cu, In2.Cu]

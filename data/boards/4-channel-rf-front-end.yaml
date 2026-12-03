@@ -25,11 +25,73 @@ components:
   footprint: '1206'
   digikey: 1276-1804-1-ND
   description: "10\xB5F \xB110% 25V Ceramic Capacitor X7R 1206 (3216 Metric)"
+- ref: C100
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C101
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C102
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C103
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C104
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C105
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C106
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C107
+  value: 100nF
+  footprint: '0402'
+  digikey: 490-13342-1-ND
+  description: "0.1\xB5F \xB110% 50V Ceramic Capacitor X7R 0402 (1005 Metric)"
+  decouples: U34
+- ref: C108
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C109
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
 - ref: C11
   value: 10uF
   footprint: '1206'
   digikey: 1276-1804-1-ND
   description: "10\xB5F \xB110% 25V Ceramic Capacitor X7R 1206 (3216 Metric)"
+- ref: C110
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C111
+  value: 100nF
+  footprint: '0402'
+  digikey: 490-13342-1-ND
+  description: "0.1\xB5F \xB110% 50V Ceramic Capacitor X7R 0402 (1005 Metric)"
+  decouples: U34
 - ref: C112
   value: 330pF
   footprint: '0402'
@@ -284,36 +346,376 @@ components:
   digikey: 490-13342-1-ND
   description: "0.1\xB5F \xB110% 50V Ceramic Capacitor X7R 0402 (1005 Metric)"
   decouples: U10
+- ref: C34
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C35
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C36
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C37
+  value: 68pF
+  footprint: '0402'
+  digikey: 399-19382-1-ND
+  description: "68pF \xB110% 50V Ceramic Capacitor X7R 0402 (1005 Metric)"
+- ref: C38
+  value: 100nF
+  footprint: '0402'
+  digikey: 490-13342-1-ND
+  description: "0.1\xB5F \xB110% 50V Ceramic Capacitor X7R 0402 (1005 Metric)"
+  decouples: U12
+- ref: C39
+  value: 1.2nF
+  footprint: '0603'
+  digikey: 399-7851-1-ND
+  description: "1200pF \xB110% 50V Ceramic Capacitor X7R 0603 (1608 Metric)"
 - ref: C4
   value: 100nF
   footprint: '0402'
   digikey: 490-13342-1-ND
   description: "0.1\xB5F \xB110% 50V Ceramic Capacitor X7R 0402 (1005 Metric)"
+- ref: C40
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C41
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C42
+  value: 1uF
+  footprint: '0603'
+  digikey: 1276-1942-1-ND
+  description: "1\xB5F \xB110% 25V Ceramic Capacitor X7R 0603 (1608 Metric)"
+- ref: C43
+  value: 68pF
+  footprint: '0402'
+  digikey: 399-19382-1-ND
+  description: "68pF \xB110% 50V Ceramic Capacitor X7R 0402 (1005 Metric)"
+- ref: C44
+  value: 100nF
+  footprint: '0402'
+  digikey: 490-13342-1-ND
+  description: "0.1\xB5F \xB110% 50V Ceramic Capacitor X7R 0402 (1005 Metric)"
+  decouples: U15
+- ref: C45
+  value: 1.2nF
+  footprint: '0603'
+  digikey: 399-7851-1-ND
+  description: "1200pF \xB110% 50V Ceramic Capacitor X7R 0603 (1608 Metric)"
+- ref: C46
+  value: 1uF
+  footprint: '0603'
+  digikey: 1276-1942-1-ND
+  description: "1\xB5F \xB110% 25V Ceramic Capacitor X7R 0603 (1608 Metric)"
+- ref: C47
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C48
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C49
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
 - ref: C5
   value: 1uF
   footprint: '0603'
   digikey: 1276-1942-1-ND
   description: "1\xB5F \xB110% 25V Ceramic Capacitor X7R 0603 (1608 Metric)"
+- ref: C50
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C51
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C52
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C53
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C54
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C55
+  value: 100nF
+  footprint: '0402'
+  digikey: 490-13342-1-ND
+  description: "0.1\xB5F \xB110% 50V Ceramic Capacitor X7R 0402 (1005 Metric)"
+  decouples: U18
+- ref: C56
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C57
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C58
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C59
+  value: 100nF
+  footprint: '0402'
+  digikey: 490-13342-1-ND
+  description: "0.1\xB5F \xB110% 50V Ceramic Capacitor X7R 0402 (1005 Metric)"
+  decouples: U18
 - ref: C6
   value: 1uF
   footprint: '0603'
   digikey: 1276-1942-1-ND
   description: "1\xB5F \xB110% 25V Ceramic Capacitor X7R 0603 (1608 Metric)"
+- ref: C60
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C61
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C62
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C63
+  value: 68pF
+  footprint: '0402'
+  digikey: 399-19382-1-ND
+  description: "68pF \xB110% 50V Ceramic Capacitor X7R 0402 (1005 Metric)"
+- ref: C64
+  value: 100nF
+  footprint: '0402'
+  digikey: 490-13342-1-ND
+  description: "0.1\xB5F \xB110% 50V Ceramic Capacitor X7R 0402 (1005 Metric)"
+  decouples: U20
+- ref: C65
+  value: 1.2nF
+  footprint: '0603'
+  digikey: 399-7851-1-ND
+  description: "1200pF \xB110% 50V Ceramic Capacitor X7R 0603 (1608 Metric)"
+- ref: C66
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C67
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C68
+  value: 1uF
+  footprint: '0603'
+  digikey: 1276-1942-1-ND
+  description: "1\xB5F \xB110% 25V Ceramic Capacitor X7R 0603 (1608 Metric)"
+- ref: C69
+  value: 68pF
+  footprint: '0402'
+  digikey: 399-19382-1-ND
+  description: "68pF \xB110% 50V Ceramic Capacitor X7R 0402 (1005 Metric)"
 - ref: C7
   value: 10uF
   footprint: '1206'
   digikey: 1276-1804-1-ND
   description: "10\xB5F \xB110% 25V Ceramic Capacitor X7R 1206 (3216 Metric)"
+- ref: C70
+  value: 100nF
+  footprint: '0402'
+  digikey: 490-13342-1-ND
+  description: "0.1\xB5F \xB110% 50V Ceramic Capacitor X7R 0402 (1005 Metric)"
+  decouples: U23
+- ref: C71
+  value: 1.2nF
+  footprint: '0603'
+  digikey: 399-7851-1-ND
+  description: "1200pF \xB110% 50V Ceramic Capacitor X7R 0603 (1608 Metric)"
+- ref: C72
+  value: 1uF
+  footprint: '0603'
+  digikey: 1276-1942-1-ND
+  description: "1\xB5F \xB110% 25V Ceramic Capacitor X7R 0603 (1608 Metric)"
+- ref: C73
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C74
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C75
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C76
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C77
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C78
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C79
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
 - ref: C8
   value: 10uF
   footprint: '1206'
   digikey: 1276-1804-1-ND
   description: "10\xB5F \xB110% 25V Ceramic Capacitor X7R 1206 (3216 Metric)"
+- ref: C80
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C81
+  value: 100nF
+  footprint: '0402'
+  digikey: 490-13342-1-ND
+  description: "0.1\xB5F \xB110% 50V Ceramic Capacitor X7R 0402 (1005 Metric)"
+  decouples: U26
+- ref: C82
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C83
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C84
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C85
+  value: 100nF
+  footprint: '0402'
+  digikey: 490-13342-1-ND
+  description: "0.1\xB5F \xB110% 50V Ceramic Capacitor X7R 0402 (1005 Metric)"
+  decouples: U26
+- ref: C86
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C87
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C88
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C89
+  value: 68pF
+  footprint: '0402'
+  digikey: 399-19382-1-ND
+  description: "68pF \xB110% 50V Ceramic Capacitor X7R 0402 (1005 Metric)"
 - ref: C9
   value: 10uF
   footprint: '1206'
   digikey: 1276-1804-1-ND
   description: "10\xB5F \xB110% 25V Ceramic Capacitor X7R 1206 (3216 Metric)"
+- ref: C90
+  value: 100nF
+  footprint: '0402'
+  digikey: 490-13342-1-ND
+  description: "0.1\xB5F \xB110% 50V Ceramic Capacitor X7R 0402 (1005 Metric)"
+  decouples: U28
+- ref: C91
+  value: 1.2nF
+  footprint: '0603'
+  digikey: 399-7851-1-ND
+  description: "1200pF \xB110% 50V Ceramic Capacitor X7R 0603 (1608 Metric)"
+- ref: C92
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C93
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
+- ref: C94
+  value: 1uF
+  footprint: '0603'
+  digikey: 1276-1942-1-ND
+  description: "1\xB5F \xB110% 25V Ceramic Capacitor X7R 0603 (1608 Metric)"
+- ref: C95
+  value: 68pF
+  footprint: '0402'
+  digikey: 399-19382-1-ND
+  description: "68pF \xB110% 50V Ceramic Capacitor X7R 0402 (1005 Metric)"
+- ref: C96
+  value: 100nF
+  footprint: '0402'
+  digikey: 490-13342-1-ND
+  description: "0.1\xB5F \xB110% 50V Ceramic Capacitor X7R 0402 (1005 Metric)"
+  decouples: U31
+- ref: C97
+  value: 1.2nF
+  footprint: '0603'
+  digikey: 399-7851-1-ND
+  description: "1200pF \xB110% 50V Ceramic Capacitor X7R 0603 (1608 Metric)"
+- ref: C98
+  value: 1uF
+  footprint: '0603'
+  digikey: 1276-1942-1-ND
+  description: "1\xB5F \xB110% 25V Ceramic Capacitor X7R 0603 (1608 Metric)"
+- ref: C99
+  value: 330pF
+  footprint: '0402'
+  digikey: 399-7787-1-ND
+  description: "330pF \xB15% 50V Ceramic Capacitor C0G, NP0 0402 (1005 Metric)"
 - ref: DS1
   value: LTST-C190KGKT
   footprint: LED_0603
@@ -334,6 +736,30 @@ components:
   digikey: P15125CT-ND
   description: 5A 32VDC 0603
   manufacturer: Panasonic
+- ref: F10
+  value: LPF04023600L
+  footprint: '0402'
+  manufacturer: ATC
+  digikey: 1284-1984-1-ND
+  pin_count: 4
+- ref: F11
+  value: LPF04023600L
+  footprint: '0402'
+  manufacturer: ATC
+  digikey: 1284-1984-1-ND
+  pin_count: 4
+- ref: F12
+  value: LP0603A2140ANTR
+  footprint: '0603'
+  manufacturer: AVX
+  digikey: 478-2914-1-ND
+  pin_count: 4
+- ref: F13
+  value: DEA162300HT-8047A1
+  footprint: F_DEA16_LGA
+  manufacturer: TDK
+  digikey: 445-175383-1-ND
+  pin_count: 4
 - ref: F14
   value: LPF04023600L
   footprint: '0402'
@@ -358,6 +784,54 @@ components:
   manufacturer: TDK
   digikey: 445-175383-1-ND
   pin_count: 4
+- ref: F2
+  value: LPF04023600L
+  footprint: '0402'
+  manufacturer: ATC
+  digikey: 1284-1984-1-ND
+  pin_count: 4
+- ref: F3
+  value: LPF04023600L
+  footprint: '0402'
+  manufacturer: ATC
+  digikey: 1284-1984-1-ND
+  pin_count: 4
+- ref: F4
+  value: LP0603A2140ANTR
+  footprint: '0603'
+  manufacturer: AVX
+  digikey: 478-2914-1-ND
+  pin_count: 4
+- ref: F5
+  value: DEA162300HT-8047A1
+  footprint: F_DEA16_LGA
+  manufacturer: TDK
+  digikey: 445-175383-1-ND
+  pin_count: 4
+- ref: F6
+  value: LPF04023600L
+  footprint: '0402'
+  manufacturer: ATC
+  digikey: 1284-1984-1-ND
+  pin_count: 4
+- ref: F7
+  value: LPF04023600L
+  footprint: '0402'
+  manufacturer: ATC
+  digikey: 1284-1984-1-ND
+  pin_count: 4
+- ref: F8
+  value: LP0603A2140ANTR
+  footprint: '0603'
+  manufacturer: AVX
+  digikey: 478-2914-1-ND
+  pin_count: 4
+- ref: F9
+  value: DEA162300HT-8047A1
+  footprint: F_DEA16_LGA
+  manufacturer: TDK
+  digikey: 445-175383-1-ND
+  pin_count: 4
 - ref: FB1
   value: 1.5kohm
   footprint: '0603'
@@ -372,6 +846,62 @@ components:
   digikey: CP1-021PJCT-ND
   description: CONN PWR JACK 1.75X4.75MM SOLDER
   pin_count: 3
+- ref: J10
+  value: 5-1814832-1
+  footprint: RF_SMA_Vertical_5-1814832-1
+  digikey: A97594-ND
+  mpn: 5-1814832-1
+  description: CONN SMA JACK STR 50 OHM PCB
+  manufacturer: TE Connectivity AMP Connectors
+- ref: J11
+  value: 5-1814832-1
+  footprint: RF_SMA_Vertical_5-1814832-1
+  digikey: A97594-ND
+  mpn: 5-1814832-1
+  description: CONN SMA JACK STR 50 OHM PCB
+  manufacturer: TE Connectivity AMP Connectors
+- ref: J12
+  value: 5-1814832-1
+  footprint: RF_SMA_Vertical_5-1814832-1
+  digikey: A97594-ND
+  mpn: 5-1814832-1
+  description: CONN SMA JACK STR 50 OHM PCB
+  manufacturer: TE Connectivity AMP Connectors
+- ref: J13
+  value: 5-1814832-1
+  footprint: RF_SMA_Vertical_5-1814832-1
+  digikey: A97594-ND
+  mpn: 5-1814832-1
+  description: CONN SMA JACK STR 50 OHM PCB
+  manufacturer: TE Connectivity AMP Connectors
+- ref: J14
+  value: 5-1814832-1
+  footprint: RF_SMA_Vertical_5-1814832-1
+  digikey: A97594-ND
+  mpn: 5-1814832-1
+  description: CONN SMA JACK STR 50 OHM PCB
+  manufacturer: TE Connectivity AMP Connectors
+- ref: J15
+  value: 5-1814832-1
+  footprint: RF_SMA_Vertical_5-1814832-1
+  digikey: A97594-ND
+  mpn: 5-1814832-1
+  description: CONN SMA JACK STR 50 OHM PCB
+  manufacturer: TE Connectivity AMP Connectors
+- ref: J16
+  value: 5-1814832-1
+  footprint: RF_SMA_Vertical_5-1814832-1
+  digikey: A97594-ND
+  mpn: 5-1814832-1
+  description: CONN SMA JACK STR 50 OHM PCB
+  manufacturer: TE Connectivity AMP Connectors
+- ref: J17
+  value: 5-1814832-1
+  footprint: RF_SMA_Vertical_5-1814832-1
+  digikey: A97594-ND
+  mpn: 5-1814832-1
+  description: CONN SMA JACK STR 50 OHM PCB
+  manufacturer: TE Connectivity AMP Connectors
 - ref: J18
   value: 5-1814832-1
   footprint: RF_SMA_Vertical_5-1814832-1
@@ -414,6 +944,55 @@ components:
   mpn: 5-1814832-1
   description: CONN SMA JACK STR 50 OHM PCB
   manufacturer: TE Connectivity AMP Connectors
+- ref: J3
+  value: 5-1814832-1
+  footprint: RF_SMA_Vertical_5-1814832-1
+  digikey: A97594-ND
+  mpn: 5-1814832-1
+  description: CONN SMA JACK STR 50 OHM PCB
+  manufacturer: TE Connectivity AMP Connectors
+- ref: J4
+  value: 5-1814832-1
+  footprint: RF_SMA_Vertical_5-1814832-1
+  digikey: A97594-ND
+  mpn: 5-1814832-1
+  description: CONN SMA JACK STR 50 OHM PCB
+  manufacturer: TE Connectivity AMP Connectors
+- ref: J5
+  value: 5-1814832-1
+  footprint: RF_SMA_Vertical_5-1814832-1
+  digikey: A97594-ND
+  mpn: 5-1814832-1
+  description: CONN SMA JACK STR 50 OHM PCB
+  manufacturer: TE Connectivity AMP Connectors
+- ref: J6
+  value: 5-1814832-1
+  footprint: RF_SMA_Vertical_5-1814832-1
+  digikey: A97594-ND
+  mpn: 5-1814832-1
+  description: CONN SMA JACK STR 50 OHM PCB
+  manufacturer: TE Connectivity AMP Connectors
+- ref: J7
+  value: 5-1814832-1
+  footprint: RF_SMA_Vertical_5-1814832-1
+  digikey: A97594-ND
+  mpn: 5-1814832-1
+  description: CONN SMA JACK STR 50 OHM PCB
+  manufacturer: TE Connectivity AMP Connectors
+- ref: J8
+  value: 5-1814832-1
+  footprint: RF_SMA_Vertical_5-1814832-1
+  digikey: A97594-ND
+  mpn: 5-1814832-1
+  description: CONN SMA JACK STR 50 OHM PCB
+  manufacturer: TE Connectivity AMP Connectors
+- ref: J9
+  value: 5-1814832-1
+  footprint: RF_SMA_Vertical_5-1814832-1
+  digikey: A97594-ND
+  mpn: 5-1814832-1
+  description: CONN SMA JACK STR 50 OHM PCB
+  manufacturer: TE Connectivity AMP Connectors
 - ref: L1
   value: ACP3225
   footprint: '3225'
@@ -431,6 +1010,36 @@ components:
   description: FIXED IND 3.3UH 3.5A 20 MOHM SMD
   digikey: SRR6038-3R3YCT-ND
   mpn: SRR6038-3R3Y
+- ref: L3
+  value: 43nH
+  footprint: '0603'
+  digikey: 490-6892-1-ND
+  description: FIXED IND 43NH 380MA 290 MOHM
+- ref: L4
+  value: 43nH
+  footprint: '0603'
+  digikey: 490-6892-1-ND
+  description: FIXED IND 43NH 380MA 290 MOHM
+- ref: L5
+  value: 43nH
+  footprint: '0603'
+  digikey: 490-6892-1-ND
+  description: FIXED IND 43NH 380MA 290 MOHM
+- ref: L6
+  value: 43nH
+  footprint: '0603'
+  digikey: 490-6892-1-ND
+  description: FIXED IND 43NH 380MA 290 MOHM
+- ref: L7
+  value: 43nH
+  footprint: '0603'
+  digikey: 490-6892-1-ND
+  description: FIXED IND 43NH 380MA 290 MOHM
+- ref: L8
+  value: 43nH
+  footprint: '0603'
+  digikey: 490-6892-1-ND
+  description: FIXED IND 43NH 380MA 290 MOHM
 - ref: L9
   value: 43nH
   footprint: '0603'
@@ -515,6 +1124,24 @@ components:
   footprint: '0402'
   digikey: 311-100LRCT-ND
   description: "100 Ohms \xB11% 0.063W, 1/16W Chip Resistor 0402 (1005 Metric) Moisture Resistant Thick Film"
+- ref: R26
+  value: 10kohm
+  footprint: '0402'
+  digikey: 311-10.0KLRCT-ND
+  description: "10 kOhms \xB11% 0.063W, 1/16W Chip Resistor 0402 (1005 Metric) Moisture Resistant Thick Film"
+  pullup: U18.3
+- ref: R27
+  value: 10kohm
+  footprint: '0402'
+  digikey: 311-10.0KLRCT-ND
+  description: "10 kOhms \xB11% 0.063W, 1/16W Chip Resistor 0402 (1005 Metric) Moisture Resistant Thick Film"
+  pullup: U26.3
+- ref: R28
+  value: 10kohm
+  footprint: '0402'
+  digikey: 311-10.0KLRCT-ND
+  description: "10 kOhms \xB11% 0.063W, 1/16W Chip Resistor 0402 (1005 Metric) Moisture Resistant Thick Film"
+  pullup: U34.3
 - ref: R29
   value: 10kohm
   footprint: '0402'
@@ -589,6 +1216,42 @@ components:
   description: 4x 10K +/- 5%
   digikey: Y7103CT-ND
   pin_count: 8
+- ref: T1
+  value: MABA-011082
+  footprint: T_6pin_23_balun
+  description: 1:1 Transformer Balun 5 - 8000 MHz
+  digikey: 1465-1843-1-ND
+  pin_count: 6
+- ref: T2
+  value: MABA-011082
+  footprint: T_6pin_23_balun
+  description: 1:1 Transformer Balun 5 - 8000 MHz
+  digikey: 1465-1843-1-ND
+  pin_count: 6
+- ref: T3
+  value: MABA-011082
+  footprint: T_6pin_23_balun
+  description: 1:1 Transformer Balun 5 - 8000 MHz
+  digikey: 1465-1843-1-ND
+  pin_count: 6
+- ref: T4
+  value: MABA-011082
+  footprint: T_6pin_23_balun
+  description: 1:1 Transformer Balun 5 - 8000 MHz
+  digikey: 1465-1843-1-ND
+  pin_count: 6
+- ref: T5
+  value: MABA-011082
+  footprint: T_6pin_23_balun
+  description: 1:1 Transformer Balun 5 - 8000 MHz
+  digikey: 1465-1843-1-ND
+  pin_count: 6
+- ref: T6
+  value: MABA-011082
+  footprint: T_6pin_23_balun
+  description: 1:1 Transformer Balun 5 - 8000 MHz
+  digikey: 1465-1843-1-ND
+  pin_count: 6
 - ref: T7
   value: MABA-011082
   footprint: T_6pin_23_balun
@@ -613,18 +1276,171 @@ components:
   description: IC INVERTER 6CH 6-INP 14TSSOP
   digikey: 296-9821-1-ND
   pin_count: 14
+- ref: U11
+  value: ADL5611ARKZ-R7
+  footprint: ADL5611ARKZ-R7
+  digikey: ADL5611ARKZ-R7CT-ND
+  description: IC AMP W-CDMA 30MHZ-6GHZ SOT89-3
+  pin_count: 3
+- ref: U12
+  value: PE43711
+  footprint: QFN-24-1EP_4x4
+  digikey: 1046-1138-1-ND
+  description: RF ATTENUATOR 31.5DB 50OHM 24QFN
+  pin_count: 25
+  nc_pins: {'25': '25'}
+- ref: U13
+  value: HMC544AETR
+  footprint: SOT-23-6
+  digikey: 1127-1856-1-ND
+  description: IC RF SWITCH SPDT 4GHZ SOT26
+  pin_count: 6
+- ref: U14
+  value: ADL5611ARKZ-R7
+  footprint: ADL5611ARKZ-R7
+  digikey: ADL5611ARKZ-R7CT-ND
+  description: IC AMP W-CDMA 30MHZ-6GHZ SOT89-3
+  pin_count: 3
+- ref: U15
+  value: PE43711
+  footprint: QFN-24-1EP_4x4
+  digikey: 1046-1138-1-ND
+  description: RF ATTENUATOR 31.5DB 50OHM 24QFN
+  pin_count: 25
+  nc_pins: {'25': '25'}
+- ref: U16
+  value: HMC544AETR
+  footprint: SOT-23-6
+  digikey: 1127-1856-1-ND
+  description: IC RF SWITCH SPDT 4GHZ SOT26
+  pin_count: 6
+- ref: U17
+  value: HMC544AETR
+  footprint: SOT-23-6
+  digikey: 1127-1856-1-ND
+  description: IC RF SWITCH SPDT 4GHZ SOT26
+  pin_count: 6
+- ref: U18
+  value: PCAL6416APW
+  footprint: TSSOP-24_W4.40mm
+  digikey: 568-9922-1-ND
+  description: IC I/O EXPANDER 16BIT 24TSSOP
+  pin_count: 24
+  nc_pins: {'1': '1'}
+- ref: U19
+  value: ADL5611ARKZ-R7
+  footprint: ADL5611ARKZ-R7
+  digikey: ADL5611ARKZ-R7CT-ND
+  description: IC AMP W-CDMA 30MHZ-6GHZ SOT89-3
+  pin_count: 3
 - ref: U2
   value: MCP1755ST-5002E_DB
   footprint: MCP1755ST-5002E_DB
   digikey: MCP1755ST-5002E/DBCT-ND
   description: IC REG LINEAR 5V 300MA SOT223-3
   pin_count: 3
+- ref: U20
+  value: PE43711
+  footprint: QFN-24-1EP_4x4
+  digikey: 1046-1138-1-ND
+  description: RF ATTENUATOR 31.5DB 50OHM 24QFN
+  pin_count: 25
+  nc_pins: {'25': '25'}
+- ref: U21
+  value: HMC544AETR
+  footprint: SOT-23-6
+  digikey: 1127-1856-1-ND
+  description: IC RF SWITCH SPDT 4GHZ SOT26
+  pin_count: 6
+- ref: U22
+  value: ADL5611ARKZ-R7
+  footprint: ADL5611ARKZ-R7
+  digikey: ADL5611ARKZ-R7CT-ND
+  description: IC AMP W-CDMA 30MHZ-6GHZ SOT89-3
+  pin_count: 3
+- ref: U23
+  value: PE43711
+  footprint: QFN-24-1EP_4x4
+  digikey: 1046-1138-1-ND
+  description: RF ATTENUATOR 31.5DB 50OHM 24QFN
+  pin_count: 25
+  nc_pins: {'25': '25'}
+- ref: U24
+  value: HMC544AETR
+  footprint: SOT-23-6
+  digikey: 1127-1856-1-ND
+  description: IC RF SWITCH SPDT 4GHZ SOT26
+  pin_count: 6
+- ref: U25
+  value: HMC544AETR
+  footprint: SOT-23-6
+  digikey: 1127-1856-1-ND
+  description: IC RF SWITCH SPDT 4GHZ SOT26
+  pin_count: 6
+- ref: U26
+  value: PCAL6416APW
+  footprint: TSSOP-24_W4.40mm
+  digikey: 568-9922-1-ND
+  description: IC I/O EXPANDER 16BIT 24TSSOP
+  pin_count: 24
+  nc_pins: {'1': '1'}
+- ref: U27
+  value: ADL5611ARKZ-R7
+  footprint: ADL5611ARKZ-R7
+  digikey: ADL5611ARKZ-R7CT-ND
+  description: IC AMP W-CDMA 30MHZ-6GHZ SOT89-3
+  pin_count: 3
+- ref: U28
+  value: PE43711
+  footprint: QFN-24-1EP_4x4
+  digikey: 1046-1138-1-ND
+  description: RF ATTENUATOR 31.5DB 50OHM 24QFN
+  pin_count: 25
+  nc_pins: {'25': '25'}
+- ref: U29
+  value: HMC544AETR
+  footprint: SOT-23-6
+  digikey: 1127-1856-1-ND
+  description: IC RF SWITCH SPDT 4GHZ SOT26
+  pin_count: 6
 - ref: U3
   value: MCP1755ST-5002E_DB
   footprint: MCP1755ST-5002E_DB
   digikey: MCP1755ST-5002E/DBCT-ND
   description: IC REG LINEAR 5V 300MA SOT223-3
   pin_count: 3
+- ref: U30
+  value: ADL5611ARKZ-R7
+  footprint: ADL5611ARKZ-R7
+  digikey: ADL5611ARKZ-R7CT-ND
+  description: IC AMP W-CDMA 30MHZ-6GHZ SOT89-3
+  pin_count: 3
+- ref: U31
+  value: PE43711
+  footprint: QFN-24-1EP_4x4
+  digikey: 1046-1138-1-ND
+  description: RF ATTENUATOR 31.5DB 50OHM 24QFN
+  pin_count: 25
+  nc_pins: {'25': '25'}
+- ref: U32
+  value: HMC544AETR
+  footprint: SOT-23-6
+  digikey: 1127-1856-1-ND
+  description: IC RF SWITCH SPDT 4GHZ SOT26
+  pin_count: 6
+- ref: U33
+  value: HMC544AETR
+  footprint: SOT-23-6
+  digikey: 1127-1856-1-ND
+  description: IC RF SWITCH SPDT 4GHZ SOT26
+  pin_count: 6
+- ref: U34
+  value: PCAL6416APW
+  footprint: TSSOP-24_W4.40mm
+  digikey: 568-9922-1-ND
+  description: IC I/O EXPANDER 16BIT 24TSSOP
+  pin_count: 24
+  nc_pins: {'1': '1'}
 - ref: U35
   value: ADL5611ARKZ-R7
   footprint: ADL5611ARKZ-R7
@@ -714,6 +1530,8 @@ components:
 nets:
 - name: +3V3
   pins:
+  - C107.1
+  - C111.1
   - C116.1
   - C12.1
   - C122.1
@@ -724,11 +1542,24 @@ nets:
   - C31.1
   - C32.2
   - C33.2
+  - C38.1
+  - C44.1
+  - C55.1
+  - C59.1
+  - C64.1
+  - C70.1
+  - C81.1
+  - C85.1
+  - C90.1
+  - C96.1
   - DS2.2
   - FB1.2
   - R10.2
   - R12.1
   - R14.1
+  - R26.1
+  - R27.1
+  - R28.1
   - R29.1
   - RN1.5
   - RN1.6
@@ -743,6 +1574,18 @@ nets:
   - RN3.7
   - RN3.8
   - U10.14
+  - U12.2
+  - U15.2
+  - U18.2
+  - U18.24
+  - U20.2
+  - U23.2
+  - U26.2
+  - U26.24
+  - U28.2
+  - U31.2
+  - U34.2
+  - U34.24
   - U36.2
   - U39.2
   - U42.2
@@ -769,12 +1612,16 @@ nets:
   pins: [J2.5, R11.1, U10.13]
 - name: /Digitial I/O via PMOD/~RX~_TX_SW0_BUF
   pins: [R18.1, U9.3]
+- name: /Digitial I/O via PMOD/~RX~_TX_SW0_INV
+  pins: [R19.2, U13.4]
 - name: /Digitial I/O via PMOD/~RX~_TX_SW0_INV_BUF
   pins: [R19.1, U10.2]
 - name: /Digitial I/O via PMOD/~RX~_TX_SW0_PMOD
   pins: [J2.2, RN4.8, U10.1, U9.2]
 - name: /Digitial I/O via PMOD/~RX~_TX_SW1_BUF
   pins: [R16.1, U9.6]
+- name: /Digitial I/O via PMOD/~RX~_TX_SW1_INV
+  pins: [R17.2, U21.4]
 - name: /Digitial I/O via PMOD/~RX~_TX_SW1_INV_BUF
   pins: [R17.1, U10.4]
 - name: /Digitial I/O via PMOD/~RX~_TX_SW1_PMOD
@@ -789,14 +1636,40 @@ nets:
   pins: [J2.6, RN4.6, U10.5, U9.9]
 - name: /Digitial I/O via PMOD/~RX~_TX_SW3_BUF
   pins: [R22.2, U9.11]
+- name: /Digitial I/O via PMOD/~RX~_TX_SW3_INV
+  pins: [R21.1, U29.4]
 - name: /Digitial I/O via PMOD/~RX~_TX_SW3_INV_BUF
   pins: [R21.2, U10.8]
 - name: /Digitial I/O via PMOD/~RX~_TX_SW3_PMOD
   pins: [J2.8, RN4.5, U10.9, U9.12]
 - name: /Power Input & Regulation/+5V_CH0
-  pins: [C13.1, C17.1, C21.1, U1.3]
+  pins:
+  - C13.1
+  - C17.1
+  - C21.1
+  - C37.1
+  - C39.1
+  - C42.1
+  - C43.1
+  - C45.1
+  - C46.1
+  - L3.1
+  - L4.1
+  - U1.3
 - name: /Power Input & Regulation/+5V_CH1
-  pins: [C14.1, C18.1, C22.1, U2.3]
+  pins:
+  - C14.1
+  - C18.1
+  - C22.1
+  - C63.1
+  - C65.1
+  - C68.1
+  - C69.1
+  - C71.1
+  - C72.1
+  - L5.1
+  - L6.1
+  - U2.3
 - name: /Power Input & Regulation/+5V_CH2
   pins:
   - C115.1
@@ -812,7 +1685,19 @@ nets:
   - L9.1
   - U3.3
 - name: /Power Input & Regulation/+5V_CH3
-  pins: [C16.1, C20.1, C24.1, U4.3]
+  pins:
+  - C16.1
+  - C20.1
+  - C24.1
+  - C89.1
+  - C91.1
+  - C94.1
+  - C95.1
+  - C97.1
+  - C98.1
+  - L7.1
+  - L8.1
+  - U4.3
 - name: /Power Input & Regulation/5V5_SW
   pins:
   - C10.1
@@ -845,18 +1730,116 @@ nets:
   pins: [R3.2, R5.4]
 - name: /Power Input & Regulation/sense12V_P
   pins: [R2.2, R5.2]
+- name: /RF_ch0/C0.25_RX
+  pins: [U15.1, U18.5]
+- name: /RF_ch0/C0.25_TX
+  pins: [U12.1, U18.14]
+- name: /RF_ch0/C0.5_RX
+  pins: [U15.24, U18.6]
+- name: /RF_ch0/C0.5_TX
+  pins: [U12.24, U18.15]
+- name: /RF_ch0/C16_RX
+  pins: [U15.19, U18.11]
+- name: /RF_ch0/C16_TX
+  pins: [U12.19, U18.20]
+- name: /RF_ch0/C1_RX
+  pins: [U15.23, U18.7]
+- name: /RF_ch0/C1_TX
+  pins: [U12.23, U18.16]
+- name: /RF_ch0/C2_RX
+  pins: [U15.22, U18.8]
+- name: /RF_ch0/C2_TX
+  pins: [U12.22, U18.17]
+- name: /RF_ch0/C4_RX
+  pins: [U15.21, U18.9]
+- name: /RF_ch0/C4_TX
+  pins: [U12.21, U18.18]
+- name: /RF_ch0/C8_RX
+  pins: [U15.20, U18.10]
+- name: /RF_ch0/C8_TX
+  pins: [U12.20, U18.19]
 - name: /RF_ch0/I2C_SCL_ATTN
-  pins: [RN2.1, U7.11]
+  pins: [RN2.1, U18.22, U7.11]
 - name: /RF_ch0/I2C_SDA_ATTN
-  pins: [RN2.2, U7.10]
+  pins: [RN2.2, U18.23, U7.10]
+- name: /RF_ch0/LE_RX
+  pins: [U15.16, U18.4]
+- name: /RF_ch0/LE_TX
+  pins: [U12.16, U18.13]
+- name: /RF_ch0/RX_FILTER_OUT
+  pins: [C56.1, T2.1]
+- name: /RF_ch0/RX_IN
+  pins: [C34.2, U13.3]
+- name: /RF_ch0/TX_OUT
+  pins: [C35.2, U13.1]
 - name: /RF_ch0/~1ST_NYQ~_2ND_NYQ_SW
-  pins: [R25.1, U40.4, U41.6]
+  pins:
+  - R25.1
+  - U16.4
+  - U17.6
+  - U24.4
+  - U25.6
+  - U32.4
+  - U33.6
+  - U40.4
+  - U41.6
 - name: /RF_ch0/~1ST_NYQ~_2ND_NYQ_SW_INV
-  pins: [R23.1, U40.6, U41.4]
+  pins:
+  - R23.1
+  - U16.6
+  - U17.4
+  - U24.6
+  - U25.4
+  - U32.6
+  - U33.4
+  - U40.6
+  - U41.4
+- name: /RF_ch0/~RX~_TX_SW
+  pins: [R18.2, U13.6]
+- name: /RF_ch1/C0.25_RX
+  pins: [U23.1, U26.5]
+- name: /RF_ch1/C0.25_TX
+  pins: [U20.1, U26.14]
+- name: /RF_ch1/C0.5_RX
+  pins: [U23.24, U26.6]
+- name: /RF_ch1/C0.5_TX
+  pins: [U20.24, U26.15]
+- name: /RF_ch1/C16_RX
+  pins: [U23.19, U26.11]
+- name: /RF_ch1/C16_TX
+  pins: [U20.19, U26.20]
+- name: /RF_ch1/C1_RX
+  pins: [U23.23, U26.7]
+- name: /RF_ch1/C1_TX
+  pins: [U20.23, U26.16]
+- name: /RF_ch1/C2_RX
+  pins: [U23.22, U26.8]
+- name: /RF_ch1/C2_TX
+  pins: [U20.22, U26.17]
+- name: /RF_ch1/C4_RX
+  pins: [U23.21, U26.9]
+- name: /RF_ch1/C4_TX
+  pins: [U20.21, U26.18]
+- name: /RF_ch1/C8_RX
+  pins: [U23.20, U26.10]
+- name: /RF_ch1/C8_TX
+  pins: [U20.20, U26.19]
 - name: /RF_ch1/I2C_SCL_ATTN
-  pins: [RN2.3, U7.9]
+  pins: [RN2.3, U26.22, U7.9]
 - name: /RF_ch1/I2C_SDA_ATTN
-  pins: [RN2.4, U7.8]
+  pins: [RN2.4, U26.23, U7.8]
+- name: /RF_ch1/LE_RX
+  pins: [U23.16, U26.4]
+- name: /RF_ch1/LE_TX
+  pins: [U20.16, U26.13]
+- name: /RF_ch1/RX_FILTER_OUT
+  pins: [C82.1, T4.1]
+- name: /RF_ch1/RX_IN
+  pins: [C60.2, U21.3]
+- name: /RF_ch1/TX_OUT
+  pins: [C61.2, U21.1]
+- name: /RF_ch1/~RX~_TX_SW
+  pins: [R16.2, U21.6]
 - name: /RF_ch2/C0.25_RX
   pins: [U39.1, U42.5]
 - name: /RF_ch2/C0.25_TX
@@ -901,15 +1884,57 @@ nets:
   pins: [C113.2, U37.1]
 - name: /RF_ch2/~RX~_TX_SW
   pins: [R24.1, U37.6]
+- name: /RF_ch3/C0.25_RX
+  pins: [U31.1, U34.5]
+- name: /RF_ch3/C0.25_TX
+  pins: [U28.1, U34.14]
+- name: /RF_ch3/C0.5_RX
+  pins: [U31.24, U34.6]
+- name: /RF_ch3/C0.5_TX
+  pins: [U28.24, U34.15]
+- name: /RF_ch3/C16_RX
+  pins: [U31.19, U34.11]
+- name: /RF_ch3/C16_TX
+  pins: [U28.19, U34.20]
+- name: /RF_ch3/C1_RX
+  pins: [U31.23, U34.7]
+- name: /RF_ch3/C1_TX
+  pins: [U28.23, U34.16]
+- name: /RF_ch3/C2_RX
+  pins: [U31.22, U34.8]
+- name: /RF_ch3/C2_TX
+  pins: [U28.22, U34.17]
+- name: /RF_ch3/C4_RX
+  pins: [U31.21, U34.9]
+- name: /RF_ch3/C4_TX
+  pins: [U28.21, U34.18]
+- name: /RF_ch3/C8_RX
+  pins: [U31.20, U34.10]
+- name: /RF_ch3/C8_TX
+  pins: [U28.20, U34.19]
 - name: /RF_ch3/I2C_SCL_ATTN
-  pins: [RN1.3, U7.5]
+  pins: [RN1.3, U34.22, U7.5]
 - name: /RF_ch3/I2C_SDA_ATTN
-  pins: [RN1.4, U7.4]
+  pins: [RN1.4, U34.23, U7.4]
+- name: /RF_ch3/LE_RX
+  pins: [U31.16, U34.4]
+- name: /RF_ch3/LE_TX
+  pins: [U28.16, U34.13]
+- name: /RF_ch3/RX_FILTER_OUT
+  pins: [C108.1, T6.1]
+- name: /RF_ch3/RX_IN
+  pins: [C86.2, U29.3]
+- name: /RF_ch3/TX_OUT
+  pins: [C87.2, U29.1]
+- name: /RF_ch3/~RX~_TX_SW
+  pins: [R22.1, U29.6]
 - name: GND
   pins:
   - C1.2
   - C10.2
+  - C107.2
   - C11.2
+  - C111.2
   - C115.2
   - C116.2
   - C117.2
@@ -941,10 +1966,46 @@ nets:
   - C31.2
   - C32.1
   - C33.1
+  - C37.2
+  - C38.2
+  - C39.2
+  - C42.2
+  - C43.2
+  - C44.2
+  - C45.2
+  - C46.2
   - C5.2
+  - C55.2
+  - C59.2
+  - C63.2
+  - C64.2
+  - C65.2
+  - C68.2
+  - C69.2
   - C7.2
+  - C70.2
+  - C71.2
+  - C72.2
   - C8.2
+  - C81.2
+  - C85.2
+  - C89.2
   - C9.2
+  - C90.2
+  - C91.2
+  - C94.2
+  - C95.2
+  - C96.2
+  - C97.2
+  - C98.2
+  - F10.2
+  - F10.4
+  - F11.2
+  - F11.4
+  - F12.2
+  - F12.4
+  - F13.2
+  - F13.4
   - F14.2
   - F14.4
   - F15.2
@@ -953,6 +2014,30 @@ nets:
   - F16.4
   - F17.2
   - F17.4
+  - F2.2
+  - F2.4
+  - F3.2
+  - F3.4
+  - F4.2
+  - F4.4
+  - F5.2
+  - F5.4
+  - F6.2
+  - F6.4
+  - F7.2
+  - F7.4
+  - F8.2
+  - F8.4
+  - F9.2
+  - F9.4
+  - J10.1
+  - J11.1
+  - J12.1
+  - J13.1
+  - J14.1
+  - J15.1
+  - J16.1
+  - J17.1
   - J18.1
   - J19.1
   - J2.10
@@ -961,6 +2046,13 @@ nets:
   - J20.1
   - J21.1
   - J22.1
+  - J3.1
+  - J4.1
+  - J5.1
+  - J6.1
+  - J7.1
+  - J8.1
+  - J9.1
   - L1.3
   - R11.2
   - R31.2
@@ -971,6 +2063,24 @@ nets:
   - RN4.2
   - RN4.3
   - RN4.4
+  - T1.2
+  - T1.3
+  - T1.4
+  - T2.2
+  - T2.3
+  - T2.4
+  - T3.2
+  - T3.3
+  - T3.4
+  - T4.2
+  - T4.3
+  - T4.4
+  - T5.2
+  - T5.3
+  - T5.4
+  - T6.2
+  - T6.3
+  - T6.4
   - T7.2
   - T7.3
   - T7.4
@@ -979,8 +2089,107 @@ nets:
   - T8.4
   - U1.2
   - U10.7
+  - U11.2
+  - U12.10
+  - U12.11
+  - U12.12
+  - U12.13
+  - U12.15
+  - U12.17
+  - U12.18
+  - U12.3
+  - U12.4
+  - U12.6
+  - U12.7
+  - U12.8
+  - U12.9
+  - U13.2
+  - U14.2
+  - U15.10
+  - U15.11
+  - U15.12
+  - U15.13
+  - U15.15
+  - U15.17
+  - U15.18
+  - U15.3
+  - U15.4
+  - U15.6
+  - U15.7
+  - U15.8
+  - U15.9
+  - U16.2
+  - U17.2
+  - U18.12
+  - U18.21
+  - U19.2
   - U2.2
+  - U20.10
+  - U20.11
+  - U20.12
+  - U20.13
+  - U20.15
+  - U20.17
+  - U20.18
+  - U20.3
+  - U20.4
+  - U20.6
+  - U20.7
+  - U20.8
+  - U20.9
+  - U21.2
+  - U22.2
+  - U23.10
+  - U23.11
+  - U23.12
+  - U23.13
+  - U23.15
+  - U23.17
+  - U23.18
+  - U23.3
+  - U23.4
+  - U23.6
+  - U23.7
+  - U23.8
+  - U23.9
+  - U24.2
+  - U25.2
+  - U26.12
+  - U26.21
+  - U27.2
+  - U28.10
+  - U28.11
+  - U28.12
+  - U28.13
+  - U28.15
+  - U28.17
+  - U28.18
+  - U28.3
+  - U28.4
+  - U28.6
+  - U28.7
+  - U28.8
+  - U28.9
+  - U29.2
   - U3.2
+  - U30.2
+  - U31.10
+  - U31.11
+  - U31.12
+  - U31.13
+  - U31.15
+  - U31.17
+  - U31.18
+  - U31.3
+  - U31.4
+  - U31.6
+  - U31.7
+  - U31.8
+  - U31.9
+  - U32.2
+  - U33.2
+  - U34.12
+  - U34.21
   - U35.2
   - U36.10
   - U36.11
@@ -1037,6 +2246,44 @@ nets:
   - U9.13
   - U9.4
   - U9.7
+- name: Net-(C100-Pad1)
+  pins: [C100.1, U32.5]
+- name: Net-(C100-Pad2)
+  pins: [C100.2, U31.14]
+- name: Net-(C101-Pad1)
+  pins: [C101.1, F12.1]
+- name: Net-(C101-Pad2)
+  pins: [C101.2, U32.1]
+- name: Net-(C102-Pad1)
+  pins: [C102.1, F11.1]
+- name: Net-(C102-Pad2)
+  pins: [C102.2, U32.3]
+- name: Net-(C103-Pad1)
+  pins: [C103.1, J14.2]
+- name: Net-(C103-Pad2)
+  pins: [C103.2, T5.6]
+- name: Net-(C104-Pad1)
+  pins: [C104.1, J15.2]
+- name: Net-(C104-Pad2)
+  pins: [C104.2, T5.5]
+- name: Net-(C105-Pad1)
+  pins: [C105.1, U33.3]
+- name: Net-(C105-Pad2)
+  pins: [C105.2, F12.3]
+- name: Net-(C106-Pad1)
+  pins: [C106.1, U33.1]
+- name: Net-(C106-Pad2)
+  pins: [C106.2, F13.3]
+- name: Net-(C108-Pad2)
+  pins: [C108.2, U33.5]
+- name: Net-(C109-Pad1)
+  pins: [C109.1, J16.2]
+- name: Net-(C109-Pad2)
+  pins: [C109.2, T6.6]
+- name: Net-(C110-Pad1)
+  pins: [C110.1, J17.2]
+- name: Net-(C110-Pad2)
+  pins: [C110.2, T6.5]
 - name: Net-(C112-Pad1)
   pins: [C112.1, U35.1]
 - name: Net-(C113-Pad1)
@@ -1097,24 +2344,178 @@ nets:
   pins: [C136.2, T8.5]
 - name: Net-(C26-Pad1)
   pins: [C26.1, U6.6]
+- name: Net-(C34-Pad1)
+  pins: [C34.1, U11.1]
+- name: Net-(C35-Pad1)
+  pins: [C35.1, U12.14]
+- name: Net-(C36-Pad1)
+  pins: [C36.1, U13.5]
+- name: Net-(C36-Pad2)
+  pins: [C36.2, J3.2]
+- name: Net-(C40-Pad1)
+  pins: [C40.1, U15.5]
+- name: Net-(C40-Pad2)
+  pins: [C40.2, L3.2, U11.3]
+- name: Net-(C41-Pad1)
+  pins: [C41.1, L4.2, U14.3]
+- name: Net-(C41-Pad2)
+  pins: [C41.2, U12.5]
+- name: Net-(C47-Pad1)
+  pins: [C47.1, F2.3]
+- name: Net-(C47-Pad2)
+  pins: [C47.2, U14.1]
+- name: Net-(C48-Pad1)
+  pins: [C48.1, U16.5]
+- name: Net-(C48-Pad2)
+  pins: [C48.2, U15.14]
+- name: Net-(C49-Pad1)
+  pins: [C49.1, F4.1]
+- name: Net-(C49-Pad2)
+  pins: [C49.2, U16.1]
+- name: Net-(C50-Pad1)
+  pins: [C50.1, F3.1]
+- name: Net-(C50-Pad2)
+  pins: [C50.2, U16.3]
+- name: Net-(C51-Pad1)
+  pins: [C51.1, J4.2]
+- name: Net-(C51-Pad2)
+  pins: [C51.2, T1.6]
+- name: Net-(C52-Pad1)
+  pins: [C52.1, J5.2]
+- name: Net-(C52-Pad2)
+  pins: [C52.2, T1.5]
+- name: Net-(C53-Pad1)
+  pins: [C53.1, U17.3]
+- name: Net-(C53-Pad2)
+  pins: [C53.2, F4.3]
+- name: Net-(C54-Pad1)
+  pins: [C54.1, U17.1]
+- name: Net-(C54-Pad2)
+  pins: [C54.2, F5.3]
+- name: Net-(C56-Pad2)
+  pins: [C56.2, U17.5]
+- name: Net-(C57-Pad1)
+  pins: [C57.1, J6.2]
+- name: Net-(C57-Pad2)
+  pins: [C57.2, T2.6]
+- name: Net-(C58-Pad1)
+  pins: [C58.1, J7.2]
+- name: Net-(C58-Pad2)
+  pins: [C58.2, T2.5]
 - name: Net-(C6-Pad1)
   pins: [C6.1, R2.1, U5.1]
 - name: Net-(C6-Pad2)
   pins: [C6.2, R3.1, U5.2]
+- name: Net-(C60-Pad1)
+  pins: [C60.1, U19.1]
+- name: Net-(C61-Pad1)
+  pins: [C61.1, U20.14]
+- name: Net-(C62-Pad1)
+  pins: [C62.1, U21.5]
+- name: Net-(C62-Pad2)
+  pins: [C62.2, J8.2]
+- name: Net-(C66-Pad1)
+  pins: [C66.1, U23.5]
+- name: Net-(C66-Pad2)
+  pins: [C66.2, L5.2, U19.3]
+- name: Net-(C67-Pad1)
+  pins: [C67.1, L6.2, U22.3]
+- name: Net-(C67-Pad2)
+  pins: [C67.2, U20.5]
+- name: Net-(C73-Pad1)
+  pins: [C73.1, F6.3]
+- name: Net-(C73-Pad2)
+  pins: [C73.2, U22.1]
+- name: Net-(C74-Pad1)
+  pins: [C74.1, U24.5]
+- name: Net-(C74-Pad2)
+  pins: [C74.2, U23.14]
+- name: Net-(C75-Pad1)
+  pins: [C75.1, F8.1]
+- name: Net-(C75-Pad2)
+  pins: [C75.2, U24.1]
+- name: Net-(C76-Pad1)
+  pins: [C76.1, F7.1]
+- name: Net-(C76-Pad2)
+  pins: [C76.2, U24.3]
+- name: Net-(C77-Pad1)
+  pins: [C77.1, J9.2]
+- name: Net-(C77-Pad2)
+  pins: [C77.2, T3.6]
+- name: Net-(C78-Pad1)
+  pins: [C78.1, J10.2]
+- name: Net-(C78-Pad2)
+  pins: [C78.2, T3.5]
+- name: Net-(C79-Pad1)
+  pins: [C79.1, U25.3]
+- name: Net-(C79-Pad2)
+  pins: [C79.2, F8.3]
+- name: Net-(C80-Pad1)
+  pins: [C80.1, U25.1]
+- name: Net-(C80-Pad2)
+  pins: [C80.2, F9.3]
+- name: Net-(C82-Pad2)
+  pins: [C82.2, U25.5]
+- name: Net-(C83-Pad1)
+  pins: [C83.1, J11.2]
+- name: Net-(C83-Pad2)
+  pins: [C83.2, T4.6]
+- name: Net-(C84-Pad1)
+  pins: [C84.1, J12.2]
+- name: Net-(C84-Pad2)
+  pins: [C84.2, T4.5]
+- name: Net-(C86-Pad1)
+  pins: [C86.1, U27.1]
+- name: Net-(C87-Pad1)
+  pins: [C87.1, U28.14]
+- name: Net-(C88-Pad1)
+  pins: [C88.1, U29.5]
+- name: Net-(C88-Pad2)
+  pins: [C88.2, J13.2]
+- name: Net-(C92-Pad1)
+  pins: [C92.1, U31.5]
+- name: Net-(C92-Pad2)
+  pins: [C92.2, L7.2, U27.3]
+- name: Net-(C93-Pad1)
+  pins: [C93.1, L8.2, U30.3]
+- name: Net-(C93-Pad2)
+  pins: [C93.2, U28.5]
+- name: Net-(C99-Pad1)
+  pins: [C99.1, F10.3]
+- name: Net-(C99-Pad2)
+  pins: [C99.2, U30.1]
 - name: Net-(DS1-Pad1)
   pins: [DS1.1, R6.1]
 - name: Net-(DS2-Pad1)
   pins: [DS2.1, R31.1]
+- name: Net-(F10-Pad1)
+  pins: [F10.1, T5.1]
+- name: Net-(F11-Pad3)
+  pins: [F11.3, F13.1]
 - name: Net-(F14-Pad1)
   pins: [F14.1, T7.1]
 - name: Net-(F15-Pad3)
   pins: [F15.3, F17.1]
+- name: Net-(F2-Pad1)
+  pins: [F2.1, T1.1]
+- name: Net-(F3-Pad3)
+  pins: [F3.3, F5.1]
+- name: Net-(F6-Pad1)
+  pins: [F6.1, T3.1]
+- name: Net-(F7-Pad3)
+  pins: [F7.3, F9.1]
 - name: Net-(R10-Pad1)
   pins: [R10.1, U7.3]
 - name: Net-(R23-Pad2)
   pins: [R23.2, U10.11, U10.12]
 - name: Net-(R25-Pad2)
   pins: [R25.2, U10.10]
+- name: Net-(R26-Pad2)
+  pins: [R26.2, U18.3]
+- name: Net-(R27-Pad2)
+  pins: [R27.2, U26.3]
+- name: Net-(R28-Pad2)
+  pins: [R28.2, U34.3]
 - name: Net-(R29-Pad2)
   pins: [R29.2, U42.3]
 - name: Net-(R30-Pad1)
@@ -1129,10 +2530,60 @@ positions:
   y: 125.35
   rot: 180.0
   side: back
+- ref: C100
+  x: 265.55
+  y: 138.49
+  rot: 135.0
+- ref: C101
+  x: 264.95
+  y: 150.76
+  rot: 90.0
+- ref: C102
+  x: 269.48
+  y: 149.54
+  rot: 90.0
+- ref: C103
+  x: 245.04
+  y: 179.26
+  rot: 135.0
+- ref: C104
+  x: 237.42
+  y: 179.26
+  rot: 45.0
+- ref: C105
+  x: 264.91
+  y: 157.41
+  rot: 90.0
+- ref: C106
+  x: 269.61
+  y: 157.41
+  rot: 90.0
+- ref: C107
+  x: 248.01
+  y: 130.49
+  rot: 90.0
+  side: back
+- ref: C108
+  x: 267.26
+  y: 166.18
+  rot: 90.0
+- ref: C109
+  x: 270.44
+  y: 179.26
+  rot: 135.0
 - ref: C11
   x: 63.12
   y: 151.13
   rot: 180.0
+- ref: C110
+  x: 262.82
+  y: 179.26
+  rot: 45.0
+- ref: C111
+  x: 257.44
+  y: 131.33
+  rot: 90.0
+  side: back
 - ref: C112
   x: 206.25
   y: 118.86
@@ -1332,32 +2783,300 @@ positions:
   x: 68.33
   y: 164.34
   rot: 270.0
+- ref: C34
+  x: 104.65
+  y: 119.0
+  rot: 135.0
+- ref: C35
+  x: 94.74
+  y: 123.57
+  rot: 45.0
+- ref: C36
+  x: 101.6
+  y: 108.97
+  rot: 90.0
+- ref: C37
+  x: 109.09
+  y: 127.76
+  rot: 270.0
+- ref: C38
+  x: 86.36
+  y: 139.46
+  rot: 180.0
+- ref: C39
+  x: 106.91
+  y: 123.82
+  rot: 90.0
 - ref: C4
   x: 56.9
   y: 147.45
   rot: 270.0
+- ref: C40
+  x: 111.25
+  y: 128.16
+  rot: 90.0
+- ref: C41
+  x: 90.04
+  y: 142.49
+  rot: 90.0
+- ref: C42
+  x: 106.91
+  y: 127.68
+  rot: 270.0
+- ref: C43
+  x: 92.07
+  y: 149.67
+  rot: 270.0
+- ref: C44
+  x: 113.41
+  y: 127.91
+  rot: 90.0
+- ref: C45
+  x: 94.1
+  y: 149.85
+  rot: 270.0
+- ref: C46
+  x: 94.1
+  y: 145.91
+  rot: 90.0
+- ref: C47
+  x: 89.53
+  y: 159.38
+  rot: 90.0
+- ref: C48
+  x: 113.22
+  y: 138.7
+  rot: 135.0
+- ref: C49
+  x: 112.62
+  y: 150.97
+  rot: 90.0
 - ref: C5
   x: 63.37
   y: 153.54
   rot: 180.0
+- ref: C50
+  x: 117.15
+  y: 149.75
+  rot: 90.0
+- ref: C51
+  x: 92.71
+  y: 179.47
+  rot: 135.0
+- ref: C52
+  x: 85.09
+  y: 179.47
+  rot: 45.0
+- ref: C53
+  x: 112.58
+  y: 157.62
+  rot: 90.0
+- ref: C54
+  x: 117.28
+  y: 157.62
+  rot: 90.0
+- ref: C55
+  x: 95.68
+  y: 130.7
+  rot: 90.0
+  side: back
+- ref: C56
+  x: 114.93
+  y: 166.39
+  rot: 90.0
+- ref: C57
+  x: 118.11
+  y: 179.47
+  rot: 135.0
+- ref: C58
+  x: 110.49
+  y: 179.47
+  rot: 45.0
+- ref: C59
+  x: 105.11
+  y: 131.54
+  rot: 90.0
+  side: back
 - ref: C6
   x: 61.85
   y: 144.16
   rot: 90.0
   side: back
+- ref: C60
+  x: 155.4
+  y: 118.91
+  rot: 135.0
+- ref: C61
+  x: 145.5
+  y: 123.48
+  rot: 45.0
+- ref: C62
+  x: 152.36
+  y: 108.88
+  rot: 90.0
+- ref: C63
+  x: 159.85
+  y: 127.67
+  rot: 270.0
+- ref: C64
+  x: 137.11
+  y: 139.37
+  rot: 180.0
+- ref: C65
+  x: 157.66
+  y: 123.73
+  rot: 90.0
+- ref: C66
+  x: 162.01
+  y: 128.07
+  rot: 90.0
+- ref: C67
+  x: 140.8
+  y: 142.41
+  rot: 90.0
+- ref: C68
+  x: 157.66
+  y: 127.59
+  rot: 270.0
+- ref: C69
+  x: 142.83
+  y: 149.59
+  rot: 270.0
 - ref: C7
   x: 45.97
   y: 125.98
+  rot: 90.0
+- ref: C70
+  x: 164.16
+  y: 127.82
+  rot: 90.0
+- ref: C71
+  x: 144.86
+  y: 149.76
+  rot: 270.0
+- ref: C72
+  x: 144.86
+  y: 145.83
+  rot: 90.0
+- ref: C73
+  x: 140.29
+  y: 159.3
+  rot: 90.0
+- ref: C74
+  x: 163.97
+  y: 138.61
+  rot: 135.0
+- ref: C75
+  x: 163.38
+  y: 150.88
+  rot: 90.0
+- ref: C76
+  x: 167.91
+  y: 149.66
+  rot: 90.0
+- ref: C77
+  x: 143.47
+  y: 179.38
+  rot: 135.0
+- ref: C78
+  x: 135.85
+  y: 179.38
+  rot: 45.0
+- ref: C79
+  x: 163.34
+  y: 157.54
   rot: 90.0
 - ref: C8
   x: 62.1
   y: 125.35
   rot: 180.0
+- ref: C80
+  x: 168.04
+  y: 157.54
+  rot: 90.0
+- ref: C81
+  x: 146.44
+  y: 130.61
+  rot: 90.0
+  side: back
+- ref: C82
+  x: 165.69
+  y: 166.3
+  rot: 90.0
+- ref: C83
+  x: 168.87
+  y: 179.38
+  rot: 135.0
+- ref: C84
+  x: 161.25
+  y: 179.38
+  rot: 45.0
+- ref: C85
+  x: 155.87
+  y: 131.45
+  rot: 90.0
+  side: back
+- ref: C86
+  x: 256.98
+  y: 118.79
+  rot: 135.0
+- ref: C87
+  x: 247.07
+  y: 123.36
+  rot: 45.0
+- ref: C88
+  x: 253.93
+  y: 108.76
+  rot: 90.0
+- ref: C89
+  x: 261.42
+  y: 127.55
+  rot: 270.0
 - ref: C9
   x: 57.66
   y: 125.35
   rot: 180.0
   side: back
+- ref: C90
+  x: 238.69
+  y: 139.25
+  rot: 180.0
+- ref: C91
+  x: 259.24
+  y: 123.61
+  rot: 90.0
+- ref: C92
+  x: 263.58
+  y: 127.95
+  rot: 90.0
+- ref: C93
+  x: 242.37
+  y: 142.28
+  rot: 90.0
+- ref: C94
+  x: 259.24
+  y: 127.47
+  rot: 270.0
+- ref: C95
+  x: 244.4
+  y: 149.46
+  rot: 270.0
+- ref: C96
+  x: 265.74
+  y: 127.7
+  rot: 90.0
+- ref: C97
+  x: 246.43
+  y: 149.64
+  rot: 270.0
+- ref: C98
+  x: 246.43
+  y: 145.71
+  rot: 90.0
+- ref: C99
+  x: 241.86
+  y: 159.18
+  rot: 90.0
 - ref: DS1
   x: 42.29
   y: 129.16
@@ -1370,6 +3089,22 @@ positions:
   x: 54.86
   y: 151.89
   rot: 90.0
+- ref: F10
+  x: 241.61
+  y: 164.76
+  rot: 90.0
+- ref: F11
+  x: 269.74
+  y: 152.21
+  rot: 270.0
+- ref: F12
+  x: 265.29
+  y: 154.49
+  rot: 270.0
+- ref: F13
+  x: 269.61
+  y: 154.75
+  rot: 270.0
 - ref: F14
   x: 190.88
   y: 164.83
@@ -1386,12 +3121,76 @@ positions:
   x: 218.88
   y: 154.81
   rot: 270.0
+- ref: F2
+  x: 89.28
+  y: 164.97
+  rot: 90.0
+- ref: F3
+  x: 117.41
+  y: 152.42
+  rot: 270.0
+- ref: F4
+  x: 112.96
+  y: 154.7
+  rot: 270.0
+- ref: F5
+  x: 117.28
+  y: 154.96
+  rot: 270.0
+- ref: F6
+  x: 140.04
+  y: 164.88
+  rot: 90.0
+- ref: F7
+  x: 168.16
+  y: 152.33
+  rot: 270.0
+- ref: F8
+  x: 163.72
+  y: 154.61
+  rot: 270.0
+- ref: F9
+  x: 168.04
+  y: 154.87
+  rot: 270.0
 - ref: FB1
   x: 51.82
   y: 162.18
 - ref: J1
   x: 46.1
   y: 150.88
+- ref: J10
+  x: 133.31
+  y: 187.0
+  rot: 270.0
+- ref: J11
+  x: 171.41
+  y: 187.0
+  rot: 270.0
+- ref: J12
+  x: 158.71
+  y: 187.0
+  rot: 270.0
+- ref: J13
+  x: 253.93
+  y: 102.3
+  rot: 270.0
+- ref: J14
+  x: 247.58
+  y: 186.88
+  rot: 270.0
+- ref: J15
+  x: 234.88
+  y: 186.88
+  rot: 270.0
+- ref: J16
+  x: 272.98
+  y: 186.88
+  rot: 270.0
+- ref: J17
+  x: 260.28
+  y: 186.88
+  rot: 270.0
 - ref: J18
   x: 203.2
   y: 102.36
@@ -1416,6 +3215,34 @@ positions:
   x: 209.55
   y: 186.94
   rot: 270.0
+- ref: J3
+  x: 101.6
+  y: 102.51
+  rot: 270.0
+- ref: J4
+  x: 95.25
+  y: 187.09
+  rot: 270.0
+- ref: J5
+  x: 82.55
+  y: 187.09
+  rot: 270.0
+- ref: J6
+  x: 120.65
+  y: 187.09
+  rot: 270.0
+- ref: J7
+  x: 107.95
+  y: 187.09
+  rot: 270.0
+- ref: J8
+  x: 152.36
+  y: 102.42
+  rot: 270.0
+- ref: J9
+  x: 146.01
+  y: 187.0
+  rot: 270.0
 - ref: L1
   x: 60.2
   y: 148.59
@@ -1427,6 +3254,27 @@ positions:
   x: 49.53
   y: 134.37
   rot: 270.0
+- ref: L3
+  x: 110.11
+  y: 125.6
+- ref: L4
+  x: 90.88
+  y: 146.88
+  rot: 180.0
+- ref: L5
+  x: 160.87
+  y: 125.52
+- ref: L6
+  x: 141.63
+  y: 146.79
+  rot: 180.0
+- ref: L7
+  x: 262.44
+  y: 125.39
+- ref: L8
+  x: 243.21
+  y: 146.67
+  rot: 180.0
 - ref: L9
   x: 211.71
   y: 125.46
@@ -1491,6 +3339,21 @@ positions:
   x: 72.14
   y: 168.53
   rot: 180.0
+- ref: R26
+  x: 107.44
+  y: 132.6
+  rot: 270.0
+  side: back
+- ref: R27
+  x: 158.2
+  y: 132.52
+  rot: 270.0
+  side: back
+- ref: R28
+  x: 259.77
+  y: 132.4
+  rot: 270.0
+  side: back
 - ref: R29
   x: 209.04
   y: 132.46
@@ -1542,6 +3405,30 @@ positions:
   x: 61.21
   y: 176.02
   rot: 180.0
+- ref: T1
+  x: 88.27
+  y: 171.85
+  rot: 180.0
+- ref: T2
+  x: 113.67
+  y: 171.85
+  rot: 180.0
+- ref: T3
+  x: 139.02
+  y: 171.76
+  rot: 180.0
+- ref: T4
+  x: 164.42
+  y: 171.76
+  rot: 180.0
+- ref: T5
+  x: 240.59
+  y: 171.64
+  rot: 180.0
+- ref: T6
+  x: 265.99
+  y: 171.64
+  rot: 180.0
 - ref: T7
   x: 189.87
   y: 171.7
@@ -1557,14 +3444,113 @@ positions:
 - ref: U10
   x: 63.37
   y: 167.89
+- ref: U11
+  x: 115.06
+  y: 121.28
+  rot: 270.0
+- ref: U12
+  x: 89.32
+  y: 135.63
+  rot: 90.0
+- ref: U13
+  x: 101.6
+  y: 113.41
+  rot: 90.0
+- ref: U14
+  x: 85.34
+  y: 151.76
+  rot: 90.0
+- ref: U15
+  x: 112.01
+  y: 133.24
+  rot: 270.0
+- ref: U16
+  x: 114.91
+  y: 144.29
+  rot: 90.0
+- ref: U17
+  x: 114.91
+  y: 161.92
+  rot: 270.0
+- ref: U18
+  x: 100.33
+  y: 135.83
+  rot: 270.0
+  side: back
+- ref: U19
+  x: 165.82
+  y: 121.2
+  rot: 270.0
 - ref: U2
   x: 64.77
   y: 119.89
+  rot: 90.0
+- ref: U20
+  x: 140.07
+  y: 135.54
+  rot: 90.0
+- ref: U21
+  x: 152.36
+  y: 113.32
+  rot: 90.0
+- ref: U22
+  x: 136.1
+  y: 151.68
+  rot: 90.0
+- ref: U23
+  x: 162.77
+  y: 133.15
+  rot: 270.0
+- ref: U24
+  x: 165.66
+  y: 144.2
+  rot: 90.0
+- ref: U25
+  x: 165.66
+  y: 161.83
+  rot: 270.0
+- ref: U26
+  x: 151.08
+  y: 135.74
+  rot: 270.0
+  side: back
+- ref: U27
+  x: 267.39
+  y: 121.08
+  rot: 270.0
+- ref: U28
+  x: 241.65
+  y: 135.42
+  rot: 90.0
+- ref: U29
+  x: 253.93
+  y: 113.2
   rot: 90.0
 - ref: U3
   x: 52.96
   y: 119.89
   rot: 90.0
+  side: back
+- ref: U30
+  x: 237.67
+  y: 151.56
+  rot: 90.0
+- ref: U31
+  x: 264.34
+  y: 133.03
+  rot: 270.0
+- ref: U32
+  x: 267.24
+  y: 144.08
+  rot: 90.0
+- ref: U33
+  x: 267.24
+  y: 161.71
+  rot: 270.0
+- ref: U34
+  x: 252.66
+  y: 135.62
+  rot: 270.0
   side: back
 - ref: U35
   x: 216.66

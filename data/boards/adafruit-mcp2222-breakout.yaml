@@ -1,0 +1,272 @@
+name: Adafruit MCP2222 Breakout
+slug: adafruit-mcp2222-breakout
+source: adafruit/Adafruit-MCP2222-Breakout-PCB
+format: eagle
+description: USB bridge to I2C/SPI/UART with GPIO (MCP2222-I), USB-C
+tags: [power-supply, usb]
+key_ics: [MCP2222-I]
+outline:
+  width_mm: 33.02
+  height_mm: 17.78
+design_rules:
+  layers: 2
+  min_trace: 7mil
+  min_clearance: 7mil
+  min_drill: 15.5mil
+  min_via: 8mil
+components:
+- ref: C1
+  value: 10uF
+  footprint: 0805
+  decouples: U2
+- ref: C10
+  value: 10uF
+  footprint: 0805
+  decouples: U2
+- ref: C2
+  value: 470nF
+  footprint: '0603'
+  decouples: IC1
+- ref: C6
+  value: 1uF
+  footprint: '0603'
+  decouples: IC1
+- ref: C9
+  value: 100nF
+  footprint: '0603'
+- ref: CONN1
+  value: STEMMA QT
+  footprint: JST_SH4
+  lcsc: C2845363
+  pin_count: 6
+- ref: D+
+  value: TPTP17R
+  footprint: TP17R
+- ref: D-
+  value: TPTP17R
+  footprint: TP17R
+- ref: IC1
+  value: MCP2222-I
+  footprint: VQFN20_3X3
+  lcsc: C55608692
+  mpn: MCP2222-I/REB
+  description: Microchip MCP2222 USB 2
+  pin_count: 21
+- ref: JP1
+  value: 1x9 header
+  footprint: 1X09
+  pin_count: 9
+- ref: JP2
+  value: 1x9 header
+  footprint: 1X09
+  pin_count: 9
+- ref: LED1
+  value: green LED
+  footprint: '0603'
+- ref: R1
+  value: 5.1kohm
+  footprint: '0603'
+  pulldown: CC2
+- ref: R3
+  value: 20kohm
+  footprint: '0603'
+- ref: R4
+  value: 20kohm
+  footprint: '0603'
+- ref: R5
+  value: 30kohm
+  footprint: '0603'
+- ref: R8
+  value: 5.1kohm
+  footprint: '0603'
+  pulldown: CC1
+- ref: R9
+  value: 10kohm
+  footprint: RESPACK_4X0603
+  pullup: SDA
+  pin_count: 8
+  nc_pins: {G$2.2: '7'}
+- ref: SW1
+  value: MS-22C01-G010
+  footprint: EG1390
+  lcsc: C2837066
+  mpn: MS-22C01-G010
+  pin_count: 6
+  nc_pins: {S2: S2}
+- ref: U2
+  value: AP2112-3.3
+  footprint: SOT-23-5
+  description: SOT23-5 Fixed Voltage Regulators
+  pin_count: 5
+  nc_pins: {P4: '4'}
+- ref: X6
+  value: USBC
+  footprint: USB-C
+  lcsc: C165948
+  description: USB Type-C USB 2.0
+  pin_count: 12
+  nc_pins: {SBU1: A8, SBU2: B8}
+nets:
+- name: '!RST'
+  pins: [IC1.!RST, JP2.4, R9.G$1.2]
+- name: +3V3
+  pins: [C10.1, C9.1, JP2.3, SW1.O1, SW1.O2, U2.OUT]
+- name: +5V
+  pins:
+  - C1.1
+  - JP2.1
+  - R4.1
+  - SW1.S1
+  - U2.EN
+  - U2.IN
+  - X6.VBUS
+- name: CC1
+  pins: [R8.1, X6.CC1]
+- name: CC2
+  pins: [R1.1, X6.CC2]
+- name: D+
+  pins: [D+.TP, IC1.DP, X6.D+]
+- name: D-
+  pins: [D-.TP, IC1.DM, X6.D-]
+- name: GND
+  pins:
+  - C1.2
+  - C10.2
+  - C2.2
+  - C6.2
+  - C9.2
+  - CONN1.G$1.GND
+  - CONN1.G$2.MT
+  - CONN1.G$3.MT
+  - IC1.EP
+  - IC1.GND
+  - JP2.2
+  - LED1.C
+  - R1.2
+  - R5.2
+  - R8.2
+  - U2.GND
+  - X6.GND
+- name: GP0
+  pins: [IC1.IO0/GPIO0/CS3/ALRT0/CTS, JP1.6]
+- name: GP1
+  pins: [IC1.IO1/GPIO1/CS2/RTS/I2CA, JP1.5]
+- name: GP2
+  pins: [IC1.IO2/GPIO2/CS1/ALRT1/RXA, JP1.4]
+- name: GP3
+  pins: [IC1.IO3/GPIO3/CLKO/TXA/I2CTO, JP1.3]
+- name: GP4
+  pins: [IC1.IO4/GPIO4/CS0/ALRT2/USBCFG, JP2.8]
+- name: GP5
+  pins: [IC1.IO5/GPIO5/ALRT3/SPIA/USBSPND, JP2.7]
+- name: MISO
+  pins: [IC1.MISO, JP1.8]
+- name: MOSI
+  pins: [IC1.MOSI, JP1.9]
+- name: N$8
+  pins: [LED1.A, R3.2]
+- name: RX
+  pins: [IC1.RX, JP1.1]
+- name: SCK
+  pins: [IC1.SCK, JP1.7]
+- name: SCL
+  pins: [CONN1.G$1.SCL, IC1.SCL, JP2.5, R9.G$4.2]
+- name: SDA
+  pins: [CONN1.G$1.SDA, IC1.SDA, JP2.6, R9.G$3.2]
+- name: TX
+  pins: [IC1.TX, JP1.2]
+- name: VBUS_SENSE
+  pins: [IC1.VBUS, R4.2, R5.1]
+- name: VCC
+  pins:
+  - C6.1
+  - CONN1.G$1.V+
+  - IC1.VDD
+  - JP2.9
+  - R3.1
+  - R9.G$1.1
+  - R9.G$2.1
+  - R9.G$3.1
+  - R9.G$4.1
+  - SW1.P1
+- name: VUSB
+  pins: [C2.1, IC1.VUSB, SW1.P2]
+positions:
+- ref: C1
+  x: 8.0
+  y: 5.84
+  rot: 270.0
+- ref: C10
+  x: 14.16
+  y: 5.97
+  rot: 270.0
+- ref: C2
+  x: 10.03
+  y: 11.75
+  rot: 180.0
+- ref: C6
+  x: 15.75
+  y: 6.48
+  rot: 270.0
+- ref: C9
+  x: 26.35
+  y: 5.08
+- ref: CONN1
+  x: 29.84
+  y: 8.89
+  rot: 90.0
+- ref: D+
+  x: 2.54
+  y: 7.62
+- ref: D-
+  x: 2.54
+  y: 10.16
+- ref: IC1
+  x: 13.34
+  y: 10.16
+  rot: 270.0
+- ref: JP1
+  x: 16.51
+  y: 15.24
+- ref: JP2
+  x: 16.51
+  y: 2.54
+- ref: LED1
+  x: 25.97
+  y: 13.14
+  rot: 270.0
+- ref: R1
+  x: 8.89
+  y: 8.26
+- ref: R3
+  x: 22.73
+  y: 13.21
+- ref: R4
+  x: 10.16
+  y: 13.27
+- ref: R5
+  x: 13.34
+  y: 13.14
+- ref: R8
+  x: 7.75
+  y: 11.3
+  rot: 90.0
+- ref: R9
+  x: 17.97
+  y: 6.29
+  rot: 270.0
+- ref: SW1
+  x: 23.05
+  y: 8.89
+  rot: 90.0
+- ref: U2
+  x: 11.05
+  y: 5.71
+  rot: 270.0
+- ref: X6
+  x: 3.81
+  y: 8.89
+  rot: 270.0
+copper_pours:
+- net: GND
+  layers: [B.Cu, F.Cu]

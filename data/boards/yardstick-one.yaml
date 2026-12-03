@@ -292,21 +292,6 @@ components:
   manufacturer: Linx Technologies
   mpn: CONSMA003.062
   description: CONN SMA JACK 50 OHM EDGE MNT
-- ref: P3
-  value: RESET_N
-  footprint: TestPoint_Pad_D2.5mm
-- ref: P4
-  value: DD
-  footprint: TestPoint_Pad_D2.5mm
-- ref: P5
-  value: DC
-  footprint: TestPoint_Pad_D2.5mm
-- ref: P6
-  value: 3V3
-  footprint: TestPoint_Pad_D2.5mm
-- ref: P7
-  value: GND
-  footprint: TestPoint_Pad_D2.5mm
 - ref: Q1
   value: MOSFET
   footprint: SOT-23
@@ -526,9 +511,9 @@ nets:
 - name: /ANT_BIAS_EN_N
   pins: [Q1.G, R16.1@1, R17.1]
 - name: /DC
-  pins: [P1.Pin_7, P5.1, R15.2, U1.P2_2]
+  pins: [P1.Pin_7, R15.2, U1.P2_2]
 - name: /DD
-  pins: [P1.Pin_1, P4.1, U1.P2_1]
+  pins: [P1.Pin_1, U1.P2_1]
 - name: /P0_0
   pins: [P1.Pin_12, R16.2@2, U1.P0_0]
 - name: /P0_1
@@ -552,7 +537,7 @@ nets:
 - name: /P1_7
   pins: [P1.Pin_13, U1.P1_7]
 - name: /RESET_N
-  pins: [P1.Pin_5, P3.1, R2.1, U1.RESET_N]
+  pins: [P1.Pin_5, R2.1, U1.RESET_N]
 - name: /RX_AMP_EN
   pins:
   - C28.2
@@ -622,7 +607,6 @@ nets:
   - J1.GND
   - P1.Pin_9
   - P2.GND@2
-  - P7.1
   - R14.2
   - R3.2
   - R4.2
@@ -665,8 +649,6 @@ nets:
   pins: [J1.D+, R8.1, R9.1]
 - name: Net-(L2-Pad1)
   pins: [L2.1, Q1.D]
-- name: Net-(P6-Pad1)
-  pins: [P6.1, R13.2@2]
 - name: OUT
   pins: [C20.2, U4.OUT]
 - name: OUT_2
@@ -885,26 +867,6 @@ positions:
 - ref: P2
   x: 45.49
   y: 45.72
-- ref: P3
-  x: 89.0
-  y: 53.0
-  side: back
-- ref: P4
-  x: 83.0
-  y: 53.0
-  side: back
-- ref: P5
-  x: 77.0
-  y: 53.0
-  side: back
-- ref: P6
-  x: 71.0
-  y: 53.0
-  side: back
-- ref: P7
-  x: 65.0
-  y: 53.0
-  side: back
 - ref: Q1
   x: 53.73
   y: 42.55

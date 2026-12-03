@@ -11,10 +11,6 @@ outline:
 design_rules:
   layers: 4
 components:
-- ref: BC1
-  value: SYM_2D_Barcode
-  footprint: 2D_Barcode_6x6
-  mpn: Walkbury 2D Barcode Target Point
 - ref: C1
   value: 10uF
   footprint: 0805
@@ -170,12 +166,12 @@ components:
 - ref: C126
   value: 100nF
   footprint: '0603'
-  mpn: HMK107B7104MA-T or similar
+  mpn: HMK107B7104MA-T
   voltage: 100V
 - ref: C127
   value: 100nF
   footprint: '0603'
-  mpn: HMK107B7104MA-T or similar
+  mpn: HMK107B7104MA-T
   voltage: 100V
 - ref: C128
   value: 22nF
@@ -219,12 +215,12 @@ components:
 - ref: C134
   value: 100nF
   footprint: '0603'
-  mpn: HMK107B7104MA-T or similar
+  mpn: HMK107B7104MA-T
   voltage: 100V
 - ref: C135
   value: 100nF
   footprint: '0603'
-  mpn: HMK107B7104MA-T or similar
+  mpn: HMK107B7104MA-T
   voltage: 100V
 - ref: C136
   value: 10nF
@@ -240,7 +236,7 @@ components:
 - ref: C139
   value: 47uF
   footprint: Electrolytic-8x10
-  mpn: UUR1J470MNL1GS or equivalent 865080753013 or 865060753005
+  mpn: UUR1J470MNL1GS
   voltage: 63V
 - ref: C14
   value: 220nF
@@ -255,17 +251,13 @@ components:
 - ref: C141
   value: 100nF
   footprint: '0603'
-  mpn: HMK107B7104MA-T or similar
+  mpn: HMK107B7104MA-T
   voltage: 100V
 - ref: C142
   value: 2.2nF
   footprint: '0402'
   mpn: can use GCM155R71H222KA37D
   voltage: 10V
-- ref: C143
-  value: 22pF
-  footprint: '0402'
-  mpn: TBC if fitted, 10p-22p
 - ref: C144
   value: 100nF
   footprint: '0402'
@@ -430,9 +422,10 @@ components:
   voltage: 10V
   decouples: U21
 - ref: C173
-  value: 1n 1KV
+  value: 1nF
   footprint: 0805
   mpn: CC0805KRX7RCBB102
+  voltage: 1000V
 - ref: C174
   value: 100nF
   footprint: '0402'
@@ -551,9 +544,10 @@ components:
   mpn: C0402C220J4GACTU
   voltage: 16V
 - ref: C195
-  value: 1n 1KV
+  value: 1nF
   footprint: 0805
   mpn: CC0805KRX7RCBB102
+  voltage: 1000V
 - ref: C199
   value: 100nF
   footprint: '0402'
@@ -567,7 +561,7 @@ components:
 - ref: C20
   value: 100nF
   footprint: '0603'
-  mpn: HMK107B7104MA-T or similar
+  mpn: HMK107B7104MA-T
   voltage: 100V
 - ref: C200
   value: 2.2uF
@@ -595,9 +589,10 @@ components:
   mpn: LMK212BJ106KG-T
   voltage: 10V
 - ref: C205
-  value: 100u 16V+
+  value: 100uF
   footprint: Electrolytic-6.3x7.7
   mpn: 865080545012 (16V version can be used)
+  voltage: 16V
 - ref: C206
   value: 10nF
   footprint: '0402'
@@ -621,7 +616,7 @@ components:
 - ref: C21
   value: 100nF
   footprint: '0603'
-  mpn: HMK107B7104MA-T or similar
+  mpn: HMK107B7104MA-T
   voltage: 100V
 - ref: C210
   value: 220nF
@@ -756,12 +751,12 @@ components:
 - ref: C28
   value: 100nF
   footprint: '0603'
-  mpn: HMK107B7104MA-T or similar
+  mpn: HMK107B7104MA-T
   voltage: 100V
 - ref: C29
   value: 100nF
   footprint: '0603'
-  mpn: HMK107B7104MA-T or similar
+  mpn: HMK107B7104MA-T
   voltage: 100V
 - ref: C3
   value: 100nF
@@ -1035,12 +1030,12 @@ components:
 - ref: C78
   value: 100nF
   footprint: '0603'
-  mpn: HMK107B7104MA-T or similar
+  mpn: HMK107B7104MA-T
   voltage: 100V
 - ref: C79
   value: 100nF
   footprint: '0603'
-  mpn: HMK107B7104MA-T or similar
+  mpn: HMK107B7104MA-T
   voltage: 100V
 - ref: C8
   value: 100nF
@@ -1090,12 +1085,13 @@ components:
 - ref: C87
   value: 100nF
   footprint: '0603'
-  mpn: HMK107B7104MA-T or similar
+  mpn: HMK107B7104MA-T
   voltage: 100V
 - ref: C88
-  value: 100u 16V+
+  value: 100uF
   footprint: Electrolytic-6.3x7.7
   mpn: 865080545012 (16V version can be used)
+  voltage: 16V
   decouples: U22
 - ref: C9
   value: 470nF
@@ -1105,7 +1101,7 @@ components:
 - ref: C91
   value: 100nF
   footprint: '0603'
-  mpn: HMK107B7104MA-T or similar
+  mpn: HMK107B7104MA-T
   voltage: 100V
 - ref: C92
   value: 220uF
@@ -1155,43 +1151,43 @@ components:
 - ref: D10
   value: 1A 40V
   footprint: SOD-123F
-  mpn: DSS14UTR or RB162MM-40TR or similar (can also use DSS16UTR )
+  mpn: DSS14UTR
 - ref: D11
   value: OUT_1
   footprint: '0603'
-  mpn: 150060RS75000 or equivalent Red
+  mpn: 150060RS75000
 - ref: D12
   value: 1A+ 60V+
   footprint: DO-219AB
-  mpn: VS-1EFH02HM3/I or equivalent
+  mpn: VS-1EFH02HM3/I
 - ref: D13
   value: OUT_2
   footprint: '0603'
-  mpn: 150060RS75000 or equivalent Red
+  mpn: 150060RS75000
 - ref: D14
   value: 1A+ 60V+
   footprint: DO-219AB
-  mpn: VS-1EFH02HM3/I or equivalent
+  mpn: VS-1EFH02HM3/I
 - ref: D15
   value: OUT_3
   footprint: '0603'
-  mpn: 150060RS75000 or equivalent Red
+  mpn: 150060RS75000
 - ref: D16
   value: 1A+ 60V+
   footprint: DO-219AB
-  mpn: VS-1EFH02HM3/I or equivalent
+  mpn: VS-1EFH02HM3/I
 - ref: D17
   value: 1A+ 60V+
   footprint: DO-219AB
-  mpn: VS-1EFH02HM3/I or equivalent
+  mpn: VS-1EFH02HM3/I
 - ref: D18
   value: 1A+ 60V+
   footprint: DO-219AB
-  mpn: VS-1EFH02HM3/I or equivalent
+  mpn: VS-1EFH02HM3/I
 - ref: D19
   value: 1A+ 60V+
   footprint: DO-219AB
-  mpn: VS-1EFH02HM3/I or equivalent
+  mpn: VS-1EFH02HM3/I
 - ref: D2
   value: BAT54C
   footprint: SOT-23
@@ -1204,15 +1200,15 @@ components:
 - ref: D21
   value: 1A 40V
   footprint: SOD-123F
-  mpn: DSS14UTR or RB162MM-40TR or similar (can also use DSS16UTR )
+  mpn: DSS14UTR
 - ref: D22
   value: OUT_0
   footprint: '0603'
-  mpn: 150060RS75000 or equivalent Red
+  mpn: 150060RS75000
 - ref: D23
   value: USB
   footprint: '0603'
-  mpn: 150060RS75000 or equivalent Red
+  mpn: 150060RS75000
 - ref: D24
   value: BAT54C
   footprint: SOT-23
@@ -1246,7 +1242,7 @@ components:
 - ref: D30
   value: 1A 40V
   footprint: SOD-123F
-  mpn: DSS14UTR or RB162MM-40TR or similar (can also use DSS16UTR )
+  mpn: DSS14UTR
 - ref: D31
   value: 3A+ 60V+
   footprint: SMA
@@ -1254,11 +1250,11 @@ components:
 - ref: D32
   value: 1A 40V
   footprint: SOD-123F
-  mpn: DSS14UTR or RB162MM-40TR or similar (can also use DSS16UTR )
+  mpn: DSS14UTR
 - ref: D33
   value: TVS 5V
   footprint: DFN1610-2L
-  mpn: 824032815 or 824031815
+  mpn: '824032815'
 - ref: D34
   value: BAT54C
   footprint: SOT-23
@@ -1271,11 +1267,11 @@ components:
 - ref: D36
   value: 1A 40V
   footprint: SOD-123F
-  mpn: DSS14UTR or RB162MM-40TR or similar (can also use DSS16UTR )
+  mpn: DSS14UTR
 - ref: D37
   value: 12V+
   footprint: '0603'
-  mpn: 150060AS75000 or equivalent Amber
+  mpn: 150060AS75000
 - ref: D38
   value: BAT40V
   footprint: SOT-563
@@ -1291,7 +1287,7 @@ components:
 - ref: D4
   value: V_FUSED
   footprint: '0603'
-  mpn: 150060BS75000  or equivalent Blue
+  mpn: 150060BS75000
 - ref: D40
   value: BAT40V
   footprint: SOT-563
@@ -1355,7 +1351,7 @@ components:
 - ref: D5
   value: 5V+
   footprint: '0603'
-  mpn: 150060RS75000 or equivalent Red
+  mpn: 150060RS75000
 - ref: D50
   value: BAT40V
   footprint: SOT-563
@@ -1419,7 +1415,7 @@ components:
 - ref: D6
   value: 3.3V
   footprint: '0603'
-  mpn: 150060VS75000  or equivalent Green
+  mpn: 150060VS75000
 - ref: D60
   value: BAT40V
   footprint: SOT-563
@@ -1439,7 +1435,7 @@ components:
 - ref: D63
   value: ACT
   footprint: '0603'
-  mpn: 150060VS75000  or equivalent Green
+  mpn: 150060VS75000
 - ref: D64
   value: BAT54C
   footprint: SOT-23
@@ -1459,7 +1455,7 @@ components:
 - ref: D7
   value: STATUS
   footprint: '0603'
-  mpn: 150060RS75000 or equivalent Red
+  mpn: 150060RS75000
 - ref: D8
   value: BAT54C
   footprint: SOT-23
@@ -1485,7 +1481,7 @@ components:
 - ref: J1
   value: SWD
   footprint: JST_ZH_1x06
-  mpn: B6B-ZR(LF)(SN) or 64800611622
+  mpn: B6B-ZR(LF)(SN)
   pin_count: 6
 - ref: J10
   value: JST VH 2-pin
@@ -1713,10 +1709,16 @@ components:
   footprint: screwt-barrier-9.5mm-1x6
   mpn: HB950-9.50-6P
   pin_count: 6
+- ref: JP1
+  value: 12V_EN
+  footprint: SJ-2
 - ref: JP2
   value: 1x2 2.54mm header
   footprint: 1X2_P2.54mm
   mpn: THS-02-R - Jumper not fitted
+- ref: JP3
+  value: CAN0_Term_disconnect_H
+  footprint: SJ_Bridged
 - ref: JP4
   value: 1x2 2.54mm header
   footprint: 1X2_P2.54mm
@@ -1725,6 +1727,15 @@ components:
   value: 1x2 2.54mm header
   footprint: 1X2_P2.54mm
   mpn: THS-02-R - Jumper not fitted
+- ref: JP6
+  value: CAN0_Term_disconnect_L
+  footprint: SJ_Bridged
+- ref: JP7
+  value: CAN1_Term_disconnect_L
+  footprint: SJ_Bridged
+- ref: JP8
+  value: CAN1_Term_disconnect_H
+  footprint: SJ_Bridged
 - ref: JP9
   value: 1x3 2.54mm header
   footprint: 1X3_P2.54mm
@@ -1737,7 +1748,7 @@ components:
 - ref: L10
   value: 1K @100Mhz
   footprint: '0603'
-  mpn: 742792662 or BK1608HS102-T, PE-0603FB102ST or similar
+  mpn: '742792662'
 - ref: L11
   value: CM Choke
   footprint: '1812'
@@ -1746,19 +1757,19 @@ components:
 - ref: L12
   value: 10uH
   footprint: L_Wuerth_7440405xxxx
-  mpn: 74404054100 or similar 10u
+  mpn: '74404054100'
 - ref: L13
   value: 100 ohm, 4 A
   footprint: 0805
-  mpn: 742792025, MPZ2012S101A or similar
+  mpn: '742792025'
 - ref: L14
   value: 1K @100Mhz
   footprint: '0603'
-  mpn: 742792662 or BK1608HS102-T, PE-0603FB102ST or similar
+  mpn: '742792662'
 - ref: L2
   value: 100 ohm, 4 A
   footprint: 0805
-  mpn: 742792025, MPZ2012S101A or similar
+  mpn: '742792025'
 - ref: L3
   value: 22uH
   footprint: L_Wuerth_WE-TPC-744071220
@@ -1767,23 +1778,23 @@ components:
 - ref: L4
   value: 100 ohm, 4 A
   footprint: 0805
-  mpn: 742792025, MPZ2012S101A or similar
+  mpn: '742792025'
 - ref: L5
   value: 1K @100Mhz
   footprint: '0603'
-  mpn: 742792662 or BK1608HS102-T, PE-0603FB102ST or similar
+  mpn: '742792662'
 - ref: L6
   value: 1K @100Mhz
   footprint: '0603'
-  mpn: 742792662 or BK1608HS102-T, PE-0603FB102ST or similar
+  mpn: '742792662'
 - ref: L7
   value: 1K @100Mhz
   footprint: '0603'
-  mpn: 742792662 or BK1608HS102-T, PE-0603FB102ST or similar
+  mpn: '742792662'
 - ref: L8
   value: 1K @100Mhz
   footprint: '0603'
-  mpn: 742792662 or BK1608HS102-T, PE-0603FB102ST or similar
+  mpn: '742792662'
 - ref: L9
   value: CM Choke
   footprint: '1812'
@@ -1792,63 +1803,48 @@ components:
 - ref: NT1
   value: NT_VSSA
   footprint: NetTie-2_SMD_Pad0.5mm
-  mpn: Virtual Component DNP
 - ref: NT10
   value: NT_SBG
   footprint: NetTie-2_SMD_Pad0.25mm
-  mpn: Virtual Component DNP
 - ref: NT11
   value: NT_SBG
   footprint: NetTie-2_SMD_Pad0.25mm
-  mpn: Virtual Component DNP
 - ref: NT12
   value: NT_SBG
   footprint: NetTie-2_SMD_Pad0.25mm
-  mpn: Virtual Component DNP
 - ref: NT13
   value: NT_SBG
   footprint: NetTie-2_SMD_Pad0.25mm
-  mpn: Virtual Component DNP
 - ref: NT14
   value: NT_SBG
   footprint: NetTie-2_SMD_Pad0.25mm
-  mpn: Virtual Component DNP
 - ref: NT15
   value: NT_AGND
   footprint: NetTie-2_SMD_Pad0.25mm
-  mpn: Virtual Component DNP
 - ref: NT2
   value: NT_VSSA
   footprint: NetTie-2_SMD_Pad0.5mm
-  mpn: Virtual Component DNP
 - ref: NT3
   value: NT_SBG
   footprint: NetTie-2_SMD_Pad0.25mm
-  mpn: Virtual Component DNP
 - ref: NT4
   value: NT_SBG
   footprint: NetTie-2_SMD_Pad0.25mm
-  mpn: Virtual Component DNP
 - ref: NT5
   value: NT_SBG
   footprint: NetTie-2_SMD_Pad0.25mm
-  mpn: Virtual Component DNP
 - ref: NT6
   value: NT_SBG
   footprint: NetTie-2_SMD_Pad0.25mm
-  mpn: Virtual Component DNP
 - ref: NT7
   value: NT_SBG
   footprint: NetTie-2_SMD_Pad0.25mm
-  mpn: Virtual Component DNP
 - ref: NT8
   value: NT_SBG
   footprint: NetTie-2_SMD_Pad0.25mm
-  mpn: Virtual Component DNP
 - ref: NT9
   value: NT_SBG
   footprint: NetTie-2_SMD_Pad0.25mm
-  mpn: Virtual Component DNP
 - ref: Q1
   value: DMHT6016LFJ
   footprint: DMHT6016LFJ-13
@@ -2031,6 +2027,7 @@ components:
   value: 2.2kohm
   footprint: '0603'
   mpn: ERJ-PB3B2201V
+  tolerance: 0.1%
 - ref: R115
   value: 180ohm
   footprint: '0402'
@@ -2189,10 +2186,6 @@ components:
   value: 0ohm
   footprint: '0402'
   mpn: RMCF0402ZT0R00
-- ref: R146
-  value: 0R - DNP
-  footprint: '0402'
-  mpn: DNP
 - ref: R147
   value: 10kohm
   footprint: '0402'
@@ -2711,6 +2704,7 @@ components:
   value: 2.2kohm
   footprint: '0603'
   mpn: ERJ-PB3B2201V
+  tolerance: 0.1%
 - ref: R29
   value: 10kohm
   footprint: '0603'
@@ -2744,10 +2738,12 @@ components:
   value: 2.2kohm
   footprint: '0603'
   mpn: ERJ-PB3B2201V
+  tolerance: 0.1%
 - ref: R35
   value: 2.2kohm
   footprint: '0603'
   mpn: ERJ-PB3B2201V
+  tolerance: 0.1%
 - ref: R36
   value: 150ohm
   footprint: '0402'
@@ -3055,10 +3051,6 @@ components:
   value: 0ohm
   footprint: '0402'
   mpn: RMCF0402ZT0R00
-- ref: R94
-  value: 0R - DNP
-  footprint: '0402'
-  mpn: DNP
 - ref: R95
   value: 47ohm
   footprint: '0402'
@@ -3101,7 +3093,7 @@ components:
 - ref: TR11
   value: AO3400A
   footprint: SOT-23_AO3400A
-  mpn: AO3400A or similar (PMV20XNER, PMV40UN2)
+  mpn: AO3400A
   pin_count: 3
 - ref: TR3
   value: DMN6017SFV
@@ -3139,7 +3131,7 @@ components:
 - ref: U13
   value: MCP2542
   footprint: SOIC-8
-  mpn: MCP2542FD or WFD
+  mpn: MCP2542FD
   pin_count: 8
 - ref: U14
   value: TS30041
@@ -3193,7 +3185,7 @@ components:
 - ref: U22
   value: AP22816AKEWT
   footprint: SOT-23-5
-  mpn: AP22816AKEWT or AP2151WG-7 if APP22816KEWT unavailable
+  mpn: AP22816AKEWT
   pin_count: 5
 - ref: U3
   value: TMC2160
@@ -3237,7 +3229,7 @@ components:
 - ref: X1
   value: 12Mhz
   footprint: Crystal_SMD_ECS-33B-4Pin_3.2x2.5
-  mpn: FL1200112TR-ND or ECS-120-10-33B-CKM-TR,
+  mpn: FL1200112TR-ND
   pin_count: 4
 - ref: X2
   value: 25Mhz
@@ -3344,10 +3336,18 @@ nets:
   pins: [L11.4, U15.CANH]
 - name: /Comms/CAN0L_C
   pins: [L11.1, U15.CANL]
+- name: /Comms/CAN0_H_TR
+  pins: [JP3.A, R109.1]
+- name: /Comms/CAN0_L_TR
+  pins: [JP6.A, R110.2]
 - name: /Comms/CAN1H_C
   pins: [L9.1, U13.CANH]
 - name: /Comms/CAN1L_C
   pins: [L9.4, U13.CANL]
+- name: /Comms/CAN1_H_TR
+  pins: [JP8.A, R134.2]
+- name: /Comms/CAN1_L_TR
+  pins: [JP7.A, R133.1]
 - name: /Comms/CLK
   pins: [J27.CLK, U21.CLK]
 - name: /Comms/CMD
@@ -3435,11 +3435,11 @@ nets:
 - name: /Power/12V_dh
   pins: [R123.1, U10.DH]
 - name: /Power/12v_bias
-  pins: [C229.1, R146.2, R94.1, U10.BIAS, U10.SPS]
+  pins: [C229.1, U10.BIAS, U10.SPS]
 - name: /Power/12v_bst
   pins: [C144.1, U10.BST]
 - name: /Power/12v_comp
-  pins: [C143.1, R106.2, U10.COMP]
+  pins: [R106.2, U10.COMP]
 - name: /Power/12v_comp_cap
   pins: [C142.1, R106.1]
 - name: /Power/12v_cs
@@ -3451,11 +3451,11 @@ nets:
 - name: /Power/12v_dlg
   pins: [Q19.G@1, R163.2]
 - name: /Power/12v_en
-  pins: [R105.1, U10.EN]
+  pins: [JP1.A, R105.1, U10.EN]
 - name: /Power/12v_fb
   pins: [R182.2, R184.1, U10.FB]
 - name: /Power/12v_fsync
-  pins: [R93.1, R94.2, U10.FSYNC]
+  pins: [R93.1, U10.FSYNC]
 - name: /Power/12v_lx
   pins: [L3.B, Q19.D@5, Q19.S@3, R172.2, U10.LX]
 - name: /Power/12v_osc
@@ -3475,6 +3475,7 @@ nets:
   - C140.1
   - C141.1
   - C145.1
+  - JP1.B
   - L1.A
   - Q19.D@6
   - U10.SUP
@@ -3501,7 +3502,7 @@ nets:
 - name: /Power/TR11_G
   pins: [R164.1, TR11.G]
 - name: /Power/enbk
-  pins: [R145.1, R146.1, U10.ENBK]
+  pins: [R145.1, U10.ENBK]
 - name: /Processor/VBG
   pins: [C153.1, R111.2, U11.VBG]
 - name: /Processor/VDDCORE
@@ -4041,13 +4042,13 @@ nets:
 - name: 5V_SBC
   pins: [J48.Pin_2, J48.Pin_4, JP9.B]
 - name: CAN0_H
-  pins: [J31.Pin_1, L11.3]
+  pins: [J31.Pin_1, JP3.B, L11.3]
 - name: CAN0_L
-  pins: [J31.Pin_2, L11.2]
+  pins: [J31.Pin_2, JP6.B, L11.2]
 - name: CAN1_H
-  pins: [J23.3, L9.2]
+  pins: [J23.3, JP8.B, L9.2]
 - name: CAN1_L
-  pins: [J23.4, L9.3]
+  pins: [J23.4, JP7.B, L9.3]
 - name: CANRX0
   pins: [U11.PB3, U15.RXD]
 - name: CANRX1
@@ -4576,7 +4577,7 @@ nets:
   - X2.2
   - X2.4
 - name: GNDA
-  pins: [C142.2, C143.2, NT15.2, R184.2, U10.AGND]
+  pins: [C142.2, NT15.2, R184.2, U10.AGND]
 - name: GRX0
   pins: [U11.PD5, U16.RXD0]
 - name: GRX1
@@ -5057,9 +5058,6 @@ nets:
 - name: spi1cs0
   pins: [R239.2, U11.PC25]
 positions:
-- ref: BC1
-  x: 103.55
-  y: 177.11
 - ref: C1
   x: 84.4
   y: 237.9
@@ -5247,9 +5245,6 @@ positions:
 - ref: C142
   x: 108.4
   y: 157.8
-- ref: C143
-  x: 108.4
-  y: 160.0
 - ref: C144
   x: 100.5
   y: 155.5
@@ -6333,16 +6328,40 @@ positions:
   x: 114.39
   y: 123.99
   rot: 180.0
+- ref: JP1
+  x: 97.7
+  y: 156.9
+  side: back
 - ref: JP2
   x: 82.03
   y: 208.4
   rot: 90.0
+- ref: JP3
+  x: 134.0
+  y: 143.0
+  rot: -90.0
+  side: back
 - ref: JP4
   x: 101.4
   y: 185.43
 - ref: JP5
   x: 141.9
   y: 200.32
+- ref: JP6
+  x: 134.0
+  y: 145.1
+  rot: -90.0
+  side: back
+- ref: JP7
+  x: 134.8
+  y: 147.81
+  rot: -90.0
+  side: back
+- ref: JP8
+  x: 134.8
+  y: 149.6
+  rot: -90.0
+  side: back
 - ref: JP9
   x: 87.5
   y: 147.1
@@ -6726,10 +6745,6 @@ positions:
   rot: -90.0
 - ref: R145
   x: 108.8
-  y: 152.2
-  rot: 90.0
-- ref: R146
-  x: 107.7
   y: 152.2
   rot: 90.0
 - ref: R147
@@ -7448,10 +7463,6 @@ positions:
   x: 105.6
   y: 159.6
   rot: -90.0
-- ref: R94
-  x: 104.5
-  y: 159.6
-  rot: 90.0
 - ref: R95
   x: 47.7
   y: 166.1

@@ -464,10 +464,10 @@ nets:
   pins: [D6.3, J5.D+]
 - name: UNP_D-
   pins: [D6.1, J5.D-]
-- name: USB_D
-  pins: [R9.2, U3.USB_D+]
-- name: USB_D_2
+- name: USB_DN
   pins: [R10.2, U3.USB_D-]
+- name: USB_DP
+  pins: [R9.2, U3.USB_D+]
 - name: V_RF
   pins: [R14.2, U3.V_RF]
 positions:

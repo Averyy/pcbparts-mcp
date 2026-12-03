@@ -3,7 +3,7 @@ slug: olimex-lora-stm32wl
 source: OLIMEX/LoRa-STM32WL-DevKIT
 format: kicad_legacy
 description: STM32L052K8U3 MCU, magnetometer (IIS2MDCTR), BME280/AHT20 sensors
-tags: [lora]
+tags: [lora, sensors]
 key_ics: [STM32L052K8U3, IIS2MDCTR]
 outline:
   width_mm: 58.42
@@ -35,8 +35,10 @@ components:
   footprint: '0603'
   voltage: 6.3V
 - ref: C10
-  value: 220nF +80-20% 10VDC
+  value: 220nF
   footprint: '0402'
+  tolerance: +80/-20%
+  voltage: 10V
 - ref: C11
   value: 2.2uF
   footprint: '0402'
@@ -79,15 +81,19 @@ components:
   tolerance: 20%
   decouples: U3
 - ref: C6
-  value: 220nF +80-20% 10VDC
+  value: 220nF
   footprint: '0402'
+  tolerance: +80/-20%
+  voltage: 10V
 - ref: C7
   value: 4.7uF
   footprint: '0603'
   voltage: 6.3V
 - ref: C8
-  value: 220nF +80-20% 10VDC
+  value: 220nF
   footprint: '0402'
+  tolerance: +80/-20%
+  voltage: 10V
   decouples: U5
 - ref: CON1
   value: 1x10 header
@@ -210,8 +216,7 @@ components:
 - ref: UEXT1
   value: BH10S
   footprint: GBH-254-SMT-10
-  pin_count: 11
-  nc_pins: {past: past}
+  pin_count: 10
 - ref: USB1
   value: MISB-SWMM-5B-LF
   footprint: USB-MICRO_MISB-SWMM-5B_LF

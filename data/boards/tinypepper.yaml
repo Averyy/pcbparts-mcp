@@ -7,7 +7,7 @@ tags: [drone-uav, motor-control]
 key_ics: [EFM8BB21]
 outline:
   width_mm: 20.0
-  height_mm: 20.0
+  height_mm: 22.29
 design_rules:
   layers: 2
   min_trace: 0.152mm
@@ -18,15 +18,87 @@ components:
 - ref: C1000
   value: 47uF
   footprint: 0805
-  decouples: U401
+  decouples: U201
+- ref: C201
+  value: 47uF
+  footprint: 0805
+  decouples: U501
+- ref: C202
+  value: 100nF
+  footprint: '0402'
+  decouples: U201
+- ref: C301
+  value: 47uF
+  footprint: 0805
+  decouples: U201
+- ref: C302
+  value: 100nF
+  footprint: '0402'
+  decouples: U301
 - ref: C401
   value: 47uF
   footprint: 0805
-  decouples: U401
+  decouples: U201
 - ref: C402
   value: 100nF
   footprint: '0402'
   decouples: U401
+- ref: C501
+  value: 47uF
+  footprint: 0805
+  decouples: U501
+- ref: C502
+  value: 100nF
+  footprint: '0402'
+  decouples: U501
+- ref: FET201
+  value: IRLML6244
+  footprint: SOT-23
+  pin_count: 3
+- ref: FET202
+  value: IRLML2244
+  footprint: SOT-23
+  pin_count: 3
+- ref: FET203
+  value: IRLML6244
+  footprint: SOT-23
+  pin_count: 3
+- ref: FET204
+  value: IRLML2244
+  footprint: SOT-23
+  pin_count: 3
+- ref: FET205
+  value: IRLML6244
+  footprint: SOT-23
+  pin_count: 3
+- ref: FET206
+  value: IRLML2244
+  footprint: SOT-23
+  pin_count: 3
+- ref: FET301
+  value: IRLML6244
+  footprint: SOT-23
+  pin_count: 3
+- ref: FET302
+  value: IRLML2244
+  footprint: SOT-23
+  pin_count: 3
+- ref: FET303
+  value: IRLML6244
+  footprint: SOT-23
+  pin_count: 3
+- ref: FET304
+  value: IRLML2244
+  footprint: SOT-23
+  pin_count: 3
+- ref: FET305
+  value: IRLML6244
+  footprint: SOT-23
+  pin_count: 3
+- ref: FET306
+  value: IRLML2244
+  footprint: SOT-23
+  pin_count: 3
 - ref: FET401
   value: IRLML6244
   footprint: SOT-23
@@ -51,6 +123,74 @@ components:
   value: IRLML2244
   footprint: SOT-23
   pin_count: 3
+- ref: FET501
+  value: IRLML6244
+  footprint: SOT-23
+  pin_count: 3
+- ref: FET502
+  value: IRLML2244
+  footprint: SOT-23
+  pin_count: 3
+- ref: FET503
+  value: IRLML6244
+  footprint: SOT-23
+  pin_count: 3
+- ref: FET504
+  value: IRLML2244
+  footprint: SOT-23
+  pin_count: 3
+- ref: FET505
+  value: IRLML6244
+  footprint: SOT-23
+  pin_count: 3
+- ref: FET506
+  value: IRLML2244
+  footprint: SOT-23
+  pin_count: 3
+- ref: R201
+  value: 1kohm
+  footprint: '0402'
+  pullup: U201.5
+- ref: R202
+  value: 1kohm
+  footprint: '0402'
+- ref: R203
+  value: 10kohm
+  footprint: '0402'
+- ref: R204
+  value: 1kohm
+  footprint: '0402'
+- ref: R205
+  value: 10kohm
+  footprint: '0402'
+- ref: R206
+  value: 1kohm
+  footprint: '0402'
+- ref: R207
+  value: 10kohm
+  footprint: '0402'
+- ref: R301
+  value: 1kohm
+  footprint: '0402'
+  pullup: U301.5
+- ref: R302
+  value: 1kohm
+  footprint: '0402'
+- ref: R303
+  value: 10kohm
+  footprint: '0402'
+- ref: R304
+  value: 1kohm
+  footprint: '0402'
+- ref: R305
+  value: 10kohm
+  footprint: '0402'
+- ref: R306
+  value: 1kohm
+  footprint: '0402'
+- ref: R307
+  value: 10kohm
+  footprint: '0402'
 - ref: R401
   value: 1kohm
   footprint: '0402'
@@ -73,12 +213,85 @@ components:
 - ref: R407
   value: 10kohm
   footprint: '0402'
+- ref: R501
+  value: 1kohm
+  footprint: '0402'
+  pullup: U501.5
+- ref: R502
+  value: 1kohm
+  footprint: '0402'
+- ref: R503
+  value: 10kohm
+  footprint: '0402'
+- ref: R504
+  value: 1kohm
+  footprint: '0402'
+- ref: R505
+  value: 10kohm
+  footprint: '0402'
+- ref: R506
+  value: 1kohm
+  footprint: '0402'
+- ref: R507
+  value: 10kohm
+  footprint: '0402'
+- ref: U201
+  value: EFM8BB21
+  footprint: QFN20
+  pin_count: 21
+  nc_pins: {'7': '7', '15': '15', '16': '16'}
+- ref: U301
+  value: EFM8BB21
+  footprint: QFN20
+  pin_count: 21
+  nc_pins: {'7': '7', '15': '15', '16': '16'}
 - ref: U401
   value: EFM8BB21
   footprint: QFN20
   pin_count: 21
   nc_pins: {'7': '7', '15': '15', '16': '16'}
+- ref: U501
+  value: EFM8BB21
+  footprint: QFN20
+  pin_count: 21
+  nc_pins: {'7': '7', '15': '15', '16': '16'}
 nets:
+- name: /single esc 1/Ac_0
+  pins: [FET202.1, U201.13]
+- name: /single esc 1/Ap_0
+  pins: [FET201.1, U201.14]
+- name: /single esc 1/Bc_0
+  pins: [FET204.1, U201.10]
+- name: /single esc 1/Bp_0
+  pins: [FET203.1, U201.11]
+- name: /single esc 1/Cc_0
+  pins: [FET206.1, U201.8]
+- name: /single esc 1/Cp_0
+  pins: [FET205.1, U201.9]
+- name: /single esc 1/PHASE_A_0
+  pins: [FET201.3, FET202.3, R202.2, R203.1]
+- name: /single esc 1/PHASE_B_0
+  pins: [FET203.3, FET204.3, R204.2, R205.1]
+- name: /single esc 1/PHASE_C_0
+  pins: [FET205.3, FET206.3, R206.2, R207.1]
+- name: /single esc 2/Ac_0
+  pins: [FET302.1, U301.13]
+- name: /single esc 2/Ap_0
+  pins: [FET301.1, U301.14]
+- name: /single esc 2/Bc_0
+  pins: [FET304.1, U301.10]
+- name: /single esc 2/Bp_0
+  pins: [FET303.1, U301.11]
+- name: /single esc 2/Cc_0
+  pins: [FET306.1, U301.8]
+- name: /single esc 2/Cp_0
+  pins: [FET305.1, U301.9]
+- name: /single esc 2/PHASE_A_0
+  pins: [FET301.3, FET302.3, R302.2, R303.1]
+- name: /single esc 2/PHASE_B_0
+  pins: [FET303.3, FET304.3, R304.2, R305.1]
+- name: /single esc 2/PHASE_C_0
+  pins: [FET305.3, FET306.3, R306.2, R307.1]
 - name: /single esc 3/Ac_0
   pins: [FET402.1, U401.13]
 - name: /single esc 3/Ap_0
@@ -97,17 +310,79 @@ nets:
   pins: [FET403.3, FET404.3, R404.2, R405.1]
 - name: /single esc 3/PHASE_C_0
   pins: [FET405.3, FET406.3, R406.2, R407.1]
+- name: /single esc 4/Ac_0
+  pins: [FET502.1, U501.13]
+- name: /single esc 4/Ap_0
+  pins: [FET501.1, U501.14]
+- name: /single esc 4/Bc_0
+  pins: [FET504.1, U501.10]
+- name: /single esc 4/Bp_0
+  pins: [FET503.1, U501.11]
+- name: /single esc 4/Cc_0
+  pins: [FET506.1, U501.8]
+- name: /single esc 4/Cp_0
+  pins: [FET505.1, U501.9]
+- name: /single esc 4/PHASE_A_0
+  pins: [FET501.3, FET502.3, R502.2, R503.1]
+- name: /single esc 4/PHASE_B_0
+  pins: [FET503.3, FET504.3, R504.2, R505.1]
+- name: /single esc 4/PHASE_C_0
+  pins: [FET505.3, FET506.3, R506.2, R507.1]
 - name: GND
   pins:
   - C1000.1
+  - C201.1
+  - C202.1
+  - C301.1
+  - C302.1
   - C401.1
   - C402.1
+  - C501.1
+  - C502.1
+  - FET201.2
+  - FET203.2
+  - FET205.2
+  - FET301.2
+  - FET303.2
+  - FET305.2
   - FET401.2
   - FET403.2
   - FET405.2
+  - FET501.2
+  - FET503.2
+  - FET505.2
+  - U201.12
+  - U201.21
+  - U201.3
+  - U301.12
+  - U301.21
+  - U301.3
   - U401.12
   - U401.21
   - U401.3
+  - U501.12
+  - U501.21
+  - U501.3
+- name: Net-(R201-Pad1)
+  pins: [R201.1, U201.5]
+- name: Net-(R202-Pad1)
+  pins: [R202.1, R204.1, R206.1, U201.19]
+- name: Net-(R203-Pad2)
+  pins: [R203.2, U201.20]
+- name: Net-(R205-Pad2)
+  pins: [R205.2, U201.2]
+- name: Net-(R207-Pad2)
+  pins: [R207.2, U201.1]
+- name: Net-(R301-Pad1)
+  pins: [R301.1, U301.5]
+- name: Net-(R302-Pad1)
+  pins: [R302.1, R304.1, R306.1, U301.19]
+- name: Net-(R303-Pad2)
+  pins: [R303.2, U301.20]
+- name: Net-(R305-Pad2)
+  pins: [R305.2, U301.2]
+- name: Net-(R307-Pad2)
+  pins: [R307.2, U301.1]
 - name: Net-(R401-Pad1)
   pins: [R401.1, U401.5]
 - name: Net-(R402-Pad1)
@@ -118,20 +393,70 @@ nets:
   pins: [R405.2, U401.2]
 - name: Net-(R407-Pad2)
   pins: [R407.2, U401.1]
+- name: Net-(R501-Pad1)
+  pins: [R501.1, U501.5]
+- name: Net-(R502-Pad1)
+  pins: [R502.1, R504.1, R506.1, U501.19]
+- name: Net-(R503-Pad2)
+  pins: [R503.2, U501.20]
+- name: Net-(R505-Pad2)
+  pins: [R505.2, U501.2]
+- name: Net-(R507-Pad2)
+  pins: [R507.2, U501.1]
 - name: VCC
   pins:
   - C1000.2
+  - C201.2
+  - C202.2
+  - C301.2
+  - C302.2
   - C401.2
   - C402.2
+  - C501.2
+  - C502.2
+  - FET202.2
+  - FET204.2
+  - FET206.2
+  - FET302.2
+  - FET304.2
+  - FET306.2
   - FET402.2
   - FET404.2
   - FET406.2
+  - FET502.2
+  - FET504.2
+  - FET506.2
+  - R201.2
+  - R301.2
   - R401.2
+  - R501.2
+  - U201.4
+  - U301.4
   - U401.4
+  - U501.4
 positions:
 - ref: C1000
   x: 115.11
   y: 109.35
+- ref: C201
+  x: 108.99
+  y: 110.03
+  rot: 270.0
+  side: back
+- ref: C202
+  x: 111.63
+  y: 106.32
+  rot: 90.0
+  side: back
+- ref: C301
+  x: 110.49
+  y: 109.96
+  rot: 270.0
+  side: back
+- ref: C302
+  x: 111.81
+  y: 113.6
+  rot: 270.0
 - ref: C401
   x: 110.2
   y: 109.65
@@ -140,6 +465,57 @@ positions:
   x: 108.25
   y: 106.11
   rot: 90.0
+- ref: C501
+  x: 104.78
+  y: 110.57
+  rot: 180.0
+- ref: C502
+  x: 108.19
+  y: 113.54
+  rot: 270.0
+  side: back
+- ref: FET201
+  x: 118.19
+  y: 107.62
+- ref: FET202
+  x: 118.19
+  y: 104.6
+- ref: FET203
+  x: 114.9
+  y: 106.97
+- ref: FET204
+  x: 114.9
+  y: 103.92
+- ref: FET205
+  x: 111.6
+  y: 106.97
+- ref: FET206
+  x: 111.6
+  y: 103.92
+- ref: FET301
+  x: 118.21
+  y: 112.38
+  side: back
+- ref: FET302
+  x: 118.21
+  y: 115.4
+  side: back
+- ref: FET303
+  x: 114.92
+  y: 113.03
+  side: back
+- ref: FET304
+  x: 114.92
+  y: 116.08
+  side: back
+- ref: FET305
+  x: 111.62
+  y: 113.03
+  side: back
+- ref: FET306
+  x: 111.62
+  y: 116.08
+  side: back
 - ref: FET401
   x: 101.76
   y: 107.61
@@ -170,6 +546,86 @@ positions:
   y: 103.92
   rot: 180.0
   side: back
+- ref: FET501
+  x: 101.73
+  y: 112.34
+  rot: 180.0
+- ref: FET502
+  x: 101.73
+  y: 115.36
+  rot: 180.0
+- ref: FET503
+  x: 105.02
+  y: 112.99
+  rot: 180.0
+- ref: FET504
+  x: 105.02
+  y: 116.03
+  rot: 180.0
+- ref: FET505
+  x: 108.32
+  y: 112.99
+  rot: 180.0
+- ref: FET506
+  x: 108.32
+  y: 116.03
+  rot: 180.0
+- ref: R201
+  x: 111.28
+  y: 104.94
+  rot: 180.0
+  side: back
+- ref: R202
+  x: 117.91
+  y: 105.13
+  side: back
+- ref: R203
+  x: 118.48
+  y: 106.36
+  rot: 270.0
+  side: back
+- ref: R204
+  x: 109.93
+  y: 100.76
+- ref: R205
+  x: 113.64
+  y: 105.94
+  rot: 180.0
+- ref: R206
+  x: 109.93
+  y: 101.52
+- ref: R207
+  x: 110.78
+  y: 107.38
+  rot: 270.0
+  side: back
+- ref: R301
+  x: 111.53
+  y: 115.49
+  rot: 90.0
+- ref: R302
+  x: 117.93
+  y: 115.23
+- ref: R303
+  x: 118.5
+  y: 113.8
+  rot: 90.0
+- ref: R304
+  x: 112.52
+  y: 119.15
+- ref: R305
+  x: 113.66
+  y: 114.06
+  rot: 180.0
+  side: back
+- ref: R306
+  x: 111.61
+  y: 118.34
+  rot: 180.0
+- ref: R307
+  x: 110.86
+  y: 112.71
+  rot: 90.0
 - ref: R401
   x: 108.75
   y: 104.93
@@ -196,10 +652,54 @@ positions:
   x: 109.14
   y: 107.35
   rot: 270.0
+- ref: R501
+  x: 108.57
+  y: 115.1
+  side: back
+- ref: R502
+  x: 101.98
+  y: 114.82
+  rot: 180.0
+  side: back
+- ref: R503
+  x: 101.42
+  y: 113.59
+  rot: 90.0
+  side: back
+- ref: R504
+  x: 110.01
+  y: 119.28
+  rot: 180.0
+- ref: R505
+  x: 106.28
+  y: 114.01
+- ref: R506
+  x: 110.01
+  y: 118.49
+  rot: 180.0
+- ref: R507
+  x: 109.17
+  y: 112.7
+  rot: 90.0
+  side: back
+- ref: U201
+  x: 114.47
+  y: 106.57
+  rot: 90.0
+  side: back
+- ref: U301
+  x: 114.49
+  y: 113.44
+  rot: 270.0
 - ref: U401
   x: 105.48
   y: 106.56
   rot: 90.0
+- ref: U501
+  x: 105.45
+  y: 113.39
+  rot: 270.0
+  side: back
 copper_pours:
 - net: GND
   layers: [B.Cu, F.Cu]

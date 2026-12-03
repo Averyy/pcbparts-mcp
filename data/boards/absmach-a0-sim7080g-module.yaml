@@ -1,0 +1,668 @@
+name: Absmach A0 SIM7080G Module
+slug: absmach-a0-sim7080g-module
+source: absmach/a0
+format: kicad10
+description: 'Cat-M/NB-IoT + GNSS modem module (SIM7080G) for the Absmach a0 baseboard: nano-SIM socket with ESD array'
+tags: [cellular, esd-protection, gps-gnss, level-shifting]
+key_ics: [SIM7080G, TXB0108, TPS22945]
+outline:
+  width_mm: 25.4
+  height_mm: 57.15
+design_rules:
+  layers: 4
+  min_trace: 0.15mm
+  min_clearance: 0.2mm
+  min_drill: 0.25mm
+  min_via: 0.4mm
+components:
+- ref: C1
+  value: 100nF
+  footprint: 0805
+  lcsc: C49678
+- ref: C11
+  value: 33pF
+  footprint: '0402'
+  lcsc: C1562
+- ref: C13
+  value: 100nF
+  footprint: 0805
+  lcsc: C49678
+  decouples: U2
+- ref: C14
+  value: 1uF
+  footprint: 0805
+  lcsc: C28323
+  decouples: U2
+- ref: C15
+  value: 100uF
+  footprint: '1206'
+  lcsc: C15008
+  decouples: U2
+- ref: C16
+  value: 100uF
+  footprint: '1206'
+  lcsc: C15008
+  decouples: U2
+- ref: C17
+  value: 100uF
+  footprint: '1206'
+  lcsc: C15008
+  decouples: U2
+- ref: C2
+  value: 100nF
+  footprint: 0805
+  lcsc: C49678
+  decouples: U1
+- ref: C20
+  value: 1uF
+  footprint: 0805
+  lcsc: C28323
+  decouples: U5
+- ref: C21
+  value: 100nF
+  footprint: 0805
+  lcsc: C49678
+- ref: C3
+  value: 100nF
+  footprint: 0805
+  lcsc: C49678
+  decouples: U1
+- ref: C4
+  value: 10uF
+  footprint: 0805
+  lcsc: C15850
+  decouples: U1
+- ref: C5
+  value: 100nF
+  footprint: 0805
+  lcsc: C49678
+- ref: C6
+  value: 100nF
+  footprint: 0805
+  lcsc: C49678
+- ref: D1
+  value: ESD9B5.0ST5G
+  footprint: SOD-923
+  lcsc: C111566
+  description: ESD protection diode, 5.0Vrwm, SOD-923
+- ref: D2
+  value: PESD0603V24
+  footprint: '0603'
+  lcsc: C19626259
+- ref: D4
+  value: KT-0805Y
+  footprint: 0805
+  lcsc: C2296
+- ref: D5
+  value: ESD9B5.0ST5G
+  footprint: SOD-923
+  lcsc: C111566
+  description: ESD protection diode, 5.0Vrwm, SOD-923
+- ref: D6
+  value: ESD9B5.0ST5G
+  footprint: SOD-923
+  lcsc: C111566
+  description: ESD protection diode, 5.0Vrwm, SOD-923
+- ref: D7
+  value: KT-0805Y
+  footprint: 0805
+  lcsc: C2296
+- ref: D8
+  value: ESDA6V1W5
+  footprint: C48677
+  manufacturer: "ST(\u610F\u6CD5\u534A\u5BFC\u4F53)"
+  mpn: ESDA6V1W5
+  lcsc: C48677
+  description: ESDA6V1W5
+  pin_count: 5
+- ref: FB1
+  value: ferrite bead
+  footprint: 0805
+  lcsc: C56066
+- ref: J1
+  value: 1x8 2.54mm header
+  footprint: 1X8_P2.54mm
+  lcsc: C492407
+  pin_count: 8
+  nc_pins: {Pin_4: '4', Pin_6: '6'}
+- ref: J2
+  value: 1x8 2.54mm header
+  footprint: 1X8_P2.54mm
+  lcsc: C492407
+  pin_count: 8
+  nc_pins: {Pin_5: '5', Pin_6: '6', Pin_7: '7'}
+- ref: J3
+  value: U.FL-R-SMT-1
+  footprint: U.FL_Hirose_U.FL-R-SMT-1_Vertical
+  lcsc: C88374
+- ref: J4
+  value: U.FL-R-SMT-1
+  footprint: U.FL_Hirose_U.FL-R-SMT-1_Vertical
+  lcsc: C88374
+- ref: JP1
+  value: solder jumper (NO)
+  footprint: SJ-2
+  description: Solder Jumper, 2-pole, open
+- ref: JP2
+  value: solder jumper (NO)
+  footprint: SJ-2
+  description: Solder Jumper, 2-pole, open
+- ref: JP3
+  value: solder jumper (NO)
+  footprint: SJ-2
+  description: Solder Jumper, 2-pole, open
+- ref: L2
+  value: 47nH
+  footprint: '0402'
+  lcsc: C192855
+- ref: Q1
+  value: MMBT3904
+  footprint: SOT-23
+  lcsc: C20526
+  description: 0.2A Ic, 40V Vce, Small Signal NPN Transistor, SOT-23
+  pin_count: 3
+- ref: Q2
+  value: MMBT3904
+  footprint: SOT-23
+  lcsc: C20526
+  description: 0.2A Ic, 40V Vce, Small Signal NPN Transistor, SOT-23
+  pin_count: 3
+- ref: Q3
+  value: MMBT3904
+  footprint: SOT-23
+  lcsc: C20526
+  description: 0.2A Ic, 40V Vce, Small Signal NPN Transistor, SOT-23
+  pin_count: 3
+- ref: R1
+  value: 10kohm
+  footprint: 0805
+  lcsc: C17414
+  pullup: D1.A2
+- ref: R10
+  value: 680ohm
+  footprint: 0805
+  lcsc: C17798
+- ref: R11
+  value: 4.7kohm
+  footprint: 0805
+  lcsc: C17673
+- ref: R12
+  value: 47kohm
+  footprint: 0805
+  lcsc: C17713
+  pulldown: Q2.B
+- ref: R13
+  value: 4.7kohm
+  footprint: 0805
+  lcsc: C17673
+- ref: R14
+  value: 47kohm
+  footprint: 0805
+  lcsc: C17713
+  pulldown: Q3.B
+- ref: R15
+  value: 680ohm
+  footprint: 0805
+  lcsc: C17798
+- ref: R17
+  value: 0ohm
+  footprint: '0402'
+  lcsc: C17168
+- ref: R2
+  value: 10kohm
+  footprint: 0805
+  lcsc: C17414
+  pullup: U1.OE
+- ref: R21
+  value: 100kohm
+  footprint: 0805
+  lcsc: C149504
+  pulldown: U2.GPIO1
+- ref: R3
+  value: 10ohm
+  footprint: 0805
+  lcsc: C17415
+- ref: R4
+  value: 0ohm
+  footprint: '0402'
+  lcsc: C17168
+- ref: R5
+  value: 22ohm
+  footprint: 0805
+  lcsc: C17561
+- ref: R6
+  value: 22ohm
+  footprint: 0805
+  lcsc: C17561
+- ref: R7
+  value: 22ohm
+  footprint: 0805
+  lcsc: C17561
+- ref: R8
+  value: 4.7kohm
+  footprint: 0805
+  lcsc: C17673
+- ref: R9
+  value: 47kohm
+  footprint: 0805
+  lcsc: C17713
+  pulldown: Q1.B
+- ref: U1
+  value: TXB0108PW
+  footprint: TSSOP-20
+  lcsc: C53406
+  description: "8-Bit Bidirectional Voltage-Level Translator, Auto Direction Sensing and \xB115-kV"
+  pin_count: 20
+- ref: U2
+  value: SIM7080G
+  footprint: SIM7080G
+  manufacturer: SIMCOM
+  lcsc: C2943992
+  pin_count: 68
+  nc_pins: {PCM_DIN: '9', PCM_DOUT: '10', PCM_CLK: '11', PCM_SYNC: '12', GPIO5: '14', UART2_TXD: '22', UART2_RXD: '23', ADC: '38',
+    ANT_CONTROL1: '43', ANT_CONTROL0: '44', SPI_CS: '48', SPI_MOSI: '49', SPI_CLK: '50', SPI_MISO: '51', GPIO2: '58', GPIO3: '59',
+    GPIO4: '60', UART3_TXD: '61', UART3_RXD: '62', I2C_SDA: '64', I2C_SCL: '65'}
+- ref: U3
+  value: NANO SIM XG6P H1.35
+  footprint: SIM-SMD_NANO-SIM
+  lcsc: C7529386
+  pin_count: 10
+  nc_pins: {VPP: '6'}
+- ref: U5
+  value: TPS22945DCKR
+  footprint: SOT-353_SC-70-5
+  lcsc: C47507
+  description: 5.5V current-limited load switch, 100mA min limit, auto-restart, active-high ON
+  pin_count: 5
+  nc_pins: {nOC: '3'}
+nets:
+- name: +1V8
+  pins: [C2.2, C4.2, R1.1, R2.2, U1.VCCA, U2.VDD_EXT]
+- name: +3V3
+  pins:
+  - C20.1
+  - C3.2
+  - D4.A
+  - D6.A2
+  - D7.A
+  - FB1.1
+  - J1.Pin_7
+  - U1.VCCB
+  - U5.VIN
+- name: GND
+  pins:
+  - C1.1
+  - C13.1
+  - C14.2
+  - C15.2
+  - C16.2
+  - C17.2
+  - C2.1
+  - C20.2
+  - C21.2
+  - C3.1
+  - C4.1
+  - C5.1
+  - C6.1
+  - D1.A1
+  - D2.A1
+  - D5.A1
+  - D6.A1
+  - D8.2
+  - J1.Pin_8
+  - J2.Pin_8
+  - J3.Ext@2
+  - J4.Ext@2
+  - Q1.E
+  - Q2.E
+  - Q3.E
+  - R12.2
+  - R14.1
+  - R21.2
+  - R9.2
+  - U1.A8
+  - U1.B8
+  - U1.GND
+  - U2.GND
+  - U2.GND__1
+  - U2.GND__10
+  - U2.GND__11
+  - U2.GND__12
+  - U2.GND__13
+  - U2.GND__14
+  - U2.GND__15
+  - U2.GND__16
+  - U2.GND__17
+  - U2.GND__18
+  - U2.GND__19
+  - U2.GND__2
+  - U2.GND__20
+  - U2.GND__21
+  - U2.GND__22
+  - U2.GND__3
+  - U2.GND__4
+  - U2.GND__5
+  - U2.GND__6
+  - U2.GND__7
+  - U2.GND__8
+  - U2.GND__9
+  - U3.GND@10
+  - U3.GND@11
+  - U3.GND@5
+  - U3.GND@8
+  - U3.GND@9
+  - U5.GND
+- name: GNSS_ANT
+  pins: [R17.1, U2.GNSS_ANT]
+- name: GNSS_ANT_PWR
+  pins: [C21.1, R3.2, U5.VOUT]
+- name: NETLIGHT
+  pins: [R13.1, U2.NETLIGHT]
+- name: Net-(C11-Pad2)
+  pins: [C11.2, R17.2]
+- name: Net-(D1-A2)
+  pins: [D1.A2, JP1.A, R1.2]
+- name: Net-(D2-A2)
+  pins: [D2.A2, J4.In, R4.2]
+- name: Net-(D4-K)
+  pins: [D4.K, R10.2]
+- name: Net-(D7-K)
+  pins: [D7.K, R15.2]
+- name: Net-(J3-In)
+  pins: [C11.1, J3.In, L2.1]
+- name: Net-(JP1-B)
+  pins: [JP1.B, U2.USB_BOOT]
+- name: Net-(JP2-A)
+  pins: [JP2.A, U1.B3]
+- name: Net-(JP3-A)
+  pins: [JP3.A, U1.B4]
+- name: Net-(Q1-B)
+  pins: [Q1.B, R8.2, R9.1]
+- name: Net-(Q1-C)
+  pins: [Q1.C, R10.1]
+- name: Net-(Q2-B)
+  pins: [Q2.B, R11.2, R12.1]
+- name: Net-(Q3-B)
+  pins: [Q3.B, R13.2, R14.2]
+- name: Net-(Q3-C)
+  pins: [Q3.C, R15.1]
+- name: Net-(U1-OE)
+  pins: [C1.2, R2.1, U1.OE]
+- name: Net-(U2-GPIO1)
+  pins: [R21.1, U2.GPIO1, U5.ON]
+- name: Net-(U3-CLK)
+  pins: [D8.4, R6.2, U3.CLK]
+- name: Net-(U3-I/O)
+  pins: [D8.5, R7.2, U3.I/O]
+- name: Net-(U3-RST)
+  pins: [D8.3, R5.2, U3.RST]
+- name: PWRKEY
+  pins: [D5.A2, Q2.C, U2.PWRKEY]
+- name: RF_ANT
+  pins: [R4.1, U2.RF_ANT]
+- name: SIM7080G_CTS
+  pins: [J2.Pin_2, JP3.B]
+- name: SIM7080G_DCD
+  pins: [J1.Pin_5, U1.B6]
+- name: SIM7080G_DTR
+  pins: [J1.Pin_1, U1.B5]
+- name: SIM7080G_PWR
+  pins: [J1.Pin_2, R11.1]
+- name: SIM7080G_RING
+  pins: [J2.Pin_1, U1.B7]
+- name: SIM7080G_RTS
+  pins: [J1.Pin_3, JP2.B]
+- name: SIM7080G_RX
+  pins: [J2.Pin_3, U1.B2]
+- name: SIM7080G_TX
+  pins: [J2.Pin_4, U1.B1]
+- name: SIM_CLK
+  pins: [R6.1, U2.SIM_CLK]
+- name: SIM_CTS
+  pins: [U1.A4, U2.UART1_CTS]
+- name: SIM_DATA
+  pins: [R7.1, U2.SIM_DATA]
+- name: SIM_DCD
+  pins: [U1.A6, U2.UART1_DCD]
+- name: SIM_DTR
+  pins: [U1.A5, U2.UART1_DTR]
+- name: SIM_RI
+  pins: [U1.A7, U2.UART1_RI]
+- name: SIM_RST
+  pins: [R5.1, U2.SIM_RST]
+- name: SIM_RTS
+  pins: [U1.A3, U2.UART1_RTS]
+- name: SIM_RX
+  pins: [U1.A2, U2.UART1_RXD]
+- name: SIM_TX
+  pins: [U1.A1, U2.UART1_TXD]
+- name: SIM_VDD
+  pins: [C6.2, D8.1, U2.SIM_VDD, U3.VCC]
+- name: STATUS
+  pins: [R8.1, U2.STATUS]
+- name: VBAT
+  pins:
+  - C13.2
+  - C14.1
+  - C15.1
+  - C16.1
+  - C17.1
+  - FB1.2
+  - U2.VBAT
+  - U2.VBAT__1
+- name: V_ANT
+  pins: [C5.2, L2.2, R3.1]
+positions:
+- ref: C1
+  x: 106.9
+  y: 96.7
+  rot: -90.0
+- ref: C11
+  x: 92.8
+  y: 71.1
+  rot: -90.0
+- ref: C13
+  x: 93.7
+  y: 80.95
+  rot: 90.0
+- ref: C14
+  x: 93.7
+  y: 77.2
+  rot: 90.0
+- ref: C15
+  x: 103.5
+  y: 68.9
+  rot: 90.0
+- ref: C16
+  x: 106.1
+  y: 68.9
+  rot: 90.0
+- ref: C17
+  x: 108.7
+  y: 68.9
+  rot: 90.0
+- ref: C2
+  x: 93.5
+  y: 91.7
+  rot: -90.0
+- ref: C20
+  x: 116.0
+  y: 95.85
+  rot: -90.0
+- ref: C21
+  x: 116.1
+  y: 88.7
+  rot: 90.0
+- ref: C3
+  x: 104.9
+  y: 92.6
+  rot: 180.0
+- ref: C4
+  x: 93.7
+  y: 84.8
+  rot: -90.0
+- ref: C5
+  x: 98.7
+  y: 68.2
+  rot: -90.0
+- ref: C6
+  x: 103.6
+  y: 106.2
+- ref: D1
+  x: 110.98
+  y: 91.3
+- ref: D2
+  x: 111.0
+  y: 68.0
+  rot: -90.0
+- ref: D4
+  x: 96.5
+  y: 119.7
+  rot: -90.0
+- ref: D5
+  x: 108.42
+  y: 93.3
+  rot: 180.0
+- ref: D6
+  x: 95.7
+  y: 90.5
+- ref: D7
+  x: 99.2
+  y: 119.2
+  rot: -90.0
+- ref: D8
+  x: 107.7
+  y: 106.2
+  rot: 180.0
+- ref: FB1
+  x: 93.96
+  y: 88.5
+  rot: 180.0
+- ref: J1
+  x: 93.3
+  y: 101.51
+  rot: 180.0
+  side: back
+- ref: J2
+  x: 116.16
+  y: 101.51
+  rot: 180.0
+  side: back
+- ref: J3
+  x: 94.9
+  y: 68.12
+  rot: 90.0
+- ref: J4
+  x: 114.5
+  y: 68.6
+  rot: 90.0
+- ref: JP1
+  x: 115.2
+  y: 88.55
+  rot: 90.0
+  side: back
+- ref: JP2
+  x: 102.55
+  y: 106.4
+  rot: 180.0
+  side: back
+- ref: JP3
+  x: 107.35
+  y: 104.0
+  side: back
+- ref: L2
+  x: 98.6
+  y: 70.6
+- ref: Q1
+  x: 97.2
+  y: 112.4
+  rot: -90.0
+- ref: Q2
+  x: 110.36
+  y: 96.15
+  rot: 180.0
+- ref: Q3
+  x: 100.0
+  y: 104.9
+  rot: -90.0
+- ref: R1
+  x: 111.3
+  y: 93.1
+- ref: R10
+  x: 96.5
+  y: 116.2
+  rot: -90.0
+- ref: R11
+  x: 112.2
+  y: 99.2
+- ref: R12
+  x: 113.7
+  y: 96.0
+  rot: 90.0
+- ref: R13
+  x: 99.6
+  y: 99.6
+- ref: R14
+  x: 99.6
+  y: 101.7
+- ref: R15
+  x: 99.2
+  y: 115.6
+  rot: -90.0
+- ref: R17
+  x: 94.79
+  y: 71.4
+  rot: 180.0
+- ref: R2
+  x: 104.5
+  y: 96.7
+  rot: 90.0
+- ref: R21
+  x: 116.0
+  y: 73.9
+  rot: -90.0
+- ref: R3
+  x: 100.9
+  y: 68.3
+  rot: -90.0
+- ref: R4
+  x: 110.8
+  y: 70.8
+  rot: 90.0
+- ref: R5
+  x: 107.0
+  y: 102.9
+  rot: -90.0
+- ref: R6
+  x: 109.1
+  y: 102.9
+  rot: -90.0
+- ref: R7
+  x: 111.2
+  y: 102.9
+  rot: -90.0
+- ref: R8
+  x: 97.3
+  y: 107.1
+- ref: R9
+  x: 97.3
+  y: 109.2
+  rot: 180.0
+- ref: U1
+  x: 98.79
+  y: 94.9
+- ref: U2
+  x: 105.4
+  y: 81.35
+  rot: 90.0
+- ref: U3
+  x: 107.2
+  y: 114.95
+- ref: U5
+  x: 114.7
+  y: 92.2
+  rot: -90.0
+copper_pours:
+- net: ''
+  layers: [B.Cu, F.Cu, In1.Cu, In2.Cu]
+  keepout: true

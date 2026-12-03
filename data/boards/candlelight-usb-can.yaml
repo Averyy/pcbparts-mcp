@@ -83,7 +83,7 @@ components:
   footprint: '0603'
   pullup: U201.43
 - ref: R203
-  value: R
+  value: resistor
   footprint: 0805
 - ref: R204
   value: 1kohm

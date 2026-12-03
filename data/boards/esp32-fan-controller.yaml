@@ -1,0 +1,516 @@
+name: ESP32 Fan Controller
+slug: esp32-fan-controller
+source: merlindorin/esp32-fan-controller
+format: kicad10
+description: '4-channel 4-pin PC fan controller on an ESP32-DevKitC socket: 3.3V PWM outputs straight from GPIOs'
+tags: [power-supply, sensors]
+key_ics: [MP1584EN, ESP32-DevKitC]
+outline:
+  width_mm: 85.0
+  height_mm: 155.0
+design_rules:
+  layers: 2
+  min_trace: 0.2mm
+  min_clearance: 0.2mm
+  min_drill: 0.3mm
+  min_via: 0.5mm
+components:
+- ref: C1
+  value: 100uF
+  footprint: CP_Radial_D8.0mm_P3.50mm
+  farnell: '9451188'
+  manufacturer: Multicomp Pro
+  mpn: MCGPR25V107M6.3X11
+  voltage: 25V
+- ref: C2
+  value: 100nF
+  footprint: C_Disc_D5.0mm_W2.5mm_P5.00mm
+  farnell: '2507750'
+  manufacturer: Vishay
+  mpn: K104K15X7RF5UH5
+- ref: C3
+  value: 100nF
+  footprint: C_Disc_D5.0mm_W2.5mm_P5.00mm
+  farnell: '2507750'
+  manufacturer: Vishay
+  mpn: K104K15X7RF5UH5
+- ref: C4
+  value: 100nF
+  footprint: C_Disc_D5.0mm_W2.5mm_P5.00mm
+  farnell: '2507750'
+  manufacturer: Vishay
+  mpn: K104K15X7RF5UH5
+- ref: C5
+  value: 100nF
+  footprint: C_Disc_D5.0mm_W2.5mm_P5.00mm
+  farnell: '2507750'
+  manufacturer: Vishay
+  mpn: K104K15X7RF5UH5
+- ref: C6
+  value: 10uF
+  footprint: C_Disc_D7.5mm_W4.4mm_P5.00mm
+  farnell: '2579016'
+  manufacturer: Kyocera AVX
+  mpn: TAP106K016SCS
+- ref: C7
+  value: 100nF
+  footprint: C_Disc_D5.0mm_W2.5mm_P5.00mm
+  farnell: '2507750'
+  manufacturer: Vishay
+  mpn: K104K15X7RF5UH5
+- ref: C8
+  value: 100uF
+  footprint: CP_Radial_D8.0mm_P3.50mm
+  farnell: '9451188'
+  manufacturer: Multicomp Pro
+  mpn: MCGPR25V107M6.3X11
+  voltage: 25V
+- ref: C9
+  value: 10uF
+  footprint: CP_Radial_D8.0mm_P3.50mm
+  farnell: '1907193'
+  manufacturer: Panasonic
+  mpn: ECA1CHG100
+  voltage: 16V
+- ref: D1
+  value: 1.5KE15A
+  footprint: DO-15_P10.16mm_Horizontal
+  farnell: '2765092'
+  manufacturer: Littelfuse
+  mpn: 1.5KE15A
+- ref: D2
+  value: green LED
+  footprint: LED_D3.0mm
+  farnell: '1142509'
+  manufacturer: Kingbright
+  mpn: L-934LGD
+- ref: D3
+  value: yellow LED
+  footprint: LED_D3.0mm
+  farnell: '1612439'
+  manufacturer: Vishay
+  mpn: TLLY4400
+- ref: F1
+  value: 0.5A
+  footprint: Bourns_MF-RG300
+  farnell: '9350420'
+  manufacturer: Bourns
+  mpn: MF-R050
+  description: Resettable fuse, polymeric positive temperature coefficient
+- ref: F2
+  value: 0.5A
+  footprint: Bourns_MF-RG300
+  farnell: '9350420'
+  manufacturer: Bourns
+  mpn: MF-R050
+  description: Resettable fuse, polymeric positive temperature coefficient
+- ref: F3
+  value: 0.5A
+  footprint: Bourns_MF-RG300
+  farnell: '9350420'
+  manufacturer: Bourns
+  mpn: MF-R050
+  description: Resettable fuse, polymeric positive temperature coefficient
+- ref: F4
+  value: 0.5A
+  footprint: Bourns_MF-RG300
+  farnell: '9350420'
+  manufacturer: Bourns
+  mpn: MF-R050
+  description: Resettable fuse, polymeric positive temperature coefficient
+- ref: J1
+  value: 1x2 5.08mm screw terminal
+  footprint: TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02
+  farnell: '3041529'
+  manufacturer: Phoenix Contact
+  mpn: '1715721'
+- ref: J10
+  value: 1x3 5.08mm screw terminal
+  footprint: TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03
+  farnell: '3041530'
+  manufacturer: Phoenix Contact
+  mpn: '1715734'
+  pin_count: 3
+- ref: J11
+  value: 1x3 5.08mm screw terminal
+  footprint: TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03
+  farnell: '3041530'
+  manufacturer: Phoenix Contact
+  mpn: '1715734'
+  pin_count: 3
+- ref: J3
+  value: 1x4 2.54mm header
+  footprint: 1X4_P2.54mm
+  farnell: '2356155'
+  manufacturer: Wurth Elektronik
+  mpn: '61300411121'
+  pin_count: 4
+- ref: J4
+  value: 1x4 2.54mm header
+  footprint: 1X4_P2.54mm
+  farnell: '2356155'
+  manufacturer: Wurth Elektronik
+  mpn: '61300411121'
+  pin_count: 4
+- ref: J5
+  value: 1x4 2.54mm header
+  footprint: 1X4_P2.54mm
+  farnell: '2356155'
+  manufacturer: Wurth Elektronik
+  mpn: '61300411121'
+  pin_count: 4
+- ref: J6
+  value: 1x4 2.54mm header
+  footprint: 1X4_P2.54mm
+  farnell: '2356155'
+  manufacturer: Wurth Elektronik
+  mpn: '61300411121'
+  pin_count: 4
+- ref: J7
+  value: 1x4 2.54mm header
+  footprint: 1X4_P2.54mm
+  farnell: '2356155'
+  manufacturer: Wurth Elektronik
+  mpn: '61300411121'
+  pin_count: 4
+- ref: J8
+  value: 1x3 5.08mm screw terminal
+  footprint: TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03
+  farnell: '3041530'
+  manufacturer: Phoenix Contact
+  mpn: '1715734'
+  pin_count: 3
+- ref: J9
+  value: 1x3 5.08mm screw terminal
+  footprint: TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03
+  farnell: '3041530'
+  manufacturer: Phoenix Contact
+  mpn: '1715734'
+  pin_count: 3
+- ref: M1
+  value: MP1584EN
+  footprint: 1X4_P2.54mm
+  farnell: '2356155'
+  pin_count: 4
+- ref: R1
+  value: 1kohm
+  footprint: Axial
+  farnell: '2329626'
+  manufacturer: TE Connectivity
+  mpn: CFR25J1K0
+- ref: R2
+  value: 10kohm
+  footprint: Axial
+  farnell: '2329609'
+  manufacturer: TE Connectivity
+  mpn: CFR25J10K
+  pullup: /TACH1
+- ref: R3
+  value: 10kohm
+  footprint: Axial
+  farnell: '2329609'
+  manufacturer: TE Connectivity
+  mpn: CFR25J10K
+  pullup: /TACH2
+- ref: R4
+  value: 10kohm
+  footprint: Axial
+  farnell: '2329609'
+  manufacturer: TE Connectivity
+  mpn: CFR25J10K
+  pullup: /TACH3
+- ref: R5
+  value: 10kohm
+  footprint: Axial
+  farnell: '2329609'
+  manufacturer: TE Connectivity
+  mpn: CFR25J10K
+  pullup: /TACH4
+- ref: R6
+  value: 470ohm
+  footprint: Axial
+  farnell: '2329680'
+  manufacturer: TE Connectivity
+  mpn: CFR25J470R
+- ref: R7
+  value: 4.7kohm
+  footprint: Axial
+  farnell: '2329685'
+  manufacturer: TE Connectivity
+  mpn: CFR25J4K7
+  pullup: U1.GPIO21
+- ref: R8
+  value: 4.7kohm
+  footprint: Axial
+  farnell: '2329685'
+  manufacturer: TE Connectivity
+  mpn: CFR25J4K7
+  pullup: U1.GPIO22
+- ref: R9
+  value: 4.7kohm
+  footprint: Axial
+  farnell: '2329685'
+  manufacturer: TE Connectivity
+  mpn: CFR25J4K7
+  pullup: /ONE_WIRE
+- ref: SW1
+  value: BOOT_USER
+  footprint: SW_PUSH_6mm
+  farnell: '176432'
+  manufacturer: Omron
+  mpn: B3F-1000
+- ref: U1
+  value: ESP32-DevKitC
+  footprint: ESP32-DevKitC
+  description: Development Kit
+  pin_count: 38
+  nc_pins: {CHIP_PU: '2', ADC2_CH7/GPIO27: '11', MTMS/GPIO14/ADC2_CH6: '12', MTDI/GPIO12/ADC2_CH5: '13', MTCK/GPIO13/ADC2_CH4: '15',
+    SD_DATA2/GPIO9: '16', SD_DATA3/GPIO10: '17', CMD: '18', SD_CLK/GPIO6: '20', SD_DATA0/GPIO7: '21', SD_DATA1/GPIO8: '22',
+    MTDO/GPIO15/ADC2_CH3: '23', ADC2_CH0/GPIO4: '26', GPIO16: '27', GPIO17: '28', GPIO5: '29', GPIO18: '30', GPIO19: '31',
+    U0RXD/GPIO3: '34', U0TXD/GPIO1: '35'}
+nets:
+- name: +12V
+  pins:
+  - C1.1
+  - C8.1
+  - D1.A1
+  - F1.1
+  - F2.1
+  - F3.1
+  - F4.1
+  - J1.Pin_1
+  - M1.Pin_1
+- name: +3V3
+  pins:
+  - J10.Pin_3
+  - J11.Pin_3
+  - J7.Pin_1
+  - J8.Pin_3
+  - J9.Pin_3
+  - R2.2
+  - R3.2
+  - R4.2
+  - R5.2
+  - R7.1
+  - R8.1
+  - R9.1
+  - U1.3V3
+- name: +5V
+  pins: [C6.1, C7.1, C9.1, M1.Pin_3, R1.1, U1.5V]
+- name: /ONE_WIRE
+  pins: [J10.Pin_2, J11.Pin_2, J8.Pin_2, J9.Pin_2, R9.2, U1.GPIO23]
+- name: /PWM1
+  pins: [J3.Pin_4, U1.32K_XP/GPIO32/ADC1_CH4]
+- name: /PWM2
+  pins: [J4.Pin_4, U1.32K_XN/GPIO33/ADC1_CH5]
+- name: /PWM3
+  pins: [J5.Pin_4, U1.DAC_1/ADC2_CH8/GPIO25]
+- name: /PWM4
+  pins: [J6.Pin_4, U1.DAC_2/ADC2_CH9/GPIO26]
+- name: /TACH1
+  pins: [J3.Pin_3, R2.1, U1.VDET_2/GPIO35/ADC1_CH7]
+- name: /TACH2
+  pins: [J4.Pin_3, R3.1, U1.VDET_1/GPIO34/ADC1_CH6]
+- name: /TACH3
+  pins: [J5.Pin_3, R4.1, U1.SENSOR_VN/GPIO39/ADC1_CH3]
+- name: /TACH4
+  pins: [J6.Pin_3, R5.1, U1.SENSOR_VP/GPIO36/ADC1_CH0]
+- name: GND
+  pins:
+  - C1.2
+  - C2.1
+  - C3.1
+  - C4.1
+  - C5.1
+  - C6.2
+  - C7.2
+  - C8.2
+  - C9.2
+  - D1.A2
+  - D2.K
+  - D3.K
+  - J1.Pin_2
+  - J10.Pin_1
+  - J11.Pin_1
+  - J3.Pin_1
+  - J4.Pin_1
+  - J5.Pin_1
+  - J6.Pin_1
+  - J7.Pin_2
+  - J8.Pin_1
+  - J9.Pin_1
+  - M1.Pin_2
+  - M1.Pin_4
+  - SW1.2@2
+  - U1.GND@14
+  - U1.GND@32
+  - U1.GND@38
+- name: Net-(D2-A)
+  pins: [D2.A, R1.2]
+- name: Net-(D3-A)
+  pins: [D3.A, R6.2]
+- name: Net-(J3-Pin_2)
+  pins: [C2.2, F1.2, J3.Pin_2]
+- name: Net-(J4-Pin_2)
+  pins: [C3.2, F2.2, J4.Pin_2]
+- name: Net-(J5-Pin_2)
+  pins: [C4.2, F3.2, J5.Pin_2]
+- name: Net-(J6-Pin_2)
+  pins: [C5.2, F4.2, J6.Pin_2]
+- name: Net-(J7-Pin_3)
+  pins: [J7.Pin_3, R7.2, U1.GPIO21]
+- name: Net-(J7-Pin_4)
+  pins: [J7.Pin_4, R8.2, U1.GPIO22]
+- name: Net-(U1-ADC2_CH2/GPIO2)
+  pins: [R6.1, U1.ADC2_CH2/GPIO2]
+- name: Net-(U1-GPIO0/BOOT/ADC2_CH1)
+  pins: [SW1.1@1, U1.GPIO0/BOOT/ADC2_CH1]
+positions:
+- ref: C1
+  x: 43.18
+  y: 37.14
+  rot: -90.0
+- ref: C2
+  x: 38.1
+  y: 139.86
+  rot: 90.0
+- ref: C3
+  x: 53.34
+  y: 139.86
+  rot: 90.0
+- ref: C4
+  x: 71.12
+  y: 139.86
+  rot: 90.0
+- ref: C5
+  x: 86.36
+  y: 139.86
+  rot: 90.0
+- ref: C6
+  x: 93.98
+  y: 42.22
+  rot: 90.0
+- ref: C7
+  x: 86.36
+  y: 42.22
+  rot: 90.0
+- ref: C8
+  x: 55.88
+  y: 37.14
+  rot: -90.0
+- ref: C9
+  x: 76.92
+  y: 42.22
+  rot: -90.0
+- ref: D1
+  x: 33.02
+  y: 37.14
+  rot: -90.0
+- ref: D2
+  x: 92.71
+  y: 119.38
+  rot: 180.0
+- ref: D3
+  x: 92.71
+  y: 111.76
+  rot: 180.0
+- ref: F1
+  x: 30.0
+  y: 129.86
+  rot: -90.0
+- ref: F2
+  x: 46.0
+  y: 129.86
+  rot: -90.0
+- ref: F3
+  x: 62.0
+  y: 129.86
+  rot: -90.0
+- ref: F4
+  x: 78.0
+  y: 129.86
+  rot: -90.0
+- ref: J1
+  x: 30.0
+  y: 25.0
+  rot: 180.0
+- ref: J10
+  x: 82.0
+  y: 25.0
+  rot: 180.0
+- ref: J11
+  x: 99.0
+  y: 25.0
+  rot: 180.0
+- ref: J3
+  x: 30.0
+  y: 149.86
+  rot: 180.0
+- ref: J4
+  x: 46.0
+  y: 149.86
+  rot: 180.0
+- ref: J5
+  x: 62.0
+  y: 149.86
+  rot: 180.0
+- ref: J6
+  x: 78.0
+  y: 149.86
+  rot: 180.0
+- ref: J7
+  x: 91.44
+  y: 144.78
+  rot: 90.0
+- ref: J8
+  x: 48.0
+  y: 25.0
+  rot: 180.0
+- ref: J9
+  x: 65.0
+  y: 25.0
+  rot: 180.0
+- ref: M1
+  x: 66.04
+  y: 37.14
+- ref: R1
+  x: 68.66
+  y: 119.38
+- ref: R2
+  x: 30.0
+  y: 154.94
+  rot: -90.0
+- ref: R3
+  x: 46.0
+  y: 154.94
+  rot: -90.0
+- ref: R4
+  x: 62.0
+  y: 154.94
+  rot: -90.0
+- ref: R5
+  x: 78.0
+  y: 154.94
+  rot: -90.0
+- ref: R6
+  x: 68.66
+  y: 111.76
+- ref: R7
+  x: 86.36
+  y: 60.96
+  rot: -90.0
+- ref: R8
+  x: 78.74
+  y: 60.96
+  rot: -90.0
+- ref: R9
+  x: 71.12
+  y: 60.96
+  rot: -90.0
+- ref: SW1
+  x: 83.82
+  y: 98.48
+  rot: 180.0
+- ref: U1
+  x: 35.56
+  y: 68.58

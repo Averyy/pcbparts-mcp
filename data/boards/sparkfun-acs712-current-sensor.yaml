@@ -89,9 +89,9 @@ nets:
   - R4.CCW
   - U1.GND
   - U2.V-
-- name: IN
+- name: INN
   pins: [C1.2, R1.2, R3.CW, R3.WIPER, U2.-IN]
-- name: IN_2
+- name: INP
   pins: [C2.1, R4.WIPER, U2.+IN]
 - name: IP+
   pins: [JP1.1, JP4.1, U1.IP+@1, U1.IP+@2]

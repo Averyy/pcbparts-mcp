@@ -1,0 +1,203 @@
+name: Protocentral TMF8829 Breakout
+slug: protocentral-tmf8829-breakout
+source: Protocentral/protocentral_tmf8829_hardware
+format: kicad10
+description: Multizone direct time-of-flight sensor breakout (TMF8829), 1.8 V LDO
+tags: [power-supply, sensors]
+key_ics: [TMF8829]
+outline:
+  width_mm: 30.0
+  height_mm: 30.0
+design_rules:
+  layers: 2
+  min_trace: 0.2mm
+  min_clearance: 0.152mm
+  min_drill: 0.3mm
+  min_via: 0.4mm
+components:
+- ref: C1
+  value: 1uF
+  footprint: '0402'
+  decouples: U3
+- ref: C2
+  value: 2.2uF
+  footprint: '0402'
+  decouples: U3
+- ref: C3
+  value: 1uF
+  footprint: '0402'
+  decouples: U2
+- ref: C4
+  value: 1uF
+  footprint: '0402'
+  decouples: U2
+- ref: C5
+  value: 1uF
+  footprint: '0402'
+  decouples: U2
+- ref: C6
+  value: 2.2uF
+  footprint: '0402'
+- ref: J1
+  value: 1x6 2.54mm header
+  footprint: 1X6_P2.54mm
+  pin_count: 6
+- ref: J3
+  value: Qwiic connector
+  footprint: JST_SH_SM04B-SRSS-TB_1x04
+  prod_id: CONN-13694
+  description: 4 pin JST 1mm polarized connector for I2C
+  pin_count: 5
+- ref: J4
+  value: Qwiic connector
+  footprint: JST_SH_SM04B-SRSS-TB_1x04
+  prod_id: CONN-13694
+  description: 4 pin JST 1mm polarized connector for I2C
+  pin_count: 5
+- ref: J5
+  value: 1x4 2.54mm header
+  footprint: 1X4_P2.54mm
+  pin_count: 4
+- ref: JP1
+  value: solder jumper (NC)
+  footprint: SJ-2
+  description: 3-pole Solder Jumper, pins 1+2 closed/bridged
+  pin_count: 3
+- ref: R1
+  value: 4.7kohm
+  footprint: '0402'
+- ref: R2
+  value: 4.7kohm
+  footprint: '0402'
+- ref: R3
+  value: 4.7kohm
+  footprint: '0402'
+- ref: U2
+  value: TMF8829
+  footprint: TMF8829
+  pin_count: 18
+- ref: U3
+  value: AP2112K-1.8
+  footprint: SOT-23-5
+  description: 600mA low dropout linear regulator, with enable pin, 3.8V-6V input voltage
+  pin_count: 5
+  nc_pins: {NC: '4'}
+nets:
+- name: +1V8
+  pins: [C2.1, C4.1, JP1.B, U2.VDDD, U3.VOUT]
+- name: +3V3
+  pins:
+  - C1.1
+  - C3.1
+  - C5.1
+  - J3.3V3
+  - J4.3V3
+  - J5.Pin_3
+  - JP1.A
+  - U2.VDD
+  - U2.VDDC
+  - U2.VDDV
+  - U3.EN
+  - U3.VIN
+- name: CSN/GPIO1
+  pins: [J1.Pin_2, U2.CSN/GPIO1]
+- name: GND
+  pins:
+  - C1.2
+  - C2.2
+  - C3.2
+  - C4.2
+  - C5.2
+  - C6.2
+  - J1.Pin_6
+  - J3.GND
+  - J3.MP@MP
+  - J4.GND
+  - J4.MP@MP
+  - J5.Pin_4
+  - U2.GND@17
+  - U2.GND@18
+  - U2.GND@7
+  - U2.GNDC
+  - U2.GNDV
+  - U3.GND
+- name: INT/GPIO6
+  pins: [J1.Pin_5, R3.2, U2.INT/GPIO6]
+- name: MISO/GPIO3
+  pins: [J1.Pin_4, U2.MISO/GPIO3]
+- name: MOSI/GPIO0
+  pins: [J1.Pin_1, U2.MOSI/GPIO0]
+- name: SCL
+  pins: [J3.SCL, J4.SCL, J5.Pin_2, R2.2, U2.SCL]
+- name: SCLK/GPIO2
+  pins: [J1.Pin_3, U2.SCLK/GPIO2]
+- name: SDA
+  pins: [J3.SDA, J4.SDA, J5.Pin_1, R1.2, U2.SDA]
+- name: VIO
+  pins:
+  - C6.1
+  - JP1.C
+  - R1.1
+  - R2.1
+  - R3.1
+  - U2.EN
+  - U2.VIO
+positions:
+- ref: C1
+  x: 144.16
+  y: 88.55
+  rot: -90.0
+- ref: C2
+  x: 149.96
+  y: 88.55
+  rot: -90.0
+- ref: C3
+  x: 156.68
+  y: 91.7
+- ref: C4
+  x: 150.3
+  y: 92.85
+  rot: 180.0
+- ref: C5
+  x: 156.72
+  y: 96.88
+- ref: C6
+  x: 150.75
+  y: 97.55
+  rot: -90.0
+- ref: J1
+  x: 166.05
+  y: 100.52
+  rot: 180.0
+- ref: J3
+  x: 153.75
+  y: 82.6
+  rot: 180.0
+- ref: J4
+  x: 153.75
+  y: 106.03
+- ref: J5
+  x: 140.6
+  y: 90.57
+- ref: JP1
+  x: 145.25
+  y: 103.0
+- ref: R1
+  x: 147.1
+  y: 94.9
+  rot: -90.0
+- ref: R2
+  x: 148.85
+  y: 96.65
+  rot: 90.0
+- ref: R3
+  x: 159.34
+  y: 94.03
+- ref: U2
+  x: 153.75
+  y: 95.8
+  rot: 180.0
+  side: back
+- ref: U3
+  x: 147.11
+  y: 89.0

@@ -1,0 +1,611 @@
+name: Supercon 2025 Communicator Badge
+slug: supercon-2025-communicator-badge
+source: Hack-a-Day/2025-Communicator_Badge
+format: kicad9
+description: ESP32-S3 module (ESP32-S3-WROOM-1) with LoRa module (Wio-SX1262-N) on an SMA edge connector with attenuator bypass
+  jumper
+tags: [battery-charging, display, keyboard, lora, power-supply]
+key_ics: [ESP32-S3-WROOM-1, TCA8418RTWR, MCP73831-2-OT, SX1262]
+outline:
+  width_mm: 148.0
+  height_mm: 81.0
+design_rules:
+  layers: 2
+  min_trace: 0.102mm
+  min_clearance: 0.102mm
+  min_drill: 0.3mm
+  min_via: 0.5mm
+components:
+- ref: C1
+  value: 10uF
+  footprint: '0603'
+  decouples: U1
+- ref: C4
+  value: 10uF
+  footprint: '0603'
+- ref: C5
+  value: 10uF
+  footprint: '0603'
+- ref: C6
+  value: 10uF
+  footprint: '0603'
+  decouples: U3
+- ref: C7
+  value: 1uF
+  footprint: '0603'
+  decouples: U4
+- ref: C8
+  value: 1uF
+  footprint: '0603'
+- ref: D1
+  value: Sidemount LED
+  footprint: WL-SMSW_1204
+  pin_count: 3
+  nc_pins: {PAD: '3'}
+- ref: D2
+  value: LED
+  footprint: 0805
+- ref: D3
+  value: 1N5819WS
+  footprint: SOD-323
+  description: 40V 600mV@1A 1A SOD-323 Schottky Barrier Diodes, SOD-323
+- ref: J1
+  value: USB-C
+  footprint: AMPHENOL_12402012E212A
+  manufacturer: Amphenol
+  pin_count: 16
+  nc_pins: {SBU1: A8, SBU2: B8}
+- ref: J2
+  value: 1-2328702-0_upside_down
+  footprint: TE_1-2328702-0
+  manufacturer: TE Connectivity
+  pin_count: 12
+- ref: J3
+  value: CON-SMA-EDGE-S
+  footprint: RFSOLUTIONS_CON-SMA-EDGE-S
+  manufacturer: RF Solutions
+  pin_count: 5
+- ref: J4
+  value: JST PH 2-pin
+  footprint: JST_PH_S2B-PH-SM4-TB_1x02
+  pin_count: 3
+  nc_pins: {MP@MP: MP}
+- ref: J8
+  value: 2x3 header
+  footprint: Simple_Addon_v2-BADGE-2x3
+  pin_count: 6
+- ref: JP1
+  value: Attenuator Bypass
+  footprint: SJ-2
+  description: Jumper, 2-pole, open
+- ref: M1
+  value: Wio-SX1262-N
+  footprint: Wio1262-N
+  manufacturer: SenseCAP
+  pin_count: 12
+- ref: Q1
+  value: BC849
+  footprint: SOT-23
+  description: 0.1A Ic, 30V Vce, NPN Transistor, SOT-23
+  pin_count: 3
+- ref: Q2
+  value: DMG2305
+  footprint: SOT-23
+  description: -3A Id, -20V Vds, P-Channel MOSFET, SOT-23
+  pin_count: 3
+- ref: R1
+  value: 1kohm
+  footprint: '0603'
+- ref: R10
+  value: 100kohm
+  footprint: '0603'
+- ref: R11
+  value: 100kohm
+  footprint: '0603'
+- ref: R12
+  value: 5.1kohm
+  footprint: '0603'
+  pullup: /KBD_SCL
+- ref: R13
+  value: 5.1kohm
+  footprint: '0603'
+  pullup: /KBD_SDA
+- ref: R14
+  value: 5.1kohm
+  footprint: '0603'
+  pullup: /SAO_SDA
+- ref: R15
+  value: 5.1kohm
+  footprint: '0603'
+  pullup: /SAO_SCL
+- ref: R16
+  value: 50ohm
+  footprint: '0603'
+- ref: R17
+  value: 5.1kohm
+  footprint: '0603'
+  pullup: U1.EN
+- ref: R18
+  value: 100kohm
+  footprint: '0603'
+  pullup: /KBD_RST
+- ref: R19
+  value: 5.1kohm
+  footprint: '0603'
+  pullup: /KBD_INT
+- ref: R2
+  value: 5.1kohm
+  footprint: '0603'
+  pulldown: J1.CC1_A
+- ref: R3
+  value: 5.1kohm
+  footprint: '0603'
+  pulldown: J1.CC1_B
+- ref: R4
+  value: 1.2kohm
+  footprint: '0603'
+- ref: R5
+  value: 1kohm
+  footprint: '0603'
+- ref: R6
+  value: 50ohm
+  footprint: '0603'
+- ref: R7
+  value: 3.9ohm
+  footprint: '0603'
+- ref: R8
+  value: 2kohm
+  footprint: '0603'
+  pulldown: U2.PROG
+- ref: R9
+  value: 5.1kohm
+  footprint: '0603'
+- ref: SW1
+  value: Keyboard
+  footprint: Keyboard
+  pin_count: 18
+- ref: SW2
+  value: switch
+  footprint: SW_Tactile_SPST_NO_Straight_CK_PTS636Sx25SMTRLFS
+  description: Single Pole Single Throw (SPST) switch
+- ref: SW3
+  value: SLW-91353-2A-RA-D
+  footprint: SW_SLW-91353-2A-RA-D
+  manufacturer: Same Sky
+  description: DPDT Slide Switch
+  pin_count: 6
+  nc_pins: {'1': '1', '4': '4'}
+- ref: U1
+  value: ESP32-S3-WROOM-1
+  footprint: ESP32-S3-WROOM-1
+  description: RF Module, ESP32-S3 SoC, Wi-Fi 802.11b/g/n, Bluetooth, BLE, 32-bit, 3.3V
+  pin_count: 41
+  nc_pins: {IO46: '16', IO45: '26', IO35: '28', IO36: '29', IO37: '30'}
+- ref: U2
+  value: MCP73831-2-OT
+  footprint: SOT-23-5
+  description: Single cell, Li-Ion/Li-Po charge management controller, 4.20V, Tri-State Status
+  pin_count: 5
+- ref: U3
+  value: AP2112K-3.3
+  footprint: SOT-23-5
+  description: 600mA low dropout linear regulator, with enable pin, 3.8V-6V input voltage
+  pin_count: 5
+  nc_pins: {NC: '4'}
+- ref: U4
+  value: TCA8418RTWR
+  footprint: VQFN-24-1EP_4x4
+  manufacturer: Texas Instruments
+  pin_count: 25
+nets:
+- name: +3V3
+  pins:
+  - C1.2
+  - C6.1
+  - C7.1
+  - C8.1
+  - D1.A
+  - J2.LEDA
+  - J2.VDD
+  - J8.VCC
+  - M1.VCC
+  - R12.1
+  - R13.1
+  - R14.1
+  - R15.1
+  - R17.1
+  - R18.1
+  - R19.1
+  - U1.3V3
+  - U3.VOUT
+  - U4.VCC
+- name: /KBD_INT
+  pins: [R19.2, U1.IO13, U4.nINT]
+- name: /KBD_RST
+  pins: [R18.2, U1.IO48, U4.nRESET]
+- name: /KBD_SCL
+  pins: [R12.2, U1.IO14, U4.SCL]
+- name: /KBD_SDA
+  pins: [R13.2, U1.IO47, U4.SDA]
+- name: /Keyboard/COL0
+  pins: [SW1.C0@C0, U4.COL0]
+- name: /Keyboard/COL1
+  pins: [SW1.C1@C1, U4.COL1]
+- name: /Keyboard/COL2
+  pins: [SW1.C2@C2, U4.COL2]
+- name: /Keyboard/COL3
+  pins: [SW1.C3@C3, U4.COL3]
+- name: /Keyboard/COL4
+  pins: [SW1.C4@C4, U4.COL4]
+- name: /Keyboard/COL5
+  pins: [SW1.C5@C5, U4.COL5]
+- name: /Keyboard/COL6
+  pins: [SW1.C6@C6, U4.COL6]
+- name: /Keyboard/COL7
+  pins: [SW1.C7@C7, U4.COL7]
+- name: /Keyboard/COL8
+  pins: [SW1.C8@C8, U4.COL8]
+- name: /Keyboard/COL9
+  pins: [SW1.C9@C9, U4.COL9]
+- name: /Keyboard/ROW0
+  pins: [SW1.R0@R0, U4.ROW0]
+- name: /Keyboard/ROW1
+  pins: [SW1.R1@R1, U4.ROW1]
+- name: /Keyboard/ROW2
+  pins: [SW1.R2@R2, U4.ROW2]
+- name: /Keyboard/ROW3
+  pins: [SW1.R3@R3, U4.ROW3]
+- name: /Keyboard/ROW4
+  pins: [SW1.R4@R4, U4.ROW4]
+- name: /Keyboard/ROW5
+  pins: [SW1.R5@R5, U4.ROW5]
+- name: /Keyboard/ROW6
+  pins: [SW1.R6@R6, U4.ROW6]
+- name: /Keyboard/ROW7
+  pins: [SW1.R7@R7, U4.ROW7]
+- name: /LCD_BRIGHT
+  pins: [R5.1, U1.IO2]
+- name: /LCD_CS
+  pins: [J2.CS, U1.IO41]
+- name: /LCD_DATA/COMMAND
+  pins: [J2.RS, U1.IO39]
+- name: /LCD_RESET
+  pins: [J2.RESET, U1.IO40]
+- name: /LCD_SCL
+  pins: [J2.SCL, U1.IO38]
+- name: /LCD_SDA
+  pins: [J2.SDA, U1.IO21]
+- name: /LCD_TE
+  pins: [J2.TE, U1.IO42]
+- name: /Power/VBAT
+  pins: [C4.1, J4.Pin_2, Q2.D, U2.VBAT]
+- name: /RF_BUSY
+  pins: [M1.BUSY, U1.IO15]
+- name: /RF_DIO1
+  pins: [M1.DIO1, U1.IO16]
+- name: /RF_MISO
+  pins: [M1.MISO, U1.IO9]
+- name: /RF_MOSI
+  pins: [M1.MOSI, U1.IO3]
+- name: /RF_NSS
+  pins: [M1.NSS, U1.IO17]
+- name: /RF_RST
+  pins: [M1.RST, U1.IO18]
+- name: /RF_SCK
+  pins: [M1.SCK, U1.IO8]
+- name: /RF_SW
+  pins: [M1.RF_SW1, U1.IO10]
+- name: /SAO_GPIO1
+  pins: [J8.GPIO1, U1.IO7]
+- name: /SAO_GPIO2
+  pins: [J8.GPIO2, U1.IO6]
+- name: /SAO_SCL
+  pins: [J8.SCL, R15.2, U1.IO5]
+- name: /SAO_SDA
+  pins: [J8.SDA, R14.2, U1.IO4]
+- name: /USB_D+
+  pins: [J1.D+_A, J1.D+_B, U1.USB_D+]
+- name: /USB_D-
+  pins: [J1.D-_A, J1.D-_B, U1.USB_D-]
+- name: GND
+  pins:
+  - C1.1
+  - C4.2
+  - C5.2
+  - C6.2
+  - C7.2
+  - C8.2
+  - J1.GND
+  - J1.GND__1
+  - J1.SHIELD
+  - J1.SHIELD__1
+  - J1.SHIELD__2
+  - J1.SHIELD__3
+  - J2.GND
+  - J2.SHIELD
+  - J2.SHIELD__1
+  - J3.G1
+  - J3.G2
+  - J3.G3
+  - J3.G4
+  - J4.Pin_1
+  - J8.GND
+  - M1.GND1
+  - M1.GND2
+  - Q1.E
+  - R10.2
+  - R16.1
+  - R2.1
+  - R3.2
+  - R6.2
+  - R8.2
+  - SW2.A
+  - SW3.3
+  - SW3.6
+  - U1.GND@1
+  - U1.GND@40
+  - U1.GND@41
+  - U2.VSS
+  - U3.GND
+  - U4.EP
+  - U4.GND
+- name: Net-(D1-K)
+  pins: [D1.K, R1.2]
+- name: Net-(D2-A)
+  pins: [D2.A, R9.1]
+- name: Net-(D2-K)
+  pins: [D2.K, U2.STAT]
+- name: Net-(D3-K)
+  pins: [C5.1, D3.K, Q2.S, R11.1, U3.VIN]
+- name: Net-(J1-CC1_A)
+  pins: [J1.CC1_A, R2.2]
+- name: Net-(J1-CC1_B)
+  pins: [J1.CC1_B, R3.1]
+- name: Net-(J2-LEDK)
+  pins: [J2.LEDK, R7.1]
+- name: Net-(JP1-A)
+  pins: [JP1.A, M1.ANT, R4.1, R6.1]
+- name: Net-(JP1-B)
+  pins: [J3.1, JP1.B, R16.2, R4.2]
+- name: Net-(Q1-B)
+  pins: [Q1.B, R5.2]
+- name: Net-(Q1-C)
+  pins: [Q1.C, R7.2]
+- name: Net-(SW2-B)
+  pins: [R17.2, SW2.B, U1.EN]
+- name: Net-(U1-IO1)
+  pins: [R1.1, U1.IO1]
+- name: Net-(U2-PROG)
+  pins: [R8.1, U2.PROG]
+- name: Net-(U3-EN)
+  pins: [R11.2, SW3.2, SW3.5, U3.EN]
+- name: VBUS
+  pins:
+  - D3.A
+  - J1.VBUS
+  - J1.VBUS__1
+  - Q2.G
+  - R10.1
+  - R9.2
+  - U2.VDD
+positions:
+- ref: C1
+  x: 174.24
+  y: 68.21
+  rot: -90.0
+  side: back
+- ref: C4
+  x: 191.4
+  y: 93.44
+  rot: 90.0
+  side: back
+- ref: C5
+  x: 205.54
+  y: 94.57
+  rot: 180.0
+  side: back
+- ref: C6
+  x: 212.41
+  y: 92.18
+  rot: 90.0
+  side: back
+- ref: C7
+  x: 162.27
+  y: 92.2
+  rot: 180.0
+  side: back
+- ref: C8
+  x: 198.93
+  y: 80.5
+  rot: 90.0
+  side: back
+- ref: D1
+  x: 124.08
+  y: 62.23
+  rot: 180.0
+  side: back
+- ref: D2
+  x: 197.55
+  y: 91.69
+  rot: 90.0
+  side: back
+- ref: D3
+  x: 204.35
+  y: 90.69
+  rot: 90.0
+  side: back
+- ref: J1
+  x: 220.98
+  y: 83.82
+  rot: -90.0
+  side: back
+- ref: J2
+  x: 143.0
+  y: 74.45
+  rot: 90.0
+  side: back
+- ref: J3
+  x: 207.22
+  y: 62.35
+  rot: -90.0
+  side: back
+- ref: J4
+  x: 185.0
+  y: 95.0
+  rot: 90.0
+  side: back
+- ref: J8
+  x: 186.12
+  y: 70.85
+- ref: JP1
+  x: 205.15
+  y: 67.8
+  rot: 90.0
+  side: back
+- ref: M1
+  x: 211.64
+  y: 81.57
+  rot: 180.0
+  side: back
+- ref: Q1
+  x: 145.11
+  y: 70.17
+  rot: 180.0
+  side: back
+- ref: Q2
+  x: 201.19
+  y: 90.61
+  rot: 180.0
+  side: back
+- ref: R1
+  x: 129.86
+  y: 62.23
+  rot: 180.0
+  side: back
+- ref: R10
+  x: 199.07
+  y: 88.2
+  rot: -90.0
+  side: back
+- ref: R11
+  x: 206.31
+  y: 92.2
+  rot: 90.0
+  side: back
+- ref: R12
+  x: 162.56
+  y: 89.41
+  rot: 90.0
+  side: back
+- ref: R13
+  x: 160.53
+  y: 89.41
+  rot: 90.0
+  side: back
+- ref: R14
+  x: 176.53
+  y: 69.85
+  rot: -90.0
+  side: back
+- ref: R15
+  x: 178.31
+  y: 69.85
+  rot: -90.0
+  side: back
+- ref: R16
+  x: 210.82
+  y: 66.67
+  rot: 180.0
+  side: back
+- ref: R17
+  x: 186.82
+  y: 76.15
+  rot: 180.0
+  side: back
+- ref: R18
+  x: 156.84
+  y: 87.63
+  side: back
+- ref: R19
+  x: 165.91
+  y: 92.2
+  rot: 180.0
+  side: back
+- ref: R2
+  x: 217.93
+  y: 77.47
+  side: back
+- ref: R3
+  x: 217.93
+  y: 90.17
+  rot: 180.0
+  side: back
+- ref: R4
+  x: 207.77
+  y: 67.56
+  rot: 90.0
+  side: back
+- ref: R5
+  x: 149.35
+  y: 69.22
+  rot: 180.0
+  side: back
+- ref: R6
+  x: 210.82
+  y: 68.58
+  side: back
+- ref: R7
+  x: 142.0
+  y: 69.47
+  rot: 90.0
+  side: back
+- ref: R8
+  x: 191.4
+  y: 90.09
+  rot: -90.0
+  side: back
+- ref: R9
+  x: 197.3
+  y: 88.2
+  rot: 90.0
+  side: back
+- ref: SW1
+  x: 150.0
+  y: 114.0
+- ref: SW2
+  x: 182.88
+  y: 80.01
+  rot: 90.0
+  side: back
+- ref: SW3
+  x: 80.01
+  y: 83.82
+  rot: -90.0
+  side: back
+- ref: U1
+  x: 163.41
+  y: 72.98
+  rot: 180.0
+  side: back
+- ref: U2
+  x: 194.38
+  y: 91.31
+  rot: 90.0
+  side: back
+- ref: U3
+  x: 209.36
+  y: 92.18
+  side: back
+- ref: U4
+  x: 163.6
+  y: 96.52
+  rot: 180.0
+  side: back
+copper_pours:
+- net: +3V3
+  layers: [B.Cu]
+- net: GND
+  layers: [B.Cu, F.Cu]
+- net: ''
+  layers: [B.Cu]
+  keepout: true

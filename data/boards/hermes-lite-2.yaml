@@ -753,88 +753,88 @@ components:
   value: 3A@20V
   footprint: FUSE
 - ref: FB1
-  value: FB
+  value: ferrite bead
   footprint: '0603'
 - ref: FB10
-  value: FB
+  value: ferrite bead
   footprint: '0603'
 - ref: FB11
-  value: FB
+  value: ferrite bead
   footprint: '0603'
 - ref: FB12
-  value: FB
+  value: ferrite bead
   footprint: '0603'
 - ref: FB13
-  value: FB
+  value: ferrite bead
   footprint: '0603'
 - ref: FB14
-  value: FB
+  value: ferrite bead
   footprint: '0603'
 - ref: FB15
-  value: FB
+  value: ferrite bead
   footprint: '0603'
 - ref: FB16
-  value: FB
+  value: ferrite bead
   footprint: '0603'
 - ref: FB17
-  value: FB
+  value: ferrite bead
   footprint: '0603'
 - ref: FB18
-  value: FB
+  value: ferrite bead
   footprint: '0603'
 - ref: FB19
-  value: FB
+  value: ferrite bead
   footprint: '0603'
 - ref: FB2
-  value: FB
+  value: ferrite bead
   footprint: '0603'
 - ref: FB20
-  value: FB
+  value: ferrite bead
   footprint: '0603'
 - ref: FB21
-  value: FB
+  value: ferrite bead
   footprint: '0603'
 - ref: FB22
-  value: FB
+  value: ferrite bead
   footprint: '0603'
 - ref: FB23
-  value: FB
+  value: ferrite bead
   footprint: '0603'
 - ref: FB24
-  value: FB
+  value: ferrite bead
   footprint: '0603'
 - ref: FB25
-  value: FB
+  value: ferrite bead
   footprint: '0603'
 - ref: FB26
-  value: FB
+  value: ferrite bead
   footprint: '0603'
 - ref: FB28
-  value: FB
+  value: ferrite bead
   footprint: '0603'
 - ref: FB3
-  value: FB
+  value: ferrite bead
   footprint: '0603'
 - ref: FB30
-  value: FB
+  value: ferrite bead
   footprint: '0603'
 - ref: FB4
-  value: FB
+  value: ferrite bead
   footprint: '0603'
 - ref: FB5
-  value: FB
+  value: ferrite bead
   footprint: '0603'
 - ref: FB6
-  value: FB
+  value: ferrite bead
   footprint: '0603'
 - ref: FB7
-  value: FB
+  value: ferrite bead
   footprint: '0603'
 - ref: FB8
-  value: FB
+  value: ferrite bead
   footprint: '0603'
 - ref: FB9
-  value: FB
+  value: ferrite bead
   footprint: '0603'
 - ref: J1
   value: JNC

@@ -2,8 +2,9 @@ name: Open Echo SONAR
 slug: open-echo-sonar
 source: Neumi/open_echo
 format: kicad9
-description: 'Open-source SONAR: TUSS4470 ultrasonic transducer driver (40kHz-1MHz), echo signal conditioning'
-tags: [power-supply, signal-conditioning]
+description: 'Ultrasonic SONAR Arduino Uno shield: direct-drive ultrasonic sensor IC (TUSS4470TRTJR) driving the transducer
+  and receiving echoes through its logarithmic amplifier and signal conditioning'
+tags: [sensors, signal-conditioning]
 key_ics: [TUSS4470TRTJR]
 outline:
   width_mm: 69.0
@@ -16,7 +17,7 @@ design_rules:
   min_via: 0.5mm
 components:
 - ref: C1
-  value: C15nF
+  value: 15nF
   footprint: '0603'
   lcsc: C1596
 - ref: C10
@@ -24,29 +25,32 @@ components:
   footprint: '0603'
   lcsc: C1322360
 - ref: C2
-  value: C106nF
+  value: 100nF
   footprint: '0603'
   lcsc: C14663
 - ref: C3
-  value: C3.2nF
+  value: 3.3nF
   footprint: '0603'
   lcsc: C1613
 - ref: C4
-  value: C21.2nF
+  value: 20nF
   footprint: '0603'
   lcsc: C1602
 - ref: C5
-  value: 40V, 330pF
+  value: 330pF
   footprint: '0603'
   lcsc: C1664
+  voltage: 40V
 - ref: C6
-  value: "40V, 2\xB5F"
+  value: 2.2uF
   footprint: '1206'
   lcsc: C50254
+  voltage: 40V
 - ref: C7
-  value: 50V, 100nF
+  value: 100nF
   footprint: '0603'
   lcsc: C14663
+  voltage: 50V
 - ref: C8
   value: 10nF
   footprint: '0603'
@@ -113,23 +117,23 @@ components:
   lcsc: C2905434
   description: Solder Jumper, 2-pole, open
 - ref: R1
-  value: R10
+  value: 10ohm
   footprint: '1206'
   lcsc: C17903
 - ref: R2
-  value: R200
+  value: 200ohm
   footprint: '1206'
   lcsc: C18002
 - ref: R3
-  value: R330
+  value: 330ohm
   footprint: '0603'
   lcsc: C23138
 - ref: R4
-  value: R1k
+  value: 1kohm
   footprint: '0603'
   lcsc: C14676
 - ref: R5
-  value: R2.2k
+  value: 2.2kohm
   footprint: '0603'
   lcsc: C4190
 - ref: SW1
@@ -139,8 +143,7 @@ components:
 - ref: U1
   value: TUSS4470TRTJR
   footprint: QFN-20-1EP_4x4
-  description: \n                        \n                            Direct drive ultrasonic sensor IC with logarithmic
-    amplifier\n                        \n
+  description: Direct drive ultrasonic sensor IC with logarithmic amplifier
   manufacturer: Texas instruments
   mpn: TUSS4470TRTJR
   lcsc: C1855776

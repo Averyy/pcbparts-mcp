@@ -1,0 +1,97 @@
+name: SparkFun Shift-In Breakout
+slug: sparkfun-shift-in-breakout
+source: sparkfun/SN74HC165-Shift-In-Breakout
+format: eagle
+description: 74HC165 8-bit parallel-in serial-out shift register for input expansion, daisy-chain headers
+key_ics: [74HC165D]
+outline:
+  width_mm: 20.32
+  height_mm: 30.48
+design_rules:
+  layers: 2
+  min_trace: 8mil
+  min_clearance: 8mil
+  min_drill: 20mil
+  min_via: 10mil
+components:
+- ref: C1
+  value: 100nF
+  footprint: '0402'
+  decouples: U1
+- ref: JP1
+  value: 1x8 header
+  footprint: 1X08
+  pin_count: 8
+- ref: JP2
+  value: 1x6 header
+  footprint: 1X06
+  pin_count: 6
+- ref: JP3
+  value: 1x6 header
+  footprint: 1X06
+  pin_count: 6
+- ref: R1
+  value: 10kohm
+  footprint: '0402'
+  pulldown: '!CLK_ENABLE'
+- ref: U1
+  value: 74HC165D
+  footprint: SOIC-16
+  pin_count: 16
+  nc_pins: {'!QH': '7'}
+nets:
+- name: '!CLK_ENABLE'
+  pins: [JP2.3, JP3.3, R1.2, U1.CLK_INH]
+- name: A
+  pins: [JP1.1, U1.A]
+- name: B
+  pins: [JP1.2, U1.B]
+- name: C
+  pins: [JP1.3, U1.C]
+- name: CLK
+  pins: [JP2.4, JP3.4, U1.CLK]
+- name: D
+  pins: [JP1.4, U1.D]
+- name: E
+  pins: [JP1.5, U1.E]
+- name: F
+  pins: [JP1.6, U1.F]
+- name: G
+  pins: [JP1.7, U1.G]
+- name: GND
+  pins: [C1.2, JP2.2, JP3.2, R1.1, U1.GND]
+- name: H
+  pins: [JP1.8, U1.H]
+- name: SERIAL_IN
+  pins: [JP2.6, U1.SER]
+- name: SERIAL_OUT
+  pins: [JP3.6, U1.QH]
+- name: SHIFT/!LOAD
+  pins: [JP2.5, JP3.5, U1.SH/!LD]
+- name: VCC
+  pins: [C1.1, JP2.1, JP3.1, U1.VCC]
+positions:
+- ref: C1
+  x: 7.62
+  y: 8.89
+  rot: 180.0
+- ref: JP1
+  x: 1.27
+  y: 24.13
+  rot: 270.0
+- ref: JP2
+  x: 5.08
+  y: 29.21
+- ref: JP3
+  x: 5.08
+  y: 1.27
+- ref: R1
+  x: 7.62
+  y: 7.62
+- ref: U1
+  x: 11.43
+  y: 15.24
+  rot: 270.0
+copper_pours:
+- net: GND
+  layers: [B.Cu, F.Cu]

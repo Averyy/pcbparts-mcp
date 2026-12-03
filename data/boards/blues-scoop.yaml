@@ -1,0 +1,192 @@
+name: Blues Scoop
+slug: blues-scoop
+source: blues/note-hardware
+format: kicad9
+description: 'Supercapacitor power-buffer board: hybrid capacitor VEL13353R8257G, adjustable LDO (NCP718BSNADJ)'
+tags: [power-supply]
+key_ics: [NCP718BSNADJ, MAX40203, BD49K25G]
+outline:
+  width_mm: 59.69
+  height_mm: 20.32
+design_rules:
+  layers: 2
+  min_trace: 0.17mm
+  min_clearance: 0.102mm
+  min_drill: 0.3mm
+  min_via: 0.6mm
+components:
+- ref: C1
+  value: 1uF
+  footprint: CAP FILM 0805
+  manufacturer: Samsung
+  mpn: CL21B105KBFNNNG
+  tolerance: 10%
+  voltage: 50V
+  description: "Cap Ceramic 1uF 50V X7R 10% SMD 0805 125\xB0C Embossed Plastic T/R"
+- ref: C2
+  value: VEL13353R8257G
+  footprint: VINA_VPC1335_RRA
+  manufacturer: VINA Tech
+  mpn: VEL13353R8257G
+  description: Hybrid Polarized Capacitor/Battery (Radial) VEL13353R8257G
+- ref: C3
+  value: 1uF
+  footprint: '0603'
+  mpn: CC0603KRX7R7BB105
+  voltage: 16V
+  tolerance: 10%
+  height: 0.94mm
+  description: General Purpose Ceramic Capacitor, 0603, 1uF, 10%, X7R, 16V
+- ref: C4
+  value: 1uF
+  footprint: CAP FILM 0805
+  manufacturer: Samsung
+  mpn: CL21B105KBFNNNG
+  tolerance: 10%
+  voltage: 50V
+  description: "Cap Ceramic 1uF 50V X7R 10% SMD 0805 125\xB0C Embossed Plastic T/R"
+- ref: J1
+  value: JST PH 2-pin
+  footprint: BAT-AF-S2B-PH-SM4
+  manufacturer: JST (JAPAN SOLDERLESS TERMINALS)
+  mpn: S2B-PH-SM4-TB(LF)(SN)
+  description: Battery Connector PH-2POS wired for Adafruit style packs. SMD RA JST
+- ref: J2
+  value: JST PH 2-pin
+  footprint: BAT-AF-S2B-PH-SM4
+  manufacturer: JST (JAPAN SOLDERLESS TERMINALS)
+  mpn: S2B-PH-SM4-TB(LF)(SN)
+  description: Battery Connector PH-2POS wired for Adafruit style packs. SMD RA JST
+- ref: R1
+  value: 178kohm
+  footprint: RES 0805_2012
+  mpn: RC0805FR-07178KL
+  manufacturer: Yageo
+  digikey: 311-178KCRCT-ND
+  tolerance: "\xB11%"
+  description: RES 178K OHM 1% 1/8W 0805
+- ref: R2
+  value: 82kohm
+  footprint: RES 0805_2012
+  mpn: RC0805FR-0782KL
+  manufacturer: Yageo
+  digikey: 311-82.0KCRCT-ND
+  tolerance: "\xB11%"
+  description: RES 82K OHM 1% 1/8W 0805
+  pulldown: /3V8REGFB
+- ref: U1
+  value: NCP718BSNADJT1G
+  footprint: FP-419AE-01-IPC_C
+  temp_range: "to +125\xB0C"
+  height: 1mm
+  mpn: NCP718BSNADJT1G
+  manufacturer: On Semiconductor
+  description: 300 MA LOW IQ WIDE INPUT
+  pin_count: 5
+- ref: U2
+  value: MAX40203AUK+T
+  footprint: FP-U5-2-MFG
+  mpn: MAX40203AUK+T
+  description: IC IDEAL DIODE
+  pin_count: 5
+  nc_pins: {NC: '4'}
+- ref: U3
+  value: BD49K25G-TL
+  footprint: ROHM_SSOP3_N
+  manufacturer: Rohm
+  mpn: BD49K25G-TL
+  digikey: BD49K25G-TLCT-ND
+  description: Voltage Supervisor, 2.50V (Pin 1 GND) Push-Pull SSOP3 (SOT-23)
+  pin_count: 3
+- ref: U4
+  value: MAX40203AUK+T
+  footprint: FP-U5-2-MFG
+  mpn: MAX40203AUK+T
+  description: IC IDEAL DIODE
+  pin_count: 5
+  nc_pins: {NC: '4'}
+nets:
+- name: /3V8
+  pins: [C1.1, R1.2, U1.OUT, U4.EN, U4.VDD]
+- name: /3V8REGFB
+  pins: [R1.1, R2.2, U1.ADJ]
+- name: /OUT_EN
+  pins: [U2.EN, U3.Vout]
+- name: /VBAT
+  pins: [C2.1, C3.1, U2.VDD, U3.Vdd, U4.OUT]
+- name: /VIN
+  pins: [C4.1, J1.+, U1.EN, U1.IN]
+- name: /VOUT
+  pins: [J2.+, U2.OUT]
+- name: GND
+  pins:
+  - C1.2
+  - C2.2
+  - C3.2
+  - C4.2
+  - J1.-
+  - J2.-
+  - R2.1
+  - U1.GND
+  - U2.GND
+  - U3.GND
+  - U4.GND
+positions:
+- ref: C1
+  x: 150.41
+  y: 111.99
+  rot: -90.0
+- ref: C2
+  x: 171.57
+  y: 105.0
+  rot: 90.0
+- ref: C3
+  x: 147.61
+  y: 98.53
+  rot: 90.0
+- ref: C4
+  x: 139.99
+  y: 111.86
+  rot: -90.0
+- ref: J1
+  x: 122.97
+  y: 110.08
+  rot: -90.0
+- ref: J2
+  x: 122.97
+  y: 99.92
+  rot: -90.0
+- ref: R1
+  x: 146.34
+  y: 111.99
+  rot: 90.0
+- ref: R2
+  x: 148.37
+  y: 111.99
+  rot: -90.0
+- ref: U1
+  x: 143.42
+  y: 111.86
+- ref: U2
+  x: 141.14
+  y: 98.53
+  rot: 180.0
+- ref: U3
+  x: 145.07
+  y: 98.53
+  rot: -90.0
+- ref: U4
+  x: 150.28
+  y: 98.65
+  rot: 90.0
+copper_pours:
+- net: /3V8
+  layers: [F.Cu]
+- net: /VBAT
+  layers: [F.Cu]
+- net: /VIN
+  layers: [F.Cu]
+- net: /VOUT
+  layers: [F.Cu]
+- net: GND
+  layers: [B.Cu]

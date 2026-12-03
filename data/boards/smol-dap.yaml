@@ -1,0 +1,360 @@
+name: smol-DAP
+slug: smol-dap
+source: stephendpmurphy/smol-DAP
+format: kicad_legacy
+description: 'DAPLink debug probe on an MCU (STM32F103CBTx): 3.3V LDO, USB-C'
+tags: [power-supply]
+key_ics: [STM32F103CBTx]
+outline:
+  width_mm: 32.55
+  height_mm: 13.41
+design_rules:
+  layers: 2
+  min_trace: 0.2mm
+  min_clearance: 0.2mm
+  min_drill: 0.3mm
+  min_via: 0.4mm
+components:
+- ref: C1
+  value: 1uF
+  footprint: '0402'
+  decouples: U1
+- ref: C10
+  value: 22pF
+  footprint: '0402'
+- ref: C2
+  value: 100nF
+  footprint: '0402'
+  decouples: U1
+- ref: C3
+  value: 100nF
+  footprint: '0402'
+  decouples: U1
+- ref: C4
+  value: 1uF
+  footprint: '0402'
+  decouples: U1
+- ref: C5
+  value: 100nF
+  footprint: '0402'
+  decouples: U1
+- ref: C6
+  value: 100nF
+  footprint: '0402'
+  decouples: U2
+- ref: C7
+  value: 100nF
+  footprint: '0402'
+  decouples: U2
+- ref: C8
+  value: 100nF
+  footprint: '0402'
+  decouples: U2
+- ref: C9
+  value: 22pF
+  footprint: '0402'
+- ref: D1
+  value: green LED
+  footprint: '0603'
+- ref: D2
+  value: blue LED
+  footprint: '0603'
+- ref: D3
+  value: red LED
+  footprint: '0603'
+- ref: J1
+  value: USB-C
+  footprint: USB-C
+  pin_count: 17
+  nc_pins: {A5: A5, A8: A8, B5: B5, B8: B8}
+- ref: J2
+  value: SWD 10-pin
+  footprint: Tag-Connect_TC2050-IDC-NL_2x05
+  pin_count: 10
+  nc_pins: {'6': '6', '7': '7', '8': '8'}
+- ref: J3
+  value: 2x5 1.00mm header
+  footprint: 2X5_P1.00mm_SMD
+  pin_count: 10
+  nc_pins: {'1': '1', '8': '8'}
+- ref: R1
+  value: 22ohm
+  footprint: '0402'
+- ref: R10
+  value: 4.7kohm
+  footprint: '0402'
+  pulldown: U2.10
+- ref: R11
+  value: 10kohm
+  footprint: '0402'
+  pullup: ~RESET
+- ref: R2
+  value: 22ohm
+  footprint: '0402'
+- ref: R3
+  value: 100ohm
+  footprint: '0402'
+- ref: R4
+  value: 470ohm
+  footprint: '0402'
+- ref: R5
+  value: 470ohm
+  footprint: '0402'
+- ref: R6
+  value: 10kohm
+  footprint: '0402'
+  pulldown: U2.44
+- ref: R7
+  value: 10kohm
+  footprint: '0402'
+  pulldown: U2.2
+- ref: R8
+  value: 470ohm
+  footprint: '0402'
+- ref: R9
+  value: 4.7kohm
+  footprint: '0402'
+  pullup: U2.10
+- ref: U1
+  value: AP2127K-3.3
+  footprint: SOT-23-5
+  pin_count: 5
+  nc_pins: {'4': '4'}
+- ref: U2
+  value: STM32F103CBTx
+  footprint: LQFP-48
+  pin_count: 48
+  nc_pins: {'3': '3', '4': '4', '11': '11', '14': '14', '16': '16', '17': '17', '19': '19', '21': '21', '22': '22', '28': '28',
+    '29': '29', '38': '38', '39': '39', '40': '40', '43': '43', '45': '45', '46': '46'}
+- ref: Y1
+  value: 8MHz
+  footprint: Crystal_SMD_Abracon_ABM8G-4Pin_3.2x2.5
+  pin_count: 4
+nets:
+- name: +3V3
+  pins:
+  - C3.1
+  - C4.1
+  - C5.1
+  - C6.1
+  - C7.1
+  - C8.1
+  - D1.2
+  - D2.2
+  - J2.1
+  - R11.2
+  - R9.2
+  - U1.5
+  - U2.1
+  - U2.24
+  - U2.36
+  - U2.48
+  - U2.9
+- name: +5V
+  pins:
+  - C1.1
+  - C2.1
+  - J1.A4
+  - J1.A9
+  - J1.B4
+  - J1.B9
+  - U1.1
+  - U1.3
+- name: GND
+  pins:
+  - C1.2
+  - C10.2
+  - C2.2
+  - C3.2
+  - C4.2
+  - C5.2
+  - C6.2
+  - C7.2
+  - C8.2
+  - C9.1
+  - D3.1
+  - J1.A1
+  - J1.A12
+  - J1.B1
+  - J1.B12
+  - J1.S1
+  - J2.3
+  - J2.5
+  - J2.9
+  - J3.3
+  - J3.5
+  - R10.1
+  - R6.2
+  - R7.2
+  - U1.2
+  - U2.20
+  - U2.23
+  - U2.35
+  - U2.47
+  - U2.8
+  - Y1.2
+  - Y1.4
+- name: Net-(C10-Pad1)
+  pins: [C10.1, U2.6, Y1.3]
+- name: Net-(C9-Pad2)
+  pins: [C9.2, U2.5, Y1.1]
+- name: Net-(D1-Pad1)
+  pins: [D1.1, R4.2]
+- name: Net-(D2-Pad1)
+  pins: [D2.1, R5.1]
+- name: Net-(D3-Pad2)
+  pins: [D3.2, R8.1]
+- name: Net-(J1-PadA6)
+  pins: [J1.A6, J1.B6, R2.1]
+- name: Net-(J1-PadA7)
+  pins: [J1.A7, J1.B7, R1.2]
+- name: Net-(R10-Pad2)
+  pins: [R10.2, R9.1, U2.10]
+- name: Net-(R3-Pad1)
+  pins: [R3.1, U2.25]
+- name: Net-(R4-Pad1)
+  pins: [R4.1, U2.41]
+- name: Net-(R5-Pad2)
+  pins: [R5.2, U2.42]
+- name: Net-(R6-Pad1)
+  pins: [R6.1, U2.44]
+- name: Net-(R7-Pad1)
+  pins: [R7.1, U2.2]
+- name: Net-(R8-Pad2)
+  pins: [R8.2, U2.30]
+- name: SWCLK
+  pins: [J2.4, U2.37]
+- name: SWDIO
+  pins: [J2.2, U2.34]
+- name: TGT_RX
+  pins: [J3.7, U2.12]
+- name: TGT_SWCLK
+  pins: [J3.4, U2.15, U2.26]
+- name: TGT_SWDIO
+  pins: [J3.2, R3.2, U2.27]
+- name: TGT_SWO
+  pins: [J3.6, U2.31]
+- name: TGT_TX
+  pins: [J3.9, U2.13]
+- name: USB_DM
+  pins: [R1.1, U2.32]
+- name: USB_DP
+  pins: [R2.2, U2.33]
+- name: ~RESET
+  pins: [J2.10, R11.1, U2.7]
+- name: ~TGT_RESET
+  pins: [J3.10, U2.18]
+positions:
+- ref: C1
+  x: 2.79
+  y: 12.5
+  rot: 180.0
+- ref: C10
+  x: 17.35
+  y: 5.05
+- ref: C2
+  x: 4.74
+  y: 12.5
+- ref: C3
+  x: 4.74
+  y: 7.8
+- ref: C4
+  x: 2.79
+  y: 7.8
+  rot: 180.0
+- ref: C5
+  x: 6.6
+  y: 10.26
+  rot: 270.0
+- ref: C6
+  x: 15.2
+  y: 10.27
+  rot: 270.0
+- ref: C7
+  x: 15.2
+  y: 1.92
+  rot: 90.0
+- ref: C8
+  x: 6.6
+  y: 1.92
+  rot: 270.0
+- ref: C9
+  x: 19.17
+  y: 10.39
+- ref: D1
+  x: 7.61
+  y: 12.15
+  rot: 180.0
+- ref: D2
+  x: 13.79
+  y: 12.15
+- ref: D3
+  x: 3.9
+  y: 2.46
+  rot: 90.0
+- ref: J1
+  x: 0.0
+  y: 7.5
+  rot: 270.0
+- ref: J2
+  x: 19.84
+  y: 12.18
+  side: back
+- ref: J3
+  x: 23.39
+  y: 7.5
+  rot: 180.0
+- ref: R1
+  x: 2.79
+  y: 5.75
+  rot: 180.0
+- ref: R10
+  x: 17.35
+  y: 2.01
+  rot: 180.0
+- ref: R11
+  x: 17.35
+  y: 4.04
+- ref: R2
+  x: 2.79
+  y: 6.77
+- ref: R3
+  x: 5.2
+  y: 3.87
+  rot: 270.0
+- ref: R4
+  x: 9.7
+  y: 12.29
+  rot: 270.0
+- ref: R5
+  x: 10.7
+  y: 12.29
+  rot: 90.0
+- ref: R6
+  x: 11.7
+  y: 12.29
+  rot: 270.0
+- ref: R7
+  x: 17.14
+  y: 10.39
+- ref: R8
+  x: 5.2
+  y: 1.92
+  rot: 270.0
+- ref: R9
+  x: 17.35
+  y: 3.02
+- ref: U1
+  x: 3.75
+  y: 10.15
+- ref: U2
+  x: 10.92
+  y: 6.09
+  rot: 180.0
+- ref: Y1
+  x: 17.88
+  y: 7.76
+  rot: 90.0
+copper_pours:
+- net: GND
+  layers: [B.Cu, F.Cu]

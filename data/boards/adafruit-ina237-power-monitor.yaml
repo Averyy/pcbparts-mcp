@@ -1,0 +1,180 @@
+name: Adafruit INA237 Power Monitor
+slug: adafruit-ina237-power-monitor
+source: adafruit/Adafruit-INA237-Power-Monitor-PCB
+format: eagle
+description: I2C 85 V power monitor (INA237) with 15 mohm 2 W shunt, screw terminals
+tags: [current-sensing]
+key_ics: [INA237]
+outline:
+  width_mm: 25.4
+  height_mm: 20.32
+design_rules:
+  layers: 2
+  min_trace: 6mil
+  min_clearance: 8mil
+  min_drill: 15.5mil
+  min_via: 8mil
+components:
+- ref: A0
+  value: solder jumper (NO)
+  footprint: SJ-2
+  description: SMD Solder JUMPER
+- ref: A1
+  value: solder jumper (NO)
+  footprint: SJ-2
+  description: SMD Solder JUMPER
+- ref: C1
+  value: 100nF
+  footprint: '0603'
+  decouples: IC1
+- ref: C2
+  value: 10uF
+  footprint: 0805
+  decouples: IC1
+- ref: CONN3
+  value: STEMMA QT
+  footprint: JST_SH4
+  lcsc: C2845363
+  pin_count: 6
+- ref: CONN4
+  value: STEMMA QT
+  footprint: JST_SH4
+  lcsc: C2845363
+  pin_count: 6
+- ref: D1
+  value: green LED
+  footprint: '0603'
+- ref: IC1
+  value: INA237
+  footprint: MSOP10
+  pin_count: 10
+- ref: JP2
+  value: 1x8 header
+  footprint: 1X08
+  pin_count: 8
+- ref: R1
+  value: 15mohm
+  footprint: '2512'
+  power: 2W
+  tolerance: 1%
+- ref: R6
+  value: 10kohm
+  footprint: RESPACK_4X0603
+  pulldown: SCL
+  pin_count: 8
+- ref: R7
+  value: 10kohm
+  footprint: '0603'
+- ref: SJ1
+  value: solder jumper (NC)
+  footprint: SJ-2
+  description: SMD Solder JUMPER
+- ref: X1
+  value: 1x3 3.50mm screw terminal
+  footprint: TERMBLOCK_1X3
+  pin_count: 3
+nets:
+- name: ADDR0
+  pins: [A0.2, IC1.A0, R6.G$3.1]
+- name: ADDR1
+  pins: [A1.2, IC1.A1, R6.G$4.1]
+- name: ALERT
+  pins: [IC1.ALERT, JP2.8]
+- name: GND
+  pins:
+  - C1.2
+  - C2.2
+  - CONN3.G$1.GND
+  - CONN3.G$2.MT
+  - CONN3.G$3.MT
+  - CONN4.G$1.GND
+  - CONN4.G$2.MT
+  - CONN4.G$3.MT
+  - D1.C
+  - IC1.GND
+  - JP2.2
+  - R6.G$3.2
+  - R6.G$4.2
+- name: N$3
+  pins: [D1.A, R7.2]
+- name: SCL
+  pins: [CONN3.G$1.SCL, CONN4.G$1.SCL, IC1.SCL, JP2.3, R6.G$1.1]
+- name: SDA
+  pins: [CONN3.G$1.SDA, CONN4.G$1.SDA, IC1.SDA, JP2.4, R6.G$2.1]
+- name: VBUS
+  pins: [IC1.VBUS, JP2.5, SJ1.2, X1.2]
+- name: VCC
+  pins:
+  - A0.1
+  - A1.1
+  - C1.1
+  - C2.1
+  - CONN3.G$1.V+
+  - CONN4.G$1.V+
+  - IC1.VS
+  - JP2.1
+  - R6.G$1.2
+  - R6.G$2.2
+  - R7.1
+- name: VIN+
+  pins: [IC1.VIN+, JP2.7, R1.2, SJ1.1, X1.3]
+- name: VIN-
+  pins: [IC1.VIN-, JP2.6, R1.1, X1.1]
+positions:
+- ref: A0
+  x: 20.95
+  y: 7.87
+- ref: A1
+  x: 20.95
+  y: 5.59
+- ref: C1
+  x: 6.86
+  y: 10.29
+  rot: 90.0
+- ref: C2
+  x: 6.99
+  y: 6.48
+  rot: 270.0
+- ref: CONN3
+  x: 22.35
+  y: 8.89
+  rot: 90.0
+- ref: CONN4
+  x: 3.05
+  y: 8.89
+  rot: 270.0
+- ref: D1
+  x: 4.06
+  y: 14.1
+  rot: 90.0
+- ref: IC1
+  x: 12.45
+  y: 6.35
+  rot: 90.0
+- ref: JP2
+  x: 12.7
+  y: 2.54
+- ref: R1
+  x: 12.7
+  y: 11.18
+- ref: R6
+  x: 16.89
+  y: 6.86
+  rot: 270.0
+- ref: R7
+  x: 3.94
+  y: 12.83
+- ref: SJ1
+  x: 14.48
+  y: 18.67
+- ref: X1
+  x: 12.7
+  y: 16.38
+  rot: 180.0
+copper_pours:
+- net: GND
+  layers: [B.Cu, F.Cu]
+- net: VIN+
+  layers: [F.Cu]
+- net: VIN-
+  layers: [F.Cu]

@@ -1,0 +1,1703 @@
+name: Aevia V2 Mini Lap Timer
+slug: aevia-v2-mini-lap-timer
+source: teehee567/Aevia
+format: kicad10
+description: 'Motorsport lap timer and data logger: multi-band GNSS (UM980) with U.FL antenna input and TVS protection'
+tags:
+- battery-charging
+- battery-management
+- bluetooth
+- data-logging
+- esd-protection
+- gps-gnss
+- led-driver
+- power-supply
+- sensors
+- wifi
+key_ics: [UM980, ESP32-S31-WROOM-3, SCH16T-K01-1, BQ25622E, MAX17048, TPS63802]
+outline:
+  width_mm: 60.84
+  height_mm: 35.14
+design_rules:
+  layers: 6
+  min_trace: 0.1mm
+  min_clearance: 0.1mm
+  min_drill: 0.3mm
+  min_via: 0.4mm
+components:
+- ref: C1
+  value: 100pF
+  footprint: '0402'
+  mpn: GRM1555C1H101JA01D
+  manufacturer: Murata Electronics
+  voltage: 50V
+  tolerance: 5%
+- ref: C10
+  value: 22uF
+  footprint: 0805
+  mpn: CC0805MKX5R8BB226
+  manufacturer: YAGEO
+  voltage: 25V
+  tolerance: 20%
+  lcsc: C45783
+  decouples: U2
+- ref: C11
+  value: 100nF
+  footprint: '0402'
+  mpn: CL05B104KO5NNNC
+  manufacturer: Samsung Electro-Mechanics
+  lcsc: C1525
+  voltage: 16V
+  tolerance: 10%
+- ref: C13
+  value: 100nF
+  footprint: '0402'
+  mpn: CL05B104KO5NNNC
+  manufacturer: Samsung Electro-Mechanics
+  lcsc: C1525
+  voltage: 16V
+  tolerance: 10%
+  decouples: U4
+- ref: C14
+  value: 10uF
+  footprint: '0603'
+  mpn: CL10A106KP8NNND
+  manufacturer: Samsung Electro-Mechanics
+  voltage: 10V
+  tolerance: 10%
+  lcsc: C19702
+  decouples: U4
+- ref: C15
+  value: 100nF
+  footprint: '0402'
+  mpn: CL05B104KO5NNNC
+  manufacturer: Samsung Electro-Mechanics
+  lcsc: C1525
+  voltage: 16V
+  tolerance: 10%
+  decouples: U4
+- ref: C16
+  value: 1uF
+  footprint: '0603'
+  mpn: MCASG168AB7105KTNA01
+  manufacturer: Taiyo Yuden
+  voltage: 35V
+  tolerance: 10%
+- ref: C17
+  value: 47nF
+  footprint: '0402'
+  mpn: GRM155R71E473KA88D
+  manufacturer: Murata Electronics
+  voltage: 25V
+  tolerance: 10%
+- ref: C18
+  value: 4.7uF
+  footprint: '0603'
+  mpn: GRM188R61E475KE11D
+  manufacturer: Murata Electronics
+  voltage: 25V
+  tolerance: 10%
+- ref: C19
+  value: 100nF
+  footprint: '0402'
+  mpn: CL05B104KB54PNC
+  manufacturer: Samsung Electro-Mechanics
+  lcsc: C307331
+  voltage: 50V
+  tolerance: 10%
+- ref: C2
+  value: 100nF
+  footprint: '0402'
+  mpn: CL05B104KO5NNNC
+  manufacturer: Samsung Electro-Mechanics
+  lcsc: C1525
+  voltage: 16V
+  tolerance: 10%
+- ref: C20
+  value: 10uF
+  footprint: 0805
+  mpn: C2012X5R1V106K125AC
+  manufacturer: TDK
+  voltage: 35V
+  tolerance: 10%
+  lcsc: C15850
+- ref: C21
+  value: 100nF
+  footprint: '0402'
+  mpn: CL05B104KO5NNNC
+  manufacturer: Samsung Electro-Mechanics
+  lcsc: C1525
+  voltage: 16V
+  tolerance: 10%
+- ref: C22
+  value: 100nF
+  footprint: '0402'
+  mpn: CL05B104KO5NNNC
+  manufacturer: Samsung Electro-Mechanics
+  lcsc: C1525
+  voltage: 16V
+  tolerance: 10%
+  decouples: U4
+- ref: C23
+  value: 10uF
+  footprint: '0603'
+  mpn: CL10A106KP8NNND
+  manufacturer: Samsung Electro-Mechanics
+  voltage: 10V
+  tolerance: 10%
+  lcsc: C19702
+  decouples: U4
+- ref: C27
+  value: 10uF
+  footprint: '0603'
+  mpn: CL10A106KP8NNND
+  manufacturer: Samsung Electro-Mechanics
+  voltage: 10V
+  tolerance: 10%
+  lcsc: C19702
+  decouples: U4
+- ref: C28
+  value: 22uF
+  footprint: 0805
+  mpn: CC0805MKX5R8BB226
+  manufacturer: YAGEO
+  voltage: 25V
+  tolerance: 20%
+  lcsc: C45783
+- ref: C29
+  value: 100nF
+  footprint: '0402'
+  mpn: CL05B104KO5NNNC
+  decouples: U5
+- ref: C3
+  value: 100pF
+  footprint: '0402'
+  mpn: GRM1555C1H101JA01D
+  manufacturer: Murata Electronics
+  voltage: 50V
+  tolerance: 5%
+- ref: C30
+  value: 22uF
+  footprint: 0805
+  mpn: CC0805MKX5R8BB226
+  manufacturer: YAGEO
+  voltage: 25V
+  tolerance: 20%
+  lcsc: C45783
+- ref: C31
+  value: 22uF
+  footprint: 0805
+  mpn: CC0805MKX5R8BB226
+  manufacturer: YAGEO
+  voltage: 25V
+  tolerance: 20%
+  lcsc: C45783
+- ref: C32
+  value: 22uF
+  footprint: 0805
+  mpn: CC0805MKX5R8BB226
+  manufacturer: YAGEO
+  voltage: 25V
+  tolerance: 20%
+  lcsc: C45783
+- ref: C33
+  value: 10uF
+  footprint: '0603'
+  mpn: CL10A106KP8NNND
+  manufacturer: Samsung Electro-Mechanics
+  voltage: 10V
+  tolerance: 10%
+  lcsc: C19702
+- ref: C34
+  value: 22uF
+  footprint: '0603'
+  mpn: GRT188R61A226ME13D
+  manufacturer: Murata Electronics
+  voltage: 10V
+  tolerance: 20%
+  decouples: U10
+- ref: C35
+  value: 10uF
+  footprint: 0805
+  mpn: C2012X5R1V106K125AC
+  manufacturer: TDK
+  voltage: 35V
+  tolerance: 10%
+  lcsc: C15850
+- ref: C36
+  value: 10uF
+  footprint: '0603'
+  mpn: CL10A106KP8NNND
+  manufacturer: Samsung Electro-Mechanics
+  voltage: 10V
+  tolerance: 10%
+  lcsc: C19702
+- ref: C37
+  value: 1uF
+  footprint: '0402'
+  mpn: CL05A105KA5NQNC
+  manufacturer: Samsung Electro-Mechanics
+  lcsc: C52923
+  voltage: 25V
+  tolerance: 10%
+- ref: C38
+  value: 100nF
+  footprint: '0402'
+  mpn: CL05B104KO5NNNC
+  manufacturer: Samsung Electro-Mechanics
+  lcsc: C1525
+  voltage: 16V
+  tolerance: 10%
+- ref: C39
+  value: 1uF
+  footprint: '0402'
+  mpn: CL05A105KA5NQNC
+  manufacturer: Samsung Electro-Mechanics
+  lcsc: C52923
+  voltage: 25V
+  tolerance: 10%
+- ref: C4
+  value: 10uF
+  footprint: 0805
+  mpn: C2012X5R1V106K125AC
+  manufacturer: TDK
+  voltage: 35V
+  tolerance: 10%
+  lcsc: C15850
+- ref: C40
+  value: 100nF
+  footprint: '0402'
+  mpn: CL05B104KO5NNNC
+  manufacturer: Samsung Electro-Mechanics
+  lcsc: C1525
+  voltage: 16V
+  tolerance: 10%
+- ref: C41
+  value: 100nF
+  footprint: '0402'
+  mpn: CL05B104KO5NNNC
+  manufacturer: Samsung Electro-Mechanics
+  lcsc: C1525
+  voltage: 16V
+  tolerance: 10%
+- ref: C5
+  value: 10uF
+  footprint: 0805
+  mpn: C2012X5R1V106K125AC
+  manufacturer: TDK
+  voltage: 35V
+  tolerance: 10%
+  lcsc: C15850
+- ref: C6
+  value: 10uF
+  footprint: 0805
+  mpn: C2012X5R1V106K125AC
+  manufacturer: TDK
+  voltage: 35V
+  tolerance: 10%
+  lcsc: C15850
+- ref: C7
+  value: 10uF
+  footprint: 0805
+  mpn: C2012X5R1V106K125AC
+  manufacturer: TDK
+  voltage: 35V
+  tolerance: 10%
+  lcsc: C15850
+- ref: C8
+  value: 100nF
+  footprint: '0402'
+  mpn: CL05B104KO5NNNC
+  manufacturer: Samsung Electro-Mechanics
+  lcsc: C1525
+  voltage: 16V
+  tolerance: 10%
+- ref: C9
+  value: 100nF
+  footprint: '0402'
+  mpn: CL05B104KO5NNNC
+  manufacturer: Samsung Electro-Mechanics
+  lcsc: C1525
+  voltage: 16V
+  tolerance: 10%
+  decouples: U2
+- ref: D1
+  value: TVS
+  footprint: Texas_DPY0002A_0.6x1
+  mpn: TPD1E0B04DPYR
+- ref: D2
+  value: TVS
+  footprint: SOD-323F
+  mpn: ESDS311DYFR
+- ref: D32
+  value: MSL0402RGBU1
+  footprint: LED_MSL04_ROM
+  mpn: MSL0402RGBU1
+  pin_count: 6
+- ref: D33
+  value: MSL0402RGBU1
+  footprint: LED_MSL04_ROM
+  mpn: MSL0402RGBU1
+  pin_count: 6
+- ref: D34
+  value: MSL0402RGBU1
+  footprint: LED_MSL04_ROM
+  mpn: MSL0402RGBU1
+  pin_count: 6
+- ref: D35
+  value: MSL0402RGBU1
+  footprint: LED_MSL04_ROM
+  mpn: MSL0402RGBU1
+  pin_count: 6
+- ref: FB1
+  value: 600ohm
+  footprint: 0805
+  mpn: MPZ2012S601ATD25
+- ref: FB2
+  value: 600ohm
+  footprint: 0805
+  mpn: MPZ2012S601ATD25
+- ref: J1
+  value: coaxial connector
+  footprint: U.FL_Hirose_U.FL-R-SMT-1_Vertical
+  mpn: U.FL-R-SMT-1(01)
+- ref: J2
+  value: GTFP08441BEU
+  footprint: AMPHENOL_GTFP08441BEU
+  manufacturer: Amphenol Commercial Products
+  mpn: GTFP08441BEU
+  description: Micro SD and SD Card Sockets, Input Output Connectors, Micro SD Socket, 8
+  pin_count: 12
+  nc_pins: {CD_PIN: CD_PIN}
+- ref: J3
+  value: 24-pin FFC
+  footprint: AMPHENOL_SFV24R-2STE1HLF
+  manufacturer: Amphenol
+  mpn: SFV24R-2STE1HLF
+  pin_count: 26
+  nc_pins: {'22': '22'}
+- ref: J4
+  value: Battery
+  footprint: HRS_DF58-2P-1.2V_21_
+  manufacturer: Hirose
+  mpn: DF58-2P-1.2V(21)
+- ref: J6
+  value: USB4105-GF-A
+  footprint: GCT_USB4105-GF-A
+  manufacturer: GCT
+  mpn: USB4105-GF-A
+  pin_count: 16
+  nc_pins: {SBU1: A8, SBU2: B8}
+- ref: L1
+  value: 68nH
+  footprint: '0603'
+  mpn: LQW18AN68NJ00D
+- ref: L2
+  value: 1uH
+  footprint: '1008'
+  mpn: DFE252012F-1R0M=P2
+- ref: L4
+  value: 1uH
+  footprint: '1008'
+  mpn: DFE252012F-1R0M=P2
+- ref: L5
+  value: 470nH
+  footprint: L_Samsung_CIGT201610
+  mpn: CIGT201610EHR47MNE
+  manufacturer: Samsung Electro-Mechanics
+  tolerance: "\xB120%"
+  description: 470 nH shielded thin-film metal-composite power inductor, 4.8 A, 22 mOhm max
+- ref: Q1
+  value: NTNS3164NZT5G
+  footprint: SOT-883
+  mpn: NTNS3164NZT5G
+  description: N-MOSFET transistor
+  pin_count: 3
+- ref: R1
+  value: 10kohm
+  footprint: '0402'
+  power: 0.063W
+  mpn: RC0402FR-0710KL
+  manufacturer: YAGEO
+  voltage: 50V
+  tolerance: 1%
+- ref: R10
+  value: 22ohm
+  footprint: '0402'
+  power: 0.063W
+  mpn: RC0402FR-0722RL
+  manufacturer: YAGEO
+  voltage: 50V
+  tolerance: 1%
+- ref: R11
+  value: 5.1kohm
+  footprint: '0402'
+  power: 0.063W
+  mpn: RC0402FR-075K1L
+  manufacturer: YAGEO
+  voltage: 50V
+  tolerance: 1%
+  pulldown: /Power + USB/USB_CC1_pre
+- ref: R12
+  value: 5.1kohm
+  footprint: '0402'
+  power: 0.063W
+  mpn: RC0402FR-075K1L
+  manufacturer: YAGEO
+  voltage: 50V
+  tolerance: 1%
+  pulldown: /Power + USB/USB_CC2_pre
+- ref: R13
+  value: 5.62kohm
+  footprint: '0402'
+  mpn: RC0402FR-075K62L
+  pulldown: U8.ILIM
+- ref: R14
+  value: 5.23kohm
+  footprint: '0402'
+  mpn: RC0402FR-075K23L
+- ref: R15
+  value: 30.1kohm
+  footprint: '0402'
+  mpn: CRCW040230K1FKED
+  pulldown: U8.TS
+- ref: R16
+  value: 5.1kohm
+  footprint: '0402'
+  power: 0.063W
+  mpn: RC0402FR-075K1L
+  manufacturer: YAGEO
+  voltage: 50V
+  tolerance: 1%
+  pullup: /ESP32-S31 MCU/POW_SCL
+- ref: R17
+  value: 22ohm
+  footprint: '0402'
+  power: 0.063W
+  mpn: RC0402FR-0722RL
+  manufacturer: YAGEO
+  voltage: 50V
+  tolerance: 1%
+- ref: R18
+  value: 499ohm
+  footprint: '0402'
+  mpn: RC0402FR-07499RL
+- ref: R19
+  value: 22ohm
+  footprint: '0402'
+  power: 0.063W
+  mpn: RC0402FR-0722RL
+  manufacturer: YAGEO
+  voltage: 50V
+  tolerance: 1%
+- ref: R2
+  value: 10kohm
+  footprint: '0402'
+  power: 0.063W
+  mpn: RC0402FR-0710KL
+  manufacturer: YAGEO
+  voltage: 50V
+  tolerance: 1%
+- ref: R20
+  value: 10kohm
+  footprint: '0402'
+  power: 0.063W
+  mpn: RC0402FR-0710KL
+  manufacturer: YAGEO
+  voltage: 50V
+  tolerance: 1%
+- ref: R21
+  value: 5.1kohm
+  footprint: '0402'
+  power: 0.063W
+  mpn: RC0402FR-075K1L
+  manufacturer: YAGEO
+  voltage: 50V
+  tolerance: 1%
+  pullup: /ESP32-S31 MCU/POW_SDA
+- ref: R22
+  value: 10kohm
+  footprint: '0402'
+  power: 0.063W
+  mpn: RC0402FR-0710KL
+  manufacturer: YAGEO
+  voltage: 50V
+  tolerance: 1%
+  pullup: /ESP32-S31 MCU/CHG_STAT
+- ref: R23
+  value: 10kohm
+  footprint: '0402'
+  power: 0.063W
+  mpn: RC0402FR-0710KL
+  manufacturer: YAGEO
+  voltage: 50V
+  tolerance: 1%
+  pullup: /ESP32-S31 MCU/CHG_INT
+- ref: R24
+  value: 10kohm
+  footprint: '0402'
+  power: 0.063W
+  mpn: RC0402FR-0710KL
+  manufacturer: YAGEO
+  voltage: 50V
+  tolerance: 1%
+- ref: R25
+  value: 511kohm
+  footprint: '0603'
+  mpn: RC0603FR-07511KL
+  pullup: U10.FB
+- ref: R26
+  value: 91kohm
+  footprint: '0603'
+  mpn: RC0603FR-0791KL
+  pulldown: U10.FB
+- ref: R27
+  value: 10kohm
+  footprint: '0402'
+  power: 0.063W
+  mpn: RC0402FR-0710KL
+  manufacturer: YAGEO
+  voltage: 50V
+  tolerance: 1%
+  pullup: /ESP32-S31 MCU/CHG_PG
+- ref: R28
+  value: 75kohm
+  footprint: '0402'
+  power: 0.063W
+  mpn: RMCF0402FT75K0
+  manufacturer: Stackpole Electronics Inc
+  voltage: 50V
+  tolerance: 1%
+- ref: R29
+  value: 100kohm
+  footprint: '0402'
+  power: 0.063W
+  mpn: RC0402FR-07100KL
+  manufacturer: YAGEO
+  voltage: 50V
+  tolerance: 1%
+  pulldown: /ESP32-S31 MCU/USB_VBUS_S
+- ref: R3
+  value: 10kohm
+  footprint: '0402'
+  power: 0.063W
+  mpn: RC0402FR-0710KL
+  manufacturer: YAGEO
+  voltage: 50V
+  tolerance: 1%
+  pullup: /ESP32-S31 MCU/BAT_ALRT
+- ref: R30
+  value: 22ohm
+  footprint: '0402'
+  power: 0.063W
+  mpn: RC0402FR-0722RL
+  manufacturer: YAGEO
+  voltage: 50V
+  tolerance: 1%
+- ref: R31
+  value: 22ohm
+  footprint: '0402'
+  power: 0.063W
+  mpn: RC0402FR-0722RL
+  manufacturer: YAGEO
+  voltage: 50V
+  tolerance: 1%
+- ref: R32
+  value: 22kohm
+  footprint: '0402'
+  power: 0.063W
+  mpn: RC0402FR-0722KL
+  manufacturer: YAGEO
+  voltage: 50V
+  tolerance: 1%
+- ref: R33
+  value: 22kohm
+  footprint: '0402'
+  power: 0.063W
+  mpn: RC0402FR-0722KL
+  manufacturer: YAGEO
+  voltage: 50V
+  tolerance: 1%
+- ref: R34
+  value: 10kohm
+  footprint: '0402'
+  power: 0.063W
+  mpn: RC0402FR-0710KL
+  manufacturer: YAGEO
+  voltage: 50V
+  tolerance: 1%
+  pullup: /ESP32-S31 MCU/PWR_KILL_N
+- ref: R35
+  value: 10kohm
+  footprint: '0402'
+  power: 0.063W
+  mpn: RC0402FR-0710KL
+  manufacturer: YAGEO
+  voltage: 50V
+  tolerance: 1%
+  pullup: /ESP32-S31 MCU/PWR_INT_N
+- ref: R4
+  value: 15ohm
+  footprint: '0402'
+  mpn: RC0402FR-0715RL
+- ref: R5
+  value: 100kohm
+  footprint: '0402'
+  power: 0.063W
+  mpn: RC0402FR-07100KL
+  manufacturer: YAGEO
+  voltage: 50V
+  tolerance: 1%
+  pulldown: /ESP32-S31 MCU/LCD_BACK
+- ref: R6
+  value: 10kohm
+  footprint: '0402'
+  power: 0.063W
+  mpn: RC0402FR-0710KL
+  manufacturer: YAGEO
+  voltage: 50V
+  tolerance: 1%
+  pullup: /ESP32-S31 MCU/LCD_RN
+- ref: R7
+  value: 10kohm
+  footprint: '0402'
+  power: 0.063W
+  mpn: RC0402FR-0710KL
+  manufacturer: YAGEO
+  voltage: 50V
+  tolerance: 1%
+  pullup: /ESP32-S31 MCU/LCD_CSN
+- ref: R8
+  value: 10kohm
+  footprint: '0402'
+  power: 0.063W
+  mpn: RC0402FR-0710KL
+  manufacturer: YAGEO
+  voltage: 50V
+  tolerance: 1%
+  pullup: U2.EN
+- ref: R9
+  value: 10kohm
+  footprint: '0402'
+  power: 0.063W
+  mpn: RC0402FR-0710KL
+  manufacturer: YAGEO
+  voltage: 50V
+  tolerance: 1%
+  pullup: U2.GPIO61
+- ref: SW1
+  value: tactile switch
+  footprint: SW_SPST_B3U-1000P
+  mpn: B3U-1000P
+- ref: SW2
+  value: tactile switch
+  footprint: SW_SPST_B3U-1000P
+  mpn: B3U-1000P
+- ref: SW3
+  value: tactile switch
+  footprint: SW_SPST_B3U-1000P
+  mpn: B3U-1000P
+- ref: SW4
+  value: tactile switch
+  footprint: SW_SPST_B3U-1000P
+  mpn: B3U-1000P
+- ref: SW5
+  value: tactile switch
+  footprint: SW_SPST_B3U-1000P
+  mpn: B3U-1000P
+- ref: SW6
+  value: tactile switch
+  footprint: SW_SPST_B3U-1000P
+  mpn: B3U-1000P
+- ref: SW7
+  value: tactile switch
+  footprint: SW_SPST_B3U-1000P
+  mpn: B3U-1000P
+- ref: TH1
+  value: 103KT1608T-1P
+  footprint: '0603'
+  mpn: NCU18XH103F60RB
+  description: Temperature dependent resistor, negative temperature coefficient, US symbol
+- ref: U1
+  value: UM980
+  footprint: XCVR_UM980
+  manufacturer: unicore communications
+  mpn: UM980
+  description: '- RF Receiver BeiDou, Galileo, GLONASS, GNSS, GPS, QZSS, NAVIC 1.575GHz'
+  pin_count: 102
+  nc_pins: {ANT_DETECT: '4', ANT_OFF: '5', nANT_SHORT: '6', VCC_RF: '7', SPIS_CSN: '8', SPIS_MOSI: '9', SPIS_CLK: '10', SPIS_MISO: '11',
+    RSV@13: '13', NC@15: '15', NC@16: '16', NC@17: '17', NC@18: '18', RSV@22: '22', RSV@23: '23', NC@24: '24', NC@25: '25',
+    TXD3: '30', RXD3: '31', NC@35: '35', NC@38: '38', NC@39: '39', NC@40: '40', SDA: '44', SCL: '45', NC@46: '46', NC@47: '47',
+    NC@50: '50', EVENT: '51', NC@52: '52', NC@54: '54'}
+- ref: U10
+  value: TPS63802DLAR
+  footprint: VREG_TPS63802DLAR
+  manufacturer: Texas Instruments
+  mpn: TPS63802DLAR
+  pin_count: 10
+  nc_pins: {PG: '5'}
+- ref: U2
+  value: ESP32-S31-WROOM-3
+  footprint: ESP32-S31-WROOM-3
+  mpn: ESP32-S31-WROOM-3-N16R16V
+  description: 2.4 GHz Wi-Fi 6, Bluetooth 5.4 (LE), Bluetooth Classic, Zigbee and Thread
+  lcsc: C9900281993
+  pin_count: 99
+  nc_pins: {GPIO3: '7', NC@33: '33', NC@34: '34', NC@35: '35', NC@36: '36', NC@37: '37', NC@38: '38', NC@39: '39', GPIO36*: '45',
+    GPIO37: '46', GPIO53/ADC2_CH1_P: '63', MTDO/GPIO54: '64', MTCK/GPIO55: '65', MTDI/GPIO56: '66', MTMS/GPIO57: '67', GPIO60: '70',
+    NC@91: '91'}
+- ref: U3
+  value: SCH16T-K01-1
+  footprint: XDCR_SCH16T-K01-1
+  manufacturer: Murata Electronics
+  mpn: SCH16T-K01-1
+  description: 6DoF combined 3-axis gyro + 3-axis accelerometer, SafeSPI v2.0, SOIC 24-pin
+  pin_count: 24
+  nc_pins: {RESERVED@2: '2'}
+- ref: U4
+  value: LP5813ADRRR
+  footprint: IC_LP5813ADRRR
+  manufacturer: Texas Instruments
+  mpn: LP5813ADRRR
+  description: Synchronous boost 4-channel RGBW LED driver with I2C and auto animation control
+  pin_count: 13
+- ref: U5
+  value: TCA9536ADTMR
+  footprint: X2SON8_DTM
+  mpn: TCA9536ADTMR
+  pin_count: 8
+- ref: U6
+  value: TPD4EUSB30
+  footprint: USON-10
+  mpn: TPD4EUSB30DQAR
+  description: 4-Channel ESD Protection for Super-Speed USB 3.0 Interface, USON-10
+  pin_count: 10
+- ref: U7
+  value: MAX16169AALTA+T
+  footprint: 21-0164_L622&plus_1_ADI
+  mpn: MAX16169AALTA+T
+  pin_count: 6
+- ref: U8
+  value: BQ25622ERYKR
+  footprint: WQFN-HR18__RYK
+  mpn: BQ25622ERYKR
+  description: BQ25622E 1-cell 3A I2C charger with NVDC power path
+  pin_count: 18
+  nc_pins: {QON: '7'}
+- ref: U9
+  value: MAX17048G_T10
+  footprint: SON50P200X200X80-9N
+  mpn: MAX17048G+T10
+  pin_count: 9
+nets:
+- name: +3V3
+  pins:
+  - C10.2
+  - C13.2
+  - C14.2
+  - C15.2
+  - C22.2
+  - C23.2
+  - C27.2
+  - C29.2
+  - C34.2
+  - C9.2
+  - FB1.1
+  - FB2.1
+  - J2.VDD
+  - J3.1
+  - J3.4
+  - J3.5
+  - J3.6
+  - L2.2
+  - R16.1
+  - R21.2
+  - R22.2
+  - R23.2
+  - R25.1
+  - R27.2
+  - R3.1
+  - R34.1
+  - R35.1
+  - R6.1
+  - R7.1
+  - R8.1
+  - R9.1
+  - U10.VOUT
+  - U2.3V3@3
+  - U2.3V3@4
+  - U4.VIN
+  - U5.VCC
+- name: +3V3_GNSS
+  pins:
+  - C2.1
+  - C3.1
+  - C35.1
+  - C4.2
+  - C5.2
+  - C6.2
+  - C7.2
+  - C8.2
+  - D2.A1
+  - FB1.2
+  - L1.2
+  - R1.1
+  - R2.1
+  - R24.2
+  - U1.VCC@33
+  - U1.VCC@34
+  - U1.V_BCKP
+- name: +3V3_IMU
+  pins:
+  - C38.2
+  - C39.2
+  - C40.2
+  - FB2.2
+  - R20.1
+  - U3.V3P3@17
+  - U3.V3P3@8
+  - U3.VDDIO
+- name: /ESP32-S31 MCU/BAT_ALRT
+  pins: [R3.2, U2.GPIO2, U9.nALERT]
+- name: /ESP32-S31 MCU/CHG_INT
+  pins: [R23.1, U2.GPIO0/XTAL_32K_N, U8.INT]
+- name: /ESP32-S31 MCU/CHG_PG
+  pins: [R27.1, U2.GPIO40, U8.PG]
+- name: /ESP32-S31 MCU/CHG_STAT
+  pins: [R22.1, U2.GPIO1/XTAL_32K_P, U8.STAT]
+- name: /ESP32-S31 MCU/GNSS_ERR
+  pins: [U1.ERR_STAT, U2.GPIO52/ADC2_CH1_N]
+- name: /ESP32-S31 MCU/GNSS_PPS
+  pins: [U1.PPS, U2.GPIO42/ADC1_CH0_N]
+- name: /ESP32-S31 MCU/GNSS_PVT
+  pins: [U1.PVT_STAT, U2.GPIO50/ADC2_CH0_N]
+- name: /ESP32-S31 MCU/GNSS_RESETN
+  pins: [R24.1, U1.nRESET, U2.GPIO44/ADC1_CH1_N]
+- name: /ESP32-S31 MCU/GNSS_RTK
+  pins: [U1.RTK_STAT, U2.GPIO51/ADC2_CH0_P]
+- name: /ESP32-S31 MCU/GNSS_RXD1
+  pins: [U1.RXD1, U2.GPIO47/ADC1_CH2_P]
+- name: /ESP32-S31 MCU/GNSS_RXD2
+  pins: [U1.RXD2, U2.GPIO49/ADC1_CH3_P]
+- name: /ESP32-S31 MCU/GNSS_TXD1
+  pins: [U1.TXD1, U2.GPIO46/ADC1_CH2_N]
+- name: /ESP32-S31 MCU/GNSS_TXD2
+  pins: [U1.TXD2, U2.GPIO48/ADC1_CH3_N]
+- name: /ESP32-S31 MCU/IMU_CS_N
+  pins: [U2.GPIO10, U3.CS]
+- name: /ESP32-S31 MCU/IMU_DRDY
+  pins: [U2.GPIO14, U3.DRY_SYNC]
+- name: /ESP32-S31 MCU/IMU_MISO
+  pins: [U2.GPIO13, U3.MISO]
+- name: /ESP32-S31 MCU/IMU_MOSI
+  pins: [U2.GPIO11, U3.MOSI]
+- name: /ESP32-S31 MCU/IMU_RESET_N
+  pins: [R20.2, U2.GPIO9, U3.nEXTRES]
+- name: /ESP32-S31 MCU/IMU_SCLK
+  pins: [U2.GPIO12, U3.SCK]
+- name: /ESP32-S31 MCU/LCD_BACK
+  pins: [Q1.G, R5.2, U2.GPIO4]
+- name: /ESP32-S31 MCU/LCD_CSN
+  pins: [J3.8, R7.2, U2.GPIO18]
+- name: /ESP32-S31 MCU/LCD_DC
+  pins: [J3.10, U2.GPIO19]
+- name: /ESP32-S31 MCU/LCD_RN
+  pins: [J3.7, R6.2, U2.GPIO15]
+- name: /ESP32-S31 MCU/LCD_SCLK
+  pins: [J3.9, U2.GPIO16]
+- name: /ESP32-S31 MCU/LCD_SDA
+  pins: [J3.12, U2.GPIO17]
+- name: /ESP32-S31 MCU/LCD_TE
+  pins: [J3.21, U2.GPIO5]
+- name: /ESP32-S31 MCU/LED_EN
+  pins: [U2.GPIO39, U4.EN]
+- name: /ESP32-S31 MCU/POW_SCL
+  pins: [R16.2, U2.GPIO6, U4.SCL, U5.SCL, U8.SCL, U9.SCL]
+- name: /ESP32-S31 MCU/POW_SDA
+  pins: [R21.1, U2.GPIO7, U4.SDA, U5.SDA, U8.SDA, U9.SDA]
+- name: /ESP32-S31 MCU/PWR_INT_N
+  pins: [R35.2, U2.GPIO38, U7.*INT]
+- name: /ESP32-S31 MCU/PWR_KILL_N
+  pins: [R34.2, U2.GPIO8, U7.*CLR]
+- name: /ESP32-S31 MCU/SD_CLK
+  pins: [R19.1, U2.SDIO_CLK/GPIO24]
+- name: /ESP32-S31 MCU/SD_CMD
+  pins: [J2.CMD, U2.SDIO_CMD/GPIO25]
+- name: /ESP32-S31 MCU/SD_D0
+  pins: [J2.DAT0, U2.SDIO_DATA0/GPIO20]
+- name: /ESP32-S31 MCU/SD_D1
+  pins: [J2.DAT1, U2.SDIO_DATA1/GPIO21]
+- name: /ESP32-S31 MCU/SD_D2
+  pins: [J2.DAT2, U2.SDIO_DATA2/GPIO22]
+- name: /ESP32-S31 MCU/SD_D3
+  pins: [J2.CD/DAT3, U2.SDIO_DATA3/GPIO23]
+- name: /ESP32-S31 MCU/USB_CC1
+  pins: [R33.2, U2.GPIO43/ADC1_CH0_P]
+- name: /ESP32-S31 MCU/USB_CC2
+  pins: [R32.2, U2.GPIO45/ADC1_CH1_P]
+- name: /ESP32-S31 MCU/USB_DN
+  pins: [J6.DN1, J6.DN2, R17.2, U6.D1+, U6.NC@10]
+- name: /ESP32-S31 MCU/USB_DP
+  pins: [J6.DP1, J6.DP2, R10.2, U6.D1-, U6.NC@9]
+- name: /ESP32-S31 MCU/USB_VBUS_S
+  pins: [R28.1, R29.2, U2.GPIO35]
+- name: /Power + USB/3V3_RAW
+  pins:
+  - C30.2
+  - C31.2
+  - C33.2
+  - C41.2
+  - L4.2
+  - U10.VIN
+  - U7.VCC
+  - U8.SYS
+- name: /Power + USB/GATE_EN
+  pins: [U10.EN, U7.OUT]
+- name: /Power + USB/USB_CC1_pre
+  pins: [J6.CC1, R11.2, R33.1, U6.D2+, U6.NC@7]
+- name: /Power + USB/USB_CC2_pre
+  pins: [J6.CC2, R12.2, R32.1, U6.D2-, U6.NC@6]
+- name: BIF
+  pins: [R1.2, U1.BIF@28]
+- name: BIF_2
+  pins: [R2.2, U1.BIF@29]
+- name: GND
+  pins:
+  - C10.1
+  - C11.1
+  - C13.1
+  - C14.1
+  - C15.1
+  - C16.1
+  - C18.2
+  - C19.1
+  - C2.2
+  - C20.1
+  - C21.2
+  - C22.1
+  - C23.1
+  - C27.1
+  - C28.1
+  - C29.1
+  - C3.2
+  - C30.1
+  - C31.1
+  - C32.2
+  - C33.1
+  - C34.1
+  - C35.2
+  - C36.2
+  - C37.2
+  - C38.1
+  - C39.1
+  - C4.1
+  - C40.1
+  - C41.1
+  - C5.1
+  - C6.1
+  - C7.1
+  - C8.1
+  - C9.1
+  - D1.A1
+  - D2.A2
+  - J1.Ext@2
+  - J2.SHIELD_GND@G1
+  - J2.SHIELD_GND@G2
+  - J2.SHIELD_GND@G3
+  - J2.VSS
+  - J3.11
+  - J3.13
+  - J3.14
+  - J3.15
+  - J3.16
+  - J3.17
+  - J3.18
+  - J3.19
+  - J3.20
+  - J3.23
+  - J3.24
+  - J3.3
+  - J3.SHIELD
+  - J3.SHIELD__1
+  - J4.2
+  - J6.GND
+  - J6.GND__1
+  - J6.SHELL_GND
+  - J6.SHELL_GND__1
+  - J6.SHELL_GND__2
+  - J6.SHELL_GND__3
+  - Q1.S
+  - R11.1
+  - R12.1
+  - R13.1
+  - R15.1
+  - R26.2
+  - R29.1
+  - R5.1
+  - SW1.1
+  - SW2.2
+  - SW3.1
+  - SW4.1
+  - SW5.1
+  - SW6.2
+  - SW7.1
+  - TH1.1
+  - U1.EXP_1@EXP1
+  - U1.EXP_1@EXP10
+  - U1.EXP_1@EXP11
+  - U1.EXP_1@EXP12
+  - U1.EXP_1@EXP13
+  - U1.EXP_1@EXP14
+  - U1.EXP_1@EXP15
+  - U1.EXP_1@EXP2
+  - U1.EXP_1@EXP3
+  - U1.EXP_1@EXP4
+  - U1.EXP_1@EXP5
+  - U1.EXP_1@EXP6
+  - U1.EXP_1@EXP7
+  - U1.EXP_1@EXP8
+  - U1.EXP_1@EXP9
+  - U1.EXP_2@EXP16
+  - U1.EXP_2@EXP17
+  - U1.EXP_2@EXP18
+  - U1.EXP_2@EXP19
+  - U1.EXP_2@EXP20
+  - U1.EXP_2@EXP21
+  - U1.EXP_2@EXP22
+  - U1.EXP_2@EXP23
+  - U1.EXP_2@EXP24
+  - U1.EXP_2@EXP25
+  - U1.EXP_2@EXP26
+  - U1.EXP_2@EXP27
+  - U1.EXP_2@EXP28
+  - U1.EXP_2@EXP29
+  - U1.EXP_2@EXP30
+  - U1.EXP_3@EXP31
+  - U1.EXP_3@EXP32
+  - U1.EXP_3@EXP33
+  - U1.EXP_3@EXP34
+  - U1.EXP_3@EXP35
+  - U1.EXP_3@EXP36
+  - U1.EXP_3@EXP37
+  - U1.EXP_3@EXP38
+  - U1.EXP_3@EXP39
+  - U1.EXP_3@EXP40
+  - U1.EXP_3@EXP41
+  - U1.EXP_3@EXP42
+  - U1.EXP_3@EXP43
+  - U1.EXP_3@EXP44
+  - U1.EXP_3@EXP45
+  - U1.EXP_4@EXP46
+  - U1.EXP_4@EXP47
+  - U1.EXP_4@EXP48
+  - U1.GND@1
+  - U1.GND@12
+  - U1.GND@14
+  - U1.GND@3
+  - U1.GND@32
+  - U1.GND@37
+  - U1.GND@41
+  - U1.GND@48
+  - U10.AGND
+  - U10.GND
+  - U10.MODE
+  - U2.GND@1
+  - U2.GND@2
+  - U2.GND@26
+  - U2.GND@47
+  - U2.GND@48
+  - U2.GND@72
+  - U2.GND@73
+  - U2.GND@74
+  - U2.GND@75
+  - U2.GND@76
+  - U2.GND@77
+  - U2.GND@78
+  - U2.GND@79
+  - U2.GND@80
+  - U2.GND@81
+  - U2.GND@82
+  - U2.GND@83
+  - U2.GND@84
+  - U2.GND@85
+  - U2.GND@86
+  - U2.GND@87
+  - U2.GND@88
+  - U2.GND@89
+  - U2.GND@90
+  - U2.GND@92
+  - U2.GND@93
+  - U2.GND@94
+  - U2.GND@95
+  - U2.GND@96
+  - U2.GND@97
+  - U2.GND@98
+  - U2.GND@99
+  - U3.GND@12
+  - U3.GND@13
+  - U3.GND@16
+  - U3.GND@9
+  - U3.HEATSINK@1
+  - U3.HEATSINK@24
+  - U3.RESERVED@5
+  - U3.RESERVED@7
+  - U3.TA8
+  - U3.TA9
+  - U4.GND@13
+  - U4.GND@3
+  - U4.SYNC
+  - U5.GND
+  - U6.GND@3
+  - U6.GND@8
+  - U7.GND
+  - U8.CE
+  - U8.GND
+  - U9.CTG
+  - U9.EP
+  - U9.GND
+  - U9.QSTRT
+- name: Net-(D1-A2)
+  pins: [C1.2, D1.A2, J1.In, L1.1]
+- name: Net-(D32-B_A)
+  pins:
+  - D32.B_A
+  - D32.G_A
+  - D32.R_A
+  - D33.R_K
+  - D34.G_K
+  - D35.B_K
+  - U4.OUT0
+- name: Net-(D32-B_K)
+  pins:
+  - D32.B_K
+  - D33.G_K
+  - D34.B_A
+  - D34.G_A
+  - D34.R_A
+  - D35.R_K
+  - U4.OUT3
+- name: Net-(D32-G_K)
+  pins:
+  - D32.G_K
+  - D33.B_K
+  - D34.R_K
+  - D35.B_A
+  - D35.G_A
+  - D35.R_A
+  - U4.OUT1
+- name: Net-(D32-R_K)
+  pins:
+  - D32.R_K
+  - D33.B_A
+  - D33.G_A
+  - D33.R_A
+  - D34.B_K
+  - D35.G_K
+  - U4.OUT2
+- name: Net-(J2-CLK)
+  pins: [J2.CLK, R19.2]
+- name: Net-(J3-Pad2)
+  pins: [J3.2, R4.2]
+- name: Net-(J6-VBUS)
+  pins: [C16.2, J6.VBUS, J6.VBUS__1, R28.2, U8.VBUS]
+- name: Net-(Q1-D)
+  pins: [Q1.D, R4.1]
+- name: Net-(U1-ANT_IN)
+  pins: [C1.1, U1.ANT_IN]
+- name: Net-(U10-FB)
+  pins: [R25.2, R26.1, U10.FB]
+- name: Net-(U10-L1)
+  pins: [L5.1, U10.L1]
+- name: Net-(U10-L2)
+  pins: [L5.2, U10.L2]
+- name: Net-(U2-EN)
+  pins: [C11.2, R8.2, SW1.2, U2.EN]
+- name: Net-(U2-GPIO33)
+  pins: [R30.1, U2.GPIO33]
+- name: Net-(U2-GPIO34)
+  pins: [R31.1, U2.GPIO34]
+- name: Net-(U2-GPIO61)
+  pins: [R9.2, SW2.1, U2.GPIO61]
+- name: Net-(U2-UART0_TXD/GPIO58)
+  pins: [R18.1, U2.UART0_TXD/GPIO58]
+- name: Net-(U2-USB_DM)
+  pins: [R17.1, U2.USB_DM]
+- name: Net-(U2-USB_DP)
+  pins: [R10.1, U2.USB_DP]
+- name: Net-(U3-VREGA)
+  pins: [C36.1, U3.VREGA, U3.VREGA2]
+- name: Net-(U3-VREGD)
+  pins: [C37.1, U3.VREGD, U3.VREGD2]
+- name: Net-(U4-SW)
+  pins: [L2.1, U4.SW]
+- name: Net-(U4-VOUT)
+  pins: [C28.2, U4.VOUT]
+- name: Net-(U5-P0)
+  pins: [SW3.2, U5.P0]
+- name: Net-(U5-P1)
+  pins: [SW6.1, U5.P1]
+- name: Net-(U5-P2)
+  pins: [SW4.2, U5.P2]
+- name: Net-(U5-P3/INT)
+  pins: [SW5.2, U5.P3/INT]
+- name: Net-(U7-PB_IN/*PB_IN)
+  pins: [SW7.2, U7.PB_IN/*PB_IN]
+- name: Net-(U8-BAT)
+  pins: [C21.1, C32.1, J4.1, U8.BAT, U9.CELL, U9.VDD]
+- name: Net-(U8-BTST)
+  pins: [C17.1, U8.BTST]
+- name: Net-(U8-ILIM)
+  pins: [R13.2, U8.ILIM]
+- name: Net-(U8-PMID)
+  pins: [C19.2, C20.2, U8.PMID]
+- name: Net-(U8-REGN)
+  pins: [C18.1, U8.REGN]
+- name: Net-(U8-SW)
+  pins: [C17.2, L4.1, U8.SW]
+- name: Net-(U8-TS)
+  pins: [R14.1, R15.2, TH1.2, U8.TS]
+- name: Net-(U8-TS_BIAS)
+  pins: [R14.2, U8.TS_BIAS]
+positions:
+- ref: C1
+  x: 111.17
+  y: 85.57
+  rot: 90.0
+- ref: C10
+  x: 88.97
+  y: 102.65
+  rot: -90.0
+- ref: C11
+  x: 85.27
+  y: 104.13
+  rot: 90.0
+- ref: C13
+  x: 122.94
+  y: 89.71
+  rot: -90.0
+  side: back
+- ref: C14
+  x: 121.58
+  y: 89.38
+  rot: -90.0
+  side: back
+- ref: C15
+  x: 112.17
+  y: 93.09
+  side: back
+- ref: C16
+  x: 80.45
+  y: 87.1
+- ref: C17
+  x: 83.19
+  y: 86.14
+  rot: 90.0
+  side: back
+- ref: C18
+  x: 82.88
+  y: 89.15
+  rot: -90.0
+- ref: C19
+  x: 81.51
+  y: 85.06
+  rot: -90.0
+- ref: C2
+  x: 104.57
+  y: 82.58
+  rot: 90.0
+- ref: C20
+  x: 79.28
+  y: 85.27
+- ref: C21
+  x: 86.19
+  y: 88.69
+  rot: -90.0
+- ref: C22
+  x: 112.15
+  y: 92.07
+  side: back
+- ref: C23
+  x: 112.12
+  y: 90.87
+  side: back
+- ref: C27
+  x: 125.15
+  y: 83.61
+  rot: 180.0
+  side: back
+- ref: C28
+  x: 118.65
+  y: 84.48
+  rot: 90.0
+  side: back
+- ref: C29
+  x: 121.85
+  y: 104.78
+  rot: -90.0
+- ref: C3
+  x: 105.57
+  y: 82.58
+  rot: 90.0
+- ref: C30
+  x: 86.5
+  y: 80.72
+  rot: -90.0
+- ref: C31
+  x: 88.54
+  y: 80.71
+  rot: -90.0
+- ref: C32
+  x: 87.73
+  y: 85.89
+- ref: C33
+  x: 88.85
+  y: 83.15
+- ref: C34
+  x: 96.22
+  y: 81.08
+  rot: -90.0
+- ref: C35
+  x: 102.97
+  y: 81.91
+  rot: 90.0
+- ref: C36
+  x: 133.8
+  y: 84.04
+  side: back
+- ref: C37
+  x: 133.46
+  y: 100.1
+  side: back
+- ref: C38
+  x: 130.57
+  y: 84.36
+  side: back
+- ref: C39
+  x: 130.57
+  y: 83.38
+  side: back
+- ref: C4
+  x: 103.97
+  y: 105.81
+  rot: 90.0
+- ref: C40
+  x: 130.24
+  y: 100.14
+  side: back
+- ref: C41
+  x: 82.75
+  y: 88.52
+  rot: 90.0
+  side: back
+- ref: C5
+  x: 106.0
+  y: 105.82
+  rot: 90.0
+- ref: C6
+  x: 108.03
+  y: 105.81
+  rot: 90.0
+- ref: C7
+  x: 110.1
+  y: 105.83
+  rot: 90.0
+- ref: C8
+  x: 102.42
+  y: 105.02
+  rot: 90.0
+- ref: C9
+  x: 87.34
+  y: 104.4
+  rot: 90.0
+- ref: D1
+  x: 110.17
+  y: 85.44
+  rot: 90.0
+- ref: D2
+  x: 107.17
+  y: 81.96
+  rot: 90.0
+- ref: D32
+  x: 118.45
+  y: 81.48
+  rot: 180.0
+  side: back
+- ref: D33
+  x: 124.87
+  y: 81.51
+  rot: 180.0
+  side: back
+- ref: D34
+  x: 129.84
+  y: 81.56
+  rot: 180.0
+  side: back
+- ref: D35
+  x: 134.44
+  y: 81.56
+  rot: 180.0
+  side: back
+- ref: FB1
+  x: 98.81
+  y: 82.79
+- ref: FB2
+  x: 98.8
+  y: 80.8
+- ref: J1
+  x: 111.17
+  y: 81.98
+  rot: 90.0
+- ref: J2
+  x: 124.77
+  y: 88.59
+  rot: 180.0
+- ref: J3
+  x: 117.03
+  y: 96.05
+  rot: -90.0
+  side: back
+- ref: J4
+  x: 80.94
+  y: 105.05
+  rot: -90.0
+- ref: J6
+  x: 79.14
+  y: 96.72
+  rot: -90.0
+- ref: L1
+  x: 107.98
+  y: 84.89
+  rot: 180.0
+- ref: L2
+  x: 121.66
+  y: 85.2
+  side: back
+- ref: L4
+  x: 83.53
+  y: 82.11
+- ref: L5
+  x: 92.23
+  y: 79.8
+- ref: Q1
+  x: 114.23
+  y: 106.0
+  rot: 90.0
+  side: back
+- ref: R1
+  x: 100.93
+  y: 105.65
+  rot: 180.0
+- ref: R10
+  x: 100.53
+  y: 84.66
+  rot: -90.0
+- ref: R11
+  x: 79.92
+  y: 95.5
+  side: back
+- ref: R12
+  x: 79.92
+  y: 98.47
+  side: back
+- ref: R13
+  x: 84.72
+  y: 88.36
+  rot: 180.0
+- ref: R14
+  x: 86.24
+  y: 91.03
+  rot: -90.0
+- ref: R15
+  x: 89.68
+  y: 93.19
+  rot: 90.0
+- ref: R16
+  x: 85.31
+  y: 93.81
+  rot: 90.0
+- ref: R17
+  x: 101.59
+  y: 84.66
+  rot: -90.0
+- ref: R18
+  x: 121.35
+  y: 102.55
+  rot: 90.0
+  side: back
+- ref: R19
+  x: 93.42
+  y: 83.2
+  side: back
+- ref: R2
+  x: 100.93
+  y: 104.58
+  rot: 180.0
+- ref: R20
+  x: 128.65
+  y: 84.35
+  side: back
+- ref: R21
+  x: 86.32
+  y: 93.79
+  rot: -90.0
+- ref: R22
+  x: 88.89
+  y: 98.92
+- ref: R23
+  x: 88.89
+  y: 99.89
+- ref: R24
+  x: 109.29
+  y: 90.6
+  rot: 90.0
+  side: back
+- ref: R25
+  x: 94.69
+  y: 82.4
+  rot: -90.0
+- ref: R26
+  x: 93.01
+  y: 84.61
+  rot: 180.0
+- ref: R27
+  x: 84.55
+  y: 89.38
+- ref: R28
+  x: 80.54
+  y: 89.92
+- ref: R29
+  x: 79.49
+  y: 90.92
+- ref: R3
+  x: 89.25
+  y: 90.54
+  rot: 90.0
+- ref: R30
+  x: 122.98
+  y: 103.76
+  rot: -90.0
+- ref: R31
+  x: 127.69
+  y: 107.47
+  rot: 180.0
+- ref: R32
+  x: 87.79
+  y: 94.86
+- ref: R33
+  x: 87.62
+  y: 95.88
+- ref: R34
+  x: 84.16
+  y: 88.16
+  rot: 180.0
+  side: back
+- ref: R35
+  x: 94.92
+  y: 82.5
+  rot: -90.0
+  side: back
+- ref: R4
+  x: 115.76
+  y: 105.73
+  side: back
+- ref: R5
+  x: 113.14
+  y: 105.73
+  rot: 90.0
+  side: back
+- ref: R6
+  x: 110.16
+  y: 94.56
+  rot: 90.0
+  side: back
+- ref: R7
+  x: 111.25
+  y: 94.57
+  rot: 90.0
+  side: back
+- ref: R8
+  x: 86.26
+  y: 102.8
+  rot: 90.0
+- ref: R9
+  x: 85.28
+  y: 106.04
+  rot: -90.0
+- ref: SW1
+  x: 82.27
+  y: 103.83
+  side: back
+- ref: SW2
+  x: 82.27
+  y: 107.25
+  rot: 180.0
+  side: back
+- ref: SW3
+  x: 127.16
+  y: 102.25
+  rot: -90.0
+  side: back
+- ref: SW4
+  x: 127.15
+  y: 110.79
+  rot: 90.0
+  side: back
+- ref: SW5
+  x: 132.7
+  y: 106.64
+  rot: 180.0
+  side: back
+- ref: SW6
+  x: 121.65
+  y: 106.86
+  rot: 180.0
+  side: back
+- ref: SW7
+  x: 79.89
+  y: 85.88
+  side: back
+- ref: TH1
+  x: 90.64
+  y: 99.37
+  rot: 90.0
+- ref: U1
+  x: 105.12
+  y: 95.32
+  rot: -90.0
+- ref: U10
+  x: 92.16
+  y: 82.34
+  rot: 90.0
+- ref: U2
+  x: 97.67
+  y: 95.5
+  side: back
+- ref: U3
+  x: 129.83
+  y: 92.25
+  rot: -90.0
+  side: back
+- ref: U4
+  x: 121.66
+  y: 82.05
+  side: back
+- ref: U5
+  x: 122.17
+  y: 110.27
+  rot: 180.0
+  side: back
+- ref: U6
+  x: 85.72
+  y: 96.48
+  rot: 180.0
+- ref: U7
+  x: 85.38
+  y: 85.79
+  side: back
+- ref: U8
+  x: 83.75
+  y: 85.61
+  rot: 90.0
+- ref: U9
+  x: 88.26
+  y: 88.24

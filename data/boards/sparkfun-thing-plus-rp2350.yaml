@@ -1,0 +1,1062 @@
+name: SparkFun Thing Plus RP2350
+slug: sparkfun-thing-plus-rp2350
+source: sparkfun/SparkFun_Thing_Plus_RP2350
+format: eagle
+description: Feather-style board with MCU (RP2350A), Wi-Fi/Bluetooth module (RM2)
+tags:
+- battery-charging
+- battery-management
+- bluetooth
+- esd-protection
+- led-driver
+- power-supply
+- wifi
+key_ics: [RP2350A, LM66200, MAX17048, MCP73831, APS6404L]
+outline:
+  width_mm: 22.86
+  height_mm: 58.42
+design_rules:
+  layers: 4
+  min_trace: 5mil
+  min_clearance: 5mil
+  min_drill: 0.2mm
+  min_via: 5mil
+components:
+- ref: BOOT
+  value: tactile switch
+  footprint: TACTILE_SWITCH_SMD_4.6X2.8MM
+  prod_id: SWCH-15606
+  description: Momentary Switch (Pushbutton) - SPST
+  pin_count: 4
+- ref: C1
+  value: 2.2uF
+  footprint: '0402'
+  voltage: 10V
+  tolerance: 10%
+  prod_id: CAP-14232
+  decouples: U3
+- ref: C10
+  value: 2.2uF
+  footprint: '0402'
+  voltage: 10V
+  tolerance: 10%
+  prod_id: CAP-14232
+  decouples: U11
+- ref: C11
+  value: 100nF
+  footprint: '0402'
+  voltage: 6.3V
+  tolerance: 10%
+  prod_id: CAP-14993
+  decouples: U11
+- ref: C12
+  value: 100nF
+  footprint: '0402'
+  voltage: 6.3V
+  tolerance: 10%
+  prod_id: CAP-14993
+  decouples: U1
+- ref: C13
+  value: 2.2uF
+  footprint: '0402'
+  voltage: 10V
+  tolerance: 10%
+  prod_id: CAP-14232
+  decouples: U3
+- ref: C14
+  value: 100nF
+  footprint: '0402'
+  voltage: 6.3V
+  tolerance: 10%
+  prod_id: CAP-14993
+  decouples: U1
+- ref: C15
+  value: 100nF
+  footprint: '0402'
+  voltage: 6.3V
+  tolerance: 10%
+  prod_id: CAP-14993
+  decouples: U1
+- ref: C16
+  value: 100nF
+  footprint: '0402'
+  voltage: 6.3V
+  tolerance: 10%
+  prod_id: CAP-14993
+  decouples: U11
+- ref: C17
+  value: 100nF
+  footprint: '0402'
+  voltage: 6.3V
+  tolerance: 10%
+  prod_id: CAP-14993
+  decouples: U1
+- ref: C18
+  value: 100nF
+  footprint: '0402'
+  voltage: 6.3V
+  tolerance: 10%
+  prod_id: CAP-14993
+  decouples: U1
+- ref: C19
+  value: 100nF
+  footprint: '0402'
+  voltage: 6.3V
+  tolerance: 10%
+  prod_id: CAP-14993
+  decouples: U1
+- ref: C2
+  value: 2.2uF
+  footprint: '0402'
+  voltage: 10V
+  tolerance: 10%
+  prod_id: CAP-14232
+  decouples: U3
+- ref: C20
+  value: 10uF
+  footprint: '0402'
+  voltage: 6.3V
+  tolerance: 20%
+  prod_id: CAP-14848
+  decouples: U1
+- ref: C21
+  value: 10uF
+  footprint: '0402'
+  voltage: 6.3V
+  tolerance: 20%
+  prod_id: CAP-14848
+  decouples: U1
+- ref: C22
+  value: 2.2uF
+  footprint: '0402'
+  voltage: 10V
+  tolerance: 10%
+  prod_id: CAP-14232
+  decouples: U1
+- ref: C23
+  value: 100nF
+  footprint: '0402'
+  voltage: 6.3V
+  tolerance: 10%
+  prod_id: CAP-14993
+- ref: C24
+  value: 10uF
+  footprint: '0402'
+  voltage: 6.3V
+  tolerance: 20%
+  prod_id: CAP-14848
+- ref: C25
+  value: 100nF
+  footprint: '0402'
+  voltage: 6.3V
+  tolerance: 10%
+  prod_id: CAP-14993
+- ref: C26
+  value: 100nF
+  footprint: '0402'
+  voltage: 6.3V
+  tolerance: 10%
+  prod_id: CAP-14993
+  decouples: U11
+- ref: C3
+  value: 15pF
+  footprint: '0402'
+  voltage: 50V
+  tolerance: 5%
+  prod_id: CAP-13063
+- ref: C4
+  value: 15pF
+  footprint: '0402'
+  voltage: 50V
+  tolerance: 5%
+  prod_id: CAP-13063
+- ref: C5
+  value: 2.2uF
+  footprint: '0402'
+  voltage: 10V
+  tolerance: 10%
+  prod_id: CAP-14232
+  decouples: U6
+- ref: C6
+  value: 2.2uF
+  footprint: '0402'
+  voltage: 10V
+  tolerance: 10%
+  prod_id: CAP-14232
+- ref: C7
+  value: 100nF
+  footprint: '0402'
+  voltage: 6.3V
+  tolerance: 10%
+  prod_id: CAP-14993
+  decouples: U1
+- ref: C8
+  value: 100nF
+  footprint: '0402'
+  voltage: 6.3V
+  tolerance: 10%
+  prod_id: CAP-14993
+  decouples: U1
+- ref: C9
+  value: 100nF
+  footprint: '0402'
+  voltage: 6.3V
+  tolerance: 10%
+  prod_id: CAP-14993
+  decouples: U1
+- ref: D2
+  value: red LED
+  footprint: '0603'
+  prod_id: DIO-17976
+  description: Red SMD LED
+- ref: D3
+  value: yellow LED
+  footprint: '0603'
+  prod_id: DIO-09003
+  description: Yellow SMD LED
+- ref: D4
+  value: blue LED
+  footprint: '0603'
+  prod_id: DIO-08575
+  description: Blue SMD LED
+- ref: FB1
+  value: 600ohm
+  footprint: 0805
+  prod_id: NDUC-14988
+- ref: I2C
+  value: solder jumper (NC)
+  footprint: SJ-3
+  description: Normally closed trace jumper (2 of 2 connections)
+  pin_count: 3
+- ref: J1
+  value: Thing Plus 28-pin edge header
+  footprint: THING_PLUS
+  pin_count: 28
+- ref: J2
+  value: JST_2MM_MALE
+  footprint: JST-2-SMD
+  prod_id: CONN-11443
+  description: JST 2MM MALE RA CONNECTOR
+  pin_count: 4
+  nc_pins: {PAD1: NC1, PAD2: NC2}
+- ref: J3
+  value: Qwiic connector
+  footprint: JST04_1MM_RA
+  prod_id: CONN-13694
+  description: SparkFun I2C Standard Qwiic Connector
+  pin_count: 4
+- ref: J4
+  value: USB-C
+  footprint: USB-C
+  prod_id: CONN-14122
+  description: USB Type C 16Pin Connector
+  pin_count: 14
+- ref: J5
+  value: 1x3 header
+  footprint: 1X03
+  pin_count: 3
+- ref: J6
+  value: MICRO-SD-ATOM
+  footprint: MICROSD_ATOM
+  prod_id: CONN-20948
+  pin_count: 13
+  nc_pins: {DAT2: '1', DAT1: '8'}
+- ref: L1
+  value: 4.7uH
+  footprint: 1008(2520)
+  prod_id: NDUC-14880
+- ref: LP
+  value: solder jumper (NC)
+  footprint: SJ-2
+  description: Normally closed trace jumper
+- ref: PWR
+  value: solder jumper (NC)
+  footprint: SJ-2
+  description: Normally closed trace jumper
+- ref: Q1
+  value: 100mA/20V/3.8ohm
+  footprint: SOT-416FL
+  prod_id: TRANS-15421
+  description: P-channel MOSFETs
+  pin_count: 3
+- ref: R1
+  value: 470ohm
+  footprint: '0402'
+  tolerance: 1%
+  prod_id: RES-15584
+- ref: R10
+  value: 27ohm
+  footprint: '0402'
+  prod_id: RES-15238
+- ref: R11
+  value: 27ohm
+  footprint: '0402'
+  prod_id: RES-15238
+- ref: R12
+  value: 10kohm
+  footprint: '0402'
+  tolerance: 1%
+  prod_id: RES-14241
+  pullup: '!RESET!'
+- ref: R13
+  value: 10kohm
+  footprint: '0402'
+  tolerance: 1%
+  prod_id: RES-14241
+  pullup: QSPI_!CS!
+- ref: R14
+  value: 1kohm
+  footprint: '0402'
+  tolerance: 1%
+  prod_id: RES-14342
+- ref: R15
+  value: 4.7kohm
+  footprint: '0402'
+  tolerance: 1%
+  prod_id: RES-15343
+- ref: R16
+  value: 2.2kohm
+  footprint: '0402'
+  tolerance: 1%
+  prod_id: RES-14341
+  pulldown: U6.PROG
+- ref: R17
+  value: 4.7kohm
+  footprint: '0402'
+  tolerance: 1%
+  prod_id: RES-15343
+- ref: R18
+  value: 10ohm
+  footprint: '0402'
+  tolerance: 5%
+  prod_id: RES-16072
+- ref: R19
+  value: 2.2kohm
+  footprint: '0402'
+  tolerance: 1%
+  prod_id: RES-14341
+- ref: R2
+  value: 10kohm
+  footprint: '0402'
+  tolerance: 1%
+  prod_id: RES-14241
+- ref: R20
+  value: 10kohm
+  footprint: '0402'
+  tolerance: 1%
+  prod_id: RES-14241
+  pulldown: WL_GPIO2
+- ref: R21
+  value: 10kohm
+  footprint: '0402'
+  tolerance: 1%
+  prod_id: RES-14241
+- ref: R22
+  value: 1Mohm
+  footprint: '0402'
+  tolerance: 5%
+  prod_id: RES-15185
+- ref: R23
+  value: 10kohm
+  footprint: '0402'
+  tolerance: 1%
+  prod_id: RES-14241
+  pullup: PSRAM_!CS!
+- ref: R3
+  value: 5.1kohm
+  footprint: '0402'
+  tolerance: 1%
+  prod_id: RES-14340
+  pulldown: J4.CC2
+- ref: R4
+  value: 5.1kohm
+  footprint: '0402'
+  tolerance: 1%
+  prod_id: RES-14340
+  pulldown: J4.CC1
+- ref: R5
+  value: 2.2kohm
+  footprint: '0402'
+  tolerance: 1%
+  prod_id: RES-14341
+- ref: R6
+  value: 2.2kohm
+  footprint: '0402'
+  tolerance: 1%
+  prod_id: RES-14341
+- ref: R7
+  value: 1Mohm
+  footprint: '0402'
+  tolerance: 5%
+  prod_id: RES-15185
+- ref: R8
+  value: 10kohm
+  footprint: '0402'
+  tolerance: 1%
+  prod_id: RES-14241
+  pullup: BAT_SW
+- ref: R9
+  value: 1kohm
+  footprint: '0402'
+  tolerance: 1%
+  prod_id: RES-14342
+- ref: RESET
+  value: tactile switch
+  footprint: TACTILE_SWITCH_SMD_4.6X2.8MM
+  prod_id: SWCH-15606
+  description: Momentary Switch (Pushbutton) - SPST
+  pin_count: 4
+- ref: SHLD
+  value: solder jumper (NC)
+  footprint: SJ-2
+  description: Normally closed trace jumper
+- ref: U1
+  value: RP2350A
+  footprint: RP2350A
+  prod_id: IC-21276
+  pin_count: 61
+- ref: U10
+  value: DT1042-04SO
+  footprint: SOT-23-6
+  prod_id: IC-13538
+  pin_count: 6
+- ref: U11
+  value: APS6404L
+  footprint: APS6404L-3SQR-ZR
+  prod_id: IC-21870
+  mpn: APS6404L-3SQR-ZR
+  pin_count: 9
+- ref: U2
+  value: RM2
+  footprint: RM2
+  prod_id: IC-21607
+  pin_count: 18
+  nc_pins: {GPIO1: C4}
+- ref: U3
+  value: RT9080-33
+  footprint: SOT-23-5
+  prod_id: VREG-19034
+  description: RT9080-33GJ5 Low-Dropout Linear Regulator
+  mpn: RT9080-33GJ5
+  pin_count: 4
+- ref: U4
+  value: LM66200
+  footprint: SOT8
+  prod_id: IC-20783
+  pin_count: 8
+- ref: U5
+  value: W25Q128
+  footprint: WSON-8-6X5-SKINNY_CENTERPAD
+  prod_id: IC-15107
+  description: 128 Mbit (16 MB) QSPI flash, WSON-8 6x5
+  pin_count: 8
+- ref: U6
+  value: MCP73831
+  footprint: SOT-23-5
+  prod_id: IC-09995
+  description: MCP73831T Li-Ion, Li-Pol Controller
+  pin_count: 5
+- ref: U7
+  value: WS2812
+  footprint: '2020'
+  prod_id: DIO-15591
+  description: Addressable RGB LED - 1 Wire
+  pin_count: 4
+- ref: U8
+  value: MAX17048
+  footprint: DFN-8
+  prod_id: IC-12551
+  description: Micropower 1-Cell Li+ ModelGauge
+  pin_count: 9
+- ref: U9
+  value: RT9080-33
+  footprint: SOT-23-5
+  prod_id: VREG-19034
+  description: RT9080-33GJ5 Low-Dropout Linear Regulator
+  mpn: RT9080-33GJ5
+  pin_count: 4
+- ref: Y1
+  value: 12MHz
+  footprint: CRYSTAL-SMD-2X2.5MM
+  prod_id: XTAL-15540
+  description: 12.0MHz Crystal
+nets:
+- name: '!BATT_ALERT!'
+  pins: [U1.GPIO15, U8.!ALRT]
+- name: '!BOOT!'
+  pins: [BOOT.2, R14.2]
+- name: '!RESET!'
+  pins: [J1.!RESET, R12.1, RESET.2, U1.RUN]
+- name: 1.1V
+  pins:
+  - C18.1
+  - C19.1
+  - C20.1
+  - C7.1
+  - L1.1
+  - U1.DVDD
+  - U1.VREG_FB
+- name: 3.3V
+  pins:
+  - C10.1
+  - C11.1
+  - C12.1
+  - C14.1
+  - C15.1
+  - C16.1
+  - C17.1
+  - C2.1
+  - C21.1
+  - C26.1
+  - C8.1
+  - C9.1
+  - D2.A
+  - FB1.1
+  - J1.3.3V
+  - LP.2
+  - Q1.S
+  - R12.2
+  - R13.2
+  - R18.2
+  - R23.2
+  - R8.2
+  - U1.IOVDD
+  - U1.QSPI_IOVDD
+  - U1.USB_OTP_VDD
+  - U1.VREG_VIN
+  - U11.VDD
+  - U3.OUT
+  - U5.VDD
+- name: 3.3V_SW
+  pins:
+  - C24.1
+  - C25.1
+  - I2C.2
+  - J3.2
+  - J6.VDD
+  - U7.VCC
+  - U9.OUT
+- name: BAT_SW
+  pins: [Q1.G, R8.1, U4.ST]
+- name: EN
+  pins: [J1.EN, R7.2, U3.EN]
+- name: GND
+  pins:
+  - BOOT.1
+  - C1.2
+  - C10.2
+  - C11.2
+  - C12.2
+  - C13.2
+  - C14.2
+  - C15.2
+  - C16.2
+  - C17.2
+  - C18.2
+  - C19.2
+  - C2.2
+  - C20.2
+  - C21.2
+  - C22.2
+  - C23.2
+  - C24.2
+  - C25.2
+  - C26.2
+  - C3.1
+  - C4.2
+  - C5.2
+  - C6.2
+  - C7.2
+  - C8.2
+  - C9.2
+  - J1.GND
+  - J2.-
+  - J3.1
+  - J4.GND
+  - J5.2
+  - J6.SHIELD
+  - J6.VSS
+  - PWR.1
+  - R16.1
+  - R19.1
+  - R20.1
+  - R22.1
+  - R3.1
+  - R4.1
+  - RESET.1
+  - SHLD.1
+  - U1.GND
+  - U1.VREG_GND
+  - U10.VSS
+  - U11.VSS
+  - U2.GND
+  - U3.GND
+  - U4.!ON!
+  - U4.GND
+  - U5.GND
+  - U6.VSS
+  - U7.GND
+  - U8.CTG
+  - U8.GND
+  - U8.QSTRT
+  - U9.GND
+- name: GPIO11
+  pins: [J1.A4, U1.GPIO11]
+- name: GPIO12
+  pins: [J1.A5, U1.GPIO12]
+- name: GPIO16
+  pins: [J1.GPIO0, U1.GPIO16]
+- name: GPIO17
+  pins: [J1.GPIO1, U1.GPIO17]
+- name: GPIO18
+  pins: [J1.GPIO2, U1.GPIO18]
+- name: GPIO19
+  pins: [J1.GPIO3, U1.GPIO19]
+- name: GPIO20
+  pins: [J1.GPIO4, U1.GPIO20]
+- name: GPIO21
+  pins: [J1.GPIO5, U1.GPIO21]
+- name: GPIO22
+  pins: [J1.GPIO6, U1.GPIO22]
+- name: GPIO26/A0
+  pins: [J1.A0, U1.GPIO26/ADC0]
+- name: GPIO27/A1
+  pins: [J1.A1, U1.GPIO27/ADC1]
+- name: GPIO28/A2
+  pins: [J1.A2, U1.GPIO28/ADC2]
+- name: GPIO5
+  pins: [J1.A3, U1.GPIO5]
+- name: IRQ
+  pins: [R2.1, U2.IRQ]
+- name: LED_IN
+  pins: [U1.GPIO14, U7.DI]
+- name: LED_OUT
+  pins: [J1.FREEBIE, U7.DO]
+- name: N$10
+  pins: [I2C.1, R6.2]
+- name: N$11
+  pins: [LP.1, R21.2]
+- name: N$14
+  pins: [C4.1, R9.1, Y1.1]
+- name: N$18
+  pins: [D2.C, R15.2]
+- name: N$19
+  pins: [PWR.2, R15.1]
+- name: N$21
+  pins: [D3.A, R17.1]
+- name: N$4
+  pins: [D4.C, R19.2]
+- name: N$5
+  pins: [J4.CC2, R3.2]
+- name: N$6
+  pins: [J4.CC1, R4.2]
+- name: N$7
+  pins: [J4.D-, R11.1, U10.IO1, U10.IO4]
+- name: N$8
+  pins: [J4.D+, R10.1, U10.IO2, U10.IO3]
+- name: N$9
+  pins: [I2C.3, R5.2]
+- name: PERIPH_POW
+  pins: [R21.1, R22.2, U1.GPIO13, U9.EN]
+- name: PICO
+  pins: [J1.PICO, J6.CMD/SDI, U1.GPIO3]
+- name: POCI
+  pins: [J1.POCI, J6.DAT0/SDO, U1.GPIO4]
+- name: POCI_2
+  pins: [R1.1, U2.POCI]
+- name: PROG
+  pins: [R16.2, U6.PROG]
+- name: PSRAM_!CS!
+  pins: [R23.1, U1.GPIO8, U11.!CE!]
+- name: QSPI_!CS!
+  pins: [R13.1, R14.1, U1.QSPI_!CS!, U5.!CS!]
+- name: QSPI_CLK
+  pins: [U1.QSPI_SCLK, U11.SCLK, U5.CLK]
+- name: QSPI_D0
+  pins: [U1.QSPI_SD0, U11.SI/SIO0, U5.D0/DI]
+- name: QSPI_D1
+  pins: [U1.QSPI_SD1, U11.SO/SIO1, U5.D1/DO]
+- name: QSPI_D2
+  pins: [U1.QSPI_SD2, U11.SIO2, U5.D2/!WP!]
+- name: QSPI_D3
+  pins: [U1.QSPI_SD3, U11.SIO3, U5.D3/!HOLD!]
+- name: RX
+  pins: [J1.RX, U1.GPIO1]
+- name: SCK
+  pins: [J1.SCK, J6.CLK/SCK, U1.GPIO2]
+- name: SCL
+  pins: [J1.SCL, J3.4, R5.1, U1.GPIO7, U8.SCL]
+- name: SDA
+  pins: [J1.SDA, J3.3, R6.1, U1.GPIO6, U8.SDA]
+- name: SD_!CS!
+  pins: [J6.DAT3/!CS!, U1.GPIO9]
+- name: SD_DET
+  pins: [J6.DET, U1.GPIO10]
+- name: SHLD
+  pins: [J4.SHLD, SHLD.2]
+- name: STAT
+  pins: [D3.C, U6.STAT]
+- name: SWCLK
+  pins: [J5.1, U1.SWCLK]
+- name: SWDIO
+  pins: [J5.3, U1.SWDIO]
+- name: TX
+  pins: [J1.TX, U1.GPIO0]
+- name: USB_D_N
+  pins: [R11.2, U1.USB_D-]
+  class: USB
+  trace_width: '0.233171875'
+- name: USB_D_P
+  pins: [R10.2, U1.USB_D+]
+  class: USB
+  trace_width: '0.233171875'
+- name: VDDA
+  pins: [C22.1, J1.AREF/NC, R18.1, U1.ADC_IOVDD, U1.VREG_AVDD]
+- name: VDDIO
+  pins: [FB1.2, U2.VDDBAT, U2.VDDIO]
+- name: VIN
+  pins: [C1.1, C13.1, R7.1, U3.IN, U4.VOUT, U9.IN]
+- name: VREG_LX
+  pins: [L1.2, U1.VREG_LX]
+- name: V_BATT
+  pins:
+  - C23.1
+  - C6.1
+  - J1.V_BATT
+  - J2.+
+  - U4.VIN1
+  - U6.VBAT
+  - U8.CELL
+  - U8.VDD
+- name: V_USB
+  pins:
+  - C5.1
+  - J1.V_USB
+  - J4.VBUS
+  - R17.2
+  - U10.VCC
+  - U4.VIN2
+  - U6.VIN
+- name: WL_CLK
+  pins: [U1.GPIO29/ADC3, U2.SCLK]
+- name: WL_CS
+  pins: [U1.GPIO25, U2.!CS!]
+- name: WL_D
+  pins: [R1.2, R2.2, U1.GPIO24, U2.PICO]
+- name: WL_GPIO0
+  pins: [D4.A, U2.GPIO0]
+- name: WL_GPIO2
+  pins: [Q1.D, R20.2, U2.GPIO2]
+- name: WL_ON
+  pins: [U1.GPIO23, U2.BTON, U2.WLON]
+- name: XIN
+  pins: [C3.2, U1.XIN, Y1.2]
+- name: XOUT
+  pins: [R9.2, U1.XOUT]
+positions:
+- ref: BOOT
+  x: 16.51
+  y: 9.53
+  rot: 90.0
+- ref: C1
+  x: 10.79
+  y: 16.52
+  rot: 90.0
+- ref: C10
+  x: 6.99
+  y: 24.77
+- ref: C11
+  x: 6.99
+  y: 23.5
+- ref: C12
+  x: 6.35
+  y: 32.0
+  rot: 180.0
+- ref: C13
+  x: 13.34
+  y: 16.89
+  rot: 90.0
+- ref: C14
+  x: 16.51
+  y: 27.94
+- ref: C15
+  x: 16.51
+  y: 32.89
+- ref: C16
+  x: 12.78
+  y: 26.34
+  rot: 270.0
+- ref: C17
+  x: 6.35
+  y: 28.96
+  rot: 180.0
+- ref: C18
+  x: 11.24
+  y: 36.96
+  rot: 90.0
+- ref: C19
+  x: 16.76
+  y: 30.99
+- ref: C2
+  x: 15.88
+  y: 16.52
+  rot: 90.0
+- ref: C20
+  x: 7.62
+  y: 25.15
+  rot: 90.0
+- ref: C21
+  x: 9.42
+  y: 27.05
+  rot: 180.0
+- ref: C22
+  x: 6.35
+  y: 27.81
+  rot: 180.0
+- ref: C23
+  x: 7.62
+  y: 11.43
+  rot: 180.0
+- ref: C24
+  x: 15.88
+  y: 16.89
+  rot: 90.0
+- ref: C25
+  x: 3.81
+  y: 35.56
+  rot: 180.0
+- ref: C26
+  x: 11.43
+  y: 19.05
+  rot: 180.0
+- ref: C3
+  x: 14.86
+  y: 36.58
+  rot: 90.0
+- ref: C4
+  x: 17.66
+  y: 38.73
+- ref: C5
+  x: 5.08
+  y: 13.34
+  rot: 270.0
+- ref: C6
+  x: 3.81
+  y: 19.68
+- ref: C7
+  x: 6.35
+  y: 30.99
+  rot: 180.0
+- ref: C8
+  x: 13.34
+  y: 36.2
+- ref: C9
+  x: 8.26
+  y: 36.83
+  rot: 90.0
+- ref: D2
+  x: 18.16
+  y: 6.1
+- ref: D3
+  x: 7.62
+  y: 12.7
+- ref: D4
+  x: 6.35
+  y: 39.37
+  rot: 270.0
+- ref: FB1
+  x: 16.89
+  y: 40.39
+  rot: 180.0
+- ref: I2C
+  x: 1.27
+  y: 8.89
+  rot: 270.0
+- ref: J1
+  x: 0.0
+  y: 0.0
+- ref: J2
+  x: 3.81
+  y: 17.78
+  rot: 90.0
+- ref: J3
+  x: 5.08
+  y: 8.89
+  rot: 270.0
+- ref: J4
+  x: 11.43
+  y: 6.35
+- ref: J5
+  x: 13.97
+  y: 39.37
+  rot: 180.0
+- ref: J6
+  x: 12.06
+  y: 11.18
+- ref: L1
+  x: 9.14
+  y: 25.15
+  rot: 90.0
+- ref: LP
+  x: 16.51
+  y: 21.59
+  rot: 90.0
+- ref: PWR
+  x: 21.59
+  y: 6.35
+  rot: 270.0
+- ref: Q1
+  x: 15.24
+  y: 46.99
+  rot: 180.0
+- ref: R1
+  x: 3.81
+  y: 40.63
+  rot: 270.0
+- ref: R10
+  x: 11.94
+  y: 14.35
+  rot: 90.0
+- ref: R11
+  x: 10.92
+  y: 14.35
+  rot: 90.0
+- ref: R12
+  x: 19.04
+  y: 15.24
+  rot: 180.0
+- ref: R13
+  x: 15.25
+  y: 25.4
+- ref: R14
+  x: 15.25
+  y: 25.4
+  rot: 180.0
+- ref: R15
+  x: 20.95
+  y: 6.1
+  rot: 180.0
+- ref: R16
+  x: 3.81
+  y: 13.34
+  rot: 90.0
+- ref: R17
+  x: 2.54
+  y: 13.34
+  rot: 90.0
+- ref: R18
+  x: 6.35
+  y: 26.67
+  rot: 180.0
+- ref: R19
+  x: 4.45
+  y: 38.1
+- ref: R2
+  x: 5.08
+  y: 40.63
+  rot: 270.0
+- ref: R20
+  x: 15.24
+  y: 45.09
+  rot: 90.0
+- ref: R21
+  x: 15.88
+  y: 19.05
+  rot: 90.0
+- ref: R22
+  x: 17.14
+  y: 19.05
+  rot: 270.0
+- ref: R23
+  x: 11.81
+  y: 25.4
+  rot: 180.0
+- ref: R3
+  x: 13.34
+  y: 7.87
+  rot: 270.0
+- ref: R4
+  x: 9.53
+  y: 7.87
+  rot: 270.0
+- ref: R5
+  x: 3.17
+  y: 7.63
+  rot: 90.0
+- ref: R6
+  x: 3.17
+  y: 10.15
+  rot: 270.0
+- ref: R7
+  x: 9.53
+  y: 16.52
+  rot: 90.0
+- ref: R8
+  x: 6.99
+  y: 18.41
+  rot: 180.0
+- ref: R9
+  x: 13.33
+  y: 37.47
+  rot: 180.0
+- ref: RESET
+  x: 20.95
+  y: 9.53
+  rot: 270.0
+- ref: SHLD
+  x: 11.43
+  y: 1.27
+- ref: U1
+  x: 11.43
+  y: 31.75
+  rot: 180.0
+- ref: U10
+  x: 11.43
+  y: 10.16
+- ref: U11
+  x: 11.43
+  y: 21.59
+  rot: 270.0
+- ref: U2
+  x: 11.43
+  y: 50.16
+- ref: U3
+  x: 13.34
+  y: 16.51
+  rot: 90.0
+- ref: U4
+  x: 6.99
+  y: 16.51
+- ref: U5
+  x: 11.43
+  y: 21.59
+- ref: U6
+  x: 3.81
+  y: 16.51
+  rot: 180.0
+- ref: U7
+  x: 6.35
+  y: 36.2
+  rot: 90.0
+- ref: U8
+  x: 7.62
+  y: 8.89
+  rot: 180.0
+- ref: U9
+  x: 14.61
+  y: 13.97
+  rot: 270.0
+- ref: Y1
+  x: 17.02
+  y: 36.83
+copper_pours:
+- net: 1.1V
+  layers: [F.Cu]
+- net: 3.3V
+  layers: [B.Cu, F.Cu, In14.Cu]
+- net: GND
+  layers: [B.Cu, F.Cu, In1.Cu]
+- net: SHLD
+  layers: [In1.Cu]
+- net: V_USB
+  layers: [F.Cu]

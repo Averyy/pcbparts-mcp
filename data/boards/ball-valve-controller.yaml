@@ -1,0 +1,432 @@
+name: Ball Valve Controller
+slug: ball-valve-controller
+source: hansrune/BallValveController
+format: kicad8
+description: 'Irrigation and main-water ball-valve controller for 5-wire CR05 valves on a Seeed XIAO ESP32 C3: DPDT relay
+  (G5V-2) reverses the valve motor through a 2N2222A coil driver'
+tags: [motor-control, power-supply, relay]
+key_ics: [G5V-2, L7805, ESP32]
+outline:
+  width_mm: 55.63
+  height_mm: 43.18
+design_rules:
+  layers: 2
+  min_trace: 0.25mm
+  min_clearance: 0.2mm
+  min_drill: 0.3mm
+  min_via: 0.4mm
+components:
+- ref: C1
+  value: 100nF
+  footprint: 0805
+- ref: C2
+  value: 10uF
+  footprint: EIA-3216
+  decouples: U2
+- ref: C3
+  value: 10uF
+  footprint: EIA-3216
+- ref: C4
+  value: 10uF
+  footprint: EIA-3216
+- ref: D1
+  value: 1N4007
+  footprint: SMB
+- ref: D2
+  value: 1N4148
+  footprint: MiniMELF
+- ref: D3
+  value: 1N4148
+  footprint: MiniMELF
+- ref: D4
+  value: 1N4007
+  footprint: SMB
+- ref: D5
+  value: 1N4148
+  footprint: MiniMELF
+- ref: D6
+  value: LED
+  footprint: LED_D3.0mm_Clear
+- ref: D7
+  value: LED
+  footprint: LED_D3.0mm_Clear
+- ref: D8
+  value: 1N4007
+  footprint: SMB
+- ref: J1
+  value: 1x3 3.50mm screw terminal
+  footprint: TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03
+  pin_count: 3
+- ref: J10
+  value: 1x4 3.50mm screw terminal
+  footprint: TerminalBlock_Phoenix_PT-1,5-4-3.5-H_1x04
+  pin_count: 4
+- ref: J11
+  value: 1x2 3.50mm screw terminal
+  footprint: TerminalBlock_Phoenix_PT-1,5-2-3.5-H_1x02
+- ref: J2
+  value: 1x4 3.50mm screw terminal
+  footprint: TerminalBlock_Phoenix_PT-1,5-4-3.5-H_1x04
+  pin_count: 4
+- ref: J3
+  value: 1x4 2.54mm screw terminal
+  footprint: 1X4_P2.54mm
+  pin_count: 4
+- ref: J4
+  value: 1x4 3.50mm screw terminal
+  footprint: TerminalBlock_Phoenix_PT-1,5-4-3.5-H_1x04
+  pin_count: 4
+- ref: J5
+  value: 1x1 2.54mm header
+  footprint: 1X1_P2.54mm
+- ref: J6
+  value: 1x1 2.54mm header
+  footprint: 1X1_P2.54mm
+- ref: J7
+  value: 1x1 2.54mm header
+  footprint: 1X1_P2.54mm
+- ref: J8
+  value: 1x1 2.54mm header
+  footprint: 1X1_P2.54mm
+- ref: J9
+  value: 1x1 2.54mm header
+  footprint: 1X1_P2.54mm
+- ref: JP1
+  value: solder jumper (NO)
+  footprint: SJ-2
+  pin_count: 3
+- ref: JP2
+  value: solder jumper (NO)
+  footprint: SJ-2
+  pin_count: 3
+- ref: K1
+  value: G5V-2
+  footprint: Relay_DPDT_Omron_G5V-2
+  pin_count: 8
+- ref: Q1
+  value: P-channel MOSFET
+  footprint: SOT-23
+  pin_count: 3
+- ref: Q2
+  value: 2N2222A
+  footprint: SOT-23
+  pin_count: 3
+- ref: R1
+  value: 20kohm
+  footprint: 0805
+  pulldown: U2.IO3/A1/D1
+- ref: R10
+  value: 4.7kohm
+  footprint: 0805
+  pullup: U2.IO20/A7/D7/RX
+- ref: R11
+  value: 270ohm
+  footprint: 0805
+- ref: R12
+  value: 1kohm
+  footprint: 0805
+- ref: R13
+  value: 910ohm
+  footprint: 0805
+- ref: R2
+  value: 68kohm
+  footprint: 0805
+- ref: R3
+  value: 10kohm
+  footprint: 0805
+  pullup: U2.IO2/A0/D0
+- ref: R4
+  value: 1Mohm
+  footprint: 0805
+- ref: R5
+  value: 4.7kohm
+  footprint: 0805
+  pullup: /VOPEN
+- ref: R6
+  value: 4.7kohm
+  footprint: 0805
+  pullup: /VCLOSE
+- ref: R7
+  value: 10kohm
+  footprint: 0805
+  pullup: /SCL
+- ref: R8
+  value: 10kohm
+  footprint: 0805
+  pullup: /SDA
+- ref: R9
+  value: 4.7kohm
+  footprint: 0805
+- ref: U1
+  value: L7805
+  footprint: TO-220
+  pin_count: 3
+- ref: U2
+  value: SeedStudio XIAO ESP32 C3 v1
+  footprint: XIAO_ESP32C3_THT
+  pin_count: 14
+  nc_pins: {IO8/A8/D8/SCK: '9'}
+nets:
+- name: +3V3
+  pins:
+  - C2.1
+  - D3.K
+  - D6.A
+  - J3.Pin_3
+  - JP1.B
+  - JP2.A
+  - R10.1
+  - R3.1
+  - R5.1
+  - R6.1
+  - R7.1
+  - R8.1
+  - U2.3V3
+- name: +5V
+  pins:
+  - C4.1
+  - J8.Pin_1
+  - J9.Pin_1
+  - JP1.A
+  - JP2.B
+  - U1.OUT
+  - U2.5V
+- name: +VSW
+  pins:
+  - D1.K
+  - D4.K
+  - D7.A
+  - D8.K
+  - K1.1
+  - K1.6
+  - K1.9
+- name: /IHigh
+  pins: [D5.K, J10.Pin_1, R12.1]
+- name: /ILow
+  pins: [J10.Pin_2, Q2.B, R12.2]
+- name: /MOTOR1
+  pins: [J11.Pin_2, K1.13]
+- name: /MOTOR2
+  pins: [J11.Pin_1, K1.4]
+- name: /PwrIn
+  pins: [C3.1, D4.A, J2.Pin_1, J5.Pin_1, U1.IN]
+- name: /RELAYSW
+  pins: [D8.A, K1.16, Q2.C, R13.1]
+- name: /RX
+  pins: [D2.K, J4.Pin_2]
+- name: /SCL
+  pins: [J3.Pin_1, R7.2, U2.IO7/A5/D5/SCL]
+- name: /SDA
+  pins: [J3.Pin_2, R8.2, U2.IO6/A4/D4/SDA]
+- name: /TX
+  pins: [D3.A, J4.Pin_1, R9.2, U2.IO21/A6/D6/TX]
+- name: /VBAT
+  pins: [D1.A, J2.Pin_4, Q1.S, R4.2]
+- name: /VCLOSE
+  pins: [J1.Pin_3, R6.2, U2.IO5/A3/D3]
+- name: /VOPEN
+  pins: [J1.Pin_1, R5.2, U2.IO4/A2/D2]
+- name: /Vimplant
+  pins: [J10.Pin_3, JP2.C]
+- name: GND
+  pins:
+  - C2.2
+  - C3.2
+  - C4.2
+  - J1.Pin_2
+  - J10.Pin_4
+  - J2.Pin_2
+  - J2.Pin_3
+  - J3.Pin_4
+  - J4.Pin_4
+  - J6.Pin_1
+  - J7.Pin_1
+  - K1.11
+  - K1.8
+  - Q2.E
+  - R1.1
+  - U1.GND
+  - U2.GND
+- name: Net-(D2-A)
+  pins: [D2.A, R10.2, U2.IO20/A7/D7/RX]
+- name: Net-(D5-A)
+  pins: [D5.A, U2.IO10/A10/D10/MOSI]
+- name: Net-(D6-K)
+  pins: [D6.K, R11.2]
+- name: Net-(D7-K)
+  pins: [D7.K, R13.2]
+- name: Net-(J4-Pin_3)
+  pins: [J4.Pin_3, JP1.C, R9.1]
+- name: Net-(Q1-D)
+  pins: [Q1.D, R2.2]
+- name: Net-(Q1-G)
+  pins: [C1.2, Q1.G, R4.1]
+- name: Net-(U2-IO2/A0/D0)
+  pins: [C1.1, R3.2, U2.IO2/A0/D0]
+- name: Net-(U2-IO3/A1/D1)
+  pins: [R1.2, R2.1, U2.IO3/A1/D1]
+- name: Net-(U2-IO9/A9/D9/MISO)
+  pins: [R11.1, U2.IO9/A9/D9/MISO]
+positions:
+- ref: C1
+  x: 163.58
+  y: 97.16
+  rot: 180.0
+- ref: C2
+  x: 155.96
+  y: 95.63
+- ref: C3
+  x: 155.96
+  y: 98.93
+- ref: C4
+  x: 187.71
+  y: 113.16
+  rot: -90.0
+- ref: D1
+  x: 156.72
+  y: 113.67
+- ref: D2
+  x: 165.1
+  y: 106.55
+- ref: D3
+  x: 168.91
+  y: 90.17
+- ref: D4
+  x: 155.96
+  y: 108.4
+  rot: 180.0
+- ref: D5
+  x: 170.48
+  y: 113.67
+  rot: 180.0
+- ref: D6
+  x: 183.9
+  y: 114.43
+  rot: 90.0
+- ref: D7
+  x: 151.64
+  y: 94.36
+  rot: 180.0
+- ref: D8
+  x: 147.07
+  y: 113.67
+  rot: 180.0
+- ref: J1
+  x: 161.43
+  y: 86.49
+  rot: 180.0
+- ref: J10
+  x: 176.22
+  y: 119.25
+- ref: J11
+  x: 149.61
+  y: 86.49
+  rot: 180.0
+- ref: J2
+  x: 146.05
+  y: 119.25
+- ref: J3
+  x: 169.42
+  y: 86.98
+  rot: 90.0
+- ref: J4
+  x: 160.78
+  y: 119.25
+- ref: J5
+  x: 149.35
+  y: 109.67
+  rot: 180.0
+- ref: J6
+  x: 164.08
+  y: 100.78
+  rot: 180.0
+- ref: J7
+  x: 149.35
+  y: 100.78
+  rot: 180.0
+- ref: J8
+  x: 151.64
+  y: 103.5
+  rot: 90.0
+- ref: J9
+  x: 164.08
+  y: 109.67
+  rot: 180.0
+- ref: JP1
+  x: 175.26
+  y: 104.14
+  rot: -90.0
+  side: back
+- ref: JP2
+  x: 181.1
+  y: 104.18
+  rot: 90.0
+  side: back
+- ref: K1
+  x: 146.05
+  y: 109.35
+  rot: 180.0
+- ref: Q1
+  x: 164.34
+  y: 92.58
+- ref: Q2
+  x: 139.45
+  y: 114.17
+  rot: 90.0
+- ref: R1
+  x: 181.12
+  y: 88.9
+- ref: R10
+  x: 167.13
+  y: 103.5
+  rot: -90.0
+- ref: R11
+  x: 179.58
+  y: 113.67
+- ref: R12
+  x: 175.53
+  y: 113.67
+- ref: R13
+  x: 150.11
+  y: 97.92
+- ref: R2
+  x: 167.64
+  y: 94.98
+  rot: 90.0
+- ref: R3
+  x: 187.2
+  y: 91.06
+  rot: 180.0
+- ref: R4
+  x: 160.53
+  y: 92.58
+  rot: -90.0
+- ref: R5
+  x: 157.23
+  y: 92.08
+  rot: 90.0
+- ref: R6
+  x: 153.92
+  y: 92.08
+  rot: 90.0
+- ref: R7
+  x: 165.61
+  y: 87.0
+- ref: R8
+  x: 173.75
+  y: 89.79
+  rot: 180.0
+- ref: R9
+  x: 164.08
+  y: 104.27
+  rot: 180.0
+- ref: U1
+  x: 154.18
+  y: 103.5
+- ref: U2
+  x: 169.08
+  y: 92.6
+  rot: -90.0
+copper_pours:
+- net: GND
+  layers: [F&B.Cu, F.Cu]

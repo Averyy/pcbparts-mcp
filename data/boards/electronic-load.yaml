@@ -105,19 +105,19 @@ components:
   value: 1uF
   footprint: CT3216
 - ref: D1
-  value: 1N581*
+  value: 1N5819-B
   footprint: DO41-7.6
   description: 1.0A SCHOTTKY BARRIER RECTIFIER
 - ref: D2
-  value: 1N581*
+  value: 1N5819-B
   footprint: DO41-7.6
   description: 1.0A SCHOTTKY BARRIER RECTIFIER
 - ref: D3
-  value: 1N581*
+  value: 1N5819-B
   footprint: DO41-7.6
   description: 1.0A SCHOTTKY BARRIER RECTIFIER
 - ref: D4
-  value: 1N581*
+  value: 1N5819-B
   footprint: DO41-7.6
   description: 1.0A SCHOTTKY BARRIER RECTIFIER
 - ref: D5
@@ -195,7 +195,7 @@ components:
   mpn: B4B-XH-A(LF)(SN)
   pin_count: 4
 - ref: Q1
-  value: IRFP25*
+  value: IRFP250
   footprint: TO-247
   description: 33A/27A, 200V/150V, 0.085/0.012 Ohm, N-Channel Power MOSFET
   pin_count: 3
@@ -208,17 +208,17 @@ components:
   footprint: SOT23
   pin_count: 3
 - ref: Q2
-  value: IRFP25*
+  value: IRFP250
   footprint: TO-247
   description: 33A/27A, 200V/150V, 0.085/0.012 Ohm, N-Channel Power MOSFET
   pin_count: 3
 - ref: Q3
-  value: IRFP25*
+  value: IRFP250
   footprint: TO-247
   description: 33A/27A, 200V/150V, 0.085/0.012 Ohm, N-Channel Power MOSFET
   pin_count: 3
 - ref: Q4
-  value: IRFP25*
+  value: IRFP250
   footprint: TO-247
   description: 33A/27A, 200V/150V, 0.085/0.012 Ohm, N-Channel Power MOSFET
   pin_count: 3
@@ -502,32 +502,32 @@ nets:
   pins: [D7.K, R34.1, U8.A]
 - name: AREF
   pins: [C6.1, U4.AREF]
+- name: A_IN_AN
+  pins: [Q8.C, R2.1, R3.2, U1.A.-IN_A]
 - name: A_OUT_A
   pins: [C1.1, R1.1, U1.A.OUT_A]
-- name: A__IN_A
-  pins: [Q8.C, R2.1, R3.2, U1.A.-IN_A]
 - name: BASE
   pins: [C10.1, Q7.B, R31.2, VR1.C]
+- name: B_IN_BN
+  pins: [Q9.C, R7.1, R8.2, U1.B.-IN_B]
 - name: B_OUT_B
   pins: [C2.1, R6.1, U1.B.OUT_B]
-- name: B__IN_B
-  pins: [Q9.C, R7.1, R8.2, U1.B.-IN_B]
-- name: CAP
-  pins: [C17.+, U7.CAP+]
-- name: CAP_2
+- name: CAPN
   pins: [C17.-, U7.CAP-]
+- name: CAPP
+  pins: [C17.+, U7.CAP+]
 - name: CURRENT
   pins: [R41.1, R42.1, R43.1, R44.1, U3.AIN0]
+- name: C_IN_CN
+  pins: [Q10.C, R12.1, R13.2, U1.C.-IN_C]
 - name: C_OUT_C
   pins: [C3.1, R11.1, U1.C.OUT_C]
-- name: C__IN_C
-  pins: [Q10.C, R12.1, R13.2, U1.C.-IN_C]
 - name: DAC_OUT
   pins: [R21.2, U2.VOUT]
+- name: D_IN_DN
+  pins: [Q11.C, R17.1, R18.2, U1.D.-IN_D]
 - name: D_OUT_D
   pins: [C4.1, R16.1, U1.D.OUT_D]
-- name: D__IN_D
-  pins: [Q11.C, R17.1, R18.2, U1.D.-IN_D]
 - name: ENC_A
   pins: [J8.3, U4.PD2]
 - name: ENC_B
@@ -593,10 +593,10 @@ nets:
   - U7.GND
   - U8.ET
   - VR1.A
-- name: IN
-  pins: [R25.2, R26.2, U5.+IN]
-- name: IN_2
+- name: INN
   pins: [R23.2, R24.1, U5.-IN]
+- name: INP
+  pins: [R25.2, R26.2, U5.+IN]
 - name: I_SET
   pins:
   - C5.1

@@ -1,0 +1,102 @@
+name: Soldered Logic Level Converter TXB0104
+slug: soldered-logic-level-converter-txb0104
+source: SolderedElectronics/Logic-level-converter-generic-TXB0104-breakout-hardware-design
+format: kicad6
+description: 4-channel auto-direction level shifter (TXB0104) breakout, VCCA/VCCB decoupling
+tags: [level-shifting]
+key_ics: [TXB0104]
+outline:
+  width_mm: 22.0
+  height_mm: 22.0
+design_rules:
+  layers: 2
+  min_trace: 0.127mm
+  min_clearance: 0.127mm
+  min_drill: 0.3mm
+  min_via: 0.45mm
+components:
+- ref: C1
+  value: 100nF
+  footprint: '0603'
+  decouples: U1
+- ref: C2
+  value: 100nF
+  footprint: '0603'
+  decouples: U1
+- ref: K1
+  value: 1x6 header
+  footprint: HEADER_MALE_6X1
+  pin_count: 6
+- ref: K2
+  value: 1x1 header
+  footprint: HEADER_MALE_1X1
+- ref: K3
+  value: 1x6 header
+  footprint: HEADER_MALE_6X1
+  pin_count: 6
+- ref: R1
+  value: 10kohm
+  footprint: '0603'
+  pullup: OE
+- ref: U1
+  value: TXB0104PWR
+  footprint: TXB0104QPWRQ1
+  pin_count: 14
+  nc_pins: {NC@6: '6', NC@9: '9'}
+nets:
+- name: A1
+  pins: [K1.4, U1.A1]
+- name: A2
+  pins: [K1.3, U1.A2]
+- name: A3
+  pins: [K1.2, U1.A3]
+- name: A4
+  pins: [K1.1, U1.A4]
+- name: B1
+  pins: [K3.4, U1.B1]
+- name: B2
+  pins: [K3.3, U1.B2]
+- name: B3
+  pins: [K3.2, U1.B3]
+- name: B4
+  pins: [K3.1, U1.B4]
+- name: GND
+  pins: [C1.2, C2.1, K1.6, K3.6, U1.GND]
+- name: OE
+  pins: [K2.1, R1.2, U1.OE]
+- name: VCCH
+  pins: [C2.2, K3.5, U1.VCCB]
+- name: VCCL
+  pins: [C1.1, K1.5, R1.1, U1.VCCA]
+positions:
+- ref: C1
+  x: 109.0
+  y: 125.0
+- ref: C2
+  x: 113.0
+  y: 125.0
+- ref: K1
+  x: 102.11
+  y: 126.0
+  rot: 90.0
+  side: back
+- ref: K2
+  x: 111.0
+  y: 133.0
+  rot: 180.0
+  side: back
+- ref: K3
+  x: 119.89
+  y: 126.0
+  rot: 90.0
+  side: back
+- ref: R1
+  x: 114.0
+  y: 133.0
+  rot: 180.0
+- ref: U1
+  x: 111.0
+  y: 129.0
+copper_pours:
+- net: GND
+  layers: [F&B.Cu]

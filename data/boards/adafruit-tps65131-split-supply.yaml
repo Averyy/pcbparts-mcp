@@ -1,0 +1,320 @@
+name: Adafruit TPS65131 Split Supply
+slug: adafruit-tps65131-split-supply
+source: adafruit/Adafruit-TPS65131-Split-Power-Supply-PCB
+format: eagle
+description: Adjustable +/-12 V split supply (TPS65131) with two 4.7uH inductors, MBR120 Schottky diodes
+tags: [power-supply]
+key_ics: [TPS65131]
+outline:
+  width_mm: 19.05
+  height_mm: 27.94
+design_rules:
+  layers: 2
+  min_trace: 7mil
+  min_clearance: 8mil
+  min_drill: 15.5mil
+  min_via: 8mil
+components:
+- ref: C1
+  value: 22uF
+  footprint: 0805
+  voltage: 16V
+- ref: C10
+  value: 15pF
+  footprint: '0603'
+- ref: C2
+  value: 22uF
+  footprint: 0805
+  voltage: 16V
+  decouples: U1
+- ref: C3
+  value: 100nF
+  footprint: '0603'
+  decouples: U1
+- ref: C4
+  value: 22uF
+  footprint: 0805
+  voltage: 16V
+  decouples: U1
+- ref: C40
+  value: 22uF
+  footprint: 0805
+  voltage: 16V
+  decouples: U1
+- ref: C5
+  value: 22uF
+  footprint: 0805
+  voltage: 16V
+- ref: C50
+  value: 22uF
+  footprint: 0805
+  voltage: 16V
+- ref: C6
+  value: 10nF
+  footprint: '0603'
+- ref: C7
+  value: 4.7nF
+  footprint: '0603'
+- ref: C8
+  value: 220nF
+  footprint: '0603'
+- ref: C9
+  value: 15pF
+  footprint: '0603'
+- ref: D1
+  value: MBR120
+  footprint: SOD-123FL
+- ref: D2
+  value: MBR120
+  footprint: SOD-123FL
+- ref: JP2
+  value: 1x7 header
+  footprint: 1X07
+  pin_count: 7
+- ref: L1
+  value: 4.7uH
+  footprint: INDUCTOR_4X4MM_NR401
+  current: 2A
+  mpn: YSMC0420V-4R7M
+- ref: L2
+  value: 4.7uH
+  footprint: INDUCTOR_4X4MM_NR401
+  current: 2A
+  mpn: YSMC0420V-4R7M
+- ref: Q1
+  value: AO3401A
+  footprint: SOT23-WIDE
+  description: P-Channel Mosfet
+  pin_count: 3
+- ref: R1
+  value: 560kohm
+  footprint: '0603'
+  pullup: FBP
+- ref: R2
+  value: 47kohm
+  footprint: '0603'
+- ref: R3
+  value: 750kohm
+  footprint: '0603'
+- ref: R4
+  value: 59kohm
+  footprint: '0603'
+- ref: R5
+  value: 47kohm
+  footprint: '0603'
+  pullup: ENABLE
+- ref: R6
+  value: 47kohm
+  footprint: '0603'
+- ref: R7
+  value: 100ohm
+  footprint: '0603'
+- ref: U1
+  value: TPS65131
+  footprint: QFN24_4MM
+  manufacturer: Texas Instruments
+  pin_count: 23
+- ref: VR1
+  value: 100K
+  footprint: TRIMPOT_BOURNS_TC33X-2
+  description: 3-Pin SMT Trimpots
+  pin_count: 3
+  nc_pins: {A: '1'}
+- ref: VR2
+  value: 100K
+  footprint: TRIMPOT_BOURNS_TC33X-2
+  description: 3-Pin SMT Trimpots
+  pin_count: 3
+  nc_pins: {A: '1'}
+nets:
+- name: +12V
+  pins:
+  - C4.2
+  - C40.2
+  - C9.1
+  - D1.C
+  - JP2.1
+  - R1.2
+  - U1.VPOS
+- name: -12V
+  pins:
+  - C5.2
+  - C50.2
+  - D2.A
+  - JP2.7
+  - R3.1
+  - R6.1
+  - U1.VNEG
+- name: BSW
+  pins: [Q1.G, U1.BSW]
+- name: CN
+  pins: [C7.2, U1.CN]
+- name: CP
+  pins: [C6.2, U1.CP]
+- name: ENABLE
+  pins: [JP2.5, R5.1, U1.ENN, U1.ENP]
+- name: FBN
+  pins: [C10.2, R3.2, U1.FBN, VR2.S]
+- name: FBP
+  pins: [C9.2, R1.1, R2.2, U1.FBP]
+- name: GND
+  pins:
+  - C1.1
+  - C2.1
+  - C3.1
+  - C4.1
+  - C40.1
+  - C5.1
+  - C50.1
+  - C6.1
+  - C7.1
+  - C8.1
+  - JP2.2
+  - JP2.4
+  - JP2.6
+  - L2.2
+  - U1.AGND
+  - U1.PGND
+  - U1.PSN
+  - U1.PSP
+  - VR1.S
+- name: INP
+  pins: [D1.A, L1.2, U1.INP]
+- name: N$2
+  pins: [C1.2, L1.1, Q1.D]
+- name: N$3
+  pins: [R2.1, VR1.E]
+- name: N$4
+  pins: [R4.1, VR2.E]
+- name: N$5
+  pins: [C10.1, R6.2]
+- name: OUTN
+  pins: [D2.C, L2.1, U1.OUTN]
+- name: VDD
+  pins: [C2.2, JP2.3, Q1.S, R5.2, R7.1, U1.INN]
+- name: VIN
+  pins: [C3.2, R7.2, U1.VIN]
+- name: VREF
+  pins: [C8.2, R4.2, U1.VREF]
+positions:
+- ref: C1
+  x: 8.89
+  y: 8.64
+  rot: 270.0
+- ref: C10
+  x: 11.43
+  y: 21.59
+  rot: 90.0
+- ref: C2
+  x: 11.94
+  y: 10.92
+- ref: C3
+  x: 9.53
+  y: 12.57
+  rot: 90.0
+- ref: C4
+  x: 2.41
+  y: 11.81
+  rot: 90.0
+- ref: C40
+  x: 2.41
+  y: 8.0
+  rot: 90.0
+- ref: C5
+  x: 16.51
+  y: 11.56
+  rot: 180.0
+- ref: C50
+  x: 16.51
+  y: 9.65
+  rot: 180.0
+- ref: C6
+  x: 4.57
+  y: 17.53
+- ref: C7
+  x: 5.65
+  y: 21.59
+  rot: 270.0
+- ref: C8
+  x: 7.05
+  y: 21.59
+  rot: 270.0
+- ref: C9
+  x: 3.43
+  y: 15.24
+  rot: 90.0
+- ref: D1
+  x: 5.71
+  y: 12.45
+- ref: D2
+  x: 13.08
+  y: 17.65
+  rot: 270.0
+- ref: JP2
+  x: 9.53
+  y: 2.54
+- ref: L1
+  x: 5.71
+  y: 9.14
+  rot: 90.0
+- ref: L2
+  x: 16.51
+  y: 16.13
+  rot: 270.0
+- ref: Q1
+  x: 13.21
+  y: 8.26
+  rot: 180.0
+- ref: R1
+  x: 4.95
+  y: 15.24
+  rot: 270.0
+- ref: R2
+  x: 1.91
+  y: 15.24
+  rot: 270.0
+- ref: R3
+  x: 10.03
+  y: 21.59
+  rot: 90.0
+- ref: R4
+  x: 8.45
+  y: 21.59
+  rot: 270.0
+- ref: R5
+  x: 8.0
+  y: 5.46
+  rot: 180.0
+- ref: R6
+  x: 12.83
+  y: 21.59
+  rot: 270.0
+- ref: R7
+  x: 11.94
+  y: 12.7
+  rot: 180.0
+- ref: U1
+  x: 8.89
+  y: 16.76
+  rot: 90.0
+- ref: VR1
+  x: 3.24
+  y: 20.57
+  rot: 180.0
+- ref: VR2
+  x: 16.26
+  y: 21.34
+  rot: 90.0
+copper_pours:
+- net: +12V
+  layers: [F.Cu]
+- net: -12V
+  layers: [F.Cu]
+- net: GND
+  layers: [B.Cu, F.Cu]
+- net: INP
+  layers: [F.Cu]
+- net: OUTN
+  layers: [F.Cu]
+- net: VDD
+  layers: [F.Cu]

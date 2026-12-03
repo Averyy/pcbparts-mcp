@@ -544,7 +544,6 @@ components:
 - ref: JP3
   value: JP1Q
   footprint: JP1
-  description: JUMPER
 - ref: JP5
   value: 2x4 header
   footprint: 2X04

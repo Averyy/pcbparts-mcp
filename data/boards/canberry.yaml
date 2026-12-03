@@ -1,0 +1,468 @@
+name: CANberry
+slug: canberry
+source: joshajohnson/car-hacking
+format: kicad6
+description: 'USB-C to CAN adapter: isolated CAN transceiver with integrated isolated power (ADM3053), bus ESD protection
+  (ESDCAN24)'
+tags: [can-bus, esd-protection, isolation, power-supply]
+key_ics: [ADM3053, ESDCAN24, STM32F072C8Tx]
+outline:
+  width_mm: 59.0
+  height_mm: 28.0
+design_rules:
+  layers: 2
+  min_trace: 0.15mm
+  min_clearance: 0.15mm
+  min_drill: 0.25mm
+  min_via: 0.5mm
+components:
+- ref: C1
+  value: 4.7uF
+  footprint: '0603'
+- ref: C10
+  value: 100nF
+  footprint: '0603'
+- ref: C11
+  value: 10uF
+  footprint: 0805
+  lcsc: C84416
+  mpn: GRM21BR61E106KA73L
+  manufacturer: Murata Electronics
+- ref: C12
+  value: 100nF
+  footprint: '0603'
+  digikey: 1276-1000-1-ND
+  decouples: U4
+- ref: C13
+  value: 100nF
+  footprint: '0603'
+  digikey: 1276-1000-1-ND
+  decouples: U1
+- ref: C14
+  value: 100nF
+  footprint: '0603'
+  digikey: 1276-1000-1-ND
+  decouples: U4
+- ref: C15
+  value: 100nF
+  footprint: '0603'
+  digikey: 1276-1000-1-ND
+  decouples: U4
+- ref: C2
+  value: 4.7uF
+  footprint: '0603'
+  digikey: 1276-1866-1-ND
+  decouples: U1
+- ref: C3
+  value: 4.7uF
+  footprint: '0603'
+  digikey: 1276-1866-1-ND
+  decouples: U1
+- ref: C4
+  value: 10uF
+  footprint: 0805
+  lcsc: C84416
+  mpn: GRM21BR61E106KA73L
+  manufacturer: Murata Electronics
+  decouples: U3
+- ref: C5
+  value: 100nF
+  footprint: '0603'
+  decouples: U3
+- ref: C6
+  value: 10nF
+  footprint: '0603'
+- ref: C7
+  value: 100nF
+  footprint: '0603'
+- ref: C8
+  value: 4.7uF
+  footprint: '0603'
+  decouples: U4
+- ref: C9
+  value: 100nF
+  footprint: '0603'
+  decouples: U3
+- ref: D1
+  value: red LED
+  footprint: '0603'
+- ref: D2
+  value: green LED
+  footprint: '0603'
+- ref: D3
+  value: ESDCAN24
+  footprint: SOT-23
+  lcsc: C970030
+  mpn: ESDCAN24-2BLY
+  manufacturer: STMicroelectronics
+  pin_count: 3
+- ref: F1
+  value: 500mA
+  footprint: '0603'
+- ref: FB1
+  value: 600ohm
+  footprint: Ferrite_Bead_0603
+- ref: FB2
+  value: 600ohm
+  footprint: Ferrite_Bead_0603
+- ref: J1
+  value: USB-C
+  footprint: USB-C
+  lcsc: C223907
+  manufacturer: Korean Hroparts Elec
+  mpn: TYPE-C-31-M-14
+  pin_count: 17
+  nc_pins: {SBU1: A8, SBU2: B8}
+- ref: J2
+  value: 1x3 3.50mm screw terminal
+  footprint: TerminalBlock_393570003_1x03
+  lcsc: C91152
+  mpn: '1751251'
+  manufacturer: Phoenix Contact
+  pin_count: 3
+- ref: J3
+  value: M20-9990346
+  footprint: 3_PIN_THT_Staggered
+  pin_count: 3
+  nc_pins: {Pin_1: '1'}
+- ref: R1
+  value: 5.1kohm
+  footprint: '0603'
+  pulldown: J1.CC1
+- ref: R2
+  value: 5.1kohm
+  footprint: '0603'
+  pulldown: J1.CC2
+- ref: R3
+  value: 0ohm
+  footprint: '0603'
+- ref: R4
+  value: 5.1kohm
+  footprint: '0603'
+  pullup: /nRST
+- ref: R5
+  value: 1kohm
+  footprint: '0603'
+- ref: R6
+  value: 1kohm
+  footprint: '0603'
+- ref: R7
+  value: 5.1kohm
+  footprint: '0603'
+  pulldown: /BOOT0
+- ref: R8
+  value: 120ohm
+  footprint: '0603'
+- ref: SW1
+  value: KMR2
+  footprint: SW_Push_KMR2
+  lcsc: C72443
+  mpn: KMR221GLFS
+  manufacturer: C&K
+- ref: U1
+  value: AP2112K-3.3
+  footprint: SOT-23-5
+  lcsc: C51118
+  mpn: AP2112K-3.3TRG1
+  digikey: AP2112K-3.3TRG1DICT-ND
+  manufacturer: Diodes Inc
+  pin_count: 5
+  nc_pins: {NC: '4'}
+- ref: U2
+  value: USBLC6-2
+  footprint: SOT-23-6
+  lcsc: C7519
+  manufacturer: STMicroelectronics
+  mpn: USBLC6-2SC6
+  pin_count: 6
+- ref: U3
+  value: ADM3053
+  footprint: SOIC-20W_7.5x12.8
+  lcsc: C117821
+  mpn: ADM3053
+  pin_count: 20
+  nc_pins: {NC: '2', VREF: '14'}
+- ref: U4
+  value: STM32F072C8Tx
+  footprint: LQFP-48
+  lcsc: C80488
+  mpn: STM32F072C8T6
+  digikey: 497-17358-ND
+  manufacturer: STMicroelectronics
+  pin_count: 48
+  nc_pins: {PC13: '2', PC14: '3', PC15: '4', PF0: '5', PF1: '6', PA0: '10', PA1: '11', PA2: '12', PA3: '13', PA4: '14', PA5: '15',
+    PA6: '16', PA7: '17', PB2: '20', PB10: '21', PB11: '22', PB12: '25', PB13: '26', PB14: '27', PB15: '28', PA8: '29', PA9: '30',
+    PA10: '31', PA15: '38', PB3: '39', PB4: '40', PB5: '41', PB6: '42', PB7: '43'}
+nets:
+- name: +3V3
+  pins:
+  - C12.1
+  - C13.1
+  - C14.1
+  - C15.1
+  - C3.2
+  - C8.1
+  - C9.1
+  - R4.1
+  - SW1.1@1
+  - U1.VOUT
+  - U3.VIO
+  - U4.VBAT
+  - U4.VDD@24
+  - U4.VDD@48
+  - U4.VDDA
+  - U4.VDDIO2
+  class: Power
+  trace_width: '0.25'
+- name: /BOOT0
+  pins: [R7.1, SW1.2@2, U4.BOOT0]
+- name: /CAN_H
+  pins: [D3.K@1, J2.Pin_1, J3.Pin_2, U3.CANH]
+- name: /CAN_L
+  pins: [D3.K@2, J2.Pin_2, R8.1, U3.CANL]
+- name: /CAN_RX
+  pins: [U3.RXD, U4.PB8]
+- name: /CAN_TX
+  pins: [U3.TXD, U4.PB9]
+- name: /LED_RX
+  pins: [R6.1, U4.PB1]
+- name: /LED_TX
+  pins: [R5.1, U4.PB0]
+- name: /USB_D+
+  pins: [U2.IO2@4, U4.PA12]
+- name: /USB_D-
+  pins: [U2.IO1@6, U4.PA11]
+- name: /nRST
+  pins: [R4.2, U4.NRST]
+- name: GND
+  pins:
+  - C1.2
+  - C12.2
+  - C13.2
+  - C14.2
+  - C15.2
+  - C2.1
+  - C3.1
+  - C4.2
+  - C5.2
+  - C8.2
+  - C9.2
+  - D1.K
+  - D2.K
+  - J1.GND@A1
+  - J1.GND@A12
+  - J1.GND@B1
+  - J1.GND@B12
+  - J1.SHIELD@S1
+  - R1.1
+  - R2.1
+  - R7.2
+  - U1.GND
+  - U2.GND
+  - U3.GND1@1
+  - U3.GND1@10
+  - U3.GND1@3
+  - U3.GND1@7
+  - U3.GND1@9
+  - U4.VSS@23
+  - U4.VSS@35
+  - U4.VSS@47
+  - U4.VSSA
+  class: Power
+  trace_width: '0.25'
+- name: GND2
+  pins: [C10.2, FB2.1, U3.GND2@11, U3.GND2@13]
+- name: GNDD
+  pins:
+  - C11.2
+  - C6.2
+  - C7.2
+  - D3.A
+  - FB2.2
+  - J2.Pin_3
+  - R3.2
+  - U3.GND2@16
+  - U3.GND2@20
+  class: Power
+  trace_width: '0.25'
+- name: Net-(D1-Pad2)
+  pins: [D1.A, R5.2]
+- name: Net-(D2-Pad2)
+  pins: [D2.A, R6.2]
+- name: Net-(J1-PadA5)
+  pins: [J1.CC1, R1.2]
+- name: Net-(J1-PadA6)
+  pins: [J1.D+@A6, J1.D+@B6, U2.IO2@3]
+- name: Net-(J1-PadA7)
+  pins: [J1.D-@A7, J1.D-@B7, U2.IO1@1]
+- name: Net-(J1-PadB5)
+  pins: [J1.CC2, R2.2]
+- name: Net-(J3-Pad3)
+  pins: [J3.Pin_3, R8.2]
+- name: RS
+  pins: [R3.1, U3.RS]
+- name: VBUS
+  pins:
+  - C2.2
+  - C4.1
+  - C5.1
+  - F1.2
+  - U1.EN
+  - U1.VIN
+  - U3.VCC
+  class: Power
+  trace_width: '0.25'
+- name: VBUS_2
+  pins:
+  - C1.1
+  - F1.1
+  - J1.VBUS@A4
+  - J1.VBUS@A9
+  - J1.VBUS@B4
+  - J1.VBUS@B9
+  - U2.VBUS
+- name: VISOIN
+  pins: [C11.1, C6.1, C7.1, FB1.2, U3.VISOIN]
+- name: VISOOUT
+  pins: [C10.1, FB1.1, U3.VISOOUT]
+positions:
+- ref: C1
+  x: 66.69
+  y: 46.3
+- ref: C10
+  x: 99.4
+  y: 54.89
+  rot: 90.0
+- ref: C11
+  x: 104.2
+  y: 54.9
+  rot: 90.0
+- ref: C12
+  x: 79.5
+  y: 56.5
+  rot: 180.0
+- ref: C13
+  x: 75.5
+  y: 43.2
+- ref: C14
+  x: 84.3
+  y: 48.1
+- ref: C15
+  x: 69.9
+  y: 53.3
+  rot: 180.0
+- ref: C2
+  x: 67.49
+  y: 43.9
+  rot: 90.0
+- ref: C3
+  x: 73.1
+  y: 43.9
+  rot: 90.0
+- ref: C4
+  x: 83.4
+  y: 55.2
+  rot: -90.0
+- ref: C5
+  x: 85.1
+  y: 55.0
+  rot: -90.0
+- ref: C6
+  x: 99.5
+  y: 44.89
+  rot: 90.0
+- ref: C7
+  x: 101.0
+  y: 44.89
+  rot: 90.0
+- ref: C8
+  x: 83.6
+  y: 52.0
+  rot: -90.0
+- ref: C9
+  x: 85.1
+  y: 52.0
+  rot: -90.0
+- ref: D1
+  x: 59.51
+  y: 43.4
+- ref: D2
+  x: 59.51
+  y: 56.6
+- ref: D3
+  x: 100.5
+  y: 49.8
+- ref: F1
+  x: 65.89
+  y: 43.9
+  rot: 90.0
+- ref: FB1
+  x: 101.7
+  y: 55.7
+- ref: FB2
+  x: 101.7
+  y: 54.1
+- ref: J1
+  x: 58.89
+  y: 50.1
+  rot: -90.0
+- ref: J2
+  x: 110.3
+  y: 44.2
+  rot: -90.0
+- ref: J3
+  x: 111.9
+  y: 55.1
+  rot: -90.0
+- ref: R1
+  x: 66.69
+  y: 47.9
+  rot: 180.0
+- ref: R2
+  x: 66.59
+  y: 53.3
+  rot: 180.0
+- ref: R3
+  x: 100.3
+  y: 47.2
+- ref: R4
+  x: 84.3
+  y: 49.6
+  rot: 180.0
+- ref: R5
+  x: 62.61
+  y: 43.4
+  rot: 180.0
+- ref: R6
+  x: 62.61
+  y: 56.6
+  rot: 180.0
+- ref: R7
+  x: 71.49
+  y: 55.6
+  rot: -90.0
+- ref: R8
+  x: 100.3
+  y: 52.5
+- ref: SW1
+  x: 67.89
+  y: 55.9
+  rot: 180.0
+- ref: U1
+  x: 70.29
+  y: 44.2
+- ref: U2
+  x: 67.09
+  y: 50.6
+- ref: U3
+  x: 92.3
+  y: 50.0
+- ref: U4
+  x: 77.09
+  y: 50.1
+  rot: 180.0
+copper_pours:
+- net: GND
+  layers: [F&B.Cu]
+- net: GNDD
+  layers: [B.Cu]

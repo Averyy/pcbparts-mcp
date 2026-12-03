@@ -1034,13 +1034,13 @@ components:
 - ref: SW1
   value: TS23M-BN-PT-PF
   footprint: TS23M-BN-PT-PF
-  description: SMD Side  Button 160gf;5P-L4.65*W3.5*H1.85mm
+  description: SMD Side Button 160gf;5P-L4.65*W3.5*H1.85mm
   prod_id: '311021319'
   pin_count: 5
 - ref: SW2
   value: TS23M-BN-PT-PF
   footprint: TS23M-BN-PT-PF
-  description: SMD Side  Button 160gf;5P-L4.65*W3.5*H1.85mm
+  description: SMD Side Button 160gf;5P-L4.65*W3.5*H1.85mm
   prod_id: '311021319'
   pin_count: 5
 - ref: U1

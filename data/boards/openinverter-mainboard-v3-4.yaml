@@ -66,7 +66,7 @@ components:
   footprint: '0603'
   decouples: IC4
 - ref: C24
-  value: 1uF
+  value: 10uF
   footprint: '0603'
 - ref: C25
   value: 1uF
@@ -228,10 +228,10 @@ components:
   description: 800mA and 1A Low Dropout (LDO) Positive Regulator
   pin_count: 3
 - ref: IC9
-  value: NC7SZ10P6X
-  footprint: SC70-6
-  description: 3-input NAND gate
-  pin_count: 6
+  value: 74AHC1G00DCK
+  footprint: SC70-5
+  description: NAND
+  pin_count: 5
 - ref: J1
   value: Tag-Connect SWD
   footprint: TC2030-MCP
@@ -264,7 +264,7 @@ components:
   value: 47uH
   footprint: CDRH125
 - ref: L3
-  value: 10uH
+  value: 100uH
   footprint: '2012'
 - ref: L4
   value: 10uH
@@ -463,21 +463,21 @@ nets:
   pins: [D1.A, JP2.24, SJ1.2]
 - name: AN_POWER_VDDA
   pins: [C24.2, IC4.AN_POWER.VDDA, L3.1]
+- name: A_INN
+  pins: [C32.1, IC7.A.-IN, IC7.B.-IN, R37.2]
+- name: A_INN_2
+  pins: [C39.2, IC2.A.-IN]
+- name: A_INP
+  pins: [C37.2, IC2.A.+IN, R46.2]
 - name: A_OUT
   pins: [C46.1, IC2.A.OUT, R52.2]
-- name: A__IN
-  pins: [C32.1, IC7.A.-IN, IC7.B.-IN, R37.2]
-- name: A__IN_2
-  pins: [C37.2, IC2.A.+IN, R46.2]
-- name: A__IN_3
-  pins: [C39.2, IC2.A.-IN]
 - name: CANH
   pins: [IC3.CANH, JP2.26]
 - name: CANL
   pins: [IC3.CANL, JP2.25]
-- name: CD
+- name: CDP
   pins: [IC6.CD+, SJ1.1]
-- name: C__IN
+- name: C_INP
   pins: [C33.1, IC7.C.+IN, IC7.D.+IN, R38.2]
 - name: ENC_A/S2
   pins: [JP2.3, R21.2, SJ2.1]
@@ -551,7 +551,7 @@ nets:
   - IC6.I7
   - IC7.P.GND
   - IC8.GND
-  - IC9.PWR.GND
+  - IC9.P.GND
   - J1.GND
   - JP1.2
   - JP2.23
@@ -634,7 +634,7 @@ nets:
   - IC7.B.OUT
   - IC7.C.OUT
   - IC7.D.OUT
-  - IC9.NAME.I0
+  - IC9.A.I0
   - R43.1
 - name: PA10/TIM1_CH3
   pins: [IC4.PORTA_H.PA10, JP3.10]
@@ -645,7 +645,7 @@ nets:
 - name: PA2/ADC2
   pins: [C9.1, IC4.PORTA_L.PA2, R26.2, R4.2]
 - name: PA3/ADC3
-  pins: [C7.1, IC4.PORTA_L.PA3, IC9.NAME.I1, R23.2, R5.2]
+  pins: [C7.1, IC4.PORTA_L.PA3, R23.2, R5.2]
 - name: PA4/ADC4
   pins: [C6.1, IC4.PORTA_L.PA4, R19.2, R6.2]
 - name: PA5/ADC5
@@ -667,7 +667,7 @@ nets:
 - name: PB11/USART3_RX
   pins: [IC4.PORTB_H.PB11, JP1.4]
 - name: PB12/TIM1_BKIN
-  pins: [IC4.PORTB_H.PB12, IC9.NAME.O]
+  pins: [IC4.PORTB_H.PB12, IC9.A.O]
 - name: PB5
   pins: [C16.1, IC4.PORTB_L.PB5, R2.2, R29.2]
 - name: PB6/TIM4_CH1
@@ -705,7 +705,7 @@ nets:
 - name: PC8
   pins: [C3.1, IC4.PORTC_H.PC8, R10.2, R9.2]
 - name: PC9
-  pins: [C38.1, IC4.PORTC_H.PC9, IC9.NAME.I2, JP3.13, R45.1]
+  pins: [C38.1, IC4.PORTC_H.PC9, IC9.A.I1, JP3.13, R45.1]
 - name: PD2/TIM3_ETR
   pins: [IC4.PORTD/OSC.PD2, R40.1]
 - name: PORTA_H_PA13
@@ -716,7 +716,7 @@ nets:
   pins: [C26.1, IC4.PORTD/OSC.PD0/OSC<=, Q1.2]
 - name: PORTD_OSC_PD1_OSC
   pins: [C27.1, IC4.PORTD/OSC.PD1/OSC=>, Q1.1]
-- name: P_V
+- name: P_VP
   pins: [C43.2, C45.+, D3.C, IC2.P.V+, R35.2]
 - name: S4/S1
   pins: [JP2.2, R11.1, SJ4.1]
@@ -793,7 +793,7 @@ nets:
   - IC4.POWER.VDD_3
   - IC4.POWER.VDD_4
   - IC8.VOUT
-  - IC9.PWR.VCC
+  - IC9.P.VCC
   - J1.VCC
   - L1.1
   - L3.2
@@ -1030,7 +1030,7 @@ positions:
   y: 20.32
   rot: 180.0
 - ref: IC9
-  x: 55.94
+  x: 55.31
   y: 25.31
   rot: 180.0
 - ref: J1

@@ -1,0 +1,1122 @@
+name: QuickFeather
+slug: quickfeather
+source: antmicro/quickfeather-dev-board
+format: kicad7
+description: 'QuickLogic EOS S3 FPGA + Cortex-M4 Feather (EOSAI-S-PUN64): buck (TPS62821), LiPo charger (MCP73831)'
+tags: [battery-charging, esd-protection, fpga, power-supply, sensors]
+key_ics: [EOSAI-S-PUN64, TPS62821, MCP73831]
+outline:
+  width_mm: 58.42
+  height_mm: 22.86
+design_rules:
+  layers: 4
+  min_trace: 0.09mm
+  min_clearance: 0.09mm
+  min_drill: 0.15mm
+  min_via: 0.5mm
+components:
+- ref: C1
+  value: 4.7uF
+  footprint: '0603'
+  manufacturer: TDK
+  mpn: C1608X5R1V475M080AC
+- ref: C10
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Murata
+  mpn: GRM155R61H104KE14D
+  voltage: 50V
+  decouples: U4
+- ref: C11
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Murata
+  mpn: GRM155R61H104KE14D
+  voltage: 50V
+  decouples: U5
+- ref: C12
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Murata
+  mpn: GRM155R61H104KE14D
+  voltage: 50V
+  decouples: U6
+- ref: C13
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Murata
+  mpn: GRM155R61H104KE14D
+  voltage: 50V
+  decouples: U6
+- ref: C14
+  value: 4.7uF
+  footprint: '0603'
+  manufacturer: TDK
+  mpn: C1608X5R1V475M080AC
+- ref: C15
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Murata
+  mpn: GRM155R61H104KE14D
+  voltage: 50V
+  decouples: U5
+- ref: C16
+  value: 4.7uF
+  footprint: '0603'
+  manufacturer: TDK
+  mpn: C1608X5R1V475M080AC
+- ref: C17
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Murata
+  mpn: GRM155R61H104KE14D
+  voltage: 50V
+  decouples: U6
+- ref: C18
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Murata
+  mpn: GRM155R61H104KE14D
+  voltage: 50V
+- ref: C19
+  value: 1uF
+  footprint: '0402'
+  manufacturer: TDK
+  mpn: C1005X6S1A105K050BC
+- ref: C2
+  value: 4.7uF
+  footprint: '0603'
+  manufacturer: TDK
+  mpn: C1608X5R1V475M080AC
+- ref: C3
+  value: 100pF
+  footprint: '0402'
+  manufacturer: Murata
+  mpn: GCM1555C1H101JA16D
+  voltage: 50V
+- ref: C4
+  value: 22uF
+  footprint: '0603'
+  manufacturer: Murata
+  mpn: GRM188R60J226MEA0D
+  decouples: U3
+- ref: C5
+  value: 4.7uF
+  footprint: '0603'
+  manufacturer: TDK
+  mpn: C1608X5R1V475M080AC
+- ref: C6
+  value: 12pF
+  footprint: '0402'
+  manufacturer: TDK
+  mpn: CGA2B2C0G1H120J050BA
+- ref: C7
+  value: 12pF
+  footprint: '0402'
+  manufacturer: TDK
+  mpn: CGA2B2C0G1H120J050BA
+- ref: C8
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Murata
+  mpn: GRM155R61H104KE14D
+  voltage: 50V
+  decouples: U4
+- ref: C9
+  value: 100nF
+  footprint: '0402'
+  manufacturer: Murata
+  mpn: GRM155R61H104KE14D
+  voltage: 50V
+  decouples: U6
+- ref: D1
+  value: MBR0520LT1G
+  footprint: SOD-123
+  mpn: MBR0520LT1G
+  manufacturer: ON Semiconductor
+- ref: D11
+  value: TPD2EUSB30DRTR
+  footprint: SOT-3
+  manufacturer: Texas Instruments
+  mpn: TPD2EUSB30DRTR
+  pin_count: 3
+  nc_pins: {D+: '1'}
+- ref: D2
+  value: green LED
+  footprint: '0603'
+  mpn: LG L29K-G2J1-24-Z
+  manufacturer: OSRAM
+- ref: D3
+  value: TPD2EUSB30DRTR
+  footprint: SOT-3
+  manufacturer: Texas Instruments
+  mpn: TPD2EUSB30DRTR
+  pin_count: 3
+- ref: D4
+  value: ASMB-MTB1-0A3A2
+  footprint: PLCC4_3.2x2.8
+  manufacturer: Avago Technologies
+  mpn: ASMB-MTB1-0A3A2
+  pin_count: 4
+- ref: D5
+  value: TPD2EUSB30DRTR
+  footprint: SOT-3
+  manufacturer: Texas Instruments
+  mpn: TPD2EUSB30DRTR
+  pin_count: 3
+- ref: D6
+  value: SD05C.TCT
+  footprint: SOD-323
+  manufacturer: Semtech
+  mpn: SD05C.TCT
+- ref: J1
+  value: 1x2 header
+  footprint: 1X2
+  mpn: '61300211121'
+  manufacturer: "W\xFCrth Elektronik"
+- ref: J4
+  value: JST PH 2-pin
+  footprint: Conn_JST_PH_1x2
+  mpn: S2B-PH-SM4-TB(LF)(SN)
+  manufacturer: JST Automotive Connectors
+  pin_count: 4
+  nc_pins: {SH1: SH1, SH2: SH2}
+- ref: J5
+  value: USB-Micro-B_Molex_473460001
+  footprint: USB-Micro-B_Receptacle_Molex_473460001
+  mpn: '473460001'
+  manufacturer: Molex
+  pin_count: 6
+- ref: J6
+  value: 2x5 1.27mm header
+  footprint: 2X5_P1.27mm_SMD
+  mpn: FTSH-105-01-F-DV-K
+  manufacturer: Samtec
+  pin_count: 10
+  nc_pins: {'6': '6', '7': '7', '8': '8'}
+- ref: J7
+  value: 1x2 header
+  footprint: 1X2
+  mpn: '61300211121'
+  manufacturer: "W\xFCrth Elektronik"
+- ref: L1
+  value: 470nH
+  footprint: 0806
+  mpn: DFE201610E-R47M=P2
+  manufacturer: Murata
+  current: 3.6A
+- ref: MIC1
+  value: IM69D130
+  footprint: IM69D130
+  mpn: IM69D130
+  manufacturer: Infineon
+  pin_count: 5
+- ref: Q1
+  value: NX3008CBKV
+  footprint: SOT-666
+  manufacturer: Nexperia
+  mpn: NX3008CBKV
+  pin_count: 6
+- ref: Q2
+  value: 2N7002PV
+  footprint: SOT-563
+  manufacturer: Nexperia
+  mpn: 2N7002PV
+  pin_count: 6
+  nc_pins: {D2: '3', G2: '5'}
+- ref: Q3
+  value: 2N7002PV
+  footprint: SOT-563
+  manufacturer: Nexperia
+  mpn: 2N7002PV
+  pin_count: 6
+- ref: Q4
+  value: DMG1012T-7
+  footprint: SOT-523
+  mpn: DMG1012T-7
+  manufacturer: Diodes Incorporated
+  pin_count: 3
+- ref: R1
+  value: 1.5Mohm
+  footprint: '0402'
+  manufacturer: Bourns
+  mpn: CR0402-FX-1504GLF
+  tolerance: 1%
+- ref: R10
+  value: 10kohm
+  footprint: '0402'
+  manufacturer: Bourns
+  mpn: CR0402-FX-1002GLF
+  tolerance: 1%
+  pullup: /SPI_HOLD
+- ref: R11
+  value: 22ohm
+  footprint: '0402'
+  manufacturer: Bourns
+  mpn: CR0402-FX-22R0GLF
+  tolerance: 1%
+- ref: R12
+  value: 100kohm
+  footprint: '0402'
+  manufacturer: Bourns
+  mpn: CR0402-FX-1003GLF
+  tolerance: 1%
+- ref: R13
+  value: 100ohm
+  footprint: '0402'
+  manufacturer: Bourns
+  mpn: CR0402-FX-1000GLF
+  tolerance: 1%
+- ref: R14
+  value: 10kohm
+  footprint: '0402'
+  manufacturer: Bourns
+  mpn: CR0402-FX-1002GLF
+  tolerance: 1%
+  pulldown: /IO.IO8
+- ref: R15
+  value: 10kohm
+  footprint: '0402'
+  manufacturer: Bourns
+  mpn: CR0402-FX-1002GLF
+  tolerance: 1%
+  pulldown: /IO.IO9
+- ref: R16
+  value: 200kohm
+  footprint: '0402'
+  manufacturer: Bourns
+  mpn: CR0402-FX-2003GLF
+  tolerance: 1%
+- ref: R17
+  value: 100kohm
+  footprint: '0402'
+  manufacturer: Bourns
+  mpn: CR0402-FX-1003GLF
+  tolerance: 1%
+  pulldown: /ADC.ADC0
+- ref: R18
+  value: 4.7kohm
+  footprint: '0402'
+  manufacturer: Bourns
+  mpn: CR0402-FX-4701GLF
+  tolerance: 1%
+  pullup: /I2C.SCL
+- ref: R19
+  value: 10kohm
+  footprint: '0402'
+  manufacturer: Bourns
+  mpn: CR0402-FX-1002GLF
+  tolerance: 1%
+  pullup: /MISC.IMU_INT
+- ref: R2
+  value: 4.7kohm
+  footprint: '0402'
+  manufacturer: Bourns
+  mpn: CR0402-FX-4701GLF
+  tolerance: 1%
+- ref: R20
+  value: 4.7kohm
+  footprint: '0402'
+  manufacturer: Bourns
+  mpn: CR0402-FX-4701GLF
+  tolerance: 1%
+  pullup: /I2C.SDA
+- ref: R23
+  value: 10kohm
+  footprint: '0402'
+  manufacturer: Bourns
+  mpn: CR0402-FX-1002GLF
+  tolerance: 1%
+- ref: R24
+  value: 100ohm
+  footprint: '0402'
+  manufacturer: Bourns
+  mpn: CR0402-FX-1000GLF
+  tolerance: 1%
+- ref: R25
+  value: 220ohm
+  footprint: '0402'
+  manufacturer: Bourns
+  mpn: CR0402-FX-2200GLF
+  tolerance: 1%
+- ref: R26
+  value: 100ohm
+  footprint: '0402'
+  manufacturer: Bourns
+  mpn: CR0402-FX-1000GLF
+  tolerance: 1%
+- ref: R27
+  value: 1.5kohm
+  footprint: '0402'
+  manufacturer: Bourns
+  mpn: CR0402-FX-1501GLF
+  tolerance: 1%
+- ref: R28
+  value: 22ohm
+  footprint: '0402'
+  manufacturer: Bourns
+  mpn: CR0402-FX-22R0GLF
+  tolerance: 1%
+- ref: R29
+  value: 22ohm
+  footprint: '0402'
+  manufacturer: Bourns
+  mpn: CR0402-FX-22R0GLF
+  tolerance: 1%
+- ref: R3
+  value: 1.5kohm
+  footprint: '0402'
+  manufacturer: Bourns
+  mpn: CR0402-FX-1501GLF
+  tolerance: 1%
+- ref: R30
+  value: 8x22R
+  footprint: R_Array_8x0602
+  mpn: EXB2HV220JV
+  manufacturer: Panasonic
+  tolerance: 5%
+  pin_count: 16
+- ref: R31
+  value: 10kohm
+  footprint: '0402'
+  manufacturer: Bourns
+  mpn: CR0402-FX-1002GLF
+  tolerance: 1%
+- ref: R32
+  value: 10kohm
+  footprint: '0402'
+  manufacturer: Bourns
+  mpn: CR0402-FX-1002GLF
+  tolerance: 1%
+  pullup: /SWD.CLK
+- ref: R33
+  value: 8x22R
+  footprint: R_Array_8x0602
+  mpn: EXB2HV220JV
+  manufacturer: Panasonic
+  tolerance: 5%
+  pin_count: 16
+- ref: R34
+  value: 10kohm
+  footprint: '0402'
+  manufacturer: Bourns
+  mpn: CR0402-FX-1002GLF
+  tolerance: 1%
+  pullup: /SWD.IO
+- ref: R37
+  value: 10kohm
+  footprint: '0402'
+  manufacturer: Bourns
+  mpn: CR0402-FX-1002GLF
+  tolerance: 1%
+  pulldown: /ADC.ADC0EN
+- ref: R38
+  value: 22ohm
+  footprint: '0402'
+  manufacturer: Bourns
+  mpn: CR0402-FX-22R0GLF
+  tolerance: 1%
+- ref: R39
+  value: 22ohm
+  footprint: '0402'
+  manufacturer: Bourns
+  mpn: CR0402-FX-22R0GLF
+  tolerance: 1%
+- ref: R4
+  value: 453kohm
+  footprint: '0402'
+  manufacturer: Bourns
+  mpn: CR0402-FX-4533GLF
+  tolerance: 1%
+  pullup: U1.FB
+- ref: R40
+  value: 22ohm
+  footprint: '0402'
+  manufacturer: Bourns
+  mpn: CR0402-FX-22R0GLF
+  tolerance: 1%
+- ref: R41
+  value: 8x22R
+  footprint: R_Array_8x0602
+  mpn: EXB2HV220JV
+  manufacturer: Panasonic
+  tolerance: 5%
+  pin_count: 16
+- ref: R5
+  value: 100kohm
+  footprint: '0402'
+  manufacturer: Bourns
+  mpn: CR0402-FX-1003GLF
+  tolerance: 1%
+  pulldown: U1.FB
+- ref: R6
+  value: 10kohm
+  footprint: '0402'
+  manufacturer: Bourns
+  mpn: CR0402-FX-1002GLF
+  tolerance: 1%
+  pullup: /SWD.SYS_RST
+- ref: R7
+  value: 22ohm
+  footprint: '0402'
+  manufacturer: Bourns
+  mpn: CR0402-FX-22R0GLF
+  tolerance: 1%
+- ref: R8
+  value: 10kohm
+  footprint: '0402'
+  manufacturer: Bourns
+  mpn: CR0402-FX-1002GLF
+  tolerance: 1%
+  pullup: /SPI_WP
+- ref: R9
+  value: 1.5kohm
+  footprint: '0402'
+  manufacturer: Bourns
+  mpn: CR0402-FX-1501GLF
+  tolerance: 1%
+- ref: S1
+  value: switch
+  footprint: SW_KMR211NGLFS_SMD
+  mpn: KMR211NGLFS
+  manufacturer: C&K
+  pin_count: 4
+  nc_pins: {'2': '2', '4': '4'}
+- ref: S2
+  value: switch
+  footprint: SW_KMR211NGLFS_SMD
+  mpn: KMR211NGLFS
+  manufacturer: C&K
+  pin_count: 4
+  nc_pins: {'2': '2', '4': '4'}
+- ref: U1
+  value: TPS62821DLCR
+  footprint: QFN-8
+  mpn: TPS62821DLCR
+  manufacturer: Texas Instruments
+  pin_count: 8
+  nc_pins: {NC: '4'}
+- ref: U2
+  value: MCP73831
+  footprint: SOT-753
+  mpn: MCP73831T-2ACI/OT
+  manufacturer: Microchip Technology
+  pin_count: 5
+- ref: U3
+  value: GD25Q16CWIGR
+  footprint: WSON-8-1EP_6x5
+  mpn: GD25Q16CWIGR
+  manufacturer: GigaDevice
+  pin_count: 9
+  nc_pins: {NC: '9'}
+- ref: U4
+  value: DPS310
+  footprint: LGA-8
+  mpn: DPS310
+  manufacturer: Infineon
+  pin_count: 8
+  nc_pins: {CSB: '2', SDO: '5'}
+- ref: U5
+  value: MC3635
+  footprint: LGA-10
+  mpn: MC3635
+  manufacturer: mCube
+  pin_count: 10
+  nc_pins: {NC: '3'}
+- ref: U6
+  value: EOSAI-S-PUN64
+  footprint: QFN-64-1EP_8.5x8.5
+  mpn: EOSAI-S-PUN64
+  manufacturer: QuickLogic
+  pin_count: 65
+- ref: X1
+  value: 32.768 kHz
+  footprint: SMD-2
+  mpn: ECS-.327-12.5-34B-TR
+  manufacturer: ECS Inc. International
+nets:
+- name: +3V3
+  pins:
+  - C10.2
+  - C11.2
+  - C12.2
+  - C13.2
+  - C15.2
+  - C17.2
+  - C18.2
+  - C3.2
+  - C4.2
+  - C8.2
+  - C9.1
+  - D4.A
+  - D6.K
+  - J1.1
+  - J6.1
+  - J7.1
+  - L1.2
+  - MIC1.VDD
+  - R10.1
+  - R18.1
+  - R19.1
+  - R20.1
+  - R32.1
+  - R34.1
+  - R4.1
+  - R6.1
+  - R8.1
+  - U3.VCC
+  - U4.VDD
+  - U4.VDDIO
+  - U5.CSN
+  - U5.VDD
+  - U5.VDDIO
+  - U6.AVDD
+  - U6.LDO_VIN@50
+  - U6.LDO_VIN@52
+  - U6.VCCIOA@1
+  - U6.VCCIOA@58
+  - U6.VCCIOB@12
+  - U6.VCCIOB@24
+  - U6.VCCIOB@35
+- name: +VBAT
+  pins: [C2.2, D1.A, J4.2, Q1.S2, R12.1, U2.VBAT]
+- name: +VBUS
+  pins:
+  - C1.2
+  - C5.1
+  - D1.K
+  - D2.1
+  - J5.VBUS
+  - R1.1
+  - U1.EN
+  - U1.VIN
+  - U2.VDD
+- name: /ADC.ADC0
+  pins: [R16.1, R17.1, U6.ADC0]
+- name: /ADC.ADC0EN
+  pins: [Q1.G1, R37.1, U6.FBIO_26]
+- name: /ADC.ADC1
+  pins: [R28.1, U6.ADC1]
+- name: /I2C.SCL
+  pins: [R18.2, R41.7, U4.SCK, U5.SCK_SCL, U6.FBIO_0/SCL_0]
+- name: /I2C.SDA
+  pins: [R20.2, R41.8, U4.SDI, U5.DIN_SDA, U6.FBIO_1/SDA_0]
+- name: /I2S.CLK
+  pins: [R33.5, U6.FBIO_31]
+- name: /I2S.DOUT
+  pins: [R33.4, U6.FBIO_24]
+- name: /I2S.WCLK
+  pins: [R33.3, U6.FBIO_23]
+- name: /IO.IO11
+  pins: [R33.6, U6.FBIO11]
+- name: /IO.IO12
+  pins: [R33.7, U6.FBIO12]
+- name: /IO.IO13
+  pins: [R30.15, U6.FBIO13]
+- name: /IO.IO2
+  pins: [R30.14, U6.FBIO2]
+- name: /IO.IO25
+  pins: [R30.16, U6.FBIO_25]
+- name: /IO.IO30
+  pins: [R29.1, U6.FBIO_30]
+- name: /IO.IO32
+  pins: [R39.2, U6.FBIO_32]
+- name: /IO.IO33
+  pins: [R40.2, U6.FBIO_33]
+- name: /IO.IO4
+  pins: [R33.8, U6.FBIO4]
+- name: /IO.IO43
+  pins: [R41.5, U6.FBIO_43/AP_INTERRUPT]
+- name: /IO.IO8
+  pins: [R14.1, U6.FBIO_8]
+- name: /IO.IO9
+  pins: [R15.1, U6.FBIO_9]
+- name: /LED_B
+  pins: [Q3.D1, R24.1]
+- name: /LED_G
+  pins: [Q3.D2, R26.1]
+- name: /LED_R
+  pins: [Q2.D1, R25.1]
+- name: /MISC.IMU_INT
+  pins: [R19.2, R41.6, U5.INTN, U6.FBIO3/SENSOR_INT_0]
+- name: /MISC.USR_BTN
+  pins: [S2.3, U6.FBIO_6/FCLK]
+- name: /PDM.CKO
+  pins: [MIC1.CLOCK, R33.2, U6.FBIO_29]
+- name: /PDM.DATA
+  pins: [R13.2, R33.1, U6.FBIO_28]
+- name: /PG
+  pins: [C19.2, Q4.G, R1.2, U1.PG]
+- name: /PU_CTRL_USBN
+  pins: [R27.1, U6.FBIO_40/M_SSn1]
+- name: /PU_CTRL_USBP
+  pins: [R9.1, U6.FBIO_37]
+- name: /QLED.B
+  pins: [Q3.G1, U6.FBIO_18]
+- name: /QLED.G
+  pins: [Q3.G2, U6.FBIO_21]
+- name: /QLED.R
+  pins: [Q2.G1, U6.FBIO_22]
+- name: /S3_USB_D_N
+  pins: [R7.1, U6.FBIO_41]
+- name: /S3_USB_D_P
+  pins: [R11.1, U6.FBIO_42]
+- name: /SPIDEV.CLK
+  pins: [R41.4, U6.FBIO_16/SPI_DEVICE_CLK]
+- name: /SPIDEV.CS
+  pins: [R31.1, R41.1, U6.FBIO_20/SPI_DEVICE_SSn]
+- name: /SPIDEV.MISO
+  pins: [R41.3, U6.FBIO_17/SPI_DEVICE_MISO]
+- name: /SPIDEV.MOSI
+  pins: [R23.1, R41.2, U6.FBIO_19/SPI_DEVICE_MOSI]
+- name: /SPIHOST.CLK
+  pins: [R30.13, U3.SCLK, U6.FBIO_34/SPI_HOST_CLK]
+- name: /SPIHOST.CS
+  pins: [U3.nCS, U6.FBIO_39/SPI_HOST_SSn1]
+- name: /SPIHOST.CS2
+  pins: [R38.2, U6.FBIO_27]
+- name: /SPIHOST.MISO
+  pins: [R30.11, U3.SO(IO1), U6.FBIO_36/SPI_HOST_MISO]
+- name: /SPIHOST.MOSI
+  pins: [R30.12, U3.SI(IO0), U6.FBIO_38/SPI_HOST_MOSI]
+- name: /SPI_HOLD
+  pins: [R10.2, U3.nHOLD(IO3)]
+- name: /SPI_WP
+  pins: [R8.2, U3.nWP(IO2)]
+- name: /SWD.CLK
+  pins: [D5.D-, J6.4, R32.2, U6.FBIO_14/SW_DP_CLK]
+- name: /SWD.IO
+  pins: [D5.D+, J6.2, R34.2, U6.FBIO_15/SW_DP_IO]
+- name: /SWD.SYS_RST
+  pins: [D11.D-, J6.10, R6.2, S1.3, U6.SYS_RSTn]
+- name: /UART.RX
+  pins: [R30.10, U6.FBIO_45/SW_DP_CLK]
+- name: /UART.TX
+  pins: [R30.9, U6.FBIO_44/SW_DP_IO]
+- name: /USB.D_N
+  pins: [D3.D-, J5.D-, R27.2, R7.2]
+- name: /USB.D_P
+  pins: [D3.D+, J5.D+, R11.2, R9.2]
+- name: /VDD1
+  pins: [C16.2, U6.VDD1]
+- name: /VDD2
+  pins: [C14.2, U6.VDD2]
+- name: GND
+  pins:
+  - C1.1
+  - C10.1
+  - C11.1
+  - C12.1
+  - C13.1
+  - C14.1
+  - C15.1
+  - C16.1
+  - C17.1
+  - C18.1
+  - C19.1
+  - C2.1
+  - C4.1
+  - C5.2
+  - C6.1
+  - C7.2
+  - C8.1
+  - C9.2
+  - D11.3
+  - D3.3
+  - D5.3
+  - D6.A
+  - J4.1
+  - J5.GND
+  - J5.SHIELD@SH
+  - J6.3
+  - J6.5
+  - J6.9
+  - MIC1.GND
+  - MIC1.SELECT
+  - Q1.S1
+  - Q2.S1
+  - Q2.S2
+  - Q3.S1
+  - Q3.S2
+  - Q4.S
+  - R14.2
+  - R15.2
+  - R17.2
+  - R37.2
+  - R5.1
+  - S1.1
+  - S2.1
+  - U1.AGND
+  - U1.PGND
+  - U2.GND
+  - U3.VSS
+  - U4.GND@1
+  - U4.GND@7
+  - U5.DOUT_A1
+  - U5.GND
+  - U5.VPP
+  - U6.AGND
+  - U6.FSOURCE
+  - U6.GND@65
+  - U6.STM
+- name: Net-(D2-Pad2)
+  pins: [D2.2, R3.2]
+- name: Net-(D4-CB)
+  pins: [D4.CB, R24.2]
+- name: Net-(D4-CG)
+  pins: [D4.CG, R26.2]
+- name: Net-(D4-CR)
+  pins: [D4.CR, R25.2]
+- name: Net-(J1-Pad2)
+  pins: [J1.2, R31.2]
+- name: Net-(J7-Pad2)
+  pins: [J7.2, R23.2]
+- name: Net-(MIC1-DATA)
+  pins: [MIC1.DATA, R13.1]
+- name: Net-(Q1-D1)
+  pins: [Q1.D1, Q1.G2, R12.2]
+- name: Net-(Q1-D2)
+  pins: [Q1.D2, R16.2]
+- name: Net-(Q4-D)
+  pins: [Q4.D, R2.2]
+- name: Net-(U1-FB)
+  pins: [C3.1, R4.2, R5.2, U1.FB]
+- name: Net-(U1-SW)
+  pins: [L1.1, U1.SW]
+- name: Net-(U2-PROG)
+  pins: [R2.1, U2.PROG]
+- name: Net-(U2-STAT)
+  pins: [R3.1, U2.STAT]
+- name: Net-(U6-XTAL_I)
+  pins: [C6.2, U6.XTAL_I, X1.1]
+- name: Net-(U6-XTAL_O)
+  pins: [C7.1, U6.XTAL_O, X1.2]
+positions:
+- ref: C1
+  x: 139.05
+  y: 105.2
+  rot: 180.0
+- ref: C10
+  x: 142.7
+  y: 99.85
+  rot: 180.0
+- ref: C11
+  x: 140.9
+  y: 105.19
+  rot: -90.0
+- ref: C12
+  x: 149.84
+  y: 99.23
+- ref: C13
+  x: 159.05
+  y: 103.52
+  rot: 180.0
+- ref: C14
+  x: 149.65
+  y: 97.45
+  rot: -90.0
+- ref: C15
+  x: 145.31
+  y: 106.32
+- ref: C16
+  x: 151.04
+  y: 97.45
+  rot: -90.0
+- ref: C17
+  x: 157.11
+  y: 108.59
+  rot: 180.0
+- ref: C18
+  x: 168.38
+  y: 112.1
+  rot: 90.0
+- ref: C19
+  x: 125.87
+  y: 110.7
+  rot: 90.0
+- ref: C2
+  x: 136.19
+  y: 103.72
+  rot: 180.0
+- ref: C3
+  x: 135.38
+  y: 111.38
+  rot: -90.0
+- ref: C4
+  x: 136.68
+  y: 111.18
+  rot: -90.0
+- ref: C5
+  x: 128.8
+  y: 102.23
+  rot: 90.0
+- ref: C6
+  x: 156.29
+  y: 99.21
+  rot: 180.0
+- ref: C7
+  x: 152.66
+  y: 97.15
+  rot: 90.0
+- ref: C8
+  x: 148.43
+  y: 100.65
+  rot: -90.0
+- ref: C9
+  x: 159.55
+  y: 106.15
+  rot: 90.0
+- ref: D1
+  x: 126.6
+  y: 99.45
+- ref: D11
+  x: 166.65
+  y: 103.08
+  rot: 90.0
+- ref: D2
+  x: 138.93
+  y: 103.73
+  rot: 180.0
+- ref: D3
+  x: 129.45
+  y: 104.45
+  rot: 180.0
+- ref: D4
+  x: 139.77
+  y: 99.5
+  rot: -90.0
+- ref: D5
+  x: 162.38
+  y: 110.17
+  rot: -90.0
+- ref: D6
+  x: 164.9
+  y: 112.15
+  rot: 180.0
+- ref: J1
+  x: 165.01
+  y: 97.38
+  rot: -90.0
+- ref: J4
+  x: 133.67
+  y: 98.08
+- ref: J5
+  x: 125.04
+  y: 105.0
+  rot: -90.0
+- ref: J6
+  x: 167.16
+  y: 107.54
+  rot: 90.0
+- ref: J7
+  x: 167.55
+  y: 97.38
+  rot: -90.0
+- ref: L1
+  x: 138.38
+  y: 110.73
+  rot: -90.0
+- ref: MIC1
+  x: 161.7
+  y: 105.6
+- ref: Q1
+  x: 145.4
+  y: 99.44
+  rot: 180.0
+- ref: Q2
+  x: 164.64
+  y: 102.83
+  rot: 90.0
+- ref: Q3
+  x: 162.09
+  y: 102.23
+  rot: 90.0
+- ref: Q4
+  x: 127.55
+  y: 110.7
+  rot: -90.0
+- ref: R1
+  x: 136.85
+  y: 105.43
+- ref: R10
+  x: 148.22
+  y: 109.38
+  rot: -90.0
+- ref: R11
+  x: 148.25
+  y: 111.52
+  rot: -90.0
+- ref: R12
+  x: 145.49
+  y: 97.67
+- ref: R13
+  x: 159.56
+  y: 108.14
+  rot: 90.0
+- ref: R14
+  x: 145.31
+  y: 103.63
+  rot: 180.0
+- ref: R15
+  x: 147.48
+  y: 101.45
+  rot: 90.0
+- ref: R16
+  x: 148.3
+  y: 98.6
+  rot: 90.0
+- ref: R17
+  x: 147.47
+  y: 99.45
+  rot: -90.0
+- ref: R18
+  x: 142.18
+  y: 106.62
+- ref: R19
+  x: 140.98
+  y: 102.84
+  rot: 90.0
+- ref: R2
+  x: 129.66
+  y: 105.89
+  rot: 180.0
+- ref: R20
+  x: 143.84
+  y: 106.58
+  rot: 90.0
+- ref: R23
+  x: 162.62
+  y: 99.67
+  rot: -90.0
+- ref: R24
+  x: 139.25
+  y: 102.6
+  rot: 180.0
+- ref: R25
+  x: 142.87
+  y: 97.79
+  rot: 180.0
+- ref: R26
+  x: 142.7
+  y: 98.9
+  rot: 180.0
+- ref: R27
+  x: 149.85
+  y: 113.1
+  rot: 180.0
+- ref: R28
+  x: 151.57
+  y: 112.65
+  rot: -90.0
+- ref: R29
+  x: 153.5
+  y: 112.73
+  rot: -90.0
+- ref: R3
+  x: 135.4
+  y: 105.46
+  rot: 90.0
+- ref: R30
+  x: 156.99
+  y: 111.26
+  rot: 90.0
+- ref: R31
+  x: 162.62
+  y: 97.7
+  rot: 90.0
+- ref: R32
+  x: 162.39
+  y: 108.74
+  rot: 180.0
+- ref: R33
+  x: 172.37
+  y: 100.34
+- ref: R34
+  x: 160.85
+  y: 110.03
+  rot: 90.0
+- ref: R37
+  x: 158.5
+  y: 108.25
+  rot: -90.0
+- ref: R38
+  x: 141.54
+  y: 96.75
+  rot: 180.0
+- ref: R39
+  x: 143.5
+  y: 96.74
+- ref: R4
+  x: 135.4
+  y: 109.44
+  rot: 90.0
+- ref: R40
+  x: 145.47
+  y: 96.75
+  rot: 180.0
+- ref: R41
+  x: 159.6
+  y: 98.64
+  rot: 90.0
+- ref: R5
+  x: 135.39
+  y: 107.45
+  rot: -90.0
+- ref: R6
+  x: 167.27
+  y: 112.1
+  rot: 90.0
+- ref: R7
+  x: 149.36
+  y: 111.54
+  rot: -90.0
+- ref: R8
+  x: 138.37
+  y: 113.11
+- ref: R9
+  x: 150.47
+  y: 111.55
+  rot: -90.0
+- ref: S1
+  x: 131.83
+  y: 112.08
+  rot: 180.0
+- ref: S2
+  x: 131.83
+  y: 108.45
+  rot: 180.0
+- ref: U1
+  x: 137.61
+  y: 107.4
+- ref: U2
+  x: 132.7
+  y: 104.73
+  rot: 90.0
+- ref: U3
+  x: 143.5
+  y: 110.4
+- ref: U4
+  x: 142.93
+  y: 101.89
+  rot: -90.0
+- ref: U5
+  x: 142.77
+  y: 104.55
+  rot: 180.0
+- ref: U6
+  x: 152.36
+  y: 104.99
+  rot: 45.0
+- ref: X1
+  x: 155.15
+  y: 97.48
+  rot: 180.0
+copper_pours:
+- net: +3V3
+  layers: [F.Cu, In2.Cu]
+- net: +VBAT
+  layers: [F.Cu, In2.Cu]
+- net: +VBUS
+  layers: [F.Cu, In2.Cu]
+- net: GND
+  layers: [F.Cu, In1.Cu]

@@ -24,24 +24,22 @@ components:
   value: 10nF
   footprint: 0805
   lcsc: C106844
-  description: Unpolarized capacitor, small symbol
   voltage: 200V
 - ref: C11
   value: 10nF
   footprint: 0805
   lcsc: C106844
-  description: Unpolarized capacitor, small symbol
   voltage: 200V
 - ref: C12
-  value: 1n 2kV
+  value: 1nF
   footprint: '1206'
   lcsc: C9196
-  description: Unpolarized capacitor, small symbol
+  voltage: 2000V
 - ref: C13
-  value: 1n 2kV
+  value: 1nF
   footprint: '1206'
   lcsc: C9196
-  description: Unpolarized capacitor, small symbol
+  voltage: 2000V
 - ref: C14
   value: 68uF
   footprint: Electrolytic-12.5x13.5
@@ -50,19 +48,16 @@ components:
   value: 4.7uF
   footprint: '1206'
   lcsc: C29823
-  description: Unpolarized capacitor, small symbol
   decouples: U2
 - ref: C16
   value: 4.7uF
   footprint: '1206'
   lcsc: C29823
-  description: Unpolarized capacitor, small symbol
   decouples: U2
 - ref: C17
   value: 10nF
   footprint: '0603'
   lcsc: C57112
-  description: Unpolarized capacitor, small symbol
   decouples: U2
 - ref: C18
   value: 4.7uF
@@ -94,45 +89,37 @@ components:
   value: 100pF
   footprint: '0402'
   lcsc: C1546
-  description: Unpolarized capacitor, small symbol
 - ref: C23
   value: 1.5nF
   footprint: '0603'
   lcsc: C1595
-  description: Unpolarized capacitor, small symbol
 - ref: C24
   value: 470nF
   footprint: '0603'
   lcsc: C1623
-  description: Unpolarized capacitor, small symbol
   voltage: 25V
 - ref: C25
   value: 100nF
   footprint: '0603'
   lcsc: C14663
-  description: Unpolarized capacitor, small symbol
 - ref: C26
   value: 1uF
   footprint: 0805
   lcsc: C28323
-  description: Unpolarized capacitor, small symbol
 - ref: C27
   value: 10uF
   footprint: 0805
   lcsc: C440198
-  description: Unpolarized capacitor, small symbol
   decouples: U3
 - ref: C28
   value: 10uF
   footprint: 0805
   lcsc: C440198
-  description: Unpolarized capacitor, small symbol
   decouples: U3
 - ref: C29
   value: 1uF
   footprint: 0805
   lcsc: C28323
-  description: Unpolarized capacitor, small symbol
 - ref: C3
   value: 100nF
   footprint: 0805
@@ -142,42 +129,35 @@ components:
   value: 1uF
   footprint: 0805
   lcsc: C28323
-  description: Unpolarized capacitor, small symbol
 - ref: C4
   value: 10nF
   footprint: 0805
   lcsc: C106844
-  description: Unpolarized capacitor, small symbol
   voltage: 200V
 - ref: C5
   value: 10nF
   footprint: 0805
   lcsc: C106844
-  description: Unpolarized capacitor, small symbol
   voltage: 200V
 - ref: C6
   value: 10nF
   footprint: 0805
   lcsc: C106844
-  description: Unpolarized capacitor, small symbol
   voltage: 200V
 - ref: C7
   value: 10nF
   footprint: 0805
   lcsc: C106844
-  description: Unpolarized capacitor, small symbol
   voltage: 200V
 - ref: C8
   value: 10nF
   footprint: 0805
   lcsc: C106844
-  description: Unpolarized capacitor, small symbol
   voltage: 200V
 - ref: C9
   value: 10nF
   footprint: 0805
   lcsc: C106844
-  description: Unpolarized capacitor, small symbol
   voltage: 200V
 - ref: D1
   value: SMBJ58A 58V
@@ -246,111 +226,90 @@ components:
   value: 47ohm
   footprint: '0603'
   lcsc: C23182
-  description: Resistor, small symbol
 - ref: R10
   value: 75ohm
   footprint: 0805
   lcsc: C20638
-  description: Resistor, small symbol
 - ref: R11
   value: 75ohm
   footprint: 0805
   lcsc: C20638
-  description: Resistor, small symbol
 - ref: R12
   value: 75ohm
   footprint: 0805
   lcsc: C20638
-  description: Resistor, small symbol
 - ref: R13
   value: 48.7kohm
   footprint: '0402'
   lcsc: C26981
-  description: Resistor, small symbol
 - ref: R14
   value: 120kohm
   footprint: '0603'
   lcsc: C25808
-  description: Resistor, small symbol
 - ref: R15
   value: 100ohm
   footprint: '0603'
   lcsc: C22775
-  description: Resistor, small symbol
 - ref: R16
   value: 15mohm
   footprint: '2512'
   lcsc: C520400
-  description: Resistor, small symbol
 - ref: R17
   value: 48.7kohm
   footprint: '0402'
   lcsc: C26981
-  description: Resistor, small symbol
   pulldown: U2.RT
 - ref: R18
   value: 2.26kohm
   footprint: '0603'
   lcsc: C22904
-  description: Resistor, small symbol
   pulldown: U2.FB
 - ref: R19
   value: 5.76kohm
   footprint: '0603'
   lcsc: C23070
-  description: Resistor, small symbol
 - ref: R2
   value: 510mohm
   footprint: 0805
   lcsc: C491234
-  description: Resistor, small symbol
   tolerance: 1%
 - ref: R20
   value: 2.26kohm
   footprint: '0603'
   lcsc: C22904
-  description: Resistor, small symbol
 - ref: R21
   value: 48.7kohm
   footprint: '0402'
   lcsc: C26981
-  description: Resistor, small symbol
 - ref: R3
   value: 510mohm
   footprint: 0805
   lcsc: C491234
-  description: Resistor, small symbol
   tolerance: 1%
 - ref: R4
   value: 22.1ohm
   footprint: '0603'
   lcsc: C22958
-  description: Resistor, small symbol
 - ref: R5
   value: 75ohm
   footprint: 0805
   lcsc: C20638
-  description: Resistor, small symbol
 - ref: R6
   value: 75ohm
   footprint: 0805
   lcsc: C20638
-  description: Resistor, small symbol
 - ref: R7
   value: 75ohm
   footprint: 0805
   lcsc: C20638
-  description: Resistor, small symbol
 - ref: R8
   value: 75ohm
   footprint: 0805
   lcsc: C20638
-  description: Resistor, small symbol
 - ref: R9
   value: 75ohm
   footprint: 0805
   lcsc: C20638
-  description: Resistor, small symbol
 - ref: T1
   value: SM51625EL
   footprint: SM51625EL

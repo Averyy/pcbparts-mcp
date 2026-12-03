@@ -1,0 +1,725 @@
+name: Adafruit Feather RP2350
+slug: adafruit-feather-rp2350
+source: adafruit/Adafruit-Feather-RP2350-PCB
+format: eagle
+description: Feather board (RP2350A) with 8MB QSPI flash, unpopulated PSRAM footprint
+tags: [battery-charging, power-supply]
+key_ics: [RP2350A, MCP73831, RT9080-3.3]
+outline:
+  width_mm: 50.8
+  height_mm: 22.86
+design_rules:
+  layers: 2
+  min_trace: 7mil
+  min_clearance: 7mil
+  min_drill: 8mil
+  min_via: 5mil
+components:
+- ref: C1
+  value: 10uF
+  footprint: 0805
+- ref: C10
+  value: 1uF
+  footprint: '0402'
+  decouples: U1
+- ref: C11
+  value: 1uF
+  footprint: '0402'
+  decouples: U2
+- ref: C12
+  value: 100nF
+  footprint: '0402'
+  decouples: U1
+- ref: C13
+  value: 10uF
+  footprint: '0603'
+  decouples: U1
+- ref: C14
+  value: 100nF
+  footprint: '0402'
+  decouples: U2
+- ref: C15
+  value: 1uF
+  footprint: '0402'
+  decouples: U2
+- ref: C16
+  value: 100nF
+  footprint: '0402'
+  decouples: U2
+- ref: C17
+  value: 1uF
+  footprint: '0402'
+  decouples: U1
+- ref: C18
+  value: 100nF
+  footprint: '0402'
+- ref: C19
+  value: 2.2uF
+  footprint: '0402'
+- ref: C2
+  value: 15pF
+  footprint: '0402'
+- ref: C20
+  value: 10uF
+  footprint: 0805
+- ref: C21
+  value: 2.2uF
+  footprint: '0402'
+- ref: C22
+  value: 100nF
+  footprint: '0402'
+  decouples: U2
+- ref: C3
+  value: 15pF
+  footprint: '0402'
+- ref: C4
+  value: 10uF
+  footprint: 0805
+  decouples: U2
+- ref: C5
+  value: 10uF
+  footprint: '0603'
+  decouples: U4
+- ref: C6
+  value: 100nF
+  footprint: '0402'
+- ref: C7
+  value: 100nF
+  footprint: '0402'
+- ref: C8
+  value: 10uF
+  footprint: '0603'
+- ref: C9
+  value: 100nF
+  footprint: '0402'
+  decouples: U4
+- ref: CHG
+  value: orange LED
+  footprint: '0603'
+- ref: CN2
+  value: 22p TOPCONTACT 0.5mm FPC
+  footprint: FPC_22PIN
+  pin_count: 22
+  nc_pins: {'8': '8', '9': '9'}
+- ref: CONN1
+  value: STEMMA QT
+  footprint: JST_SH4_RA
+  lcsc: C145961
+  pin_count: 6
+- ref: D4
+  value: PMEG2020AEA
+  footprint: SOD-323F
+- ref: DEBUG
+  value: JST_SH3
+  footprint: JST_SH3_RA
+  pin_count: 5
+- ref: JP1
+  value: 1x16 header
+  footprint: 1X16
+  pin_count: 16
+- ref: JP3
+  value: 1x12 header
+  footprint: 1X12
+  pin_count: 12
+- ref: L
+  value: red LED
+  footprint: '0603'
+- ref: L1
+  value: 3.3uH
+  footprint: INDUCTOR_1007
+  mpn: DFE252012F-3R3M=P2
+- ref: LED1
+  value: WS2812B
+  footprint: SK6805_1515
+  lcsc: C2890035
+  pin_count: 4
+  nc_pins: {DO: '3'}
+- ref: Q3
+  value: DMG3415UFY
+  footprint: DFN2015-3
+  description: P-Channel Mosfet
+  pin_count: 3
+- ref: R1
+  value: 200ohm
+  footprint: '0402'
+- ref: R10
+  value: 27ohm
+  footprint: '0402'
+- ref: R11
+  value: 1kohm
+  footprint: '0402'
+- ref: R12
+  value: 5.1kohm
+  footprint: '0402'
+  pulldown: CC2
+- ref: R13
+  value: 5.1kohm
+  footprint: '0402'
+  pulldown: CC1
+- ref: R14
+  value: 10ohm
+  footprint: '0402'
+- ref: R15
+  value: 10kohm
+  footprint: '0402'
+  pullup: PSRAM_CS
+- ref: R16
+  value: 10kohm
+  footprint: '0402'
+  pullup: SDA
+- ref: R17
+  value: 10kohm
+  footprint: '0402'
+  pullup: SCL
+- ref: R2
+  value: 10kohm
+  footprint: '0402'
+- ref: R21
+  value: 10kohm
+  footprint: '0402'
+  pullup: '!RESET'
+- ref: R3
+  value: 10kohm
+  footprint: '0402'
+- ref: R4
+  value: 10kohm
+  footprint: '0402'
+- ref: R5
+  value: 10kohm
+  footprint: '0402'
+  pullup: QSPI_CS
+- ref: R6
+  value: 1kohm
+  footprint: '0402'
+- ref: R7
+  value: 10kohm
+  footprint: '0402'
+- ref: R8
+  value: 5.1kohm
+  footprint: '0402'
+  pulldown: U3.PROG
+- ref: R9
+  value: 27ohm
+  footprint: '0402'
+- ref: SJ1
+  value: solder jumper (NC)
+  footprint: SJ-2
+  description: SMD Solder JUMPER
+- ref: SW1
+  value: KMR2
+  footprint: BTN_RKB2_4.6X2.8
+  description: SMT Tact Switches RKB2
+  pin_count: 4
+- ref: SW2
+  value: KMR2
+  footprint: BTN_RKB2_4.6X2.8
+  description: SMT Tact Switches RKB2
+  pin_count: 4
+- ref: U1
+  value: 8MB QSPI
+  footprint: USON8_4X4
+  description: SOIC8 SPI Flash
+  pin_count: 9
+- ref: U2
+  value: RT9080-3.3
+  footprint: SOT-23-5
+  description: SOT23-5 Fixed Voltage Regulators
+  pin_count: 5
+  nc_pins: {P4: '4'}
+- ref: U3
+  value: MCP73831
+  footprint: SOT-23-5
+  lcsc: C424093
+  description: MCP73831/2 LIPO Charger
+  mpn: MCP73831T-2ACI/OT
+  pin_count: 5
+- ref: X1
+  value: JSTPH
+  footprint: JSTPH2_BATT
+  lcsc: C47647
+  pin_count: 4
+- ref: X2
+  value: RP2350A
+  footprint: QFN60_7MM_REDUCEDEPAD
+  pin_count: 61
+- ref: X6
+  value: USB Type C
+  footprint: USB-C
+  lcsc: C165948
+  description: USB Type-C USB 2.0
+  pin_count: 16
+  nc_pins: {SBU1: A8, SBU2: B8, MT: M1 M2 M3 M4}
+- ref: Y1
+  value: 12MHz/10pF/50ohm
+  footprint: CRYSTAL_2.5X2
+nets:
+- name: '!RESET'
+  pins: [JP1.16, R21.2, SW1.P, SW1.P1, X2./RUN]
+- name: 1.2V
+  pins:
+  - C18.2
+  - C6.2
+  - C7.2
+  - C8.1
+  - L1.1
+  - X2.DVDD
+  - X2.VREG_FB
+- name: 3.3V
+  pins:
+  - C10.1
+  - C11.1
+  - C12.1
+  - C13.1
+  - C14.1
+  - C15.1
+  - C16.1
+  - C17.1
+  - C22.1
+  - C4.1
+  - C5.1
+  - C9.1
+  - CN2.1
+  - CONN1.G$1.V+
+  - JP1.14
+  - JP1.15
+  - LED1.VDD
+  - R1.2
+  - R14.1
+  - R15.2
+  - R16.1
+  - R17.1
+  - R21.1
+  - R5.2
+  - U1.VCC
+  - U2.OUT
+  - X2.IOVDD
+  - X2.QSPI_IOVDD
+  - X2.USB_OTP_VDD
+  - X2.VREG_VIN
+- name: A0
+  pins: [JP1.12, X2.GPIO26/AD0]
+- name: A1
+  pins: [JP1.11, X2.GPIO27/AD1]
+- name: A2
+  pins: [JP1.10, X2.GPIO28/AD2]
+- name: A3
+  pins: [JP1.9, X2.GPIO29/AD3]
+- name: ADC_AVDD
+  pins: [C19.1, R1.1, X2.ADC_AVDD]
+- name: CC1
+  pins: [R13.2, X6.CC1]
+- name: CC2
+  pins: [R12.2, X6.CC2]
+- name: D+
+  pins: [R10.2, X2.USB_D+]
+- name: D-
+  pins: [R9.2, X2.USB_D-]
+- name: D10
+  pins: [CN2.5, JP3.7, X2.SCK1/CTS1/SDA1/PWM5A/GPIO10]
+- name: D11
+  pins: [CN2.6, JP3.6, X2.MOSI1/RTS1/SCL1/PWM5B/GPIO11]
+- name: D24
+  pins: [JP1.8, X2.GPIO24/MISO1/TX1/SDA0/PWM4A]
+- name: D25
+  pins: [JP1.7, X2.GPIO25/CS1/RX1/SCL0/PWM4B/]
+- name: D4
+  pins: [JP3.5, X2.MISO0/TX1/SDA0/PWM2A/GPIO4]
+- name: D5
+  pins: [JP3.10, X2.CS0/RX1/SCL0/PWM2B/GPIO5]
+- name: D6
+  pins: [JP3.9, X2.SCK0/CTS1/SDA1/PWM3A/GPIO6]
+- name: D7
+  pins: [JP3.4, R7.1, X2.MOSI0/RTS1/SCL1/PWM3B/GPIO7]
+- name: D9
+  pins: [JP3.8, X2.CS1/RX1/SCL0/PWM4B/GPIO9]
+- name: EN
+  pins: [JP3.2, R3.1, U2.EN]
+- name: GND
+  pins:
+  - C1.2
+  - C10.2
+  - C11.2
+  - C12.2
+  - C13.2
+  - C14.2
+  - C15.2
+  - C16.2
+  - C17.2
+  - C18.1
+  - C19.2
+  - C2.1
+  - C20.2
+  - C21.2
+  - C22.2
+  - C3.1
+  - C4.2
+  - C5.2
+  - C6.1
+  - C7.1
+  - C8.2
+  - C9.2
+  - CN2.10
+  - CN2.13
+  - CN2.16
+  - CN2.19
+  - CN2.22
+  - CN2.4
+  - CN2.7
+  - CONN1.G$1.GND
+  - CONN1.G$2.MT
+  - CONN1.G$3.MT
+  - DEBUG.G$1.2
+  - DEBUG.G$2.MT
+  - DEBUG.G$3.MT
+  - JP1.13
+  - L.C
+  - LED1.GND
+  - R12.1
+  - R13.1
+  - R4.1
+  - R8.2
+  - SW1.S
+  - SW1.S1
+  - SW2.S
+  - SW2.S1
+  - U1.VSS
+  - U2.GND
+  - U3.VSS
+  - X1.G$1.1
+  - X1.MT1.P$1
+  - X1.MT2.P$1
+  - X2.GND
+  - X2.VREG_PGND
+  - X6.GND
+  class: power
+  trace_width: '0.3048'
+- name: HSTX12
+  pins: [CN2.11, X2.HSTX/MISO1/TX0/SDA0/PWM6A/GPIO12]
+- name: HSTX13
+  pins: [CN2.12, X2.HSTX/CS1/RX0/SCL0/PWM6B/GPIO13]
+- name: HSTX14
+  pins: [CN2.14, X2.HSTX/SCK1/CTS0/SDA1/PWM7A/GPIO14]
+- name: HSTX15
+  pins: [CN2.15, X2.HSTX/MOSI1/RTS0/SCL1/PWM7B/GPIO15]
+- name: HSTX16
+  pins: [CN2.17, X2.HSTX/MISO0/TX0/SDA0/PWM0A/GPIO16]
+- name: HSTX17
+  pins: [CN2.18, X2.HSTX/CS0/RX0/SCL0/PWM0B/GPIO17]
+- name: HSTX18
+  pins: [CN2.20, X2.HSTX/SCK0/CTS0/SDA1/PWM1A/GPIO18]
+- name: HSTX19
+  pins: [CN2.21, X2.XPI_CS1/HSTX/MOSI0/RTS0/SCL1/PWM1B/GPIO19]
+- name: LX
+  pins: [L1.2, X2.VREG_LX]
+- name: MISO
+  pins: [JP1.4, X2.MISO0/TX1/SDA0/PWM2A/GPIO20]
+- name: MOSI
+  pins: [JP1.5, X2.MOSI0/RTS1/SCL1/PWM3B/GPIO23]
+- name: N$1
+  pins: [CHG.C, R2.1]
+- name: N$2
+  pins: [L.A, R7.2]
+- name: N$5
+  pins: [C2.2, X2.XIN, Y1.2]
+- name: N$6
+  pins: [C3.2, R6.1, Y1.1]
+- name: N$7
+  pins: [R6.2, X2.XOUT]
+- name: N$8
+  pins: [SJ1.1, U3.VBAT]
+  class: power
+  trace_width: '0.3048'
+- name: NEOPIX
+  pins: [LED1.DI, X2.CS0/RX1/SCL0/PWM2B/GPIO21]
+- name: PROG
+  pins: [R8.1, U3.PROG]
+- name: PSRAM_CS
+  pins: [JP1.1, R15.1, X2.XIP_CS1/MISO1/TX1/SDA0/PWM4A/GPIO8]
+- name: QSPI_CS
+  pins: [R11.1, R5.1, U1.SSEL, X2.!QSPI_CS]
+- name: QSPI_DATA[0]
+  pins: [U1.MOSI, X2.QSPI_SD0]
+- name: QSPI_DATA[1]
+  pins: [U1.MISO, X2.QSPI_SD1]
+- name: QSPI_DATA[2]
+  pins: [U1.WP#/IO2, X2.QSPI_SD2]
+- name: QSPI_DATA[3]
+  pins: [U1.HOLD#/IO3, X2.QSPI_SD3]
+- name: QSPI_SCK
+  pins: [U1.SCK, X2.QSPI_SCLK]
+- name: RX
+  pins: [JP1.3, X2.CS0/RX0/SCL0/PWM0B/GPIO1]
+- name: SCK
+  pins: [JP1.6, X2.SCK0/CTS1/SDA1/PWM3A/GPIO22]
+- name: SCL
+  pins: [CN2.3, CONN1.G$1.SCL, JP3.11, R17.2, X2.MOSI0/RTS0/SCL1/PWM1B/GPIO3]
+- name: SDA
+  pins: [CN2.2, CONN1.G$1.SDA, JP3.12, R16.2, X2.SCK0/CTS0/SDA1/PWM1A/GPIO2]
+- name: STAT
+  pins: [R2.2, U3.STAT]
+- name: SWCLK
+  pins: [DEBUG.G$1.1, X2.SWCLK]
+- name: SWDIO
+  pins: [DEBUG.G$1.3, X2.SWDIO]
+- name: TX
+  pins: [JP1.2, X2.XPI_CS1/MISO0/TX0/SDA0/PWM0A/GPIO0]
+- name: USBBOOT
+  pins: [R11.2, SW2.P, SW2.P1]
+- name: USB_D+
+  pins: [R10.1, X6.D+]
+- name: USB_D-
+  pins: [R9.1, X6.D-]
+- name: VBAT
+  pins: [C20.1, JP3.1, Q3.D, SJ1.2, X1.G$1.2]
+  class: power
+  trace_width: '0.3048'
+- name: VBUS
+  pins:
+  - CHG.A
+  - D4.A
+  - JP3.3
+  - Q3.G
+  - R4.2
+  - U3.VDD
+  - X6.VBUS
+  class: power
+  trace_width: '0.3048'
+- name: VHI
+  pins: [C1.1, D4.C, Q3.S, R3.2, U2.IN]
+- name: VREG_AVDD
+  pins: [C21.1, R14.2, X2.VREG_AVDD]
+positions:
+- ref: C1
+  x: 20.83
+  y: 18.7
+- ref: C10
+  x: 24.07
+  y: 18.93
+  rot: 180.0
+- ref: C11
+  x: 12.51
+  y: 4.45
+  rot: 90.0
+- ref: C12
+  x: 24.07
+  y: 17.88
+  rot: 180.0
+- ref: C13
+  x: 28.64
+  y: 7.68
+  rot: 270.0
+- ref: C14
+  x: 16.79
+  y: 11.7
+  rot: 180.0
+- ref: C15
+  x: 17.4
+  y: 13.53
+- ref: C16
+  x: 22.54
+  y: 4.25
+  rot: 270.0
+- ref: C17
+  x: 30.48
+  y: 11.18
+- ref: C18
+  x: 16.26
+  y: 9.08
+  rot: 90.0
+- ref: C19
+  x: 27.46
+  y: 4.66
+- ref: C2
+  x: 12.64
+  y: 10.69
+  rot: 90.0
+- ref: C20
+  x: 10.22
+  y: 12.06
+  rot: 180.0
+- ref: C21
+  x: 27.56
+  y: 6.03
+  rot: 270.0
+- ref: C22
+  x: 18.92
+  y: 5.78
+  rot: 270.0
+- ref: C3
+  x: 12.64
+  y: 8.86
+  rot: 270.0
+- ref: C4
+  x: 14.67
+  y: 13.38
+  rot: 180.0
+- ref: C5
+  x: 34.58
+  y: 13.73
+  rot: 180.0
+- ref: C6
+  x: 23.39
+  y: 4.66
+  rot: 90.0
+- ref: C7
+  x: 29.58
+  y: 9.98
+  rot: 180.0
+- ref: C8
+  x: 30.67
+  y: 6.35
+  rot: 180.0
+- ref: C9
+  x: 35.26
+  y: 8.06
+  rot: 180.0
+- ref: CHG
+  x: 1.91
+  y: 5.4
+  rot: 270.0
+- ref: CN2
+  x: 43.18
+  y: 11.3
+  rot: 270.0
+- ref: CONN1
+  x: 37.27
+  y: 10.35
+  rot: 180.0
+- ref: D4
+  x: 5.87
+  y: 20.13
+  rot: 90.0
+- ref: DEBUG
+  x: 37.47
+  y: 5.02
+  rot: 180.0
+- ref: JP1
+  x: 25.4
+  y: 1.27
+  rot: 180.0
+- ref: JP3
+  x: 30.48
+  y: 21.65
+- ref: L
+  x: 1.82
+  y: 17.42
+  rot: 90.0
+- ref: L1
+  x: 30.99
+  y: 8.19
+  rot: 180.0
+- ref: LED1
+  x: 30.91
+  y: 4.42
+- ref: Q3
+  x: 20.89
+  y: 16.74
+  rot: 180.0
+- ref: R1
+  x: 27.44
+  y: 3.7
+- ref: R10
+  x: 7.75
+  y: 11.75
+  rot: 270.0
+- ref: R11
+  x: 19.88
+  y: 4.0
+  rot: 180.0
+- ref: R12
+  x: 5.71
+  y: 5.97
+  rot: 180.0
+- ref: R13
+  x: 5.14
+  y: 16.85
+  rot: 180.0
+- ref: R14
+  x: 28.88
+  y: 4.14
+  rot: 90.0
+- ref: R15
+  x: 40.96
+  y: 18.54
+  rot: 270.0
+- ref: R16
+  x: 37.35
+  y: 8.06
+- ref: R17
+  x: 39.45
+  y: 8.06
+  rot: 180.0
+- ref: R2
+  x: 5.71
+  y: 4.0
+- ref: R21
+  x: 13.14
+  y: 7.43
+  rot: 180.0
+- ref: R3
+  x: 16.64
+  y: 19.01
+- ref: R4
+  x: 5.71
+  y: 5.02
+  rot: 180.0
+- ref: R5
+  x: 25.77
+  y: 18.24
+  rot: 90.0
+- ref: R6
+  x: 16.64
+  y: 10.41
+- ref: R7
+  x: 5.19
+  y: 18.07
+  rot: 180.0
+- ref: R8
+  x: 7.65
+  y: 9.02
+  rot: 90.0
+- ref: R9
+  x: 7.75
+  y: 13.65
+  rot: 90.0
+- ref: SJ1
+  x: 11.24
+  y: 11.81
+  rot: 180.0
+- ref: SW1
+  x: 9.46
+  y: 5.08
+  rot: 180.0
+- ref: SW2
+  x: 15.88
+  y: 5.08
+  rot: 180.0
+- ref: U1
+  x: 29.59
+  y: 17.4
+- ref: U2
+  x: 16.89
+  y: 16.45
+  rot: 180.0
+- ref: U3
+  x: 10.12
+  y: 9.46
+  rot: 90.0
+- ref: X1
+  x: 10.92
+  y: 17.91
+- ref: X2
+  x: 23.18
+  y: 10.16
+  rot: 270.0
+- ref: X6
+  x: 3.87
+  y: 11.43
+  rot: 270.0
+- ref: Y1
+  x: 14.41
+  y: 10.73
+  rot: 90.0
+copper_pours:
+- net: GND
+  layers: [B.Cu, F.Cu]

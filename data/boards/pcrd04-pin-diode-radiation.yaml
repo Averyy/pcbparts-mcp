@@ -132,18 +132,6 @@ components:
 - ref: J7
   value: 2x1 header
   footprint: Straight_2x01
-- ref: M1
-  value: HOLE
-  footprint: MountingHole_3mm
-- ref: M2
-  value: HOLE
-  footprint: MountingHole_3mm
-- ref: M3
-  value: HOLE
-  footprint: MountingHole_3mm
-- ref: M4
-  value: HOLE
-  footprint: MountingHole_3mm
 - ref: M5
   value: BMIS-209-C
   footprint: BMIS-209-C
@@ -283,10 +271,6 @@ nets:
   - J5.2
   - J7.1
   - J7.2
-  - M1.1
-  - M2.1
-  - M3.1
-  - M4.1
   - M5.1
   - M6.1
   - U1.4
@@ -508,18 +492,6 @@ positions:
   x: 166.65
   y: 101.88
   rot: 180.0
-- ref: M1
-  x: 114.58
-  y: 77.75
-- ref: M2
-  x: 165.38
-  y: 77.75
-- ref: M3
-  x: 165.38
-  y: 108.23
-- ref: M4
-  x: 114.58
-  y: 108.23
 - ref: M5
   x: 119.64
   y: 92.52

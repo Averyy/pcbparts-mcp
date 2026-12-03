@@ -1,0 +1,578 @@
+name: ZRAD Z-Wave Reference Design
+slug: zrad-z-wave-reference-design
+source: drzwave/ZRAD
+format: kicad8
+description: 'Z-Wave Alliance reference design (USB controller or end device): Z-Wave SoC (EFR32ZG23) with sub-GHz matching
+  network to an SMA antenna'
+tags: [esd-protection, power-supply, sub-ghz, usb]
+key_ics: [EFR32ZG23, CP2102N]
+outline:
+  width_mm: 120.0
+  height_mm: 120.0
+design_rules:
+  layers: 4
+  min_trace: 0.152mm
+  min_clearance: 0.152mm
+  min_drill: 0.254mm
+  min_via: 0.508mm
+components:
+- ref: BT1
+  value: CR123
+  footprint: 1050_KEY
+  description: CR123A Battery holder with polarity pin
+- ref: C11
+  value: 100nF
+  footprint: '0603'
+  decouples: U2
+- ref: C12
+  value: 4.7uF
+  footprint: 0805
+  decouples: U2
+- ref: C13
+  value: 4.7uF
+  footprint: 0805
+- ref: C14
+  value: 4.7uF
+  footprint: 0805
+- ref: C15
+  value: 1uF
+  footprint: '0603'
+  decouples: U1
+- ref: C16
+  value: 100nF
+  footprint: '0603'
+- ref: C17
+  value: 4.7uF
+  footprint: 0805
+  decouples: U1
+- ref: C18
+  value: 1uF
+  footprint: '0603'
+  decouples: U1
+- ref: C19
+  value: 100nF
+  footprint: '0603'
+- ref: C2
+  value: 220pF
+  footprint: '0402'
+- ref: C3
+  value: 220pF
+  footprint: '0402'
+- ref: C4
+  value: 47pF
+  footprint: '0402'
+- ref: C5
+  value: 1.3pF
+  footprint: '0402'
+- ref: C6
+  value: 1uF
+  footprint: '0603'
+- ref: C7
+  value: 220pF
+  footprint: '0402'
+- ref: C8
+  value: 7.2pF
+  footprint: '0402'
+- ref: C9
+  value: 1.9pF
+  footprint: '0402'
+- ref: D1
+  value: QLSP14RGB_B
+  footprint: LED_QLSP14RGB
+  description: RGB LED, green/red/anode/blue
+  pin_count: 4
+- ref: D2
+  value: SP0503BAHT
+  footprint: SOT-143
+  pin_count: 4
+- ref: J1
+  value: Qwiic connector
+  footprint: JST_SH_SM04B-SRSS-TB_1x04
+  prod_id: CONN-13694
+  description: 4 pin JST 1mm polarized connector for I2C
+  pin_count: 4
+- ref: J2
+  value: coaxial connector
+  footprint: SMA_Wurth_60312002114503_Vertical
+- ref: J3
+  value: 2x5 1.27mm header
+  footprint: Tag-Connect_TC2050-IDC-NL_2x05
+  pin_count: 10
+- ref: J5
+  value: 1x5 2.54mm header
+  footprint: 1X5_P2.54mm
+  pin_count: 5
+- ref: J6
+  value: 1x2 2.54mm header
+  footprint: 1X2_P2.54mm
+- ref: J7
+  value: 1x5 2.54mm header
+  footprint: 1X5_P2.54mm
+  pin_count: 5
+- ref: J8
+  value: USB-C
+  footprint: USB-C
+  description: USB 2.0-only 16P Type-C Receptacle connector
+  pin_count: 17
+  nc_pins: {SBU1: A8, SBU2: B8}
+- ref: L1
+  value: 33@100
+  footprint: '0603'
+- ref: L2
+  value: 1.3nH
+  footprint: '0402'
+- ref: L3
+  value: 13nH
+  footprint: '0402'
+- ref: L4
+  value: 1.5nH
+  footprint: '0402'
+- ref: L5
+  value: 33@100
+  footprint: '0603'
+- ref: L6
+  value: 18nH
+  footprint: '0402'
+- ref: L7
+  value: 2.2uH
+  footprint: '0603'
+- ref: L8
+  value: 33@100
+  footprint: '0603'
+- ref: R1
+  value: 820ohm
+  footprint: '0603'
+- ref: R10
+  value: 5.1kohm
+  footprint: '0603'
+  pulldown: J8.CC1
+- ref: R2
+  value: 1.2kohm
+  footprint: '0603'
+- ref: R3
+  value: 1kohm
+  footprint: '0603'
+- ref: R4
+  value: 100ohm
+  footprint: '0603'
+- ref: R5
+  value: 100ohm
+  footprint: '0603'
+- ref: R6
+  value: 47.5kohm
+  footprint: '0603'
+  pulldown: U3.VBUS
+- ref: R7
+  value: 22.1kohm
+  footprint: '0603'
+- ref: R8
+  value: 5.1kohm
+  footprint: '0603'
+  pulldown: J8.CC2
+- ref: R9
+  value: 1kohm
+  footprint: '0603'
+- ref: SW1
+  value: PTS810
+  footprint: SW_SPST_PTS810
+- ref: SW2
+  value: PTS810
+  footprint: SW_SPST_PTS810
+- ref: U1
+  value: EFR32ZG23B020F512GM48
+  footprint: QFN-48-1EP_6x6
+  description: ARM M33 SubGHz Radio +20dBm 512K Flash 64KRAM Z-Wave QFN-48
+  mpn: EFR32ZG23B020F512GM48
+  manufacturer: Silicon Labs
+  pin_count: 49
+  nc_pins: {PC03: '4', PC08: '9', PC09: '10', SUBG_I1: '16', SUBG_O1: '18', PB03: '21', PB01: '23', PA06_TD2: '31', PA07_TD3: '32',
+    PD05_PSYNC: '43'}
+- ref: U2
+  value: AP2127K-3.3
+  footprint: SOT-23-5
+  pin_count: 5
+  nc_pins: {NC: '4'}
+- ref: U3
+  value: CP2102N-A02-GQFN24
+  footprint: QFN-24-1EP_4x4
+  description: USB to UART master bridge, QFN-24
+  mpn: CP2102N-A02-GQFN24R
+  pin_count: 25
+  nc_pins: {nRI/CLK: '1', NC@10: '10', nWAKEUP/GPIO.3: '11', nRXT/GPIO.1: '13', nTXT/GPIO.0: '14', nSUSPEND: '15', NC@16: '16',
+    SUSPEND: '17', nCTS: '18', nRTS: '19', nDSR: '22', nDTR: '23', nDCD: '24'}
+- ref: Y1
+  value: 32768Hz
+  footprint: SMD3215
+- ref: Y2
+  value: 39MHz 10ppm
+  footprint: SMD3225
+  pin_count: 4
+nets:
+- name: +1V8
+  pins: [C17.2, C18.2, L5.1, L7.2, U1.DVDD]
+- name: +3.3V
+  pins:
+  - BT1.+
+  - C11.2
+  - C12.2
+  - C15.2
+  - D1.A
+  - J1.Pin_2
+  - J3.Pin_1
+  - J5.Pin_1
+  - L1.1
+  - U1.AVDD
+  - U1.IOVDD
+  - U1.VREGVDD
+  - U2.VOUT
+- name: /DECOUPLE
+  pins: [C6.1, U1.DECOUPLE]
+- name: /DMINUS
+  pins: [D2.K@3, J8.D-@A7, J8.D-@B7, U3.D-]
+- name: /DPLUS
+  pins: [D2.K@2, J8.D+@A6, J8.D+@B6, U3.D+]
+- name: /I2CSCL
+  pins: [J1.Pin_4, U1.PB00]
+- name: /I2CSDA
+  pins: [J1.Pin_3, U1.PB02]
+- name: /LED_BLUE
+  pins: [R1.2, U1.PC04]
+- name: /LED_GREEN
+  pins: [R3.2, U1.PA00]
+- name: /LED_RED
+  pins: [R2.2, U1.PA10]
+- name: /PC00
+  pins: [J5.Pin_3, U1.PC00]
+- name: /PC01
+  pins: [J7.Pin_1, U1.PC01]
+- name: /PC02
+  pins: [J7.Pin_2, U1.PC02]
+- name: /PC06
+  pins: [J7.Pin_3, U1.PC06]
+- name: /PC07
+  pins: [J5.Pin_2, U1.PC07]
+- name: /PD02
+  pins: [J5.Pin_4, U1.PD02]
+- name: /PD03
+  pins: [J7.Pin_4, U1.PD03]
+- name: /PTIDATA
+  pins: [U1.PD04_PDATA, U3.RS485/GPIO.2]
+- name: /RF
+  pins: [C4.2, J2.In]
+- name: /RF50
+  pins: [C4.1, C7.2, L6.2]
+- name: /RFRX
+  pins: [L6.1, U1.SUBG_I0]
+- name: /RFTX1
+  pins: [C9.1, L4.1, U1.SUBG_O0]
+- name: /RFTX2
+  pins: [C9.2, L2.1, L4.2]
+- name: /RFTX3
+  pins: [C8.1, L2.2, L3.1]
+- name: /RFTX4
+  pins: [C5.1, C7.1, L3.2]
+- name: /SWCLK
+  pins: [J3.Pin_8, U1.PA01_SWCLK]
+- name: /SWDIO
+  pins: [J3.Pin_7, U1.PA02_SWDIO]
+- name: /SWO
+  pins: [J3.Pin_6, U1.PA03_SWO]
+- name: /TCLK
+  pins: [J3.Pin_9, U1.PA04_TCLK]
+- name: /TD1
+  pins: [J3.Pin_10, U1.PA05_TD1]
+- name: /VBUS_5V
+  pins:
+  - C14.2
+  - C16.2
+  - D2.K@4
+  - J8.VBUS@A4
+  - J8.VBUS@A9
+  - J8.VBUS@B4
+  - J8.VBUS@B9
+  - R7.1
+  - U2.EN
+  - U2.VIN
+  - U3.VREGIN
+- name: /VCOMRX
+  pins: [J3.Pin_4, R4.2, U1.PA09_URX]
+- name: /VCOMTX
+  pins: [J3.Pin_5, R5.2, U1.PA08_UTX]
+- name: /VREGSW
+  pins: [L7.1, U1.VREGSW]
+- name: /nLEARN
+  pins: [SW1.2@2, U1.PC05]
+- name: /nRESET
+  pins: [J3.Pin_3, SW2.2@2, U1.nRESET]
+- name: GND
+  pins:
+  - BT1.-
+  - C11.1
+  - C12.1
+  - C13.1
+  - C14.1
+  - C15.1
+  - C16.1
+  - C17.1
+  - C18.1
+  - C19.1
+  - C2.1
+  - C3.2
+  - C5.2
+  - C6.2
+  - C8.2
+  - D2.A
+  - J1.Pin_1
+  - J2.Ext@2
+  - J3.Pin_2
+  - J5.Pin_5
+  - J6.Pin_1
+  - J6.Pin_2
+  - J7.Pin_5
+  - J8.GND@A1
+  - J8.GND@A12
+  - J8.GND@B1
+  - J8.GND@B12
+  - L8.2
+  - R10.2
+  - R6.1
+  - R8.2
+  - SW1.1@1
+  - SW2.1@1
+  - U1.PAD
+  - U1.RFVSS
+  - U1.VREGVSS
+  - U2.GND
+  - U3.GND@2
+  - U3.GND@25
+  - Y2.2
+  - Y2.4
+- name: Net-(D1-BK)
+  pins: [D1.BK, R2.1]
+- name: Net-(D1-GK)
+  pins: [D1.GK, R3.1]
+- name: Net-(D1-RK)
+  pins: [D1.RK, R1.1]
+- name: Net-(J8-CC1)
+  pins: [J8.CC1, R10.1]
+- name: Net-(J8-CC2)
+  pins: [J8.CC2, R8.1]
+- name: Net-(J8-SHIELD)
+  pins: [J8.SHIELD@S1, L8.1]
+- name: Net-(U1-HFXTAL_I)
+  pins: [U1.HFXTAL_I, Y2.3]
+- name: Net-(U1-HFXTAL_O)
+  pins: [U1.HFXTAL_O, Y2.1]
+- name: Net-(U1-PAVDD)
+  pins: [C2.2, L1.2, U1.PAVDD]
+- name: Net-(U1-PD00_LFXO)
+  pins: [U1.PD00_LFXO, Y1.2]
+- name: Net-(U1-PD01_LFXI)
+  pins: [U1.PD01_LFXI, Y1.1]
+- name: Net-(U1-RFVDD)
+  pins: [C3.1, L5.2, U1.RFVDD]
+- name: Net-(U3-RXD)
+  pins: [R5.1, U3.RXD]
+- name: Net-(U3-TXD)
+  pins: [R4.1, U3.TXD]
+- name: Net-(U3-VBUS)
+  pins: [R6.2, R7.2, U3.VBUS]
+- name: Net-(U3-VDD)
+  pins: [C13.2, C19.2, R9.2, U3.VDD, U3.VIO]
+- name: Net-(U3-nRST)
+  pins: [R9.1, U3.nRST]
+positions:
+- ref: BT1
+  x: 200.25
+  y: 63.08
+- ref: C11
+  x: 198.6
+  y: 120.6
+- ref: C12
+  x: 203.2
+  y: 120.6
+  rot: 180.0
+- ref: C13
+  x: 207.2
+  y: 129.0
+  rot: 180.0
+- ref: C14
+  x: 207.35
+  y: 134.2
+  rot: 180.0
+- ref: C15
+  x: 201.4
+  y: 114.4
+  rot: 180.0
+- ref: C16
+  x: 207.2
+  y: 132.4
+  rot: 180.0
+- ref: C17
+  x: 199.6
+  y: 118.2
+  rot: 180.0
+- ref: C18
+  x: 199.6
+  y: 116.0
+  rot: 180.0
+- ref: C19
+  x: 207.2
+  y: 130.8
+  rot: 180.0
+- ref: C2
+  x: 195.2
+  y: 104.6
+- ref: C3
+  x: 206.8
+  y: 102.4
+  rot: 90.0
+- ref: C4
+  x: 200.5
+  y: 94.5
+  rot: 90.0
+- ref: C5
+  x: 199.0
+  y: 98.0
+  rot: 180.0
+- ref: C6
+  x: 194.8
+  y: 111.2
+  rot: 180.0
+- ref: C7
+  x: 200.0
+  y: 97.0
+- ref: C8
+  x: 198.0
+  y: 100.0
+  rot: 180.0
+- ref: C9
+  x: 200.0
+  y: 102.58
+  rot: 90.0
+- ref: D1
+  x: 177.41
+  y: 123.45
+- ref: D2
+  x: 202.5
+  y: 136.08
+  rot: -90.0
+- ref: J1
+  x: 175.8
+  y: 88.6
+  rot: -90.0
+- ref: J2
+  x: 201.0
+  y: 88.08
+- ref: J3
+  x: 177.37
+  y: 104.54
+  rot: -90.0
+- ref: J5
+  x: 224.0
+  y: 97.0
+- ref: J6
+  x: 176.0
+  y: 117.08
+  rot: 90.0
+- ref: J7
+  x: 224.0
+  y: 123.16
+  rot: 180.0
+- ref: J8
+  x: 201.0
+  y: 144.41
+- ref: L1
+  x: 195.0
+  y: 103.0
+- ref: L2
+  x: 199.0
+  y: 101.0
+  rot: 180.0
+- ref: L3
+  x: 199.0
+  y: 99.0
+- ref: L4
+  x: 201.0
+  y: 102.56
+  rot: 90.0
+- ref: L5
+  x: 205.2
+  y: 102.2
+  rot: -90.0
+- ref: L6
+  x: 202.4
+  y: 102.56
+  rot: 90.0
+- ref: L7
+  x: 198.2
+  y: 114.4
+- ref: L8
+  x: 210.0
+  y: 143.0
+  rot: 90.0
+- ref: R1
+  x: 181.5
+  y: 125.2
+- ref: R10
+  x: 194.4
+  y: 137.6
+  rot: 180.0
+- ref: R2
+  x: 181.5
+  y: 121.5
+- ref: R3
+  x: 181.5
+  y: 123.5
+- ref: R4
+  x: 195.2
+  y: 131.0
+  rot: 180.0
+- ref: R5
+  x: 195.2
+  y: 129.4
+  rot: 180.0
+- ref: R6
+  x: 207.2
+  y: 137.6
+- ref: R7
+  x: 207.2
+  y: 136.0
+- ref: R8
+  x: 194.4
+  y: 136.0
+  rot: 180.0
+- ref: R9
+  x: 207.2
+  y: 127.2
+- ref: SW1
+  x: 223.0
+  y: 88.08
+- ref: SW2
+  x: 182.0
+  y: 96.5
+- ref: U1
+  x: 201.63
+  y: 107.88
+  rot: 180.0
+- ref: U2
+  x: 202.0
+  y: 124.4
+  rot: 90.0
+- ref: U3
+  x: 201.0
+  y: 130.5
+  rot: 90.0
+- ref: Y1
+  x: 207.0
+  y: 114.0
+  rot: 180.0
+- ref: Y2
+  x: 210.2
+  y: 104.0
+copper_pours:
+- net: GND
+  layers: [B.Cu, F.Cu, In1.Cu, In2.Cu]
+- net: ''
+  layers: [F.Cu, In1.Cu, In2.Cu]
+  keepout: true

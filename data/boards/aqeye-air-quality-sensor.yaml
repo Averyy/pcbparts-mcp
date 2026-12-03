@@ -243,7 +243,6 @@ components:
   footprint: L_Changjiang_FNR6020S
   mpn: CD54-1R0M
   manufacturer: SHUOXING
-  description: Inductor, small symbol
 - ref: R1
   value: 1kohm
   footprint: '0402'

@@ -1,0 +1,290 @@
+name: SparkFun Qwiic Gas Sensor GM-702B
+slug: sparkfun-qwiic-gas-sensor-gm-702b
+source: sparkfun/SparkFun_Qwiic_Gas_Sensors_GM-X02B
+format: kicad10
+description: Qwiic MEMS gas sensor (GM-702B) read by a 10-bit I2C ADC (ADC101C021)
+tags: [adc-dac, power-supply, sensors]
+key_ics: [GM-702B, ADC101C021, RT9080N-08]
+outline:
+  width_mm: 25.4
+  height_mm: 25.4
+design_rules:
+  layers: 2
+  min_trace: 0.152mm
+  min_clearance: 0.152mm
+  min_drill: 0.3mm
+  min_via: 0.5mm
+components:
+- ref: C1
+  value: 100nF
+  footprint: '0603'
+  prod_id: CAP-00810
+  voltage: 25V
+  tolerance: 20%
+- ref: C2
+  value: 1uF
+  footprint: '0603'
+  prod_id: CAP-13930
+  voltage: 16V
+  tolerance: 10%
+- ref: C3
+  value: 1uF
+  footprint: '0603'
+  prod_id: CAP-13930
+  voltage: 16V
+  tolerance: 10%
+  decouples: IC2
+- ref: C4
+  value: 100nF
+  footprint: '0603'
+  prod_id: CAP-00810
+  voltage: 25V
+  tolerance: 20%
+  decouples: U1
+- ref: C5
+  value: 100nF
+  footprint: '0603'
+  prod_id: CAP-00810
+  voltage: 25V
+  tolerance: 20%
+  decouples: IC3
+- ref: D1
+  value: red LED
+  footprint: '0603'
+  prod_id: DIO-17976
+- ref: IC2
+  value: RT9080N-08
+  footprint: SOT-23-5
+  height: '1'
+  manufacturer: RICHTEK
+  mpn: RT9080N-08GJ5
+  mouser: 835-RT9080N-08GJ5
+  prod_id: VREG-28767
+  description: LDO Voltage Regulators 2 A IQ, 600mA Low-Dropout Linear Regulator
+  pin_count: 5
+- ref: IC3
+  value: ADC101C021
+  footprint: TSSOP-8
+  height: '1.1'
+  manufacturer: Texas Instruments
+  mpn: ADC101C021CIMM/NOPB
+  mouser: 926-AD101C021CIMMNPB
+  arrow: ADC101C021CIMM/NOPB
+  prod_id: IC-28770
+  description: I2C-Compatible, 10-Bit Analog-to-Digital Converter (ADC) with Alert Pin
+  pin_count: 8
+- ref: J1
+  value: Qwiic connector
+  footprint: JST_1x04
+  prod_id: CONN-13694
+  description: 4 pin JST 1mm polarized connector for I2C
+  pin_count: 6
+  nc_pins: {NC@NC1: NC1, NC@NC2: NC2}
+- ref: J2
+  value: Qwiic connector
+  footprint: JST_1x04
+  prod_id: CONN-13694
+  description: 4 pin JST 1mm polarized connector for I2C
+  pin_count: 6
+  nc_pins: {NC@NC1: NC1, NC@NC2: NC2}
+- ref: J3
+  value: 1x6 2.54mm header
+  footprint: 1x06_P2.54mm
+  description: Basic 0.1" PTH
+  pin_count: 6
+- ref: JP1
+  value: LED
+  footprint: SJ-2
+  description: Solder Jumper, 2-pole, closed/bridged
+- ref: JP2
+  value: "I\xB2C"
+  footprint: SJ-3
+  description: Solder Jumper, 3-pole, pins 1+2+3 closed/bridged
+  pin_count: 3
+- ref: JP3
+  value: ADR0
+  footprint: SJ-3
+  description: 3-pole Solder Jumper, pins 1+2 closed/bridged
+  pin_count: 3
+- ref: JP4
+  value: ADR1
+  footprint: SJ-3
+  description: 3-pole Solder Jumper, pins 1+2 closed/bridged
+  pin_count: 3
+- ref: R1
+  value: 21.3kohm
+  footprint: '0603'
+  prod_id: RES-29206
+- ref: R2
+  value: 10kohm
+  footprint: '0603'
+  prod_id: RES-00824
+  pulldown: IC2.SNS
+- ref: R3
+  value: 4.7kohm
+  footprint: '0603'
+  prod_id: RES-07857
+- ref: R4
+  value: 2.2kohm
+  footprint: '0603'
+  prod_id: RES-08272
+- ref: R5
+  value: 2.2kohm
+  footprint: '0603'
+  prod_id: RES-08272
+- ref: R6
+  value: 4.7kohm
+  footprint: '0603'
+  prod_id: RES-07857
+- ref: U1
+  value: GM-702B
+  footprint: GM-X02
+  prod_id: IC-29208
+  pin_count: 8
+  nc_pins: {NC@2: '2', NC@4: '4', NC@6: '6', NC@8: '8'}
+nets:
+- name: 3.3V
+  pins:
+  - C3.1
+  - C4.1
+  - C5.1
+  - IC2.EN
+  - IC2.VIN
+  - IC3.VA
+  - J1.Pin_2
+  - J2.Pin_2
+  - J3.Pin_2
+  - JP1.B
+  - JP2.B
+  - JP3.C
+  - JP4.A
+  - U1.S+
+- name: ADR0
+  pins: [IC3.ADR0, JP3.B]
+- name: ADR1
+  pins: [IC3.ADR1, JP4.B]
+- name: ALERT
+  pins: [IC3.ALERT, J3.Pin_6]
+- name: GND
+  pins:
+  - C1.2
+  - C2.2
+  - C3.2
+  - C4.2
+  - C5.2
+  - D1.K
+  - IC2.GND
+  - IC3.GND
+  - J1.Pin_1
+  - J2.Pin_1
+  - J3.Pin_1
+  - JP3.A
+  - JP4.C
+  - R2.1
+  - R6.1
+  - U1.H-
+- name: Net-(D1-A)
+  pins: [D1.A, R3.1]
+- name: Net-(IC2-SNS)
+  pins: [IC2.SNS, R1.1, R2.2]
+- name: Net-(JP1-A)
+  pins: [JP1.A, R3.2]
+- name: Net-(JP2-A)
+  pins: [JP2.A, R5.2]
+- name: Net-(JP2-C)
+  pins: [JP2.C, R4.2]
+- name: SCL
+  pins: [IC3.SCL, J1.Pin_4, J2.Pin_4, J3.Pin_4, R4.1]
+- name: SDA
+  pins: [IC3.SDA, J1.Pin_3, J2.Pin_3, J3.Pin_3, R5.1]
+- name: VH
+  pins: [C1.1, C2.1, IC2.VOUT, R1.2, U1.H+]
+- name: VOUT
+  pins: [IC3.VIN, J3.Pin_5, R6.2, U1.S-]
+positions:
+- ref: C1
+  x: 131.84
+  y: 92.07
+  rot: -90.0
+- ref: C2
+  x: 131.2
+  y: 94.61
+  rot: 180.0
+- ref: C3
+  x: 139.46
+  y: 97.15
+  rot: 90.0
+- ref: C4
+  x: 140.09
+  y: 92.07
+  rot: -90.0
+- ref: C5
+  x: 131.2
+  y: 100.65
+  rot: 90.0
+- ref: D1
+  x: 126.12
+  y: 102.87
+- ref: IC2
+  x: 135.97
+  y: 97.15
+  rot: 180.0
+- ref: IC3
+  x: 135.97
+  y: 100.96
+  rot: 180.0
+- ref: J1
+  x: 143.9
+  y: 98.11
+  rot: 90.0
+- ref: J2
+  x: 128.03
+  y: 98.11
+  rot: -90.0
+- ref: J3
+  x: 129.62
+  y: 109.54
+- ref: JP1
+  x: 129.62
+  y: 103.82
+  side: back
+- ref: JP2
+  x: 135.97
+  y: 103.19
+  rot: 90.0
+  side: back
+- ref: JP3
+  x: 140.41
+  y: 100.65
+  rot: 90.0
+  side: back
+- ref: JP4
+  x: 131.52
+  y: 100.65
+  rot: -90.0
+  side: back
+- ref: R1
+  x: 132.79
+  y: 97.15
+  rot: 90.0
+- ref: R2
+  x: 131.2
+  y: 97.15
+  rot: 90.0
+- ref: R3
+  x: 126.12
+  y: 104.46
+- ref: R4
+  x: 137.87
+  y: 104.14
+- ref: R5
+  x: 133.74
+  y: 104.14
+  rot: 180.0
+- ref: R6
+  x: 140.73
+  y: 94.61
+  rot: 180.0
+- ref: U1
+  x: 135.97
+  y: 92.07

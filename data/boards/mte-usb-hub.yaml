@@ -2,9 +2,9 @@ name: MTE USB Hub
 slug: mte-usb-hub
 source: MicroType-Engineering/MTE_USB_HUB
 format: kicad6
-description: USB 3.2 Gen1 hub (USB7206) with USB-C PD negotiation (HD3SS3220), multi-rail power tree
+description: USB 3.2 Gen1 hub (USB7206) with a USB-C upstream port controller and SuperSpeed mux (HD3SS3220)
 tags: [usb]
-key_ics: [USB7206, HD3SS3220]
+key_ics: [USB7206, HD3SS3220, UCS2114, LM3150, TPS563207]
 outline:
   width_mm: 100.0
   height_mm: 114.0
@@ -325,6 +325,7 @@ components:
   value: 1uF
   footprint: CAPACITOR_0402N
   mpn: CC0402KRX5R7BB105
+  decouples: U?1
 - ref: C7
   value: 100nF
   footprint: CAPACITOR_0402N
@@ -333,6 +334,29 @@ components:
   value: 1uF
   footprint: CAPACITOR_0402N
   mpn: CC0402KRX5R7BB105
+  decouples: U?1
+- ref: C71
+  value: 10uF
+  footprint: CAPACITOR_0805N
+  manufacturer: Murata Electronics
+  mpn: GRM21BR61H106ME43
+  decouples: U5
+- ref: C72
+  value: 10uF
+  footprint: CAPACITOR_0805N
+  manufacturer: Murata Electronics
+  mpn: GRM21BR61H106ME43
+  decouples: U5
+- ref: C73
+  value: 10uF
+  footprint: CAPACITOR_0805N
+  manufacturer: Murata Electronics
+  mpn: GRM21BR61H106ME43
+- ref: C74
+  value: 10uF
+  footprint: CAPACITOR_0805N
+  manufacturer: Murata Electronics
+  mpn: GRM21BR61H106ME43
 - ref: C75
   value: 2.2uF
   footprint: CAPACITOR_0402N
@@ -367,6 +391,26 @@ components:
   footprint: CAPACITOR_0805N
   manufacturer: Murata Electronics
   mpn: GRM21BR61H106ME43
+- ref: C81
+  value: 10uF
+  footprint: CAPACITOR_0805N
+  manufacturer: Murata Electronics
+  mpn: GRM21BR61H106ME43
+- ref: C82
+  value: 10uF
+  footprint: CAPACITOR_0805N
+  manufacturer: Murata Electronics
+  mpn: GRM21BR61H106ME43
+- ref: C83
+  value: 10uF
+  footprint: CAPACITOR_0805N
+  manufacturer: Murata Electronics
+  mpn: GRM21BR61H106ME43
+- ref: C84
+  value: 10uF
+  footprint: CAPACITOR_0805N
+  manufacturer: Murata Electronics
+  mpn: GRM21BR61H106ME43
 - ref: C9
   value: 100nF
   footprint: CAPACITOR_0402N
@@ -381,6 +425,48 @@ components:
   manufacturer: ON Semiconductor
   pin_count: 10
 - ref: D11
+  value: ESD9X3.3ST5G
+  footprint: SODFL1006X43N
+  manufacturer: ON Semiconductor
+- ref: D12
+  value: ESD8004MUTAG
+  footprint: ESD8004MUTAG
+  manufacturer: ON Semiconductor
+  pin_count: 10
+- ref: D13
+  value: ESD8004MUTAG
+  footprint: ESD8004MUTAG
+  manufacturer: ON Semiconductor
+  pin_count: 10
+- ref: D14
+  value: ESD9X3.3ST5G
+  footprint: SODFL1006X43N
+  manufacturer: ON Semiconductor
+- ref: D15
+  value: ESD8004MUTAG
+  footprint: ESD8004MUTAG
+  manufacturer: ON Semiconductor
+  pin_count: 10
+- ref: D16
+  value: ESD8004MUTAG
+  footprint: ESD8004MUTAG
+  manufacturer: ON Semiconductor
+  pin_count: 10
+- ref: D17
+  value: ESD9X3.3ST5G
+  footprint: SODFL1006X43N
+  manufacturer: ON Semiconductor
+- ref: D2
+  value: ESD8004MUTAG
+  footprint: ESD8004MUTAG
+  manufacturer: ON Semiconductor
+  pin_count: 10
+- ref: D3
+  value: ESD8004MUTAG
+  footprint: ESD8004MUTAG
+  manufacturer: ON Semiconductor
+  pin_count: 10
+- ref: D4
   value: ESD9X3.3ST5G
   footprint: SODFL1006X43N
   manufacturer: ON Semiconductor
@@ -672,6 +758,16 @@ components:
   manufacturer: Yageo
   mpn: RC0402JR-0747KL
   pulldown: U1.SLV_I2C_CLK
+- ref: R?1
+  value: 390ohm
+  footprint: RESISTOR_0402N
+  manufacturer: Yageo
+  mpn: RC0402FR-07390RL
+- ref: R?2
+  value: 240ohm
+  footprint: RESISTOR_0402N
+  manufacturer: Yageo
+  mpn: RC0402JR-07240RL
 - ref: U1
   value: USB7206
   footprint: QFN101P40_1200X1200X90L60X20T800N
@@ -693,10 +789,19 @@ components:
   value: LM3150MH
   footprint: SOP15P65_500X640X110L60X24T310X300N
   pin_count: 15
+- ref: U5
+  value: UCS2114
+  footprint: UCS2114
+  pin_count: 20
 - ref: U6
   value: UCS2114
   footprint: UCS2114
   pin_count: 20
+- ref: U?1
+  value: LM317DCYR
+  footprint: SOT223-4P230_700X180L80X75N
+  manufacturer: Texas Instruments
+  pin_count: 4
 - ref: Y1
   value: 25MHz
   footprint: RH100-12.000-10-2020-EXT-TR
@@ -748,6 +853,7 @@ nets:
   - R27.1
   - R28.1
   - R29.1
+  - R?2.1
   - U1.VDD33@26
   - U1.VDD33@43
   - U1.VDD33@53
@@ -761,6 +867,8 @@ nets:
   - U1.~PRT_DIS_6_M
   - U1.~PRT_DIS_6_P
   - U2.VCC33
+  - U?1.OUTPUT@2
+  - U?1.OUTPUT@4
 - name: +5V
   pins:
   - C37.1
@@ -770,6 +878,8 @@ nets:
   - C67.1
   - C68.1
   - C69.1
+  - C71.1
+  - C72.1
   - C77.1
   - C78.1
   - D1.K
@@ -783,12 +893,19 @@ nets:
   - Q2.D@8
   - R36.1
   - U2.VDD5
+  - U5.COMM_ILIM
+  - U5.VDD
+  - U5.VS@10
+  - U5.VS@9
+  - U5.V_S@6
+  - U5.V_S@7
   - U6.COMM_ILIM
   - U6.VDD
   - U6.VS@10
   - U6.VS@9
   - U6.V_S@6
   - U6.V_S@7
+  - U?1.INPUT
 - name: /1.15V
   pins:
   - C15.1
@@ -863,33 +980,33 @@ nets:
 - name: /UFP_MUX/OUT2
   pins: [R29.2, U2.OUT2]
 - name: /USB2DN_1_DN
-  pins: [J3.D-, U1.USB2DN_1_DM]
+  pins: [D13.5, D13.6, J3.D-, U1.USB2DN_1_DM]
 - name: /USB2DN_1_DP
-  pins: [J3.D+, U1.USB2DN_1_DP]
+  pins: [D13.4, D13.7, J3.D+, U1.USB2DN_1_DP]
 - name: /USB2DN_2_DN
   pins: [D10.5, D10.6, J6.D-, U1.USB2DN_2_DM]
 - name: /USB2DN_2_DP
   pins: [D10.4, D10.7, J6.D+, U1.USB2DN_2_DP]
 - name: /USB2DN_3_DN
-  pins: [J5.D-, U1.USB2DN_3_DM]
+  pins: [D3.5, D3.6, J5.D-, U1.USB2DN_3_DM]
 - name: /USB2DN_3_DP
-  pins: [J5.D+, U1.USB2DN_3_DP]
+  pins: [D3.4, D3.7, J5.D+, U1.USB2DN_3_DP]
 - name: /USB2DN_4_DN
-  pins: [J4.D-, U1.USB2DN_4_DM]
+  pins: [D16.5, D16.6, J4.D-, U1.USB2DN_4_DM]
 - name: /USB2DN_4_DP
-  pins: [J4.D+, U1.USB2DN_4_DP]
+  pins: [D16.4, D16.7, J4.D+, U1.USB2DN_4_DP]
 - name: /USB2_DOWN_N
   pins: [D7.4, D7.7, J2.D-@A7, J2.D-@B7, U1.USB2UP_DM]
 - name: /USB2_DOWN_P
   pins: [D7.5, D7.6, J2.D+@A6, J2.D+@B6, U1.USB2UP_DP]
 - name: /USB3DN_1_RXDN
-  pins: [J3.SSRX-, U1.USB3DN_1_RXDM]
+  pins: [D12.1, D12.10, J3.SSRX-, U1.USB3DN_1_RXDM]
 - name: /USB3DN_1_RXDP
-  pins: [J3.SSRX+, U1.USB3DN_1_RXDP]
+  pins: [D12.2, D12.9, J3.SSRX+, U1.USB3DN_1_RXDP]
 - name: /USB3DN_1_TXDN
-  pins: [C7.2, J3.SSTX-]
+  pins: [C7.2, D12.4, D12.7, J3.SSTX-]
 - name: /USB3DN_1_TXDP
-  pins: [C11.2, J3.SSTX+]
+  pins: [C11.2, D12.5, D12.6, J3.SSTX+]
 - name: /USB3DN_2_RXDN
   pins: [D9.1, D9.10, J6.SSRX-, U1.USB3DN_2_TXDM]
 - name: /USB3DN_2_RXDP
@@ -899,21 +1016,21 @@ nets:
 - name: /USB3DN_2_TXDP
   pins: [C12.2, D9.5, D9.6, J6.SSTX+]
 - name: /USB3DN_3_RXDN
-  pins: [J5.SSRX-, U1.USB3DN_3_TXDM]
+  pins: [D2.1, D2.10, J5.SSRX-, U1.USB3DN_3_TXDM]
 - name: /USB3DN_3_RXDP
-  pins: [J5.SSRX+, U1.USB3DN_3_TXDP]
+  pins: [D2.2, D2.9, J5.SSRX+, U1.USB3DN_3_TXDP]
 - name: /USB3DN_3_TXDN
-  pins: [C9.2, J5.SSTX-]
+  pins: [C9.2, D2.4, D2.7, J5.SSTX-]
 - name: /USB3DN_3_TXDP
-  pins: [C13.2, J5.SSTX+]
+  pins: [C13.2, D2.5, D2.6, J5.SSTX+]
 - name: /USB3DN_4_RXDN
-  pins: [J4.SSRX-, U1.USB3DN_4_TXDM]
+  pins: [D15.1, D15.10, J4.SSRX-, U1.USB3DN_4_TXDM]
 - name: /USB3DN_4_RXDP
-  pins: [J4.SSRX+, U1.USB3DN_4_TXDP]
+  pins: [D15.2, D15.9, J4.SSRX+, U1.USB3DN_4_TXDP]
 - name: /USB3DN_4_TXDN
-  pins: [C10.2, J4.SSTX-]
+  pins: [C10.2, D15.4, D15.7, J4.SSTX-]
 - name: /USB3DN_4_TXDP
-  pins: [C14.2, J4.SSTX+]
+  pins: [C14.2, D15.5, D15.6, J4.SSTX+]
 - name: /USB_C Filter/_TX1+
   pins: [C1.1, D5.2, D5.9, J2.TX1+]
 - name: /USB_C Filter/_TX1-
@@ -943,11 +1060,13 @@ nets:
 - name: /USB_HUB/USB3UP_TXDP
   pins: [C6.2, U1.USB3UP_TXDP]
 - name: /VBUS_1
-  pins: [J5.VBUS, U6.VBUS_1@4, U6.VBUS_1@5]
+  pins: [C73.1, C74.1, D4.C, J5.VBUS, U6.VBUS_1@4, U6.VBUS_1@5]
 - name: /VBUS_2
-  pins: [C79.1, C80.1, D11.C, J6.VBUS]
+  pins: [C79.1, C80.1, D11.C, J6.VBUS, U5.VBUS_2@11, U5.VBUS_2@12]
+- name: /VBUS_3
+  pins: [C81.1, C82.1, D14.C, J3.VBUS, U5.VBUS_1@4, U5.VBUS_1@5]
 - name: /VBUS_4
-  pins: [J4.VBUS, U6.VBUS_2@11, U6.VBUS_2@12]
+  pins: [C83.1, C84.1, D17.C, J4.VBUS, U6.VBUS_2@11, U6.VBUS_2@12]
 - name: BST
   pins: [C53.2, U3.BST]
 - name: BST_2
@@ -1019,15 +1138,38 @@ nets:
   - C68.2
   - C69.2
   - C70.2
+  - C71.2
+  - C72.2
+  - C73.2
+  - C74.2
   - C75.2
   - C76.2
   - C77.2
   - C78.2
   - C79.2
   - C80.2
+  - C81.2
+  - C82.2
+  - C83.2
+  - C84.2
   - D10.3
   - D10.8
   - D11.A
+  - D12.3
+  - D12.8
+  - D13.3
+  - D13.8
+  - D14.A
+  - D15.3
+  - D15.8
+  - D16.3
+  - D16.8
+  - D17.A
+  - D2.3
+  - D2.8
+  - D3.3
+  - D3.8
+  - D4.A
   - D5.3
   - D5.8
   - D6.3
@@ -1082,6 +1224,7 @@ nets:
   - R7.1
   - R8.1
   - R9.1
+  - R?1.2
   - U1.TESTEN
   - U1.VSS
   - U2.EPAD
@@ -1095,6 +1238,16 @@ nets:
   - U4.PGND
   - U4.SGND@5
   - U4.SGND@9
+  - U5.BOOST#
+  - U5.GND@14
+  - U5.GND@17
+  - U5.GND@2
+  - U5.PWR_EN_1
+  - U5.PWR_EN_2
+  - U5.SMCLK
+  - U5.SMDATA
+  - U5.~ALERT_1
+  - U5.~ALERT_2
   - U6.BOOST#
   - U6.GND@14
   - U6.GND@17
@@ -1133,6 +1286,8 @@ nets:
   pins: [C48.2, R30.1]
 - name: Net-(C64-Pad1)
   pins: [C64.1, U4.VCC]
+- name: Net-(R?1-Pad1)
+  pins: ['R?1.1', 'R?2.2', 'U?1.ADJUST']
 - name: RBIAS
   pins: [R23.1, U1.RBIAS]
 - name: RESET_N
@@ -1177,6 +1332,18 @@ nets:
   pins: [D10.1, D10.10]
 - name: unconnected-(D10-Pad2)
   pins: [D10.2, D10.9]
+- name: unconnected-(D13-Pad1)
+  pins: [D13.1, D13.10]
+- name: unconnected-(D13-Pad2)
+  pins: [D13.2, D13.9]
+- name: unconnected-(D16-Pad1)
+  pins: [D16.1, D16.10]
+- name: unconnected-(D16-Pad2)
+  pins: [D16.2, D16.9]
+- name: unconnected-(D3-Pad1)
+  pins: [D3.1, D3.10]
+- name: unconnected-(D3-Pad2)
+  pins: [D3.2, D3.9]
 positions:
 - ref: C1
   x: 51.9
@@ -1427,6 +1594,22 @@ positions:
 - ref: C70
   x: 31.38
   y: 52.2
+- ref: C71
+  x: 48.3
+  y: 109.05
+  rot: -90.0
+- ref: C72
+  x: 46.3
+  y: 109.05
+  rot: -90.0
+- ref: C73
+  x: 57.8
+  y: 102.04
+  rot: 90.0
+- ref: C74
+  x: 59.8
+  y: 102.04
+  rot: 90.0
 - ref: C75
   x: 55.0
   y: 60.2
@@ -1453,6 +1636,22 @@ positions:
   x: 20.8
   y: 106.05
   rot: -90.0
+- ref: C81
+  x: 16.3
+  y: 107.45
+  rot: 90.0
+- ref: C82
+  x: 14.3
+  y: 107.45
+  rot: 90.0
+- ref: C83
+  x: 82.8
+  y: 108.85
+  rot: -90.0
+- ref: C84
+  x: 84.8
+  y: 108.85
+  rot: -90.0
 - ref: C9
   x: 68.2
   y: 96.55
@@ -1467,6 +1666,39 @@ positions:
   x: 22.3
   y: 103.85
   rot: 180.0
+- ref: D12
+  x: 14.4
+  y: 103.85
+  rot: 90.0
+- ref: D13
+  x: 14.4
+  y: 97.85
+  rot: -90.0
+- ref: D14
+  x: 14.8
+  y: 109.75
+- ref: D15
+  x: 84.6
+  y: 102.75
+  rot: -90.0
+- ref: D16
+  x: 84.6
+  y: 98.45
+  rot: 90.0
+- ref: D17
+  x: 84.3
+  y: 106.55
+  rot: 180.0
+- ref: D2
+  x: 68.5
+  y: 98.75
+  rot: 180.0
+- ref: D3
+  x: 63.1
+  y: 98.75
+- ref: D4
+  x: 58.3
+  y: 104.24
 - ref: D5
   x: 52.15
   y: 59.05
@@ -1659,6 +1891,12 @@ positions:
   x: 61.2
   y: 71.8
   rot: -90.0
+- ref: R?1
+  x: 28.52
+  y: 54.13
+- ref: R?2
+  x: 34.05
+  y: 49.16
 - ref: U1
   x: 50.0
   y: 82.0
@@ -1673,10 +1911,17 @@ positions:
 - ref: U4
   x: 17.3
   y: 86.97
+- ref: U5
+  x: 42.5
+  y: 107.65
+  rot: 90.0
 - ref: U6
   x: 58.4
   y: 107.65
   rot: -90.0
+- ref: U?1
+  x: 23.02
+  y: 52.82
 - ref: Y1
   x: 45.6
   y: 72.2

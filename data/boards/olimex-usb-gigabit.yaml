@@ -1,0 +1,593 @@
+name: Olimex USB-GIGABIT
+slug: olimex-usb-gigabit
+source: OLIMEX/USB-GIGABIT
+format: kicad7
+description: USB 3.0 Type-A to Gigabit Ethernet adapter with USB-Ethernet controller (RTL8153VC), 1.2 V core buck (SY8089AAAC)
+tags: [ethernet, power-supply]
+key_ics: [RTL8153VC, SY8089AAAC]
+outline:
+  width_mm: 51.5
+  height_mm: 19.0
+design_rules:
+  layers: 4
+  min_trace: 0.127mm
+  min_clearance: 0.127mm
+  min_drill: 0.4mm
+  min_via: 0.7mm
+components:
+- ref: C1
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  dielectric: X5R
+  tolerance: 20%
+- ref: C10
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  dielectric: X5R
+  tolerance: 20%
+  decouples: U3
+- ref: C11
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  dielectric: X5R
+  tolerance: 20%
+  decouples: U3
+- ref: C12
+  value: 2.2uF
+  footprint: '0603'
+  dielectric: X5R
+  voltage: 6.3V
+  tolerance: 10%
+- ref: C14
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  dielectric: X5R
+  tolerance: 20%
+  decouples: U3
+- ref: C15
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  dielectric: X5R
+  tolerance: 20%
+  decouples: U3
+- ref: C16
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  dielectric: X5R
+  tolerance: 20%
+- ref: C17
+  value: 2.2uF
+  footprint: '0603'
+  dielectric: X5R
+  voltage: 6.3V
+  tolerance: 10%
+- ref: C18
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  dielectric: X5R
+  tolerance: 20%
+- ref: C19
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  dielectric: X5R
+  tolerance: 20%
+- ref: C2
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  dielectric: X5R
+  tolerance: 20%
+- ref: C20
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  dielectric: X5R
+  tolerance: 20%
+- ref: C21
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  dielectric: X5R
+  tolerance: 20%
+- ref: C22
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  dielectric: X5R
+  tolerance: 20%
+- ref: C24
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  dielectric: X5R
+  tolerance: 20%
+- ref: C25
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  dielectric: X5R
+  tolerance: 20%
+- ref: C26
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  dielectric: X5R
+  tolerance: 20%
+- ref: C27
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  dielectric: X5R
+  tolerance: 20%
+  decouples: U3
+- ref: C3
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  dielectric: X5R
+  tolerance: 20%
+- ref: C4
+  value: 100nF
+  footprint: '0402'
+  voltage: 10V
+  dielectric: X5R
+  tolerance: 20%
+- ref: C5
+  value: 100nF
+  footprint: 0805
+  voltage: 50V
+  dielectric: Y5V
+  tolerance: 20%
+- ref: C7
+  value: 39pF
+  footprint: '0402'
+  dielectric: C0G
+  voltage: 50V
+- ref: C8
+  value: 39pF
+  footprint: '0402'
+  dielectric: C0G
+  voltage: 50V
+- ref: C9
+  value: 1nF
+  footprint: '1206'
+  voltage: 2000V
+  tolerance: 10%
+  dielectric: X7R
+- ref: FB1
+  value: 600ohm
+  footprint: 0805
+  current: 2A
+- ref: L1
+  value: 2.2uH
+  footprint: CD32
+- ref: LAN1
+  value: TM211Q01FM22
+  footprint: TM211Q01FM22
+  mpn: LPJG16402AQNL
+  pin_count: 16
+- ref: R1
+  value: 1kohm
+  footprint: '0402'
+- ref: R11
+  value: 2.2kohm
+  footprint: '0402'
+  pullup: U3.GPIO
+- ref: R12
+  value: 1.1kohm
+  footprint: '0402'
+  tolerance: 1%
+  pulldown: U4.FB
+- ref: R15
+  value: 1.1kohm
+  footprint: '0402'
+  tolerance: 1%
+- ref: R2
+  value: 22ohm
+  footprint: '0402'
+- ref: R3
+  value: 22ohm
+  footprint: '0402'
+- ref: R4
+  value: 10ohm
+  footprint: 0805
+- ref: R7
+  value: 1kohm
+  footprint: '0402'
+- ref: R8
+  value: 2.49kohm
+  footprint: '0402'
+  tolerance: 1%
+  pulldown: U3.RSET
+- ref: R9
+  value: 2.2kohm
+  footprint: '0402'
+  pullup: U3.XTALDET
+- ref: U3
+  value: RTL8153VC-CG
+  footprint: QFN48-6x6mm-OLIMEX_V2
+  pin_count: 49
+  nc_pins: {REGOUT: '36', LANWAKEB#: '39'}
+- ref: U4
+  value: SY8089AAAC
+  footprint: SOT-23-5
+  pin_count: 5
+- ref: USB1
+  value: USB1065
+  footprint: USB3_A_MALE
+  pin_count: 10
+- ref: X1
+  value: 25MHz/20ppm/20pF/4P/3225
+  footprint: Oscillator-18.432MHz-3.2x2.5mm
+  pin_count: 4
+nets:
+- name: +3V3
+  pins:
+  - C10.2
+  - C11.2
+  - C14.2
+  - C15.2
+  - C27.1
+  - LAN1.13
+  - R11.2
+  - R9.1
+  - U3.AVDD33@1
+  - U3.AVDD33@12
+  - U3.AVDD33@25
+  - U3.AVDD33@48
+  - U3.DVDD33@28
+  - U3.DVDD33@43
+  - U3.VDDREG@34
+  - U3.VDDREG@35
+- name: /LED0
+  pins: [LAN1.11, U3.SPICSB/LED0]
+- name: /LED1
+  pins: [R7.2, U3.SPISCK/EESK/LED1]
+- name: /LED2
+  pins: [R1.2, U3.SPISDO/EEDO/LED2]
+- name: /M0_N
+  pins: [LAN1.P2, U3.MDI0_N]
+- name: /M0_P
+  pins: [LAN1.P1, U3.MDI0_P]
+- name: /M1_N
+  pins: [LAN1.P4, U3.MDI1_N]
+- name: /M1_P
+  pins: [LAN1.P3, U3.MDI1_P]
+- name: /M2_N
+  pins: [LAN1.P8, U3.MDI2_N]
+- name: /M2_P
+  pins: [LAN1.P7, U3.MDI2_P]
+- name: /M3_N
+  pins: [LAN1.P10, U3.MDI3_N]
+- name: /M3_P
+  pins: [LAN1.P9, U3.MDI3_P]
+- name: /U2D_N
+  pins: [R3.2, USB1.USBDN]
+- name: /U2D_P
+  pins: [R2.2, USB1.USBDP]
+- name: /U2_N
+  pins: [R3.1, U3.U2D_N]
+- name: /U2_P
+  pins: [R2.1, U3.U2D_P]
+- name: /U3SRX_N
+  pins: [U3.U3SSRX_N, USB1.SSRXN]
+- name: /U3SRX_P
+  pins: [U3.U3SSRX_P, USB1.SSRXP]
+- name: /U3STX_N
+  pins: [C2.2, USB1.SSTXN]
+- name: /U3STX_P
+  pins: [C1.2, USB1.SSTXP]
+- name: /U3TX_N
+  pins: [C2.1, U3.U3SSTX_N]
+- name: /U3TX_P
+  pins: [C1.1, U3.U3SSTX_P]
+- name: /V12
+  pins:
+  - C16.2
+  - C17.1
+  - C18.2
+  - C19.2
+  - C20.2
+  - C21.2
+  - C24.2
+  - C25.2
+  - C26.2
+  - L1.2
+  - R15.1
+  - U3.AVDD10@4
+  - U3.AVDD10@46
+  - U3.AVDD10@9
+  - U3.DVDD10@31
+  - U3.DVDD10@42
+  - U3.U2VDD10
+  - U3.U3VDD10@13
+  - U3.U3VDD10@20
+- name: /VBUS
+  pins: [FB1.1, USB1.VBUS]
+- name: GND
+  pins:
+  - C10.1
+  - C11.1
+  - C12.2
+  - C14.1
+  - C15.1
+  - C16.1
+  - C17.2
+  - C18.1
+  - C19.1
+  - C20.1
+  - C21.1
+  - C22.2
+  - C24.1
+  - C25.1
+  - C26.1
+  - C27.2
+  - C3.2
+  - C4.2
+  - C5.2
+  - C7.1
+  - C8.2
+  - C9.2
+  - R12.2
+  - R4.2
+  - R8.2
+  - U3.ENSWREG
+  - U3.GND(EP)@49
+  - U3.U2GND
+  - U3.U3GND@16
+  - U3.U3GND@17
+  - U4.GND
+  - USB1.GNDD
+  - USB1.GNDP
+  - X1.2
+  - X1.4
+- name: Net-(C5-Pad1)
+  pins: [C5.1, R4.1, USB1.0]
+- name: Net-(C9-Pad1)
+  pins: [C9.1, LAN1.SH1, LAN1.SH2]
+- name: Net-(LAN1-P5)
+  pins: [C3.1, LAN1.P5]
+- name: Net-(LAN1-P6)
+  pins: [C4.1, LAN1.P6]
+- name: Net-(LAN1-Pad12)
+  pins: [LAN1.12, R7.1]
+- name: Net-(LAN1-Pad14)
+  pins: [LAN1.14, R1.1]
+- name: Net-(U3-CKXTAL1)
+  pins: [C7.2, U3.CKXTAL1, X1.3]
+- name: Net-(U3-CKXTAL2)
+  pins: [C8.1, U3.CKXTAL2, X1.1]
+- name: Net-(U3-DVDD10_UPS)
+  pins: [C22.1, U3.DVDD10_UPS]
+- name: Net-(U3-GPIO)
+  pins: [R11.1, U3.GPIO]
+- name: Net-(U3-RSET)
+  pins: [R8.1, U3.RSET]
+- name: Net-(U3-VDD5)
+  pins: [C12.1, FB1.2, U3.VDD5, U4.EN, U4.IN]
+- name: Net-(U3-XTALDET)
+  pins: [R9.2, U3.XTALDET]
+- name: Net-(U4-FB)
+  pins: [R12.1, R15.2, U4.FB]
+- name: Net-(U4-LX)
+  pins: [L1.1, U4.LX]
+positions:
+- ref: C1
+  x: 102.11
+  y: 68.96
+  rot: 90.0
+- ref: C10
+  x: 76.96
+  y: 66.17
+  rot: -90.0
+- ref: C11
+  x: 75.69
+  y: 75.82
+  rot: 90.0
+- ref: C12
+  x: 95.63
+  y: 72.01
+- ref: C14
+  x: 86.74
+  y: 71.88
+  rot: 180.0
+- ref: C15
+  x: 83.95
+  y: 63.12
+  rot: 180.0
+- ref: C16
+  x: 73.79
+  y: 67.31
+  rot: -90.0
+- ref: C17
+  x: 91.82
+  y: 67.69
+- ref: C18
+  x: 74.42
+  y: 73.15
+  rot: 90.0
+- ref: C19
+  x: 76.58
+  y: 64.64
+- ref: C2
+  x: 101.22
+  y: 68.96
+  rot: 90.0
+- ref: C20
+  x: 88.65
+  y: 68.33
+  rot: -90.0
+- ref: C21
+  x: 83.95
+  y: 64.14
+  rot: 180.0
+- ref: C22
+  x: 86.74
+  y: 72.8
+- ref: C24
+  x: 77.72
+  y: 75.82
+  rot: 90.0
+- ref: C25
+  x: 76.71
+  y: 75.82
+  rot: 90.0
+- ref: C26
+  x: 85.34
+  y: 74.42
+  rot: 180.0
+- ref: C27
+  x: 86.11
+  y: 68.71
+- ref: C3
+  x: 73.41
+  y: 69.85
+- ref: C4
+  x: 73.41
+  y: 70.74
+- ref: C5
+  x: 100.33
+  y: 64.52
+  rot: 180.0
+- ref: C7
+  x: 82.42
+  y: 62.48
+  rot: 90.0
+- ref: C8
+  x: 77.09
+  y: 62.36
+  rot: 90.0
+- ref: C9
+  x: 68.45
+  y: 77.85
+- ref: FB1
+  x: 94.49
+  y: 73.91
+  rot: 180.0
+- ref: L1
+  x: 91.57
+  y: 70.74
+  rot: 90.0
+- ref: LAN1
+  x: 61.34
+  y: 70.0
+  rot: -90.0
+  side: back
+- ref: R1
+  x: 74.55
+  y: 62.36
+  rot: -90.0
+- ref: R11
+  x: 88.65
+  y: 71.63
+  rot: -90.0
+- ref: R12
+  x: 98.42
+  y: 66.42
+  rot: 90.0
+- ref: R15
+  x: 97.28
+  y: 66.42
+  rot: -90.0
+- ref: R2
+  x: 98.55
+  y: 71.63
+  rot: 90.0
+- ref: R3
+  x: 99.44
+  y: 71.63
+  rot: 90.0
+- ref: R4
+  x: 100.97
+  y: 62.36
+  rot: 180.0
+- ref: R7
+  x: 73.53
+  y: 62.36
+  rot: -90.0
+- ref: R8
+  x: 75.56
+  y: 62.36
+  rot: 90.0
+- ref: R9
+  x: 86.11
+  y: 67.44
+  rot: 180.0
+- ref: U3
+  x: 80.87
+  y: 70.41
+  rot: -90.0
+- ref: U4
+  x: 95.76
+  y: 69.09
+  rot: 180.0
+- ref: USB1
+  x: 106.85
+  y: 70.0
+  rot: -90.0
+  side: back
+- ref: X1
+  x: 79.76
+  y: 63.12
+copper_pours:
+- net: +3V3
+  layers: [F.Cu, In1.Cu, In2.Cu]
+- net: /LED0
+  layers: [B.Cu, F.Cu]
+- net: /LED1
+  layers: [B.Cu, F.Cu]
+- net: /LED2
+  layers: [B.Cu, F.Cu]
+- net: /M0_N
+  layers: [F.Cu]
+- net: /M0_P
+  layers: [F.Cu]
+- net: /M1_N
+  layers: [F.Cu]
+- net: /M1_P
+  layers: [F.Cu]
+- net: /M2_N
+  layers: [F.Cu]
+- net: /M2_P
+  layers: [F.Cu]
+- net: /M3_N
+  layers: [F.Cu]
+- net: /M3_P
+  layers: [F.Cu]
+- net: /U2D_N
+  layers: [B.Cu, F.Cu]
+- net: /U2D_P
+  layers: [B.Cu, F.Cu]
+- net: /U2_N
+  layers: [F.Cu]
+- net: /U2_P
+  layers: [F.Cu]
+- net: /U3SRX_N
+  layers: [B.Cu, F.Cu]
+- net: /U3SRX_P
+  layers: [B.Cu, F.Cu]
+- net: /U3STX_N
+  layers: [B.Cu, F.Cu]
+- net: /U3STX_P
+  layers: [B.Cu, F.Cu]
+- net: /U3TX_N
+  layers: [F.Cu]
+- net: /U3TX_P
+  layers: [F.Cu]
+- net: /V12
+  layers: [F.Cu, In2.Cu]
+- net: /VBUS
+  layers: [F.Cu]
+- net: GND
+  layers: [F&B.Cu, In1.Cu]
+- net: ''
+  layers: [B.Cu, F.Cu, In1.Cu, In2.Cu]
+  keepout: true

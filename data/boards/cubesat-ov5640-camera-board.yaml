@@ -67,9 +67,6 @@ components:
 - ref: FB1
   value: ferrite bead
   footprint: '0603'
-- ref: J1
-  value: 1x1 header
-  footprint: TestPoint_Pad_D1.5mm
 - ref: J2
   value: 1x5 2.54mm header
   footprint: 1X5_P2.54mm
@@ -202,8 +199,6 @@ nets:
   pins: [J7.Pin_9, X1.DATA2]
 - name: Net-(D1-A)
   pins: [D1.A, R5.2]
-- name: Net-(J1-Pin_1)
-  pins: [J1.Pin_1, X1.STROBE]
 - name: Net-(JP1-A)
   pins: [JP1.A, X1.DATA1]
 - name: Net-(OSC1-OUT)
@@ -279,9 +274,6 @@ positions:
   x: 159.65
   y: 132.27
   rot: -90.0
-- ref: J1
-  x: 166.48
-  y: 135.16
 - ref: J2
   x: 153.69
   y: 105.66

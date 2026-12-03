@@ -15,18 +15,6 @@ design_rules:
   min_drill: 0.3mm
   min_via: 0.4mm
 components:
-- ref: BT1
-  value: Breakaway Tabs
-  footprint: Breakaway_Tabs
-- ref: BT2
-  value: Breakaway Tabs
-  footprint: Breakaway_Tabs
-- ref: BT3
-  value: Breakaway Tabs
-  footprint: Breakaway_Tabs
-- ref: BT4
-  value: Breakaway Tabs
-  footprint: Breakaway_Tabs
 - ref: C1
   value: 27pF
   footprint: '0402'
@@ -351,18 +339,6 @@ components:
   value: RB521S30T1G
   footprint: SOD-523
   lcsc: C145179
-- ref: rBT1
-  value: Breakaway Tabs
-  footprint: Breakaway_Tabs
-- ref: rBT2
-  value: Breakaway Tabs
-  footprint: Breakaway_Tabs
-- ref: rBT3
-  value: Breakaway Tabs
-  footprint: Breakaway_Tabs
-- ref: rBT4
-  value: Breakaway Tabs
-  footprint: Breakaway_Tabs
 - ref: rC1
   value: 27pF
   footprint: '0402'
@@ -1266,18 +1242,6 @@ nets:
 - name: VBUSR
   pins: [rJ1.VBUS@A4, rJ1.VBUS@A9, rJ1.VBUS@B4, rJ1.VBUS@B9, rR8.1, rZD1.A]
 positions:
-- ref: BT1
-  x: -90.49
-  y: -22.13
-- ref: BT2
-  x: -52.39
-  y: -22.13
-- ref: BT3
-  x: -128.59
-  y: 41.18
-- ref: BT4
-  x: -109.54
-  y: 41.18
 - ref: C1
   x: -72.58
   y: 49.24
@@ -1692,18 +1656,6 @@ positions:
   y: -14.55
   rot: -90.0
   side: back
-- ref: rBT1
-  x: 90.49
-  y: -22.13
-- ref: rBT2
-  x: 52.39
-  y: -22.13
-- ref: rBT3
-  x: 128.59
-  y: 41.18
-- ref: rBT4
-  x: 109.54
-  y: 41.18
 - ref: rC1
   x: 74.66
   y: 49.28

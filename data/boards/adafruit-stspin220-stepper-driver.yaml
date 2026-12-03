@@ -1,0 +1,289 @@
+name: Adafruit STSPIN220 Stepper Driver
+slug: adafruit-stspin220-stepper-driver
+source: adafruit/Adafruit-STSPIN220-Stepper-Motor-Driver-Breakout-Board-PCB
+format: eagle
+description: Low-voltage stepper motor driver breakout (STSPIN220) with 0.5 ohm sense resistors, VREF trimmer
+tags: [motor-control]
+key_ics: [STSPIN220]
+outline:
+  width_mm: 26.67
+  height_mm: 24.13
+design_rules:
+  layers: 2
+  min_trace: 7mil
+  min_clearance: 8mil
+  min_drill: 15.5mil
+  min_via: 8mil
+components:
+- ref: C2
+  value: 10uF
+  footprint: 0805
+- ref: C3
+  value: 220nF
+  footprint: '0603'
+  voltage: 50V
+- ref: C4
+  value: 47uF
+  footprint: PANASONIC_C
+  voltage: 16V
+- ref: C5
+  value: 220nF
+  footprint: '0603'
+  voltage: 50V
+- ref: C8
+  value: 220nF
+  footprint: '0603'
+  voltage: 50V
+- ref: CEN
+  value: 10nF
+  footprint: '0603'
+- ref: COFF
+  value: 22nF
+  footprint: '0603'
+- ref: CSTBY
+  value: 1nF
+  footprint: '0603'
+- ref: D1
+  value: red LED
+  footprint: '0603'
+- ref: D2
+  value: yellow LED
+  footprint: '0603'
+- ref: D3
+  value: green LED
+  footprint: '0603'
+- ref: JP1
+  value: 6-pin 2.54 Terminal
+  footprint: 1X06_2.54MMTERMINAL
+  pin_count: 6
+- ref: JP2
+  value: 1x8 header
+  footprint: 1X08
+  pin_count: 8
+- ref: R1
+  value: 20kohm
+  footprint: RESPACK_4X0603
+  pin_count: 8
+- ref: R11
+  value: 10kohm
+  footprint: '0603'
+- ref: R12
+  value: 10kohm
+  footprint: '0603'
+- ref: R2
+  value: 20kohm
+  footprint: '0603'
+  pullup: RESET
+- ref: R3
+  value: 20kohm
+  footprint: '0603'
+  pullup: ENABLE
+- ref: R4
+  value: 60kohm
+  footprint: '0603'
+  pullup: VR1.A
+- ref: R5
+  value: 33kohm
+  footprint: '0603'
+- ref: RCOFF
+  value: 1K
+  footprint: '0603'
+- ref: ROFF
+  value: 47K
+  footprint: '0603'
+- ref: RSNSA
+  value: 0.5ohm/1W
+  footprint: '1206'
+- ref: RSNSB
+  value: 0.5ohm/1W
+  footprint: '1206'
+- ref: VR1
+  value: 10Ktrimmer
+  footprint: RTRIM3314J
+  description: Trimm resistor
+  pin_count: 3
+- ref: X1
+  value: STSPIN220
+  footprint: PVQFN-16_3MM
+  pin_count: 17
+nets:
+- name: CURREF
+  pins: [VR1.S, X1.REF]
+- name: DIR
+  pins: [D1.A, D3.C, JP2.3, R1.G$2.1, X1.DIR/MS4]
+- name: ENABLE
+  pins: [CEN.1, JP2.7, R3.1, X1.EN/FAULT]
+- name: GND
+  pins:
+  - C2.1
+  - C3.1
+  - C4.-
+  - C5.2
+  - C8.2
+  - CEN.2
+  - COFF.2
+  - CSTBY.2
+  - JP1.5
+  - JP2.2
+  - R11.1
+  - R12.1
+  - ROFF.1
+  - RSNSA.1
+  - RSNSB.1
+  - VR1.E
+  - X1.GND
+- name: MS1
+  pins: [JP2.5, R1.G$3.1, X1.MS1]
+- name: MS2
+  pins: [JP2.6, R1.G$4.1, X1.MS2]
+- name: N$1
+  pins: [D2.C, R12.2]
+- name: N$10
+  pins: [D3.A, R5.1]
+- name: N$4
+  pins: [COFF.1, RCOFF.1]
+- name: N$5
+  pins: [RSNSA.2, X1.SENSEA]
+- name: N$6
+  pins: [RSNSB.2, X1.SENSEB]
+- name: N$8
+  pins: [D1.C, R11.2]
+- name: N$9
+  pins: [R4.1, VR1.A]
+- name: OUTA1
+  pins: [JP1.1, X1.OUTA1]
+- name: OUTA2
+  pins: [JP1.2, X1.OUTA2]
+- name: OUTB1
+  pins: [JP1.4, X1.OUTB1]
+- name: OUTB2
+  pins: [JP1.3, X1.OUTB2]
+- name: RESET
+  pins: [CSTBY.1, JP2.8, R2.1, X1.STBY/RESET]
+- name: STEP
+  pins: [D2.A, JP2.4, R1.G$1.1, X1.STEP/MS3]
+- name: TOFF
+  pins: [RCOFF.2, ROFF.2, X1.TOFF]
+- name: VDD
+  pins:
+  - C2.2
+  - C3.2
+  - JP2.1
+  - R1.G$1.2
+  - R1.G$2.2
+  - R1.G$3.2
+  - R1.G$4.2
+  - R2.2
+  - R3.2
+  - R4.2
+  - R5.2
+- name: VMOTOR
+  pins: [C4.+, C5.1, C8.1, JP1.6, X1.VS]
+positions:
+- ref: C2
+  x: 6.54
+  y: 5.84
+  rot: 180.0
+- ref: C3
+  x: 6.41
+  y: 7.56
+  rot: 180.0
+- ref: C4
+  x: 3.62
+  y: 14.22
+  rot: 90.0
+- ref: C5
+  x: 5.33
+  y: 10.03
+  rot: 180.0
+- ref: C8
+  x: 2.1
+  y: 10.03
+- ref: CEN
+  x: 16.83
+  y: 7.24
+  rot: 180.0
+- ref: COFF
+  x: 7.81
+  y: 9.91
+  rot: 270.0
+- ref: CSTBY
+  x: 20.13
+  y: 5.71
+- ref: D1
+  x: 10.54
+  y: 6.99
+  rot: 270.0
+- ref: D2
+  x: 10.54
+  y: 8.19
+  rot: 270.0
+- ref: D3
+  x: 10.54
+  y: 5.71
+  rot: 90.0
+- ref: JP1
+  x: 13.34
+  y: 20.32
+- ref: JP2
+  x: 13.34
+  y: 2.54
+- ref: R1
+  x: 19.62
+  y: 10.29
+  rot: 270.0
+- ref: R11
+  x: 13.4
+  y: 7.05
+  rot: 180.0
+- ref: R12
+  x: 13.78
+  y: 8.57
+  rot: 180.0
+- ref: R2
+  x: 20.19
+  y: 7.37
+- ref: R3
+  x: 16.95
+  y: 5.52
+  rot: 180.0
+- ref: R4
+  x: 22.73
+  y: 9.78
+  rot: 180.0
+- ref: R5
+  x: 13.4
+  y: 5.46
+- ref: RCOFF
+  x: 10.16
+  y: 10.92
+- ref: ROFF
+  x: 10.67
+  y: 9.4
+- ref: RSNSA
+  x: 18.29
+  y: 14.22
+  rot: 180.0
+- ref: RSNSB
+  x: 9.02
+  y: 14.1
+- ref: VR1
+  x: 23.88
+  y: 13.72
+- ref: X1
+  x: 13.65
+  y: 12.95
+  rot: 90.0
+copper_pours:
+- net: GND
+  layers: [B.Cu, F.Cu]
+- net: OUTA1
+  layers: [F.Cu]
+- net: OUTA2
+  layers: [F.Cu]
+- net: OUTB1
+  layers: [F.Cu]
+- net: OUTB2
+  layers: [F.Cu]
+- net: VMOTOR
+  layers: [F.Cu]

@@ -1,0 +1,213 @@
+name: Adafruit Si5351A Clock Generator
+slug: adafruit-si5351a-clock-generator
+source: adafruit/Adafruit-Si5351A-Clock-Generator-Breakout-PCB
+format: eagle
+description: I2C clock generator (SI5351A-B-GT) with 25MHz crystal, three SMA clock outputs
+tags: [level-shifting, power-supply]
+key_ics: [SI5351A-B-GT]
+outline:
+  width_mm: 30.48
+  height_mm: 21.59
+design_rules:
+  layers: 2
+  min_trace: 8mil
+  min_clearance: 8mil
+  min_drill: 15.5mil
+  min_via: 8mil
+components:
+- ref: C1
+  value: 470nF
+  footprint: 0805
+  decouples: U1
+- ref: C2
+  value: 470nF
+  footprint: 0805
+  decouples: U1
+- ref: C3
+  value: 10uF
+  footprint: 0805
+  decouples: U2
+- ref: C5
+  value: 10uF
+  footprint: 0805
+  decouples: U2
+- ref: JP1
+  value: 1x7 header
+  footprint: 1X07
+  pin_count: 7
+- ref: Q1
+  value: BSS138
+  footprint: SOT23-WIDE
+  description: N-Channel Mosfet
+  pin_count: 3
+- ref: Q2
+  value: BSS138
+  footprint: SOT23-WIDE
+  description: N-Channel Mosfet
+  pin_count: 3
+- ref: R5
+  value: 10kohm
+  footprint: 0805
+  pullup: SCL_3V
+- ref: R6
+  value: 10kohm
+  footprint: 0805
+  pullup: SDA_3V
+- ref: R7
+  value: 10kohm
+  footprint: 0805
+  pullup: SDA_5V
+- ref: R8
+  value: 10kohm
+  footprint: 0805
+  pullup: SCL_5V
+- ref: U1
+  value: Si5351A-B-GT
+  footprint: MSOP10
+  description: Si5351A 8kHz-160MHz I2C Clock Generator
+  pin_count: 10
+- ref: U2
+  value: RT9193
+  footprint: SOT-23-5
+  description: SOT23-5 Fixed Voltage Regulators
+  pin_count: 5
+  nc_pins: {P4: '4'}
+- ref: X1
+  value: SMACONNECTOR
+  footprint: SMA_EDGELAUNCH
+  description: SMA Connector
+  pin_count: 5
+- ref: X2
+  value: SMACONNECTOR
+  footprint: SMA_EDGELAUNCH
+  description: SMA Connector
+  pin_count: 5
+- ref: X3
+  value: SMACONNECTOR
+  footprint: SMA_EDGELAUNCH
+  description: SMA Connector
+  pin_count: 5
+- ref: Y1
+  value: 25MHz
+  footprint: CRYSTAL_3.2X2.5
+nets:
+- name: CLK0
+  pins: [JP1.7, U1.CLK0, X1.ANT]
+- name: CLK1
+  pins: [JP1.6, U1.CLK1, X2.ANT]
+- name: CLK2
+  pins: [JP1.5, U1.CLK2, X3.ANT]
+- name: GND
+  pins:
+  - C1.2
+  - C2.2
+  - C3.2
+  - C5.2
+  - JP1.2
+  - U1.GND
+  - U2.GND
+  - X1.GND1
+  - X1.GND2
+  - X1.GND3
+  - X1.GND4
+  - X2.GND1
+  - X2.GND2
+  - X2.GND3
+  - X2.GND4
+  - X3.GND1
+  - X3.GND2
+  - X3.GND3
+  - X3.GND4
+- name: SCL_3V
+  pins: [Q2.S, R5.1, U1.SCL]
+- name: SCL_5V
+  pins: [JP1.4, Q2.D, R8.1]
+- name: SDA_3V
+  pins: [Q1.S, R6.1, U1.SDA]
+- name: SDA_5V
+  pins: [JP1.3, Q1.D, R7.1]
+- name: VDD
+  pins:
+  - C1.1
+  - C2.1
+  - C3.1
+  - Q1.G
+  - Q2.G
+  - R5.2
+  - R6.2
+  - U1.VDD
+  - U1.VDDO
+  - U2.OUT
+- name: VIN
+  pins: [C5.1, JP1.1, R7.2, R8.2, U2.EN, U2.IN]
+- name: XA
+  pins: [U1.XA, Y1.2]
+- name: XB
+  pins: [U1.XB, Y1.1]
+positions:
+- ref: C1
+  x: 12.7
+  y: 11.94
+  rot: 90.0
+- ref: C2
+  x: 19.56
+  y: 13.72
+  rot: 180.0
+- ref: C3
+  x: 27.69
+  y: 12.19
+  rot: 180.0
+- ref: C5
+  x: 27.43
+  y: 6.6
+- ref: JP1
+  x: 15.24
+  y: 2.54
+  rot: 180.0
+- ref: Q1
+  x: 23.62
+  y: 11.18
+  rot: 180.0
+- ref: Q2
+  x: 19.56
+  y: 8.89
+  rot: 180.0
+- ref: R5
+  x: 19.56
+  y: 11.68
+- ref: R6
+  x: 23.62
+  y: 13.97
+- ref: R7
+  x: 23.62
+  y: 7.37
+  rot: 270.0
+- ref: R8
+  x: 20.32
+  y: 5.84
+- ref: U1
+  x: 15.49
+  y: 12.19
+- ref: U2
+  x: 27.43
+  y: 9.4
+  rot: 270.0
+- ref: X1
+  x: 5.08
+  y: 21.08
+  rot: 270.0
+- ref: X2
+  x: 15.24
+  y: 21.08
+  rot: 270.0
+- ref: X3
+  x: 25.4
+  y: 21.08
+  rot: 270.0
+- ref: Y1
+  x: 15.24
+  y: 7.37
+  rot: 180.0
+copper_pours:
+- net: GND
+  layers: [B.Cu, F.Cu]

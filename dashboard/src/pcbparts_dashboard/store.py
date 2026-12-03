@@ -238,13 +238,14 @@ class Store:
         """Eligibility metadata, without allocating every cached day's nested counters."""
         with self.lock:
             # stale: saved before 0.10.12's dashboard placed starts and bounded addresses; the last
-            # field is NULL where the hourly breakdown was never worked out
+            # two fields are NULL where the hourly breakdowns were never worked out
             return {row[0]: row[1:] for row in self._connection.execute(
                 "SELECT date, rules_version, approx, json_extract(data, '$.end'), "
                 "json_extract(data, '$.problems.start'), json_extract(data, '$.problems.end'), "
                 "json_extract(data, '$.problems.approx'), "
                 "json_type(data, '$.starts_complete') IS NULL AND (json_type(data, '$.starts') IS NOT NULL "
-                "OR json_type(data, '$.addresses') IS NOT NULL), json_type(data, '$.hour_problems') "
+                "OR json_type(data, '$.addresses') IS NOT NULL), json_type(data, '$.hour_problems'), "
+                "json_type(data, '$.hour_counts') "
                 "FROM eastern_days"
             )}
 

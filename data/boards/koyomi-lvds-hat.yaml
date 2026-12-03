@@ -1,7 +1,7 @@
 name: Koyomi LVDS Hat
 slug: koyomi-lvds-hat
 source: exentio/koyomi-lvds-hat
-format: kicad8
+format: kicad10
 description: RPi LVDS transmitter hat (SN75LVDS83B FlatLink) for repurposing laptop LCD panels, I-PEX micro-coax connector
 tags: [display]
 key_ics: [SN75LVDS83B, AP2114H-2.5]
@@ -82,6 +82,12 @@ components:
   value: Qwiic connector
   footprint: JST_SH_SM04B-SRSS-TB_1x04
   pin_count: 5
+- ref: JP1
+  value: CLKSEL
+  footprint: SJ-2
+- ref: JP2
+  value: SHTDN
+  footprint: SJ-2
 - ref: R1
   value: 4.7kohm
   footprint: '0603'
@@ -171,7 +177,7 @@ nets:
 - name: CLKIN
   pins: [J1.BCM0_ID_SD, RN4.R2.2]
 - name: CLKSEL
-  pins: [IC1.CLKSEL, R1.2]
+  pins: [IC1.CLKSEL, JP1.A, R1.2]
 - name: D0
   pins: [IC1.D0, RN5.R1.1]
 - name: D1
@@ -270,6 +276,8 @@ nets:
   - J2.SHIELD__1
   - J4.MountPin@MP
   - J4.Pin_1
+  - JP1.B
+  - JP2.B
   - U1.GND
 - name: HSYNC
   pins: [J1.BCM3_SCL, RN1.R3.2]
@@ -324,7 +332,7 @@ nets:
 - name: SDA
   pins: [J1.BCM23, J4.Pin_3]
 - name: SHTDN
-  pins: [IC1.nSHTDN, R2.2]
+  pins: [IC1.nSHTDN, JP2.A, R2.2]
 - name: VAD
   pins: [J2.1, J2.2]
 - name: VSYNC
@@ -384,6 +392,14 @@ positions:
   x: 152.79
   y: 39.26
   rot: 90.0
+- ref: JP1
+  x: 100.5
+  y: 56.5
+  rot: -90.0
+- ref: JP2
+  x: 106.5
+  y: 56.65
+  rot: -90.0
 - ref: R1
   x: 100.5
   y: 48.9
@@ -427,8 +443,6 @@ positions:
   y: 64.18
   rot: -90.0
 copper_pours:
-- net: GND
-  layers: [F&B.Cu]
 - net: ''
   layers: [B.Cu, F.Cu]
   keepout: true

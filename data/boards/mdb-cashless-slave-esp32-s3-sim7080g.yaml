@@ -1,0 +1,948 @@
+name: MDB Cashless Slave ESP32-S3 + SIM7080G
+slug: mdb-cashless-slave-esp32-s3-sim7080g
+source: nodestark/mdb-esp32-cashless
+format: kicad9
+description: 'Cashless vending-machine (MDB) peripheral: MCU (ESP32-S3FH4R2) with Wi-Fi/BLE PCB antenna'
+tags: [bluetooth, cellular, gps-gnss, isolation, power-supply, wifi]
+key_ics: [ESP32-S3FH4R2, SIM7080G, TLP185, LM2594HV]
+outline:
+  width_mm: 65.0
+  height_mm: 40.0
+design_rules:
+  layers: 2
+  min_trace: 0.2mm
+  min_clearance: 0.152mm
+  min_drill: 0.2mm
+  min_via: 0.5mm
+components:
+- ref: BZ1
+  value: Buzzer
+  footprint: Buzzer_CUI_CPT-9019S-SMT
+  lcsc: C255327
+  description: Buzzer, polarized
+- ref: C1
+  value: 1.8pF
+  footprint: '0603'
+  lcsc: C376773
+- ref: C10
+  value: 100nF
+  footprint: '0603'
+  lcsc: C5137636
+  decouples: U1
+- ref: C11
+  value: 100nF
+  footprint: '0603'
+  lcsc: C5137636
+  decouples: U2
+- ref: C12
+  value: 10uF
+  footprint: EIA-3528
+  lcsc: C110053
+  decouples: U2
+- ref: C13
+  value: 1uF
+  footprint: '0603'
+  lcsc: C6119849
+  decouples: U2
+- ref: C14
+  value: 100nF
+  footprint: '0603'
+  lcsc: C5137636
+- ref: C15
+  value: 100uF
+  footprint: Electrolytic-6.3x5.8
+  lcsc: C128464
+- ref: C16
+  value: 100nF
+  footprint: '0603'
+  lcsc: C5137636
+- ref: C17
+  value: 220uF
+  footprint: EIA-3528
+  lcsc: C30242
+  decouples: U1
+- ref: C18
+  value: 100nF
+  footprint: '0603'
+  lcsc: C5137636
+  decouples: U1
+- ref: C19
+  value: 1.8pF
+  footprint: '0603'
+  lcsc: C376773
+- ref: C2
+  value: 1.8pF
+  footprint: '0603'
+  lcsc: C376773
+- ref: C3
+  value: 1uF
+  footprint: '0603'
+  lcsc: C6119849
+- ref: C4
+  value: 12pF
+  footprint: '0603'
+  lcsc: C363546
+- ref: C5
+  value: 12pF
+  footprint: '0603'
+  lcsc: C363546
+- ref: C6
+  value: 10uF
+  footprint: '0603'
+  lcsc: C6119864
+  decouples: U1
+- ref: C7
+  value: 100nF
+  footprint: '0603'
+  lcsc: C5137636
+  decouples: U1
+- ref: C8
+  value: 1uF
+  footprint: '0603'
+  lcsc: C6119849
+  decouples: U1
+- ref: C9
+  value: 100nF
+  footprint: '0603'
+  lcsc: C5137636
+  decouples: U1
+- ref: D1
+  value: schottky
+  footprint: SOD-123
+  lcsc: C18195164
+  description: Schottky diode
+- ref: D2
+  value: XL-2121RGBC-2812B
+  footprint: LED_WS2812B-2020_PLCC4_2.0x2.0
+  lcsc: C5349957
+  description: RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA
+  pin_count: 4
+  nc_pins: {DOUT: '3'}
+- ref: D3
+  value: schottky
+  footprint: SOD-123
+  lcsc: C18195164
+  description: Schottky diode
+- ref: D4
+  value: schottky
+  footprint: SOD-123
+  lcsc: C18195164
+  description: Schottky diode
+- ref: FB1
+  value: ferrite bead
+  footprint: '0603'
+  lcsc: C14709
+- ref: J1
+  value: USB-C
+  footprint: USB-C
+  lcsc: C2988369
+  description: USB 2.0-only 16P Type-C Receptacle connector
+  pin_count: 17
+  nc_pins: {SBU1: A8, SBU2: B8}
+- ref: J2
+  value: JAE_SIM_Card_SF72S006
+  footprint: JAE_SIM_Card_SF72S006
+  lcsc: C2977286
+  description: Nano-SIM Card (4FF) connector with Detect Switch
+  pin_count: 9
+  nc_pins: {VPP/SWP: C6, CSW: CSW, DSW: DSW}
+- ref: J3
+  value: JST PH 3-pin
+  footprint: JST_PH_B3B-PH-K_1x03
+  lcsc: C131339
+  pin_count: 3
+- ref: J4
+  value: coaxial connector
+  footprint: U.FL_Hirose_U.FL-R-SMT-1_Vertical
+  lcsc: C88374
+- ref: J5
+  value: coaxial connector
+  footprint: U.FL_Hirose_U.FL-R-SMT-1_Vertical
+  lcsc: C88374
+- ref: J6
+  value: 2x3 4.20mm header
+  footprint: Molex_Mini-Fit_Jr_5566-06A_2x03
+  lcsc: C22365701
+  pin_count: 6
+  nc_pins: {Pin_3: '3'}
+- ref: J7
+  value: JST PH 3-pin
+  footprint: JST_PH_B3B-PH-K_1x03
+  lcsc: C131339
+  pin_count: 3
+- ref: J8
+  value: JST PH 4-pin
+  footprint: JST_PH_B4B-PH-K_1x04
+  lcsc: C131334
+  pin_count: 4
+- ref: L1
+  value: 2.4nH
+  footprint: '0603'
+  lcsc: C2042508
+- ref: L2
+  value: 100uH
+  footprint: L_7.3x7.3
+  lcsc: C182195
+- ref: L3
+  value: 5.6nH
+  footprint: '0603'
+  lcsc: C6652920
+- ref: L4
+  value: 3.9nH
+  footprint: '0603'
+  lcsc: C317982
+- ref: Q1
+  value: MMBT3904
+  footprint: SOT-23
+  lcsc: C916374
+  description: 0.2A Ic, 40V Vce, Small Signal NPN Transistor, SOT-23
+  pin_count: 3
+- ref: Q2
+  value: MMBT3904
+  footprint: SOT-23
+  lcsc: C916374
+  description: 0.2A Ic, 40V Vce, Small Signal NPN Transistor, SOT-23
+  pin_count: 3
+- ref: Q3
+  value: MMBT3904
+  footprint: SOT-23
+  lcsc: C916374
+  description: 0.2A Ic, 40V Vce, Small Signal NPN Transistor, SOT-23
+  pin_count: 3
+- ref: Q4
+  value: MMBT3904
+  footprint: SOT-23
+  lcsc: C916374
+  description: 0.2A Ic, 40V Vce, Small Signal NPN Transistor, SOT-23
+  pin_count: 3
+- ref: Q5
+  value: MMBT3904
+  footprint: SOT-23
+  lcsc: C916374
+  description: 0.2A Ic, 40V Vce, Small Signal NPN Transistor, SOT-23
+  pin_count: 3
+- ref: Q6
+  value: MMBT3904
+  footprint: SOT-23
+  lcsc: C916374
+  description: 0.2A Ic, 40V Vce, Small Signal NPN Transistor, SOT-23
+  pin_count: 3
+- ref: Q7
+  value: MMBT3904
+  footprint: SOT-23
+  lcsc: C916374
+  description: 0.2A Ic, 40V Vce, Small Signal NPN Transistor, SOT-23
+  pin_count: 3
+- ref: R1
+  value: 10kohm
+  footprint: '0603'
+  lcsc: C98220
+  pullup: U1.CHIP_PU/RESET
+- ref: R10
+  value: 5.1kohm
+  footprint: '0603'
+  lcsc: C394543
+  pulldown: J1.CC2
+- ref: R11
+  value: 5.1kohm
+  footprint: '0603'
+  lcsc: C394543
+  pulldown: J1.CC1
+- ref: R12
+  value: 22ohm
+  footprint: '0603'
+  lcsc: C23345
+- ref: R13
+  value: 22ohm
+  footprint: '0603'
+  lcsc: C23345
+- ref: R14
+  value: 22ohm
+  footprint: '0603'
+  lcsc: C23345
+- ref: R15
+  value: 4.7kohm
+  footprint: '0603'
+  lcsc: C23162
+- ref: R16
+  value: 470ohm
+  footprint: '0603'
+  lcsc: C114669
+- ref: R17
+  value: 1kohm
+  footprint: '0603'
+  lcsc: C2907113
+  pullup: /io4
+- ref: R18
+  value: 100ohm
+  footprint: '0603'
+  lcsc: C22775
+- ref: R19
+  value: 4.7kohm
+  footprint: '0603'
+  lcsc: C23162
+- ref: R2
+  value: 10kohm
+  footprint: '0603'
+  lcsc: C98220
+  pullup: /io18
+- ref: R20
+  value: 10kohm
+  footprint: '0603'
+  lcsc: C98220
+  pullup: /io8
+- ref: R21
+  value: 4.7kohm
+  footprint: '0603'
+  lcsc: C23162
+  pullup: Q5.B
+- ref: R22
+  value: 10kohm
+  footprint: '0603'
+  lcsc: C98220
+  pullup: /dex_tx
+- ref: R23
+  value: 4.7kohm
+  footprint: '0603'
+  lcsc: C23162
+  pullup: Q6.B
+- ref: R24
+  value: 4.7kohm
+  footprint: '0603'
+  lcsc: C23162
+  pullup: /io10
+- ref: R25
+  value: 4.7kohm
+  footprint: '0603'
+  lcsc: C23162
+  pullup: /io11
+- ref: R27
+  value: 10kohm
+  footprint: '0603'
+  lcsc: C98220
+  pullup: /io6
+- ref: R3
+  value: 10kohm
+  footprint: '0603'
+  lcsc: C98220
+- ref: R4
+  value: 4.7kohm
+  footprint: '0603'
+  lcsc: C23162
+- ref: R5
+  value: 4.7kohm
+  footprint: '0603'
+  lcsc: C23162
+- ref: R6
+  value: 4.7kohm
+  footprint: '0603'
+  lcsc: C23162
+- ref: R7
+  value: 10kohm
+  footprint: '0603'
+  lcsc: C98220
+  pulldown: U1.GPIO46
+- ref: R8
+  value: 10kohm
+  footprint: '0603'
+  lcsc: C98220
+  pullup: /boot
+- ref: R9
+  value: 10kohm
+  footprint: '0603'
+  lcsc: C98220
+  pulldown: U1.GPIO45
+- ref: SW1
+  value: tactile switch
+  footprint: SW_Tactile_SPST_NO_Straight_CK_PTS636Sx25SMTRLFS
+  lcsc: C42435421
+- ref: U1
+  value: ESP32-S3FH4R2
+  footprint: QFN-56-1EP_7x7
+  lcsc: C3013940
+  pin_count: 57
+  nc_pins: {GPIO1/ADC1_CH0: '6', GPIO2/ADC1_CH1: '7', GPIO3/ADC1_CH2: '8', GPIO7/ADC1_CH6: '12', GPIO15/ADC2_CH4/XTAL_32K_P: '21',
+    GPIO16/ADC2_CH5/XTAL_32K_N: '22', SPI_CS1/GPIO26: '28', VDD_SPI: '29', SPIHD/GPIO27: '30', SPIWP/GPIO28: '31', SPICS0/GPIO29: '32',
+    SPICLK/GPIO30: '33', SPIQ/GPIO31: '34', SPID/GPIO32: '35', SPICLK_N/GPIO48: '36', SPICLK_P/GPIO47: '37', GPIO33: '38',
+    GPIO34: '39', GPIO35: '40', GPIO36: '41', GPIO37: '42', GPIO38: '43', MTCK/JTAG/GPIO39: '44', MTDO/JTAG/GPIO40: '45',
+    MTDI/JTAG/GPIO41: '47', MTMS/JTAG/GPIO42: '48', U0TXD/PROG/GPIO43: '49', U0RXD/PROG/GPIO44: '50'}
+- ref: U2
+  value: SIM7080G
+  footprint: XCVR_SIM7080G
+  manufacturer: SIMCom
+  mpn: SIM7080G
+  description: Cellular, Navigation Galileo, GLONASS, GPS, GNSS, LTE Transceiver Module 1.559GHz ~ 1.576GHz, 1.575GHz ~ 1.576GHz,
+    1.574GHz ~ 1.606GHz, 1.598GHz ~ 1.563GHz Antenna Not Included Surface Mount
+  lcsc: C2943992
+  pin_count: 68
+  nc_pins: {UART1_RTS: '3', UART1_CTS: '4', UART1_DCD: '5', UART1_DTR: '6', UART1_RI: '7', PCM_DIN: '9', PCM_DOUT: '10', PCM_CLK: '11',
+    PCM_SYNC: '12', GPIO5: '14', USB_BOOT: '20', UART2_TXD: '22', UART2_RXD: '23', USB_VBUS: '24', USB_DP: '25', USB_DM: '26',
+    ADC: '38', NETLIGHT: '41', ANT_CONTROL1: '43', ANT_CONTROL0: '44', SPI_CS: '48', SPI_MOSI: '49', SPI_CLK: '50', SPI_MISO: '51',
+    GPIO1: '57', GPIO2: '58', GPIO3: '59', GPIO4: '60', UART3_TXD: '61', UART3_RXD: '62', I2C_SDA: '64', I2C_SCL: '65'}
+- ref: U3
+  value: LM2594HVM-3.3
+  footprint: SOIC-8
+  lcsc: C18057294
+  description: "3.3V, 0.5A SIMPLE SWITCHER\xAE Step-Down Voltage Regulator, Maximum VIN 60V, SOIC-8"
+  pin_count: 8
+  nc_pins: {NC@1: '1', NC@2: '2', NC@3: '3'}
+- ref: U4
+  value: TLP185
+  footprint: SOP-4
+  lcsc: C128776
+  description: DC Optocoupler, Vce 80V, CTR 50-200%, DIP4
+  pin_count: 4
+- ref: U5
+  value: TLP185
+  footprint: SOP-4
+  lcsc: C128776
+  description: DC Optocoupler, Vce 80V, CTR 50-200%, DIP4
+  pin_count: 4
+- ref: Y1
+  value: 40MHz
+  footprint: SMD3225
+  lcsc: C7294599
+  description: Four pin crystal, GND on pins 2 and 4
+  pin_count: 4
+nets:
+- name: +3V3
+  pins:
+  - BZ1.+
+  - C10.1
+  - C11.1
+  - C12.1
+  - C13.1
+  - C14.2
+  - C17.1
+  - C18.1
+  - C6.2
+  - C7.2
+  - C8.2
+  - D2.VDD
+  - FB1.2
+  - J8.Pin_2
+  - L2.2
+  - R1.1
+  - R17.1
+  - R18.1
+  - R2.2
+  - R20.2
+  - R21.1
+  - R22.2
+  - R23.1
+  - R24.2
+  - R25.2
+  - R27.1
+  - R8.2
+  - U1.VDD3P3_CPU
+  - U1.VDD3P3_RTC
+  - U1.VDDA@55
+  - U1.VDDA@56
+  - U2.VBAT@34
+  - U2.VBAT@35
+  - U3.FB
+- name: /boot
+  pins: [R8.1, SW1.1, U1.GPIO0/BOOT]
+- name: /dex_rx
+  pins: [J3.Pin_2, Q5.E]
+- name: /dex_tx
+  pins: [J3.Pin_3, Q6.C, R22.1]
+- name: /gnss_ant
+  pins: [L3.2, U2.GNSS_ANT]
+- name: /io10
+  pins: [J8.Pin_3, R24.1, U1.GPIO10/ADC1_CH9]
+- name: /io11
+  pins: [J8.Pin_4, R25.1, U1.GPIO11/ADC2_CH0]
+- name: /io12
+  pins: [R19.2, U1.GPIO12/ADC2_CH1]
+- name: /io13
+  pins: [R15.1, U1.GPIO13/ADC2_CH2]
+- name: /io14
+  pins: [R6.2, U1.GPIO14/ADC2_CH3]
+- name: /io17
+  pins: [Q1.E, U1.GPIO17/ADC2_CH6]
+- name: /io18
+  pins: [Q3.C, R2.1, U1.GPIO18/ADC2_CH7]
+- name: /io21
+  pins: [D2.DIN, U1.GPIO21]
+- name: /io4
+  pins: [R17.2, U1.GPIO4/ADC1_CH3, U4.4]
+- name: /io5
+  pins: [U1.GPIO5/ADC1_CH4, U5.2]
+- name: /io6
+  pins: [D3.A, R27.2, U1.GPIO6/ADC1_CH5]
+- name: /io8
+  pins: [Q5.C, R20.1, U1.GPIO8/ADC1_CH7]
+- name: /io9
+  pins: [Q6.E, U1.GPIO9/ADC1_CH8]
+- name: /mdb_communications_common
+  pins: [J6.Pin_6, U4.2, U5.3]
+- name: /mdb_master_receive
+  pins: [J6.Pin_4, U5.4]
+- name: /mdb_master_transmit
+  pins: [J6.Pin_5, R16.1]
+- name: /pulse
+  pins: [D3.K, J7.Pin_3, Q7.C]
+- name: /pwrkey
+  pins: [Q2.C, U2.PWRKEY]
+- name: /rf_ant
+  pins: [L4.2, U2.RF_ANT]
+- name: /sim_clk
+  pins: [R12.1, U2.SIM_CLK]
+- name: /sim_data
+  pins: [R13.1, U2.SIM_DATA]
+- name: /sim_rst
+  pins: [R14.1, U2.SIM_RST]
+- name: /sim_uart1_rx
+  pins: [Q1.C, R3.1, U2.UART1_RXD]
+- name: /sim_uart1_tx
+  pins: [Q3.E, U2.UART1_TXD]
+- name: /sim_vdd
+  pins: [C16.1, J2.VCC, U2.SIM_VDD]
+- name: /sim_vdd_ext
+  pins: [R3.2, R4.1, R5.1, U2.VDD_EXT]
+- name: /usb+
+  pins: [J1.D+@A6, J1.D+@B6, U1.GPIO20/USB_D+/ADC2_CH9]
+- name: /usb-
+  pins: [J1.D-@A7, J1.D-@B7, U1.GPIO19/USB_D-/ADC2_CH8]
+- name: /vin
+  pins: [C15.1, D1.K, J6.Pin_1, J7.Pin_2, U3.VIN]
+- name: GND
+  pins:
+  - C10.2
+  - C11.2
+  - C12.2
+  - C13.2
+  - C14.1
+  - C15.2
+  - C16.2
+  - C17.2
+  - C18.2
+  - C19.1
+  - C2.1
+  - C3.2
+  - C4.1
+  - C5.1
+  - C6.1
+  - C7.1
+  - C8.1
+  - C9.2
+  - D2.VSS
+  - D4.A
+  - J1.GND@A1
+  - J1.GND@A12
+  - J1.GND@B1
+  - J1.GND@B12
+  - J1.SHIELD@S1
+  - J2.GND
+  - J2.SH@SH
+  - J3.Pin_1
+  - J4.Ext@2
+  - J5.Ext@2
+  - J6.Pin_2
+  - J7.Pin_1
+  - J8.Pin_1
+  - L1.1
+  - Q2.E
+  - Q4.E
+  - Q7.E
+  - R10.2
+  - R11.2
+  - R7.2
+  - R9.2
+  - SW1.2
+  - U1.GND
+  - U2.GND@13
+  - U2.GND@19
+  - U2.GND@21
+  - U2.GND@27
+  - U2.GND@30
+  - U2.GND@31
+  - U2.GND@33
+  - U2.GND@36
+  - U2.GND@37
+  - U2.GND@45
+  - U2.GND@63
+  - U2.GND@66
+  - U2.GND@67
+  - U2.GND@69
+  - U2.GND@70
+  - U2.GND@71
+  - U2.GND@72
+  - U2.GND@73
+  - U2.GND@74
+  - U2.GND@75
+  - U2.GND@76
+  - U2.GND@77
+  - U2.GND@8
+  - U3.GND
+  - U3.nON/OFF
+  - U4.3
+  - Y1.2
+  - Y1.4
+- name: Net-(AE1-A)
+  pins: [C1.1, L1.2]
+- name: Net-(BZ1--)
+  pins: [BZ1.-, Q4.C]
+- name: Net-(D1-A)
+  pins: [D1.A, J1.VBUS@A4, J1.VBUS@A9, J1.VBUS@B4, J1.VBUS@B9]
+- name: Net-(D4-K)
+  pins: [D4.K, L2.1, U3.OUT]
+- name: Net-(J1-CC1)
+  pins: [J1.CC1, R11.1]
+- name: Net-(J1-CC2)
+  pins: [J1.CC2, R10.1]
+- name: Net-(J2-CLK)
+  pins: [J2.CLK, R12.2]
+- name: Net-(J2-I/O)
+  pins: [J2.I/O, R13.2]
+- name: Net-(J2-RST)
+  pins: [J2.RST, R14.2]
+- name: Net-(J4-In)
+  pins: [C2.2, J4.In, L3.1]
+- name: Net-(J5-In)
+  pins: [C19.2, J5.In, L4.1]
+- name: Net-(Q1-B)
+  pins: [Q1.B, R5.2]
+- name: Net-(Q2-B)
+  pins: [Q2.B, R6.1]
+- name: Net-(Q3-B)
+  pins: [Q3.B, R4.2]
+- name: Net-(Q4-B)
+  pins: [Q4.B, R19.1]
+- name: Net-(Q5-B)
+  pins: [Q5.B, R21.2]
+- name: Net-(Q6-B)
+  pins: [Q6.B, R23.2]
+- name: Net-(Q7-B)
+  pins: [Q7.B, R15.2]
+- name: Net-(R16-Pad2)
+  pins: [R16.2, U4.1]
+- name: Net-(R18-Pad2)
+  pins: [R18.2, U5.1]
+- name: Net-(U1-CHIP_PU/RESET)
+  pins: [C3.1, R1.2, U1.CHIP_PU/RESET]
+- name: Net-(U1-GPIO45)
+  pins: [R9.1, U1.GPIO45]
+- name: Net-(U1-GPIO46)
+  pins: [R7.1, U1.GPIO46]
+- name: Net-(U1-LNA_IN/RF)
+  pins: [C1.2, U1.LNA_IN/RF]
+- name: Net-(U1-XTAL_N)
+  pins: [C4.2, U1.XTAL_N, Y1.3]
+- name: Net-(U1-XTAL_P)
+  pins: [C5.2, U1.XTAL_P, Y1.1]
+- name: VDD3P3
+  pins: [C9.1, FB1.1, U1.VDD3P3@2, U1.VDD3P3@3]
+positions:
+- ref: BZ1
+  x: 212.84
+  y: 117.82
+  rot: 180.0
+- ref: C1
+  x: 182.6
+  y: 91.65
+- ref: C10
+  x: 195.2
+  y: 104.01
+- ref: C11
+  x: 224.75
+  y: 88.04
+  rot: 90.0
+- ref: C12
+  x: 222.31
+  y: 87.02
+  rot: 90.0
+- ref: C13
+  x: 226.48
+  y: 88.04
+  rot: 90.0
+- ref: C14
+  x: 202.92
+  y: 95.88
+- ref: C15
+  x: 202.78
+  y: 89.04
+  rot: 90.0
+- ref: C16
+  x: 230.25
+  y: 109.46
+- ref: C17
+  x: 195.2
+  y: 111.22
+  rot: 90.0
+- ref: C18
+  x: 177.32
+  y: 106.9
+- ref: C19
+  x: 231.13
+  y: 91.46
+  rot: 180.0
+- ref: C2
+  x: 213.32
+  y: 85.4
+  rot: 180.0
+- ref: C3
+  x: 182.49
+  y: 94.08
+- ref: C4
+  x: 197.68
+  y: 97.88
+  rot: 90.0
+- ref: C5
+  x: 191.48
+  y: 98.31
+  rot: -90.0
+- ref: C6
+  x: 187.78
+  y: 98.31
+  rot: -90.0
+- ref: C7
+  x: 182.45
+  y: 112.24
+  rot: 90.0
+- ref: C8
+  x: 189.75
+  y: 98.31
+  rot: -90.0
+- ref: C9
+  x: 184.91
+  y: 98.31
+  rot: 90.0
+- ref: D1
+  x: 190.95
+  y: 112.57
+  rot: 180.0
+- ref: D2
+  x: 202.78
+  y: 98.09
+  rot: 180.0
+- ref: D3
+  x: 176.08
+  y: 116.83
+- ref: D4
+  x: 200.71
+  y: 118.03
+  rot: -90.0
+- ref: FB1
+  x: 183.32
+  y: 98.31
+  rot: 90.0
+- ref: J1
+  x: 185.65
+  y: 119.18
+- ref: J2
+  x: 227.88
+  y: 117.55
+  rot: -90.0
+- ref: J3
+  x: 175.93
+  y: 93.06
+  rot: 180.0
+- ref: J4
+  x: 209.52
+  y: 88.18
+  rot: 180.0
+- ref: J5
+  x: 230.39
+  y: 88.31
+  rot: 90.0
+- ref: J6
+  x: 187.5
+  y: 86.19
+- ref: J7
+  x: 175.93
+  y: 111.52
+  rot: 180.0
+- ref: J8
+  x: 177.93
+  y: 103.49
+  rot: 180.0
+- ref: L1
+  x: 182.59
+  y: 90.07
+  rot: 180.0
+- ref: L2
+  x: 195.27
+  y: 118.67
+  rot: 90.0
+- ref: L3
+  x: 213.32
+  y: 87.1
+- ref: L4
+  x: 230.36
+  y: 93.78
+  rot: -90.0
+- ref: Q1
+  x: 208.11
+  y: 103.99
+  rot: 180.0
+- ref: Q2
+  x: 218.54
+  y: 86.08
+  rot: 180.0
+- ref: Q3
+  x: 208.11
+  y: 96.66
+  rot: 180.0
+- ref: Q4
+  x: 208.11
+  y: 109.35
+- ref: Q5
+  x: 177.4
+  y: 97.83
+  rot: -90.0
+- ref: Q6
+  x: 170.69
+  y: 97.69
+  rot: 90.0
+- ref: Q7
+  x: 171.12
+  y: 116.05
+  rot: 90.0
+- ref: R1
+  x: 182.49
+  y: 95.73
+  rot: 180.0
+- ref: R10
+  x: 179.51
+  y: 120.6
+  rot: -90.0
+- ref: R11
+  x: 179.51
+  y: 117.34
+  rot: 90.0
+- ref: R12
+  x: 213.31
+  y: 111.08
+  rot: -90.0
+- ref: R13
+  x: 211.71
+  y: 111.08
+  rot: -90.0
+- ref: R14
+  x: 216.08
+  y: 111.83
+- ref: R15
+  x: 174.91
+  y: 114.85
+  rot: 180.0
+- ref: R16
+  x: 201.0
+  y: 106.91
+  rot: 180.0
+- ref: R17
+  x: 203.37
+  y: 107.37
+  rot: -90.0
+- ref: R18
+  x: 197.93
+  y: 106.91
+  rot: 180.0
+- ref: R19
+  x: 208.09
+  y: 112.03
+  rot: 180.0
+- ref: R2
+  x: 208.09
+  y: 94.12
+- ref: R20
+  x: 181.62
+  y: 103.72
+  rot: 90.0
+- ref: R21
+  x: 180.14
+  y: 98.28
+  rot: -90.0
+- ref: R22
+  x: 174.84
+  y: 98.28
+  rot: -90.0
+- ref: R23
+  x: 173.25
+  y: 98.28
+  rot: 90.0
+- ref: R24
+  x: 174.14
+  y: 106.9
+- ref: R25
+  x: 170.96
+  y: 106.9
+  rot: 180.0
+- ref: R27
+  x: 178.16
+  y: 114.85
+- ref: R3
+  x: 208.09
+  y: 101.4
+- ref: R4
+  x: 208.09
+  y: 99.38
+  rot: 180.0
+- ref: R5
+  x: 208.09
+  y: 106.58
+  rot: 180.0
+- ref: R6
+  x: 218.9
+  y: 88.79
+  rot: 180.0
+- ref: R7
+  x: 195.2
+  y: 100.84
+- ref: R8
+  x: 181.73
+  y: 98.31
+  rot: 90.0
+- ref: R9
+  x: 195.2
+  y: 102.41
+- ref: SW1
+  x: 173.93
+  y: 120.47
+- ref: U1
+  x: 187.43
+  y: 106.21
+  rot: -45.0
+- ref: U2
+  x: 219.72
+  y: 100.09
+- ref: U3
+  x: 204.79
+  y: 118.47
+  rot: 90.0
+- ref: U4
+  x: 200.86
+  y: 111.44
+- ref: U5
+  x: 200.86
+  y: 103.29
+- ref: Y1
+  x: 194.58
+  y: 98.09
+copper_pours:
+- net: +3V3
+  layers: [B.Cu, F.Cu]
+- net: /dex_rx
+  layers: [F.Cu]
+- net: /dex_tx
+  layers: [F.Cu]
+- net: /io10
+  layers: [F.Cu]
+- net: /io11
+  layers: [F.Cu]
+- net: /mdb_communications_common
+  layers: [F.Cu]
+- net: /mdb_master_receive
+  layers: [F.Cu]
+- net: /mdb_master_transmit
+  layers: [F.Cu]
+- net: /pulse
+  layers: [F.Cu]
+- net: /vin
+  layers: [B.Cu, F.Cu]
+- net: GND
+  layers: [B.Cu, F.Cu]
+- net: ''
+  layers: [B.Cu, F.Cu]
+  keepout: true

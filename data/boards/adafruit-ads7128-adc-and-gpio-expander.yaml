@@ -1,0 +1,230 @@
+name: Adafruit ADS7128 ADC and GPIO Expander
+slug: adafruit-ads7128-adc-and-gpio-expander
+source: adafruit/Adafruit-ADS7128-8-Channel-ADC-and-GPIO-Expander-PCB
+format: eagle
+description: 12-bit 8-channel I2C ADC with GPIO (ADS7128), dual STEMMA QT
+tags: [adc-dac]
+key_ics: [ADS7128]
+outline:
+  width_mm: 30.48
+  height_mm: 17.78
+design_rules:
+  layers: 2
+  min_trace: 8mil
+  min_clearance: 8mil
+  min_drill: 15.5mil
+  min_via: 8mil
+components:
+- ref: C1
+  value: 100nF
+  footprint: '0603'
+  decouples: U1
+- ref: C2
+  value: 10uF
+  footprint: 0805
+  decouples: U1
+- ref: C3
+  value: 100nF
+  footprint: '0603'
+  decouples: U1
+- ref: C4
+  value: 10uF
+  footprint: 0805
+  decouples: U1
+- ref: C5
+  value: 1uF
+  footprint: '0603'
+- ref: C6
+  value: 1uF
+  footprint: '0603'
+  decouples: U1
+- ref: C7
+  value: 1uF
+  footprint: '0603'
+  decouples: U1
+- ref: CONN3
+  value: STEMMA QT
+  footprint: JST_SH4
+  lcsc: C2905006
+  pin_count: 6
+- ref: CONN4
+  value: STEMMA QT
+  footprint: JST_SH4
+  lcsc: C2905006
+  pin_count: 6
+- ref: D1
+  value: green LED
+  footprint: '0603'
+- ref: JP2
+  value: 1x8 header
+  footprint: 1X08
+  pin_count: 8
+- ref: JP3
+  value: 1x8 header
+  footprint: 1X08
+  pin_count: 8
+- ref: R2
+  value: 5ohm
+  footprint: '0603'
+- ref: R3
+  value: 10kohm
+  footprint: RESPACK_4X0603
+  pulldown: SCL
+  pin_count: 8
+- ref: SJ1
+  value: solder jumper (NC)
+  footprint: SJ-2
+  description: SMD Solder JUMPER
+- ref: SJ5
+  value: solder jumper (NC)
+  footprint: SJ-2
+  description: SMD Solder JUMPER
+- ref: U1
+  value: ADS7128
+  footprint: WQFN16
+  description: ADS7128 12-bit 8-Channel I2C ADC with GPIOs, CRC, and RMS
+  manufacturer: Texas Instruments
+  mpn: ADS7128IRTER
+  pin_count: 17
+nets:
+- name: A0
+  pins: [JP2.1, U1.AIN0]
+- name: A1
+  pins: [JP2.2, U1.AIN1]
+- name: A2
+  pins: [JP2.3, U1.AIN2]
+- name: A3
+  pins: [JP2.4, U1.AIN3]
+- name: A4
+  pins: [JP2.5, U1.AIN4]
+- name: A5
+  pins: [JP2.6, U1.AIN5]
+- name: A6
+  pins: [JP2.7, U1.AIN6]
+- name: A7
+  pins: [JP2.8, U1.AIN7]
+- name: ADDR
+  pins: [JP3.5, U1.ADDR]
+- name: ALERT
+  pins: [JP3.6, U1.ALERT]
+- name: AVDD
+  pins: [C3.1, C4.1, C7.1, JP3.7, SJ1.1, U1.AVDD]
+  class: highpower
+  trace_width: '0.3048'
+- name: DECAP
+  pins: [C5.1, U1.DECAP]
+- name: DVDD
+  pins:
+  - C1.1
+  - C2.1
+  - C6.1
+  - CONN3.G$1.V+
+  - CONN4.G$1.V+
+  - JP3.1
+  - R2.1
+  - R3.G$1.1
+  - R3.G$2.1
+  - R3.G$3.2
+  - U1.DVDD
+- name: GND
+  pins:
+  - C1.2
+  - C2.2
+  - C3.2
+  - C4.2
+  - C5.2
+  - C6.2
+  - C7.2
+  - CONN3.G$1.GND
+  - CONN3.G$2.MT
+  - CONN3.G$3.MT
+  - CONN4.G$1.GND
+  - CONN4.G$2.MT
+  - CONN4.G$3.MT
+  - D1.C
+  - JP3.2
+  - JP3.8
+  - R3.G$4.2
+  - U1.GND
+  - U1.THERMAL
+  class: highpower
+  trace_width: '0.3048'
+- name: N$1
+  pins: [D1.A, SJ5.1]
+- name: N$2
+  pins: [R3.G$3.1, SJ5.2]
+- name: N$3
+  pins: [R2.2, SJ1.2]
+- name: SCL
+  pins: [CONN3.G$1.SCL, CONN4.G$1.SCL, JP3.3, R3.G$1.2, U1.SCL]
+- name: SDA
+  pins: [CONN3.G$1.SDA, CONN4.G$1.SDA, JP3.4, R3.G$2.2, U1.SDA]
+positions:
+- ref: C1
+  x: 9.65
+  y: 7.62
+- ref: C2
+  x: 9.4
+  y: 5.84
+- ref: C3
+  x: 10.67
+  y: 9.91
+  rot: 90.0
+- ref: C4
+  x: 9.14
+  y: 9.97
+  rot: 90.0
+- ref: C5
+  x: 12.06
+  y: 6.67
+  rot: 270.0
+- ref: C6
+  x: 15.11
+  y: 5.65
+  rot: 180.0
+- ref: C7
+  x: 12.19
+  y: 9.91
+  rot: 90.0
+- ref: CONN3
+  x: 27.3
+  y: 8.89
+  rot: 90.0
+- ref: CONN4
+  x: 3.17
+  y: 8.89
+  rot: 270.0
+- ref: D1
+  x: 3.56
+  y: 12.57
+  rot: 90.0
+- ref: JP2
+  x: 15.24
+  y: 15.24
+  rot: 180.0
+- ref: JP3
+  x: 15.24
+  y: 2.54
+- ref: R2
+  x: 6.99
+  y: 6.35
+  rot: 90.0
+- ref: R3
+  x: 22.54
+  y: 8.32
+  rot: 270.0
+- ref: SJ1
+  x: 7.18
+  y: 9.65
+  rot: 270.0
+- ref: SJ5
+  x: 5.59
+  y: 11.18
+  rot: 270.0
+- ref: U1
+  x: 15.24
+  y: 8.89
+  rot: 180.0
+copper_pours:
+- net: GND
+  layers: [B.Cu, F.Cu]

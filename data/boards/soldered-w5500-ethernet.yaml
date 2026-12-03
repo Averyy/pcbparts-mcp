@@ -169,8 +169,10 @@ components:
   value: 33ohm
   footprint: '0603'
 - ref: R5
-  value: 12k4_1%
+  value: 12.4kohm
   footprint: '0603'
+  tolerance: 1%
+  pulldown: U1.EXRES1
 - ref: R6
   value: 49.9ohm
   footprint: '0603'
@@ -209,7 +211,7 @@ components:
   pin_count: 6
 - ref: X1
   value: TSX-3225 25.0000MF10P-C3
-  footprint: '3225'
+  footprint: 4_PAD
   pin_count: 4
 nets:
 - name: /RXN

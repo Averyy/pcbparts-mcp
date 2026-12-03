@@ -1,0 +1,385 @@
+name: mjbots power_dist (mjpower-ss r2)
+slug: mjbots-power-dist-mjpower-ss-r2
+source: mjbots/power_dist
+format: kicad7
+description: 'Robot battery power switch with soft start: hot-swap controller (TPS2490) driving three 100V PSMN3R7-100BSEJ
+  MOSFETs with 0.5 mOhm shunt current sense'
+tags: [current-sensing, power-supply, robotics]
+key_ics: [TPS2490, ZXTR2005Z]
+outline:
+  width_mm: 70.0
+  height_mm: 50.0
+design_rules:
+  layers: 4
+  min_trace: 0.15mm
+  min_clearance: 0.2mm
+  min_drill: 0.3mm
+  min_via: 0.5mm
+components:
+- ref: C1
+  value: 27nF
+  footprint: '0603'
+  mpn: C0603C273K1RACTU
+  manufacturer: KEMET
+  voltage: 100V
+- ref: C2
+  value: 10nF
+  footprint: '0603'
+- ref: C3
+  value: 10nF
+  footprint: '0603'
+  mpn: GCM188R72A103KA37D
+  manufacturer: MURATA
+  voltage: 100V
+- ref: C4
+  value: 10nF
+  footprint: '0603'
+  mpn: GCM188R72A103KA37D
+  manufacturer: MURATA
+  voltage: 100V
+- ref: D1
+  value: SMC5K51A-M3/I
+  footprint: SMC
+  mpn: SMC5K51A-M3/I
+  manufacturer: VISHAY
+- ref: D2
+  value: LED
+  footprint: '1210'
+  mpn: APD3224ZGC-F01
+  manufacturer: KINGBRIGHT
+- ref: D3
+  value: schottky
+  footprint: TO-277A
+  mpn: V10P15-M3/H
+  manufacturer: VISHAY
+- ref: J2
+  value: 1x4 header
+  footprint: JST_B4B-PH-SM4-TB
+  mpn: B4B-PH-SM4-TB(LF)(SN)
+  manufacturer: JST
+  pin_count: 4
+- ref: P1
+  value: XT30UPB-F
+  footprint: XT30UPB-F
+  mpn: XT30UPB-F
+  manufacturer: AMASS
+- ref: P2
+  value: XT30UPB-F
+  footprint: XT30UPB-F
+  mpn: XT30UPB-F
+  manufacturer: AMASS
+- ref: P3
+  value: XT30UPB-F
+  footprint: XT30UPB-F
+  mpn: XT30UPB-F
+  manufacturer: AMASS
+- ref: P4
+  value: XT30UPB-F
+  footprint: XT30UPB-F
+  mpn: XT30UPB-F
+  manufacturer: AMASS
+- ref: P5
+  value: XT30UPB-F
+  footprint: XT30UPB-F
+  mpn: XT30UPB-F
+  manufacturer: AMASS
+- ref: P6
+  value: XT30UPB-F
+  footprint: XT30UPB-F
+  mpn: XT30UPB-F
+  manufacturer: AMASS
+- ref: P7
+  value: XT90PW-M
+  footprint: AMASS_XT90PW-M
+  manufacturer: AMASS
+  mpn: XT90PW-M
+- ref: Q1
+  value: PSMN3R7-100BSEJ
+  footprint: TRANS_PSMN3R7-100BSEJ
+  manufacturer: Nexperia
+  mpn: PSMN3R7-100BSEJ
+  pin_count: 3
+- ref: Q2
+  value: PSMN3R7-100BSEJ
+  footprint: TRANS_PSMN3R7-100BSEJ
+  manufacturer: Nexperia
+  mpn: PSMN3R7-100BSEJ
+  pin_count: 3
+- ref: Q3
+  value: PSMN3R7-100BSEJ
+  footprint: TRANS_PSMN3R7-100BSEJ
+  manufacturer: Nexperia
+  mpn: PSMN3R7-100BSEJ
+  pin_count: 3
+- ref: R1
+  value: 10ohm
+  footprint: '0603'
+- ref: R10
+  value: 3.3kohm
+  footprint: '0603'
+  mpn: RC0603FR-073K3L
+  manufacturer: YAGEO
+- ref: R2
+  value: 1kohm
+  footprint: '0603'
+- ref: R3
+  value: 0.5mohm
+  footprint: WSL2512_SHUNT
+  mpn: WSLF2512L5000FEA
+  manufacturer: VISHAY DALE
+  pin_count: 4
+- ref: R4
+  value: 47kohm
+  footprint: '0603'
+  mpn: RC0603FR-0747KL
+  manufacturer: YAGEO
+  tolerance: 1%
+- ref: R5
+  value: 6.8kohm
+  footprint: '0603'
+  mpn: RC0603FR-076K8L
+  manufacturer: YAGEO
+  tolerance: 1%
+  pulldown: U1.PROG
+- ref: R6
+  value: 499kohm
+  footprint: '0603'
+  mpn: RC0603FR-07499KL
+  manufacturer: YAGEO
+  tolerance: 1%
+- ref: R7
+  value: 140kohm
+  footprint: '0603'
+  mpn: RC0603FR-07140KL
+  manufacturer: YAGEO
+  tolerance: 1%
+  pulldown: U1.EN
+- ref: R8
+  value: 3.3kohm
+  footprint: '0603'
+  mpn: RC0603FR-073K3L
+  manufacturer: YAGEO
+- ref: R9
+  value: 1kohm
+  footprint: '0603'
+  manufacturer: YAGEO
+- ref: SW1
+  value: switch
+  footprint: SW_G-107-0513
+  mpn: G-107-0513
+  manufacturer: CW Industries
+  pin_count: 3
+  nc_pins: {C: '3'}
+- ref: U1
+  value: TPS2490DGSR
+  footprint: SOP50P490X110-10N
+  mpn: TPS2490DGSR
+  manufacturer: TI
+  pin_count: 10
+  nc_pins: {PG: '6'}
+- ref: U2
+  value: ZXTR2005Z
+  footprint: SOT-89-3
+  mpn: ZXTR2005Z-13
+  manufacturer: DIODES
+  pin_count: 3
+nets:
+- name: /GATE_DRIVE
+  pins: [Q1.1, Q2.1, Q3.1, R1.1]
+- name: /SENSE
+  pins: [R3.2, U1.SENSE]
+- name: /SWITCH_HIGH
+  pins: [J2.Pin_4, R8.2, SW1.B]
+- name: /SWITCH_LOW
+  pins: [J2.Pin_3, R6.1, SW1.A]
+- name: /VCC
+  pins: [R3.3, U1.VCC]
+- name: /VDRAIN
+  pins: [Q1.MB, Q2.MB, Q3.MB, R3.1]
+- name: /VIN
+  pins: [C3.1, D1.K, P7.POS, R3.4, R8.1]
+- name: /VSWITCHED
+  pins:
+  - C4.1
+  - D3.K
+  - P1.Pin_2
+  - P2.Pin_2
+  - P3.Pin_2
+  - P4.Pin_2
+  - P5.Pin_2
+  - P6.Pin_2
+  - Q1.3
+  - Q2.3
+  - Q3.3
+  - U1.OUT
+  - U2.VIN
+- name: GND
+  pins:
+  - C1.2
+  - C2.2
+  - C3.2
+  - C4.2
+  - D1.A
+  - D2.K
+  - D3.A@2
+  - J2.Pin_2
+  - P1.Pin_1
+  - P2.Pin_1
+  - P3.Pin_1
+  - P4.Pin_1
+  - P5.Pin_1
+  - P6.Pin_1
+  - P7.NEG
+  - R5.2
+  - R7.2
+  - U1.GND
+  - U2.GND
+- name: Net-(C1-Pad1)
+  pins: [C1.1, R2.2]
+- name: Net-(D2-A)
+  pins: [D2.A, R10.1]
+- name: Net-(J2-Pin_1)
+  pins: [J2.Pin_1, R9.1]
+- name: Net-(U1-EN)
+  pins: [R6.2, R7.1, U1.EN]
+- name: Net-(U1-GATE)
+  pins: [R1.2, R2.1, U1.GATE]
+- name: Net-(U1-PROG)
+  pins: [R4.2, R5.1, U1.PROG]
+- name: Net-(U1-TIMER)
+  pins: [C2.1, U1.TIMER]
+- name: Net-(U1-VREF)
+  pins: [R4.1, U1.VREF]
+- name: Net-(U2-VOUT)
+  pins: [R10.2, R9.2, U2.VOUT]
+positions:
+- ref: C1
+  x: 136.4
+  y: 73.6
+  rot: -90.0
+- ref: C2
+  x: 134.9
+  y: 73.6
+  rot: -90.0
+- ref: C3
+  x: 130.6
+  y: 58.5
+  rot: 90.0
+- ref: C4
+  x: 128.7
+  y: 95.17
+  rot: 90.0
+- ref: D1
+  x: 124.2
+  y: 55.29
+  rot: 180.0
+- ref: D2
+  x: 124.5
+  y: 88.2
+- ref: D3
+  x: 133.5
+  y: 94.2
+  rot: 180.0
+- ref: J2
+  x: 115.6
+  y: 96.2
+  rot: 180.0
+- ref: P1
+  x: 159.0
+  y: 63.0
+  rot: 90.0
+- ref: P2
+  x: 166.0
+  y: 63.0
+  rot: 90.0
+- ref: P3
+  x: 159.0
+  y: 75.0
+  rot: 90.0
+- ref: P4
+  x: 166.0
+  y: 75.0
+  rot: 90.0
+- ref: P5
+  x: 159.0
+  y: 87.0
+  rot: 90.0
+- ref: P6
+  x: 166.0
+  y: 87.0
+  rot: 90.0
+- ref: P7
+  x: 115.3
+  y: 70.1
+  rot: -90.0
+- ref: Q1
+  x: 147.0
+  y: 60.0
+  rot: 180.0
+- ref: Q2
+  x: 147.0
+  y: 75.0
+  rot: 180.0
+- ref: Q3
+  x: 147.0
+  y: 90.0
+  rot: 180.0
+- ref: R1
+  x: 136.0
+  y: 67.0
+  rot: -90.0
+- ref: R10
+  x: 125.5
+  y: 91.5
+  rot: -90.0
+- ref: R2
+  x: 136.0
+  y: 70.0
+  rot: -90.0
+- ref: R3
+  x: 132.2
+  y: 62.2
+  rot: 180.0
+- ref: R4
+  x: 132.6
+  y: 72.8
+- ref: R5
+  x: 132.6
+  y: 74.3
+  rot: 180.0
+- ref: R6
+  x: 129.6
+  y: 71.9
+- ref: R7
+  x: 129.6
+  y: 70.4
+  rot: 180.0
+- ref: R8
+  x: 130.0
+  y: 67.0
+  rot: -90.0
+- ref: R9
+  x: 124.0
+  y: 91.5
+  rot: -90.0
+- ref: SW1
+  x: 111.9
+  y: 86.0
+  rot: 180.0
+- ref: U1
+  x: 133.0
+  y: 68.0
+  rot: 90.0
+- ref: U2
+  x: 125.0
+  y: 96.05
+  rot: -90.0
+copper_pours:
+- net: /VDRAIN
+  layers: [F.Cu, In1.Cu]
+- net: /VIN
+  layers: [F.Cu]
+- net: /VSWITCHED
+  layers: [F.Cu, In1.Cu]
+- net: GND
+  layers: [B.Cu, F.Cu, In1.Cu, In2.Cu]

@@ -80,6 +80,27 @@ components:
   value: LED
   footprint: 0805
   lcsc: C2297
+- ref: J11
+  value: GS2
+  footprint: SJ-2
+- ref: J2
+  value: microSD
+  footprint: sdcard_sofng_c111196
+  lcsc: C111196
+  pin_count: 12
+  nc_pins: {'1': '1', '8': '8'}
+- ref: JP2
+  value: solder jumper (NO)
+  footprint: SJ-2
+  pin_count: 3
+- ref: JP3
+  value: solder jumper (NO)
+  footprint: SJ-2
+  pin_count: 3
+- ref: JP4
+  value: solder jumper (NO)
+  footprint: SJ-2
+  pin_count: 3
 - ref: Q1
   value: DMG2305UX-7
   footprint: SOT-23-rct
@@ -231,18 +252,22 @@ components:
   value: 10kohm
   footprint: '0603'
   lcsc: C25804
+  pullup: SPI1_CS
 - ref: R46
   value: 10kohm
   footprint: '0603'
   lcsc: C25804
+  pullup: SPI1_TX
 - ref: R47
   value: 10kohm
   footprint: '0603'
   lcsc: C25804
+  pullup: SPI1_SCK
 - ref: R48
   value: 10kohm
   footprint: '0603'
   lcsc: C25804
+  pullup: SPI1_RX
 - ref: R49
   value: 1kohm
   footprint: '0603'
@@ -260,6 +285,7 @@ components:
   value: 4.7kohm
   footprint: '0603'
   lcsc: C23162
+  pullup: WZ_INT
 - ref: R6
   value: 10kohm
   footprint: '0603'
@@ -474,6 +500,7 @@ nets:
   pins:
   - C11.1
   - C3.1
+  - J2.4
   - Q2.G
   - Q3.G
   - Q4.G
@@ -544,6 +571,11 @@ nets:
   - D1.K
   - D3.K
   - D4.K
+  - J2.6
+  - J2.MP1
+  - J2.MP2
+  - J2.MP3
+  - J2.MP4
   - Q5.E
   - R18.1
   - R29.2
@@ -607,11 +639,11 @@ nets:
 - name: Net-(D4-A)
   pins: [D4.A, R51.2]
 - name: Net-(J11-G1)
-  pins: [R31.1, RV1.1]
+  pins: [J11.G1, R31.1, RV1.1]
 - name: Net-(JP1-Pin_2)
   pins: [R18.2, U11.A]
 - name: Net-(Q4-S)
-  pins: [Q4.S, R5.2]
+  pins: [JP3.3, Q4.S, R5.2]
 - name: Net-(Q5-B)
   pins: [Q5.B, R32.1]
 - name: Net-(R29-Pad1)
@@ -650,6 +682,8 @@ nets:
   pins: [R27.1, U15.SCK, U16.SCK]
 - name: Net-(U15-SQH)
   pins: [U15.SQH, U16.A]
+- name: Net-(U16-GH)
+  pins: [JP4.2, U16.GH]
 - name: Net-(U17A-+IN)
   pins: [C9.1, R30.1, U17.+IN@3]
 - name: Net-(U17A--IN)
@@ -690,8 +724,16 @@ nets:
   pins: [U11.B, U12.I7, U15.QF]
 - name: SPENV
   pins: [TR7.Pin_2, U12.O7]
+- name: SPI1_CS
+  pins: [J2.2, R45.1]
+- name: SPI1_RX
+  pins: [J2.7, R48.1]
+- name: SPI1_SCK
+  pins: [J2.5, R47.1]
+- name: SPI1_TX
+  pins: [J2.3, R46.1]
 - name: SPV_10
-  pins: [R31.2, U17.OUT@1]
+  pins: [J11.G2, R31.2, U17.OUT@1]
 - name: SPWMO
   pins: [Q5.C, R28.2, R33.2, U17.+IN@5]
 - name: STENA
@@ -720,6 +762,8 @@ nets:
   pins: [TR6.Pin_2, U12.O6]
 - name: VBUS
   pins: [Q1.G, R49.1]
+- name: WZ_INT
+  pins: [JP2.1, R52.1]
 - name: i12V
   pins:
   - R2.1
@@ -791,6 +835,29 @@ positions:
   x: 105.58
   y: 64.06
   rot: 180.0
+- ref: J11
+  x: 103.25
+  y: 64.58
+  rot: 90.0
+  side: back
+- ref: J2
+  x: 155.78
+  y: 124.58
+  rot: 90.0
+- ref: JP2
+  x: 98.69
+  y: 99.97
+  side: back
+- ref: JP3
+  x: 89.85
+  y: 122.38
+  rot: -90.0
+  side: back
+- ref: JP4
+  x: 123.0
+  y: 91.13
+  rot: 180.0
+  side: back
 - ref: Q1
   x: 79.3
   y: 90.47

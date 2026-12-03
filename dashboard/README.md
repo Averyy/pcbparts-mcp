@@ -12,15 +12,24 @@ at the same Eastern wall-clock time) or whole Eastern days ending yesterday. Eve
 covers the selected range; where the range crosses the latest deploy, problem counts also
 say how many came since that version.
 
-Notices in "Worth a look" can be dismissed. Dismissals live in the dashboard's own database
-(table `dismissals`), so they hold on every device: each notice has a stable key (its kind
-and subject, such as `per_ip_refusals`, `failed:cse_get_kicad:cse_lookup_failed` or
-`held_back:digikey:distributor_refused`), and a dismissal records the Eastern day of the data
-shown and the notice's count on that day. A dismissed notice comes back once something new
-happens after the dismissal, in the selected range: more of it later that day, or any of it on a
-later day; a notice with a new key always shows. "Show dismissed" lists the hidden ones, and
-each dismissal can be undone. Live state (a failed update, an unhealthy server, stats or
-budget counts not kept across restarts) can't be dismissed: it clears itself.
+"Worth a look" has one row per service the server calls (JLCPCB, DigiKey, Mouser, SamacSys,
+EasyEDA, LCSC) and one for the server itself, each with a trace over the range: a pulse in each
+hour (a day, on ranges over a week) with a problem, a shorter one for information only, the
+last problem's time, and today a lit LED for a problem in the last hour. A row's notices are
+one summary line; Details lists each in full. The hours come from the dashboard's own hourly
+checks (`hour_problems` for failed calls, `hour_counts` for the rest, on each Eastern day) and
+the server's hourly lists; a day without them gets a dashed band over the whole day. Live
+state (a failed update, an unhealthy server, a stale catalog, stats or budget counts not kept
+across restarts) sits above the rows and clears itself; the dashboard's own notes go under them.
+
+Rows can be dismissed. Dismissals live in the dashboard's own database (table `dismissals`), so
+they hold on every device: each notice has a stable key (its kind and subject, such as
+`per_ip_refusals`, `failed:cse_get_kicad:cse_lookup_failed` or
+`held_back:digikey:distributor_refused`), dismissing a row dismisses each of its notices, and a
+dismissal records the Eastern day of the data shown and the notice's count on that day. A
+dismissed notice comes back once something new happens after the dismissal, in the selected
+range: more of it later that day, or any of it on a later day; a notice with a new key always
+shows. "Show dismissed" lists the hidden rows, and each dismissal can be undone.
 
 The Traffic problems chart's tooltip lists, under Failed, which tools failed and why in that
 hour, and the rejected arguments by tool: from the differences between the dashboard's own

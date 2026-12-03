@@ -681,7 +681,7 @@ nets:
   pins: [Q2.G1.B, R2.1]
 - name: G1_B_2
   pins: [Q1.G1.B, Q1.G1.E, Q1.G2.B, R1.2]
-- name: G1__IN
+- name: G1_INN
   pins: [R20.2, R21.1, U9.G1.-IN]
 - name: G2_B
   pins: [Q2.G2.B, R3.1]

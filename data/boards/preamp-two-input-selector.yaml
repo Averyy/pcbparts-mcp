@@ -1,0 +1,521 @@
+name: Preamp Two Input Selector
+slug: preamp-two-input-selector
+source: FutureSharks/preamp-two
+format: kicad_legacy
+description: 'Relay audio input selector for six stereo inputs plus output mute: SPI I/O expander (MCP23S17), relay drivers
+  (ULN2003)'
+tags: [audio, relay]
+key_ics: [MCP23S17, ULN2003, IM40, IM01]
+outline:
+  width_mm: 90.17
+  height_mm: 52.07
+design_rules:
+  layers: 2
+  min_trace: 0.152mm
+  min_clearance: 0.152mm
+  min_drill: 0.33mm
+  min_via: 0.686mm
+components:
+- ref: C1_SMD1
+  value: 100uF
+  footprint: Electrolytic-10x7.9
+  decouples: U1
+- ref: C1_TH1
+  value: 100uF
+  footprint: CP_Radial_D10.0mm_P5.00mm
+  decouples: U1
+- ref: C2
+  value: 100nF
+  footprint: '1206'
+  decouples: U3
+- ref: C3
+  value: 100nF
+  footprint: '1206'
+  decouples: U1
+- ref: C4
+  value: 100nF
+  footprint: '1206'
+  decouples: U2
+- ref: EXTRA_IO1
+  value: 1x2 2.54mm header
+  footprint: Molex_KK-254_AE-6410-02A_1x02
+- ref: IN1
+  value: 1x3 2.54mm header
+  footprint: Molex_KK-254_AE-6410-03A_1x03
+  pin_count: 3
+- ref: IN2
+  value: 1x3 2.54mm header
+  footprint: Molex_KK-254_AE-6410-03A_1x03
+  pin_count: 3
+- ref: IN3
+  value: 1x3 2.54mm header
+  footprint: Molex_KK-254_AE-6410-03A_1x03
+  pin_count: 3
+- ref: IN4
+  value: 1x3 2.54mm header
+  footprint: Molex_KK-254_AE-6410-03A_1x03
+  pin_count: 3
+- ref: IN5
+  value: 1x3 2.54mm header
+  footprint: Molex_KK-254_AE-6410-03A_1x03
+  pin_count: 3
+- ref: IN6
+  value: 1x3 2.54mm header
+  footprint: Molex_KK-254_AE-6410-03A_1x03
+  pin_count: 3
+- ref: J1
+  value: 1x6 2.54mm header
+  footprint: Molex_KK-254_AE-6410-06A_1x06
+  pin_count: 6
+  nc_pins: {'5': '5'}
+- ref: K1
+  value: IM40
+  footprint: g6j-2p-y
+  pin_count: 8
+  nc_pins: {'2': '2', '7': '7'}
+- ref: K2
+  value: IM40
+  footprint: g6j-2p-y
+  pin_count: 8
+  nc_pins: {'2': '2', '7': '7'}
+- ref: K3
+  value: IM40
+  footprint: g6j-2p-y
+  pin_count: 8
+  nc_pins: {'2': '2', '7': '7'}
+- ref: K4
+  value: IM40
+  footprint: g6j-2p-y
+  pin_count: 8
+  nc_pins: {'2': '2', '7': '7'}
+- ref: K5
+  value: IM40
+  footprint: g6j-2p-y
+  pin_count: 8
+  nc_pins: {'2': '2', '7': '7'}
+- ref: K6
+  value: IM40
+  footprint: g6j-2p-y
+  pin_count: 8
+  nc_pins: {'2': '2', '7': '7'}
+- ref: LED1
+  value: LED
+  footprint: '1206'
+- ref: MUTE1
+  value: IM01
+  footprint: g6j-2p-y
+  pin_count: 8
+- ref: MUTE_IN1
+  value: 1x3 2.54mm header
+  footprint: Molex_KK-254_AE-6410-03A_1x03
+  pin_count: 3
+- ref: MUTE_OUT1
+  value: 1x3 2.54mm header
+  footprint: Molex_KK-254_AE-6410-03A_1x03
+  pin_count: 3
+- ref: PWR1
+  value: 1x2 2.54mm header
+  footprint: Molex_KK-254_AE-6410-02A_1x02
+- ref: R1
+  value: 47ohm
+  footprint: '1206'
+- ref: R10
+  value: 47ohm
+  footprint: '1206'
+- ref: R11
+  value: 47ohm
+  footprint: '1206'
+- ref: R12
+  value: 47ohm
+  footprint: '1206'
+- ref: R2
+  value: 47ohm
+  footprint: '1206'
+- ref: R3
+  value: 47ohm
+  footprint: '1206'
+- ref: R4
+  value: 47ohm
+  footprint: '1206'
+- ref: R5
+  value: 47ohm
+  footprint: '1206'
+- ref: R6
+  value: 47ohm
+  footprint: '1206'
+- ref: R7
+  value: 47ohm
+  footprint: '1206'
+- ref: R8
+  value: 47ohm
+  footprint: '1206'
+- ref: R9
+  value: 47ohm
+  footprint: '1206'
+- ref: RLED1
+  value: 1kohm
+  footprint: '1206'
+- ref: SELECTOR_OUT1
+  value: 1x3 2.54mm header
+  footprint: Molex_KK-254_AE-6410-03A_1x03
+  pin_count: 3
+- ref: U1
+  value: ULN2003
+  footprint: SOIC-16
+  mpn: ULN2003V12DR
+  pin_count: 16
+- ref: U2
+  value: MCP23S17
+  footprint: SOIC-28W_7.5x17.9
+  mpn: MCP23S17-E/SO
+  pin_count: 28
+  nc_pins: {'8': '8', '14': '14', '19': '19', '20': '20', '28': '28'}
+- ref: U3
+  value: ULN2003
+  footprint: SOIC-16
+  mpn: ULN2003V12DR
+  pin_count: 16
+nets:
+- name: /CS
+  pins: [J1.3, U2.11]
+- name: /MOSI
+  pins: [J1.6, U2.13]
+- name: /SCK
+  pins: [J1.4, U2.12]
+- name: GND
+  pins:
+  - C1_SMD1.2
+  - C1_TH1.2
+  - C2.2
+  - C3.2
+  - C4.2
+  - J1.1
+  - LED1.1
+  - PWR1.1
+  - U1.8
+  - U2.10
+  - U2.15
+  - U2.16
+  - U2.17
+  - U3.8
+- name: GNDA
+  pins:
+  - IN1.2
+  - IN2.2
+  - IN3.2
+  - IN4.2
+  - IN5.2
+  - IN6.2
+  - MUTE1.2
+  - MUTE1.7
+  - MUTE_IN1.2
+  - MUTE_OUT1.2
+  - SELECTOR_OUT1.2
+- name: Net-(EXTRA_IO1-Pad1)
+  pins: [EXTRA_IO1.1, U1.16]
+- name: Net-(IN1-Pad1)
+  pins: [IN1.1, K1.5]
+- name: Net-(IN1-Pad3)
+  pins: [IN1.3, K1.4]
+- name: Net-(IN2-Pad1)
+  pins: [IN2.1, K2.5]
+- name: Net-(IN2-Pad3)
+  pins: [IN2.3, K2.4]
+- name: Net-(IN3-Pad1)
+  pins: [IN3.1, K3.5]
+- name: Net-(IN3-Pad3)
+  pins: [IN3.3, K3.4]
+- name: Net-(IN4-Pad1)
+  pins: [IN4.1, K4.5]
+- name: Net-(IN4-Pad3)
+  pins: [IN4.3, K4.4]
+- name: Net-(IN5-Pad1)
+  pins: [IN5.1, K5.5]
+- name: Net-(IN5-Pad3)
+  pins: [IN5.3, K5.4]
+- name: Net-(IN6-Pad1)
+  pins: [IN6.1, K6.5]
+- name: Net-(IN6-Pad3)
+  pins: [IN6.3, K6.4]
+- name: Net-(K1-Pad1)
+  pins: [K1.1, R5.2, U1.14]
+- name: Net-(K1-Pad3)
+  pins:
+  - K1.3
+  - K2.3
+  - K3.3
+  - K4.3
+  - K5.3
+  - K6.3
+  - SELECTOR_OUT1.3
+- name: Net-(K1-Pad6)
+  pins:
+  - K1.6
+  - K2.6
+  - K3.6
+  - K4.6
+  - K5.6
+  - K6.6
+  - SELECTOR_OUT1.1
+- name: Net-(K1-Pad8)
+  pins: [K1.8, R6.2, U1.15]
+- name: Net-(K2-Pad1)
+  pins: [K2.1, R3.2, U1.12]
+- name: Net-(K2-Pad8)
+  pins: [K2.8, R4.2, U1.13]
+- name: Net-(K3-Pad1)
+  pins: [K3.1, R1.2, U1.10]
+- name: Net-(K3-Pad8)
+  pins: [K3.8, R2.2, U1.11]
+- name: Net-(K4-Pad1)
+  pins: [K4.1, R11.2, U3.15]
+- name: Net-(K4-Pad8)
+  pins: [K4.8, R12.2, U3.16]
+- name: Net-(K5-Pad1)
+  pins: [K5.1, R9.2, U3.13]
+- name: Net-(K5-Pad8)
+  pins: [K5.8, R10.2, U3.14]
+- name: Net-(K6-Pad1)
+  pins: [K6.1, R7.2, U3.11]
+- name: Net-(K6-Pad8)
+  pins: [K6.8, R8.2, U3.12]
+- name: Net-(LED1-Pad2)
+  pins: [LED1.2, RLED1.2]
+- name: Net-(MUTE1-Pad3)
+  pins: [MUTE1.3, MUTE_OUT1.3]
+- name: Net-(MUTE1-Pad4)
+  pins: [MUTE1.4, MUTE_IN1.3]
+- name: Net-(MUTE1-Pad5)
+  pins: [MUTE1.5, MUTE_IN1.1]
+- name: Net-(MUTE1-Pad6)
+  pins: [MUTE1.6, MUTE_OUT1.1]
+- name: Net-(MUTE1-Pad8)
+  pins: [MUTE1.8, U3.10]
+- name: Net-(U1-Pad1)
+  pins: [U1.1, U2.1]
+- name: Net-(U1-Pad2)
+  pins: [U1.2, U2.2]
+- name: Net-(U1-Pad3)
+  pins: [U1.3, U2.3]
+- name: Net-(U1-Pad4)
+  pins: [U1.4, U2.4]
+- name: Net-(U1-Pad5)
+  pins: [U1.5, U2.5]
+- name: Net-(U1-Pad6)
+  pins: [U1.6, U2.6]
+- name: Net-(U1-Pad7)
+  pins: [U1.7, U2.7]
+- name: Net-(U2-Pad21)
+  pins: [U2.21, U3.1]
+- name: Net-(U2-Pad22)
+  pins: [U2.22, U3.2]
+- name: Net-(U2-Pad23)
+  pins: [U2.23, U3.3]
+- name: Net-(U2-Pad24)
+  pins: [U2.24, U3.4]
+- name: Net-(U2-Pad25)
+  pins: [U2.25, U3.5]
+- name: Net-(U2-Pad26)
+  pins: [U2.26, U3.6]
+- name: Net-(U2-Pad27)
+  pins: [U2.27, U3.7]
+- name: VDD
+  pins:
+  - C1_SMD1.1
+  - C1_TH1.1
+  - C2.1
+  - C3.1
+  - C4.1
+  - EXTRA_IO1.2
+  - J1.2
+  - MUTE1.1
+  - PWR1.2
+  - R1.1
+  - R10.1
+  - R11.1
+  - R12.1
+  - R2.1
+  - R3.1
+  - R4.1
+  - R5.1
+  - R6.1
+  - R7.1
+  - R8.1
+  - R9.1
+  - RLED1.1
+  - U1.9
+  - U2.18
+  - U2.9
+  - U3.9
+positions:
+- ref: C1_SMD1
+  x: 109.86
+  y: 111.25
+- ref: C1_TH1
+  x: 107.31
+  y: 111.25
+- ref: C2
+  x: 147.32
+  y: 99.57
+  rot: 270.0
+  side: back
+- ref: C3
+  x: 117.47
+  y: 99.82
+  rot: 270.0
+  side: back
+- ref: C4
+  x: 125.22
+  y: 106.72
+  rot: 270.0
+  side: back
+- ref: EXTRA_IO1
+  x: 96.52
+  y: 100.97
+  rot: 90.0
+- ref: IN1
+  x: 101.6
+  y: 74.93
+- ref: IN2
+  x: 110.49
+  y: 74.93
+- ref: IN3
+  x: 119.38
+  y: 74.93
+- ref: IN4
+  x: 128.27
+  y: 74.93
+- ref: IN5
+  x: 137.16
+  y: 74.93
+- ref: IN6
+  x: 146.05
+  y: 74.93
+- ref: J1
+  x: 165.1
+  y: 116.2
+  rot: 180.0
+- ref: K1
+  x: 104.14
+  y: 85.72
+  rot: 90.0
+- ref: K2
+  x: 113.03
+  y: 85.72
+  rot: 90.0
+- ref: K3
+  x: 121.92
+  y: 85.72
+  rot: 90.0
+- ref: K4
+  x: 130.81
+  y: 85.72
+  rot: 90.0
+- ref: K5
+  x: 139.7
+  y: 85.72
+  rot: 90.0
+- ref: K6
+  x: 148.59
+  y: 85.72
+  rot: 90.0
+- ref: LED1
+  x: 113.03
+  y: 119.38
+  rot: 180.0
+- ref: MUTE1
+  x: 168.91
+  y: 85.72
+  rot: 90.0
+- ref: MUTE_IN1
+  x: 156.21
+  y: 88.9
+- ref: MUTE_OUT1
+  x: 166.37
+  y: 74.93
+- ref: PWR1
+  x: 96.52
+  y: 107.95
+  rot: 90.0
+- ref: R1
+  x: 123.7
+  y: 92.71
+  rot: 90.0
+  side: back
+- ref: R10
+  x: 137.92
+  y: 92.71
+  rot: 90.0
+  side: back
+- ref: R11
+  x: 132.59
+  y: 92.71
+  rot: 90.0
+  side: back
+- ref: R12
+  x: 129.03
+  y: 92.71
+  rot: 90.0
+  side: back
+- ref: R2
+  x: 120.14
+  y: 92.71
+  rot: 90.0
+  side: back
+- ref: R3
+  x: 114.81
+  y: 92.71
+  rot: 90.0
+  side: back
+- ref: R4
+  x: 111.25
+  y: 92.71
+  rot: 90.0
+  side: back
+- ref: R5
+  x: 105.92
+  y: 92.71
+  rot: 90.0
+  side: back
+- ref: R6
+  x: 102.36
+  y: 92.71
+  rot: 90.0
+  side: back
+- ref: R7
+  x: 150.37
+  y: 92.71
+  rot: 90.0
+  side: back
+- ref: R8
+  x: 146.81
+  y: 92.71
+  rot: 90.0
+  side: back
+- ref: R9
+  x: 141.48
+  y: 92.71
+  rot: 90.0
+  side: back
+- ref: RLED1
+  x: 106.68
+  y: 119.38
+- ref: SELECTOR_OUT1
+  x: 156.21
+  y: 82.55
+- ref: U1
+  x: 113.03
+  y: 99.69
+  rot: 90.0
+- ref: U2
+  x: 127.64
+  y: 104.14
+- ref: U3
+  x: 142.88
+  y: 99.69
+  rot: 90.0
+copper_pours:
+- net: GND
+  layers: [B.Cu, F.Cu]
+- net: GNDA
+  layers: [B.Cu, F.Cu]

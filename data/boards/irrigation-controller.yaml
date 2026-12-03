@@ -2,8 +2,8 @@ name: Irrigation Controller
 slug: irrigation-controller
 source: LorandBiro/irrigation-controller
 format: kicad8
-description: 4-zone solenoid valve irrigation controller, STDN-3A24-ADJ 5V buck module
-tags: [power-supply]
+description: 'Raspberry Pi irrigation HAT: five 12 V solenoid valve outputs, STDN-3A24-ADJ 5V buck module'
+tags: [power-supply, sensors]
 outline:
   width_mm: 56.0
   height_mm: 65.0
@@ -17,12 +17,36 @@ components:
 - ref: C1
   value: 330nF
   footprint: 0805
+- ref: D1
+  value: EVL-BHC-AN1P2
+  footprint: 0805
+- ref: D10
+  value: SD103AW
+  footprint: SOD-123
+- ref: D2
+  value: SD103AW
+  footprint: SOD-123
+- ref: D3
+  value: EVL-BHC-AN1P2
+  footprint: 0805
+- ref: D4
+  value: SD103AW
+  footprint: SOD-123
 - ref: D5
   value: EVL-BHC-AN1P2
   footprint: 0805
 - ref: D6
   value: SD103AW
   footprint: SOD-123
+- ref: D7
+  value: EVL-BHC-AN1P2
+  footprint: 0805
+- ref: D8
+  value: SD103AW
+  footprint: SOD-123
+- ref: D9
+  value: EVL-BHC-AN1P2
+  footprint: 0805
 - ref: F1
   value: RKP-SMDB050
   footprint: '1206'
@@ -49,6 +73,31 @@ components:
   value: 1x3 screw terminal
   footprint: MX5-3P-BK
   pin_count: 3
+- ref: Q1
+  value: PMBT3904
+  footprint: TSOT-23
+  description: NPN transistor, base/emitter/collector
+  pin_count: 3
+- ref: Q10
+  value: SS8550-H
+  footprint: TSOT-23
+  description: PNP transistor, base/emitter/collector
+  pin_count: 3
+- ref: Q2
+  value: SS8550-H
+  footprint: TSOT-23
+  description: PNP transistor, base/emitter/collector
+  pin_count: 3
+- ref: Q3
+  value: PMBT3904
+  footprint: TSOT-23
+  description: NPN transistor, base/emitter/collector
+  pin_count: 3
+- ref: Q4
+  value: SS8550-H
+  footprint: TSOT-23
+  description: PNP transistor, base/emitter/collector
+  pin_count: 3
 - ref: Q5
   value: PMBT3904
   footprint: TSOT-23
@@ -59,6 +108,27 @@ components:
   footprint: TSOT-23
   description: PNP transistor, base/emitter/collector
   pin_count: 3
+- ref: Q7
+  value: PMBT3904
+  footprint: TSOT-23
+  description: NPN transistor, base/emitter/collector
+  pin_count: 3
+- ref: Q8
+  value: SS8550-H
+  footprint: TSOT-23
+  description: PNP transistor, base/emitter/collector
+  pin_count: 3
+- ref: Q9
+  value: PMBT3904
+  footprint: TSOT-23
+  description: NPN transistor, base/emitter/collector
+  pin_count: 3
+- ref: R1
+  value: 3.9kohm
+  footprint: 0805
+- ref: R10
+  value: 620ohm
+  footprint: 0805
 - ref: R11
   value: 3.9kohm
   footprint: 0805
@@ -73,11 +143,29 @@ components:
   value: 3.9kohm
   footprint: 0805
   pullup: J3.Pin_1
+- ref: R2
+  value: 620ohm
+  footprint: 0805
+- ref: R3
+  value: 3.9kohm
+  footprint: 0805
+- ref: R4
+  value: 620ohm
+  footprint: 0805
 - ref: R5
   value: 3.9kohm
   footprint: 0805
 - ref: R6
   value: 620ohm
+  footprint: 0805
+- ref: R7
+  value: 3.9kohm
+  footprint: 0805
+- ref: R8
+  value: 620ohm
+  footprint: 0805
+- ref: R9
+  value: 3.9kohm
   footprint: 0805
 - ref: X1
   value: 5V
@@ -86,21 +174,52 @@ components:
   nc_pins: {EN: '1'}
 nets:
 - name: +12V
-  pins: [J2.Pin_1, Q6.E, X1.IN]
+  pins:
+  - J2.Pin_1
+  - Q10.E
+  - Q2.E
+  - Q4.E
+  - Q6.E
+  - Q8.E
+  - X1.IN
 - name: +3V3
   pins: [J1.3.3V@1, R14.1]
 - name: +5V
   pins: [J1.5V@2, J1.5V@4, X1.OUT]
+- name: /C1
+  pins: [J1.GPIO27, R1.1]
+- name: /C2
+  pins: [J1.GPIO22, R3.1]
 - name: /C3
   pins: [J1.GPIO23, R5.1]
+- name: /C4
+  pins: [J1.GPIO24, R7.1]
+- name: /C5
+  pins: [J1.GPIO10, R9.1]
 - name: /RAIN
   pins: [J1.GPIO4, R13.1]
 - name: /SHORT
   pins: [J1.GPIO17, R11.2, R12.1]
+- name: '/Valve #1/OUT'
+  pins: [D2.K, J4.Pin_2, Q2.C]
+- name: '/Valve #2/OUT'
+  pins: [D4.K, J4.Pin_3, Q4.C]
 - name: '/Valve #3/OUT'
   pins: [D6.K, J5.Pin_1, Q6.C]
+- name: '/Valve #4/OUT'
+  pins: [D8.K, J5.Pin_2, Q8.C]
+- name: '/Valve #5/OUT'
+  pins: [D10.K, J5.Pin_3, Q10.C]
 - name: COM
-  pins: [D6.A, F1.1, J4.Pin_1, R11.1]
+  pins:
+  - D10.A
+  - D2.A
+  - D4.A
+  - D6.A
+  - D8.A
+  - F1.1
+  - J4.Pin_1
+  - R11.1
 - name: GND
   pins:
   - C1.2
@@ -108,24 +227,78 @@ nets:
   - J1.GND@6
   - J2.Pin_2
   - J3.Pin_2
+  - Q1.E
+  - Q3.E
   - Q5.E
+  - Q7.E
+  - Q9.E
   - R12.2
   - X1.GND
+- name: Net-(D1-A)
+  pins: [D1.A, R2.1]
+- name: Net-(D1-K)
+  pins: [D1.K, Q1.C]
+- name: Net-(D3-A)
+  pins: [D3.A, R4.1]
+- name: Net-(D3-K)
+  pins: [D3.K, Q3.C]
 - name: Net-(D5-A)
   pins: [D5.A, R6.1]
 - name: Net-(D5-K)
   pins: [D5.K, Q5.C]
+- name: Net-(D7-A)
+  pins: [D7.A, R8.1]
+- name: Net-(D7-K)
+  pins: [D7.K, Q7.C]
+- name: Net-(D9-A)
+  pins: [D9.A, R10.1]
+- name: Net-(D9-K)
+  pins: [D9.K, Q9.C]
 - name: Net-(J3-Pin_1)
   pins: [C1.1, J3.Pin_1, R13.2, R14.2]
+- name: Net-(Q1-B)
+  pins: [Q1.B, R1.2]
+- name: Net-(Q10-B)
+  pins: [Q10.B, R10.2]
+- name: Net-(Q2-B)
+  pins: [Q2.B, R2.2]
+- name: Net-(Q3-B)
+  pins: [Q3.B, R3.2]
+- name: Net-(Q4-B)
+  pins: [Q4.B, R4.2]
 - name: Net-(Q5-B)
   pins: [Q5.B, R5.2]
 - name: Net-(Q6-B)
   pins: [Q6.B, R6.2]
+- name: Net-(Q7-B)
+  pins: [Q7.B, R7.2]
+- name: Net-(Q8-B)
+  pins: [Q8.B, R8.2]
+- name: Net-(Q9-B)
+  pins: [Q9.B, R9.2]
 positions:
 - ref: C1
   x: 158.0
   y: 116.5
   rot: 180.0
+- ref: D1
+  x: 170.5
+  y: 110.5
+- ref: D10
+  x: 190.5
+  y: 121.5
+  rot: 90.0
+- ref: D2
+  x: 170.5
+  y: 121.5
+  rot: 90.0
+- ref: D3
+  x: 175.5
+  y: 110.5
+- ref: D4
+  x: 175.5
+  y: 121.5
+  rot: 90.0
 - ref: D5
   x: 180.5
   y: 110.5
@@ -133,6 +306,16 @@ positions:
   x: 180.5
   y: 121.45
   rot: 90.0
+- ref: D7
+  x: 185.5
+  y: 110.5
+- ref: D8
+  x: 185.5
+  y: 121.45
+  rot: 90.0
+- ref: D9
+  x: 190.5
+  y: 110.5
 - ref: F1
   x: 165.5
   y: 121.5
@@ -154,6 +337,26 @@ positions:
 - ref: J5
   x: 180.5
   y: 135.5
+- ref: Q1
+  x: 170.5
+  y: 106.5
+  rot: -90.0
+- ref: Q10
+  x: 190.5
+  y: 116.5
+  rot: -90.0
+- ref: Q2
+  x: 170.5
+  y: 116.5
+  rot: -90.0
+- ref: Q3
+  x: 175.5
+  y: 106.5
+  rot: -90.0
+- ref: Q4
+  x: 175.5
+  y: 116.5
+  rot: -90.0
 - ref: Q5
   x: 180.5
   y: 106.5
@@ -162,6 +365,24 @@ positions:
   x: 180.5
   y: 116.5
   rot: -90.0
+- ref: Q7
+  x: 185.5
+  y: 106.5
+  rot: -90.0
+- ref: Q8
+  x: 185.5
+  y: 116.5
+  rot: -90.0
+- ref: Q9
+  x: 190.5
+  y: 106.5
+  rot: -90.0
+- ref: R1
+  x: 170.5
+  y: 102.5
+- ref: R10
+  x: 190.5
+  y: 113.0
 - ref: R11
   x: 165.5
   y: 119.0
@@ -175,12 +396,30 @@ positions:
 - ref: R14
   x: 158.0
   y: 121.5
+- ref: R2
+  x: 170.5
+  y: 113.0
+- ref: R3
+  x: 175.5
+  y: 102.5
+- ref: R4
+  x: 175.5
+  y: 113.0
 - ref: R5
   x: 180.5
   y: 102.5
 - ref: R6
   x: 180.5
   y: 113.0
+- ref: R7
+  x: 185.5
+  y: 102.5
+- ref: R8
+  x: 185.5
+  y: 113.0
+- ref: R9
+  x: 190.5
+  y: 102.5
 - ref: X1
   x: 162.58
   y: 90.5

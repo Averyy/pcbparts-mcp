@@ -187,17 +187,17 @@ components:
     PORTD_H.PD10: '57', PORTD_H.PD14: '61', PORTD_H.PD15: '62', PORTA_H.PA8: '67', PORTD_L.PD0: '81', PORTD_L.PD1: '82', PORTD_L.PD2: '83',
     PORTD_L.PD7: '88', PORTB_L.PB5: '91'}
 - ref: J1
-  value: DF13-4P-1.25
+  value: DF13-4P-1.25H
   footprint: DF13A-4P-1.25H
   partno: DF13A-4P-1.25H(20)
   pin_count: 4
 - ref: J2
-  value: DF13-6P-1.25
+  value: DF13-6P-1.25H
   footprint: DF13A-6P-1.25H
   partno: DF13A-6P-1.25H(20)
   pin_count: 6
 - ref: J3
-  value: DF13-6P-1.25
+  value: DF13-6P-1.25H
   footprint: DF13A-6P-1.25H
   partno: DF13A-6P-1.25H(20)
   pin_count: 6

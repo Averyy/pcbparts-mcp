@@ -1,0 +1,308 @@
+name: Solar ESP32 LiFePO4 Charger
+slug: solar-esp32-lifepo4-charger
+source: fadushin/solar-esp32
+format: kicad_legacy
+description: Solar charger for one 3.2V LFP (lithium iron phosphate) cell
+tags: [battery-charging, energy-harvesting, power-supply]
+key_ics: [CN3801, DMP1045U, APX803L]
+outline:
+  width_mm: 25.4
+  height_mm: 25.4
+design_rules:
+  layers: 2
+  min_trace: 0.2mm
+  min_clearance: 0.2mm
+  min_drill: 0.3mm
+  min_via: 0.4mm
+components:
+- ref: C1
+  value: 10uF
+  footprint: Electrolytic-3x6.4
+- ref: C2
+  value: 10uF
+  footprint: '1206'
+- ref: C3
+  value: 100nF
+  footprint: '1206'
+- ref: C4
+  value: 100nF
+  footprint: '1206'
+- ref: C5
+  value: 10uF
+  footprint: Electrolytic-3x6.4
+- ref: C6
+  value: 10uF
+  footprint: '1206'
+- ref: C7
+  value: 220nF
+  footprint: '1206'
+- ref: C8
+  value: 10uF
+  footprint: '1206'
+- ref: C9
+  value: 100uF
+  footprint: '1206'
+- ref: D1
+  value: schottky
+  footprint: '1206'
+- ref: D2
+  value: schottky
+  footprint: '1206'
+- ref: D3
+  value: LED
+  footprint: '1206'
+- ref: D4
+  value: LED
+  footprint: '1206'
+- ref: D6
+  value: LED
+  footprint: '1206'
+- ref: J1
+  value: 1x2 2.54mm header
+  footprint: 1X2_P2.54mm
+- ref: J2
+  value: 1x2 2.54mm header
+  footprint: 1X2_P2.54mm
+- ref: J4
+  value: 1x6 2.54mm header
+  footprint: 1X6_P2.54mm
+  pin_count: 6
+- ref: L1
+  value: TYA4020 power inductor
+  footprint: L-TYA4020
+- ref: Q1
+  value: DMP1045U-7
+  footprint: SOT-23
+  pin_count: 3
+- ref: R1
+  value: 240mohm
+  footprint: '1206'
+- ref: R10
+  value: 100kohm
+  footprint: '1206'
+- ref: R2
+  value: 1kohm
+  footprint: '1206'
+- ref: R3
+  value: 300kohm
+  footprint: '1206'
+- ref: R4
+  value: 120ohm
+  footprint: '1206'
+- ref: R5
+  value: 100kohm
+  footprint: '1206'
+  pulldown: /MPPT
+- ref: R7
+  value: 100kohm
+  footprint: '1206'
+  pulldown: /ADC
+- ref: R8
+  value: 1kohm
+  footprint: '1206'
+- ref: R9
+  value: 226kohm
+  footprint: '1206'
+- ref: U1
+  value: CN3801
+  footprint: CN3801
+  pin_count: 10
+- ref: U2
+  value: APX803L
+  footprint: SOT-23
+  pin_count: 3
+nets:
+- name: /ADC
+  pins: [J4.2, R7.2, R9.2]
+- name: /BAT+
+  pins:
+  - C5.1
+  - C6.1
+  - C8.1
+  - C9.1
+  - J2.2
+  - J4.1
+  - R1.1
+  - R10.1
+  - R9.1
+  - U1.7
+  - U2.3
+- name: /CHRG
+  pins: [D3.1, U1.3]
+- name: /CHRGLED
+  pins: [D3.2, D4.2, R2.2]
+- name: /COM
+  pins: [R4.1, U1.5]
+- name: /COM2
+  pins: [C7.1, R4.2]
+- name: /CSP
+  pins: [L1.2, R1.2, U1.8]
+- name: /DONE
+  pins: [D4.1, U1.4]
+- name: /DRAIN
+  pins: [D1.2, Q1.3]
+- name: /DRAIN2
+  pins: [D1.1, D2.1, L1.1]
+- name: /DRV
+  pins: [Q1.1, U1.10]
+- name: /EN
+  pins: [J4.5, R10.2, U2.2]
+- name: /ESP-LED
+  pins: [J4.3, R8.2]
+- name: /ESP-LED2
+  pins: [D6.2, R8.1]
+- name: /GND
+  pins:
+  - C1.2
+  - C2.2
+  - C3.2
+  - C5.2
+  - C6.2
+  - C7.2
+  - C8.2
+  - C9.2
+  - D2.2
+  - D6.1
+  - J1.2
+  - J2.1
+  - J4.6
+  - R5.2
+  - R7.1
+  - U1.2
+  - U2.1
+- name: /MPPT
+  pins: [J4.4, R3.2, R5.1, U1.6]
+- name: /SOL+
+  pins:
+  - C1.1
+  - C2.1
+  - C3.1
+  - C4.1
+  - J1.1
+  - Q1.2
+  - R2.1
+  - R3.1
+  - U1.9
+- name: /VG
+  pins: [C4.2, U1.1]
+positions:
+- ref: C1
+  x: 126.75
+  y: 84.73
+  rot: 90.0
+- ref: C2
+  x: 130.1
+  y: 83.95
+  rot: 90.0
+- ref: C3
+  x: 132.66
+  y: 83.95
+  rot: 90.0
+- ref: C4
+  x: 135.33
+  y: 83.97
+  rot: 90.0
+- ref: C5
+  x: 142.72
+  y: 73.86
+  rot: 180.0
+- ref: C6
+  x: 144.65
+  y: 91.64
+  rot: 90.0
+- ref: C7
+  x: 139.78
+  y: 91.59
+  rot: 90.0
+- ref: C8
+  x: 137.34
+  y: 75.29
+  rot: 270.0
+  side: back
+- ref: C9
+  x: 138.96
+  y: 91.49
+  side: back
+- ref: D1
+  x: 129.87
+  y: 74.83
+  rot: 270.0
+- ref: D2
+  x: 127.05
+  y: 74.8
+  rot: 270.0
+- ref: D3
+  x: 131.75
+  y: 90.17
+  rot: 270.0
+- ref: D4
+  x: 134.34
+  y: 90.2
+  rot: 270.0
+- ref: D6
+  x: 138.94
+  y: 86.31
+  rot: 180.0
+  side: back
+- ref: J1
+  x: 126.42
+  y: 95.22
+  rot: 90.0
+- ref: J2
+  x: 147.98
+  y: 95.28
+  rot: 180.0
+- ref: J4
+  x: 148.01
+  y: 73.61
+- ref: L1
+  x: 135.56
+  y: 72.62
+  rot: 90.0
+- ref: Q1
+  x: 138.28
+  y: 78.89
+  rot: 180.0
+- ref: R1
+  x: 143.31
+  y: 77.32
+  rot: 180.0
+- ref: R10
+  x: 138.96
+  y: 88.9
+  side: back
+- ref: R2
+  x: 129.16
+  y: 90.14
+  rot: 270.0
+- ref: R3
+  x: 128.52
+  y: 79.12
+- ref: R4
+  x: 137.26
+  y: 91.59
+  rot: 270.0
+- ref: R5
+  x: 142.24
+  y: 91.59
+  rot: 270.0
+- ref: R7
+  x: 138.91
+  y: 79.53
+  side: back
+- ref: R8
+  x: 138.96
+  y: 82.45
+  side: back
+- ref: R9
+  x: 140.44
+  y: 75.31
+  rot: 270.0
+  side: back
+- ref: U1
+  x: 141.71
+  y: 84.79
+- ref: U2
+  x: 144.02
+  y: 90.14
+  side: back

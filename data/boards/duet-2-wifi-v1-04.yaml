@@ -9,7 +9,7 @@ outline:
   width_mm: 100.0
   height_mm: 123.0
 design_rules:
-  layers: 3
+  layers: 4
   min_trace: 0.254mm
   min_clearance: 0.2mm
   min_drill: 0.351mm
@@ -48,17 +48,21 @@ components:
   tolerance: 10%
   voltage: 50V
 - ref: C106
-  value: 1n >50V
+  value: 1nF
   footprint: '0603'
+  voltage: 50V
 - ref: C107
-  value: 1n >50V
+  value: 1nF
   footprint: '0603'
+  voltage: 50V
 - ref: C108
-  value: 1n >50V
+  value: 1nF
   footprint: '0603'
+  voltage: 50V
 - ref: C109
-  value: 1n >50V
+  value: 1nF
   footprint: '0603'
+  voltage: 50V
 - ref: C11
   value: 100nF
   footprint: '0603'
@@ -72,42 +76,53 @@ components:
   value: 2.2nF
   footprint: '0603'
 - ref: C113
-  value: 1n >50V
+  value: 1nF
   footprint: '0603'
+  voltage: 50V
 - ref: C114
-  value: 1n >50V
+  value: 1nF
   footprint: '0603'
+  voltage: 50V
 - ref: C115
-  value: 1n >50V
+  value: 1nF
   footprint: '0603'
+  voltage: 50V
 - ref: C116
-  value: 1n >50V
+  value: 1nF
   footprint: '0603'
+  voltage: 50V
 - ref: C117
-  value: 1n >50V
+  value: 1nF
   footprint: '0603'
+  voltage: 50V
 - ref: C118
-  value: 1n >50V
+  value: 1nF
   footprint: '0603'
+  voltage: 50V
 - ref: C119
-  value: 1n >50V
+  value: 1nF
   footprint: '0603'
+  voltage: 50V
 - ref: C12
   value: 100uF
   footprint: C_ELEC_6.3x7.7
   voltage: 35V
 - ref: C120
-  value: 1n >50V
+  value: 1nF
   footprint: '0603'
+  voltage: 50V
 - ref: C121
-  value: 1n >50V
+  value: 1nF
   footprint: '0603'
+  voltage: 50V
 - ref: C122
-  value: 1n >50V
+  value: 1nF
   footprint: '0603'
+  voltage: 50V
 - ref: C123
-  value: 1n >50V
+  value: 1nF
   footprint: '0603'
+  voltage: 50V
 - ref: C124
   value: 100nF
   footprint: '0603'
@@ -405,20 +420,25 @@ components:
   value: 2.2uF
   footprint: '0603'
 - ref: C85
-  value: 1n >50V
+  value: 1nF
   footprint: '0603'
+  voltage: 50V
 - ref: C86
-  value: 1n >50V
+  value: 1nF
   footprint: '0603'
+  voltage: 50V
 - ref: C87
-  value: 1n >50V
+  value: 1nF
   footprint: '0603'
+  voltage: 50V
 - ref: C88
-  value: 1n >50V
+  value: 1nF
   footprint: '0603'
+  voltage: 50V
 - ref: C89
-  value: 1n >50V
+  value: 1nF
   footprint: '0603'
+  voltage: 50V
 - ref: C9
   value: 100nF
   footprint: '0603'
@@ -688,9 +708,8 @@ components:
   footprint: 0805
   mpn: MPZ2012S221A
 - ref: L4
-  value: 'MFB-201209-0011PW '
+  value: MFB-201209-0011PW
   footprint: 0805
-  mpn: MFB-201209-0011PW
 - ref: L5
   value: 10uH 100Mhz
   footprint: '0603'
@@ -772,6 +791,7 @@ components:
 - ref: R19
   value: 4.7kohm
   footprint: '0603'
+  tolerance: 0.1%
 - ref: R2
   value: 27ohm
   footprint: '0603'
@@ -782,6 +802,7 @@ components:
 - ref: R21
   value: 4.7kohm
   footprint: '0603'
+  tolerance: 0.1%
 - ref: R22
   value: 220ohm
   footprint: '0603'
@@ -884,6 +905,7 @@ components:
 - ref: R53
   value: 4.7kohm
   footprint: '0603'
+  tolerance: 0.1%
 - ref: R54
   value: 4.7kohm
   footprint: '0603'
@@ -977,9 +999,6 @@ components:
   footprint: '0603'
   tolerance: 1%
   pulldown: PWR_FAIL_DET2
-- ref: R82
-  value: 0R DNP
-  footprint: '0603'
 - ref: R83
   value: 10kohm
   footprint: '0603'
@@ -1870,7 +1889,7 @@ nets:
 - name: Net-(R66-Pad1)
   pins: [R66.1, TR1.G]
 - name: Net-(R82-Pad2)
-  pins: [R82.2, U12.5, U4.13]
+  pins: [U12.5, U4.13]
 - name: Net-(R84-Pad2)
   pins: [R84.2, U3.3]
 - name: Net-(R89-Pad1)
@@ -1908,7 +1927,7 @@ nets:
 - name: RESET_EXT
   pins: [J1.44, R107.2]
 - name: SAM_TFR_RDY
-  pins: [R82.1, U1.34, U12.3]
+  pins: [U1.34, U12.3]
 - name: SD_CD
   pins: [R79.2, U1.122]
 - name: SG_TST_E0
@@ -3181,9 +3200,6 @@ positions:
   x: 161.06
   y: 62.21
   rot: 90.0
-- ref: R82
-  x: 174.95
-  y: 150.36
 - ref: R83
   x: 130.63
   y: 138.95

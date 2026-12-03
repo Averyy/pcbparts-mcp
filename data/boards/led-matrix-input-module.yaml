@@ -6,12 +6,6 @@ description: "Framework Laptop 16 LED matrix module, 297-LED array driven by IS3
 tags: [display, led-driver]
 key_ics: [RP2040]
 netlist_source: schematic
-design_rules:
-  layers: 2
-  min_trace: 0.25mm
-  min_clearance: 0.2mm
-  min_drill: 0.3mm
-  min_via: 0.5mm
 components:
 - ref: C1
   value: 27pF

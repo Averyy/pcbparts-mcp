@@ -1,0 +1,523 @@
+name: USB2Speakon
+slug: usb2speakon
+source: RainbowLabsDE/USB2Speakon
+format: kicad8
+description: 'USB sound card + class-D amp in a Speakon plug: USB audio codec (PCM2912A), stereo class-D (TPA2012D2RTJR)'
+tags: [audio]
+key_ics: [PCM2912A, TPA2012D2RTJR]
+outline:
+  width_mm: 15.0
+  height_mm: 26.0
+design_rules:
+  layers: 4
+  min_trace: 0.089mm
+  min_clearance: 0.089mm
+  min_drill: 0.3mm
+  min_via: 0.25mm
+components:
+- ref: C1
+  value: 1uF
+  footprint: '0402'
+  decouples: U1
+- ref: C10
+  value: 3.3uF
+  footprint: '0402'
+- ref: C11
+  value: 1uF
+  footprint: '0402'
+- ref: C12
+  value: 1uF
+  footprint: '0402'
+  decouples: U1
+- ref: C13
+  value: 10uF
+  footprint: '0402'
+- ref: C14
+  value: 1uF
+  footprint: '0402'
+- ref: C15
+  value: 47nF
+  footprint: '0402'
+- ref: C16
+  value: 10uF
+  footprint: '0402'
+- ref: C17
+  value: 47nF
+  footprint: '0402'
+- ref: C18
+  value: 470nF
+  footprint: '0402'
+- ref: C19
+  value: 470nF
+  footprint: '0402'
+- ref: C20
+  value: 470nF
+  footprint: '0402'
+- ref: C21
+  value: 470nF
+  footprint: '0402'
+- ref: C22
+  value: 10uF
+  footprint: '0402'
+  decouples: U2
+- ref: C23
+  value: 100nF
+  footprint: '0402'
+  decouples: U2
+- ref: C24
+  value: 10uF
+  footprint: '0402'
+  decouples: U2
+- ref: C25
+  value: 100nF
+  footprint: '0402'
+  decouples: U2
+- ref: C26
+  value: 10uF
+  footprint: '0402'
+  decouples: U2
+- ref: C27
+  value: 100nF
+  footprint: '0402'
+  decouples: U2
+- ref: C28
+  value: 1uF
+  footprint: '0402'
+- ref: C29
+  value: 100nF
+  footprint: '0402'
+  decouples: U1
+- ref: C4
+  value: 100pF
+  footprint: '0402'
+- ref: C5
+  value: 100pF
+  footprint: '0402'
+- ref: C6
+  value: 3.3uF
+  footprint: '0402'
+- ref: C7
+  value: 100nF
+  footprint: '0402'
+- ref: C8
+  value: 1uF
+  footprint: '0402'
+- ref: C9
+  value: 100nF
+  footprint: '0402'
+- ref: J1
+  value: USB-C
+  footprint: USB-C
+  description: USB 2.0-only 16P Type-C Receptacle connector
+  pin_count: 17
+  nc_pins: {SBU1: A8, SBU2: B8}
+- ref: JP1
+  value: G0
+  footprint: SJ-2
+  description: Solder Jumper, 2-pole, open
+- ref: JP2
+  value: G1
+  footprint: SJ-2
+  description: Solder Jumper, 2-pole, open
+- ref: L1
+  value: 1uH <0.6ohm
+  footprint: 0805
+  lcsc: C99367
+- ref: R1
+  value: 22ohm
+  footprint: '0402'
+- ref: R10
+  value: 33kohm
+  footprint: '0402'
+  pulldown: U1.VOUTR
+- ref: R11
+  value: 33kohm
+  footprint: '0402'
+  pulldown: LINE_R
+- ref: R12
+  value: 33kohm
+  footprint: '0402'
+- ref: R13
+  value: 5.1kohm
+  footprint: '0402'
+  pulldown: J1.CC1
+- ref: R14
+  value: 5.1kohm
+  footprint: '0402'
+  pulldown: J1.CC2
+- ref: R2
+  value: 22ohm
+  footprint: '0402'
+- ref: R3
+  value: 1.5kohm
+  footprint: '0402'
+  pullup: J1.D+@A6
+- ref: R5
+  value: 100ohm
+  footprint: '0402'
+- ref: R6
+  value: 100ohm
+  footprint: '0402'
+- ref: R7
+  value: 33kohm
+  footprint: '0402'
+  pulldown: U1.VOUTL
+- ref: R8
+  value: 33kohm
+  footprint: '0402'
+  pulldown: LINE_L
+- ref: R9
+  value: 33kohm
+  footprint: '0402'
+- ref: U1
+  value: PCM2912A
+  footprint: TQFP-32
+  description: PCM2912A Audio Codec With USB Interface, Mono Microphone Input and Stereo
+  pin_count: 31
+  nc_pins: {XTO: '7', nREC: '31', nPLAY: '32'}
+- ref: U2
+  value: TPA2012D2RTJR
+  footprint: QFN-20-1EP_4x4
+  lcsc: C7717
+  description: 2.1-W/Channel Stereo Filter-Free Class-D Audio Power Amplifier
+  pin_count: 19
+- ref: X1
+  value: 6MHz XO
+  footprint: OSC-SMD_4P-L3.2-W2.5-BL
+  description: HCMOS Clock Oscillator
+  pin_count: 4
+  nc_pins: {EN: '1'}
+nets:
+- name: +3V3
+  pins: [C1.2, C29.2, R3.2, U1.VDD, X1.V+]
+- name: GND
+  pins:
+  - C1.1
+  - C10.1
+  - C11.1
+  - C12.1
+  - C14.1
+  - C15.2
+  - C17.2
+  - C20.2
+  - C21.2
+  - C22.2
+  - C23.2
+  - C24.2
+  - C25.2
+  - C26.2
+  - C27.2
+  - C28.2
+  - C29.1
+  - C4.1
+  - C5.1
+  - C6.1
+  - C7.1
+  - C8.1
+  - C9.1
+  - J1.GND@A1
+  - J1.GND@A12
+  - J1.GND@B1
+  - J1.GND@B12
+  - J1.SHIELD@S1
+  - R10.1
+  - R11.1
+  - R12.2
+  - R13.2
+  - R14.2
+  - R7.2
+  - R8.2
+  - R9.2
+  - U1.AGND
+  - U1.BGND
+  - U1.DGND
+  - U1.HGND
+  - U1.MAMP
+  - U1.PGND
+  - U1.TEST0
+  - U2.AGND
+  - U2.EP
+  - U2.PGND@12
+  - U2.PGND@4
+  - X1.GND
+- name: LINE_L
+  pins: [C13.1, R5.1, R8.1]
+- name: LINE_R
+  pins: [C16.1, R11.2, R6.1]
+- name: Net-(C15-Pad1)
+  pins: [C15.1, C18.1, R5.2]
+- name: Net-(C17-Pad1)
+  pins: [C17.1, C19.1, R6.2]
+- name: Net-(J1-CC1)
+  pins: [J1.CC1, R13.1]
+- name: Net-(J1-CC2)
+  pins: [J1.CC2, R14.1]
+- name: Net-(J1-D+-PadA6)
+  pins: [J1.D+@A6, J1.D+@B6, R1.1, R3.1]
+- name: Net-(J1-D--PadA7)
+  pins: [J1.D-@A7, J1.D-@B7, R2.2]
+- name: Net-(U1-D+)
+  pins: [R1.2, U1.D+]
+- name: Net-(U1-D-)
+  pins: [R2.1, U1.D-]
+- name: Net-(U1-FL)
+  pins: [C5.2, U1.FL]
+- name: Net-(U1-FR)
+  pins: [C4.2, U1.FR]
+- name: Net-(U1-MBIAS)
+  pins: [C10.2, U1.MBIAS]
+- name: Net-(U1-VBUS)
+  pins: [C28.1, L1.2, U1.VBUS]
+- name: Net-(U1-VCCCA)
+  pins: [C8.2, U1.VCCCA]
+- name: Net-(U1-VCCL)
+  pins: [C11.2, U1.VCCL]
+- name: Net-(U1-VCCR)
+  pins: [C14.2, U1.VCCR]
+- name: Net-(U1-VCOM1)
+  pins: [C6.2, U1.VCOM1]
+- name: Net-(U1-VCOM2)
+  pins: [C7.2, U1.VCOM2]
+- name: Net-(U1-VIN)
+  pins: [C9.2, U1.VIN]
+- name: Net-(U1-VOUTL)
+  pins: [C13.2, R7.1, U1.VOUTL]
+- name: Net-(U1-VOUTR)
+  pins: [C16.2, R10.2, U1.VOUTR]
+- name: Net-(U1-XTI)
+  pins: [U1.XTI, X1.OUT]
+- name: Net-(U2-INL+)
+  pins: [C20.1, U2.INL+]
+- name: Net-(U2-INL-)
+  pins: [C18.2, U2.INL-]
+- name: Net-(U2-INR+)
+  pins: [C21.1, U2.INR+]
+- name: Net-(U2-INR-)
+  pins: [C19.2, U2.INR-]
+- name: VBUS
+  pins:
+  - C22.1
+  - C23.1
+  - C24.1
+  - C25.1
+  - C26.1
+  - C27.1
+  - J1.VBUS@A4
+  - J1.VBUS@A9
+  - J1.VBUS@B4
+  - J1.VBUS@B9
+  - JP1.A
+  - JP1.B
+  - JP2.A
+  - JP2.B
+  - L1.1
+  - R12.1
+  - R9.1
+  - U2.AVDD
+  - U2.G0
+  - U2.G1
+  - U2.PVDD@13
+  - U2.PVDD@3
+- name: VCCP
+  pins: [C12.2, U1.MMUTE, U1.POWER, U1.TEST1, U1.VCCP]
+- name: nSSPND
+  pins: [U1.nSSPND, U2.SDL, U2.SDR]
+positions:
+- ref: C1
+  x: 145.93
+  y: 93.36
+  rot: 180.0
+  side: back
+- ref: C10
+  x: 149.11
+  y: 104.72
+  rot: 180.0
+  side: back
+- ref: C11
+  x: 146.1
+  y: 105.16
+  side: back
+- ref: C12
+  x: 139.57
+  y: 102.95
+  rot: 180.0
+  side: back
+- ref: C13
+  x: 147.57
+  y: 106.65
+  rot: 90.0
+  side: back
+- ref: C14
+  x: 144.27
+  y: 105.16
+  rot: 180.0
+  side: back
+- ref: C15
+  x: 143.87
+  y: 100.18
+  rot: 180.0
+- ref: C16
+  x: 142.75
+  y: 106.65
+  rot: 90.0
+  side: back
+- ref: C17
+  x: 145.79
+  y: 100.18
+- ref: C18
+  x: 144.35
+  y: 101.57
+  rot: -90.0
+- ref: C19
+  x: 145.31
+  y: 101.57
+  rot: -90.0
+- ref: C20
+  x: 143.34
+  y: 101.57
+  rot: 90.0
+- ref: C21
+  x: 146.33
+  y: 101.57
+  rot: 90.0
+- ref: C22
+  x: 140.58
+  y: 105.76
+  rot: -90.0
+- ref: C23
+  x: 141.6
+  y: 105.76
+  rot: -90.0
+- ref: C24
+  x: 149.0
+  y: 105.82
+  rot: -90.0
+- ref: C25
+  x: 147.98
+  y: 105.82
+  rot: -90.0
+- ref: C26
+  x: 143.79
+  y: 108.18
+  rot: 180.0
+- ref: C27
+  x: 145.69
+  y: 108.18
+- ref: C28
+  x: 140.39
+  y: 94.23
+  rot: -90.0
+  side: back
+- ref: C29
+  x: 145.31
+  y: 91.03
+  side: back
+- ref: C4
+  x: 149.35
+  y: 97.26
+- ref: C5
+  x: 149.35
+  y: 96.37
+- ref: C6
+  x: 149.35
+  y: 98.15
+- ref: C7
+  x: 149.35
+  y: 99.03
+- ref: C8
+  x: 150.62
+  y: 104.24
+  rot: 90.0
+  side: back
+- ref: C9
+  x: 149.1
+  y: 103.73
+  rot: 180.0
+  side: back
+- ref: J1
+  x: 144.81
+  y: 88.87
+  rot: 180.0
+- ref: JP1
+  x: 148.82
+  y: 101.7
+- ref: JP2
+  x: 140.79
+  y: 101.7
+  rot: 180.0
+- ref: L1
+  x: 141.88
+  y: 91.46
+  rot: -90.0
+  side: back
+- ref: R1
+  x: 144.53
+  y: 92.86
+  rot: -90.0
+  side: back
+- ref: R10
+  x: 144.25
+  y: 106.15
+  rot: 180.0
+  side: back
+- ref: R11
+  x: 144.25
+  y: 107.16
+  rot: 180.0
+  side: back
+- ref: R12
+  x: 141.25
+  y: 103.73
+  rot: 180.0
+- ref: R13
+  x: 146.71
+  y: 94.72
+- ref: R14
+  x: 142.52
+  y: 94.72
+  rot: 180.0
+- ref: R2
+  x: 143.51
+  y: 92.86
+  rot: 90.0
+  side: back
+- ref: R3
+  x: 145.92
+  y: 92.35
+  side: back
+- ref: R5
+  x: 143.85
+  y: 99.16
+- ref: R6
+  x: 145.82
+  y: 99.16
+  rot: 180.0
+- ref: R7
+  x: 146.13
+  y: 106.15
+  rot: 180.0
+  side: back
+- ref: R8
+  x: 146.17
+  y: 107.16
+  rot: 180.0
+  side: back
+- ref: R9
+  x: 148.36
+  y: 103.73
+- ref: U1
+  x: 144.78
+  y: 99.21
+  rot: -90.0
+  side: back
+- ref: U2
+  x: 144.81
+  y: 105.13
+- ref: X1
+  x: 145.28
+  y: 88.37
+  rot: 90.0
+  side: back
+copper_pours:
+- net: GND
+  layers: [B.Cu, F.Cu, In1.Cu, In2.Cu]

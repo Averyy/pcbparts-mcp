@@ -1,15 +1,16 @@
 name: Zigbee Rotary Dimmer
 slug: zigbee-rotary-dimmer
 source: dagroe/zigbee-rotary-dimmer-switch
-format: kicad8
-description: Wall-mount Zigbee dimmer (ESP32-C6 native Zigbee), external IRM-01-5 mains PSU board
-tags: [zigbee-thread]
-key_ics: [ESP32-C6]
+format: kicad10
+description: 'Mains-powered wall-mount Zigbee router dimmer on one board (ESP32-C6-MINI): on-board IRM-02-5S 230 V to 5 V
+  AC-DC module behind a slow-blow fuse'
+tags: [led-driver, power-supply, relay, zigbee-thread]
+key_ics: [ESP32-C6-MINI, SGM2212-3.3XKC3G, SN74LV1T125DBVR]
 outline:
-  width_mm: 42.0
-  height_mm: 39.5
+  width_mm: 44.0
+  height_mm: 48.09
 design_rules:
-  layers: 2
+  layers: 4
   min_trace: 0.2mm
   min_clearance: 0.2mm
   min_drill: 0.3mm
@@ -17,65 +18,139 @@ design_rules:
 components:
 - ref: C1
   value: 10nF
-  footprint: '0402'
-  lcsc: C15195
+  footprint: '0603'
+  lcsc: C57112
+  mpn: 0603B103K500NT
+- ref: C10
+  value: 100nF
+  footprint: '0603'
+  lcsc: C14663
+  mpn: CC0603KRX7R9BB104
+  description: ESP32 3.3V bypass capacitor
+  decouples: U1
+- ref: C11
+  value: 10nF
+  footprint: '0603'
+  lcsc: C57112
+  mpn: 0603B103K500NT
+- ref: C12
+  value: 10nF
+  footprint: '0603'
+  lcsc: C57112
+  mpn: 0603B103K500NT
 - ref: C2
   value: 10nF
-  footprint: '0402'
-  lcsc: C15195
+  footprint: '0603'
+  lcsc: C57112
+  mpn: 0603B103K500NT
 - ref: C3
-  value: 47uF
-  footprint: C_Elec_4x5.4
-  lcsc: C59921
-  voltage: 16V
-  tolerance: 20%
-  decouples: U4
+  value: 100nF
+  footprint: '0603'
+  lcsc: C125205
+  mpn: CT41G-0603-2X1-50V-0.1uF-K(N)
+  description: 0.1uF/50V(10%)
+  voltage: 50V
+  tolerance: 10%
 - ref: C4
-  value: 47uF
+  value: 10uF
   footprint: C_Elec_4x5.4
-  lcsc: C59921
-  voltage: 16V
+  lcsc: C371122
+  mpn: MVK25V10M4*5 4.0TP
+  voltage: 25V
   tolerance: 20%
-  decouples: U2
 - ref: C5
-  value: 1uF
+  value: 100nF
   footprint: '0603'
-  lcsc: C15849
+  lcsc: C125205
+  mpn: CT41G-0603-2X1-50V-0.1uF-K(N)
+  description: 0.1uF/50V(10%)
+  voltage: 50V
+  tolerance: 10%
+  decouples: U1
 - ref: C6
-  value: 1uF
-  footprint: '0603'
-  lcsc: C15849
-  decouples: U2
+  value: 10uF
+  footprint: C_Elec_4x5.4
+  lcsc: C371122
+  mpn: MVK25V10M4*5 4.0TP
+  voltage: 25V
+  tolerance: 20%
 - ref: C7
   value: 1uF
   footprint: '0603'
   lcsc: C15849
-  decouples: U2
+  mpn: CL10A105KB8NNNC
 - ref: C8
-  value: 1uF
+  value: 10uF
+  footprint: C_Elec_4x5.4
+  lcsc: C371122
+  mpn: MVK25V10M4*5 4.0TP
+  voltage: 25V
+  tolerance: 20%
+- ref: C9
+  value: 100nF
   footprint: '0603'
-  lcsc: C15849
+  lcsc: C125205
+  voltage: 50V
+  tolerance: 10%
+  decouples: U3
 - ref: D1
-  value: LESD5D5.0CT1G
-  footprint: SOD-523
-  lcsc: C20416613
-  description: Bidirectional transient-voltage-suppression diode
+  value: 1N4148WS
+  footprint: SOD-323
+  lcsc: C2128
+  mpn: 1N4148WS
+  description: 75V 0.15A Fast switching Diode, SOD-323
 - ref: D2
   value: LESD5D5.0CT1G
   footprint: SOD-523
   lcsc: C20416613
-  description: Bidirectional transient-voltage-suppression diode
-- ref: D4
+  mpn: BNLESD5D5.0CT1G
+- ref: D3
   value: LESD5D5.0CT1G
   footprint: SOD-523
   lcsc: C20416613
-  description: Bidirectional transient-voltage-suppression diode
-- ref: D5
+  mpn: BNLESD5D5.0CT1G
+- ref: D4
   value: 1N5819HW-7-F
   footprint: SOD-123
   lcsc: C82544
+  mpn: 1N5819HW-7-F
   description: Schottky diode
+- ref: D5
+  value: LESD5D5.0CT1G
+  footprint: SOD-523
+  lcsc: C20416613
+  mpn: BNLESD5D5.0CT1G
+- ref: D6
+  value: 'LED: WS2812B_5050'
+  footprint: LED_WS2812B_PLCC4_5.0x5.0
+  prod_id: DIO-12503
+  lcsc: C2843785
+  mpn: XL-5050RGBC-2812B
+  description: RGB LED with integrated controller
+  pin_count: 4
+  nc_pins: {DOUT: '2'}
+- ref: F1
+  value: Fuse 230V 500mA Slow
+  footprint: 0443.500DR
+  lcsc: C315874
+  mpn: 0443.500DR
+- ref: IC1
+  value: rotary encoder
+  footprint: PEC11S929KS0015
+  height: '14'
+  mouser: 652-PEC11S929K-S0015
+  manufacturer: Bourns
+  mpn: PEC11S-929K-S0015
+  lcsc: C5362681
+  description: PEC11S Series - 12 mm SMD Incremental Encoder.
+  pin_count: 11
 - ref: J1
+  value: 1x3 5.08mm screw terminal
+  footprint: TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03
+  lcsc: C480520
+  mpn: '1715734'
+  pin_count: 3
+- ref: J2
   value: JST SH 5-pin
   footprint: JST_SH_SM05B-SRSS-TB_1x05
   height: '2.95'
@@ -83,379 +158,561 @@ components:
   mpn: SM05B-SRSS-TB(LF)(SN)
   lcsc: C136657
   pin_count: 5
-- ref: J4
+- ref: J3
   value: JST SH 2-pin
   footprint: JST_SH_SM02B-SRSS-TB_1x02
   lcsc: C160402
-- ref: J5
-  value: JST SH 2-pin
-  footprint: JST_SH_SM02B-SRSS-TB_1x02
-  lcsc: C160402
-- ref: J6
-  value: JST SH 2-pin
-  footprint: JST_SH_SM02B-SRSS-TB_1x02
-  lcsc: C160402
+  mpn: SM02B-SRSS-TB(LF)(SN)
+- ref: K1
+  value: FTR-LYCA005Y
+  footprint: FTRLYCA024Y
+  mouser: 817-FTR-LYCA005Y
+  manufacturer: FCL Components
+  mpn: FTR-LYCA005Y
+  lcsc: C1222376
+  description: General Purpose Relays 5 VDC 1 Form C Silver Alloy Contact
+  pin_count: 5
+  nc_pins: {'NO': '5'}
+- ref: PS1
+  value: IRM-02-5S
+  footprint: Converter_ACDC_MeanWell_IRM-02-xx_SMD
+  lcsc: C7211217
+  mpn: IRM-02-5S
+  description: 5V, 400mA, 2W, Isolated, AC-DC, IRM02-SMD
+  pin_count: 4
+- ref: Q1
+  value: BC817
+  footprint: SOT-23
+  lcsc: C52801
+  mpn: BC817-40,215
+  description: 0.8A Ic, 45V Vce, NPN Transistor, SOT-23
+  pin_count: 3
 - ref: R1
   value: 10kohm
-  footprint: '0402'
-  lcsc: C1523
-  pullup: R4.1
+  footprint: '0603'
+  lcsc: C25804
+  mpn: 0603WAF1002T5E
+  pullup: IC1.CCW
 - ref: R10
-  value: 10kohm
-  footprint: '0402'
-  lcsc: C1523
-  pullup: /D15
+  value: 5.1kohm
+  footprint: '0603'
+  lcsc: C23186
+  mpn: 0603WAF5101T5E
+  pulldown: U2.CC2
 - ref: R11
-  value: 10kohm
-  footprint: '0402'
-  lcsc: C1523
-  pullup: /D18
+  value: 5.1kohm
+  footprint: '0603'
+  lcsc: C23186
+  mpn: 0603WAF5101T5E
+  pulldown: U2.CC1
 - ref: R12
+  value: 10kohm
+  footprint: '0603'
+  lcsc: C25804
+  mpn: 0603WAF1002T5E
+  pullup: /EN
+- ref: R13
+  value: 10kohm
+  footprint: '0603'
+  lcsc: C25804
+  mpn: 0603WAF1002T5E
+  pullup: J2.5
+- ref: R14
+  value: 10kohm
+  footprint: '0603'
+  lcsc: C25804
+  mpn: 0603WAF1002T5E
+  pullup: J2.4
+- ref: R15
+  value: 10kohm
+  footprint: '0603'
+  lcsc: C25804
+  mpn: 0603WAF1002T5E
+- ref: R16
+  value: 10kohm
+  footprint: '0603'
+  lcsc: C25804
+  mpn: 0603WAF1002T5E
+- ref: R17
   value: 3.3kohm
   footprint: '0603'
   lcsc: C22978
-  pullup: U3.IO8
-- ref: R14
+  mpn: 0603WAF3301T5E
+  pullup: U4.IO8
+- ref: R18
   value: 10kohm
-  footprint: '0402'
-  lcsc: C1523
-  pullup: /EN
+  footprint: '0603'
+  lcsc: C25804
+  mpn: 0603WAF1002T5E
+  pullup: /GPIO19
+- ref: R19
+  value: 10kohm
+  footprint: '0603'
+  lcsc: C25804
+  mpn: 0603WAF1002T5E
+  pullup: /GPIO14
 - ref: R2
   value: 10kohm
-  footprint: '0402'
-  lcsc: C1523
-  pullup: R3.2
+  footprint: '0603'
+  lcsc: C25804
+  mpn: 0603WAF1002T5E
+  pullup: IC1.CW
+- ref: R20
+  value: 330ohm
+  footprint: '0603'
+  lcsc: C23138
+  mpn: 0603WAF3300T5E
 - ref: R3
   value: 10kohm
-  footprint: '0402'
-  lcsc: C1523
+  footprint: '0603'
+  lcsc: C25804
+  mpn: 0603WAF1002T5E
 - ref: R4
   value: 10kohm
-  footprint: '0402'
-  lcsc: C1523
+  footprint: '0603'
+  lcsc: C25804
+  mpn: 0603WAF1002T5E
 - ref: R5
-  value: 5.1kohm
-  footprint: '0603'
-  lcsc: C23186
-  pulldown: USB1.CC1
-- ref: R6
-  value: 5.1kohm
-  footprint: '0603'
-  lcsc: C23186
-  pulldown: USB1.CC2
-- ref: R7
   value: 10kohm
-  footprint: '0402'
-  lcsc: C1523
-  pullup: /D20
+  footprint: '0603'
+  lcsc: C25804
+  mpn: 0603WAF1002T5E
+  pullup: /GPIO20
+- ref: R6
+  value: 10kohm
+  footprint: '0603'
+  lcsc: C25804
+  mpn: 0603WAF1002T5E
+  pulldown: /GPIO02_relay
+- ref: R7
+  value: 1kohm
+  footprint: '0603'
+  lcsc: C21190
+  mpn: 0603WAF1001T5E
 - ref: R8
   value: 10kohm
-  footprint: '0402'
-  lcsc: C1523
-  pullup: /D09
+  footprint: '0603'
+  lcsc: C25804
+  mpn: 0603WAF1002T5E
+  pullup: /GPIO18
 - ref: R9
   value: 10kohm
-  footprint: '0402'
-  lcsc: C1523
-  pullup: /D14
+  footprint: '0603'
+  lcsc: C25804
+  mpn: 0603WAF1002T5E
+  pullup: /GPIO23_commission
+- ref: SW1
+  value: Commission
+  footprint: SW-SMD_L3.9-W3.0-P4.45
+  mpn: TS-1088-AR02016
+  manufacturer: "XUNPU(\u8BAF\u666E)"
+  lcsc: C720477
+  description: Circuit:SPST Actuator Style:Round Button Operating Force:160gf Mounting
+- ref: SW2
+  value: Toggle
+  footprint: SW-SMD_L3.9-W3.0-P4.45
+  mpn: TS-1088-AR02016
+  manufacturer: "XUNPU(\u8BAF\u666E)"
+  lcsc: C720477
+  description: Circuit:SPST Actuator Style:Round Button Operating Force:160gf Mounting
+- ref: SW3
+  value: Reset
+  footprint: SW-SMD_L3.9-W3.0-P4.45
+  mpn: TS-1088-AR02016
+  manufacturer: "XUNPU(\u8BAF\u666E)"
+  lcsc: C720477
+  description: Circuit:SPST Actuator Style:Round Button Operating Force:160gf Mounting
+- ref: U1
+  value: SGM2212-3.3XKC3G
+  footprint: SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR
+  mpn: SGM2212-3.3XKC3G/TR
+  manufacturer: "SGMICRO(\u5723\u90A6\u5FAE)"
+  lcsc: C3294699
+  description: Output Type:Fixed Voltage - Supply:20V Output Voltage:3.3V Output Voltage:3.3V
+  pin_count: 4
 - ref: U2
-  value: 'LDO: SPX3819M5-L-3-3'
-  footprint: SOT-23-5
-  lcsc: C9055
-  description: 500mA Low drop-out regulator, Fixed Output 3.3V, SOT-23-5
-  pin_count: 5
-  nc_pins: {BP: '4'}
+  value: USB TYPE-C 16PLT-H10.0
+  footprint: TYPE-C-SMD_USB4120-03-C
+  mpn: TYPE-C 16PLT-H10.0
+  manufacturer: "SHOU HAN(\u9996\u97E9)"
+  lcsc: C3151749
+  pin_count: 17
+  nc_pins: {SBU1: A8, SBU2: B8}
 - ref: U3
+  value: SN74LV1T125DBVR
+  footprint: SOT-23-5
+  lcsc: C473338
+  mpn: SN74LV1T125DBVR
+  description: Single Power Supply, Single Buffer Gate with 3-State Output, CMOS Logic Level
+  pin_count: 5
+- ref: U4
   value: ESP32-C6-MINI
   footprint: WIFIM-SMD_61P-L16.6-W13.2-P0.80-ESP32-C6-MINI-1-N4
   mpn: ESP32-C6-MINI-1-N4
   manufacturer: "ESPRESSIF(\u4E50\u946B)"
   lcsc: C5736265
   pin_count: 53
-  nc_pins: {NC@4: '4', IO2: '5', IO3: '6', NC@7: '7', IO4: '9', IO5: '10', IO0: '12', NC@21: '21', IO23: '29', NC@32: '32',
-    NC@33: '33', NC@34: '34', NC@35: '35', GND@36: '36', GND@37: '37', GND@38: '38', GND@39: '39', GND@40: '40', GND@41: '41',
-    GND@42: '42', GND@43: '43', GND@44: '44', GND@45: '45', GND@46: '46', GND@47: '47', GND@48: '48', GND@49: '49', GND@50: '50',
-    GND@52: '52', GND@53: '53'}
-- ref: U4
-  value: SN74LV1T125DBV
-  footprint: SOT-23-5
-  lcsc: C473338
-  description: Single Power Supply, Single Buffer Gate with 3-State Output, CMOS Logic Level
-  pin_count: 5
-- ref: U6
-  value: 'LDO: SSP7603P50M5R'
-  footprint: SOT-23-5
-  mpn: SSP7603P50M5R
-  manufacturer: "Siproin(\u4E0A\u6D77\u77FD\u670B)"
-  lcsc: C411033
-  description: 'Output Type: Maximum Input Voltage:15V Output Voltage:5V Output Voltage:5V MAX'
-  pin_count: 5
-  nc_pins: {NC: '4'}
-- ref: USB1
-  value: USB-C
-  footprint: USB-C
-  mpn: GT-USB-7016
-  manufacturer: "G-Switch(\u54C1\u8D5E)"
-  lcsc: C2843972
-  pin_count: 13
-  nc_pins: {SHELL@0: '0', SBU1: A8, SBU2: B8}
+  nc_pins: {NC@4: '4', IO3: '6', NC@7: '7', IO4: '9', IO5: '10', IO0: '12', IO15: '20', NC@21: '21', NC@32: '32', NC@33: '33',
+    NC@34: '34', NC@35: '35'}
 nets:
 - name: +3.3V
   pins:
-  - C4.1
-  - C7.2
-  - J1.1
+  - C10.1
+  - C5.2
+  - C6.1
+  - J2.1
   - R1.1
-  - R10.1
-  - R11.1
-  - R12.2
+  - R12.1
+  - R13.1
   - R14.1
+  - R17.2
+  - R18.1
+  - R19.1
   - R2.1
-  - R7.1
+  - R5.1
   - R8.1
   - R9.1
-  - U2.OUT
-  - U3.3V3
+  - U1.VOUT@2
+  - U1.VOUT@4
+  - U4.3V3
 - name: +5V
-  pins: [C3.1, C6.2, D5.K, U2.EN, U2.IN, U4.VCC]
-- name: /D01
-  pins: [U3.IO1, U4.A]
-- name: /D06
-  pins: [J1.5, U3.IO6]
-- name: /D07
-  pins: [J1.4, U3.IO7]
-- name: /D09
-  pins: [R8.2, U3.IO9]
-- name: /D12
-  pins: [D2.A2, U3.IO12, USB1.DN1, USB1.DN2]
-- name: /D13
-  pins: [D4.A2, U3.IO13, USB1.DP1, USB1.DP2]
-- name: /D14
-  pins: [J4.Pin_2, R9.2, U3.IO14]
-- name: /D15
-  pins: [J5.Pin_2, R10.2, U3.IO15]
-- name: /D18
-  pins: [J6.Pin_2, R11.2, U3.IO18]
-- name: /D19
-  pins: [J1.3, U3.IO19]
-- name: /D20
-  pins: [R7.2, U3.IO20]
-- name: /D21
-  pins: [C1.2, R3.1, U3.IO21]
-- name: /D22
-  pins: [C2.2, R4.2, U3.IO22]
+  pins:
+  - C3.2
+  - C4.1
+  - C8.1
+  - C9.1
+  - D1.K
+  - D4.K
+  - D6.VDD
+  - K1.COIL_1
+  - PS1.+Vo
+  - U1.VIN
+  - U3.VCC
 - name: /EN
-  pins: [C5.2, R14.2, U3.EN]
+  pins: [C7.2, R12.2, SW3.2, U4.EN]
+- name: /GPIO01
+  pins: [U3.A, U4.IO1]
+- name: /GPIO02_relay
+  pins: [R6.2, R7.2, U4.IO2]
+- name: /GPIO06
+  pins: [C11.2, R15.1, U4.IO6]
+- name: /GPIO07
+  pins: [C12.2, R16.2, U4.IO7]
+- name: /GPIO12
+  pins: [D3.A2, U2.DN1, U2.DN2, U4.IO12]
+- name: /GPIO13
+  pins: [D5.A2, U2.DP1, U2.DP2, U4.IO13]
+- name: /GPIO14
+  pins: [J3.Pin_2, R19.2, U4.IO14]
+- name: /GPIO18
+  pins: [R8.2, SW2.2, U4.IO18]
+- name: /GPIO19
+  pins: [J2.3, R18.2, U4.IO19]
+- name: /GPIO20
+  pins: [IC1.NO, R5.2, U4.IO20]
+- name: /GPIO21
+  pins: [C1.2, R3.1, U4.IO21]
+- name: /GPIO22
+  pins: [C2.2, R4.2, U4.IO22]
+- name: /GPIO23_commission
+  pins: [R9.2, SW1.2, U4.IO23]
+- name: /HV1
+  pins: [J1.Pin_1, PS1.AC/N]
+- name: /HV2
+  pins: [F1.2, J1.Pin_2]
+- name: /HV3
+  pins: [F1.1, K1.NC, PS1.AC/L]
+- name: /HV4
+  pins: [J1.Pin_3, K1.COM]
 - name: GND
   pins:
   - C1.1
+  - C10.2
+  - C11.1
+  - C12.1
   - C2.1
-  - C3.2
+  - C3.1
   - C4.2
   - C5.1
-  - C6.1
+  - C6.2
   - C7.1
-  - C8.1
-  - D1.A1
+  - C8.2
+  - C9.2
   - D2.A1
-  - D4.A1
-  - J1.2
-  - J4.Pin_1
-  - J5.Pin_1
-  - J6.Pin_1
-  - R5.1
-  - R6.2
-  - U2.GND
-  - U3.GND@1
-  - U3.GND@11
-  - U3.GND@14
-  - U3.GND@2
-  - U3.GND@51
-  - U4.GND
-  - U4.nOE
-  - U6.GND
-  - USB1.GND@A1B12
-  - USB1.GND@B1A12
-- name: Net-(D1-A2)
-  pins: [D1.A2, D5.A, U6.VOUT, USB1.VBUS@A4B9, USB1.VBUS@B4A9]
-- name: Net-(J3-Pin_1)
-  pins: [C8.2, U6.CE, U6.VIN]
-- name: Net-(R1-Pad2)
-  pins: [R1.2, R4.1]
-- name: Net-(R2-Pad2)
-  pins: [R2.2, R3.2]
-- name: Net-(U3-IO8)
-  pins: [R12.1, U3.IO8]
-- name: Net-(USB1-CC1)
-  pins: [R5.2, USB1.CC1]
-- name: Net-(USB1-CC2)
-  pins: [R6.1, USB1.CC2]
+  - D3.A1
+  - D5.A1
+  - D6.VSS
+  - IC1.COM
+  - IC1.MP1
+  - IC1.MP2
+  - IC1.MP3
+  - IC1.MP4
+  - IC1.MP5
+  - IC1.MP6
+  - IC1.WIPER
+  - J2.2
+  - J3.Pin_1
+  - PS1.-Vo
+  - Q1.E
+  - R10.2
+  - R11.1
+  - R6.1
+  - SW1.1
+  - SW2.1
+  - SW3.1
+  - U1.GND
+  - U2.EH@0
+  - U2.GND@A1
+  - U2.GND@A12
+  - U2.GND@B1
+  - U2.GND@B12
+  - U3.GND
+  - U3.nOE
+  - U4.GND@1
+  - U4.GND@11
+  - U4.GND@14
+  - U4.GND@2
+  - U4.GND@36
+  - U4.GND@37
+  - U4.GND@38
+  - U4.GND@39
+  - U4.GND@40
+  - U4.GND@41
+  - U4.GND@42
+  - U4.GND@43
+  - U4.GND@44
+  - U4.GND@45
+  - U4.GND@46
+  - U4.GND@47
+  - U4.GND@48
+  - U4.GND@49
+  - U4.GND@50
+  - U4.GND@51
+  - U4.GND@52
+  - U4.GND@53
+- name: Net-(D1-A)
+  pins: [D1.A, K1.COIL_2, Q1.C]
+- name: Net-(D2-A2)
+  pins: [D2.A2, D4.A, U2.VBUS@A4, U2.VBUS@A9, U2.VBUS@B4, U2.VBUS@B9]
+- name: Net-(D6-DIN)
+  pins: [D6.DIN, R20.2]
+- name: Net-(IC1-CCW)
+  pins: [IC1.CCW, R1.2, R3.2]
+- name: Net-(IC1-CW)
+  pins: [IC1.CW, R2.2, R4.1]
+- name: Net-(J2-Pad4)
+  pins: [J2.4, R14.2, R16.1]
+- name: Net-(J2-Pad5)
+  pins: [J2.5, R13.2, R15.2]
+- name: Net-(Q1-B)
+  pins: [Q1.B, R7.1]
+- name: Net-(U2-CC1)
+  pins: [R11.2, U2.CC1]
+- name: Net-(U2-CC2)
+  pins: [R10.1, U2.CC2]
+- name: Net-(U3-Y)
+  pins: [R20.1, U3.Y]
+- name: Net-(U4-IO8)
+  pins: [R17.1, U4.IO8]
 positions:
 - ref: C1
-  x: 180.5
-  y: 55.52
-  rot: 90.0
-  side: back
-- ref: C2
-  x: 177.0
-  y: 55.5
-  rot: 90.0
-  side: back
-- ref: C3
-  x: 151.82
-  y: 62.0
-  rot: 180.0
-  side: back
-- ref: C4
-  x: 179.5
-  y: 67.0
+  x: 185.5
+  y: 64.79
   rot: -90.0
+- ref: C10
+  x: 159.74
+  y: 39.39
+  rot: 90.0
+- ref: C11
+  x: 180.81
+  y: 47.88
+- ref: C12
+  x: 180.79
+  y: 52.71
+- ref: C2
+  x: 180.71
+  y: 57.68
+- ref: C3
+  x: 180.68
+  y: 62.27
+- ref: C4
+  x: 185.5
+  y: 63.33
+  rot: 90.0
   side: back
 - ref: C5
-  x: 152.5
-  y: 51.54
-  rot: 180.0
-  side: back
+  x: 152.93
+  y: 48.84
+  rot: 90.0
 - ref: C6
-  x: 177.5
-  y: 62.0
+  x: 185.5
+  y: 48.67
   rot: -90.0
   side: back
 - ref: C7
-  x: 179.0
-  y: 62.0
+  x: 180.59
+  y: 40.61
   rot: -90.0
-  side: back
 - ref: C8
-  x: 178.5
-  y: 74.0
+  x: 185.5
+  y: 55.37
   rot: 90.0
   side: back
+- ref: C9
+  x: 147.57
+  y: 58.59
 - ref: D1
-  x: 156.0
-  y: 65.0
+  x: 149.62
+  y: 48.61
   rot: -90.0
-  side: back
 - ref: D2
-  x: 157.5
-  y: 65.0
-  rot: -90.0
-  side: back
+  x: 188.0
+  y: 64.0
+- ref: D3
+  x: 151.38
+  y: 48.26
+  rot: 90.0
 - ref: D4
-  x: 152.5
-  y: 58.5
-  side: back
+  x: 187.0
+  y: 62.0
 - ref: D5
-  x: 156.5
-  y: 55.85
+  x: 155.8
+  y: 48.5
+- ref: D6
+  x: 152.94
+  y: 56.68
+- ref: F1
+  x: 153.0
+  y: 73.0
   rot: -90.0
-  side: back
+- ref: IC1
+  x: 167.2
+  y: 61.0
+  rot: 90.0
 - ref: J1
-  x: 158.2
-  y: 44.0
+  x: 172.98
+  y: 80.26
+  rot: 180.0
   side: back
-- ref: J4
-  x: 185.12
-  y: 61.7
+- ref: J2
+  x: 186.12
+  y: 56.3
+  rot: 90.0
+- ref: J3
+  x: 186.05
+  y: 48.74
+  rot: 90.0
+- ref: K1
+  x: 147.6
+  y: 48.52
   rot: -90.0
   side: back
-- ref: J5
-  x: 185.12
-  y: 55.7
-  rot: -90.0
+- ref: PS1
+  x: 167.24
+  y: 57.11
   side: back
-- ref: J6
-  x: 185.12
-  y: 49.7
-  rot: -90.0
-  side: back
+- ref: Q1
+  x: 150.56
+  y: 52.05
+  rot: 180.0
 - ref: R1
-  x: 178.0
-  y: 59.0
-  rot: 90.0
-  side: back
+  x: 187.81
+  y: 67.2
 - ref: R10
-  x: 184.0
-  y: 45.5
-  rot: -90.0
-  side: back
+  x: 184.53
+  y: 76.37
+  rot: 90.0
 - ref: R11
-  x: 185.0
-  y: 45.5
+  x: 186.03
+  y: 76.37
   rot: -90.0
-  side: back
 - ref: R12
-  x: 180.49
-  y: 61.99
-  rot: -90.0
-  side: back
+  x: 180.59
+  y: 43.66
+  rot: 90.0
+- ref: R13
+  x: 180.81
+  y: 50.9
+  rot: 180.0
 - ref: R14
-  x: 152.0
-  y: 49.5
+  x: 180.79
+  y: 55.71
   rot: 180.0
-  side: back
+- ref: R15
+  x: 180.81
+  y: 49.4
+  rot: 180.0
+- ref: R16
+  x: 180.79
+  y: 54.21
+- ref: R17
+  x: 158.99
+  y: 49.28
+  rot: 180.0
+- ref: R18
+  x: 184.04
+  y: 78.71
+  rot: 180.0
+- ref: R19
+  x: 184.25
+  y: 43.78
+  rot: -90.0
 - ref: R2
-  x: 179.5
-  y: 59.0
+  x: 180.69
+  y: 60.71
+  rot: 180.0
+- ref: R20
+  x: 153.71
+  y: 52.32
   rot: 90.0
-  side: back
 - ref: R3
-  x: 179.5
-  y: 55.52
-  rot: -90.0
-  side: back
+  x: 187.82
+  y: 65.57
 - ref: R4
-  x: 178.0
-  y: 55.5
-  rot: 90.0
-  side: back
+  x: 180.69
+  y: 59.21
 - ref: R5
-  x: 154.52
-  y: 65.32
-  rot: -90.0
-  side: back
+  x: 158.98
+  y: 50.84
 - ref: R6
-  x: 150.5
-  y: 66.0
-  rot: 180.0
-  side: back
+  x: 155.4
+  y: 49.99
 - ref: R7
-  x: 177.0
-  y: 59.0
+  x: 155.67
+  y: 52.28
   rot: 90.0
-  side: back
 - ref: R8
-  x: 180.5
-  y: 59.0
-  rot: 90.0
-  side: back
+  x: 182.75
+  y: 43.78
+  rot: -90.0
 - ref: R9
-  x: 183.0
-  y: 45.49
-  rot: -90.0
-  side: back
-- ref: U2
-  x: 185.36
-  y: 67.05
+  x: 187.59
+  y: 75.07
   rot: 90.0
-  side: back
-- ref: U3
-  x: 175.9
-  y: 47.0
+- ref: SW1
+  x: 154.83
+  y: 62.42
+  rot: 90.0
+- ref: SW2
+  x: 163.0
+  y: 72.0
+- ref: SW3
+  x: 181.51
+  y: 64.5
+  rot: 180.0
+- ref: U1
+  x: 156.16
+  y: 43.07
   rot: -90.0
-  side: back
+- ref: U2
+  x: 180.11
+  y: 78.2
+  rot: 90.0
+- ref: U3
+  x: 147.5
+  y: 55.64
+  rot: -90.0
 - ref: U4
-  x: 156.36
-  y: 50.5
-  rot: 180.0
-  side: back
-- ref: U6
-  x: 152.86
-  y: 54.95
-  rot: 180.0
-  side: back
-- ref: USB1
-  x: 152.0
-  y: 70.28
-  rot: 180.0
-  side: back
+  x: 167.08
+  y: 44.8
+  rot: -90.0

@@ -1,10 +1,10 @@
 name: LibreSolar BMS-C1
 slug: libresolar-bms-c1
 source: LibreSolar/bms-c1
-format: kicad8
-description: Battery management system (BQ76952 AFE + ESP32-C3), cell balancing
-tags: [battery-management]
-key_ics: [ESP32-C3, BQ76952]
+format: kicad9
+description: '3-16 cell battery management system: battery monitor AFE (BQ76952), MCU (ESP32-C3)'
+tags: [battery-management, can-bus, rs485]
+key_ics: [BQ76952, ESP32-C3, SN65HVD230, SN65HVD75, LMR38010]
 outline:
   width_mm: 135.0
   height_mm: 70.0
@@ -65,15 +65,15 @@ components:
   lcsc: C21120
 - ref: C17
   value: 47uF
-  footprint: '1210'
+  footprint: '1206'
   manufacturer: Samsung Electro-Mechanics
-  mpn: CL32B476MPJNNNE
+  mpn: CL31A476MPHNNNE
   lcsc: C525654
 - ref: C18
   value: 47uF
-  footprint: '1210'
+  footprint: '1206'
   manufacturer: Samsung Electro-Mechanics
-  mpn: CL32B476MPJNNNE
+  mpn: CL31A476MPHNNNE
   lcsc: C525654
 - ref: C19
   value: 100nF
@@ -103,16 +103,16 @@ components:
   decouples: U1
 - ref: C22
   value: 2.2uF
-  footprint: '1210'
+  footprint: '1206'
   manufacturer: Samsung Electro-Mechanics
-  mpn: CL32B225KCJSNNE
+  mpn: CL31B225KCHSNNE
   lcsc: C55151
 - ref: C23
   value: 2.2uF
-  footprint: '1210'
+  footprint: '1206'
   manufacturer: Samsung Electro-Mechanics
   lcsc: C55151
-  mpn: CL32B225KCJSNNE
+  mpn: CL31B225KCHSNNE
 - ref: C24
   value: 100nF
   footprint: '0603'
@@ -210,6 +210,11 @@ components:
   manufacturer: Samsung Electro-Mechanics
   lcsc: C296717
   mpn: CL10C101JC8NNNC
+- ref: C39
+  value: 47uF
+  footprint: Electrolytic-10x10
+  manufacturer: KYOCERA AVX
+  mpn: AEK1010470M100R
 - ref: C4
   value: 220nF
   footprint: '0603'
@@ -1032,6 +1037,7 @@ nets:
 - name: /BAT+
   pins:
   - C34.1
+  - C39.1
   - C49.1
   - D1.A
   - D12.K
@@ -1045,7 +1051,14 @@ nets:
   - Q5.S
   - R39.2
 - name: /BAT-
-  pins: [C48.2, D12.A, J1.Pin_3, NT1.1, P2.Pin_1, R45.1]
+  pins:
+  - C39.2
+  - C48.2
+  - D12.A
+  - J1.Pin_3
+  - NT1.1
+  - P2.Pin_1
+  - R45.1
 - name: /BQ76952/ALERT
   pins: [R26.1, U4.ALERT, U5.GPIO2/ADC1_CH2]
 - name: /BQ76952/BAT
@@ -1353,6 +1366,8 @@ nets:
   pins: [J3.CC2, R27.2]
 - name: Net-(J3-SHIELD)
   pins: [J3.SHIELD@S1, R24.2]
+- name: Net-(J3-VBUS-PadA4)
+  pins: [J3.VBUS@A4, J3.VBUS@A9, J3.VBUS@B4, J3.VBUS@B9]
 - name: Net-(LED1-A)
   pins: [LED1.A, R22.1]
 - name: Net-(LED2-A)
@@ -1389,8 +1404,6 @@ nets:
   pins: [R34.1, U3.RT/SYNC]
 - name: Net-(U4-REG1)
   pins: [R65.1, U4.REG1, U4.REG2]
-- name: unconnected-(J3-VBUS-PadA4)
-  pins: [J3.VBUS@A4, J3.VBUS@A9, J3.VBUS@B4, J3.VBUS@B9]
 positions:
 - ref: C1
   x: 170.5
@@ -1425,12 +1438,12 @@ positions:
   y: 88.0
   rot: 90.0
 - ref: C17
-  x: 154.5
-  y: 90.5
+  x: 155.3
+  y: 92.5
   rot: 180.0
 - ref: C18
-  x: 154.5
-  y: 87.0
+  x: 155.3
+  y: 90.2
   rot: 180.0
 - ref: C19
   x: 178.0
@@ -1448,14 +1461,14 @@ positions:
   x: 108.9
   y: 109.1
 - ref: C22
-  x: 149.5
-  y: 85.9
+  x: 150.6
+  y: 90.2
 - ref: C23
-  x: 149.5
-  y: 89.2
+  x: 150.6
+  y: 92.5
 - ref: C24
-  x: 148.9
-  y: 101.0
+  x: 149.84
+  y: 103.8
 - ref: C25
   x: 169.0
   y: 90.5
@@ -1496,8 +1509,8 @@ positions:
   x: 184.5
   y: 66.0
 - ref: C34
-  x: 139.6
-  y: 94.4
+  x: 140.2
+  y: 91.6
 - ref: C35
   x: 159.7
   y: 80.0
@@ -1514,13 +1527,17 @@ positions:
   x: 159.7
   y: 77.1
   rot: 90.0
+- ref: C39
+  x: 143.6
+  y: 83.63
+  rot: 90.0
 - ref: C4
   x: 173.5
   y: 70.0
   rot: 90.0
 - ref: C40
-  x: 148.2
-  y: 91.5
+  x: 149.2
+  y: 94.4
 - ref: C46
   x: 180.0
   y: 112.0
@@ -1530,8 +1547,9 @@ positions:
   y: 112.0
   rot: 180.0
 - ref: C48
-  x: 140.5
-  y: 96.0
+  x: 140.2
+  y: 90.1
+  rot: 180.0
 - ref: C49
   x: 81.5
   y: 75.5
@@ -1567,8 +1585,8 @@ positions:
   y: 77.5
   rot: 90.0
 - ref: D1
-  x: 141.7
-  y: 91.9
+  x: 145.9
+  y: 92.2
   rot: 180.0
 - ref: D10
   x: 199.5
@@ -1577,8 +1595,8 @@ positions:
   x: 199.5
   y: 66.0
 - ref: D12
-  x: 142.1
-  y: 85.7
+  x: 152.7
+  y: 83.4
   rot: 90.0
 - ref: D13
   x: 206.0
@@ -1641,8 +1659,8 @@ positions:
   y: 116.94
   rot: -90.0
 - ref: D9
-  x: 152.0
-  y: 96.5
+  x: 152.9
+  y: 99.1
   rot: 90.0
 - ref: J1
   x: 202.5
@@ -1667,8 +1685,8 @@ positions:
   y: 109.0
   rot: 180.0
 - ref: L2
-  x: 158.0
-  y: 97.0
+  x: 158.94
+  y: 98.87
   rot: 90.0
 - ref: LED1
   x: 171.0
@@ -1826,8 +1844,8 @@ positions:
   x: 147.5
   y: 108.5
 - ref: R28
-  x: 144.8
-  y: 101.0
+  x: 145.74
+  y: 103.8
 - ref: R29
   x: 165.7
   y: 86.0
@@ -1841,8 +1859,8 @@ positions:
   y: 86.0
   rot: -90.0
 - ref: R31
-  x: 144.0
-  y: 98.0
+  x: 144.94
+  y: 100.8
   rot: 90.0
 - ref: R32
   x: 166.0
@@ -1853,8 +1871,8 @@ positions:
   y: 96.0
   rot: 180.0
 - ref: R34
-  x: 144.0
-  y: 94.5
+  x: 144.94
+  y: 97.3
   rot: -90.0
 - ref: R35
   x: 147.5
@@ -1864,8 +1882,8 @@ positions:
   y: 74.0
   rot: -90.0
 - ref: R38
-  x: 149.0
-  y: 83.0
+  x: 160.8
+  y: 83.9
   rot: 180.0
 - ref: R39
   x: 86.5
@@ -1977,7 +1995,7 @@ positions:
   y: 109.5
   rot: 180.0
 - ref: R65
-  x: 158.9
+  x: 159.2
   y: 82.5
   rot: 180.0
 - ref: R68
@@ -1997,9 +2015,9 @@ positions:
   y: 83.5
   rot: 180.0
 - ref: RT1
-  x: 139.0
-  y: 79.0
-  rot: 180.0
+  x: 137.4
+  y: 78.0
+  rot: 90.0
 - ref: RT2
   x: 167.2
   y: 64.7
@@ -2020,8 +2038,8 @@ positions:
   y: 113.5
   rot: -90.0
 - ref: U3
-  x: 147.5
-  y: 96.5
+  x: 148.44
+  y: 99.3
   rot: -90.0
 - ref: U4
   x: 166.0
@@ -2083,7 +2101,4 @@ copper_pours:
 - net: /Power Supply/VIN
   layers: [F.Cu]
 - net: GND
-  layers: [F.Cu, In1.Cu, In2.Cu]
-- net: ''
-  layers: [F.Cu]
-  keepout: true
+  layers: [B.Cu, F.Cu, In1.Cu, In2.Cu]
