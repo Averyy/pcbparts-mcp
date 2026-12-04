@@ -58,7 +58,6 @@
 {"l":"C498485","m":"643067-4","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C498533","m":"1393454-1","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C498537","m":"1473247-1","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
-{"l":"C498573","m":"206037-1","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C498574","m":"206037-2","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C498575","m":"206151-1","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C498701","m":"1123445-1","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
@@ -172,7 +171,6 @@
 {"l":"C573080","m":"206207-1","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C573082","m":"206705-4","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C573146","m":"206425-1","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
-{"l":"C573170","m":"207304-1","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C573215","m":"205206-9","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C573319","m":"1-1827579-1","f":"TE Connectivity","p":"P=3.3mm","t":"e","c":2143,"d":"1 1x3P 3 P=3.3mm Connector Housings ROHS","a":[["Number of Positions or Pins","1x3P"],["Number of Rows","1"],["Number of PINs Per Row","3"]],"x":0}
 {"l":"C573432","m":"350736-4","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
@@ -466,7 +464,6 @@
 {"l":"C5171525","m":"3-967325-1","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0,"n":1}
 {"l":"C5171581","m":"4-1746741-4","f":"TE Connectivity","p":"P=2mm","t":"e","c":2143,"d":"P=2mm Connector Housings ROHS","a":[],"x":0,"n":1}
 {"l":"C5171776","m":"5747958-1","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0,"n":1}
-{"l":"C5172374","m":"5745172-3","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0,"n":1}
 {"l":"C5172584","m":"5-1478763-3","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0,"n":1}
 {"l":"C5172802","m":"H6B-TS-M20","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C5172830","m":"640900-3","f":"TE Connectivity","p":"Plugin","t":"e","c":2143,"d":"插件 Connector Housings ROHS","a":[],"x":0}
@@ -478,7 +475,6 @@
 {"l":"C5197444","m":"2137346-1","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C5278524","m":"640502-1","f":"TE Connectivity","p":"Plugin","t":"e","c":2143,"d":"Plugin Connector Housings ROHS","a":[],"x":0}
 {"l":"C5336302","m":"19300101421","f":"Harting Tech","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
-{"l":"C5336310","m":"09230480501","f":"Harting Tech","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C5336345","m":"19200030620","f":"Harting Tech","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C5336382","m":"09300100301","f":"Harting Tech","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C5341831","m":"DT06-4S-E008","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
@@ -556,6 +552,7 @@
 {"l":"C6423648","m":"1-2355514-1","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C6461178","m":"RTS710N4S03","f":"Amphenol ICC","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C6545412","m":"DX30M-100-CV2","f":"HRS(Hirose)","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
+{"l":"C6555603","m":"FI-20-CVS5(50)","f":"HRS(Hirose)","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C6570116","m":"HDP26-24-23SE-L017","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C6591247","m":"MHDM9-DM9P-K","f":"MH CONNECTORS","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C6601666","m":"DH-51-CV2B","f":"HRS(Hirose)","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
@@ -621,7 +618,7 @@
 {"l":"C17633021","m":"926500-1","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C17641535","m":"353251-1","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C17642242","m":"1544351-1","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0,"n":1}
-{"l":"C17660794","m":"QR/P8-12P-C(21)","f":"HRS(Hirose)","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
+{"l":"C17646564","m":"17700005004","f":"Harting Tech","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C17688075","m":"TSDF-07-D-S","f":"Samtec","p":"P=1.27mm","t":"e","c":2143,"d":"-55℃~+125℃ 1.27mm 2 2x7P 7 Black LCP Non-Latching UL94V-0 Without Fins P=1.27mm Connector Housings ROHS","a":[["Holes Structure","2x7P"],["Operating Temperature","-55℃~+125℃"],["Number of Rows","2"],["With Wings","Without Fins"],["Flame Retardant Rating","UL94V-0"],["With Locker","Non-Latching"],["Color","Black"],["Pitch","1.27mm"],["Plastic Material","LCP"],["Number of PINs Per Row","7"]],"x":0}
 {"l":"C17701737","m":"GT17HSK-4S-HU","f":"HRS(Hirose)","p":"Plugin","t":"e","c":2143,"d":"Plugin Connector Housings ROHS","a":[],"x":0}
 {"l":"C18212231","m":"U90A1111001","f":"Amphenol ICC","p":"Plugin","t":"e","c":2143,"d":"插件 Connector Housings ROHS","a":[],"x":0}
@@ -738,6 +735,7 @@
 {"l":"C39947981","m":"10170159-106TALF","f":"Amphenol ICC","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0,"n":1}
 {"l":"C41713231","m":"ZG05HV-6S-HU","f":"HRS(Hirose)","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0,"n":1}
 {"l":"C42317198","m":"ZG05HV-6S-HU(A)","f":"HRS(Hirose)","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0,"n":1}
+{"l":"C42337207","m":"1376506","f":"Phoenix Contact","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0,"n":1}
 {"l":"C42349635","m":"04T-ZWPV-W-KNN","f":"JST","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0,"n":1}
 {"l":"C42718951","m":"36GIT-CL-1A-01-01L","f":"JST","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C43403347","m":"2211142021","f":"MOLEX","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0,"n":1}

@@ -83,11 +83,9 @@
 {"l":"C5371780","m":"BS-24-A1AJ017","f":"MYOUNG","p":"-","t":"e","c":3739,"d":"-25~85℃ Battery base Nickel plated Phosphor bronze - Battery holder base ROHS","a":[["Operating Temperature","-25~85℃"],["Contact material","Phosphor Bronze"],["Type","Battery base"],["Contact coating","Nickel Plated"]],"x":0}
 {"l":"C5375986","m":"BS12B3AA005","f":"Q&J","p":"-","t":"e","c":3739,"d":"-40℃~+80℃ Battery base CR1220,CR1220D,ML1220 - Battery holder base","a":[["Applicable battery specifications","CR1220,CR1220D,ML1220"],["temperature range","-40℃~+80℃"],["Connector type","Battery base"]],"x":0}
 {"l":"C5375989","m":"BS06A3B0A006","f":"Q&J","p":"-","t":"e","c":3739,"d":"-55℃~+85℃ Battery Holder Patch CR2032 BR2032,ML2032 - Battery holder base","a":[["Applicable battery specifications","CR2032 BR2032,ML2032"],["temperature range","-55℃~+85℃"],["Connector type","Battery Holder Patch"]],"x":0}
-{"l":"C5375990","m":"BS10B3AA001","f":"Q&J","p":"-","t":"e","c":3739,"d":"-55℃~+85℃ BR2032,CR2032 ML2032 Battery base - Battery holder base","a":[["Applicable battery specifications","BR2032,CR2032 ML2032"],["temperature range","-55℃~+85℃"],["Connector type","Battery base"]],"x":0}
 {"l":"C5377561","m":"BS08A3B0J001-TP","f":"Q&J","p":"-","t":"e","c":3739,"d":"-55℃~+85℃ BR2032,CR2032,ML2032 Battery Holder Patch - Battery holder base ROHS","a":[["Applicable battery specifications","BR2032,CR2032,ML2032"],["temperature range","-55℃~+85℃"],["Connector type","Battery Holder Patch"]],"x":0}
 {"l":"C5457092","m":"BS-13-B5BA001","f":"MYOUNG","p":"-","t":"e","c":3739,"d":"-25~85℃ Battery base CR2032 Gold plating Stainless steel, phosphor bronze - Battery holder base ROHS","a":[["Operating Temperature","-25~85℃"],["Contact material","Stainless steel, phosphor bronze"],["Type","Battery base"],["Applicable battery specifications","CR2032"],["Contact coating","Gold plating"]],"x":0}
 {"l":"C5457093","m":"BS-13-B5BK001","f":"MYOUNG","p":"-","t":"e","c":3739,"d":"-25~85℃ Battery base CR2032 Stainless steel, phosphor bronze Tin plated - Battery holder base ROHS","a":[["Operating Temperature","-25~85℃"],["Contact material","Stainless steel, phosphor bronze"],["Type","Battery base"],["Applicable battery specifications","CR2032"],["Contact coating","Tin Plated"]],"x":0}
-{"l":"C5457094","m":"BS-24-A1AK026","f":"MYOUNG","p":"-","t":"e","c":3739,"d":"-25~85℃ Battery base CR2450 Tin plated - Battery holder base ROHS","a":[["Operating Temperature","-25~85℃"],["Type","Battery base"],["Applicable battery specifications","CR2450"],["Contact coating","Tin Plated"]],"x":0}
 {"l":"C5510152","m":"504TR","f":"Keystone","p":"-","t":"e","c":3739,"d":"- Battery holder base ROHS","a":[],"x":0,"n":1}
 {"l":"C6060329","m":"HU2450N-LF","f":"RENATA","p":"-","t":"e","c":3739,"d":"- Battery holder base ROHS","a":[],"x":0,"n":1}
 {"l":"C6067422","m":"131","f":"Keystone","p":"-","t":"e","c":3739,"d":"- Battery holder base ROHS","a":[],"x":0}
@@ -129,3 +127,11 @@
 {"l":"C53069203","m":"BS-M-SI-R-CR3002A-1","f":"Antenk","p":"-","t":"e","c":3739,"d":"- Battery holder base","a":[],"x":0,"n":1}
 {"l":"C53069206","m":"BS-M-SI-R-CR3002A","f":"Antenk","p":"-","t":"e","c":3739,"d":"- Battery holder base","a":[],"x":0,"n":1}
 {"l":"C53069208","m":"BT-S-G0-A-CR1620A","f":"Antenk","p":"-","t":"e","c":3739,"d":"- Battery holder base","a":[],"x":0,"n":1}
+{"l":"C56525285","m":"C1118-G002-111","f":"SYNWIN","p":"SMD","t":"e","c":3739,"d":"SMD Battery holder base ROHS","a":[],"x":0,"n":1}
+{"l":"C56525286","m":"C1103-D002-701","f":"SYNWIN","p":"SMD","t":"e","c":3739,"d":"SMD Battery holder base ROHS","a":[],"x":0,"n":1}
+{"l":"C56525287","m":"C1133-G002-111","f":"SYNWIN","p":"SMD","t":"e","c":3739,"d":"SMD Battery holder base ROHS","a":[],"x":0,"n":1}
+{"l":"C56525288","m":"BAF00-02402-8700P-01","f":"SYNWIN","p":"Plugin","t":"e","c":3739,"d":"Plugin Battery holder base ROHS","a":[],"x":0,"n":1}
+{"l":"C56525289","m":"C1101-1002-322","f":"SYNWIN","p":"Plugin","t":"e","c":3739,"d":"Plugin Battery holder base ROHS","a":[],"x":0,"n":1}
+{"l":"C56525290","m":"C1119-1003-312","f":"SYNWIN","p":"Plugin","t":"e","c":3739,"d":"Plugin Battery holder base ROHS","a":[],"x":0,"n":1}
+{"l":"C56525292","m":"C1107-D000-814","f":"SYNWIN","p":"-","t":"e","c":3739,"d":"- Battery holder base ROHS","a":[],"x":0,"n":1}
+{"l":"C56525293","m":"C1108-D000-814","f":"SYNWIN","p":"-","t":"e","c":3739,"d":"- Battery holder base ROHS","a":[],"x":0,"n":1}

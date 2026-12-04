@@ -223,18 +223,57 @@
 {"l":"C56232855","m":"SC402AA1","f":"Khon","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[],"x":0,"n":1}
 {"l":"C56232856","m":"DA06-62BF1","f":"Khon","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[],"x":0,"n":1}
 {"l":"C56270934","m":"ZKC101580","f":"Zhongke Wireless","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[],"x":0,"n":1}
-{"l":"C56653387","m":"HX-CAP-A56-3.2-BK","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[],"x":0,"n":1}
-{"l":"C56653391","m":"HX-CAP-A56-3.2-BL","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[],"x":0,"n":1}
-{"l":"C56653394","m":"HX-CAP-A56-3.4-W","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[],"x":0,"n":1}
-{"l":"C56653397","m":"HX-CAP-A56-3.4-BL","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[],"x":0,"n":1}
-{"l":"C56653400","m":"HX-CAP-A100-H5.5-G","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[],"x":0,"n":1}
-{"l":"C56653402","m":"HX-CAP-A100-H6.5-BK","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[],"x":0,"n":1}
-{"l":"C56653405","m":"HX-CAP-A100-H6.5-G","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[],"x":0,"n":1}
-{"l":"C56653413","m":"HX-CAP-A14-BK","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[],"x":0,"n":1}
-{"l":"C56653417","m":"HX-CAP-A14-BL","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[],"x":0,"n":1}
-{"l":"C56653421","m":"HX-CAP-A16-Y","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[],"x":0,"n":1}
-{"l":"C56653426","m":"HX-CAP-A28-Y","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[],"x":0,"n":1}
-{"l":"C56653427","m":"HX-CAP-A28-G","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[],"x":0,"n":1}
-{"l":"C56653429","m":"HX-CAP-A40-R","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[],"x":0,"n":1}
-{"l":"C56653431","m":"HX-CAP-A40-W","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[],"x":0,"n":1}
-{"l":"C56653432","m":"HX-CAP-A40-Y","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[],"x":0,"n":1}
+{"l":"C56653230","m":"HX-CAP-A56-3.1-R","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Red"]],"x":0,"n":1}
+{"l":"C56653231","m":"HX-CAP-A56-3.1-BK","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Black"]],"x":0,"n":1}
+{"l":"C56653232","m":"HX-CAP-A56-3.1-W","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","White"]],"x":0,"n":1}
+{"l":"C56653383","m":"HX-CAP-A56-3.1-Y","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Yellow"]],"x":0,"n":1}
+{"l":"C56653384","m":"HX-CAP-A56-3.1-G","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Green"]],"x":0,"n":1}
+{"l":"C56653385","m":"HX-CAP-A56-3.1-BL","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Blue"]],"x":0,"n":1}
+{"l":"C56653386","m":"HX-CAP-A56-3.2-R","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Red"]],"x":0,"n":1}
+{"l":"C56653387","m":"HX-CAP-A56-3.2-BK","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Black"]],"x":0,"n":1}
+{"l":"C56653388","m":"HX-CAP-A56-3.2-W","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","White"]],"x":0,"n":1}
+{"l":"C56653389","m":"HX-CAP-A56-3.2-Y","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Yellow"]],"x":0,"n":1}
+{"l":"C56653390","m":"HX-CAP-A56-3.2-G","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Green"]],"x":0,"n":1}
+{"l":"C56653391","m":"HX-CAP-A56-3.2-BL","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Blue"]],"x":0,"n":1}
+{"l":"C56653392","m":"HX-CAP-A56-3.4-R","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Red"]],"x":0,"n":1}
+{"l":"C56653393","m":"HX-CAP-A56-3.4-BK","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Black"]],"x":0,"n":1}
+{"l":"C56653394","m":"HX-CAP-A56-3.4-W","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","White"]],"x":0,"n":1}
+{"l":"C56653395","m":"HX-CAP-A56-3.4-Y","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Yellow"]],"x":0,"n":1}
+{"l":"C56653396","m":"HX-CAP-A56-3.4-G","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Green"]],"x":0,"n":1}
+{"l":"C56653397","m":"HX-CAP-A56-3.4-BL","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Blue"]],"x":0,"n":1}
+{"l":"C56653398","m":"HX-CAP-A100-H5.5-W","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","White"]],"x":0,"n":1}
+{"l":"C56653399","m":"HX-CAP-A100-H5.5-Y","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Yellow"]],"x":0,"n":1}
+{"l":"C56653400","m":"HX-CAP-A100-H5.5-G","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Green"]],"x":0,"n":1}
+{"l":"C56653401","m":"HX-CAP-A100-H6.5-R","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Red"]],"x":0,"n":1}
+{"l":"C56653402","m":"HX-CAP-A100-H6.5-BK","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Black"]],"x":0,"n":1}
+{"l":"C56653403","m":"HX-CAP-A100-H6.5-W","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","White"]],"x":0,"n":1}
+{"l":"C56653404","m":"HX-CAP-A100-H6.5-Y","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Yellow"]],"x":0,"n":1}
+{"l":"C56653405","m":"HX-CAP-A100-H6.5-G","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Green"]],"x":0,"n":1}
+{"l":"C56653406","m":"HX-CAP-A100-H6.5-BL","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Blue"]],"x":0,"n":1}
+{"l":"C56653407","m":"HX-CAP-A24-PT-R","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Red"]],"x":0,"n":1}
+{"l":"C56653408","m":"HX-CAP-A24-PT-BK","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Black"]],"x":0,"n":1}
+{"l":"C56653409","m":"HX-CAP-A24-PT-W","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","White"]],"x":0,"n":1}
+{"l":"C56653410","m":"HX-CAP-A24-PT-Y","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Yellow"]],"x":0,"n":1}
+{"l":"C56653411","m":"HX-CAP-A24-PT-BL","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Blue"]],"x":0,"n":1}
+{"l":"C56653412","m":"HX-CAP-A14-R","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Rectangular"],["Color","Red"]],"x":0,"n":1}
+{"l":"C56653413","m":"HX-CAP-A14-BK","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Rectangular"],["Color","Black"]],"x":0,"n":1}
+{"l":"C56653414","m":"HX-CAP-A14-W","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Rectangular"],["Color","White"]],"x":0,"n":1}
+{"l":"C56653415","m":"HX-CAP-A14-Y","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Rectangular"],["Color","Yellow"]],"x":0,"n":1}
+{"l":"C56653416","m":"HX-CAP-A14-G","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Rectangular"],["Color","Green"]],"x":0,"n":1}
+{"l":"C56653417","m":"HX-CAP-A14-BL","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Rectangular"],["Color","Blue"]],"x":0,"n":1}
+{"l":"C56653418","m":"HX-CAP-A16-R","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Red"]],"x":0,"n":1}
+{"l":"C56653419","m":"HX-CAP-A16-BK","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Black"]],"x":0,"n":1}
+{"l":"C56653420","m":"HX-CAP-A16-W","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","White"]],"x":0,"n":1}
+{"l":"C56653421","m":"HX-CAP-A16-Y","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Yellow"]],"x":0,"n":1}
+{"l":"C56653422","m":"HX-CAP-A16-G","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Green"]],"x":0,"n":1}
+{"l":"C56653423","m":"HX-CAP-A28-R","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Red"]],"x":0,"n":1}
+{"l":"C56653424","m":"HX-CAP-A28-BK","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Black"]],"x":0,"n":1}
+{"l":"C56653425","m":"HX-CAP-A28-W","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","White"]],"x":0,"n":1}
+{"l":"C56653426","m":"HX-CAP-A28-Y","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Yellow"]],"x":0,"n":1}
+{"l":"C56653427","m":"HX-CAP-A28-G","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Green"]],"x":0,"n":1}
+{"l":"C56653428","m":"HX-CAP-A28-BL","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Blue"]],"x":0,"n":1}
+{"l":"C56653429","m":"HX-CAP-A40-R","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Red"]],"x":0,"n":1}
+{"l":"C56653430","m":"HX-CAP-A40-BK","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Black"]],"x":0,"n":1}
+{"l":"C56653431","m":"HX-CAP-A40-W","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","White"]],"x":0,"n":1}
+{"l":"C56653432","m":"HX-CAP-A40-Y","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Yellow"]],"x":0,"n":1}
+{"l":"C56653434","m":"HX-CAP-A40-BL","f":"hanxia","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Blue"]],"x":0,"n":1}

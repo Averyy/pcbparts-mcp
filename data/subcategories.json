@@ -1624,6 +1624,11 @@
     "category_id": 59,
     "category_name": "Consumables and auxiliary materials"
   },
+  "440": {
+    "name": "Thermal conductive sheet/thermal conductive cap",
+    "category_id": 59,
+    "category_name": "Consumables and auxiliary materials"
+  },
   "3038": {
     "name": "Ceramic Resonators",
     "category_id": 7,
@@ -2066,11 +2071,6 @@
   },
   "3724": {
     "name": "Brass Straight Knurled Insert Nut",
-    "category_id": 47,
-    "category_name": "Hardware Fasteners"
-  },
-  "683": {
-    "name": "Carriage bolt",
     "category_id": 47,
     "category_name": "Hardware Fasteners"
   },
