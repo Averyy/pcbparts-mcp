@@ -36,6 +36,14 @@ async def local_client():
             yield client
 
 
+def stocked_codes(codes):
+    """The codes still in the local catalog with stock of at least 10 (recorded parts sell out)."""
+    with closing(sqlite3.connect(f"file:{Path('data/components.db').resolve()}?mode=ro", uri=True)) as conn, conn:
+        return {row[0] for row in conn.execute(
+            f"SELECT lcsc FROM components WHERE stock >= 10 AND lcsc IN ({','.join('?' * len(codes))})",
+            sorted(codes))}
+
+
 async def search(client, query, **kwargs):
     result = (await client.call_tool("jlc_search", {
         "query": query, "library_type": "all", "min_stock": 0, "limit": 100, **kwargs,
@@ -138,11 +146,7 @@ async def test_aa_matches_model_or_no5_and_excludes_aaa(local_client, query, str
     result = await search(local_client, query, strict=strict)
     ids = await all_parts(local_client, query, strict=strict)
     # recorded AA holders (one sold out on 2026-11-28): those still stocked must be found
-    recorded = {"C7525429", "C49118398", "C5457110"}
-    with closing(sqlite3.connect(f"file:{Path('data/components.db').resolve()}?mode=ro", uri=True)) as conn, conn:
-        stocked = {row[0] for row in conn.execute(
-            f"SELECT lcsc FROM components WHERE stock >= 10 AND lcsc IN ({','.join('?' * len(recorded))})",
-            sorted(recorded))}
+    stocked = stocked_codes({"C7525429", "C49118398", "C5457110"})
     if not stocked:
         pytest.skip("no recorded AA holder is stocked any more")
     assert stocked <= ids.keys()
@@ -244,8 +248,13 @@ async def test_reported_adjustable_search_stays_in_holder_scope(local_client):
 
 
 async def test_battery_base_listings_count_as_holders(local_client):
-    """Battery accessories mostly doesn't say "holder": C5375990 and C5375986 are "Battery base"."""
-    assert "C5375990" in await all_parts(local_client, "CR2032 battery holder")
+    """Battery accessories mostly doesn't say "holder": these recorded parts are "Battery base"
+    (C5375990 sold out on 2026-12-04); those still stocked must be found."""
+    cr2032 = stocked_codes({"C5375990", "C964753", "C964760"})
+    others = stocked_codes({"C5375986"})  # CR1220
+    if not cr2032:
+        pytest.skip("no recorded CR2032 battery base is stocked any more")
+    assert cr2032 <= (await all_parts(local_client, "CR2032 battery holder")).keys()
     holders = await all_parts(local_client, "battery holder")
-    assert {"C5375990", "C5375986"} <= holders.keys()
+    assert cr2032 | others <= holders.keys()
     assert "C17701039" not in holders  # a CR123A contact spring, in the same subcategory
