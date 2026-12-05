@@ -1,10 +1,70 @@
 """Shared test setup."""
 
+import os
+import sqlite3
+from contextlib import closing
+
 import pytest
 
 import pcbparts_mcp.server as server
 from pcbparts_mcp import call_log, cse, stats
 from pcbparts_mcp.catalog_files import read_catalog, write_catalog
+from pcbparts_mcp.db import DEFAULT_DB_PATH
+
+# Recorded parts sell out of the daily catalog. A test must fail only when the code is wrong, so a
+# test that needs a recorded part calls require_stocked (or first_stocked, with backup parts) and
+# skips when the part has gone; the run's summary lists those parts so the test can get a new one.
+MIN_STOCK = 10  # jlc_search's default min_stock
+_gone_parts: dict[str, set[str]] = {}
+
+
+def _stocked(codes=(), mpns=(), min_stock=MIN_STOCK) -> set[str]:
+    """The given LCSC codes and MPNs that the local catalog lists with stock >= min_stock."""
+    if not DEFAULT_DB_PATH.exists():
+        return set()
+    with closing(sqlite3.connect(f"file:{DEFAULT_DB_PATH.resolve().as_posix()}?mode=ro", uri=True)) as conn:
+        found = set()
+        if codes:
+            found |= {row[0] for row in conn.execute(
+                f"SELECT lcsc FROM components WHERE stock >= ? AND lcsc IN ({','.join('?' * len(codes))})",
+                (min_stock, *codes))}
+        if mpns:
+            found |= {row[0] for row in conn.execute(
+                f"SELECT mpn FROM components WHERE stock >= ? AND mpn IN ({','.join('?' * len(mpns))})",
+                (min_stock, *mpns))}
+        return found
+
+
+def _skip_for(parts) -> None:
+    test = os.environ.get("PYTEST_CURRENT_TEST", "?").split(" ")[0]
+    for part in parts:
+        _gone_parts.setdefault(part, set()).add(test)
+    pytest.skip(f"recorded part {', '.join(parts)} no longer stocked: pick a new one")
+
+
+def require_stocked(*codes: str, mpns=(), min_stock=MIN_STOCK) -> None:
+    """Skip the calling test unless every given LCSC code (and MPN) is in the local catalog with at
+    least min_stock (raise it for a test that searches with a higher min_stock or asserts on stock)."""
+    stocked = _stocked(codes, mpns, min_stock)
+    missing = [part for part in (*codes, *mpns) if part not in stocked]
+    if missing:
+        _skip_for(missing)
+
+
+def first_stocked(*codes: str, min_stock=MIN_STOCK) -> str:
+    """The first of codes (a recorded part, then backups of the same kind) still stocked; skip if none is."""
+    stocked = _stocked(codes, min_stock=min_stock)
+    for code in codes:
+        if code in stocked:
+            return code
+    _skip_for(codes)
+
+
+def pytest_terminal_summary(terminalreporter):
+    if _gone_parts:
+        terminalreporter.section("recorded parts no longer stocked", yellow=True)
+        for part, tests in sorted(_gone_parts.items()):
+            terminalreporter.write_line(f"{part}: {len(tests)} test(s) skipped: {', '.join(sorted(tests))}")
 
 
 @pytest.fixture(autouse=True)

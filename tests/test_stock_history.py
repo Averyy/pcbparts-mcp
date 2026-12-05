@@ -13,6 +13,7 @@ from types import SimpleNamespace
 
 import pytest
 
+from conftest import first_stocked, require_stocked
 from pcbparts_mcp import server
 from pcbparts_mcp.history_db import StockHistoryDatabase
 
@@ -126,6 +127,7 @@ async def test_corrected_gaps_leave_no_false_events(tool_history, lcsc, days):
 
 
 async def test_high_stock_return_without_recorded_return(tool_history):
+    require_stocked("C111113", min_stock=1001)  # asserts current stock > 1000
     reply = await server.jlc_stock_history("C111113", 366)
     last = reply["events"][0]
     assert (last["date"], last["type"], last["stock_after"]) == ("2026-03-16", "gone", None)
@@ -144,13 +146,14 @@ async def test_unknown_part_is_a_normal_empty_reply(tool_history):
 
 
 async def test_empty_history_with_listed_part(tmp_path, monkeypatch):
+    code = first_stocked("C2040", "C17414", "C17513")  # any listed part
     reader = build_reader(tmp_path, [])
     monkeypatch.setattr(server, "get_history_db", lambda: reader)
     try:
-        reply = await server.jlc_stock_history("C2040")
+        reply = await server.jlc_stock_history(code)
         assert reply["events"] == []
         assert set(reply["window"].values()) == {None}
-        assert reply["current_stock"] == server.get_db().get_by_lcsc("C2040")["stock"]
+        assert reply["current_stock"] == server.get_db().get_by_lcsc(code)["stock"]
     finally:
         reader.close()
 

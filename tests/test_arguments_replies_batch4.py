@@ -17,6 +17,7 @@ from pcbparts_mcp.parsers import parse_esp32_module_memory
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
 from search_baseline import local_alternatives, offline
+from conftest import first_stocked, require_stocked
 
 
 @pytest.fixture
@@ -132,6 +133,7 @@ def test_n_only_module_has_known_zero_psram():
 
 
 async def test_n_only_not_unverified_alternative(client):
+    require_stocked("C2913202")
     with local_alternatives(server._client, db.get_db()):
         result = (await client.call_tool("jlc_find_alternatives", {"lcsc": "C2913202", "limit": 50})).structured_content
     for p in result["alternatives"] + result["unverified_alternatives"]:
@@ -201,6 +203,7 @@ async def test_many_unknown_explicit_filters_are_reported(client):
 
 
 async def test_flash_megabit_queries(client):
+    require_stocked(mpns=("W25Q128JVSIQ",))
     flash = await call(client, query="spi flash 128Mb", limit=100)
     assert any(p["model"] == "W25Q128JVSIQ" for p in flash["results"])
     assert any(p["specs"].get("Memory Size") == "128Mbit" for p in flash["results"])
@@ -213,6 +216,7 @@ async def test_flash_megabit_queries(client):
 
 
 async def test_filter_names_and_sort_ignore_case(client):
+    first_stocked("C20917", "C10487")  # the catalog's only basic MOSFETs with Vgs(th) < 1.5V
     result = await call(client, subcategory_name="MOSFETs", sort_by="PRICE", library_type="BASIC",
                         spec_filters=[{"name": "vgs(th)", "op": "<", "value": 1.5}])
     assert result["results"] and "ignored_filters" not in result

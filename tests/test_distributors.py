@@ -6,6 +6,8 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
+from conftest import require_stocked
+
 from pcbparts_mcp.mouser import MouserClient, MouserAPIError, _parse_stock, _parse_price, _normalize_part
 from pcbparts_mcp.digikey import DigiKeyClient, _normalize_product
 from pcbparts_mcp.cse import CSEClient, _normalize_part as cse_normalize_part
@@ -1300,6 +1302,7 @@ class TestGetPartMPN:
     async def test_get_part_mpn_found(self):
         """MPN lookup should find parts from local DB."""
         from pcbparts_mcp.server import jlc_get_part
+        require_stocked(mpns=("AO3400A",))
         result = await jlc_get_part(mpn="AO3400A")
         if result.get("total", 0) > 0:
             assert result["mpn"] == "AO3400A"

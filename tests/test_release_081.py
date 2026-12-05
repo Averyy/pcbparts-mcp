@@ -18,6 +18,7 @@ from pcbparts_mcp.smart_parser import parse_smart_query
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
 from build_boards_db import part_numbers  # noqa: E402
 from search_baseline import offline  # noqa: E402
+from conftest import require_stocked  # noqa: E402
 
 
 @pytest.fixture(autouse=True)
@@ -283,6 +284,7 @@ class TestSmallerFixes:
         assert metric_thread_ok(text, "M2") is ok
 
     async def test_m2_standoff_leaves_out_m2_5(self):
+        require_stocked("C55968553")  # SMTSO-M2-5.56-1.5-1.53, the catalog's only M2 SMT standoff
         result = await search("M2 standoff SMT", limit=100)
         assert result["total"] > 0 and not result.get("relaxed")
         assert all(metric_thread_ok(f"{p['model']}", "M2") for p in result["results"])

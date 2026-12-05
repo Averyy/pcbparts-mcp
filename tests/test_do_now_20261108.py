@@ -9,6 +9,7 @@ from pcbparts_mcp.parsers import parse_impedance_at_freq
 
 sys.path.insert(0, str(Path(__file__).parent.parent / 'scripts'))
 from search_baseline import offline
+from conftest import require_stocked
 
 
 @pytest.fixture
@@ -114,6 +115,7 @@ async def test_physical_sensor_identity_and_capabilities(local_client):
 
 
 async def test_fee_savings_are_explicit_estimates(local_client):
+    require_stocked('C2930027', 'C25804')  # C25804: the catalog's only no-fee 0603 10k replacement
     from search_baseline import local_alternatives
     from pcbparts_mcp.db import get_db
     with local_alternatives(server._client, get_db()):

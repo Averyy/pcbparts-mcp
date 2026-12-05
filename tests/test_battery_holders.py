@@ -8,6 +8,7 @@ from pathlib import Path
 from fastmcp import Client
 import pytest
 
+from conftest import _skip_for, _stocked, require_stocked
 import pcbparts_mcp.server as server
 from pcbparts_mcp.db import get_db
 from pcbparts_mcp.search.query_builder import build_spec_filter_clauses, unlisted_clause
@@ -36,12 +37,12 @@ async def local_client():
             yield client
 
 
-def stocked_codes(codes):
-    """The codes still in the local catalog with stock of at least 10 (recorded parts sell out)."""
-    with closing(sqlite3.connect(f"file:{Path('data/components.db').resolve()}?mode=ro", uri=True)) as conn, conn:
-        return {row[0] for row in conn.execute(
-            f"SELECT lcsc FROM components WHERE stock >= 10 AND lcsc IN ({','.join('?' * len(codes))})",
-            sorted(codes))}
+def stocked_codes(*codes):
+    """The recorded parts still stocked (they sell out); skips the test when none is."""
+    stocked = _stocked(codes)
+    if not stocked:
+        _skip_for(codes)
+    return stocked
 
 
 async def search(client, query, **kwargs):
@@ -73,6 +74,7 @@ def test_holder_aliases_cover_the_holder_subcategories(kind, plural):
 
 async def test_holders_filed_under_battery_accessories_are_kept(local_client):
     # C5375989 and C5377561 say "Battery Holder" but are filed under Battery accessories
+    require_stocked("C5375989", "C5377561")
     found = await all_parts(local_client, "battery holder")
     assert {"C5375989", "C5377561"} <= set(found)
     accessories = [p["lcsc"] for p in found.values() if p["subcategory"] == "Battery accessories"]
@@ -143,12 +145,10 @@ def test_size_filter_fitting_merging_and_unlisted_counts():
 @pytest.mark.parametrize("strict", [False, True])
 @pytest.mark.parametrize("query", ["14500 AA battery holder", "14500 battery holder", "AA battery holder"])
 async def test_aa_matches_model_or_no5_and_excludes_aaa(local_client, query, strict):
+    # recorded AA holders (one sold out on 2026-11-28): those still stocked must be found
+    stocked = stocked_codes("C7525429", "C49118398", "C5457110")
     result = await search(local_client, query, strict=strict)
     ids = await all_parts(local_client, query, strict=strict)
-    # recorded AA holders (one sold out on 2026-11-28): those still stocked must be found
-    stocked = stocked_codes({"C7525429", "C49118398", "C5457110"})
-    if not stocked:
-        pytest.skip("no recorded AA holder is stocked any more")
     assert stocked <= ids.keys()
     assert "C964881" not in ids
     assert {"name": "Battery Size", "op": "=", "value": "AA"} in result["filters_applied"]["spec_filters"]
@@ -165,6 +165,7 @@ async def test_explicit_subcategory_applies_size_filter(local_client, subcategor
 
 
 async def test_multiple_sizes_are_union_including_strict_mode(local_client):
+    require_stocked("C964881")
     aa = await all_parts(local_client, "AA battery holder", strict=True)
     aaa = await all_parts(local_client, "AAA battery holder", strict=True)
     assert "C964881" in aaa and "C964881" not in aa
@@ -197,6 +198,7 @@ async def test_size_search_matches_catalog_fts_exactly(local_client, query, fts)
 
 
 async def test_holder_scope_retains_existing_18650_holders(local_client):
+    require_stocked("C5290175", "C2988620")
     holders = await all_parts(local_client, "battery holder")
     # Battery accessories only when the catalog stocks a holder there (none on 2026-11-30)
     assert holders and {p["subcategory"].lower() for p in holders.values()} - {"battery accessories"} == HOLDER_NAMES
@@ -250,10 +252,8 @@ async def test_reported_adjustable_search_stays_in_holder_scope(local_client):
 async def test_battery_base_listings_count_as_holders(local_client):
     """Battery accessories mostly doesn't say "holder": these recorded parts are "Battery base"
     (C5375990 sold out on 2026-12-04); those still stocked must be found."""
-    cr2032 = stocked_codes({"C5375990", "C964753", "C964760"})
-    others = stocked_codes({"C5375986"})  # CR1220
-    if not cr2032:
-        pytest.skip("no recorded CR2032 battery base is stocked any more")
+    cr2032 = stocked_codes("C5375990", "C964753", "C964760")
+    others = _stocked(("C5375986",))  # CR1220
     assert cr2032 <= (await all_parts(local_client, "CR2032 battery holder")).keys()
     holders = await all_parts(local_client, "battery holder")
     assert cr2032 | others <= holders.keys()

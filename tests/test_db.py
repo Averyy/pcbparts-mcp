@@ -5,6 +5,8 @@ import pytest
 from pcbparts_mcp.db import ComponentDatabase, get_db
 from pcbparts_mcp.search import SpecFilter
 
+from conftest import require_stocked
+
 
 class TestNameResolution:
     """Test subcategory and category name resolution."""
@@ -233,6 +235,7 @@ class TestSpecFilters:
 
     def test_height_rescued_from_package_string(self):
         """Null Height ('-') is rescued from a package string like 'SMD,D6.3xL5.8mm'."""
+        require_stocked("C729678")
         db = get_db()
         result = db.search(
             subcategory_id=2965,
@@ -663,6 +666,7 @@ class TestBatchLookup:
         """Batch lookup should return all requested parts."""
         db = get_db()
         lcsc_codes = ["C1525", "C25804", "C19702"]
+        require_stocked(*lcsc_codes)
         results = db.get_by_lcsc_batch(lcsc_codes)
 
         assert len(results) == 3
@@ -672,6 +676,7 @@ class TestBatchLookup:
     def test_batch_lookup_handles_not_found(self):
         """Batch lookup should return None for missing parts."""
         db = get_db()
+        require_stocked("C1525")
         lcsc_codes = ["C1525", "CNOTEXIST123"]
         results = db.get_by_lcsc_batch(lcsc_codes)
 
@@ -766,6 +771,7 @@ class TestStringSpecFilter:
 
     def test_polarity_stated_only_in_number(self):
         """AO3401A (C15127, basic) has Type "-" and Number "1 P-Channel"; Type=P-Channel missed it."""
+        require_stocked("C15127")
         db = get_db()
         result = db.search(
             subcategory_name="MOSFETs", package="SOT-23", library_type="basic",
@@ -1155,8 +1161,8 @@ class TestMPNLookup:
 
     def test_exact_mpn_match(self):
         """Exact MPN should find the part."""
+        require_stocked(mpns=("AO3400A",))
         db = get_db()
-        # AO3400A is a popular MOSFET that should be in the DB
         results = db.get_by_mpn("AO3400A")
         assert len(results) > 0
         assert any(r["model"] == "AO3400A" for r in results)

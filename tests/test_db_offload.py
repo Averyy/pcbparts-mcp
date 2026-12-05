@@ -6,6 +6,7 @@ import time
 import httpx
 import pytest
 
+from conftest import first_stocked
 from pcbparts_mcp import db, server
 from pcbparts_mcp.boards_db import BoardsDatabase
 from pcbparts_mcp.sensor_db import SensorDatabase
@@ -13,6 +14,7 @@ from pcbparts_mcp.history_db import StockHistoryDatabase
 
 
 async def test_slow_search_keeps_loop_and_health_responsive(monkeypatch):
+    code = first_stocked("C2040", "C17414", "C17513")  # any listed part
     database = db.get_db()
     original = database.search
 
@@ -46,7 +48,7 @@ async def test_slow_search_keeps_loop_and_health_responsive(monkeypatch):
     health_task = asyncio.create_task(check_health())
     await asyncio.sleep(0.03)
     try:
-        results = await asyncio.gather(*(server.jlc_search(query="C2040", limit=1) for _ in range(8)))
+        results = await asyncio.gather(*(server.jlc_search(query=code, limit=1) for _ in range(8)))
         assert all(result["results"] for result in results)
         await asyncio.sleep(0.03)
     finally:
@@ -254,6 +256,7 @@ def test_component_reads_overlap_and_close_waits_for_them():
     import sqlite3
     import threading
 
+    code = first_stocked("C2040", "C17414", "C17513")  # any listed part
     database = db.ComponentDatabase()
     database._ensure_db()
     with ThreadPoolExecutor(max_workers=3) as pool:
@@ -261,9 +264,9 @@ def test_component_reads_overlap_and_close_waits_for_them():
 
         def read():
             start.wait(timeout=5)
-            return database.get_by_lcsc("C2040")
+            return database.get_by_lcsc(code)
 
-        assert all(f.result(timeout=5)["lcsc"] == "C2040" for f in [pool.submit(read) for _ in range(3)])
+        assert all(f.result(timeout=5)["lcsc"] == code for f in [pool.submit(read) for _ in range(3)])
     connections = list(database._connections)
     assert len(connections) == 4  # the three readers' and this thread's (initialization)
     for conn in connections:  # the catalog is query-only, including components.db's seeded EasyEDA table
@@ -297,7 +300,7 @@ def test_component_reads_overlap_and_close_waits_for_them():
 
     try:
         with ThreadPoolExecutor(max_workers=4) as pool:
-            reads = [pool.submit(database.get_by_lcsc, "C2040") for _ in range(3)]
+            reads = [pool.submit(database.get_by_lcsc, code) for _ in range(3)]
             try:
                 assert overlapping.wait(timeout=5)  # three queries inside SQLite at once
                 connections = list(database._connections)  # and these threads' own three
@@ -310,7 +313,7 @@ def test_component_reads_overlap_and_close_waits_for_them():
                 assert database._closing and not closed.is_set()  # close waits for the reads
             finally:
                 release.set()
-            assert all(read.result(timeout=5)["lcsc"] == "C2040" for read in reads)
+            assert all(read.result(timeout=5)["lcsc"] == code for read in reads)
             closing.result(timeout=5)
         assert peak == 3 and closed.is_set()
         for conn in connections:
