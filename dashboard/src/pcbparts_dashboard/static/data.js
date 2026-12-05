@@ -33,6 +33,17 @@ export const completeDay = (d) => d.complete && !d.partial_start && !d.partial_e
  */
 export const own = (o, k) => (o != null && Object.hasOwn(o, k) ? o[k] : undefined);
 
+/**
+ * A day's distinct caller addresses: the server's older measure, kept beside users for comparison
+ * and for the days before users were counted. It runs well above users (a UTC day, every IPv6 address
+ * on its own, the AI platforms' server addresses, an address again after each restart), so the two are
+ * never mixed. Past days the dashboard holds in full only (byDate): not today, a gap or a partial day.
+ */
+export function addressesOn(payload, date, today, byDate) {
+  const n = own(payload.daily_callers, date);
+  return typeof n === "number" && n > 0 && date < today && byDate.has(date) ? n : null;
+}
+
 // Record keys that describe the window rather than count something, and fields that can't be added
 // (addresses are bounds: addressBound() adds them up where it can).
 const META = new Set(["date", "start", "end", "hours_in_window", "complete", "approx", "problems", "callers", "starts", "starts_complete", "addresses"]);
@@ -250,6 +261,9 @@ export function buildView(payload, key) {
     // estimated users per Eastern day (server 0.10.19+); null for a day the server didn't count
     users: dates.map((d) => own(payload.daily_users, d) || null),
     prevUsers: prevRecs && !compareRec ? prevDates.map((d) => own(payload.daily_users, d) || null) : null,
+    // distinct caller addresses per past day (the older measure; see addressesOn)
+    addresses: dates.map((d) => addressesOn(payload, d, today, byDate)),
+    prevAddresses: prevDates ? prevDates.map((d) => addressesOn(payload, d, today, byDate)) : null,
   };
 }
 

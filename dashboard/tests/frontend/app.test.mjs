@@ -1594,3 +1594,60 @@ test("estimated users a day sit under tool calls in the hero, only once the serv
   app.render(); app.flush();
   assert.match(app.el("clients").textContent, /Users today so far: 6/);
 });
+
+test("a range before users were counted shows its caller addresses, labelled as the older measure", () => {
+  const edays = [day("2026-11-21"), ...payload().edays];
+  const old = setup(payload({ edays, daily_callers: { "2026-11-21": 30, "2026-11-22": 40 } }));
+  old.renderKpis(old.view("yesterday"));
+  const text = old.el("hero").textContent;
+  assert.match(text, /Addressesolder measure40/);
+  assert.match(text, /runs well above users/);
+  assert.doesNotMatch(text, /Users/);
+  assert.ok(old.el("hero").querySelector(".hero-users .delta"));  // a whole day each side: same measure
+});
+
+test("caller addresses never stand in for users", () => {
+  const users = (n, complete = true) => ({ users: n, direct: n - 2, in_apps: 2, apps: { "claude-code": n - 2 }, hosted_calls: {}, complete });
+  const edays = [day("2026-11-21"), ...payload().edays];
+  const app = setup(payload({ edays, daily_users: { "2026-11-22": users(10) }, daily_callers: { "2026-11-21": 40, "2026-11-22": 99 } }));
+  const view = app.view("7d");
+  assert.deepEqual(view.users.filter(Boolean).map((r) => r.users), [10]);
+  assert.deepEqual(view.addresses.filter((n) => n != null), [40, 99]);
+  app.renderKpis(view);
+  const text = app.el("hero").textContent;
+  assert.match(text, /Users a dayestimated10/);
+  assert.match(text, /8 direct, 2 in apps; counted from/);
+  assert.doesNotMatch(text, /Addresses/);
+  // a week of users against a week of addresses is no comparison
+  assert.equal(app.el("hero").querySelector(".hero-users .delta"), null);
+});
+
+test("caller addresses only for past days the dashboard holds in full", () => {
+  // today's server day began the evening before; 2026-11-20 is a gap; 2026-11-21 the partly recorded first day
+  const edays = [day("2026-11-21", { partial_start: true }), ...payload().edays];
+  const app = setup(payload({ edays, daily_callers: { "2026-11-20": 3, "2026-11-21": 5, "2026-11-22": 50, "2026-11-23": 70 } }));
+  assert.deepEqual(app.view("7d").addresses.filter((n) => n != null), [50]);
+  assert.deepEqual(app.view("today").addresses, [null]);
+});
+
+test("the users change never counts a partly counted day", () => {
+  const users = (n, complete = true) => ({ users: n, direct: n - 2, in_apps: 2, apps: {}, hosted_calls: {}, complete });
+  const edays = [day("2026-11-21"), ...payload().edays];
+  const whole = setup(payload({ edays, daily_users: { "2026-11-21": users(10), "2026-11-22": users(20) } }));
+  whole.renderKpis(whole.view("yesterday"));
+  assert.ok(whole.el("hero").querySelector(".hero-users .delta"));
+  const partial = setup(payload({ edays, daily_users: { "2026-11-21": users(10), "2026-11-22": users(20, false) } }));
+  partial.renderKpis(partial.view("yesterday"));
+  assert.equal(partial.el("hero").querySelector(".hero-users .delta"), null);
+});
+
+test("the users chart draws addresses as a separate dashed line and leaves out empty series", () => {
+  const edays = [day("2026-11-20"), day("2026-11-21"), ...payload().edays];
+  const old = setup(payload({ edays, daily_callers: { "2026-11-20": 40, "2026-11-21": 50, "2026-11-22": 60 } }));
+  old.render(); old.setRange("7d"); old.flush();
+  const box = [...old.el("clients").querySelectorAll("h3")].find((e) => /Users a day/.test(e.textContent)).parentElement;
+  assert.match(box.textContent, /Addresses \(older measure\)/);
+  assert.doesNotMatch(box.textContent, /DirectIn apps|Direct/);
+  assert.ok([...box.querySelectorAll("i")].some((e) => /\bdash\b/.test(e.getAttribute("class") || "")));
+  assert.ok([...box.querySelectorAll("path")].some((e) => e.getAttribute("stroke-dasharray")));
+});

@@ -226,7 +226,7 @@ export function lines(container, { points, series, height = 200, yFormat = compa
       // a lone point between gaps has no segment to show it: a zero-length one draws as a dot
       if (sr.values[i - 1] == null && sr.values[i + 1] == null) d += "h0";
     });
-    svg.append(s("path", { d: d.trim(), fill: "none", stroke: sr.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+    svg.append(s("path", { d: d.trim(), fill: "none", stroke: sr.color, "stroke-width": sr.dash ? 1.6 : 2, "stroke-dasharray": sr.dash ? "5 4" : null, "stroke-linejoin": "round", "stroke-linecap": "round" }));
     const last = sr.values.length - 1;
     if (sr.values[last] != null) svg.append(s("circle", { cx: x(last), cy: y(sr.values[last]), r: 4, fill: sr.color, stroke: surface, "stroke-width": 2 }));
   }
@@ -302,5 +302,6 @@ export function segBar(parts, { width } = {}) {
 }
 
 export function legend(items) {
-  return h("ul", { class: "legend" }, items.map((it) => h("li", {}, h("i", { class: it.line ? "ln" : "sw", style: { background: it.color } }), it.label)));
+  return h("ul", { class: "legend" }, items.map((it) => h("li", {},
+    h("i", { class: it.dash ? "ln dash" : it.line ? "ln" : "sw", style: it.dash ? { borderTopColor: it.color } : { background: it.color } }), it.label)));
 }

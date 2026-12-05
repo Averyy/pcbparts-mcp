@@ -206,8 +206,15 @@ class Store:
 
     def save_stats(self, reply: dict, fetched_at: str) -> int:
         with self.lock, self._connection:
-            for record in reply["days"]:
-                self._merge_day(record, fetched_at)
+            merged = [self._merge_day(record, fetched_at) for record in reply["days"]]
+            # distinct caller addresses per server day, the users history before daily_users: kept
+            # here so the payload needn't decode every stored day (filled from them once)
+            callers = self.get_meta("daily_callers")
+            if not isinstance(callers, dict):
+                callers = {day.get("date"): day.get("callers") for day in self.all_days()}
+            callers.update({day.get("date"): day.get("callers") for day in merged})
+            self._set_meta("daily_callers", {day: n for day, n in sorted(callers.items())
+                                             if isinstance(day, str) and _count(n) and n > 0})
             if reply["days"]:
                 self._add_snapshot(reply["days"][0], fetched_at)
             users = clean_daily_users(reply.get("daily_users"))

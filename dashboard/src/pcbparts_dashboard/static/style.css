@@ -389,6 +389,7 @@ button.quiet:hover, button.dismiss:hover { color: var(--copper-bright); border-c
 .legend li { display: inline-flex; align-items: center; gap: 7px; }
 .legend .sw { width: 10px; height: 10px; border-radius: 2px; flex: none; }
 .legend .ln { width: 14px; height: 2px; border-radius: 1px; flex: none; }
+.legend .ln.dash { height: 0; border-radius: 0; border-top: 2px dashed; }
 .table-view { display: none; max-height: 340px; overflow: auto; margin-top: 10px; }
 .show-table .table-view { display: block; }
 .show-table .chart, .show-table .legend { display: none; }

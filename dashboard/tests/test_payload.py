@@ -13,7 +13,7 @@ def test_empty_payload_shape(store, settings, clock):
         "compare_today": None, "health": None, "health_at": None,
         "as_of": None, "timezone": "America/New_York",
         "problems_since": None, "problems_version": None, "version_since": None,
-        "versions": [], "catalog_changes": [], "daily_users": {},
+        "versions": [], "catalog_changes": [], "daily_users": {}, "daily_callers": {},
     }
 
 
@@ -29,6 +29,23 @@ def test_daily_users_kept_per_eastern_day_newest_fetch_wins(store, settings, clo
     users = build_payload(store, settings, clock())["daily_users"]
     assert list(users) == ["2026-11-21"]
     assert users["2026-11-21"] == {**{k: v for k, v in day.items() if k != "date"}, "users": 12, "direct": 9}
+
+
+def test_daily_callers_history_newest_fetch_wins_and_filled_once(store, settings, clock, stats_reply):
+    """Distinct caller addresses per server day stand in for users before daily_users began."""
+    first = {day["date"]: day["callers"] for day in stats_reply["days"] if day.get("callers")}
+    assert first
+    store.save_stats(stats_reply, timestamp(clock()))
+    assert build_payload(store, settings, clock())["daily_callers"] == dict(sorted(first.items()))
+    newest = stats_reply["days"][0]
+    store.save_stats({**stats_reply, "days": [{**newest, "callers": newest["callers"] + 5}]},
+                     timestamp(clock() + timedelta(hours=1)))
+    callers = build_payload(store, settings, clock())["daily_callers"]
+    assert callers[newest["date"]] == newest["callers"] + 5
+    # a store from before this key fills it from every stored day on the next poll
+    store.set_meta("daily_callers", None)
+    store.save_stats({**stats_reply, "days": []}, timestamp(clock() + timedelta(hours=2)))
+    assert build_payload(store, settings, clock())["daily_callers"] == callers
 
 
 def test_payload_recuts_days_and_preserves_other_metadata(store, settings, clock, stats_reply, health_reply):
