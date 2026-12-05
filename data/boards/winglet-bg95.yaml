@@ -5,6 +5,7 @@ format: kicad9
 description: 'Quectel LTE-M modem with integrated GNSS (BG95M1LA) on a Winglet modem card (Mini PCIe card edge carrying USB,
   UART, GNSS UART and I2C): nano-SIM'
 tags: [cellular, gps-gnss]
+main_tags: [cellular, gps-gnss]
 key_ics: [BG95M1LA, FXLA108BQX]
 outline:
   width_mm: 30.0

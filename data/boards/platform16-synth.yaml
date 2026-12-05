@@ -4,6 +4,7 @@ source: lerouxb/platform16-pcb
 format: kicad9
 description: 'RP2350 16-knob digital synthesizer (RP2350): 16 pots read through one analog mux (CD74HC4067SM) into one ADC'
 tags: [adc-dac, audio, power-supply]
+main_tags: [audio]
 key_ics: [RP2350, CD74HC4067SM, PCM5100A, PAM8908JER, W25Q128JVS]
 outline:
   width_mm: 112.0

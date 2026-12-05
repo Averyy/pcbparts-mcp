@@ -4,6 +4,7 @@ source: adafruit/Adafruit-STSPIN220-Stepper-Motor-Driver-Breakout-Board-PCB
 format: eagle
 description: Low-voltage stepper motor driver breakout (STSPIN220) with 0.5 ohm sense resistors, VREF trimmer
 tags: [motor-control]
+main_tags: [motor-control]
 key_ics: [STSPIN220]
 outline:
   width_mm: 26.67

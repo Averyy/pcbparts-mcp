@@ -4,6 +4,7 @@ source: nodestark/mdb-esp32-cashless
 format: kicad9
 description: 'Cashless vending-machine (MDB) peripheral: MCU (ESP32-S3FH4R2) with Wi-Fi/BLE PCB antenna'
 tags: [bluetooth, cellular, gps-gnss, isolation, power-supply, wifi]
+main_tags: [cellular]
 key_ics: [ESP32-S3FH4R2, SIM7080G, TLP185, LM2594HV]
 outline:
   width_mm: 65.0

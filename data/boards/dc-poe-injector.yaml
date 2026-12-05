@@ -4,6 +4,7 @@ source: jwpleow/DC_PoE_Injector
 format: kicad8
 description: Quad-port 802.3at PoE power sourcing equipment (TPS23861), DC input midspan injector
 tags: [ethernet]
+main_tags: [ethernet]
 key_ics: [TPS23861]
 outline:
   width_mm: 68.1

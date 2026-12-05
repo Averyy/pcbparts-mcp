@@ -4,6 +4,7 @@ source: OLIMEX/Neo6502pc
 format: kicad7
 description: Power distribution for Neo6502pc
 tags: [power-distribution]
+main_tags: [power-distribution]
 key_ics: [BL4054B, CH32V003F4P6, TPS62A02ADRLR, MT3608]
 outline:
   width_mm: 46.0

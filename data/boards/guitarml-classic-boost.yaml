@@ -4,6 +4,7 @@ source: GuitarML/GuitarPedalPCBs
 format: kicad7
 description: Guitar pedal single-transistor clean boost (2N5088 common emitter), 1N5817 series reverse-polarity diode
 tags: [audio]
+main_tags: [audio]
 key_ics: [2N5088]
 outline:
   width_mm: 27.3

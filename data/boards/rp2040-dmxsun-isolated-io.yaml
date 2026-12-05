@@ -5,6 +5,7 @@ format: kicad8
 description: '4-port isolated DMX512 RS-485 IO board: 4x ADM2483 isolated RS-485 transceivers, CRE1S0505DC/MEE1S0503SC isolated
   DC-DC'
 tags: [isolation, power-supply, rs485]
+main_tags: [isolation, rs485]
 key_ics: [CRE1S0505DC, ADM2483xRW]
 outline:
   width_mm: 106.0

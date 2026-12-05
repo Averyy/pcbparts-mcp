@@ -4,6 +4,7 @@ source: paulc/c3zero-doorbell
 format: kicad9
 description: Doorbell ring detection via ACS712 Hall-effect AC current sensor, ESP32-C3
 tags: [current-sensing, sensors]
+main_tags: [current-sensing, sensors]
 key_ics: [ESP32-C3]
 outline:
   width_mm: 50.0

@@ -11,6 +11,7 @@ tags:
 - sensors
 - usb
 - zigbee-thread
+main_tags: [rf-sdr, sensors]
 key_ics: [BGT60TR13C, MGM260PB32VNA5, CP2102N-A02-GQFN24R, SN74AVC4T245]
 outline:
   width_mm: 60.0

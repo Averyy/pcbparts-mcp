@@ -4,6 +4,7 @@ source: watterott/LAN-Bee
 format: eagle
 description: 'XBee-form-factor Ethernet module: SPI Ethernet controller (W5500), RJ45 jack with integrated magnetics'
 tags: [ethernet]
+main_tags: [ethernet]
 key_ics: [W5500]
 outline:
   width_mm: 24.25

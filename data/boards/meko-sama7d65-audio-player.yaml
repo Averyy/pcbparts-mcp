@@ -11,6 +11,7 @@ tags:
 - display
 - haptic
 - wifi
+main_tags: [audio]
 key_ics:
 - SAMA7D65
 - MT41K256M16TW

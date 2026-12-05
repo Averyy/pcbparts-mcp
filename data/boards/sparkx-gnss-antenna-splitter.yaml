@@ -5,6 +5,7 @@ format: eagle
 description: '1:2 GNSS antenna splitter around the BP2G1+ power divider: 47 pF DC-block capacitors with solder jumpers to
   pass the active-antenna bias'
 tags: [esd-protection, gps-gnss]
+main_tags: [gps-gnss]
 key_ics: [BP2G1+]
 outline:
   width_mm: 25.4

@@ -4,6 +4,7 @@ source: adafruit/Adafruit-DRV2605-PCB
 format: eagle
 description: I2C haptic motor driver (DRV2605L), LRA/ERM drive circuit
 tags: [haptic, motor-control]
+main_tags: [haptic, motor-control]
 key_ics: [DRV2605L]
 outline:
   width_mm: 25.4

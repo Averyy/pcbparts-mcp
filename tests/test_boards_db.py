@@ -995,3 +995,28 @@ def test_dotted_refs_keep_their_own_pins_and_neighbours():
     hoods = _extract_neighborhoods({"components": comps, "nets": nets})
     u1 = next(h for h in hoods if h["ref"] == "U1")
     assert {e["ref"] for e in u1["pins"]["3"]} == {"J5.1", "+3.3V1"}
+
+
+def test_a_tag_search_lists_boards_made_for_the_job_first(tmp_path):
+    """0.10.19: a tag filter without words listed the biggest boards first, so dedicated chargers came
+    56th and 65th for battery-charging behind mini PCs with a charger on board. Boards whose name or
+    opening phrase names the tag (main_tags) come first, then boards with fewer tags."""
+    boards_dir = tmp_path / "boards"
+    boards_dir.mkdir()
+    def board(slug, tags, main, parts):
+        return {"name": slug, "slug": slug, "source": f"org/{slug}", "format": "kicad7", "description": slug,
+                "tags": tags, "main_tags": main,
+                "components": [{"ref": f"R{i}", "value": "10kohm", "footprint": "0402"} for i in range(parts)]}
+    for b in (board("mini-pc", ["battery-charging", "video", "usb", "audio", "ethernet"], [], 300),
+              board("feather", ["battery-charging", "wifi", "battery-management"], [], 60),
+              board("lipo-charger", ["battery-charging", "power-supply"], ["battery-charging"], 30),
+              board("boost-charger", ["battery-charging", "power-supply"], ["power-supply"], 40)):
+        (boards_dir / f"{b['slug']}.yaml").write_text(yaml.dump(b), encoding="utf-8")
+    db = BoardsDatabase(db_path=tmp_path / "boards.db", data_dir=tmp_path)
+    try:
+        slugs = [r["slug"] for r in db.search(tag="battery-charging")["results"]]
+        assert slugs == ["lipo-charger", "boost-charger", "feather", "mini-pc"]
+        # a search with words keeps its own ranking; the tag order only breaks ties after it
+        assert db.search(tag="battery-charging", query="mini")["results"][0]["slug"] == "mini-pc"
+    finally:
+        db.close()

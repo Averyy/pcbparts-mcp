@@ -5,6 +5,7 @@ format: kicad8
 description: 'Artix-7 FPGA (XC7A35T) with supervisor MCU (STM32H735): five MUN12AD03-SE buck modules for PSU sequencing from
   a 12V ATX input'
 tags: [fpga, power-supply]
+main_tags: [fpga]
 key_ics: [XC7A35T, STM32H735]
 outline:
   width_mm: 93.0

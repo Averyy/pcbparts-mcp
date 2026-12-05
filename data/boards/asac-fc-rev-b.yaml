@@ -4,6 +4,7 @@ source: victorhook/asac-fc
 format: kicad6
 description: 'RP2040 flight controller: BMI270 IMU (SPI), USB-C'
 tags: [drone-uav, motor-control, sensors]
+main_tags: [drone-uav]
 key_ics: [RP2040, BMI270]
 outline:
   width_mm: 36.0

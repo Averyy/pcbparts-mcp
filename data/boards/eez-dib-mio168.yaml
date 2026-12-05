@@ -4,6 +4,7 @@ source: eez-open/dib-mio168
 format: kicad7
 description: Isolated mixed I/O module (SI8641BB isolator, SN6505B transformer driver)
 tags: [isolation]
+main_tags: [isolation]
 key_ics: [SN6505B]
 outline:
   width_mm: 146.0

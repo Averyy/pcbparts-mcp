@@ -5,6 +5,7 @@ format: kicad10
 description: 'Mains-powered wall-mount Zigbee router dimmer on one board (ESP32-C6-MINI): on-board IRM-02-5S 230 V to 5 V
   AC-DC module behind a slow-blow fuse'
 tags: [led-driver, power-supply, relay, zigbee-thread]
+main_tags: [zigbee-thread]
 key_ics: [ESP32-C6-MINI, SGM2212-3.3XKC3G, SN74LV1T125DBVR]
 outline:
   width_mm: 44.0

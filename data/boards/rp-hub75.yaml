@@ -4,6 +4,7 @@ source: RoboticsBrno/RP-HUB75
 format: kicad10
 description: 'HUB75E LED matrix panel driver (RP2350): 2x8 HUB75E output driven straight from GPIO, QSPI flash (ZD25WQ80)'
 tags: [display]
+main_tags: [display]
 key_ics: [RP2350, ZD25WQ80]
 outline:
   width_mm: 45.0

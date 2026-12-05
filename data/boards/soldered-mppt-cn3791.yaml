@@ -4,6 +4,7 @@ source: SolderedElectronics/MPPT-Li-Ion-CN3791-charger-board-hardware-design
 format: kicad6
 description: MPPT solar charging (CN3791)
 tags: [battery-charging, energy-harvesting]
+main_tags: [battery-charging, energy-harvesting]
 key_ics: [CN3791]
 outline:
   width_mm: 54.0

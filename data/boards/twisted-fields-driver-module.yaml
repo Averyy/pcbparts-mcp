@@ -4,6 +4,7 @@ source: Twisted-Fields/rp2040-motor-controller
 format: kicad8
 description: BLDC motor driver power stage module for RP2040 motor controller
 tags: [motor-control]
+main_tags: [motor-control]
 key_ics: [INA240A1D, EG3113]
 outline:
   width_mm: 68.8

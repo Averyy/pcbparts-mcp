@@ -12,6 +12,7 @@ tags:
 - led-driver
 - power-supply
 - sensors
+main_tags: [bluetooth]
 key_ics: [CH584M, SM5701, XT1861B, LSM6DSL]
 outline:
   width_mm: 75.15

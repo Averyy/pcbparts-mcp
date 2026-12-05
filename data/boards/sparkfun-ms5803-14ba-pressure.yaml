@@ -4,6 +4,7 @@ source: sparkfun/MS5803-14BA_Breakout
 format: eagle
 description: Waterproof barometric pressure (gel-filled), SPI+I2C
 tags: [pressure-sensor]
+main_tags: [pressure-sensor]
 key_ics: [MS5803-14]
 outline:
   width_mm: 20.32

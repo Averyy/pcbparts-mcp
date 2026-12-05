@@ -4,6 +4,7 @@ source: Park-Hyung-Joo/automatic-molding-system
 format: kicad_legacy
 description: K-type thermocouple multiplexer for multi-zone thermal process monitoring
 tags: [sensors]
+main_tags: [sensors]
 outline:
   width_mm: 134.62
   height_mm: 101.6

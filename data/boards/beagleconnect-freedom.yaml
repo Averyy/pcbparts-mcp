@@ -4,6 +4,7 @@ source: beagleboard/beagleconnect-freedom
 format: kicad6
 description: CC1352P dual-band wireless MCU, MSP430F5503
 tags: [usb, zigbee-thread]
+main_tags: [zigbee-thread]
 key_ics: [CC1352P]
 outline:
   width_mm: 35.8

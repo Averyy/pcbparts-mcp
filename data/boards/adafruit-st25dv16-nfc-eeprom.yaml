@@ -4,6 +4,7 @@ source: adafruit/Adafruit-ST25DV16-PCB
 format: eagle
 description: Dual-interface NFC + I2C EEPROM (ST25DV16K), NFC energy harvesting
 tags: [energy-harvesting, nfc-rfid]
+main_tags: [nfc-rfid]
 key_ics: [ST25DV16K]
 outline:
   width_mm: 25.4

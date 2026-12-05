@@ -4,6 +4,7 @@ source: adafruit/ADS1X15-Breakout-Board-PCBs
 format: eagle
 description: 16-bit I2C ADC with PGA (ADS1115), 4-channel
 tags: [adc-dac, signal-conditioning]
+main_tags: [adc-dac]
 key_ics: [ADS1115]
 outline:
   width_mm: 25.4

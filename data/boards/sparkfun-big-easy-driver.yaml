@@ -4,6 +4,7 @@ source: sparkfun/Big_Easy_Driver
 format: eagle
 description: A4988 microstepping stepper driver, current sense
 tags: [3d-printer, current-sensing, motor-control, power-supply]
+main_tags: [3d-printer, motor-control]
 key_ics: [A4988]
 outline:
   width_mm: 36.83

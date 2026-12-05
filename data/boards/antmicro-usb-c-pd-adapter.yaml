@@ -4,6 +4,7 @@ source: antmicro/usb-c-power-adapter
 format: kicad9
 description: STUSB4500 USB PD sink controller, SIC477 synchronous buck (12V 55W)
 tags: [power-supply, usb-pd]
+main_tags: [usb-pd]
 key_ics: [STUSB4500, SIC477, AP62301]
 outline:
   width_mm: 21.89

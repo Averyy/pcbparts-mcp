@@ -4,6 +4,7 @@ source: travisgoodspeed/tvbgimplant
 format: kicad7
 description: "ATtiny IR LED driver circuit \u2014 current-limited LED arrays, IR emission patterns. Simple but niche."
 tags: [led-driver]
+main_tags: [led-driver]
 key_ics: [ATtiny85-20M]
 outline:
   width_mm: 22.91

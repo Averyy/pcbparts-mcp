@@ -4,6 +4,7 @@ source: butterstick-fpga/butterstick-hardware
 format: kicad6
 description: 5G SerDes FPGA (LFE5UM5G-85F-8BG381I) with two DDR3L (MT41K64M16TW)
 tags: [ethernet, fpga, power-supply]
+main_tags: [fpga]
 key_ics: [LFE5UM5G-85F-8BG381I, MT41K64M16TW, KSZ9031, USB3343, TPS2121, LM74700]
 outline:
   width_mm: 80.0

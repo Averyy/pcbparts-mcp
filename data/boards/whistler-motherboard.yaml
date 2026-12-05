@@ -5,6 +5,7 @@ format: kicad10
 description: 'USB Audio Class 2 mic-array controller: xcore.ai (XU316-1024-TQ128-I24) reading 16 PDM mics on eight data lines
   from a 24-pin FPC'
 tags: [audio, power-supply]
+main_tags: [audio]
 key_ics: [XU316-1024-TQ128-I24, W25Q128JWS, TLV62569, AP2112K]
 outline:
   width_mm: 28.79

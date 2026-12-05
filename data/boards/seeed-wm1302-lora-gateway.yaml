@@ -4,6 +4,7 @@ source: Seeed-Studio/OPL_Kicad_Library
 format: eagle
 description: 'LoRa concentrator: SX1302 + dual SX1250 transceivers, SKY66420 PA/LNA'
 tags: [lora]
+main_tags: [lora]
 key_ics: [SX1302, SX1250, SKY66420]
 components:
 - ref: ANT1

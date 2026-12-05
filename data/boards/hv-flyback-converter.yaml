@@ -4,6 +4,7 @@ source: newell/hv-flyback-converter
 format: kicad8
 description: "High-voltage isolated flyback (4\u20136V\u2192180V output), LT3957A controller"
 tags: [isolation]
+main_tags: [isolation]
 key_ics: [LT3957AEUHE#PBF]
 netlist_source: schematic
 components:

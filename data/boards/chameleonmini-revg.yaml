@@ -4,6 +4,7 @@ source: emsec/ChameleonMini
 format: eagle
 description: 'NFC emulator: contactless smartcard emulation (ISO 14443A/B, ISO 15693)'
 tags: [nfc-rfid, security]
+main_tags: [nfc-rfid, security]
 key_ics: [ATxmega128A4U-AU, MCP1700, MB85RS256, MCP73832T]
 outline:
   width_mm: 140.01

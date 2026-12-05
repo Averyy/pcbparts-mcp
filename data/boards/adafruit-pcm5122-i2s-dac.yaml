@@ -4,6 +4,7 @@ source: adafruit/Adafruit-PCM5122-I2S-DAC-PCB
 format: eagle
 description: I2S stereo DAC (PCM5122) with 3.5mm TRRS jack, 3.3V LDO
 tags: [adc-dac, audio, power-supply]
+main_tags: [adc-dac, audio]
 key_ics: [PCM5122]
 outline:
   width_mm: 35.56

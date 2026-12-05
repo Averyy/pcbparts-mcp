@@ -4,6 +4,7 @@ source: sparkfun/Qwiic_Relay
 format: eagle
 description: 'I2C relay control: ATtiny85 I2C bridge MCU, MMBT2222AL NPN relay driver'
 tags: [relay]
+main_tags: [relay]
 key_ics: [ATTINY85]
 outline:
   width_mm: 25.4

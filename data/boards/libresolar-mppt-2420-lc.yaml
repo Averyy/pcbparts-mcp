@@ -4,6 +4,7 @@ source: LibreSolar/mppt-2420-lc
 format: kicad_legacy
 description: Discrete MPPT buck converter with gate drivers, current sensing
 tags: [energy-harvesting, power-supply]
+main_tags: [energy-harvesting, power-supply]
 key_ics: [STM32]
 outline:
   width_mm: 114.5

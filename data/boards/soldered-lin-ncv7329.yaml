@@ -4,6 +4,7 @@ source: SolderedElectronics/LIN-Transceiver-NCV7329-MASTER-breakout-hardware-des
 format: kicad6
 description: "LIN bus transceiver (NCV7329) \u2014 automotive protocol, not covered elsewhere"
 tags: [automotive]
+main_tags: [automotive]
 key_ics: [NCV7329]
 outline:
   width_mm: 22.0

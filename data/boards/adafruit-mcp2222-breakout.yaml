@@ -4,6 +4,7 @@ source: adafruit/Adafruit-MCP2222-Breakout-PCB
 format: eagle
 description: USB bridge to I2C/SPI/UART with GPIO (MCP2222-I), USB-C
 tags: [power-supply, usb]
+main_tags: [usb]
 key_ics: [MCP2222-I]
 outline:
   width_mm: 33.02

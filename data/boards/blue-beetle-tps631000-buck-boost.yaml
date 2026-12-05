@@ -4,6 +4,7 @@ source: mackieks/blue_beetle
 format: kicad9
 description: Tiny 1.5 A buck-boost (TPS631000), 1.7-5.5 V in
 tags: [power-supply]
+main_tags: [power-supply]
 key_ics: [TPS631000]
 outline:
   width_mm: 8.5

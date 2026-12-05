@@ -4,6 +4,7 @@ source: adafruit/Adafruit-2.4-TFT-FeatherWing-PCB
 format: eagle
 description: SPI TFT display (ILI9341), TSC2007 I2C resistive touch controller
 tags: [display]
+main_tags: [display]
 key_ics: [ILI9341, TSC2007]
 outline:
   width_mm: 52.58

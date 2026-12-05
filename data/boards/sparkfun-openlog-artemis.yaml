@@ -4,6 +4,7 @@ source: sparkfun/OpenLog_Artemis
 format: eagle
 description: Apollo3 (Artemis), ICM-20948 9-DoF
 tags: [data-logging]
+main_tags: [data-logging]
 key_ics: [ICM-20948]
 outline:
   width_mm: 30.48

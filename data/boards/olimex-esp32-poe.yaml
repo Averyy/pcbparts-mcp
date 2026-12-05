@@ -4,6 +4,7 @@ source: OLIMEX/ESP32-POE
 format: kicad7
 description: 'PoE-powered ESP32 board (hardware revision M2): module (ESP32-WROOM-32E), 10/100 Ethernet PHY (LAN8710A)'
 tags: [battery-charging, ethernet, power-supply, usb]
+main_tags: [ethernet]
 key_ics: [ESP32-WROOM-32E, LAN8710A, TPS2378, CH340X]
 outline:
   width_mm: 28.0

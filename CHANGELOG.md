@@ -9,6 +9,11 @@ Versions follow semver. While the project is in beta (0.x), a minor release such
 ### Added
 
 - **Usage stats**: estimated daily users per Eastern day, in all, per app, and split between apps used directly and apps that use the server inside another product.
+- **Antigravity**: plugin package in `antigravity-plugin/` and setup steps in the README.
+
+### Changed
+
+- **`board_search`**: a `tag` search without `query` lists boards made for that job first (a dedicated charger for `battery-charging`), then boards with fewer tags, instead of the largest boards first.
 
 ## 0.10.18 (2026-12-02)
 

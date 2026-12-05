@@ -4,6 +4,7 @@ source: adafruit/Adafruit-Fruit-Jam-PCB
 format: eagle
 description: USB hub (CH334F), HDMI output
 tags: [adc-dac, audio, usb, video]
+main_tags: [usb]
 key_ics: [CH334F, TLV320DAC3100, ESP32-C6, RP2350]
 outline:
   width_mm: 85.72

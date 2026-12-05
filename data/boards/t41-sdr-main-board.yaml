@@ -4,6 +4,7 @@ source: Greg-R/t41_2_main_board
 format: kicad8
 description: 'Teensy 4.1 (600MHz ARM) SDR transceiver main board: Si5351 synthesis, audio codec'
 tags: [audio, ham-radio, rf-sdr]
+main_tags: [rf-sdr]
 key_ics: [Teensy4.1, PCM1808_module, PCM5102_module]
 outline:
   width_mm: 100.0

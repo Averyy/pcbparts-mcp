@@ -5,6 +5,7 @@ format: kicad7
 description: 'CubeSat sub-GHz (435 MHz) RF module: transceiver (SI4463) with 2 W power amplifier (TQP7M9106) on an over-current-protected
   5 V switch (FPF2701)'
 tags: [sub-ghz]
+main_tags: [sub-ghz]
 key_ics: [SI4463, TQP7M9106, FPF2701, TQP3M9036, F2972, LP2985]
 outline:
   width_mm: 54.5

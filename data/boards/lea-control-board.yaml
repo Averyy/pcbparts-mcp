@@ -4,6 +4,7 @@ source: upb-lea/LCB-CCB-01_LEA_Control_Board
 format: kicad9
 description: 'Isolated gate-driver interface for power electronics: automotive-grade ISO7741, CAS-120TA isolated DC-DC'
 tags: [isolation, power-supply]
+main_tags: [isolation]
 key_ics: [FT2232HL, MIC5259-3.3, ADG736BRMZ, ISO_ISO7741FQDWWQ1, MIC5504-1.2]
 outline:
   width_mm: 85.0

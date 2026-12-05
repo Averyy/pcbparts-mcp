@@ -4,6 +4,7 @@ source: sparkfun/SparkFun_Qwiic_Gas_Sensors_GM-X02B
 format: kicad10
 description: Qwiic MEMS gas sensor (GM-702B) read by a 10-bit I2C ADC (ADC101C021)
 tags: [adc-dac, power-supply, sensors]
+main_tags: [sensors]
 key_ics: [GM-702B, ADC101C021, RT9080N-08]
 outline:
   width_mm: 25.4

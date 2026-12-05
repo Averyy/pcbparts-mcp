@@ -4,6 +4,7 @@ source: sparkfun/Qwiic_IMU_BNO080
 format: eagle
 description: 9-DoF IMU with sensor fusion (BNO080/085), SPI/I2C/UART
 tags: [sensors]
+main_tags: [sensors]
 key_ics: [BNO080]
 outline:
   width_mm: 30.48

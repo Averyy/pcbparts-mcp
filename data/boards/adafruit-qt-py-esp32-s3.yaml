@@ -4,6 +4,7 @@ source: adafruit/Adafruit-QT-Py-ESP32-S3-PCB
 format: eagle
 description: ESP32-S3 WiFi/BLE in QT Py form factor, native USB-C
 tags: [bluetooth, led-driver, power-supply, wifi]
+main_tags: [bluetooth, wifi]
 key_ics: [ESP32-S3, AP2112K]
 outline:
   width_mm: 17.78

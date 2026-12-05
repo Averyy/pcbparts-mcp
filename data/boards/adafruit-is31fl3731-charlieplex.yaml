@@ -4,6 +4,7 @@ source: adafruit/Adafruit-IS31FL3731-CharliePlex-LED-Breakout-PCB
 format: eagle
 description: I2C LED matrix driver (IS31FL3731), charlieplexing
 tags: [display, led-driver]
+main_tags: [display, led-driver]
 key_ics: [IS31FL3731]
 outline:
   width_mm: 43.18

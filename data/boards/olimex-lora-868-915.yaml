@@ -4,6 +4,7 @@ source: OLIMEX/LoRa-868-915
 format: kicad_legacy
 description: LoRa transceiver module (SX1276), RF matching network fitted for 868 MHz (915 MHz values noted on the schematic)
 tags: [lora]
+main_tags: [lora]
 key_ics: [SX1276]
 outline:
   width_mm: 23.11

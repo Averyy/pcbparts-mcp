@@ -4,6 +4,7 @@ source: OLIMEX/ESP32-ADF
 format: kicad_legacy
 description: ES8388 audio codec, PAM8003 Class D amp
 tags: [audio]
+main_tags: [audio]
 key_ics: [ESP32-WROVER, AP1231-33, BAT54C, SY8089AAAC, BL4054B]
 outline:
   width_mm: 83.0

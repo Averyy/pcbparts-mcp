@@ -4,6 +4,7 @@ source: wntrblm/Speak_to_Me
 format: kicad8
 description: 'Eurorack headphone and speaker amp: headphone amp (MAX97220C), speaker amp (MAX9717)'
 tags: [audio, eurorack, power-supply, signal-conditioning]
+main_tags: [audio, eurorack]
 key_ics: [MAX97220C, MAX9717, TL074]
 outline:
   width_mm: 30.0

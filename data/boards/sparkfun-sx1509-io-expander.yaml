@@ -4,6 +4,7 @@ source: sparkfun/SX1509_IO-Expander
 format: eagle
 description: 16-GPIO expander with LED driver engine, keypad scanner
 tags: [led-driver, level-shifting]
+main_tags: [led-driver]
 key_ics: [SX1509]
 outline:
   width_mm: 25.4

@@ -4,6 +4,7 @@ source: adafruit/Adafruit-Feather-RP2040-ThinkInk
 format: eagle
 description: e-Paper display interface, discrete boost for bias voltages
 tags: [display, power-supply]
+main_tags: [display]
 key_ics: [RP2040, RT9080-3.3, MCP73831]
 outline:
   width_mm: 50.8

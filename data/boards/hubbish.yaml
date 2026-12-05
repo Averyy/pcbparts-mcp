@@ -4,6 +4,7 @@ source: karlp/hubbish
 format: kicad6
 description: 7-port USB 2.0 hub (USB2517) for hardware test rigs, per-port power switching (APL3511C) with OCP
 tags: [power-supply, usb]
+main_tags: [usb]
 key_ics: [USB2517, APL3511C]
 outline:
   width_mm: 100.0

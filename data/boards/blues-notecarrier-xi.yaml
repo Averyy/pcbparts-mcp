@@ -5,6 +5,7 @@ format: kicad9
 description: 'Cellular Notecard M.2 Key E carrier with a second M.2 socket for the Starnote satellite module: supercapacitor
   charger/balancer (LTC3128) with two series 10 F supercapacitors'
 tags: [battery-charging, cellular, power-supply]
+main_tags: [cellular]
 key_ics: [LTC3128, ISL9122AIRNZ, BQ25628E]
 outline:
   width_mm: 74.12

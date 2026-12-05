@@ -5,6 +5,7 @@ format: kicad10
 description: 'Open 4-in-1 FPV drone ESC (2-6S, 40A per channel) with one MCU (AT32F421G8U7) per motor channel: half-bridge
   gate drivers (NSG2065Q)'
 tags: [current-sensing, drone-uav, motor-control, power-supply]
+main_tags: [drone-uav, motor-control]
 key_ics: [AT32F421G8U7, NSG2065Q, INA186A3, LMR54406, TLV76733]
 outline:
   width_mm: 31.2

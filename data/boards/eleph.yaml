@@ -4,6 +4,7 @@ source: FeruzTopalov/eleph
 format: kicad_legacy
 description: LoRa module (RFM9X), GNSS module (GN-801)
 tags: [battery-charging, display, gps-gnss, lora, power-supply]
+main_tags: [lora]
 key_ics: [RFM9X, GN-801, STM32F103C8T6, TP4056]
 outline:
   width_mm: 36.0

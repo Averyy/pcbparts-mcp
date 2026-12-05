@@ -4,6 +4,7 @@ source: MicroType-Engineering/MTE_USB_HUB
 format: kicad6
 description: USB 3.2 Gen1 hub (USB7206) with a USB-C upstream port controller and SuperSpeed mux (HD3SS3220)
 tags: [usb]
+main_tags: [usb]
 key_ics: [USB7206, HD3SS3220, UCS2114, LM3150, TPS563207]
 outline:
   width_mm: 100.0

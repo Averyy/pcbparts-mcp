@@ -4,6 +4,7 @@ source: adafruit/Adafruit-TPS61023-PCB
 format: eagle
 description: 5 V synchronous boost converter (TPS61023, 3.7 A switch, runs down to 0.5 V in after a 1.8 V start), 1 uH inductor
 tags: [power-supply]
+main_tags: [power-supply]
 key_ics: [TPS61023]
 outline:
   width_mm: 11.43

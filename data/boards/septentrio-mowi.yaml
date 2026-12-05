@@ -11,6 +11,7 @@ tags:
 - power-supply
 - usb
 - wifi
+main_tags: [bluetooth, gps-gnss, wifi]
 key_ics: [mosaic X5/Sx/T/H, ESP32-WROVER-IE, KSZ8041NLI, USB2512B, CP2102N]
 outline:
   width_mm: 70.0

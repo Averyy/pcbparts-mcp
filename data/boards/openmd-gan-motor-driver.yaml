@@ -4,6 +4,7 @@ source: CrabLabsLLC/OpenMD
 format: kicad8
 description: 'GaN three-phase motor inverter (7-80 V, 70 A): six GaN FETs (EPC2361), half-bridge GaN gate drivers (LM1205)'
 tags: [current-sensing, inverter, motor-control, power-supply, signal-conditioning]
+main_tags: [inverter, motor-control]
 key_ics: [EPC2361, LM1205, INA241A2, OPA310, LM5164]
 outline:
   width_mm: 72.0

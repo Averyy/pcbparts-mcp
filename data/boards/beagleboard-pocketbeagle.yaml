@@ -4,6 +4,7 @@ source: beagleboard/pocketbeagle
 format: kicad_legacy
 description: OSD3358 SiP (AM3358 + 512MB DDR3), microSD
 tags: [sbc]
+main_tags: [sbc]
 key_ics: [OSD3358]
 outline:
   width_mm: 55.0

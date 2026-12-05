@@ -4,6 +4,7 @@ source: botletics/SIM7000-LTE-Shield
 format: eagle
 description: SIM7000 LTE Cat-M/NB-IoT modem with GNSS on an Arduino shield, BSS138 level shifting
 tags: [battery-charging, cellular, gps-gnss, level-shifting]
+main_tags: [cellular, gps-gnss]
 key_ics: [MCP73831, SIM7000]
 outline:
   width_mm: 58.42

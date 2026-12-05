@@ -4,6 +4,7 @@ source: h0lad/LoRaPowerBox
 format: kicad10
 description: Solar/wind Li-ion charger 3.9-18V (BQ25628E) with pseudo-MPPT via VINDPM/IINDPM and I2C telemetry
 tags: [battery-charging, energy-harvesting, lora, power-supply]
+main_tags: [battery-charging, lora]
 key_ics: [BQ25628E, TPS631000, HT-CT62, APX803L05]
 outline:
   width_mm: 51.62

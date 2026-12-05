@@ -4,6 +4,7 @@ source: siderakb/pmw3610-pcb
 format: kicad9
 description: Low-power optical trackball sensor breakout (PMW3610) with 1.8 V LDO and FPC connector
 tags: [power-supply, sensors]
+main_tags: [sensors]
 key_ics: [PMW3610]
 outline:
   width_mm: 23.5

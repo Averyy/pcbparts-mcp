@@ -4,6 +4,7 @@ source: ExpressLRS/ExpressLRS-Hardware
 format: eagle
 description: SX1280 2.4GHz LoRa RC receiver, ESP8285
 tags: [lora]
+main_tags: [lora]
 key_ics: [SX1280, ESP8285]
 outline:
   width_mm: 26.25

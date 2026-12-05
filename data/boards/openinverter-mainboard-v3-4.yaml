@@ -4,6 +4,7 @@ source: jsphuebner/inverter-hardware
 format: eagle
 description: '3-phase EV motor inverter mainboard: STM32F103, CAN bus (SN65HVD230)'
 tags: [can-bus, current-sensing, inverter, motor-control, power-supply, sensors]
+main_tags: [inverter, motor-control]
 key_ics: [SN65HVD230, STM32F103, LM2596]
 outline:
   width_mm: 79.68

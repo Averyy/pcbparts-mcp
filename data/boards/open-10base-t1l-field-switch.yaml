@@ -4,6 +4,7 @@ source: peterheinrich/Open_10Base-T1L_Switch
 format: kicad6
 description: 'Single-pair Ethernet field switch: seven 10BASE-T1L PHYs (ADIN1100), two cascaded switch ICs (SJA1105Q)'
 tags: [ethernet, power-supply]
+main_tags: [ethernet]
 key_ics: [ADIN1100, SJA1105Q, LTC4296-1, KSZ9131RNX, RP2040]
 outline:
   width_mm: 160.0

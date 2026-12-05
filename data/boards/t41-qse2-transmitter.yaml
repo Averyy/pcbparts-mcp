@@ -4,6 +4,7 @@ source: Greg-R/qse2
 format: kicad10
 description: 'Quadrature sampling exciter for HF transmit (SN74CBT3253): AD8137 differential drivers for balanced I/Q baseband'
 tags: [ham-radio, ham-radio-rf]
+main_tags: [ham-radio, ham-radio-rf]
 key_ics: [SN74CBT3253, SN74AC74, AD8137]
 outline:
   width_mm: 100.0

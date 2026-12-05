@@ -4,6 +4,7 @@ source: SolderedElectronics/Logic-level-converter-generic-TXB0104-breakout-hardw
 format: kicad6
 description: 4-channel auto-direction level shifter (TXB0104) breakout, VCCA/VCCB decoupling
 tags: [level-shifting]
+main_tags: [level-shifting]
 key_ics: [TXB0104]
 outline:
   width_mm: 22.0

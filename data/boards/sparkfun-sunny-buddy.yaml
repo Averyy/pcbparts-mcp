@@ -4,6 +4,7 @@ source: sparkfun/SunnyBuddy
 format: eagle
 description: LT3652 2A solar LiPo charger (MPPT input-voltage regulation), ZLLS500 Schottky diodes
 tags: [battery-charging, energy-harvesting]
+main_tags: [battery-charging]
 key_ics: [LT3652]
 outline:
   width_mm: 46.99

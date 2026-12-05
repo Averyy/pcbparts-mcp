@@ -4,6 +4,7 @@ source: wozniak-works/Internal-USB-Hub
 format: kicad9
 description: 'Internally mounted USB 3.2 Gen1 hub (USB7206C) powered from an 8-pin ATX connector: eFuse (TPS25983)'
 tags: [esd-protection, power-supply, usb, usb-pd]
+main_tags: [usb]
 key_ics:
 - USB7206C
 - TPS25983

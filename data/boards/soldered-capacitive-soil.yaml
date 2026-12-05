@@ -4,6 +4,7 @@ source: SolderedElectronics/Capacitive-soil-sensor-hardware-design
 format: kicad6
 description: 555 timer (TLC555) + SGM358 op-amp analog signal conditioning, trimmer pot
 tags: [signal-conditioning]
+main_tags: [signal-conditioning]
 key_ics: [TLC555]
 outline:
   width_mm: 22.0

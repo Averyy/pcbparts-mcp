@@ -4,6 +4,7 @@ source: sparkfun/SparkFun_Audio_Codec_Breakout_WM8960
 format: eagle
 description: WM8960 stereo codec with Class D amp, split analog/digital power
 tags: [audio]
+main_tags: [audio]
 key_ics: [XC6222B331MR-G, WM8960]
 outline:
   width_mm: 25.4

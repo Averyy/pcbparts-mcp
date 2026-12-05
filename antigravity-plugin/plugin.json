@@ -1,0 +1,21 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "pcbparts",
+  "displayName": "PCB Parts",
+  "version": "1.0.0",
+  "description": "Search electronic parts with stock, prices and lifecycle from JLCPCB, Mouser and DigiKey, plus sensor picks, reference boards and PCB design rules.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Find a 3.3V LDO regulator that's a JLCPCB basic part",
+    "Check stock and prices for this BOM: C2040, C6186, C7593",
+    "Recommend an I2C CO2 sensor with ESPHome support"
+  ],
+  "author": {
+    "name": "Avery Levitt",
+    "url": "https://pcbparts.dev"
+  },
+  "homepage": "https://pcbparts.dev",
+  "repository": "https://github.com/Averyy/pcbparts-mcp",
+  "license": "MIT",
+  "keywords": ["electronics", "pcb", "components", "jlcpcb", "mouser", "digikey", "kicad", "bom", "sensors"]
+}

@@ -1,6 +1,6 @@
 # PCB Parts MCP Server
 
-MCP server that gives Claude, Cursor and other AI assistants electronic component data from JLCPCB, Mouser and DigiKey: parametric search over 630K+ in-stock JLCPCB parts, live stock and pricing on all three, KiCad footprints, reference boards, sensor picks and design rules. No API key required.
+MCP server that gives Claude, Grok Build and other AI assistants electronic component data from JLCPCB, Mouser and DigiKey: parametric search over 630K+ in-stock JLCPCB parts, live stock and pricing on all three, KiCad footprints, reference boards, sensor picks and design rules. No API key required.
 
 **Website:** [pcbparts.dev](https://pcbparts.dev) · **Endpoint:** `https://pcbparts.dev/mcp`
 
@@ -37,7 +37,7 @@ To skip the approval prompt on every call, add this to `~/.claude/settings.json`
 
 Customize → Connectors → "+ Add" → "Add custom connector", with the URL `https://pcbparts.dev/mcp`. Remote servers are added this way; `claude_desktop_config.json` only runs local servers.
 
-### Cursor
+### Grok Build (formerly Cursor)
 
 Edit `~/.cursor/mcp.json`:
 
@@ -67,20 +67,21 @@ Add to `.vscode/mcp.json`:
 }
 ```
 
-### Copilot for Xcode
+### Antigravity
 
-Add to the Extensions config:
+Add to `~/.gemini/config/mcp_config.json` (all projects) or `<workspace>/.agents/mcp_config.json` (one workspace):
 
 ```json
 {
   "mcpServers": {
     "pcbparts": {
-      "command": "npx",
-      "args": ["-y", "mcp-remote", "https://pcbparts.dev/mcp"]
+      "serverUrl": "https://pcbparts.dev/mcp"
     }
   }
 }
 ```
+
+The plugin package for Antigravity's Marketplace is in [`antigravity-plugin/`](antigravity-plugin/).
 
 ## Tools (17)
 

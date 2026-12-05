@@ -4,6 +4,7 @@ source: EnnoidMe/ENNOID-BMS
 format: kicad_legacy
 description: 'High-voltage modular BMS (48-400V, 500A): STM32F303'
 tags: [battery-management, isolation, power-supply]
+main_tags: [battery-management]
 key_ics: [STM32F303, LM5165]
 netlist_source: schematic
 components:

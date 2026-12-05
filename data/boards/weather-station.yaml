@@ -4,6 +4,7 @@ source: Invactive/Weather-station
 format: kicad6
 description: 'LoRaWAN weather station: humidity (HIH6020), temperature (TMP36), light (BH1750)'
 tags: [lora, pressure-sensor, sensors]
+main_tags: [lora]
 key_ics: [HIH6020, TMP36, BH1750, STM32F301]
 outline:
   width_mm: 90.0

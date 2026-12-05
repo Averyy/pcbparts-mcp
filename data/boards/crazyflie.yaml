@@ -4,6 +4,7 @@ source: bitcraze/crazyflie-electronics
 format: kicad_legacy
 description: Crazyflie 1.0 STM32F103CB nano quadcopter, NRF24L01+ radio
 tags: [battery-charging, drone-uav, sensors]
+main_tags: [drone-uav]
 key_ics: [STM32F103CB, BQ24075, MAX16054]
 outline:
   width_mm: 80.0

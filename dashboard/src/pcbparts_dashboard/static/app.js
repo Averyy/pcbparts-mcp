@@ -1245,6 +1245,27 @@ function digikeyTile(view, now) {
   return { label: "DigiKey now", value, nameValue: true, note: `${note}. ${sample.retained ? "Retained value" : "Checked"} ${sample.label}`, more: [budgets, splitLine] };
 }
 
+/** The second headline under tool calls: estimated users a day, null before the server counted any day in the range. */
+function heroUsers(view, partialLast) {
+  const first = view.users.findIndex(Boolean);
+  if (first < 0) return null;
+  const avg = (key) => usersPerDay(view.users, (r) => r[key]);
+  // compared only when every day on both sides was counted (as in the Apps card's users line)
+  const whole = view.users.every(Boolean) && view.prevUsers && view.prevUsers.every(Boolean);
+  const d = whole ? change(avg("users"), usersPerDay(view.prevUsers, (r) => r.users)) : null;
+  const label = view.key === "today" ? "Users today so far" : view.single ? "Users" : "Users a day";
+  const end = view.dates[view.dates.length - 1];
+  const trend = Array.from({ length: 14 }, (_, i) => own(payload.daily_users, addDays(end, i - 13))?.users ?? null);
+  const notes = [`${full(avg("direct"))} direct, ${full(avg("in_apps"))} in apps`];
+  if (first > 0) notes.push(`counted from ${dayLabel(view.dates[first])}`);
+  return h("div", { class: "hero-users" },
+    h("div", { class: "label" }, label, h("small", { text: "estimated" })),
+    h("div", { class: "value", text: full(avg("users")) }),
+    deltaEl(d, compareShort(view)) || "",
+    h("div", { class: "sub", text: notes.join("; ") }),
+    h("div", { class: "spark" }, sparkline(trend, { width: 300, height: 32, partialLast })));
+}
+
 function renderKpis(view) {
   const sc = scope(view);
   const now = Date.now();
@@ -1269,6 +1290,8 @@ function renderKpis(view) {
     sub,
     h("div", { class: "spark" }, sparkline(tm.map((m) => m?.calls ?? null), { width: 300, height: 44, partialLast })),
   );
+  const users = heroUsers(view, partialLast);
+  if (users) hero.append(users);
 
   // the biggest app is the one making the most tool calls (sessions count connections, most with no call)
   const byApp = callsByApp(view.agg);
@@ -1817,7 +1840,7 @@ function usersPerDay(list, get) {
   return days.reduce((x, r) => x + (get(r) || 0), 0) / days.length;
 }
 
-/** The users line above the Apps table: all, direct and inside other apps, a day. */
+/** The users line above the Apps table: all, direct and in apps, a day. */
 function usersSummary(view) {
   const first = view.users.findIndex(Boolean);
   if (first < 0) return null;

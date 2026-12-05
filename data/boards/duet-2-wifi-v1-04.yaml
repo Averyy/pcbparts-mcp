@@ -4,6 +4,7 @@ source: Duet3D/Duet-2-Hardware
 format: kicad_legacy
 description: 'Gold-standard 3D printer controller: 5x TMC2660 SPI stepper drivers, SAM4E8E MCU'
 tags: [3d-printer, motor-control, wifi]
+main_tags: [3d-printer, wifi]
 key_ics: [TMC2660]
 outline:
   width_mm: 100.0

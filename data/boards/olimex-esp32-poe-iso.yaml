@@ -5,6 +5,7 @@ format: kicad7
 description: 'Isolated PoE ESP32 board: PD controller (TPS2378) and 5 V buck (TX4138) on the PoE side feeding an isolated
   5 V DC-DC module (F0505S-2WR2)'
 tags: [battery-charging, ethernet, isolation, power-supply, usb]
+main_tags: [ethernet, isolation]
 key_ics: [TPS2378, TX4138, F0505S-2WR2, ESP32-WROOM-32E, LAN8710A, CH340X]
 outline:
   width_mm: 28.0

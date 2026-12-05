@@ -4,6 +4,7 @@ source: torvalds/1590A
 format: kicad9
 description: 'Guitar pedal base for the Electrosmith Daisy Seed audio module: LS844 matched dual JFET input buffer'
 tags: [audio]
+main_tags: [audio]
 key_ics: [Daisy Seed, LS844, PMV250]
 outline:
   width_mm: 30.0

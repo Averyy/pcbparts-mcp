@@ -4,6 +4,7 @@ source: Fihdi/Eurorack
 format: kicad8
 description: 'Complete analog synth voice: voltage-controlled oscillator, state-variable filter'
 tags: [audio, eurorack, signal-conditioning]
+main_tags: [audio, eurorack]
 key_ics: [TL072, TL074]
 outline:
   width_mm: 193.98

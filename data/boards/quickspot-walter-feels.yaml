@@ -4,6 +4,7 @@ source: QuickSpot/walter-hardware
 format: kicad6
 description: MPPT solar (LTC4015), CAN (SN65HVDA1050)
 tags: [can-bus, energy-harvesting, power-supply, rs232, rs485]
+main_tags: [energy-harvesting]
 key_ics: [LTC4015, SN65HVDA1050, LT3120]
 outline:
   width_mm: 94.0

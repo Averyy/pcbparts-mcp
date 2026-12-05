@@ -4,6 +4,7 @@ source: WA1CYB/SDR_Gen2
 format: kicad9
 description: 'Ham-satellite SDR transceiver: RF transceiver (AD9361BBCZ), Zynq SoC (XC7Z020) with three MT41K256M16 DDR3L'
 tags: [fpga, power-supply, rf-sdr, usb]
+main_tags: [rf-sdr]
 key_ics: [AD9361BBCZ, XC7Z020, MT41K256M16, SKY13588-460, FT230X, LT7200S]
 outline:
   width_mm: 92.0

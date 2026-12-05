@@ -1572,3 +1572,17 @@ test("a week's trace has an hour a cell, longer ranges a day a cell", () => {
   assert.equal(blocked.el("attention").querySelector("li .last").textContent, "last 6–7 AM");
   assert.equal(blocked.el("attention").querySelector("li g title").textContent, "6–7 AM: 29 lookups from the blocked address");
 });
+
+test("estimated users a day sit under tool calls in the hero, only once the server counts them", () => {
+  const none = setup(); none.renderKpis(none.view());
+  assert.doesNotMatch(none.el("hero").textContent, /Users/);
+
+  const users = (n) => ({ users: n, direct: n - 2, in_apps: 2, apps: {}, hosted_calls: {}, complete: true });
+  const app = setup(payload({ daily_users: { "2026-11-22": users(10), "2026-11-23": { ...users(6), complete: false } } }));
+  app.renderKpis(app.view("yesterday"));
+  const text = app.el("hero").textContent;
+  assert.match(text, /Tool calls.*Usersestimated10/);
+  assert.match(text, /8 direct, 2 in apps/);
+  app.renderKpis(app.view());
+  assert.match(app.el("hero").textContent, /Users today so farestimated6/);
+});

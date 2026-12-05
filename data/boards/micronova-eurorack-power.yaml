@@ -5,6 +5,7 @@ format: kicad6
 description: 'Eurorack power supply from a DC input: 5 V DC-DC module (VX7805-500), two 12 V DC-DC modules (P78E12-1000) for
   +/-12 V'
 tags: [eurorack, power-supply]
+main_tags: [eurorack, power-supply]
 key_ics: [VX7805-500, P78E12-1000]
 outline:
   width_mm: 100.0

@@ -5,6 +5,7 @@ format: kicad9
 description: 'Cellular Notecard M.2 Key E carrier with a second M.2 connector for the Starnote satellite module: buck-boost
   (ISL9122)'
 tags: [battery-charging, cellular, esd-protection, power-supply]
+main_tags: [cellular]
 key_ics: [ISL9122, BQ25628E, LM66200]
 outline:
   width_mm: 66.12

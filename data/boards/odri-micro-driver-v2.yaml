@@ -4,6 +4,7 @@ source: open-dynamic-robot-initiative/open_robot_actuator_hardware
 format: eagle
 description: Dual BLDC motor driver (51x50mm, 13g)
 tags: [inverter, motor-control]
+main_tags: [motor-control]
 key_ics: [DRV8305]
 outline:
   width_mm: 51.0

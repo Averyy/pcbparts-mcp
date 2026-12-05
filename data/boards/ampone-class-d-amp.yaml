@@ -5,6 +5,7 @@ format: kicad_legacy
 description: 'Four-channel class-D power amp: two stereo BTL amps (TDA7498) with LC output filters (Coilcraft PCV-0-223-10L
   22 uH)'
 tags: [audio]
+main_tags: [audio]
 key_ics: [TDA7498]
 outline:
   width_mm: 100.0

@@ -4,6 +4,7 @@ source: mbeayou/esp32-hifi-bluetooth-speaker-pcb-board
 format: kicad9
 description: Bluetooth speaker (ESP32 I2S + PCM5100 DAC + TPA3116D2 Class D), TPS61088 boost
 tags: [adc-dac, audio, battery-charging, bluetooth, power-supply]
+main_tags: [audio, bluetooth]
 key_ics: [ESP32, TPS61088, PCM5100]
 outline:
   width_mm: 125.78

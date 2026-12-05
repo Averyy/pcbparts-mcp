@@ -4,6 +4,7 @@ source: sparkfun/SparkFun_Qwiic_Current_Sensor_ADE7953
 format: kicad10
 description: 'Qwiic non-invasive dual-channel current sensor: energy-metering IC (ADE7953ACPZ) with its voltage channel unused'
 tags: [current-sensing, energy-monitoring, sensors]
+main_tags: [current-sensing, sensors]
 key_ics: [ADE7953ACPZ]
 outline:
   width_mm: 25.4

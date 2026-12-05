@@ -4,6 +4,7 @@ source: pierrechevalier83/ferris
 format: kicad_legacy
 description: STM32F072 split keyboard, MCP23017 I/O expander (I2C to second half)
 tags: [esd-protection, keyboard, power-supply]
+main_tags: [keyboard]
 key_ics: [STM32F072, MCP23017, MCP1700]
 outline:
   width_mm: 208.78

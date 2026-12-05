@@ -5,6 +5,7 @@ format: kicad7
 description: 'Robot battery power switch with soft start: hot-swap controller (TPS2490) driving three 100V PSMN3R7-100BSEJ
   MOSFETs with 0.5 mOhm shunt current sense'
 tags: [current-sensing, power-supply, robotics]
+main_tags: [robotics]
 key_ics: [TPS2490, ZXTR2005Z]
 outline:
   width_mm: 70.0

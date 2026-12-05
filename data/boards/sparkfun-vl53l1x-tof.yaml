@@ -4,6 +4,7 @@ source: sparkfun/Qwiic_Distance_VL53L1X
 format: eagle
 description: Time-of-Flight laser ranging (4m), I2C
 tags: [sensors]
+main_tags: [sensors]
 key_ics: [VL53L1X]
 outline:
   width_mm: 25.4

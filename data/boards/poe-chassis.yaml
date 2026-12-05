@@ -4,6 +4,7 @@ source: crawford/PoE
 format: kicad6
 description: '802.3at PoE powered device: PD and flyback controller (TPS23754) behind two input bridge rectifiers'
 tags: [ethernet, isolation, power-supply]
+main_tags: [ethernet]
 key_ics: [TPS23754, L78L33, KSZ8081RND, EFM32GG11B820]
 outline:
   width_mm: 60.32

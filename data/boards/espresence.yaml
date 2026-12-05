@@ -4,6 +4,7 @@ source: JamieKaiRemkes/ESPresence
 format: kicad6
 description: '24GHz mmWave presence sensor: HLK-LD2410 radar module, ESP32-C3 SuperMini'
 tags: [led-driver, power-supply, rf-sdr, sensors]
+main_tags: [sensors]
 key_ics: [ESP32-C3]
 outline:
   width_mm: 40.64

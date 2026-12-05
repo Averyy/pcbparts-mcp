@@ -4,6 +4,7 @@ source: openenergymonitor/emontx4
 format: eagle
 description: AVR128DB48 direct-ADC energy monitoring (no metering IC), RFM69CW 433MHz radio
 tags: [adc-dac, energy-monitoring, sub-ghz]
+main_tags: [adc-dac, energy-monitoring]
 key_ics: [RFM69CW, AVR128DB48]
 outline:
   width_mm: 99.9

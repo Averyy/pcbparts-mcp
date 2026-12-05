@@ -4,6 +4,7 @@ source: ziteh/moco
 format: kicad7
 description: 'ODrive-inspired FOC controller: different topology from rd501, STM32-based'
 tags: [can-bus, motor-control]
+main_tags: [motor-control]
 key_ics: [STM32]
 outline:
   width_mm: 60.0

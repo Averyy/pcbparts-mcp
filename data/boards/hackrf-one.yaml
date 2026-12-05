@@ -4,6 +4,7 @@ source: greatscottgadgets/hackrf
 format: kicad6
 description: 'SDR RF front-end: LPC4320 MCU, MAX2837 transceiver'
 tags: [adc-dac, rf-sdr]
+main_tags: [rf-sdr]
 key_ics: [LPC4320, MAX2837, MAX5864, RFFC5072, MGA-81563]
 outline:
   width_mm: 120.0

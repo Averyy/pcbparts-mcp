@@ -4,6 +4,7 @@ source: CircuitSetup/Expandable-6-Channel-ESP32-Energy-Meter
 format: eagle
 description: 2x ATM90E32AS energy metering AFE, ESP32
 tags: [energy-monitoring]
+main_tags: [energy-monitoring]
 key_ics: [ESP32]
 outline:
   width_mm: 60.96

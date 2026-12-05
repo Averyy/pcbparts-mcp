@@ -5,6 +5,7 @@ format: kicad_legacy
 description: 16-channel 24-bit/192 kHz audio DAC (ADAU1966) with differential outputs and passive output filters on every
   channel
 tags: [adc-dac, audio, power-supply]
+main_tags: [adc-dac, audio]
 key_ics: [ADAU1966, TPS7A4501, ADM811ZART]
 outline:
   width_mm: 100.0

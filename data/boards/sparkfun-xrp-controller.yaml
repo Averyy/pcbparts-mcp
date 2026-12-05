@@ -12,6 +12,7 @@ tags:
 - robotics
 - sensors
 - wifi
+main_tags: [robotics]
 key_ics: [RP2350B, DRV8411A, LSM6DSOX, AP63357, RT9080]
 outline:
   width_mm: 63.5

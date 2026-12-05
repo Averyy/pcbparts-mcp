@@ -5,6 +5,7 @@ format: kicad9
 description: E-paper reader mainboard (ESP32-S3-WROOM-1) with 24-pin e-paper FPC, charger (TP4056-42-ESOP8) + DW01A/FS8205A
   protection
 tags: [battery-charging, display, rtc]
+main_tags: [display]
 key_ics: [ESP32-S3-WROOM-1, TP4056-42-ESOP8, TPS2116DRL, TPS923610DRLR, DS3231MZ]
 outline:
   width_mm: 60.0

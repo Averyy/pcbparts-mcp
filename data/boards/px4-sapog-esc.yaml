@@ -4,6 +4,7 @@ source: PX4/Hardware
 format: eagle
 description: Official PX4 ESC reference design, BLDC motor control
 tags: [drone-uav, motor-control]
+main_tags: [drone-uav, motor-control]
 key_ics: [STM32F105, CAT24C02, SN65HVD232D, LM75BD, FAN7888]
 outline:
   width_mm: 27.0

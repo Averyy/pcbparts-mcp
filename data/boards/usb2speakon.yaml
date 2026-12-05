@@ -4,6 +4,7 @@ source: RainbowLabsDE/USB2Speakon
 format: kicad8
 description: 'USB sound card + class-D amp in a Speakon plug: USB audio codec (PCM2912A), stereo class-D (TPA2012D2RTJR)'
 tags: [audio]
+main_tags: [audio]
 key_ics: [PCM2912A, TPA2012D2RTJR]
 outline:
   width_mm: 15.0

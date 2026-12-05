@@ -14,6 +14,7 @@ tags:
 - sensors
 - usb
 - wifi
+main_tags: [cellular]
 key_ics: [NRF9160-SICA-R7, ESP32-C3-MINI-1, BQ25170, MAX17262, BME280, LIS2DH12]
 outline:
   width_mm: 71.45

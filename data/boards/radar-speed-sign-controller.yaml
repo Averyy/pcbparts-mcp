@@ -4,6 +4,7 @@ source: CoolNamesAllTaken/radar-speed-sign
 format: kicad7
 description: 'Doppler speed display controller: Pi Pico, 7-segment LED display driving'
 tags: [rf-sdr]
+main_tags: [rf-sdr]
 key_ics: [LM2596S-ADJ]
 outline:
   width_mm: 68.0

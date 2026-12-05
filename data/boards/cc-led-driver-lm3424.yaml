@@ -4,6 +4,7 @@ source: rleh/constant-current-led-driver
 format: kicad_legacy
 description: 'LM3424 boost constant-current LED driver: up to 70V output for series LED strings, 827mA/389mA configurable'
 tags: [led-driver, power-supply]
+main_tags: [led-driver, power-supply]
 key_ics: [LM3424]
 outline:
   width_mm: 49.0

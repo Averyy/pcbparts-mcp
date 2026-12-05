@@ -4,6 +4,7 @@ source: skunkforce/b171_4S-Li-ion-charger-3.5V-24V-6.5A-buck-boost_BQ25713RSNR
 format: kicad9
 description: 4S Li-ion buck-boost charger 3.5-24V/6.5A (BQ25713RSNR) with CSD18534Q5A + AON6411 FETs and 10 mOhm shunts
 tags: [battery-charging, power-supply]
+main_tags: [battery-charging, power-supply]
 key_ics: [BQ25713RSNR]
 outline:
   width_mm: 69.0

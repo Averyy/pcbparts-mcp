@@ -4,6 +4,7 @@ source: calithameridi/corevus
 format: kicad8
 description: 'High-performance 3D printer mainboard: STM32F407ZETx, TMC2160/TMC2209 stepper drivers'
 tags: [3d-printer, motor-control]
+main_tags: [3d-printer]
 key_ics: [TPS54335A, STM32F407ZETx, TMC2160, TMC2209]
 outline:
   width_mm: 135.0

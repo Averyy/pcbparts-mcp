@@ -4,6 +4,7 @@ source: logitiles/HEXBERRY-V-20Q100-0.91
 format: kicad8
 description: 'Efinix Trion FPGA (T20Q100F3C3) Raspberry Pi HAT: 40-pin Pi header on the FPGA I/O'
 tags: [esd-protection, fpga, power-supply, relay]
+main_tags: [fpga]
 key_ics: [T20Q100F3C3, ATSHA204A, MCP1725]
 outline:
   width_mm: 65.0

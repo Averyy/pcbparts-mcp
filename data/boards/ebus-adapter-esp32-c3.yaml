@@ -4,6 +4,7 @@ source: esp-ebus/ebus-adapter-hardware
 format: kicad8
 description: 'Heating-system eBUS-to-WiFi adapter, bus powered: WiFi MCU module (ESP32-C3-MINI-1)'
 tags: [power-supply, signal-conditioning, wifi]
+main_tags: [wifi]
 key_ics: [ESP32-C3-MINI-1, ME3116, LMV358]
 outline:
   width_mm: 44.2

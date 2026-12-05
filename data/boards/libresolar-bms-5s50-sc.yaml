@@ -5,6 +5,7 @@ format: kicad_legacy
 description: '3-5 cell Li-ion BMS control board: cell monitor (BQ76920) with DMN2004K cell-balancing FETs, buck (MCP16331)
   + 3.3V LDO'
 tags: [battery-management, can-bus, power-supply]
+main_tags: [battery-management]
 key_ics: [BQ76920, MCP16331, STM32F072, TJA1042]
 outline:
   width_mm: 108.0

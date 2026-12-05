@@ -4,6 +4,7 @@ source: AnaviTechnology/anavi-fixed-power-delivery
 format: kicad8
 description: USB-C PD sink (CYPD3177-24LQXQ), CC1/CC2 handling
 tags: [usb-pd]
+main_tags: [usb-pd]
 key_ics: [CYPD3177-24LQXQ, DMP3013SFV]
 outline:
   width_mm: 17.72

@@ -4,6 +4,7 @@ source: AxxAxx/AxxSolder
 format: kicad7
 description: Soldering station controller (STM32G431) with USB-PD sink (STUSB4500), OPA2387 op-amp
 tags: [current-sensing, power-supply, signal-conditioning, usb-pd]
+main_tags: [usb-pd]
 key_ics: [STM32G431, STUSB4500, INA281, LMR54406, LTC4440]
 outline:
   width_mm: 39.0

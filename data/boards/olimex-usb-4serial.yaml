@@ -4,6 +4,7 @@ source: OLIMEX/USB-4SERIAL
 format: kicad_legacy
 description: Quad USB-UART bridge (CH9344L) with RS-232 transceivers (ST3232) on four DB9 ports
 tags: [power-supply, rs232, rs485, usb]
+main_tags: [usb]
 key_ics: [CH9344L, ST3232, YD3082E]
 outline:
   width_mm: 149.86

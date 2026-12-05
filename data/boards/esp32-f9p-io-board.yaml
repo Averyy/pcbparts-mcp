@@ -13,6 +13,7 @@ tags:
 - relay
 - rs232
 - sensors
+main_tags: [gps-gnss]
 key_ics: [ESP32]
 outline:
   width_mm: 160.02

@@ -5,6 +5,7 @@ format: kicad8
 description: 'High-power FOC brushless motor controller (STM32G474CEU6): three-phase gate driver (DRV8353SRTAR) with six FDMT80080DC
   MOSFETs'
 tags: [can-bus, inverter, motor-control, power-supply]
+main_tags: [motor-control]
 key_ics:
 - STM32G474CEU6
 - DRV8353SRTAR

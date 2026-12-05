@@ -4,6 +4,7 @@ source: rene-dev/stmbl
 format: kicad_legacy
 description: Industrial AC servo driver (up to 350V), STM32F303 + STM32F405 dual MCU
 tags: [pwm-servo, robotics]
+main_tags: [pwm-servo]
 key_ics: [STM32F303, STM32F405]
 outline:
   width_mm: 100.0

@@ -11,6 +11,7 @@ tags:
 - rtc
 - sensors
 - usb
+main_tags: [cellular, gps-gnss]
 key_ics:
 - NRF9160-SICA-R
 - BQ25170JDSGR

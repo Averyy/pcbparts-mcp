@@ -4,6 +4,7 @@ source: adafruit/Adafruit-MAX31856-PCB
 format: eagle
 description: Universal thermocouple ADC (all TC types), MIC5225-3.3 LDO
 tags: [adc-dac, esd-protection, power-supply, sensors]
+main_tags: [adc-dac, sensors]
 key_ics: [mic5225-3.3, MAX31856]
 outline:
   width_mm: 24.13

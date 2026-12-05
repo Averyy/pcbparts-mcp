@@ -4,6 +4,7 @@ source: emard/ulx3s
 format: kicad_legacy
 description: ECP5 FPGA with GPDI (DVI) output, SerDes
 tags: [fpga, video, wifi]
+main_tags: [fpga, video]
 key_ics: [ESP32, ECP5]
 outline:
   width_mm: 93.98

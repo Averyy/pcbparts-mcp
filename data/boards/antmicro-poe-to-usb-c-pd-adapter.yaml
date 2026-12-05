@@ -5,6 +5,7 @@ format: kicad9
 description: 'PoE++ (802.3bt) to USB-C PD source adapter: PD controller (TPS2372-3) on the input RJ45 with Ethernet passed
   through to a second RJ45'
 tags: [esd-protection, ethernet, isolation, power-supply, usb-pd]
+main_tags: [ethernet, usb-pd]
 key_ics: [TPS2372-3, TPS65987D, IEA48003A280V, INA230, FT4232H, LV14540]
 outline:
   width_mm: 112.0

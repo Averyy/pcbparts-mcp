@@ -5,6 +5,7 @@ format: kicad9
 description: 'CubeSat PC/104 payload: LoRa gateway baseband (SX1302) with two sub-GHz radios (SX1250) and a listen-before-talk
   radio (SX1261)'
 tags: [can-bus, lora, power-supply, sensors, sub-ghz]
+main_tags: [lora]
 key_ics: [SX1302, SX1250, SX1261, CMX90A004, QPL9095, MCP2518FD]
 outline:
   width_mm: 90.17

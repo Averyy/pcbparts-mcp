@@ -4,6 +4,7 @@ source: torvalds/1590A
 format: kicad8
 description: Guitar pedal single-JFET fuzz (MMBFJ201) with BAT41Z Schottky clipping to ground; plugs into a 1590A base board
 tags: [audio]
+main_tags: [audio]
 key_ics: [MMBFJ201, BAT41Z]
 outline:
   width_mm: 30.0

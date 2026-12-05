@@ -14,6 +14,7 @@ tags:
 - power-supply
 - sensors
 - wifi
+main_tags: [data-logging]
 key_ics: [UM980, ESP32-S31-WROOM-3, SCH16T-K01-1, BQ25622E, MAX17048, TPS63802]
 outline:
   width_mm: 60.84

@@ -4,6 +4,7 @@ source: vedderb/bldc-hardware
 format: kicad_legacy
 description: 'Gold standard BLDC/FOC motor controller: STM32F405, DRV8302 gate driver'
 tags: [can-bus, inverter, motor-control]
+main_tags: [motor-control]
 key_ics: [STM32F405, DRV8302]
 outline:
   width_mm: 38.5

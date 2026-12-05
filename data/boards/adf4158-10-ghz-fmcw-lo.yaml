@@ -4,6 +4,7 @@ source: daniestevez/ADF4158_PCB
 format: kicad9
 description: '10 GHz FMCW radar local oscillator: ADF4158 fractional-N PLL, HMC391 VCO'
 tags: [rf-sdr, radar-fmcw]
+main_tags: [rf-sdr]
 key_ics: [ADF4158, HMC391]
 outline:
   width_mm: 55.0

@@ -12,6 +12,7 @@ tags:
 - sensors
 - usb
 - wifi
+main_tags: [display]
 key_ics:
 - TPS651851
 - ESP32-C3-WROOM-02

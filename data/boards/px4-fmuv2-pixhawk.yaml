@@ -5,6 +5,7 @@ format: eagle
 description: STM32F427 + STM32F100 I/O co-proc, triple-redundant IMU (MPU6000, LSM303D, L3GD20H), MS5611 baro, industry-standard
   autopilot
 tags: [drone-uav, sensors]
+main_tags: [drone-uav]
 key_ics: [STM32F427, STM32F100, MPU6000]
 outline:
   width_mm: 70.0

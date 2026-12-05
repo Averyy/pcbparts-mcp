@@ -4,6 +4,7 @@ source: Scottapotamas/spe-marine-node
 format: kicad7
 description: 10BASE-T1L single-pair Ethernet MAC-PHY (ADIN1110) with Wurth STST transformer and 25 MHz oscillator
 tags: [current-sensing, ethernet, power-supply]
+main_tags: [ethernet]
 key_ics: [ADIN1110, TPS26625, TLVM23625RDNR, INA186A3]
 outline:
   width_mm: 38.0

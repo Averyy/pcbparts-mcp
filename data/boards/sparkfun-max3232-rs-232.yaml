@@ -4,6 +4,7 @@ source: sparkfun/MAX3232_Breakout
 format: eagle
 description: RS-232 level shifter (MAX3232), charge pump capacitors
 tags: [level-shifting, rs232]
+main_tags: [level-shifting, rs232]
 key_ics: [MAX3232]
 outline:
   width_mm: 25.4

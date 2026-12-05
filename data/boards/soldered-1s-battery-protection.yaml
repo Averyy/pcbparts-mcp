@@ -4,6 +4,7 @@ source: SolderedElectronics/1S-Li-Ion-battery-protection-hardware-design
 format: kicad6
 description: DW01+G protection IC + FS8205A dual MOSFET, over-charge/discharge/short protection
 tags: [power-protection]
+main_tags: [power-protection]
 key_ics: [DW01+G, FS8205A]
 outline:
   width_mm: 22.0

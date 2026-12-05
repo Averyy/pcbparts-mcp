@@ -4,6 +4,7 @@ source: SolderedElectronics/Fuel-gauge-BQ27441-breakout-hardware-design
 format: kicad6
 description: Coulomb-counting fuel gauge (BQ27441DRZR)
 tags: [battery-management]
+main_tags: [battery-management]
 key_ics: [BQ27441]
 outline:
   width_mm: 38.0

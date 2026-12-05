@@ -4,6 +4,7 @@ source: adafruit/Adafruit-BNO055-Breakout-PCB
 format: eagle
 description: 9-DoF IMU with fusion (BNO055), external crystal
 tags: [sensors]
+main_tags: [sensors]
 key_ics: [BNO055]
 outline:
   width_mm: 25.4

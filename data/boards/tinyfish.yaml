@@ -4,6 +4,7 @@ source: fishpepper/tinyFISH
 format: kicad_legacy
 description: STM32F3 flight controller with integrated FrSky-compatible receiver, ultra-compact
 tags: [drone-uav]
+main_tags: [drone-uav]
 key_ics: [STM32F3]
 outline:
   width_mm: 20.0

@@ -4,6 +4,7 @@ source: Greg-R/qsd2
 format: kicad10
 description: 'Double-balanced quadrature sampling detector (SN74CBT3253): ADT4-6T+ input transformer, GALI-39+ wideband LNA'
 tags: [ham-radio-rf]
+main_tags: [ham-radio-rf]
 key_ics: [AD8226, GALI-39+, SN74CBT3253]
 outline:
   width_mm: 100.0

@@ -4,6 +4,7 @@ source: sparkfun/Qwiic_Spectral_Sensor_AS7265x
 format: eagle
 description: 18-channel spectral sensor (3-sensor triad), I2C multi-device
 tags: [sensors]
+main_tags: [sensors]
 key_ics: [AS72651, AS72652, AS72653]
 outline:
   width_mm: 35.56

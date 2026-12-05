@@ -5,6 +5,7 @@ format: kicad7
 description: 'Two-channel multiband GNSS SDR front end: two RF receivers (MAX2771) fed from one SMA input through a power
   divider with active-antenna bias'
 tags: [gps-gnss, power-supply, rf-sdr]
+main_tags: [gps-gnss, rf-sdr]
 key_ics: [MAX2771, CY7C68013A-56LTXCT, AT24C128C]
 outline:
   width_mm: 55.0

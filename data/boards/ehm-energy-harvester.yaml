@@ -4,6 +4,7 @@ source: tinstructor/EHM
 format: eagle
 description: 'BQ25570 nano-power energy harvesting: MPPT boost charger for TEG/solar, dual MAX9934 current sense amplifiers'
 tags: [energy-harvesting, adc-dac]
+main_tags: [energy-harvesting]
 key_ics: [BQ25570, MAX9934, MAX4715]
 outline:
   width_mm: 85.0

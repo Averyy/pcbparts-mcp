@@ -5,6 +5,7 @@ format: kicad_legacy
 description: 'Relay audio input selector for six stereo inputs plus output mute: SPI I/O expander (MCP23S17), relay drivers
   (ULN2003)'
 tags: [audio, relay]
+main_tags: [audio, relay]
 key_ics: [MCP23S17, ULN2003, IM40, IM01]
 outline:
   width_mm: 90.17

@@ -4,6 +4,7 @@ source: adafruit/Adafruit-128x32-I2C-OLED-Breakout-PCB
 format: eagle
 description: I2C OLED display (SSD1306), canonical IoT display
 tags: [display, level-shifting]
+main_tags: [display]
 key_ics: [SSD1306]
 outline:
   width_mm: 33.02

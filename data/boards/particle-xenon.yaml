@@ -4,6 +4,7 @@ source: particle-iot/xenon
 format: eagle
 description: nRF52840 BLE 5.0, RF antenna switch (SKY13351)
 tags: [bluetooth]
+main_tags: [bluetooth]
 key_ics: [SKY13351, nRF52840]
 outline:
   width_mm: 22.86

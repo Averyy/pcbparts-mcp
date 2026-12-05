@@ -4,6 +4,7 @@ source: ninjasource/yote
 format: kicad8
 description: 'Dual-core BLE SoC (NRF5340) with audio DSP (CS47L63) on a 23x12 mm 8-layer board: two IM69D130 PDM MEMS microphones'
 tags: [audio, battery-charging, bluetooth, power-supply]
+main_tags: [bluetooth]
 key_ics: [NRF5340, CS47L63, NPM1100]
 outline:
   width_mm: 22.59

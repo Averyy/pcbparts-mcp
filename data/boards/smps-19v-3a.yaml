@@ -4,6 +4,7 @@ source: sailor-elite/SMPS-19V-3A
 format: kicad8
 description: "AC-DC offline flyback power supply (230VAC\u219219V/60W), LM5023 current-mode controller"
 tags: [power-supply]
+main_tags: [power-supply]
 key_ics: [C3M0065090D, LM5023]
 outline:
   width_mm: 107.92

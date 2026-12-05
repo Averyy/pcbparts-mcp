@@ -11,8 +11,9 @@
 
 - Claude Code: `claude mcp add -s user --transport http pcbparts https://pcbparts.dev/mcp`
 - Claude Desktop, claude.ai: Customize → Connectors → "Add custom connector" with the endpoint (`claude_desktop_config.json` runs local servers only).
-- Cursor (`~/.cursor/mcp.json`), VS Code (`.vscode/mcp.json`, key `"servers"`): `{"mcpServers": {"pcbparts": {"type": "http", "url": "https://pcbparts.dev/mcp"}}}`
-- Local-command clients (Copilot for Xcode): `{"command": "npx", "args": ["-y", "mcp-remote", "https://pcbparts.dev/mcp"]}`
+- Grok Build, formerly Cursor (`~/.cursor/mcp.json`), VS Code (`.vscode/mcp.json`, key `"servers"`): `{"mcpServers": {"pcbparts": {"type": "http", "url": "https://pcbparts.dev/mcp"}}}`
+- Antigravity (`~/.gemini/config/mcp_config.json`): `{"mcpServers": {"pcbparts": {"serverUrl": "https://pcbparts.dev/mcp"}}}`
+- Clients that only run local commands: `{"command": "npx", "args": ["-y", "mcp-remote", "https://pcbparts.dev/mcp"]}`
 
 ## Which tool
 
@@ -213,7 +214,7 @@ SamacSys ComponentSearchEngine; slow (about 15 s a search, more when busy; cache
 
 - `board_search`: `component` (IC name, max 200 characters; 2+ boards add `consensus`, `pct` of `consensus.board_count`), `query` (max 500 characters; a function: "motor driver"), `tag` (AND, max 10; `usb-c` = `usb`; unknown: `valid_values`), `org` (max 200 characters), `layers`, `limit` (default 10, 1-50).
 - Tags ignore case/whitespace; examples: power-supply, sensors, motor-control, adc-dac, audio, rf-sdr, isolation, battery-charging, can-bus, display, inverter, led-driver, level-shifting, signal-conditioning, usb, usb-pd, ethernet, wifi, bluetooth, lora, gps-gnss, video, drone-uav, esd-protection, fpga, battery-management, current-sensing, energy-harvesting, relay, robotics, rs485, 3d-printer. Organizations include Adafruit, SparkFun, Olimex, Seeed Studio, Espressif (its own DevKits), Raspberry Pi.
-- Order: function phrases in name/description before incidental mentions (also for compound tags), then relevance and component count. `matched_by`: key IC/component/text/tag; component consensus counts distinct boards per pin choice; `tag_consensus` lists common ICs for one tag alone. Empty `hint`: unmatched words and what dropping them finds.
+- Order: function phrases in name/description before incidental mentions (also for compound tags), then relevance and component count. A `tag` without `query`: boards whose name or opening phrase names the tag first, then boards with fewer tags. `matched_by`: key IC/component/text/tag; component consensus counts distinct boards per pin choice; `tag_consensus` lists common ICs for one tag alone. Empty `hint`: unmatched words and what dropping them finds.
 - Results: `slug`, `name`, `org`, `org_display`, `source`, `source_url`, `format`, `description`, `key_coverage`, `tags`, `key_ics`, `layers`, `width_mm`, `height_mm`, `component_count`, `ic_count`, `matched_by`; plus `total`, `tag_consensus` (one tag alone), `hint` (empty). A `query` with no searchable words (stop words such as board, design, pcb; single characters; quotes and OR aren't operators) browses with the other filters (`note`).
 - `board_get`: `slug` (required, max 200 characters), `focus` (max 200 characters: IC name, ref "J1", or value words "USB-C"; returns its pin-by-pin neighborhood), `include_bom` (default false; plain passives too), `include_nets` (default false; full netlist, can be 100 KB+).
 - Detail: the search fields (no `matched_by`), `min_trace`, `min_clearance`, `min_drill`, `min_via`, `net_count`. No focus: `components` (`ref`, `value`, `footprint`, descriptions, ratings, and the design files' `mpn`, `manufacturer`, `lcsc`, `mouser`, `digikey` where listed), `neighborhoods`, `passives_omitted`. Focus: `focus` (`ref`, `value`, `pins`), `focus_match_type` (ref/exact/partial), `consensus`, `focus_alternatives`, `power_pins`, `pin_nets`, `pins_in_nets` (its pins in nets), `pin_count`, `nc_pins` (`{}`: all connected) where known. Focus miss: `focus_error`, `available_ics`, `available_refs`. `include_nets`: `nets`, `positions`, `copper_pours`. Unknown slug: `did_you_mean`.

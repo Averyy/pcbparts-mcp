@@ -4,6 +4,7 @@ source: OLIMEX/UEXT-CH390
 format: kicad10
 description: 'UEXT SPI Ethernet module: Ethernet controller (CH390D), 25MHz crystal'
 tags: [ethernet]
+main_tags: [ethernet]
 key_ics: [CH390D]
 outline:
   width_mm: 21.0

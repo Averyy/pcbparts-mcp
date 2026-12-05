@@ -4,6 +4,7 @@ source: sparkfun/FemtoBuck
 format: eagle
 description: 'AL8860 hysteretic buck constant-current LED driver: 350/660mA (solder jumper selectable), 6-36V input'
 tags: [led-driver, power-supply]
+main_tags: [led-driver, power-supply]
 key_ics: [AL8860]
 outline:
   width_mm: 10.16

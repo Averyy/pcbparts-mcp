@@ -4,6 +4,7 @@ source: OLIMEX/ESP32-C6-EVB
 format: kicad_legacy
 description: ESP32-C6 WiFi 6/Zigbee/Thread, relay outputs
 tags: [isolation, relay, wifi, zigbee-thread]
+main_tags: [wifi, zigbee-thread]
 key_ics: [ESP32-C6]
 outline:
   width_mm: 100.0
