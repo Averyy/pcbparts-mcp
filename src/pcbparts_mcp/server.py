@@ -544,7 +544,8 @@ class AppsByAddress:
         self.lifetime = lifetime
         self.max_size = max_size
         self._clock = clock or time.monotonic
-        self._apps: dict[str, tuple[str, float]] = {}  # key: (app, last use), least recently used first
+        # key: (app, version, last use), least recently used first
+        self._apps: dict[str, tuple[str, str | None, float]] = {}
 
     def __len__(self) -> int:
         return len(self._apps)
@@ -553,25 +554,31 @@ class AppsByAddress:
         """Drop the entries a lifetime old: the first ones, as the table is in order of last use."""
         now = self._clock() if now is None else now
         while self._apps:
-            key, (_, used) = next(iter(self._apps.items()))
+            key, (_, _, used) = next(iter(self._apps.items()))
             if now - used < self.lifetime:
                 break
             del self._apps[key]
 
-    def remember(self, client_ip: str | None, app: Any) -> None:
-        """An initialize from client_ip (None: not over HTTP, nothing to link) sent this app name."""
+    def remember(self, client_ip: str | None, app: Any, version: Any = None) -> None:
+        """An initialize from client_ip (None: not over HTTP, nothing to link) sent this app name
+        and version (the version only feeds the daily-users key, daily_users.py)."""
         if not client_ip:
             return
         now, key = self._clock(), _address_key(client_ip)
         self.expire(now)
         self._apps.pop(key, None)  # re-added at the end: the most recently used
-        self._apps[key] = (stats.clean_app_name(app), now)
+        self._apps[key] = (stats.clean_app_name(app), None if version is None else str(version)[:64], now)
         while len(self._apps) > self.max_size:
             del self._apps[next(iter(self._apps))]
 
     def app_for(self, client_ip: str | None) -> str | None:
         """The app client_ip last connected with, which this use keeps for another lifetime; None
         if it hasn't connected within one."""
+        client = self.client_for(client_ip)
+        return client[0] if client else None
+
+    def client_for(self, client_ip: str | None) -> tuple[str, str | None] | None:
+        """(app, version) client_ip last connected with, as app_for."""
         if not client_ip:
             return None
         now, key = self._clock(), _address_key(client_ip)
@@ -579,8 +586,8 @@ class AppsByAddress:
         entry = self._apps.pop(key, None)
         if entry is None:
             return None
-        self._apps[key] = (entry[0], now)
-        return entry[0]
+        self._apps[key] = (entry[0], entry[1], now)
+        return entry[0], entry[1]
 
 
 # The server's map; the middleware looks it up at each call, so tests can swap it
@@ -591,17 +598,22 @@ def _call_app(context, caller: str | None) -> str | None:
     """The app behind a tool call: its session's clientInfo name where the session has one (stdio,
     or a stateful session), else the app its address last connected with; None when neither says
     (or the lookup fails: the call is still counted, under unknown)."""
+    return _call_client(context, caller)[0]
+
+
+def _call_client(context, caller: str | None) -> tuple[str | None, str | None]:
+    """(app, version) behind a tool call, found as _call_app finds the app; (None, None) when unknown."""
     try:
         client_info = context.fastmcp_context.session.client_params.clientInfo
     except (AttributeError, RuntimeError):  # stateless HTTP: client_params is None
         client_info = None
     if client_info is not None:
-        return client_info.name
+        return client_info.name, getattr(client_info, "version", None)
     try:
-        return _apps_by_address.app_for(caller)
+        return _apps_by_address.client_for(caller) or (None, None)
     except Exception:
         logger.exception("Usage stats: couldn't find a call's app")
-        return None
+        return None, None
 
 
 # Call-local notes may only split these otherwise-unspecific labels.
@@ -636,7 +648,8 @@ class UsageStatsMiddleware(FastMCPMiddleware):
             client_info = context.message.params.clientInfo
             name = client_info.name if client_info else None
             stats.usage.record_app(name)
-            _apps_by_address.remember(_caller_ip(), name)  # for distributor_apps: calls carry no app
+            # for distributor_apps and daily users: calls carry no app
+            _apps_by_address.remember(_caller_ip(), name, client_info.version if client_info else None)
         except Exception:
             logger.exception("Usage stats: couldn't count an app")
         return await call_next(context)
@@ -670,7 +683,7 @@ class UsageStatsMiddleware(FastMCPMiddleware):
             bad_reason = (_bad_request_reason(context.message.name, content, error)
                           if outcome == "bad_request" else None)
             caller = _caller_ip()
-            app = _call_app(context, caller)
+            app, app_version = _call_client(context, caller)
             ms = (time.monotonic() - start) * 1000
             tool = context.message.name
             if stats.usage.tools is not None and tool not in stats.usage.tools:
@@ -690,6 +703,8 @@ class UsageStatsMiddleware(FastMCPMiddleware):
                      args, content, notes, stats.usage.tool_params.get(tool, set()), caller=caller)
             _observe("popular terms", stats.usage.record_terms, tool, outcome, args.get("query"),
                      caller, platform=platform)
+            _observe("daily users", stats.usage.users.record, _address_key(caller) if caller and caller != "unknown" else None,
+                     stats.clean_app_name(app) if app is not None else None, app_version, platform=platform)
             if isinstance(content.get("why_empty"), dict):
                 _observe("empty diagnostics", stats.usage.record_why_empty, _why_empty_result(content["why_empty"]))
             _observation_errors.discard("classify call")

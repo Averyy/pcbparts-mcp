@@ -5,12 +5,43 @@ import os
 import sqlite3
 import threading
 import zlib
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
 # Notices the page's reader has dismissed (key -> the notice's count then); the oldest go first past this.
 MAX_DISMISSALS = 500
+
+
+_USER_GROUPS = ("users", "direct", "in_apps")
+
+
+def _count(value) -> bool:
+    return type(value) is int and 0 <= value <= 10**9
+
+
+def clean_daily_users(value) -> dict[str, dict]:
+    """The server's daily_users list (from 0.10.19) by Eastern date, malformed entries dropped:
+    a bad entry must never fail a poll."""
+    out = {}
+    for record in value if isinstance(value, list) else []:
+        if not isinstance(record, dict) or not isinstance(record.get("date"), str):
+            continue
+        try:
+            if date.fromisoformat(record["date"]).isoformat() != record["date"]:
+                continue
+        except ValueError:
+            continue
+        if not all(_count(record.get(group)) for group in _USER_GROUPS):
+            continue
+        clean = {group: record[group] for group in _USER_GROUPS}
+        for field in ("apps", "hosted_calls"):
+            counts = record.get(field)
+            clean[field] = ({str(name)[:40]: n for name, n in list(counts.items())[:60] if _count(n)}
+                            if isinstance(counts, dict) else {})
+        clean["complete"] = record.get("complete") is True
+        out[record["date"]] = clean
+    return out
 
 
 def utc_datetime(value: datetime | None = None) -> datetime:
@@ -179,6 +210,14 @@ class Store:
                 self._merge_day(record, fetched_at)
             if reply["days"]:
                 self._add_snapshot(reply["days"][0], fetched_at)
+            users = clean_daily_users(reply.get("daily_users"))
+            if users:
+                # per Eastern day; a later fetch's count replaces an earlier one's (today grows)
+                saved = self.get_meta("daily_users", {}) or {}
+                for day, record in users.items():
+                    if not (isinstance(saved.get(day), dict) and str(saved[day].get("at")) > fetched_at):
+                        saved[day] = {**record, "at": fetched_at}
+                self._set_meta("daily_users", saved)
             for key in ("latency_bounds_ms", "about"):
                 if key in reply:
                     self._set_meta(key, reply[key])

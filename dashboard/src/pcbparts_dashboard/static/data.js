@@ -247,6 +247,9 @@ export function buildView(payload, key) {
     bounds: payload.latency_bounds_ms || [50, 100, 250, 500, 1000, 2500, 5000, 10000, 30000, 60000],
     seen: firstSeen(days),
     single: dates.length === 1,
+    // estimated users per Eastern day (server 0.10.19+); null for a day the server didn't count
+    users: dates.map((d) => own(payload.daily_users, d) || null),
+    prevUsers: prevRecs && !compareRec ? prevDates.map((d) => own(payload.daily_users, d) || null) : null,
   };
 }
 

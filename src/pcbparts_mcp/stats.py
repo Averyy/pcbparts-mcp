@@ -60,6 +60,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from . import __version__
+from .daily_users import DailyUsers
 from .config import DB_WAIT_COUNTED_SECONDS
 from .private_files import private_open
 
@@ -253,6 +254,7 @@ MAX_DISTINCT_ADDRESSES = 100_000  # distinct addresses counted a day per event; 
 # day (restarts counts all). Absent on days saved before.
 MAX_STARTS = 50
 _START_TIME = re.compile(r"(?:[01][0-9]|2[0-3]):[0-5][0-9]\Z")
+DAILY_USERS_FILE = "daily_users.json"  # beside USAGE_STATS_PATH
 DATASHEET_LINK_EVENTS = ("visits", "reused", "signed", "waited", "refused", "failed", "not_found")
 LIFECYCLE_INPUT_FORMS = ("bare_number", "with_manufacturer", "lcsc_code")
 
@@ -596,6 +598,7 @@ class UsageStats:
         self._dirty = False
         self._closed_json: dict[str, str] = {}
         self._callers = _SeenToday(MAX_CALLERS)
+        self.users = DailyUsers(clock)  # estimated users per Eastern day (daily_users.py)
         self._parts = {name: _SeenToday(MAX_DISTINCT_PARTS) for name in PARTS_ASKED}
         self._addresses = {event: _SeenToday(MAX_DISTINCT_ADDRESSES) for event in ADDRESS_EVENTS}
         self._term_date = ""
@@ -610,6 +613,7 @@ class UsageStats:
         until hourly maintenance can move it safely."""
         self.path = self._retention_path = Path(path)
         self._aside_problem = None
+        self.users.open(self.path.with_name(DAILY_USERS_FILE))
         self._closed_json.clear()
         self.prune()
         try:
@@ -1052,6 +1056,15 @@ class UsageStats:
                 self.ok = True
         except Exception as exc:
             self._save_failed(exc)
+        self._save_users(_write_usage)
+
+    def _save_users(self, write: Callable[[Path, str], None]) -> None:
+        try:
+            if snapshot := self.users.snapshot():
+                write(*snapshot)
+        except Exception as exc:
+            self.users.mark_unsaved()
+            logger.warning("Daily users file not writable (%s); counts are kept in memory only", type(exc).__name__)
 
     async def save_async(self) -> None:
         """Minute/shutdown save: file I/O off the loop, finishing even during cancellation."""
@@ -1069,6 +1082,12 @@ class UsageStats:
                 self.ok = True
         except Exception as exc:
             self._save_failed(exc)
+        try:
+            if snapshot := self.users.snapshot():
+                await asyncio.to_thread(_write_usage, *snapshot)
+        except Exception as exc:
+            self.users.mark_unsaved()
+            logger.warning("Daily users file not writable (%s); counts are kept in memory only", type(exc).__name__)
 
     def summary(self, days: int = 30) -> dict[str, Any]:
         """For /mcp/stats: totals over the newest `days` days that had any use, then each of those
@@ -1201,6 +1220,13 @@ class UsageStats:
         return {
             "about": (f"Private counts per UTC day, default 30 days, up to {KEEP_DAYS}, newest first; totals adds up "
                       "the days listed (without callers, which can't be added across days). "
+                      "daily_users (from 0.10.19): estimated users per Eastern (America/New_York) day, newest first, "
+                      "the same number of days: a user is one address (IPv6 by /64) + app name + app version that made "
+                      "a tool call, counted with salted HyperLogLog sketches kept across restarts; users (all), direct, "
+                      "in_apps (apps that use this server inside another product: backplane-check, backplane-omp, superbloom-check), "
+                      "apps (users per app, unknown when no app connected from the address), hosted_calls (calls per "
+                      "app from AI-platform addresses, not counted as users), complete (false for today and a day "
+                      "counting began partway through). "
                       "distributor_quota (from 0.10.9): current state per distributor, independent of days and totals; "
                       "used_today, limit, api_remaining (null when unreported), paused_until (null when not paused), "
                       "resets_at and kept_across_restarts where available; digikey also has ext (from 0.10.12): an optional "
@@ -1352,6 +1378,7 @@ class UsageStats:
                       "part_number_unknown, using a label-only lookup of previously listed parts. Historical "
                       "labels and counts are kept. Failed calls also produce one labels-only WARNING per UTC minute."),
             "latency_bounds_ms": list(LATENCY_BOUNDS_MS),
+            "daily_users": self.users.view(days),
             "kept_across_restarts": self.path is not None and self.ok,
             "totals": {
                 "from": dates[-1] if dates else None,

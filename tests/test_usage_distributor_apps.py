@@ -239,13 +239,13 @@ class TestServerWiring:
         with different apps don't mix; an address with no initialize counts under unknown."""
         headers = {"Accept": "application/json, text/event-stream", "MCP-Protocol-Version": "2025-06-18"}
         sessions = []
-        real_call_app = server._call_app
+        real_call_client = server._call_client
 
         def spy(context, caller):
             sessions.append(context.fastmcp_context.session.client_params)
-            return real_call_app(context, caller)
+            return real_call_client(context, caller)
 
-        monkeypatch.setattr(server, "_call_app", spy)
+        monkeypatch.setattr(server, "_call_client", spy)
 
         async def rpc(c, method, params, ip):
             return await c.post("/mcp", json={"jsonrpc": "2.0", "id": 1, "method": method, "params": params},
@@ -276,6 +276,9 @@ class TestServerWiring:
                 response = await c.get("/mcp/stats", headers=stats_headers)
         assert sessions and all(params is None for params in sessions)  # FastMCP gives no app at call time
         body = response.json()
+        [users] = body["daily_users"]  # one user per address + app + version; 192.0.2.1 sent no initialize
+        assert (users["users"], users["direct"], users["in_apps"]) == (3, 1, 1)
+        assert users["apps"] == {"backplane-check": 1, "cursor": 1, "unknown": 1}
         day = body["days"][0]
         assert day["distributor_apps"] == {
             "mouser_get_part": {"backplane-check": {"calls": 1, "rate_limited": 0}},

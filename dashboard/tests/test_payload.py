@@ -13,8 +13,22 @@ def test_empty_payload_shape(store, settings, clock):
         "compare_today": None, "health": None, "health_at": None,
         "as_of": None, "timezone": "America/New_York",
         "problems_since": None, "problems_version": None, "version_since": None,
-        "versions": [], "catalog_changes": [],
+        "versions": [], "catalog_changes": [], "daily_users": {},
     }
+
+
+def test_daily_users_kept_per_eastern_day_newest_fetch_wins(store, settings, clock, stats_reply):
+    day = {"date": "2026-11-21", "users": 10, "direct": 7, "in_apps": 2,
+           "apps": {"claude-code": 7, "backplane-check": 2, "unknown": 1}, "hosted_calls": {"Anthropic/ClaudeAI": 4},
+           "complete": False}
+    store.save_stats({**stats_reply, "daily_users": [day, {"date": "bad"}, {"date": "2026-11-20", "users": -1}]},
+                     timestamp(clock()))
+    store.save_stats({**stats_reply, "daily_users": [{**day, "users": 3}]}, timestamp(clock() - timedelta(hours=1)))
+    store.save_stats({**stats_reply, "daily_users": [{**day, "users": 12, "direct": 9}]}, timestamp(clock() + timedelta(hours=1)))
+    store.save_stats(stats_reply, timestamp(clock() + timedelta(hours=2)))  # a server before 0.10.19
+    users = build_payload(store, settings, clock())["daily_users"]
+    assert list(users) == ["2026-11-21"]
+    assert users["2026-11-21"] == {**{k: v for k, v in day.items() if k != "date"}, "users": 12, "direct": 9}
 
 
 def test_payload_recuts_days_and_preserves_other_metadata(store, settings, clock, stats_reply, health_reply):
