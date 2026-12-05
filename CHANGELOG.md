@@ -4,6 +4,16 @@ Notable changes to PCB Parts MCP, newest first.
 
 Versions follow semver. While the project is in beta (0.x), a minor release such as 0.7.0 can change replies; its **Breaking** section lists what to check. Patch releases don't change tool names, arguments or reply fields, except where noted. Entries before 0.6.0 are brief; the commit history has the details. Each version is tagged `vX.Y.Z`; from 0.10.5 only minor and major versions are GitHub releases, with every entry since the last one as the notes (0.8.21 to 0.10.4: every version).
 
+## 0.10.20 (2026-12-05)
+
+### Changed
+
+- **Usage dashboard**: days before users were counted show their distinct caller addresses as a separate dashed line, labelled as the older measure, and in the headline for ranges with no counted users.
+
+### Fixed
+
+- **Usage dashboard**: the users change is no longer shown when a day in the range was only partly counted.
+
 ## 0.10.19 (2026-12-04)
 
 ### Added

@@ -9,7 +9,7 @@ import {
 import {
   AMOUNT, NOT_NAMED_APPS, RANGES, addressBound, aggregate, allLatency, allStarts, budgetPause, budgetPool, buildView, callsByApp, completeDay,
   countedFrom, daily, digikeyPaths, heldBackOf, hourly, hoursInDay, limitSplit, mouserDayStartHour, namedApps, own, pathsOf, pausedNow, problemHours,
-  sumArr, sumObj, totals, trendDays, upstreamCounts,
+  addressesOn, sumArr, sumObj, totals, trendDays, upstreamCounts,
 } from "./data.js";
 import {
   DISTRIBUTOR_LABEL, ERROR_GROUPS, HARD_ERRORS, TOOL_SHORT, badRequestLabel, heldBackLabel, isFailureReason, linkedFailure,
@@ -1247,13 +1247,14 @@ function digikeyTile(view, now) {
 
 /**
  * The range's estimated users, shared by the headline and the Apps card: null before the server counted
- * any day in it. The change is given only when every day on both sides was counted.
+ * any day in it. The change is given only when every day on both sides was counted, each past one whole.
  */
 function usersFigures(view) {
   const first = view.users.findIndex(Boolean);
   if (first < 0) return null;
   const avg = (key) => usersPerDay(view.users, (r) => r[key]);
-  const whole = view.users.every(Boolean) && view.prevUsers && view.prevUsers.every(Boolean);
+  const wholeDays = (list, dates) => list.every((r, i) => r && (r.complete || (dates && dates[i] >= view.today)));
+  const whole = wholeDays(view.users, view.dates) && view.prevUsers && wholeDays(view.prevUsers);
   const notes = [];
   if (first > 0) notes.push(`counted from ${dayLabel(view.dates[first])}`);
   if (view.users.some((r, i) => r && !r.complete && view.dates[i] < view.today)) notes.push("counting began partway through a day in this range");
@@ -1264,10 +1265,30 @@ function usersFigures(view) {
   };
 }
 
-/** The second headline under tool calls: estimated users a day, null before the server counted any day in the range. */
+/**
+ * A range from before the server counted users: its distinct caller addresses a day instead, labelled
+ * as the older measure. The change is given only when every day on both sides has a figure.
+ */
+function heroAddresses(view) {
+  const have = view.addresses.filter((n) => n != null);
+  if (!have.length) return null;
+  const mean = (list) => list.reduce((a, n) => a + n, 0) / list.length;
+  const whole = view.addresses.every((n) => n != null) && view.prevAddresses?.every((n) => n != null);
+  const d = whole ? change(mean(have), mean(view.prevAddresses)) : null;
+  const end = view.dates[view.dates.length - 1];
+  const trend = Array.from({ length: 14 }, (_, i) => addressesOn(payload, addDays(end, i - 13), view.today, view.byDate));
+  return h("div", { class: "hero-users" },
+    h("div", { class: "label" }, view.single ? "Addresses" : "Addresses a day", h("small", { text: "older measure" })),
+    h("div", { class: "value", text: full(mean(have)) }),
+    deltaEl(d, compareShort(view)) || "",
+    h("div", { class: "sub", text: "distinct caller addresses, from before users were counted; runs well above users" }),
+    h("div", { class: "spark" }, sparkline(trend, { width: 300, height: 32 })));
+}
+
+/** The second headline under tool calls: estimated users a day, else the older address count for a range before users. */
 function heroUsers(view, partialLast) {
   const u = usersFigures(view);
-  if (!u) return null;
+  if (!u) return heroAddresses(view);
   const end = view.dates[view.dates.length - 1];
   const trend = Array.from({ length: 14 }, (_, i) => own(payload.daily_users, addDays(end, i - 13))?.users ?? null);
   return h("div", { class: "hero-users" },
@@ -1955,14 +1976,22 @@ function renderClients(view) {
     requestAnimationFrame(() => lines(c, { points: view.dates.map((d) => ({ title: dayLabel(d, { weekday: true }), tick: dayLabel(d) })), series, height: 220, ariaLabel: "Sessions a day by app" }));
     sec.append(h("div", { class: "table-view" }, table(["Day", ...series.map((s1) => s1.label)],
       view.dates.map((d, i) => h("tr", {}, h("td", { text: dayLabel(d, { weekday: true }) }), series.map((s1) => h("td", { text: full(s1.values[i]) })))))));
-    if (hasUsers) {
+    const hasAddresses = view.addresses.some((n) => n != null);
+    if (hasUsers || hasAddresses) {
+      // users and the older address count are separate lines: they measure different things
       const userSeries = [
+        { label: "Users", color: css("--s5"), values: view.users.map((r) => (r ? r.users : null)) },
         { label: "Direct", color: css("--s1"), values: view.users.map((r) => (r ? r.direct : null)) },
         { label: "In apps", color: css("--s2"), values: view.users.map((r) => (r ? r.in_apps : null)) },
-      ];
-      const box = h("div", { style: { marginTop: "22px" } }, h("h3", {}, "Users a day", h("small", { text: "estimated" })), legend(userSeries.map((s1) => ({ label: s1.label, color: s1.color, line: true }))));
+        { label: "Addresses (older measure)", color: css("--silk-dim"), dash: true, values: view.addresses },
+      ].filter((s1) => s1.values.some((v) => v != null));
+      const box = h("div", { style: { marginTop: "22px" } }, h("h3", {}, "Users a day", h("small", { text: "estimated" })),
+        legend(userSeries.map((s1) => ({ label: s1.label, color: s1.color, line: true, dash: s1.dash }))));
       const uc = h("div");
       box.append(uc);
+      if (hasAddresses) {
+        box.append(h("p", { class: "chart-sub", text: "Addresses (older measure): distinct caller addresses a UTC day, from before users were counted. It runs well above users: every IPv6 address counts on its own, the AI platforms' server addresses count, and each restart counts an address again." }));
+      }
       sec.append(box);
       requestAnimationFrame(() => lines(uc, { points: view.dates.map((d) => ({ title: dayLabel(d, { weekday: true }), tick: dayLabel(d) })), series: userSeries, height: 180, ariaLabel: "Estimated users a day" }));
       sec.append(h("div", { class: "table-view" }, table(["Day", ...userSeries.map((s1) => s1.label)],
