@@ -19,7 +19,6 @@
 {"l":"C309331","m":"XLR-328-2","f":"HOOYA","p":"Plugin","t":"e","c":2049,"d":"3A 3P 50V Female Right Angle 插件 XLR (Cannon) Connectors ROHS","a":[["Voltage Rating","50V"],["Current Rating","3A"],["Number of Pins","3P"],["Gender","Female"],["Mounting Type","Right Angle"]],"x":0}
 {"l":"C309332","m":"XJ-006-SU","f":"HOOYA","p":"Plugin","t":"e","c":2049,"d":"3P Female Right Angle XLR 插件 XLR (Cannon) Connectors ROHS","a":[["Connector Type","XLR"],["Number of Pins","3P"],["Gender","Female"],["Mounting Type","Right Angle"]],"x":0,"n":1}
 {"l":"C309333","m":"XJ-006H","f":"HOOYA","p":"Plugin","t":"e","c":2049,"d":"3P 50V 6A Female Straight 插件 XLR (Cannon) Connectors ROHS","a":[["Voltage Rating","50V"],["Current Rating","6A"],["Number of Pins","3P"],["Gender","Female"],["Mounting Type","Straight"]],"x":0}
-{"l":"C368455","m":"NC3FAAV","f":"Neutrik","p":"Plugin","t":"e","c":2049,"d":"3P Female Straight XLR 插件 XLR (Cannon) Connectors","a":[["Connector Type","XLR"],["Number of Pins","3P"],["Gender","Female"],["Mounting Type","Straight"]],"x":0}
 {"l":"C368456","m":"NC3MAAV","f":"Neutrik","p":"Plugin","t":"e","c":2049,"d":"3P Male Straight XLR 插件 XLR (Cannon) Connectors","a":[["Connector Type","XLR"],["Number of Pins","3P"],["Gender","Male"],["Mounting Type","Straight"]],"x":0}
 {"l":"C368458","m":"NCJ6FA-H","f":"Neutrik","p":"Plugin","t":"e","c":2049,"d":"3P Combo Female Right Angle 插件 XLR (Cannon) Connectors","a":[["Connector Type","Combo"],["Number of Pins","3P"],["Gender","Female"],["Mounting Type","Right Angle"]],"x":0}
 {"l":"C368462","m":"NC3FAAV2","f":"Neutrik","p":"Plugin","t":"e","c":2049,"d":"3P Female Straight XLR 插件 XLR (Cannon) Connectors","a":[["Connector Type","XLR"],["Number of Pins","3P"],["Gender","Female"],["Mounting Type","Straight"]],"x":0}
@@ -33,7 +32,6 @@
 {"l":"C368484","m":"NCJ6FI-H","f":"Neutrik","p":"Plugin","t":"e","c":2049,"d":"Combo Right Angle 插件 XLR (Cannon) Connectors","a":[["Connector Type","Combo"],["Mounting Type","Right Angle"]],"x":0}
 {"l":"C368485","m":"NCJ6FA-V","f":"Neutrik","p":"Plugin","t":"e","c":2049,"d":"Combo Straight 插件 XLR (Cannon) Connectors ROHS","a":[["Connector Type","Combo"],["Mounting Type","Straight"]],"x":0}
 {"l":"C368487","m":"NC3FXX-B","f":"Neutrik","p":"-","t":"e","c":2049,"d":"XLR - XLR (Cannon) Connectors ROHS","a":[["Connector Type","XLR"]],"x":0}
-{"l":"C368492","m":"NC4FAH-0","f":"Neutrik","p":"Plugin","t":"e","c":2049,"d":"4P Female Right Angle XLR 插件 XLR (Cannon) Connectors","a":[["Number of Pins","4P"],["Connector Type","XLR"],["Gender","Female"],["Mounting Type","Right Angle"]],"x":0}
 {"l":"C368499","m":"NC3MBH","f":"Neutrik","p":"Plugin","t":"e","c":2049,"d":"3P Male Right Angle XLR 插件 XLR (Cannon) Connectors ROHS","a":[["Connector Type","XLR"],["Number of Pins","3P"],["Gender","Male"],["Mounting Type","Right Angle"]],"x":0}
 {"l":"C368501","m":"NC5FAH","f":"Neutrik","p":"Plugin","t":"e","c":2049,"d":"5P Female Right Angle XLR 插件 XLR (Cannon) Connectors ROHS","a":[["Number of Pins","5P"],["Connector Type","XLR"],["Gender","Female"],["Mounting Type","Right Angle"]],"x":0}
 {"l":"C368506","m":"NC3FAAH-0","f":"Neutrik","p":"Plugin","t":"e","c":2049,"d":"3P Female Right Angle XLR 插件 XLR (Cannon) Connectors","a":[["Connector Type","XLR"],["Number of Pins","3P"],["Gender","Female"],["Mounting Type","Right Angle"]],"x":0}
@@ -49,7 +47,7 @@
 {"l":"C368522","m":"NC3FAAH2","f":"Neutrik","p":"Plugin","t":"e","c":2049,"d":"3P Female Right Angle XLR 插件 XLR (Cannon) Connectors","a":[["Connector Type","XLR"],["Number of Pins","3P"],["Gender","Female"],["Mounting Type","Right Angle"]],"x":0}
 {"l":"C368531","m":"NC3MAAH-0","f":"Neutrik","p":"Plugin","t":"e","c":2049,"d":"3P Male Right Angle XLR 插件 XLR (Cannon) Connectors","a":[["Connector Type","XLR"],["Number of Pins","3P"],["Gender","Male"],["Mounting Type","Right Angle"]],"x":0}
 {"l":"C4992413","m":"ACJC6HL BULK","f":"Amphenol ICC","p":"-","t":"e","c":2049,"d":"- XLR (Cannon) Connectors ROHS","a":[],"x":0}
-{"l":"C5154126","m":"NC3MAH","f":"Neutrik","p":"Plugin","t":"e","c":2049,"d":"3P Male Right Angle XLR 插件 XLR (Cannon) Connectors ROHS","a":[["Connector Type","XLR"],["Number of Pins","3P"],["Gender","Male"],["Mounting Type","Right Angle"]],"x":0}
+{"l":"C5154126","m":"NC3MAH","f":"Neutrik","p":"Plugin","t":"e","c":2049,"d":"3P Male Right Angle XLR Plugin XLR (Cannon) Connectors ROHS","a":[["Connector Type","XLR"],["Number of Pins","3P"],["Gender","Male"],["Mounting Type","Right Angle"]],"x":0}
 {"l":"C5445010","m":"NC4FAH","f":"Neutrik","p":"Plugin","t":"e","c":2049,"d":"4P Female Right Angle XLR 插件 XLR (Cannon) Connectors","a":[["Number of Pins","4P"],["Connector Type","XLR"],["Gender","Female"],["Mounting Type","Right Angle"]],"x":0}
 {"l":"C6491786","m":"AC3FDZ","f":"Amphenol ICC","p":"-","t":"e","c":2049,"d":"-25℃~+75℃ 3P Female Silver - XLR (Cannon) Connectors ROHS","a":[["Operating Temperature","-25℃~+75℃"],["Contact Plating","Silver"],["Number of Pins","3P"],["Gender","Female"]],"x":0}
 {"l":"C20416415","m":"NAC3FXXB-W-S","f":"Neutrik","p":"-","t":"e","c":2049,"d":"Male - XLR (Cannon) Connectors ROHS","a":[["Gender","Male"]],"x":0}
@@ -85,6 +83,7 @@
 {"l":"C53202798","m":"XLR-F-04ZNP-11P","f":"CAX","p":"-","t":"e","c":2049,"d":"- XLR (Cannon) Connectors ROHS","a":[["Connector Type","Combo"],["Number of Pins","3P"],["Gender","Female"],["Mounting Type","Straight"]],"x":0}
 {"l":"C53202799","m":"XLR-F-04ZP-10P","f":"CAX","p":"-","t":"e","c":2049,"d":"- XLR (Cannon) Connectors ROHS","a":[["Connector Type","Combo"],["Number of Pins","3P"],["Gender","Female"],["Mounting Type","Straight"]],"x":0}
 {"l":"C53202800","m":"XLR-F-04ZNP-10P","f":"CAX","p":"-","t":"e","c":2049,"d":"- XLR (Cannon) Connectors ROHS","a":[["Connector Type","Combo"],["Number of Pins","3P"],["Gender","Female"],["Mounting Type","Straight"]],"x":0}
+{"l":"C53431204","m":"XLR-5M-24WP","f":"CAX","p":"Plugin","t":"e","c":2049,"d":"插件 XLR (Cannon) Connectors ROHS","a":[["Operating Temperature","-30℃~+80℃"],["Voltage Rating","50V"],["Number of Pins","5P"],["Current Rating","6A"],["Connector Type","XLR"],["Gender","Female"],["Mounting Type","Right Angle"]],"x":0,"n":1}
 {"l":"C53431205","m":"XLR-5M-24ZP","f":"CAX","p":"Plugin","t":"e","c":2049,"d":"插件 XLR (Cannon) Connectors ROHS","a":[["Operating Temperature","-30℃~+80℃"],["Voltage Rating","50V"],["Number of Pins","5P"],["Current Rating","6A"],["Connector Type","XLR"],["Gender","Female"],["Mounting Type","Straight"]],"x":0,"n":1}
 {"l":"C53431206","m":"XLR-M-02DW","f":"CAX","p":"Plugin","t":"e","c":2049,"d":"插件 XLR (Cannon) Connectors ROHS","a":[["Connector Type","XLR"],["Number of Pins","3P"],["Gender","Female"],["Mounting Type","Right Angle"]],"x":0,"n":1}
 {"l":"C53431207","m":"XLR-G-02DW","f":"CAX","p":"Plugin","t":"e","c":2049,"d":"插件 XLR (Cannon) Connectors ROHS","a":[["Connector Type","XLR"],["Number of Pins","3P"],["Height Above Board","32mm"],["Gender","Female"],["Mounting Type","Right Angle"]],"x":0,"n":1}
@@ -110,3 +109,4 @@
 {"l":"C56131947","m":"CAX-XLR-RJ45-0052ZP-PBJJ","f":"CAX","p":"Plugin","t":"e","c":2049,"d":"Plugin XLR (Cannon) Connectors ROHS","a":[],"x":0,"n":1}
 {"l":"C56131951","m":"CAX-XLR-4PV1A-X5","f":"CAX","p":"Plugin","t":"e","c":2049,"d":"Plugin XLR (Cannon) Connectors ROHS","a":[],"x":0,"n":1}
 {"l":"C56136386","m":"XJ-006","f":"HOOYA","p":"Plugin","t":"e","c":2049,"d":"Plugin XLR (Cannon) Connectors ROHS","a":[],"x":0,"n":1}
+{"l":"C56525522","m":"C3005-1003-112","f":"SYNWIN","p":"Plugin","t":"e","c":2049,"d":"Plugin XLR (Cannon) Connectors ROHS","a":[],"x":0,"n":1}

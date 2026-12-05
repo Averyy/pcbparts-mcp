@@ -121,3 +121,4 @@
 {"l":"C55087226","m":"LMX5050MK","f":"Wuxi Maxinmicro","p":"SOT-23-6","t":"e","c":1640,"d":"SOT-23-6 ORing Controllers ROHS","a":[["Operating Temperature","-40℃~+125℃"],["Peak Output Current(Source)","30uA"],["Number of Channels","1"],["Peak Output Current(Sink)","2A"],["Gate Drive Voltage","8V、12V"],["FET Type","External FET"],["Input Voltage (Vin)","1V~100V"],["Features","Reverse current blocking、With enable"],["Voltage - Forward(Vf)","30mV、50mV"]],"x":0,"n":1}
 {"l":"C56260689","m":"LMX74700QDB","f":"Wuxi Maxinmicro","p":"SOT-23-6L","t":"e","c":1640,"d":"SOT-23-6L ORing Controllers ROHS","a":[],"x":0,"n":1}
 {"l":"C56415313","m":"LMX7260MK","f":"Wuxi Maxinmicro","p":"SOT-23-6L","t":"e","c":1640,"d":"SOT-23-6L ORing Controllers ROHS","a":[],"x":0,"n":1}
+{"l":"C56641248","m":"CH213E","f":"WCH(Jiangsu Qin Heng)","p":"SOT-23-3","t":"e","c":1640,"d":"SOT-23-3 ORing Controllers ROHS","a":[],"x":0,"n":1}

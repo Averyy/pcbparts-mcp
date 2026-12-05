@@ -164,5 +164,6 @@
 {"l":"C54564897","m":"FI3710DLGQ-N-000-RA","f":"Flying Fairy","p":"TSSOP-16","t":"e","c":2187,"d":"TSSOP-16 Position Sensors ROHS","a":[["Operating Temperature","-40℃~+150℃"],["Type","Rotary position sensor"],["Length","-"],["Voltage - Supply","5V"],["Features","-"],["Height","-"],["Module","No"],["Current - Supply","36mA"],["Width","-"],["Rotation Angle","0°~360°"],["Interface","PWM、SENT"],["Linear Range","100mm"]],"x":0,"n":1}
 {"l":"C54944873","m":"RDC501055A","f":"ALPSALPINE","p":"SMD","t":"e","c":2187,"d":"SMD Position Sensors ROHS","a":[],"x":0,"n":1}
 {"l":"C55087512","m":"RDC503062A","f":"ALPSALPINE","p":"SMD","t":"e","c":2187,"d":"SMD Position Sensors ROHS","a":[],"x":0,"n":1}
+{"l":"C55112284","m":"AS5047P-ATST","f":"AMS","p":"TSSOP-14","t":"e","c":2187,"d":"TSSOP-14 Position Sensors ROHS","a":[],"x":0,"n":1}
 {"l":"C55315178","m":"SC60410TG-TR-Q","f":"Semiment","p":"TSSOP-16","t":"e","c":2187,"d":"TSSOP-16 Position Sensors ROHS","a":[],"x":0,"n":1}
 {"l":"C56112446","m":"SC60340ST-TR","f":"Semiment","p":"SSOP-28","t":"e","c":2187,"d":"SSOP-28 Position Sensors ROHS","a":[["Operating Temperature","-40℃~+125℃"],["Type","Rotary position sensor"],["Module","No"],["Current - Supply","50mA"],["Interface","SPI"]],"x":0,"n":1}
