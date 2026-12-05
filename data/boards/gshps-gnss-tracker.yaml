@@ -4,6 +4,7 @@ source: CoolNamesAllTaken/geeps-hardware
 format: kicad8
 description: 'RP2040 GNSS tracker: PA1616S multi-constellation receiver, 2.13" e-ink display'
 tags: [battery-charging, data-logging, display, esd-protection, gps-gnss]
+main_tags: [gps-gnss]
 key_ics: [RP2040, PA1616S, W25Q128JVS]
 outline:
   width_mm: 90.0

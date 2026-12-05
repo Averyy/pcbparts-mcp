@@ -4,6 +4,7 @@ source: adafruit/Adafruit-VL53L0X-ToF-Distance-Sensor-PCB
 format: eagle
 description: Time-of-Flight laser ranging (1.2m), XSHUT/GPIO1
 tags: [sensors]
+main_tags: [sensors]
 key_ics: [VL53L0X, LP5907-2.8]
 outline:
   width_mm: 25.4

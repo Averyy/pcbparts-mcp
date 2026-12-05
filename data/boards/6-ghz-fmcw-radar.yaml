@@ -4,6 +4,7 @@ source: Ttl/fmcw
 format: kicad_legacy
 description: 'Seminal open-source FMCW radar: HMC431 VCO, SST11LP12 PA'
 tags: [radar-fmcw, rf-sdr, signal-conditioning]
+main_tags: [rf-sdr]
 key_ics: [MCP4017, HMC431, HMC219, SKY65404]
 outline:
   width_mm: 54.99

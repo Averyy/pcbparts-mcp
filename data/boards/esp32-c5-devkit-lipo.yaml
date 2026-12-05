@@ -4,6 +4,7 @@ source: OLIMEX/ESP32-C5-DevKit-Lipo
 format: kicad7
 description: 'Dual-band WiFi 6 / BLE / Zigbee / Thread LiPo dev board (ESP32-C5-WROOM-1-N8R4): LiPo charger (TP4054)'
 tags: [battery-charging, bluetooth, power-supply, usb, wifi, zigbee-thread]
+main_tags: [battery-charging, bluetooth, wifi, zigbee-thread]
 key_ics: [ESP32-C5-WROOM-1-N8R4, TP4054, CH340X]
 outline:
   width_mm: 25.4

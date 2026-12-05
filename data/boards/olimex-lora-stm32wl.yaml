@@ -4,6 +4,7 @@ source: OLIMEX/LoRa-STM32WL-DevKIT
 format: kicad_legacy
 description: STM32L052K8U3 MCU, magnetometer (IIS2MDCTR), BME280/AHT20 sensors
 tags: [lora, sensors]
+main_tags: [lora]
 key_ics: [STM32L052K8U3, IIS2MDCTR]
 outline:
   width_mm: 58.42

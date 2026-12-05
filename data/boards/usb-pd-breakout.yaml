@@ -4,6 +4,7 @@ source: ReclaimerLabs/USB-PD-Breakout
 format: kicad_legacy
 description: USB-C PD PHY breakout (FUSB302) with CC lines, I2C and INT_N on a 1x8 header for DIY PD sink/source firmware
 tags: [usb-pd]
+main_tags: [usb-pd]
 key_ics: [FUSB302]
 outline:
   width_mm: 34.5

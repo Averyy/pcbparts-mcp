@@ -4,6 +4,7 @@ source: watterott/SilentStepStick
 format: eagle
 description: Trinamic TMC2209 stepper driver module (StepStick/Pololu form factor), UART config
 tags: [stepper-driver, motor-control]
+main_tags: [motor-control]
 key_ics: [TMC2209]
 outline:
   width_mm: 15.24

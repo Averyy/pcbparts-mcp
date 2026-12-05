@@ -4,6 +4,7 @@ source: antmicro/quickfeather-dev-board
 format: kicad7
 description: 'QuickLogic EOS S3 FPGA + Cortex-M4 Feather (EOSAI-S-PUN64): buck (TPS62821), LiPo charger (MCP73831)'
 tags: [battery-charging, esd-protection, fpga, power-supply, sensors]
+main_tags: [fpga]
 key_ics: [EOSAI-S-PUN64, TPS62821, MCP73831]
 outline:
   width_mm: 58.42

@@ -4,6 +4,7 @@ source: adafruit/Adafruit-CP2105-Friend-PCB
 format: eagle
 description: Dual-UART USB bridge (CP2105) with USB-C, powered from the CP2105's internal 3.3V LDO
 tags: [usb]
+main_tags: [usb]
 key_ics: [CP2105]
 outline:
   width_mm: 17.78

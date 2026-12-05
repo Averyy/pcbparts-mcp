@@ -4,6 +4,7 @@ source: SolderedElectronics/Voltage---current-sensor-INA219-breakout-hardware-de
 format: kicad6
 description: INA219 I2C current/power monitor, 0.1ohm shunt
 tags: [current-sensing]
+main_tags: [current-sensing]
 key_ics: [INA219]
 outline:
   width_mm: 38.0

@@ -4,6 +4,7 @@ source: sparkfun/SparkFun_u-blox_NEO-F10N
 format: kicad8
 description: u-blox NEO-F10N L1/L5 dual-band GNSS, CH340 USB-to-serial
 tags: [gps-gnss, usb]
+main_tags: [gps-gnss]
 key_ics: [CH340]
 outline:
   width_mm: 50.8

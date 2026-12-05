@@ -10,10 +10,11 @@ import pytest
 from pcbparts_mcp import server
 from pcbparts_mcp.db import get_db
 from pcbparts_mcp.db.lookup import get_by_mpn
-from pcbparts_mcp.search.mpn import MPN_KEY_SQL, annotated_mpn_candidates, is_maker_suffixed, mpn_key
+from pcbparts_mcp.search.mpn import MPN_ALIASES, MPN_KEY_SQL, annotated_mpn_candidates, is_maker_suffixed, mpn_key
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
 from search_baseline import offline
+from conftest import require_stocked
 
 RECOVERIES = [json.loads(line) for line in
               (Path(__file__).parent / "baseline/mpn_recoveries.jsonl").read_text(encoding="utf-8").splitlines()]
@@ -33,7 +34,11 @@ async def test_recorded_recovery(case):
     if reply.get("results") and "match" not in reply:
         assert all(p["model"].casefold() == case["input"].casefold() for p in reply["results"])
         return
-    stocked = get_db().get_by_lcsc_batch([p["lcsc"] for p in case["expected"]])
+    targets = case["expected"]
+    if case["pattern"] == "vendor_ordering_alias":  # only the alias's own makers can be its target
+        vendors = MPN_ALIASES[mpn_key(case["input"])][1]
+        targets = [p for p in targets if p["manufacturer"] in vendors]
+    stocked = get_db().get_by_lcsc_batch([p["lcsc"] for p in targets])
     if not any(stocked.values()):
         pytest.skip(f"no recorded target is stocked any more ({', '.join(stocked)})")
     assert "error" not in reply
@@ -76,6 +81,7 @@ async def test_no_other_maker_substitution_when_the_part_goes_in_and_out_of_stoc
 
 
 async def test_plus_radio_alias_excludes_non_plus():
+    require_stocked(mpns=("NRF24L01P-R", "NRF24L01-REEL7"))
     reply = await server.jlc_get_part(mpn="NRF24L01+")
     assert reply["match"] == "alias"
     assert reply["matched_mpn"] == "NRF24L01P-R"
@@ -103,6 +109,7 @@ async def test_related_ssd1306_names_every_part_type():
 
 @pytest.mark.parametrize("mpn", ["AO3400A", "ao3400a", " LM358DR2G "])  # Basic parts: LM358P left the catalog 2026-11-01
 async def test_exact_reply_is_unchanged(mpn):
+    require_stocked(mpns=(mpn.strip().upper(),))
     reply = await server.jlc_get_part(mpn=mpn)
     # 0.10.0 adds exact, ambiguous and price_tiers_as_of (and prices on each result), and
     # gone_matches when parts numbered so have left the snapshot; nothing else changes
@@ -278,6 +285,7 @@ async def test_placeholder_finds_nothing(mpn):
 
 async def test_lcsc_code_as_mpn_finds_only_that_part():
     # C2040 also listed resistors whose LCSC codes start with C2040.
+    require_stocked("C2040")
     reply = await server.jlc_get_part(mpn="c2040")
     assert [(p["lcsc"], p["model"]) for p in reply["results"]] == [("C2040", "RP2040")]
     assert reply["match"] == "lcsc" and reply["matched_mpn"] == "RP2040"
@@ -319,6 +327,7 @@ async def test_other_manufacturers_copy_is_named(mpn, copy):
     reply = await server.jlc_get_part(mpn=mpn)
     if reply.get("results") and "match" not in reply:
         pytest.skip(f"{mpn} itself is stocked now")
+    require_stocked(mpns=(copy.rsplit(" (", 1)[0],))  # the copy the note names
     assert reply["match"] == "related"
     assert reply["note"].endswith(f" {copy} is numbered after the original part but made by another "
                                   "manufacturer; check its datasheet before substituting.")

@@ -4,6 +4,7 @@ source: greatscottgadgets/yardstick
 format: kicad6
 description: Sub-GHz RF (CC1111 transceiver), 300-928 MHz matching
 tags: [sub-ghz]
+main_tags: [sub-ghz]
 key_ics: [CC1111]
 outline:
   width_mm: 61.47

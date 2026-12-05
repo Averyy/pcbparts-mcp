@@ -5,6 +5,7 @@ format: kicad8
 description: '100W USB-C PD charger for a 1S Li-ion pack (20V/5A input): PD controller (TPS25750D) + buck-boost narrow-VDC
   charger (BQ25713)'
 tags: [battery-charging, power-supply, usb-pd]
+main_tags: [battery-charging, usb-pd]
 key_ics: [TPS25750D, BQ25713]
 outline:
   width_mm: 38.5

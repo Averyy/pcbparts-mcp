@@ -4,6 +4,7 @@ source: orangecrab-fpga/orangecrab-hardware
 format: kicad_legacy
 description: ECP5 FPGA (LFE5U-25F), DDR3L SDRAM
 tags: [fpga]
+main_tags: [fpga]
 key_ics: [LFE5U-25F, ECP5]
 outline:
   width_mm: 50.8

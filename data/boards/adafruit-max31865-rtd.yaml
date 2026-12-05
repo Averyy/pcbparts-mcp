@@ -4,6 +4,7 @@ source: adafruit/Adafruit-MAX31865-PCB
 format: eagle
 description: PT100/PT1000 RTD interface (MAX31865), reference resistor
 tags: [sensors]
+main_tags: [sensors]
 key_ics: [MAX31865]
 outline:
   width_mm: 25.4

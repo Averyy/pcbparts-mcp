@@ -4,6 +4,7 @@ source: MotorDynamicsLab/Leviathan
 format: kicad9
 description: 'Modern Voron 3D printer controller: STM32H743 480MHz, 5x TMC2209 + 2x TMC5160 (48V)'
 tags: [3d-printer, can-bus, motor-control]
+main_tags: [3d-printer]
 key_ics: [STM32H743, TMC2209, TMC5160]
 outline:
   width_mm: 170.0

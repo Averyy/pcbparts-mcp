@@ -4,6 +4,7 @@ source: adafruit/Adafruit-Feather-nRF52840-Sense-PCB
 format: eagle
 description: BLE 5 sensor board (nRF52840) with onboard IMU, gesture/proximity/color sensor
 tags: [bluetooth, sensors]
+main_tags: [bluetooth, sensors]
 key_ics: [nRF52840]
 outline:
   width_mm: 50.8

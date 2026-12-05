@@ -4,6 +4,7 @@ source: shamansystems/Cheap-FOCer-2
 format: kicad_legacy
 description: Cost-optimized VESC 6 variant with onboard IMU, STM32F405
 tags: [inverter, motor-control, sensors]
+main_tags: [sensors]
 key_ics: [STM32F405]
 outline:
   width_mm: 59.1

@@ -4,6 +4,7 @@ source: Protocentral/healthypi-move-hw
 format: kicad9
 description: 'Wearable health sensor: single-lead ECG + bioimpedance (MAX30001), optical PPG (MAX86141)'
 tags: [sensors]
+main_tags: [sensors]
 key_ics: [MAX30001, MAX86141]
 outline:
   width_mm: 38.5

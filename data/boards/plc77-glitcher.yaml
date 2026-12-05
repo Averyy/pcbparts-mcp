@@ -4,6 +4,7 @@ source: travisgoodspeed/plc77-glitcher
 format: kicad7
 description: 'Voltage glitching for fault injection: high-speed power/clock switching, timing circuits'
 tags: [security]
+main_tags: [security]
 key_ics: [AT90S2313P, MAX232, POWER1]
 outline:
   width_mm: 114.28

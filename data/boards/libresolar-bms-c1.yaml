@@ -4,6 +4,7 @@ source: LibreSolar/bms-c1
 format: kicad9
 description: '3-16 cell battery management system: battery monitor AFE (BQ76952), MCU (ESP32-C3)'
 tags: [battery-management, can-bus, rs485]
+main_tags: [battery-management]
 key_ics: [BQ76952, ESP32-C3, SN65HVD230, SN65HVD75, LMR38010]
 outline:
   width_mm: 135.0

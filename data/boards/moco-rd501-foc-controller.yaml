@@ -4,6 +4,7 @@ source: ziteh/moco
 format: kicad7
 description: 'PMSM/BLDC FOC controller: DRV8301 gate driver, STM32G431-based'
 tags: [can-bus, inverter, motor-control]
+main_tags: [motor-control]
 key_ics: [STM32G431CBT6, DRV8301]
 outline:
   width_mm: 50.0

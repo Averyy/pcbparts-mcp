@@ -4,6 +4,7 @@ source: Seeed-Studio/OPL_Kicad_Library
 format: kicad9
 description: Multi-band LoRa (LR1121), RF switch (SKY13373)
 tags: [lora]
+main_tags: [lora]
 key_ics: [LR1121, SKY13373]
 outline:
   width_mm: 17.0

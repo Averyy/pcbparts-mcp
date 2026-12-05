@@ -4,6 +4,7 @@ source: LibreSolar/bms-15s80-sc
 format: eagle
 description: "15-cell Li-ion battery management (bq76940), 24\u201348V systems"
 tags: [battery-management, can-bus]
+main_tags: [battery-management]
 key_ics: [STM32F072CB, BQ76940, TJA1042T/3, LMR16006X, MIC5225]
 outline:
   width_mm: 80.0

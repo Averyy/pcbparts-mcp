@@ -335,6 +335,15 @@ def search_boards(
         )
         order_params.append(comp_pattern)
 
+    if tag and not fts_query:
+        # A tag filter without words: a board whose main job is the tag (its name or opening phrase
+        # says so: S3XY BMS for battery-management) ranks first, then a board that does few things
+        # above a big one that also does it (a dedicated charger above a mini PC with a LiPo charger)
+        tag_marks = ", ".join("?" for _ in tag)
+        order_parts.append(f"(SELECT COUNT(*) FROM board_tags bt WHERE bt.board_id = b.id AND bt.main = 1 AND bt.tag IN ({tag_marks})) DESC")
+        order_params.extend(tag)
+        order_parts.append("(SELECT COUNT(*) FROM board_tags bt WHERE bt.board_id = b.id) ASC")
+
     order_parts.append("b.component_count DESC")
     order_parts.append("b.name ASC")
     order_by = f"ORDER BY {', '.join(order_parts)}"

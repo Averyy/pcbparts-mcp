@@ -4,6 +4,7 @@ source: antmicro/cm4-baseboard-lvds-adapter
 format: kicad9
 description: MIPI DSI to dual-channel LVDS display bridge (SN65DSI84), level shifting
 tags: [display, level-shifting, power-supply, video]
+main_tags: [video]
 key_ics: [SN65DSI84, TPS65150]
 outline:
   width_mm: 52.0

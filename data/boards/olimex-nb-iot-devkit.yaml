@@ -4,6 +4,7 @@ source: OLIMEX/NB-IoT
 format: kicad_legacy
 description: NB-IoT modem module (BC66) devkit with two level shifters (TXB0108), I2C level shifter (PCA9306)
 tags: [battery-charging, cellular, level-shifting, power-supply, usb]
+main_tags: [cellular]
 key_ics: [BC66, TXB0108, PCA9306, CH340T]
 outline:
   width_mm: 25.4

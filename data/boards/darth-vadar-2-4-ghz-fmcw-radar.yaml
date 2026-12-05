@@ -4,6 +4,7 @@ source: pratapppv/DARTH-VADAR
 format: eagle
 description: 'Best-documented open-source RF PCB: MAX2750 VCO, GVA-60+ PA'
 tags: [rf-sdr, radar-fmcw]
+main_tags: [rf-sdr]
 key_ics: [MAX2750, MDB-73H+, GVA-60+, BGA622]
 outline:
   width_mm: 45.0

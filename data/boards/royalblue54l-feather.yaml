@@ -4,6 +4,7 @@ source: LordsBoards/RoyalBlue54L-Feather-Hardware
 format: kicad9
 description: nRF54L15-based BLE/Thread module Feather (BM15x) with PMIC (nPM1300) charger, buck regulators and load switches
 tags: [battery-charging, bluetooth, esd-protection, nfc-rfid, power-supply, zigbee-thread]
+main_tags: [bluetooth, zigbee-thread]
 key_ics: [BM15x, nRF54L15, nPM1300, nRF52833]
 outline:
   width_mm: 58.42

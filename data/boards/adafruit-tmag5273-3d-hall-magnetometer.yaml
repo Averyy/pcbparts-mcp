@@ -4,6 +4,7 @@ source: adafruit/Adafruit-TMAG5273-3D-Hall-Effect-Magnetometer-Breakout-PCB
 format: eagle
 description: 3-axis linear Hall-effect sensor (TMAG5273A1) on I2C with interrupt output, 3.3 V LDO
 tags: [level-shifting, power-supply, sensors]
+main_tags: [sensors]
 key_ics: [TMAG5273A1]
 outline:
   width_mm: 25.4

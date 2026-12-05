@@ -4,6 +4,7 @@ source: sparkfun/SparkFun_BME280_Breakout_Board
 format: eagle
 description: BME280 I2C/SPI environmental sensor, pull-ups
 tags: [sensors]
+main_tags: [sensors]
 key_ics: [BME280]
 outline:
   width_mm: 12.7

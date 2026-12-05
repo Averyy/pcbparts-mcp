@@ -4,6 +4,7 @@ source: adafruit/Adafruit-RFM-LoRa-Radio-Breakout-PCB
 format: eagle
 description: Standalone LoRa radio (RFM95W/96W), antenna matching network
 tags: [lora]
+main_tags: [lora]
 key_ics: [RFM95W]
 outline:
   width_mm: 25.4

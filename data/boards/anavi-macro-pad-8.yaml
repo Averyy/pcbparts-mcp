@@ -4,6 +4,7 @@ source: AnaviTechnology/anavi-macro-pad-8
 format: kicad6
 description: ATmega32U4 USB HID, Cherry MX switches
 tags: [keyboard]
+main_tags: [keyboard]
 key_ics: [ATmega32U4]
 outline:
   width_mm: 135.0

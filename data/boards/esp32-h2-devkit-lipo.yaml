@@ -4,6 +4,7 @@ source: OLIMEX/ESP32-H2-DevKit-Lipo
 format: kicad7
 description: 'Zigbee / Thread (802.15.4) + BLE LiPo dev board (ESP32-H2-MINI-1): charger (BL4054B), WPM2015 P-FET power path'
 tags: [battery-charging, bluetooth, power-supply, usb, zigbee-thread]
+main_tags: [battery-charging, zigbee-thread]
 key_ics: [ESP32-H2-MINI-1, BL4054B, CH340X]
 outline:
   width_mm: 25.4

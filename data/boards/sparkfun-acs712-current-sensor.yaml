@@ -4,6 +4,7 @@ source: sparkfun/Low_Current_Sensor_Breakout-ACS712
 format: eagle
 description: Hall-effect current sensor (ACS712), isolated measurement
 tags: [current-sensing, isolation, sensors]
+main_tags: [current-sensing, sensors]
 key_ics: [ACS712]
 outline:
   width_mm: 29.21

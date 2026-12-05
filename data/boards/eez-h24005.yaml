@@ -4,6 +4,7 @@ source: eez-open/psu-hw
 format: eagle
 description: DAC8552 setpoint, ADS1120 sense, bench power supply module
 tags: [power-supply, adc-dac]
+main_tags: [adc-dac]
 key_ics: [DAC8552, ADS1120]
 outline:
   width_mm: 337.0

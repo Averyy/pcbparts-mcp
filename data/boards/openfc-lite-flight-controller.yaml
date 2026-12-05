@@ -4,6 +4,7 @@ source: OpenDrone-hw/OpenFC-Lite
 format: kicad10
 description: 'RP2354B flight controller (RP2354B) with in-package flash: IMU (BMI270), analog OSD with sync comparator (TLV7031)'
 tags: [drone-uav, power-supply, sensors, signal-conditioning]
+main_tags: [drone-uav]
 key_ics: [RP2354B, BMI270, TLV7031, SN74LVC1G3157DTBR, LMR51635YDDCR]
 outline:
   width_mm: 37.94

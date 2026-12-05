@@ -4,6 +4,7 @@ source: SolderedElectronics/Load-cell-ampfilier-HX711-board-hardware-design
 format: kicad6
 description: Load cell ADC (HX711)
 tags: [adc-dac]
+main_tags: [adc-dac]
 key_ics: [HX711]
 outline:
   width_mm: 22.0

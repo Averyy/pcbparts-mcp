@@ -5,6 +5,7 @@ format: kicad7
 description: 'RP2040 bus tool: eight level shifters, TFT LCD, SK6812 LEDs, shift-register I/O, programmable PSU and current
   sense'
 tags: [current-sensing, debug-tool, display, led-driver, level-shifting, power-supply]
+main_tags: [debug-tool]
 key_ics: [RP2040, AiP74LVC1T45GC363.TR, AIP74HC595TA, SK6812, LMV321]
 outline:
   width_mm: 80.0

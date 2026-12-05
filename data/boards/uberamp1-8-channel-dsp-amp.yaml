@@ -4,6 +4,7 @@ source: DeepSOIC/uberamp1
 format: kicad8
 description: 8-channel DC-capable class-D amp with two power stages (TPA3255) in single-ended mode
 tags: [audio, bluetooth]
+main_tags: [audio]
 key_ics: [TPA3255, ADAU1701, AK4454, MAX97220, ESP32-WROOM-32D, LMR36520]
 outline:
   width_mm: 129.78

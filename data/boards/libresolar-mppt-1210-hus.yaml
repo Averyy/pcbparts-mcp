@@ -5,6 +5,7 @@ format: kicad_legacy
 description: '12V/10A MPPT solar charge controller (40V max PV input) with USB-A charging port: half-bridge gate driver (LM5109)
   for the PSMN5R2-60YLX buck stage'
 tags: [battery-charging, current-sensing, energy-harvesting, power-supply]
+main_tags: [energy-harvesting]
 key_ics: [LM5109, INA2181, LMR33630, STM32L072]
 outline:
   width_mm: 90.0

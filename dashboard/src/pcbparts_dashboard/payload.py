@@ -180,6 +180,9 @@ def build_payload(store: Store, settings: Settings, now, *, next_poll=None) -> d
             "version_since": version_since,
             "versions": runs,
             "catalog_changes": store.catalog_changes(),
+            # estimated users per Eastern day (server 0.10.19+): {date: {users, direct, in_apps, apps, ...}}
+            "daily_users": {day: {key: value for key, value in record.items() if key != "at"}
+                            for day, record in sorted((store.get_meta("daily_users", {}) or {}).items())},
             "health": health,
             "health_at": health_at,
         }

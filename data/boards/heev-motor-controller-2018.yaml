@@ -4,6 +4,7 @@ source: HEEV/motor-controller-2018
 format: kicad_legacy
 description: 'Shell Eco-Marathon motor controller logic board: TMC4671 hardware FOC chip, STM32F303 MCU'
 tags: [can-bus, motor-control, power-supply, signal-conditioning]
+main_tags: [motor-control]
 key_ics: [TMC4671, STM32F303]
 outline:
   width_mm: 99.7

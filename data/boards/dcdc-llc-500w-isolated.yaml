@@ -4,6 +4,7 @@ source: Rootthecause/DCDC
 format: kicad8
 description: 'Credit-card sized 500W (750W peak) isolated DC-DC, 200-600V->24V: LLC resonant controller (UCC25600)'
 tags: [isolation, power-supply]
+main_tags: [isolation]
 key_ics: [UCC25600, 2EDR8259XXUMA1, IMBG120R026M2HXTMA1, NCP4305DMTTWG, RP-1215S]
 outline:
   width_mm: 85.6

@@ -4,6 +4,7 @@ source: adafruit/Adafruit-RP2040-CAN-Bus-Feather-PCB
 format: eagle
 description: SPI CAN (MCP25625), CAN ESD (PESD1CAN)
 tags: [can-bus, esd-protection]
+main_tags: [can-bus]
 key_ics: [MCP25625, PESD1CAN]
 outline:
   width_mm: 50.8

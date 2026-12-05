@@ -4,6 +4,7 @@ source: a5632645/CH32V305-UAC2
 format: kicad9
 description: 'USB-HS Audio Class 2.0 DAC: RISC-V MCU (CH32V305FBP6), stereo DAC (ES9018K2M)'
 tags: [adc-dac, audio, power-supply, signal-conditioning]
+main_tags: [adc-dac, audio]
 key_ics: [CH32V305FBP6, ES9018K2M, OPA1678, SGM8262, SGM3204]
 outline:
   width_mm: 70.8

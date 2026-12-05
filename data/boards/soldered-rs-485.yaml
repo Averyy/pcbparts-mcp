@@ -4,6 +4,7 @@ source: SolderedElectronics/RS-485-Transceiver-breakout-hardware-design
 format: kicad6
 description: RS-485 transceiver (SN65176BDR)
 tags: [rs485]
+main_tags: [rs485]
 key_ics: [SN65176BDR]
 outline:
   width_mm: 38.0

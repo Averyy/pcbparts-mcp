@@ -4,6 +4,7 @@ source: sparkfun/SparkFun_Qwiic_Formaldehyde_Sensor_SFA40
 format: kicad10
 description: Qwiic formaldehyde, humidity and temperature sensor module (SFA40)
 tags: [sensors]
+main_tags: [sensors]
 key_ics: [SFA40]
 outline:
   width_mm: 25.4

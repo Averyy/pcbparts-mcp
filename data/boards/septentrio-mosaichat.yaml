@@ -4,6 +4,7 @@ source: septentrio-gnss/mosaicHAT
 format: kicad_legacy
 description: 'Raspberry Pi HAT around the multi-band GNSS module (mosaic-X5): 3V3 regulator (LD1117AS33TR) fed from the Pi'
 tags: [gps-gnss, level-shifting, power-supply, usb]
+main_tags: [gps-gnss]
 key_ics: [mosaic-X5, LD1117AS33TR, SN74AVC4T245PW, ECMF02-2AMX6]
 outline:
   width_mm: 65.0

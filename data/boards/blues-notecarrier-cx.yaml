@@ -4,6 +4,7 @@ source: blues/note-hardware
 format: kicad9
 description: Cellular Notecard M.2 Key E carrier with host MCU (STM32L433), Li-ion charger (BQ25628E)
 tags: [battery-charging, cellular, power-supply]
+main_tags: [cellular]
 key_ics: [STM32L433, BQ25628E, RT6160, TPS22917]
 outline:
   width_mm: 76.2

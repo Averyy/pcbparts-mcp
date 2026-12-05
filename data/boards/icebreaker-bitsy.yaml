@@ -4,6 +4,7 @@ source: icebreaker-fpga/icebreaker
 format: kicad8
 description: Ultra-compact iCE40UP5K FPGA in Feather-like form factor, SPI flash
 tags: [fpga]
+main_tags: [fpga]
 key_ics: [iCE40UP5K]
 outline:
   width_mm: 36.0

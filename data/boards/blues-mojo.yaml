@@ -4,6 +4,7 @@ source: blues/note-hardware
 format: kicad9
 description: Battery monitor (LTC2959) coulomb counter on I2C with a 250 mohm current sense resistor, battery and Qwiic connectors
 tags: [battery-management, current-sensing]
+main_tags: [battery-management]
 key_ics: [LTC2959]
 outline:
   width_mm: 25.4

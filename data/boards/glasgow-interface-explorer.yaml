@@ -4,6 +4,7 @@ source: GlasgowEmbedded/glasgow
 format: kicad7
 description: iCE40HX8K FPGA, USB 2.0 FX2LP (CY7C68013A) debug tool
 tags: [adc-dac, fpga, level-shifting, power-supply]
+main_tags: [fpga]
 key_ics: [CY7C68013A, ICE40HX8K]
 outline:
   width_mm: 80.0

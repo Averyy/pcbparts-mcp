@@ -4,6 +4,7 @@ source: CentyLab/PocketPD_HW
 format: kicad9
 description: USB-C PD PPS portable bench supply, OLED display
 tags: [display, usb-pd]
+main_tags: [usb-pd]
 key_ics: [RP2040, LM73100, AP33772, AP2204K-3.3, INA226]
 outline:
   width_mm: 50.0

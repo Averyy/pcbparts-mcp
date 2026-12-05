@@ -13,6 +13,7 @@ tags:
 - power-supply
 - sensors
 - usb
+main_tags: [haptic]
 key_ics: [TMC6300, MT6701, HX711, VEML7700, ESP32, CH340C]
 outline:
   width_mm: 81.2

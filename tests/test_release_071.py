@@ -17,6 +17,7 @@ from pcbparts_mcp.smart_parser import parse_smart_query
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
 from search_baseline import offline
+from conftest import require_stocked
 
 
 @pytest.fixture(autouse=True)
@@ -86,6 +87,7 @@ async def test_part_numbers_are_never_dropped(query, mpn):
     assert all(p["model"].upper().startswith(mpn) for p in result["results"])
     assert "dropped_text" not in result.get("relaxed", {})
     if mpn == "UWT1H220MCL":
+        require_stocked(mpns=("UWT1H220MCL6GS",))  # the catalog's only UWT1H220MCL part
         assert result["results"]
         assert result["relaxed"]["dropped_part_type"]
         assert "dropped_filters" not in result["relaxed"]
@@ -161,6 +163,7 @@ async def test_lm358_is_unchanged():
 
 
 async def test_part_number_retry_drops_only_parsed_filters():
+    require_stocked(mpns=("UWT1H220MCL6GS",))  # the catalog's only UWT1H220MCL part
     result = await server.jlc_search(query="UWT1H220MCL 999V capacitor", limit=100)
     assert result["results"]
     assert all(p["model"].startswith("UWT1H220MCL") for p in result["results"])

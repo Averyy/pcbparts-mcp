@@ -4,6 +4,7 @@ source: AnaviTechnology/anavi-gardening
 format: kicad_legacy
 description: SPI ADC (MCP3002) for analog soil/moisture sensors on RPi, sensor signal conditioning
 tags: [adc-dac, sensors, signal-conditioning]
+main_tags: [adc-dac]
 key_ics: [MCP3002]
 outline:
   width_mm: 65.0

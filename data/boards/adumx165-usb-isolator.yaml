@@ -4,6 +4,7 @@ source: acha666/ADUMx165_USB_Isolator
 format: kicad8
 description: Isolated USB 2.0 High-Speed 480 Mbps (ADUM3165, 3.75kV)
 tags: [isolation, power-supply, usb]
+main_tags: [isolation]
 key_ics: [SN6505B]
 outline:
   width_mm: 50.0

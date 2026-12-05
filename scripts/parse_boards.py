@@ -104,6 +104,7 @@ class BoardData:
     format: str
     description: str = ""
     tags: list[str] = field(default_factory=list)
+    main_tags: list[str] = field(default_factory=list)  # the tags its name or opening phrase names: its main job
     key_ics: list[str] = field(default_factory=list)
     components: list[Component] = field(default_factory=list)
     nets: list[Net] = field(default_factory=list)
@@ -295,6 +296,15 @@ def extract_tags(key_coverage: str) -> list[str]:
                 tags.append(tag)
                 break
     return sorted(tags)
+
+
+def extract_main_tags(name: str, description: str, tags: list[str]) -> list[str]:
+    """The board's tags that its name or its description's opening phrase names: what it is for. "S3XY
+    BMS" is a battery-management board; a Feather whose opening phrase is its ESP32 has a fuel gauge
+    among its parts, but battery management isn't its job. board_search ranks these first on a tag."""
+    opening = re.split(r"[,;:(]", description or "", maxsplit=1)[0]
+    named = set(extract_tags(f"{name}. {opening}"))
+    return [t for t in tags if t in named]
 
 
 def extract_key_ics(key_coverage: str) -> list[str]:
@@ -3047,6 +3057,8 @@ def board_to_dict(board: BoardData) -> dict:
         d["description"] = board.description
     if board.tags:
         d["tags"] = board.tags
+    if board.main_tags:
+        d["main_tags"] = board.main_tags
     if board.key_ics:
         d["key_ics"] = board.key_ics
     if board.netlist_source:
@@ -3522,6 +3534,8 @@ def process_board(slug: str, board_info: dict, dry_run: bool = False,
     if not key_ics:
         key_ics = _extract_key_ics_from_components(components)
 
+    main_tags = extract_main_tags(board_info["name"], description, tags)
+
     board = BoardData(
         name=board_info["name"],
         slug=slug,
@@ -3532,6 +3546,7 @@ def process_board(slug: str, board_info: dict, dry_run: bool = False,
         format=fmt,
         description=description,
         tags=tags,
+        main_tags=main_tags,
         key_ics=key_ics,
         components=components,
         nets=nets,

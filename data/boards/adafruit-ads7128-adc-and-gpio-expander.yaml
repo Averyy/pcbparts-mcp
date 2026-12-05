@@ -4,6 +4,7 @@ source: adafruit/Adafruit-ADS7128-8-Channel-ADC-and-GPIO-Expander-PCB
 format: eagle
 description: 12-bit 8-channel I2C ADC with GPIO (ADS7128), dual STEMMA QT
 tags: [adc-dac]
+main_tags: [adc-dac]
 key_ics: [ADS7128]
 outline:
   width_mm: 30.48

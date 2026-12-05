@@ -4,6 +4,7 @@ source: tigard-tools/tigard
 format: kicad_legacy
 description: FT2232H dual-channel JTAG/SWD/UART/SPI/I2C, voltage level translation (1.8V-5V)
 tags: [usb]
+main_tags: [usb]
 key_ics: [FT2232H]
 outline:
   width_mm: 46.0

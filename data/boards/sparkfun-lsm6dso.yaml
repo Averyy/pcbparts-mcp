@@ -4,6 +4,7 @@ source: sparkfun/SparkFun_Qwiic_6DoF_LSM6DSO
 format: eagle
 description: LSM6DSO 6-axis IMU, ferrite bead power filter
 tags: [sensors]
+main_tags: [sensors]
 key_ics: [LSM6DSO]
 outline:
   width_mm: 25.4

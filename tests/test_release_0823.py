@@ -8,6 +8,7 @@ from pathlib import Path
 from fastmcp import Client
 import pytest
 
+from conftest import require_stocked
 import pcbparts_mcp.server as server
 from pcbparts_mcp.db import get_db
 from pcbparts_mcp.alternatives import build_response, is_compatible_alternative, score_alternative
@@ -28,6 +29,7 @@ async def local_client():
 
 
 async def test_reported_inductor_call_cannot_recommend_unverified_swap(local_client):
+    require_stocked("C913245", "C53308978", min_stock=100)  # the call's min_stock
     reply = await local_client.call_tool("jlc_find_alternatives", {
         "lcsc": "C913245", "same_package": True, "min_stock": 100,
         "placements_per_board": 3, "board_quantity": 2, "limit": 5,
@@ -50,6 +52,7 @@ async def test_reported_inductor_call_cannot_recommend_unverified_swap(local_cli
 
 
 def test_response_builder_enforces_verification_boundary():
+    require_stocked("C913245", "C53308978")
     db = get_db()
     original, candidate = (db.get_by_lcsc(code) for code in ("C913245", "C53308978"))
     eligible, info = is_compatible_alternative(original, candidate, original["subcategory"])
@@ -63,6 +66,7 @@ def test_response_builder_enforces_verification_boundary():
 
 
 def test_datasheet_evidence_survives_annotation_and_is_not_a_catalog_override():
+    require_stocked("C53308978")
     part = get_db().get_by_lcsc("C53308978")
     before = deepcopy(part)
     annotate_catalog(part)
@@ -78,6 +82,7 @@ def test_datasheet_evidence_survives_annotation_and_is_not_a_catalog_override():
 
 
 def test_matching_catalog_numbers_without_document_conditions_stay_unknown():
+    require_stocked("C913245", "C5139901", "C53308978")
     db = get_db()
     original, candidate = (db.get_by_lcsc(code) for code in ("C913245", "C5139901"))
     eligible, info = is_compatible_alternative(original, candidate, original["subcategory"])
@@ -90,6 +95,7 @@ def test_matching_catalog_numbers_without_document_conditions_stay_unknown():
 
 
 async def test_bav99_loading_conditions_and_catalog_filter(local_client):
+    require_stocked("C2500", "C109218")
     result = (await local_client.call_tool("jlc_get_part", {"lcsc": "C2500"})).structured_content
     assert result["specs"]["Current - Rectified"] == "125mA"
     assert "how many diodes are loaded" in result["specs_note"]

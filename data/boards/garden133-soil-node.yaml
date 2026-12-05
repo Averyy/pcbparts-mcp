@@ -5,6 +5,7 @@ format: kicad9
 description: 'Solar/LiPo garden soil-moisture LoRa node (ESP32-WROOM-32): capacitive moisture-sensor connector with AO3401A
   power gating'
 tags: [battery-charging, lora, power-supply, sensors]
+main_tags: [battery-charging, lora]
 key_ics: [ESP32-WROOM-32, TP4056, DW01A, MAX40200AUK, SHTC3]
 outline:
   width_mm: 71.12

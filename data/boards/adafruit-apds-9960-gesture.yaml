@@ -4,6 +4,7 @@ source: adafruit/Adafruit-APDS9960-Breakout-PCB
 format: eagle
 description: Gesture/proximity/ALS/color (APDS-9960), IR LED drive
 tags: [sensors]
+main_tags: [sensors]
 key_ics: [APDS-9960]
 outline:
   width_mm: 17.78

@@ -4,6 +4,7 @@ source: blues/note-hardware
 format: kicad9
 description: 'Raspberry Pi HAT carrier for a cellular Notecard (M.2 Key E) with nano-SIM: 3.3 V buck (AP62250) from micro-USB'
 tags: [cellular, power-supply]
+main_tags: [cellular]
 key_ics: [AP62250]
 outline:
   width_mm: 65.0

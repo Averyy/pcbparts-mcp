@@ -4,6 +4,7 @@ source: OLIMEX/MIPI-HDMI
 format: kicad7
 description: LT8912B MIPI-DSI to HDMI converter, multi-rail power (1.8V/3.3V/5V)
 tags: [video]
+main_tags: [video]
 key_ics: [ME2188C50M5G, LT8912B, RCLAMP0524P]
 outline:
   width_mm: 24.0

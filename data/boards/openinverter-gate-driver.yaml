@@ -4,6 +4,7 @@ source: jsphuebner/inverter-hardware
 format: eagle
 description: 'Isolated IGBT gate driver: HCPL3120 optocoupler gate drive, high-side/low-side 3-phase bridge'
 tags: [inverter, isolation]
+main_tags: [isolation]
 key_ics: [HCPL3120]
 outline:
   width_mm: 49.2

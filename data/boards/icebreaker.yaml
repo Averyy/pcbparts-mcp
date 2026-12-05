@@ -4,6 +4,7 @@ source: icebreaker-fpga/icebreaker
 format: kicad8
 description: iCE40UP5K FPGA (open toolchain), FT2232H programming
 tags: [fpga, usb]
+main_tags: [fpga]
 key_ics: [iCE40UP5K, FT2232H]
 outline:
   width_mm: 73.0

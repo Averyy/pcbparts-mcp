@@ -4,6 +4,7 @@ source: adafruit/Adafruit-Sparkle-Motion-PCB
 format: eagle
 description: USB PD sink (HUSB238), I2S MEMS microphone (ICS-43434)
 tags: [audio, usb-pd]
+main_tags: [usb-pd]
 key_ics: [HUSB238, ICS-43434]
 outline:
   width_mm: 50.8

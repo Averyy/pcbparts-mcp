@@ -4,6 +4,7 @@ source: blues/note-hardware
 format: kicad9
 description: BQ24210 LiPo+solar charger, MAX17225 boost
 tags: [battery-charging, esd-protection, power-supply]
+main_tags: [battery-charging]
 key_ics: [BQ24210, TPS62748, MAX17225]
 outline:
   width_mm: 75.0

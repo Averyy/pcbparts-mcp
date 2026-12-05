@@ -5,6 +5,7 @@ format: kicad9
 description: 'Next-gen SDR: FPGA + mixer + clock gen + image reject filters on top of HackRF One''s RF chain. Codename "praline".
   Most complex RF board in the set.'
 tags: [fpga, rf-sdr]
+main_tags: [rf-sdr]
 key_ics: [ICE40UP5K, LPC4330FET180, MXD8546F, MXD8638C, MAX2831]
 outline:
   width_mm: 120.0

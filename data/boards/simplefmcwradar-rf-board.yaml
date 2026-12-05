@@ -4,6 +4,7 @@ source: lukeweston/SimpleFMCWRadar
 format: eagle
 description: '5.8 GHz FMCW radar RF board: HMC431 VCO, HMC717 LNA'
 tags: [rf-sdr, radar-fmcw]
+main_tags: [rf-sdr]
 key_ics: [HMC431, HMC717, HMC219]
 outline:
   width_mm: 45.09

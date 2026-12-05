@@ -4,6 +4,7 @@ source: Reid-n0rc/ADS-B_LNA_Project
 format: eagle
 description: '1090MHz ADS-B frontend: BFP420 RF transistor LNA, passive matching network (0402/0603/0805)'
 tags: [rf-sdr]
+main_tags: [rf-sdr]
 key_ics: [BFP420]
 outline:
   width_mm: 105.25

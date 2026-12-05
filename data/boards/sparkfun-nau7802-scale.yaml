@@ -4,6 +4,7 @@ source: sparkfun/Qwiic_Scale
 format: eagle
 description: 24-bit bridge ADC (NAU7802) for load cells/strain gauges, Wheatstone bridge excitation
 tags: [adc-dac, signal-conditioning]
+main_tags: [adc-dac]
 key_ics: [NAU7802]
 outline:
   width_mm: 25.4

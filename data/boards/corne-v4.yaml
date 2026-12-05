@@ -4,6 +4,7 @@ source: foostan/crkbd
 format: kicad7
 description: RP2040 split keyboard, W25Q128 flash
 tags: [esd-protection, keyboard, led-driver]
+main_tags: [keyboard]
 key_ics: [RP2040, W25Q128]
 outline:
   width_mm: 277.23

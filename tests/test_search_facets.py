@@ -13,6 +13,8 @@ from pcbparts_mcp.search.diagnostics import (
 )
 from pcbparts_mcp.search.engine import CompiledSearch
 
+from conftest import require_stocked
+
 
 CASES = [
     {"query": "100nF 0402 capacitor"},
@@ -142,6 +144,8 @@ async def test_strict_error_has_no_exact_facets():
 
 @pytest.mark.parametrize("query", ["FUSB302B USB PD", "nSMD005/60V 1206 fuse"])
 async def test_part_type_retry_facets_use_kept_mpns(query, monkeypatch):
+    if query.startswith("nSMD005"):  # its retry finds only these 60 V resettable fuses
+        require_stocked("C2830235", "C70064", "C22435712", "C3035892", "C2924934")
     monkeypatch.setattr(facet_work, "FACET_SECONDS", 5)
     result = await call(query=query, facets=True, limit=1)
     assert "dropped_part_type" in result["relaxed"]

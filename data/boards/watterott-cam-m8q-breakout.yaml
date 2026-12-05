@@ -4,6 +4,7 @@ source: watterott/CAM-M8Q-Breakout
 format: eagle
 description: GNSS antenna module breakout (CAM-M8Q) with RF in/out U.FL connectors, backup battery holder
 tags: [gps-gnss]
+main_tags: [gps-gnss]
 key_ics: [CAM-M8Q]
 outline:
   width_mm: 37.0

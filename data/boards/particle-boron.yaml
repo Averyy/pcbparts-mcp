@@ -4,6 +4,7 @@ source: particle-iot/boron
 format: eagle
 description: u-blox LTE-M/NB-IoT modem (SARA-R4) with BLE MCU (nRF52840), single-cell charger and power-path PMIC (BQ24195L)
 tags: [battery-charging, battery-management, bluetooth, cellular, nfc-rfid, power-supply]
+main_tags: [cellular]
 key_ics:
 - SARA-R4
 - nRF52840

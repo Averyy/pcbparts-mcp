@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PCB Parts MCP Server - Search Electronic Components in Claude & Cursor</title>
-    <meta name="description" content="PCB Parts MCP server for Claude, Cursor, and AI coding assistants. Search JLCPCB parts and check live stock and pricing on JLCPCB, Mouser, and DigiKey, with datasheets and KiCad footprints. No API key required.">
-    <meta name="keywords" content="PCB Parts, MCP, MCP server, JLCPCB parts, Mouser parts, DigiKey parts, electronic components, PCB assembly, SMT parts, Claude MCP, Cursor MCP, AI coding, LCSC parts, KiCad footprints, ESP32, STM32, capacitors, resistors, Model Context Protocol">
+    <title>PCB Parts MCP Server - Search Electronic Components in Claude & Grok Build</title>
+    <meta name="description" content="PCB Parts MCP server for Claude, Grok Build, and AI coding assistants. Search JLCPCB parts and check live stock and pricing on JLCPCB, Mouser, and DigiKey, with datasheets and KiCad footprints. No API key required.">
+    <meta name="keywords" content="PCB Parts, MCP, MCP server, JLCPCB parts, Mouser parts, DigiKey parts, electronic components, PCB assembly, SMT parts, Claude MCP, Grok Build MCP, Cursor MCP, AI coding, LCSC parts, KiCad footprints, ESP32, STM32, capacitors, resistors, Model Context Protocol">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://pcbparts.dev/">
     <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -22,7 +22,7 @@
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://pcbparts.dev/">
-    <meta property="og:title" content="PCB Parts MCP Server - Search Electronic Components in Claude & Cursor">
+    <meta property="og:title" content="PCB Parts MCP Server - Search Electronic Components in Claude & Grok Build">
     <meta property="og:description" content="Search JLCPCB parts and check live stock and pricing on JLCPCB, Mouser, and DigiKey via MCP. Datasheets and KiCad footprints too.">
     <meta property="og:image" content="https://pcbparts.dev/pcbparts-og.png">
     <meta property="og:image:width" content="3408">
@@ -33,7 +33,7 @@
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="PCB Parts MCP Server - Search Electronic Components in Claude & Cursor">
+    <meta name="twitter:title" content="PCB Parts MCP Server - Search Electronic Components in Claude & Grok Build">
     <meta name="twitter:description" content="Search JLCPCB parts and check live stock and pricing on JLCPCB, Mouser, and DigiKey via MCP. Datasheets and KiCad footprints too.">
     <meta name="twitter:image" content="https://pcbparts.dev/pcbparts-og.png">
     <meta name="twitter:image:alt" content="PCB Parts MCP - Electronic component search for AI coding tools">
@@ -857,7 +857,12 @@
             font-size: 0.65rem;
             color: #555;
             letter-spacing: 0.06em;
-            text-transform: uppercase;
+            /* titles are file paths, which are case-sensitive: shown as typed, not in capitals.
+               A long path shortens on a phone instead of pushing Copy out of the box */
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
         .copy-btn {
@@ -1146,6 +1151,9 @@
             .bento-right { grid-template-columns: 1fr; }
             .hero h1 { font-size: 1.6rem; }
             .terminal-body { font-size: 1rem; height: 320px; }
+            /* room for the longest setup path: the window dots go, the spacing tightens */
+            .code-block-header .dots { display: none; }
+            .code-block-header .title { letter-spacing: 0; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -1797,7 +1805,7 @@
                 <h1>Electronic component search<br>for <span class="copper">AI coding tools</span></h1>
 
                 <p class="hero-subtitle">
-                    Search 630K+ in-stock JLCPCB parts, then check live stock and pricing on JLCPCB, Mouser, and DigiKey. Datasheets and KiCad footprints included. No API key needed.
+                    Search 650K+ in-stock JLCPCB parts, then check live stock and pricing on JLCPCB, Mouser, and DigiKey. Datasheets and KiCad footprints included. No API key needed.
                 </p>
 
                 <div class="hero-cta">
@@ -1807,7 +1815,7 @@
                     <button class="btn-copy" onclick="copyInstall()" aria-label="Copy install command to clipboard"><span class="btn-text-full">Copy</span><span class="btn-text-short">Copy</span></button>
                 </div>
 
-                <p class="hero-link">Or see <a href="#setup">other install methods</a> for Cursor, Claude Desktop & more</p>
+                <p class="hero-link">Or see <a href="#setup">other install methods</a> for Grok Build, Claude Desktop & more</p>
 
                 <!-- Terminal Demo -->
                 <div class="terminal-section">
@@ -1877,9 +1885,9 @@
                     <div class="tabs" role="tablist" aria-label="Installation methods">
                         <button class="tab active" id="tab-claude-code" data-tab="claude-code" role="tab" aria-selected="true" aria-controls="claude-code">Claude Code</button>
                         <button class="tab" id="tab-claude-desktop" data-tab="claude-desktop" role="tab" aria-selected="false" aria-controls="claude-desktop">Desktop</button>
-                        <button class="tab" id="tab-cursor" data-tab="cursor" role="tab" aria-selected="false" aria-controls="cursor">Cursor</button>
+                        <button class="tab" id="tab-cursor" data-tab="cursor" role="tab" aria-selected="false" aria-controls="cursor">Grok Build</button>
                         <button class="tab" id="tab-vscode" data-tab="vscode" role="tab" aria-selected="false" aria-controls="vscode">VSCode</button>
-                        <button class="tab" id="tab-copilot-xcode" data-tab="copilot-xcode" role="tab" aria-selected="false" aria-controls="copilot-xcode">Xcode</button>
+                        <button class="tab" id="tab-antigravity" data-tab="antigravity" role="tab" aria-selected="false" aria-controls="antigravity">Antigravity</button>
                     </div>
                 </div>
 
@@ -1985,19 +1993,18 @@
                     </div>
                 </div>
 
-                <div id="copilot-xcode" class="tab-content" role="tabpanel" aria-labelledby="tab-copilot-xcode">
+                <div id="antigravity" class="tab-content" role="tabpanel" aria-labelledby="tab-antigravity">
                     <div class="code-block">
                         <div class="code-block-header">
                             <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
-                            <span class="title">Copilot for Xcode → Extensions</span>
+                            <span class="title">~/.gemini/config/mcp_config.json</span>
                             <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy code to clipboard">Copy</button>
                         </div>
                         <div class="code-block-body">
                             <pre>{
   <span class="str">"mcpServers"</span>: {
     <span class="str">"pcbparts"</span>: {
-      <span class="str">"command"</span>: <span class="str">"npx"</span>,
-      <span class="str">"args"</span>: [<span class="str">"-y"</span>, <span class="str">"mcp-remote"</span>, <span class="str">"https://pcbparts.dev/mcp"</span>]
+      <span class="str">"serverUrl"</span>: <span class="str">"https://pcbparts.dev/mcp"</span>
     }
   }
 }</pre>
@@ -2063,7 +2070,7 @@
                         <div class="bento-card" data-ref="U4">
                             <span class="card-icon">📦</span>
                             <h3>7M+ Parts</h3>
-                            <p>The full JLCPCB catalog, with 630K+ in-stock parts searchable by spec. Capacitors, resistors, MCUs, connectors across 45+ categories.</p>
+                            <p>The full JLCPCB catalog, with 650K+ in-stock parts searchable by spec. Capacitors, resistors, MCUs, connectors across 45+ categories.</p>
                         </div>
 
                         <div class="bento-card" data-ref="U5">
@@ -2123,7 +2130,7 @@
                         <a href="mailto:info@pcbparts.dev">info@pcbparts.dev</a>
                     </div>
                 </div>
-                <p>&copy; <span id="current-year"></span> PCB Parts MCP. An independent project run by Avery L. Not affiliated with or endorsed by JLCPCB, EasyEDA, Mouser, DigiKey, or SamacSys.</p>
+                <p>&copy; <span id="current-year"></span> PCB Parts MCP. An independent project run by Avery Levitt. Not affiliated with or endorsed by JLCPCB, EasyEDA, Mouser, DigiKey, or SamacSys.</p>
                 <p>Component data comes from JLCPCB's parts library, EasyEDA, Mouser Electronics, DigiKey, and SamacSys ComponentSearchEngine. All product names, logos, and trademarks are property of their respective owners.</p>
                 <p>For official parts information, visit <a href="https://jlcpcb.com/parts" target="_blank">jlcpcb.com/parts</a>, <a href="https://www.mouser.com" target="_blank">mouser.com</a>, or <a href="https://www.digikey.com" target="_blank">digikey.com</a>.</p>
             </div>

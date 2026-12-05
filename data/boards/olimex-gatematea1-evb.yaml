@@ -5,6 +5,7 @@ format: kicad7
 description: Cologne Chip GateMate FPGA (CCGM1A1) in FBGA-324 with USB JTAG loader and companion MCU (RP2040) wired to the
   FPGA JTAG and GPIOs
 tags: [fpga, level-shifting, power-supply]
+main_tags: [fpga]
 key_ics: [CCGM1A1, RP2040]
 outline:
   width_mm: 120.0

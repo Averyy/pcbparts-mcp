@@ -18,6 +18,13 @@ from pcbparts_mcp.parsers import (
 from pcbparts_mcp.search.engine import _range_passes
 from pcbparts_mcp.subcategory_aliases import SUBCATEGORY_ALIASES, SUBCATEGORY_GROUPS
 
+from conftest import require_stocked
+
+# The 60 V resettable fuses "nSMD005/60V 1206 fuse" finds after dropping its part type
+NSMD005_60V_FUSES = ("C2830235", "C70064", "C22435712", "C3035892", "C2924934")
+# The only basic or preferred 10k 0603 resistor: without it "basic 10k resistor 0603" relaxes the tier
+BASIC_10K_0603 = "C25804"
+
 SUBCATEGORIES = {
     info["name"].lower()
     for info in json.loads((Path(__file__).parent.parent / "data" / "subcategories.json").read_text(encoding="utf-8")).values()
@@ -644,11 +651,10 @@ class TestFuseRatings:
                 assert parse_voltage(part["specs"]["Voltage - Max"]) >= voltage
 
     async def test_cross_family_retry_remaps_voltage(self):
+        require_stocked(*NSMD005_60V_FUSES)
         result = await search("nSMD005/60V 1206 fuse", limit=100)
         assert result["total"] == 5
-        assert {p["lcsc"] for p in result["results"]} == {
-            "C2830235", "C70064", "C22435712", "C3035892", "C2924934",
-        }
+        assert {p["lcsc"] for p in result["results"]} == set(NSMD005_60V_FUSES)
         assert result["relaxed"]["dropped_part_type"] == "Disposable fuses"
         assert {"name": "Voltage - Max", "op": ">=", "value": "60V", "subcategory": "Resettable Fuses"} in result["filters_applied"]["spec_filters"]
         for part in result["results"]:
@@ -984,6 +990,8 @@ class TestConnectorRequirements:
         ("pin header 2.54mm 8 pin", "Number of Pins", 8, 2.54, None),
     ])
     async def test_every_part_meets_pins_and_pitch(self, query, attribute, pins, pitch, series):
+        if series == "SH":
+            require_stocked("C160404")  # SM04B-SRSS-TB, the catalog's only JST-made SH 4-pin part
         result = await search(query, limit=100)
         assert result["total"] > 0
         applied = {f["name"] for f in result["filters_applied"]["spec_filters"]}
@@ -1220,6 +1228,7 @@ class TestWrongResults:
 
     async def test_p_channel_includes_polarity_from_number(self):
         """AO3401A's Type is "-"; it says 1 P-Channel in Number."""
+        require_stocked("C15127")
         result = await search("P-channel MOSFET SOT-23", library_type="basic")
         assert "C15127" in [p["lcsc"] for p in result["results"]]
 
@@ -1260,6 +1269,7 @@ class TestWrongResults:
 
     async def test_np0_finds_c0g(self):
         """C0G, NP0 and COG are one dielectric; the basic 47pF part (C1671) is listed as C0G."""
+        require_stocked("C1671")
         result = await search("47pF NP0 0603", library_type="basic")
         assert "C1671" in [p["lcsc"] for p in result["results"]]
 
@@ -1583,6 +1593,8 @@ class TestBatch2B:
 
     @pytest.mark.parametrize("phrase,library", [("basic", "basic"), ("basic part", "basic"), ("no assembly fee", "no_fee"), ("no fee", "no_fee"), ("preferred", "preferred")])
     async def test_library_words(self, phrase, library):
+        if library != "preferred":
+            require_stocked(BASIC_10K_0603)
         result = await search(f"{phrase} resistor" if library == "preferred" else f"{phrase} 10k resistor 0603")
         assert result["total"] > 0
         assert result["parsed"]["detected"]["library_type"] == library
@@ -1661,6 +1673,8 @@ class TestBatch2B:
         ("supercapacitor charging IC", None), ("supercapacitor balancing", "CN3125"), ("CN3125 supercapacitor", "CN3125"),
     ])
     async def test_supercapacitor_word_still_finds_other_parts(self, query, model):
+        if model:
+            require_stocked(mpns=(model,))
         result = await search(query)
         assert result["total"] > 0 and "hint" not in result
         assert not any("capacitor" in p["subcategory"].lower() for p in result["results"])
@@ -1670,6 +1684,7 @@ class TestBatch2B:
     async def test_library_schema_allows_alias_normalization(self):
         from fastmcp import Client
 
+        require_stocked(BASIC_10K_0603)
         async with Client(server.mcp) as client:
             tools = await client.list_tools()
             schema = next(t.inputSchema for t in tools if t.name == "jlc_search")
@@ -1729,6 +1744,7 @@ class TestShortenedOrderingCodes:
         ("WS2812B-2020-V6", ("5050",)),
     ])
     async def test_every_result_has_the_right_match_group(self, query, forbidden):
+        require_stocked(mpns=(query,))  # a "full" match needs the requested part itself
         result = await search(query, limit=100)
         counts = result["mpn_matches"]
         assert counts["part_number"] == query
@@ -1847,6 +1863,7 @@ class TestRelease074:
         assert all(p["lcsc"] == "C1815" or "C1815" in p["model"].upper() for p in result["results"])
 
     async def test_several_lcsc_codes(self):
+        require_stocked("C1525", "C25804")
         assert (await search("C1525 C25804"))["total"] == 0  # every term, like any other query
         either = await search("C1525 C25804", match_all_terms=False)
         assert {p["lcsc"] for p in either["results"]} <= {"C1525", "C25804"} and either["total"]

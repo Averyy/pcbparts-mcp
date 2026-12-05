@@ -4,6 +4,7 @@ source: adafruit/Adafruit-Feather-RP2040-USB-Host-PCB
 format: eagle
 description: USB host via RP2040 PIO, USB-A connector
 tags: [esd-protection, usb]
+main_tags: [usb]
 key_ics: [RP2040]
 outline:
   width_mm: 50.8

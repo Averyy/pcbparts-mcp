@@ -4,6 +4,7 @@ source: softerhardware/Hermes-Lite2
 format: kicad_legacy
 description: 'FPGA SDR transceiver (0.5-30 MHz): AD9866 direct-sampling, Cyclone IV FPGA'
 tags: [ethernet, fpga, relay, rf-sdr]
+main_tags: [fpga, rf-sdr]
 key_ics: [AD9866]
 outline:
   width_mm: 99.95

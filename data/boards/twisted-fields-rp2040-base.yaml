@@ -4,6 +4,7 @@ source: Twisted-Fields/rp2040-motor-controller
 format: kicad8
 description: RP2040 MCU board with CAN bus for modular robot motor control, distributed architecture
 tags: [can-bus, motor-control, robotics]
+main_tags: [can-bus, motor-control, robotics]
 key_ics: [RP2040]
 outline:
   width_mm: 94.4

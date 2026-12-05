@@ -4,6 +4,7 @@ source: adafruit/Adafruit-Feather-M0-WiFi-WINC1500-PCB
 format: eagle
 description: ATSAMD21G18 + ATWINC1500 WiFi module, Feather form factor
 tags: [wifi]
+main_tags: [wifi]
 key_ics: [ATSAMD21G18, ATWINC1500]
 outline:
   width_mm: 57.39

@@ -4,6 +4,7 @@ source: sparkfun/SparkFun_IoT_Brushless_Motor_Driver
 format: eagle
 description: BLDC motor (TMC6300), 3-phase current sense (INA240 x3)
 tags: [current-sensing, inverter, motor-control, sensors]
+main_tags: [motor-control]
 key_ics: [ESP32-WROOM-32D, TMC6300]
 outline:
   width_mm: 85.09

@@ -11,6 +11,7 @@ tags:
 - power-supply
 - sensors
 - usb
+main_tags: [gps-gnss]
 key_ics: [mosaic-T, STP3593LF, ESP32-WROVER-IE, KSZ8041NL, LTC4418, DP5305]
 outline:
   width_mm: 151.9

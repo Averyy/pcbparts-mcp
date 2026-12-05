@@ -4,6 +4,7 @@ source: OLIMEX/USB-GIGABIT
 format: kicad7
 description: USB 3.0 Type-A to Gigabit Ethernet adapter with USB-Ethernet controller (RTL8153VC), 1.2 V core buck (SY8089AAAC)
 tags: [ethernet, power-supply]
+main_tags: [ethernet]
 key_ics: [RTL8153VC, SY8089AAAC]
 outline:
   width_mm: 51.5

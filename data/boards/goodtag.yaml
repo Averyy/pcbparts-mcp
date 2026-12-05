@@ -4,6 +4,7 @@ source: travisgoodspeed/goodtag
 format: kicad_legacy
 description: 'NFC Type V tag (RF430FRL152H): NFC energy harvesting, antenna matching'
 tags: [energy-harvesting, nfc-rfid, sensors]
+main_tags: [nfc-rfid]
 key_ics: [RF430FRL152H]
 outline:
   width_mm: 85.6

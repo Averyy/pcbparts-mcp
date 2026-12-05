@@ -4,6 +4,18 @@ Notable changes to PCB Parts MCP, newest first.
 
 Versions follow semver. While the project is in beta (0.x), a minor release such as 0.7.0 can change replies; its **Breaking** section lists what to check. Patch releases don't change tool names, arguments or reply fields, except where noted. Entries before 0.6.0 are brief; the commit history has the details. Each version is tagged `vX.Y.Z`; from 0.10.5 only minor and major versions are GitHub releases, with every entry since the last one as the notes (0.8.21 to 0.10.4: every version).
 
+## 0.10.19 (2026-12-04)
+
+### Added
+
+- **Usage stats**: estimated daily users per Eastern day, in all, per app, and split between apps used directly and apps that use the server inside another product.
+- **Antigravity**: plugin package in `antigravity-plugin/`, and setup steps on the website, in the README and in llms.txt.
+
+### Changed
+
+- **Setup**: Cursor is now listed as Grok Build; Copilot for Xcode instructions removed; the website shows setup file paths in their real case.
+- **`board_search`**: a `tag` search without `query` lists boards made for that job first (a dedicated charger for `battery-charging`), then boards with fewer tags, instead of the largest boards first.
+
 ## 0.10.18 (2026-12-02)
 
 ### Added

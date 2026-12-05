@@ -4,6 +4,7 @@ source: mgwalkerjr95/logic-boole-16
 format: kicad10
 description: '16-channel 200 MS/s USB 3 logic analyzer that also mounts as a Raspberry Pi HAT+: USB3 FX3 controller (CYUSB3014)'
 tags: [debug-tool, esd-protection, fpga, signal-conditioning]
+main_tags: [debug-tool]
 key_ics: [CYUSB3014, XC6SLX9-2TQG144C, MX3502S, TLV3502AIDR, HD3SS3212, LM66100]
 outline:
   width_mm: 82.0

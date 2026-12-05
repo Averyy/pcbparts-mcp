@@ -4,6 +4,7 @@ source: EzerLonginus/TPA3116_Audio_Amplifier
 format: eagle
 description: "Stereo and subwoofer speaker amplifier (TPA3116D2), 2\xD750W stereo or 100W mono BTL"
 tags: [audio]
+main_tags: [audio]
 key_ics: [TPA3116D2]
 outline:
   width_mm: 107.04

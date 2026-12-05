@@ -4,6 +4,7 @@ source: CoolNamesAllTaken/adsbee
 format: kicad7
 description: 'Complete 1090MHz ADS-B RF frontend: SAW-6 bandpass filter, BGA2818 wideband LNA'
 tags: [rf-sdr]
+main_tags: [rf-sdr]
 key_ics: [BGA2818]
 outline:
   width_mm: 44.0

@@ -4,6 +4,7 @@ source: greatscottgadgets/urti-mainboard
 format: kicad7
 description: 'SDR mainboard of URTI (Universal Radio Test Instrument): FPGA (ECP5), 2.4 GHz RF transceiver (MAX2831)'
 tags: [adc-dac, fpga, rf-sdr]
+main_tags: [rf-sdr]
 key_ics:
 - ECP5
 - MAX2831

@@ -4,6 +4,7 @@ source: mort13/mutable_eurorack_kicad
 format: kicad7
 description: 'Eurorack digital macro oscillator: STM32F3, PCM5100A DAC output stage'
 tags: [adc-dac, audio, eurorack]
+main_tags: [audio, eurorack]
 key_ics: [STM32F3, PCM5100A]
 outline:
   width_mm: 59.03

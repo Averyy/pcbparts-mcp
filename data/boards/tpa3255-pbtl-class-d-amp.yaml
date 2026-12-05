@@ -4,6 +4,7 @@ source: EliMattingly22/TPA3255_ClassD_PBTL
 format: kicad8
 description: "Class D mono amplifier (TPA3255) in PBTL mode, 300\u2013600W output"
 tags: [audio]
+main_tags: [audio]
 key_ics: [TPA3255]
 outline:
   width_mm: 140.0

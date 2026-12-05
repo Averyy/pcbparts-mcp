@@ -4,6 +4,7 @@ source: bluerobotics/BlueESC
 format: eagle
 description: Underwater BLDC ESC for marine thrusters/ROVs, SimonK firmware compatible
 tags: [motor-control, underwater]
+main_tags: [motor-control]
 key_ics: [ATMEGA168, ACS711]
 outline:
   width_mm: 49.48

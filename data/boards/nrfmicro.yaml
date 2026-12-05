@@ -4,6 +4,7 @@ source: joric/nrfmicro
 format: kicad6
 description: 'nRF52840 Pro Micro keyboard controller: BLE module (E73-2G4M08S1C), LiPo charger (TP4054)'
 tags: [battery-charging, bluetooth, keyboard, power-supply]
+main_tags: [keyboard]
 key_ics: [E73-2G4M08S1C, TP4054, nRF52840]
 outline:
   width_mm: 18.06

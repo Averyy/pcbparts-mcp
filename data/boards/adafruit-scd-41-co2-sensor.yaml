@@ -4,6 +4,7 @@ source: adafruit/Adafruit-SCD-4x-PCB
 format: eagle
 description: NDIR CO2 + temp + humidity (Sensirion SCD-41), AP2112K LDO
 tags: [level-shifting, power-supply, sensors]
+main_tags: [sensors]
 key_ics: [SCD-41, AP2112K]
 outline:
   width_mm: 25.4

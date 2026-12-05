@@ -451,6 +451,7 @@ def _build_tables(
         CREATE TABLE board_tags (
             board_id INTEGER NOT NULL REFERENCES boards(id),
             tag TEXT NOT NULL,
+            main INTEGER NOT NULL DEFAULT 0,  -- 1: its name or opening phrase names it (main_tags)
             PRIMARY KEY (board_id, tag)
         );
 
@@ -495,6 +496,7 @@ def _build_tables(
         fmt = board.get("format", "")
         description = board.get("description", "")
         tags = board.get("tags", []) or []
+        main_tags = set(board.get("main_tags", []) or [])
         key_ics = board.get("key_ics", []) or []
         components = board.get("components", []) or []
         nets = board.get("nets", []) or []
@@ -544,7 +546,7 @@ def _build_tables(
         board_id = conn.execute("SELECT last_insert_rowid()").fetchone()[0]
 
         for tag in tags:
-            tag_rows.append((board_id, tag))
+            tag_rows.append((board_id, tag, int(tag in main_tags)))
         for ic in key_ics:
             key_ic_rows.append((board_id, ic))
         for comp in components:
@@ -565,7 +567,7 @@ def _build_tables(
                 json.dumps(comp["nc_pins"]) if comp.get("nc_pins") else None,
             ))
 
-    conn.executemany("INSERT INTO board_tags (board_id, tag) VALUES (?, ?)", tag_rows)
+    conn.executemany("INSERT INTO board_tags (board_id, tag, main) VALUES (?, ?, ?)", tag_rows)
     conn.executemany("INSERT INTO board_key_ics (board_id, ic) VALUES (?, ?)", key_ic_rows)
     conn.executemany(
         """INSERT INTO board_components (board_id, ref, value, footprint, description,

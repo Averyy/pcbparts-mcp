@@ -4,6 +4,7 @@ source: CyberHooves/0000.0123
 format: kicad8
 description: "Stereo Class D amplifier (TPA3255) with dual-rail \xB115V supply, TL072 balanced input stage"
 tags: [audio]
+main_tags: [audio]
 key_ics: [TPA3255]
 outline:
   width_mm: 110.0

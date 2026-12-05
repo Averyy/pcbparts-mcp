@@ -4,6 +4,7 @@ source: sparkfun/Motor_Driver-Dual_TB6612FNG
 format: eagle
 description: TB6612FNG dual H-bridge, 1.2A continuous per motor
 tags: [motor-control]
+main_tags: [motor-control]
 key_ics: [TB6612FNG]
 outline:
   width_mm: 20.32

@@ -4,6 +4,7 @@ source: OLIMEX/BB-ADS1262
 format: kicad_legacy
 description: 32-bit precision ADC (ADS1262), split GNDA/GNDD ground planes
 tags: [adc-dac]
+main_tags: [adc-dac]
 key_ics: [ADS1262]
 outline:
   width_mm: 46.99

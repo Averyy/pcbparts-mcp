@@ -1395,6 +1395,18 @@ class TestJunkRefPlaceholders:
         assert not self.is_junk("R10")
 
 
+def test_main_tags_are_what_the_name_or_opening_phrase_names():
+    """A board's main job (board_search ranks it first on that tag): S3XY's name says BMS; a Feather's
+    opening phrase is its MCU, so its fuel gauge doesn't make it a battery-management board."""
+    from parse_boards import extract_main_tags
+    assert extract_main_tags("S3XY BMS Tesla Retrofit", "Battery management system (BQ79616), isoSPI, CAN",
+                             ["battery-management", "can-bus", "isolation"]) == ["battery-management"]
+    assert extract_main_tags("Adafruit ESP32-C6 Feather", "ESP32-C6 module, LiPo charger (MCP73831), fuel gauge (MAX17048)",
+                             ["battery-charging", "battery-management", "wifi"]) == []
+    assert extract_main_tags("Soldered BQ24295 charger", "PMIC charger + boost output (BQ24295), load switch",
+                             ["battery-charging", "power-supply"]) == ["battery-charging", "power-supply"]
+
+
 class TestKeyIcsFromCoverage:
     def test_nordic_names_in_nordic_case(self):
         # The parenthesized-name rule needs a capital first letter: "(nPM1300)" and the nRF53/54/91

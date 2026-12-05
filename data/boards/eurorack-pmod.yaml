@@ -4,6 +4,7 @@ source: apfaudio/eurorack-pmod
 format: kicad9
 description: 'Eurorack module for FPGA boards over PMOD: 4-in/4-out DC-coupled 192 kHz audio codec (AK4619VN)'
 tags: [audio, eurorack, fpga, led-driver, power-supply, signal-conditioning]
+main_tags: [audio, eurorack, fpga]
 key_ics: [AK4619VN, PCA9557, PCA9635, CY8CMBR3116]
 outline:
   width_mm: 31.73

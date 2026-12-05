@@ -4,6 +4,7 @@ source: sparkfun/Qwiic_GPS-RTK2
 format: eagle
 description: u-blox ZED-F9P multi-band L1/L2 RTK GNSS, centimeter-level accuracy
 tags: [gps-gnss]
+main_tags: [gps-gnss]
 key_ics: [ZED-F9P]
 outline:
   width_mm: 43.18

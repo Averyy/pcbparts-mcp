@@ -4,6 +4,7 @@ source: clowrey/S3XY-BMS-PCB
 format: kicad10
 description: 'CellKeeper rev 1.1 BMS controller for Tesla Model 3/Y 400 V packs: main and supervisor MCUs (RP2354B)'
 tags: [adc-dac, battery-management, current-sensing, isolation, power-supply, sensors]
+main_tags: [battery-management]
 key_ics: [RP2354B, INA228]
 outline:
   width_mm: 260.0

@@ -4,6 +4,7 @@ source: PX4/Hardware
 format: eagle
 description: Optical flow camera sensor for drone position hold, sonar interface
 tags: [drone-uav, sensors]
+main_tags: [drone-uav, sensors]
 key_ics: [STM32F407, MT9V034, L3GD20]
 outline:
   width_mm: 35.0

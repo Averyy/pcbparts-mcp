@@ -4,6 +4,7 @@ source: mitra42/frugal-iot-hw-lora
 format: kicad10
 description: 'ESP32-S3 LoRa sensor node: MCU module (ESP32-S3-WROOM-1U) with U.FL antenna'
 tags: [battery-charging, energy-harvesting, lora, power-supply, rs485, sensors]
+main_tags: [lora, sensors]
 key_ics: [ESP32-S3-WROOM-1U, RT9080-33, TP4056, XB5353A, SP3485EN, SX1262]
 outline:
   width_mm: 84.0

@@ -19,7 +19,7 @@ from pathlib import Path
 import httpx
 import pytest
 
-from conftest import write_catalog_category
+from conftest import _stocked, first_stocked, require_stocked, write_catalog_category
 from pcbparts_mcp import db as db_module
 from pcbparts_mcp import db_worker, server
 from pcbparts_mcp.db import ComponentDatabase
@@ -98,14 +98,16 @@ class WatchedCondition(threading.Condition):
 async def test_two_queries_are_inside_sqlite_at_once():
     """Each query blocks inside SQLite until the other's has started: only possible when two
     worker threads query at the same moment, each on its own connection."""
+    code = first_stocked("C2040", "C17414", "C17513")  # any listed part
+    require_stocked(mpns=("LM358DR",))
     database = ComponentDatabase()
     met = []
     database.set_trace_callback(first_statement_meets(threading.Barrier(2), met))
     try:
-        first, second = await asyncio.gather(run_db(COMPONENT_POOL, database.get_by_lcsc, "C2040"),
+        first, second = await asyncio.gather(run_db(COMPONENT_POOL, database.get_by_lcsc, code),
                                              run_db(COMPONENT_POOL, database.get_by_mpn, "LM358DR"))
         assert met == [True, True]
-        assert first["lcsc"] == "C2040" and second
+        assert first["lcsc"] == code and second
         assert len(database._connections) == 2  # one per worker thread
     finally:
         await run_db(COMPONENT_POOL, database.close)
@@ -114,6 +116,7 @@ async def test_two_queries_are_inside_sqlite_at_once():
 async def test_quick_lookup_finishes_while_a_slow_search_runs():
     """One worker is held inside a search's query; a part lookup submitted through run_db still
     completes, on another worker, before the search is let go."""
+    require_stocked(mpns=("LM358DR",))
     database = ComponentDatabase()
     expected = database.search(query="LM358", limit=5)
     slow, held, release = threading.local(), threading.Event(), threading.Event()
@@ -175,7 +178,10 @@ async def test_concurrent_answers_match_serial(monkeypatch):
     three workers at once (the first three statements meet inside SQLite, and every cache starts
     empty) as one at a time on another fresh instance."""
     calls = [lambda c=c: server.jlc_search(**c) for c in SEARCHES]
-    calls += [lambda m=m: server.jlc_get_part(mpn=m) for m in MPNS]
+    stocked = _stocked(mpns=MPNS)  # each lookup must find its part: use those still stocked
+    if not stocked:
+        require_stocked(mpns=MPNS)
+    calls += [lambda m=m: server.jlc_get_part(mpn=m) for m in MPNS if m in stocked]
 
     concurrent_db = ComponentDatabase()
     met = []
@@ -338,6 +344,7 @@ async def test_repeated_lifespans_reopen_each_workers_connection(tiny):
 
 async def test_health_shows_a_running_query():
     """/health's database_pressure counts the job a worker is running (run_db's real pressure)."""
+    code = first_stocked("C2040", "C17414", "C17513")  # any listed part
     database = ComponentDatabase()
     held, release = threading.Event(), threading.Event()
     slow = threading.local()
@@ -350,7 +357,7 @@ async def test_health_shows_a_running_query():
     def held_lookup():
         slow.on = True
         try:
-            return database.get_by_lcsc("C2040")
+            return database.get_by_lcsc(code)
         finally:
             slow.on = False
 
@@ -366,5 +373,5 @@ async def test_health_shows_a_running_query():
         assert db_worker.database_pressure.running()[COMPONENT_POOL].running >= 1
     finally:
         release.set()
-        assert (await job)["lcsc"] == "C2040"
+        assert (await job)["lcsc"] == code
         await run_db(COMPONENT_POOL, database.close)

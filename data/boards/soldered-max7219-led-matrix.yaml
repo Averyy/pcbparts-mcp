@@ -4,6 +4,7 @@ source: SolderedElectronics/8x8-LED-matrix-Purple-MAX7219-board-hardware-design
 format: kicad6
 description: "SPI LED matrix driver (MAX7219) \u2014 multiplexed display driving, daisy-chain topology"
 tags: [display]
+main_tags: [display]
 key_ics: [MAX7219]
 outline:
   width_mm: 22.0

@@ -4,6 +4,7 @@ source: leomanangka/esp32-4-channel-relays
 format: kicad7
 description: ESP32-WROOM-32, 4x SRD-05VDC relay with flyback diodes
 tags: [relay]
+main_tags: [relay]
 key_ics: [ESP32-WROOM-32]
 outline:
   width_mm: 83.49

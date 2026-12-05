@@ -4,6 +4,7 @@ source: sparkfun/SparkFun_RTK_Facet_mosaic
 format: kicad8
 description: RTK GNSS receiver main board with mosaic-X5 tri-band module, ESP32 module (ESP32-WROVER-E)
 tags: [battery-charging, battery-management, gps-gnss, power-supply, usb]
+main_tags: [gps-gnss]
 key_ics: [mosaic-X5, ESP32-WROVER-E, USB251xB, MCP73833, MAX17048]
 outline:
   width_mm: 59.5

@@ -4,6 +4,7 @@ source: adafruit/Adafruit-MAX98357-I2S-Amp-Breakout
 format: eagle
 description: MAX98357A I2S Class D mono amp, EMI filtering
 tags: [audio]
+main_tags: [audio]
 key_ics: [MAX98357A]
 outline:
   width_mm: 17.78

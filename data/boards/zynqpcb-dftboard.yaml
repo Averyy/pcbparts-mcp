@@ -4,6 +4,7 @@ source: juliancoy/zynqPCB
 format: kicad_legacy
 description: Zynq-7000 SoC board (XC7Z020CLG484) with two MT41K256M16 DDR3 and TPS51200 termination
 tags: [audio, fpga, power-supply, sensors, usb, video]
+main_tags: [fpga]
 key_ics: [XC7Z020CLG484, USB3320, TPS51200, LM3880]
 outline:
   width_mm: 120.0

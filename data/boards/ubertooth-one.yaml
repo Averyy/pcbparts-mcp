@@ -4,6 +4,7 @@ source: greatscottgadgets/ubertooth
 format: kicad_legacy
 description: '2.4 GHz Bluetooth RF frontend: CC2400 transceiver, LPC1754 ARM'
 tags: [bluetooth, rf-sdr]
+main_tags: [bluetooth, rf-sdr]
 key_ics: [CC2400, LPC1754]
 netlist_source: layout
 components:

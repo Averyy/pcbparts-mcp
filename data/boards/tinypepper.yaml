@@ -4,6 +4,7 @@ source: fishpepper/tinyPEPPER
 format: kicad_legacy
 description: 4-in-1 drone ESC (16mm mounting), EFM8BB21 BLHeli_S
 tags: [drone-uav, motor-control]
+main_tags: [drone-uav, motor-control]
 key_ics: [EFM8BB21]
 outline:
   width_mm: 20.0

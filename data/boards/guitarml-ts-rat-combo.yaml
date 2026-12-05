@@ -5,6 +5,7 @@ format: kicad9
 description: Guitar pedal Tube Screamer-style overdrive (TL072, 1N914 clipping pair in the op-amp feedback, 2SC1815 emitter-follower
   buffers) and RAT-style distortion (LM301, 1N914 hard clipping to ground)
 tags: [audio, signal-conditioning]
+main_tags: [audio]
 key_ics: [TL072, LM301, 2N5458, 2SC1815]
 outline:
   width_mm: 110.0

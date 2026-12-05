@@ -4,6 +4,7 @@ source: SolderedElectronics/GNSS-GPS-L86-M33-breakout-hardware-design
 format: kicad6
 description: Quectel L86-M33 GNSS, battery backup
 tags: [gps-gnss]
+main_tags: [gps-gnss]
 key_ics: [SE5218]
 outline:
   width_mm: 38.0

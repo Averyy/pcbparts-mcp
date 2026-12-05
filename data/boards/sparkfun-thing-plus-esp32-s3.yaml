@@ -11,6 +11,7 @@ tags:
 - led-driver
 - power-supply
 - wifi
+main_tags: [bluetooth, wifi]
 key_ics: [ESP32-S3-MINI-1, MAX17048, MCP73831, RT9080]
 outline:
   width_mm: 22.86

@@ -4,6 +4,7 @@ source: ZSWatch/Watch-DevKit-HW
 format: kicad10
 description: nRF5340-based u-blox BLE module (NORA-B106) with PMIC (nPM1300), 512 Mbit flash (MX25U51245GZ4I00)
 tags: [bluetooth, haptic, rtc, sensors]
+main_tags: [bluetooth]
 key_ics:
 - NORA-B106
 - MX25U51245GZ4I00

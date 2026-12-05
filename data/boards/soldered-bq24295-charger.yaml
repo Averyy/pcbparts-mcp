@@ -4,6 +4,7 @@ source: SolderedElectronics/Li-ion-charger-BQ24295-with-5V-USB-output-board-hard
 format: kicad6
 description: PMIC charger + boost output (BQ24295 I2C-programmable), load switch
 tags: [battery-charging, power-supply]
+main_tags: [battery-charging, power-supply]
 key_ics: [BQ24295]
 outline:
   width_mm: 38.0

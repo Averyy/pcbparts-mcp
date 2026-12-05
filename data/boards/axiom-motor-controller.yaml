@@ -4,6 +4,7 @@ source: paltatech/VESC-controller
 format: kicad_legacy
 description: 'Ultra-high-power VESC variant: 650V DC bus, 100kW+'
 tags: [inverter, motor-control]
+main_tags: [motor-control]
 key_ics: [STM32F405]
 outline:
   width_mm: 160.0

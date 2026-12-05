@@ -4,6 +4,7 @@ source: adafruit/Adafruit-AS5600-Magnetic-Angle-Sensor-PCB
 format: eagle
 description: 12-bit magnetic angle sensor (AS5600) on I2C with analog/PWM OUT pin and DIR jumper, 3.3 V LDO
 tags: [level-shifting, power-supply, sensors]
+main_tags: [sensors]
 key_ics: [AS5600]
 outline:
   width_mm: 25.4

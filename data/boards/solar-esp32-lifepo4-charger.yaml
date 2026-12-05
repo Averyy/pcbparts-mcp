@@ -4,6 +4,7 @@ source: fadushin/solar-esp32
 format: kicad_legacy
 description: Solar charger for one 3.2V LFP (lithium iron phosphate) cell
 tags: [battery-charging, energy-harvesting, power-supply]
+main_tags: [battery-charging]
 key_ics: [CN3801, DMP1045U, APX803L]
 outline:
   width_mm: 25.4

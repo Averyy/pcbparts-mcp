@@ -4,6 +4,7 @@ source: adafruit/Adafruit-MPM3610-PCB
 format: eagle
 description: 3.3 V synchronous buck module with integrated inductor (MPM3610) for up to 21 V input, 22uF input/output capacitors
 tags: [power-supply]
+main_tags: [power-supply]
 key_ics: [MPM3610]
 outline:
   width_mm: 10.16

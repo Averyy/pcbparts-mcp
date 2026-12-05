@@ -4,6 +4,7 @@ source: blues/note-hardware
 format: kicad9
 description: MCP73831 LiPo charging, MAX17225 energy harvesting
 tags: [battery-charging, energy-harvesting]
+main_tags: [battery-charging]
 key_ics: [MCP73831, MAX17225, TPS62748]
 outline:
   width_mm: 51.12

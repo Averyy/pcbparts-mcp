@@ -4,6 +4,7 @@ source: electrolama/zig-a-zig-ah
 format: eagle
 description: 'CC2652R1 bare-die Zigbee/Thread/BLE coordinator: full RF front-end with 2.4GHz balun (LFB182G45), CH340E USB-UART'
 tags: [bluetooth, rf-sdr, usb, zigbee-thread]
+main_tags: [bluetooth, zigbee-thread]
 key_ics: [LFB182G45, CC2652R1, CH340E]
 outline:
   width_mm: 34.4

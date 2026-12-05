@@ -5,6 +5,7 @@ format: kicad_legacy
 description: '3-8 cell Li-ion BMS: analog front end (ISL94202) with 0.5 mOhm shunt and back-to-back charge/discharge NFET
   power stage of BSC016N06NS'
 tags: [battery-management, can-bus, current-sensing, power-supply]
+main_tags: [battery-management]
 key_ics: [ISL94202, TPS560430X, STM32L452, TCAN334]
 outline:
   width_mm: 110.0

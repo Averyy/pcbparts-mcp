@@ -4,6 +4,7 @@ source: cypamigon/AtmosFC
 format: kicad10
 description: 'STM32G473 flight controller: ICM-42688-P IMU, DPS368 baro'
 tags: [drone-uav, sensors]
+main_tags: [drone-uav]
 key_ics: [STM32G473, MAX7456, ICM-42688-P]
 outline:
   width_mm: 40.0

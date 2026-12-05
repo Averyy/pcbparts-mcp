@@ -4,6 +4,7 @@ source: DangerousPrototypes/BusPirate5-hardware
 format: kicad9
 description: RP2350B-based bus tool, programmable current limiting
 tags: [debug-tool]
+main_tags: [debug-tool]
 key_ics: [RP2350B]
 outline:
   width_mm: 60.46

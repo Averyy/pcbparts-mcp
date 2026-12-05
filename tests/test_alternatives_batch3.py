@@ -15,6 +15,7 @@ from pcbparts_mcp.parsers import parse_voltage
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
 from search_baseline import local_alternatives, offline
+from conftest import _stocked, require_stocked
 
 
 @pytest.fixture
@@ -38,6 +39,7 @@ async def alternatives(client, lcsc, **kwargs):
     ("C173752", ["Reference Series", "Mounting Type"]),
 ])
 async def test_connector_and_battery_requirements(alternatives_client, lcsc, fields):
+    require_stocked(lcsc)
     result = await alternatives(alternatives_client, lcsc, limit=50)
     original = result["original"]["specs"]
     assert result["alternatives"] or result.get("unverified_alternatives")
@@ -48,6 +50,7 @@ async def test_connector_and_battery_requirements(alternatives_client, lcsc, fie
 
 
 async def test_module_chip_and_memory(alternatives_client):
+    require_stocked("C2913202")
     result = await alternatives(alternatives_client, "C2913202", limit=50)
     assert result["alternatives"] or result.get("unverified_alternatives")
     for part in result["alternatives"]:
@@ -60,6 +63,7 @@ async def test_module_chip_and_memory(alternatives_client):
 
 @pytest.mark.parametrize("lcsc,same_package", [("C9864", True), ("C82942", False)])
 async def test_regulator_ranges_and_disclosures(alternatives_client, lcsc, same_package):
+    require_stocked(lcsc)
     result = await alternatives(alternatives_client, lcsc, same_package=same_package, limit=50)
     assert result["alternatives"]
     for part in result["alternatives"]:
@@ -77,6 +81,7 @@ async def test_regulator_ranges_and_disclosures(alternatives_client, lcsc, same_
 
 @pytest.mark.parametrize("lcsc", ["C25744", "C25804", "C1525", "C9002"])
 async def test_same_package_first_within_library_tier(alternatives_client, lcsc):
+    require_stocked(lcsc)
     result = await alternatives(alternatives_client, lcsc, limit=50)
     assert result["alternatives"]
     original_package = result["original"]["package"]
@@ -87,6 +92,7 @@ async def test_same_package_first_within_library_tier(alternatives_client, lcsc)
 
 
 async def test_no_fee_empty_message_counts_extended(alternatives_client):
+    require_stocked("C6186")
     result = await alternatives(alternatives_client, "C6186", library_type="no_fee")
     assert result["summary"]["found"] == 0
     assert "No basic/preferred" in result["summary"]["message"]
@@ -101,6 +107,7 @@ async def test_mpn_argument_is_actionable(alternatives_client):
 
 
 async def test_project_savings_do_not_repeat_assembly_fee(alternatives_client):
+    require_stocked("C5137636")
     result = await alternatives(alternatives_client, "C5137636", board_quantity=100, placements_per_board=4)
     for part in result["alternatives"]:
         assert "total_per_unit" not in part
@@ -111,7 +118,11 @@ async def test_project_savings_do_not_repeat_assembly_fee(alternatives_client):
 
 
 async def test_verified_must_match_values_are_present(alternatives_client):
-    for lcsc in ("C2913202", "C20917", "C25804", "C1525", "C9002"):
+    recorded = ("C2913202", "C20917", "C25804", "C1525", "C9002")
+    stocked = [code for code in recorded if code in _stocked(recorded)]
+    if not stocked:
+        require_stocked(*recorded)
+    for lcsc in stocked:
         result = await alternatives(alternatives_client, lcsc, limit=50)
         rules = COMPATIBILITY_RULES[result["original"]["subcategory"]]
         required = {rules["primary"], *rules.get("must_match", [])}
@@ -144,6 +155,7 @@ def test_complete_range_coverage(original, candidate, maximum_only, expected):
 
 async def test_unknown_module_specs_stay_unverified_and_inference_works(alternatives_client, monkeypatch):
     # Isolate retrieval so missing and placeholder fields cannot be hidden by SQL prefilters.
+    require_stocked("C2913202")
     original = db.get_db().get_by_lcsc("C2913202")
     rows = []
     for code, model, specs in [

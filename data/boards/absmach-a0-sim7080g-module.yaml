@@ -4,6 +4,7 @@ source: absmach/a0
 format: kicad10
 description: 'Cat-M/NB-IoT + GNSS modem module (SIM7080G) for the Absmach a0 baseboard: nano-SIM socket with ESD array'
 tags: [cellular, esd-protection, gps-gnss, level-shifting]
+main_tags: [cellular, gps-gnss]
 key_ics: [SIM7080G, TXB0108, TPS22945]
 outline:
   width_mm: 25.4

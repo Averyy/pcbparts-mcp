@@ -4,6 +4,7 @@ source: adafruit/Adafruit-BQ24074-PCB
 format: eagle
 description: USB-C/DC/solar input LiPo charger with power path (BQ24074), SK34A Schottky input OR-ing
 tags: [battery-charging, energy-harvesting]
+main_tags: [battery-charging, energy-harvesting]
 key_ics: [BQ24074]
 outline:
   width_mm: 38.1

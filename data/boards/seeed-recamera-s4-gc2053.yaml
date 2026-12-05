@@ -4,6 +4,7 @@ source: Seeed-Studio/OSHW-reCamera-Series
 format: kicad9
 description: MIPI CSI camera sensor (GC2053), FPC connector
 tags: [sensors, video]
+main_tags: [sensors, video]
 key_ics: [GC2053]
 outline:
   width_mm: 30.0

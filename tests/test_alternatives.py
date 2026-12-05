@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from conftest import write_catalog_category
+from conftest import first_stocked, write_catalog_category
 
 from pcbparts_mcp.alternatives import (
     # Parsers
@@ -1048,6 +1048,12 @@ class TestFindAlternativesIntegration:
                 assert alternatives[0]["score"] >= alternatives[-1]["score"]
 
 
+# A recorded part, then backups of the same kind (first_stocked picks the first still stocked).
+REAL_LDO = ("C82942", "C47773", "C347386")  # 3.3V SOT-23-5 LDOs
+REAL_SCHOTTKY = ("C8678", "C7420365", "C22452")  # SMA Schottky diodes
+REAL_CAPACITOR = ("C1525", "C307331")  # 100nF 0402 capacitors
+
+
 @pytest.fixture
 async def real_alternative_records(monkeypatch):
     """Real catalog records; only retrieval order and footprint answers are controlled."""
@@ -1064,7 +1070,8 @@ async def real_alternative_records(monkeypatch):
     with ExitStack() as stack:
         stack.enter_context(offline())
 
-        def setup(code):
+        def setup(*codes):
+            code = first_stocked(*codes)
             original = database.get_by_lcsc(code)
             subcategory = original["subcategory"]
             sid = database.resolve_subcategory_name(subcategory)
@@ -1102,10 +1109,11 @@ async def real_alternative_records(monkeypatch):
 
 
 async def test_real_no_fee_eligibility_precedes_footprint_window(real_alternative_records):
-    client, original, records, checked = real_alternative_records("C8678")
+    client, original, records, checked = real_alternative_records(*REAL_SCHOTTKY)
     extended = [p for p in records if p["library_type"] == "extended"][:15]
     eligible = [p for p in records if p["library_type"] in ("basic", "preferred")][:16]
-    assert len(extended) == 15 and len(eligible) == 16
+    if len(extended) < 15 or len(eligible) < 16:  # the scenario needs this many real candidates
+        pytest.skip(f"the catalog has {len(eligible)} no-fee and {len(extended)} extended candidates now")
     records[:] = extended + eligible
     result = await client.find_alternatives(original["lcsc"], library_type="no_fee",
                                             has_easyeda_footprint=True, limit=10)
@@ -1122,7 +1130,7 @@ async def test_real_no_fee_eligibility_precedes_footprint_window(real_alternativ
 
 async def test_real_same_package_before_footprints(real_alternative_records):
     from pcbparts_mcp.client import _normalize_package_for_matching
-    client, original, records, checked = real_alternative_records("C1525")
+    client, original, records, checked = real_alternative_records(*REAL_CAPACITOR)
     normalize = _normalize_package_for_matching
     mismatches = [p for p in records if normalize(p["package"]) != normalize(original["package"])]
     matches = [p for p in records if normalize(p["package"]) == normalize(original["package"])]
@@ -1155,7 +1163,7 @@ async def test_real_verified_manual_separation_and_fallback(real_alternative_rec
 
 @pytest.mark.parametrize("requested", [True, False])
 async def test_real_footprint_unknown_is_not_false(real_alternative_records, monkeypatch, requested):
-    client, original, records, checked = real_alternative_records("C82942")
+    client, original, records, checked = real_alternative_records(*REAL_LDO)
     records[:] = records[:3]
     answers = dict(zip([p["lcsc"] for p in records], [True, False, None]))
 
@@ -1173,7 +1181,7 @@ async def test_real_footprint_unknown_is_not_false(real_alternative_records, mon
 
 @pytest.mark.parametrize("limit,cap", [(3, 6), (10, 15)])
 async def test_real_both_footprint_caps_reported(real_alternative_records, limit, cap):
-    client, original, records, checked = real_alternative_records("C82942")
+    client, original, records, checked = real_alternative_records(*REAL_LDO)
     result = await client.find_alternatives(original["lcsc"], has_easyeda_footprint=True, limit=limit)
     stages = result["summary"]["stages"]
     assert len(checked) == cap
@@ -1201,7 +1209,7 @@ def test_database_alternative_retrieval_errors_propagate(mosfet_db, monkeypatch,
 
 async def test_real_retrieval_error_visible_with_usable_live_results(real_alternative_records):
     import sqlite3
-    client, original, records, checked = real_alternative_records("C82942")
+    client, original, records, checked = real_alternative_records(*REAL_LDO)
 
     def fail(**kwargs):
         raise sqlite3.OperationalError("replay retrieval failed")
@@ -1226,7 +1234,7 @@ def test_database_candidate_scan_bound_reported(mosfet_db):
 
 
 async def test_real_extended_fallback_uses_only_remaining_budget(real_alternative_records):
-    client, original, records, checked = real_alternative_records("C8678")
+    client, original, records, checked = real_alternative_records(*REAL_SCHOTTKY)
     extended = [p for p in records if p["library_type"] == "extended"][:20]
     eligible = [p for p in records if p["library_type"] in ("basic", "preferred")][:2]
     records[:] = extended + eligible
@@ -1255,7 +1263,7 @@ async def test_footprint_seed_lookups_are_one_database_job(real_alternative_reco
     import pcbparts_mcp.client as client_module
     from pcbparts_mcp.easyeda_store import FootprintAnswer
 
-    client, original, records, checked = real_alternative_records("C82942")
+    client, original, records, checked = real_alternative_records(*REAL_LDO)
     monkeypatch.delattr(client, "_check_easyeda_footprint")  # the real check, answered from the seed
 
     def seed(lcsc):
@@ -1284,7 +1292,7 @@ async def test_known_footprints_are_one_database_job(real_alternative_records, m
     import pcbparts_mcp.client as client_module
     from pcbparts_mcp.easyeda_store import FootprintAnswer
 
-    client, original, records, checked = real_alternative_records("C82942")
+    client, original, records, checked = real_alternative_records(*REAL_LDO)
 
     def seed(lcsc):
         return FootprintAnswer(True, "a" * 32, "b" * 32, 1.0)

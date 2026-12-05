@@ -5,6 +5,7 @@ format: kicad7
 description: 'Brushless FOC robot servo controller (STM32G474CEU6): three-phase gate driver (DRV8323S) with six TPN19008QM
   MOSFETs and 2 mOhm low-side shunts'
 tags: [can-bus, inverter, motor-control, power-supply, robotics]
+main_tags: [motor-control, robotics]
 key_ics: [STM32G474CEU6, DRV8323S, AS5047P, TCAN1057AEV-Q1, MAX15062, TLV70233]
 outline:
   width_mm: 38.0

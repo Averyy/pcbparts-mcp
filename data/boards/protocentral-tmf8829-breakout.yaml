@@ -4,6 +4,7 @@ source: Protocentral/protocentral_tmf8829_hardware
 format: kicad10
 description: Multizone direct time-of-flight sensor breakout (TMF8829), 1.8 V LDO
 tags: [power-supply, sensors]
+main_tags: [sensors]
 key_ics: [TMF8829]
 outline:
   width_mm: 30.0

@@ -4,6 +4,7 @@ source: adafruit/Adafruit-TPS65131-Split-Power-Supply-PCB
 format: eagle
 description: Adjustable +/-12 V split supply (TPS65131) with two 4.7uH inductors, MBR120 Schottky diodes
 tags: [power-supply]
+main_tags: [power-supply]
 key_ics: [TPS65131]
 outline:
   width_mm: 19.05

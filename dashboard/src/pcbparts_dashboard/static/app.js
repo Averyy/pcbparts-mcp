@@ -1245,6 +1245,39 @@ function digikeyTile(view, now) {
   return { label: "DigiKey now", value, nameValue: true, note: `${note}. ${sample.retained ? "Retained value" : "Checked"} ${sample.label}`, more: [budgets, splitLine] };
 }
 
+/**
+ * The range's estimated users, shared by the headline and the Apps card: null before the server counted
+ * any day in it. The change is given only when every day on both sides was counted.
+ */
+function usersFigures(view) {
+  const first = view.users.findIndex(Boolean);
+  if (first < 0) return null;
+  const avg = (key) => usersPerDay(view.users, (r) => r[key]);
+  const whole = view.users.every(Boolean) && view.prevUsers && view.prevUsers.every(Boolean);
+  const notes = [];
+  if (first > 0) notes.push(`counted from ${dayLabel(view.dates[first])}`);
+  if (view.users.some((r, i) => r && !r.complete && view.dates[i] < view.today)) notes.push("counting began partway through a day in this range");
+  return {
+    avg, notes,
+    d: whole ? change(avg("users"), usersPerDay(view.prevUsers, (r) => r.users)) : null,
+    label: view.key === "today" ? "Users today so far" : view.single ? "Users" : "Users a day",
+  };
+}
+
+/** The second headline under tool calls: estimated users a day, null before the server counted any day in the range. */
+function heroUsers(view, partialLast) {
+  const u = usersFigures(view);
+  if (!u) return null;
+  const end = view.dates[view.dates.length - 1];
+  const trend = Array.from({ length: 14 }, (_, i) => own(payload.daily_users, addDays(end, i - 13))?.users ?? null);
+  return h("div", { class: "hero-users" },
+    h("div", { class: "label" }, u.label, h("small", { text: "estimated" })),
+    h("div", { class: "value", text: full(u.avg("users")) }),
+    deltaEl(u.d, compareShort(view)) || "",
+    h("div", { class: "sub", text: [`${full(u.avg("direct"))} direct, ${full(u.avg("in_apps"))} in apps`, ...u.notes].join("; ") }),
+    h("div", { class: "spark" }, sparkline(trend, { width: 300, height: 32, partialLast })));
+}
+
 function renderKpis(view) {
   const sc = scope(view);
   const now = Date.now();
@@ -1269,6 +1302,8 @@ function renderKpis(view) {
     sub,
     h("div", { class: "spark" }, sparkline(tm.map((m) => m?.calls ?? null), { width: 300, height: 44, partialLast })),
   );
+  const users = heroUsers(view, partialLast);
+  if (users) hero.append(users);
 
   // the biggest app is the one making the most tool calls (sessions count connections, most with no call)
   const byApp = callsByApp(view.agg);
@@ -1810,6 +1845,28 @@ function merge(rows) {
 
 const appName = (n) => (n === "unknown" ? "App not identified" : n === "other" ? "Other apps" : n);
 
+/** Users a day over the range's counted days (a day's count for one day): null before the server counted. */
+function usersPerDay(list, get) {
+  const days = (list || []).filter(Boolean);
+  if (!days.length) return null;
+  return days.reduce((x, r) => x + (get(r) || 0), 0) / days.length;
+}
+
+/** The users line above the Apps table: all, direct and in apps, a day. */
+function usersSummary(view) {
+  const u = usersFigures(view);
+  if (!u) return null;
+  const { avg, d, label } = u;
+  const unknown = usersPerDay(view.users, (r) => own(r.apps, "unknown"));
+  const line = h("div", { class: "chart-sub" },
+    h("span", {}, `${label}: `, h("strong", { text: full(avg("users")) }), d ? " " : "", deltaEl(d, compareShort(view)) || ""),
+    h("span", { title: "Apps people use themselves, such as Claude Code, Codex and Grok Build", text: `${full(avg("direct"))} direct` }),
+    h("span", { title: "Apps that call pcbparts inside another product (Backplane and apps built on it), so their users may not know they use it", text: `${full(avg("in_apps"))} in apps` }),
+    unknown >= 0.5 ? h("span", { text: `${full(unknown)} app not identified` }) : null);
+  if (u.notes.length) line.append(h("span", { text: u.notes.join("; ") }));
+  return line;
+}
+
 // ---------------------------------------------------------------- U3 apps
 
 function renderClients(view) {
@@ -1819,10 +1876,14 @@ function renderClients(view) {
   const byApp = callsByApp(a);
   const totalSessions = sumObj(sessions);
   const names = new Set([...Object.keys(sessions), ...Object.keys(byApp)]);
+  const hasUsers = view.users.some(Boolean);
+  for (const r of view.users) for (const n of Object.keys(r?.apps || {})) names.add(n);
+  const hostedApps = new Set(view.users.flatMap((r) => Object.keys(r?.hosted_calls || {})));
   const rows = [...names].map((n) => ({
     n, s: own(sessions, n) || 0, prev: prev ? own(prev.apps, n) ?? 0 : null,
     calls: own(byApp, n)?.calls ?? null, pr: own(byApp, n), first: view.seen.apps[n],
-  })).filter((r) => r.s > 0 || r.calls > 0);
+    u: hasUsers ? usersPerDay(view.users, (r) => own(r.apps, n)) : null, hosted: hostedApps.has(n),
+  })).filter((r) => r.s > 0 || r.calls > 0 || r.u > 0);
   const appCov = countedFrom(view, AMOUNT.toolApps);
   // apps that connected but called no tool are one row, where tool calls by app cover the whole range
   const foldIdle = appCov.has && !appCov.text;
@@ -1848,21 +1909,27 @@ function renderClients(view) {
 
   sec.replaceChildren(cardHead(sec, "Apps",
     "Which apps connect, by the name they send. A session starts each time an app connects.", { table: !view.single }));
+  const summary = usersSummary(view);
+  if (summary) sec.append(summary);
+  // a hosted app's calls come from its platform's servers: its users can't be told apart
+  const usersText = (r) => (r.u >= 0.5 ? full(r.u) : r.hosted ? "hosted" : r.u != null && !r.idle ? "0" : "");
 
   const row = (r, label, cls) => h("tr", { class: cls || null },
     h("td", { class: "name", title: r.n || label, text: label || appName(r.n) }),
     h("td", {}, h("div", { class: "barcell" }, h("div", { class: "bartrack" }, r.s ? h("i", { class: "bar", style: { width: `${(r.s / maxS) * 100}%` } }) : null), h("span", { class: "bn", text: r.s ? full(r.s) : "" }))),
     h("td", { text: totalSessions && r.s ? percent(r.s / totalSessions) : "" }),
     hasPrev ? h("td", {}, deltaEl(change(r.s, r.prev)) || "") : null,
+    hasUsers ? h("td", { class: r.u >= 0.5 ? null : "zero", text: usersText(r) }) : null,
     hasCalls ? h("td", { text: r.calls ? full(r.calls) : r.idle ? "0" : "" }) : null,
     hasProbs ? h("td", { text: problemText(r.pr) }) : null,
     r.idle ? h("td") : firstSeen(r));
   const body = shown.map((r) => row(r));
-  if (rest.length) body.push(row({ n: "", s: rest.reduce((x, r) => x + r.s, 0), prev: null, calls: rest.reduce((x, r) => x + (r.calls || 0), 0) || null }, `${rest.length} more apps`));
+  if (rest.length) body.push(row({ n: "", s: rest.reduce((x, r) => x + r.s, 0), prev: null, calls: rest.reduce((x, r) => x + (r.calls || 0), 0) || null, u: hasUsers ? rest.reduce((x, r) => x + (r.u || 0), 0) : null }, `${rest.length} more apps`));
   if (idle.length) body.push(row({ n: "", s: idle.reduce((x, r) => x + r.s, 0), prev: null, calls: null, idle: true }, `${plural(idle.length, "app")} that called no tool`, "muted"));
   for (const r of special) body.push(row(r, r.n === "other" ? "Other apps (names not kept)" : "App not identified"));
   const cols = [
     ["App", null], ["Sessions", null], ["Share of sessions", "opt-sm"], hasPrev && ["Change", "opt-sm"],
+    hasUsers && [view.single ? "Users" : "Users a day", null],
     hasCalls && [`Tool calls${appCov.text ? ` ${appCov.text}` : ""}`, null],
     hasProbs && ["Problems", "opt-md"], ["First seen", "opt-md"],
   ].filter(Boolean);
@@ -1871,6 +1938,7 @@ function renderClients(view) {
   if (hasPrev) notes.append(h("span", { class: "opt-sm", text: `Change is in sessions, ${compareShort(view)}.` }));
   if (idle.length) notes.append(h("span", { title: idle.map((r) => r.n).join(", "), text: `Apps that called no tool: ${idle.slice(0, 8).map((r) => r.n).join(", ")}${idle.length > 8 ? ` and ${idle.length - 8} more` : ""}.` }));
   if (special.some((r) => r.n === "unknown")) notes.append(h("span", { text: "App not identified: tool calls from an address with no recent connection to name it." }));
+  if (hasUsers) notes.append(h("span", { text: `Users are estimated: one address, app and version that called a tool${view.single ? "" : ", averaged over the days"}. Hosted apps call from their platform's servers, so their users can't be counted.` }));
   if (notes.children.length) sec.append(notes);
 
   if (!view.single) {
@@ -1887,6 +1955,19 @@ function renderClients(view) {
     requestAnimationFrame(() => lines(c, { points: view.dates.map((d) => ({ title: dayLabel(d, { weekday: true }), tick: dayLabel(d) })), series, height: 220, ariaLabel: "Sessions a day by app" }));
     sec.append(h("div", { class: "table-view" }, table(["Day", ...series.map((s1) => s1.label)],
       view.dates.map((d, i) => h("tr", {}, h("td", { text: dayLabel(d, { weekday: true }) }), series.map((s1) => h("td", { text: full(s1.values[i]) })))))));
+    if (hasUsers) {
+      const userSeries = [
+        { label: "Direct", color: css("--s1"), values: view.users.map((r) => (r ? r.direct : null)) },
+        { label: "In apps", color: css("--s2"), values: view.users.map((r) => (r ? r.in_apps : null)) },
+      ];
+      const box = h("div", { style: { marginTop: "22px" } }, h("h3", {}, "Users a day", h("small", { text: "estimated" })), legend(userSeries.map((s1) => ({ label: s1.label, color: s1.color, line: true }))));
+      const uc = h("div");
+      box.append(uc);
+      sec.append(box);
+      requestAnimationFrame(() => lines(uc, { points: view.dates.map((d) => ({ title: dayLabel(d, { weekday: true }), tick: dayLabel(d) })), series: userSeries, height: 180, ariaLabel: "Estimated users a day" }));
+      sec.append(h("div", { class: "table-view" }, table(["Day", ...userSeries.map((s1) => s1.label)],
+        view.dates.map((d, i) => h("tr", {}, h("td", { text: dayLabel(d, { weekday: true }) }), userSeries.map((s1) => h("td", { text: full(s1.values[i]) })))))));
+    }
   }
 }
 

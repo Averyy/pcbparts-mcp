@@ -4,6 +4,7 @@ source: adafruit/Adafruit-AS7341-PCB
 format: eagle
 description: 10-channel spectral light sensor (AS7341), I2C with interrupt
 tags: [sensors]
+main_tags: [sensors]
 key_ics: [AS7341]
 outline:
   width_mm: 25.4

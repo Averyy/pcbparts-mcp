@@ -4,6 +4,7 @@ source: adafruit/Adafruit-TPS61169-Constant-Current-Boost-Converter-PCB
 format: eagle
 description: "TPS61169 constant-current boost LED driver, 3-5V\u219240V/400mA"
 tags: [led-driver, power-supply]
+main_tags: [led-driver, power-supply]
 key_ics: [TPS61169]
 outline:
   width_mm: 25.4

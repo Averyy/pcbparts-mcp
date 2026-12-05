@@ -4,6 +4,7 @@ source: CoolNamesAllTaken/radar-speed-sign
 format: kicad8
 description: 'HB100 10.525 GHz Doppler preamp: op-amp signal conditioning for microwave module, analog filter chain'
 tags: [rf-sdr, signal-conditioning]
+main_tags: [rf-sdr]
 key_ics: [LMV358, LM1117IMPX-3.3]
 outline:
   width_mm: 60.0

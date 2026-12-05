@@ -4,6 +4,7 @@ source: westonb/flyback-edu-board
 format: kicad6
 description: "Isolated flyback DC-DC converter (12\u201336V\u21925V), UC3843B current-mode control"
 tags: [isolation, power-supply]
+main_tags: [isolation, power-supply]
 key_ics: [UC3843BD1013TR, LTV-356T-B, TL431, TS555IDTTR]
 outline:
   width_mm: 100.0

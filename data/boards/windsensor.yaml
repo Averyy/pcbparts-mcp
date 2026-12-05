@@ -11,6 +11,7 @@ tags:
 - pressure-sensor
 - sensors
 - usb-pd
+main_tags: [sensors]
 key_ics: [ESP32-S3-WROOM-1, BQ25628E, TPS63805, AP33772, DPS368, BMI270]
 outline:
   width_mm: 70.0

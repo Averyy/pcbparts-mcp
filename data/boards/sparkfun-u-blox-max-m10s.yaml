@@ -4,6 +4,7 @@ source: sparkfun/SparkFun_u-blox_MAX-M10S
 format: eagle
 description: u-blox MAX-M10S ultra-low-power L1 GNSS, Qwiic I2C
 tags: [gps-gnss]
+main_tags: [gps-gnss]
 key_ics: [MAX-M10S]
 outline:
   width_mm: 38.1

@@ -5,6 +5,7 @@ format: kicad10
 description: 'Isolated 4-wire RS-485 (board v1.0.0): receive-only and transmit-only transceivers (SP3485EN-L) with fail-safe
   bias resistors'
 tags: [isolation, power-supply, rs485]
+main_tags: [isolation, rs485]
 key_ics: [SP3485EN-L, B0505S-1]
 components:
 - ref: C154

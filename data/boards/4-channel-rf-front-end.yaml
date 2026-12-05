@@ -4,6 +4,7 @@ source: JohnnyGOX17/4ch-RF-FE
 format: kicad_legacy
 description: '4-channel MIMO/radar RF frontend: I2C-controlled per-channel attenuation, T/R switches'
 tags: [power-supply, rf-sdr]
+main_tags: [rf-sdr]
 key_ics: [MCP1755ST-5002E_DB, SN74HCU04PWR, ADL5611ARKZ-R7, PE43711, HMC544AETR]
 outline:
   width_mm: 249.94

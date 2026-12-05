@@ -4,6 +4,7 @@ source: AnaviTechnology/anavi-miracle-controller
 format: kicad_legacy
 description: WS2812B LED strip controller (ESP8266), 5V/12V input select
 tags: [led-driver, level-shifting, wifi]
+main_tags: [led-driver]
 key_ics: [ESP8266]
 outline:
   width_mm: 74.93

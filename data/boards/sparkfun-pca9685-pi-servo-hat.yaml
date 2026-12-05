@@ -4,6 +4,7 @@ source: sparkfun/Pi_Servo_Hat
 format: eagle
 description: 16-channel PWM driver (PCA9685), servo power distribution
 tags: [power-distribution, pwm-servo]
+main_tags: [pwm-servo]
 key_ics: [PCA9685]
 outline:
   width_mm: 65.0

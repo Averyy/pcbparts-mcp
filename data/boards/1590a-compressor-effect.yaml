@@ -4,6 +4,7 @@ source: torvalds/1590A
 format: kicad9
 description: 'Guitar pedal JFET compressor: MMBF5103 input buffer, LS844 matched dual JFET'
 tags: [audio]
+main_tags: [audio]
 key_ics: [LS844, MMBF5103, NMB2227A]
 outline:
   width_mm: 30.0

@@ -4,6 +4,7 @@ source: sparkfun/Buck_Regulator_AP63203
 format: eagle
 description: 3.3V 2A synchronous buck breakout (AP63203), 3.8-32V input from a barrel jack
 tags: [power-supply]
+main_tags: [power-supply]
 key_ics: [AP63203]
 outline:
   width_mm: 25.4

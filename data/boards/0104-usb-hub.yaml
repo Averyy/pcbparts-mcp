@@ -4,6 +4,7 @@ source: TileParts/0104-USB-HUB
 format: kicad6
 description: 3-port USB 2.0 hub (SL2.1A) with per-port mechanical power cutoff switches, LESD5Z5.0CT1G TVS protection
 tags: [esd-protection, usb]
+main_tags: [usb]
 key_ics: [SL2.1A]
 outline:
   width_mm: 79.6

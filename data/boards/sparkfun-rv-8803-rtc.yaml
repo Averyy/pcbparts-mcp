@@ -4,6 +4,7 @@ source: sparkfun/SparkFun_Real_Time_Clock_Module_RV-8803
 format: eagle
 description: I2C real-time clock with battery backup circuit, alarm/interrupt
 tags: [rtc]
+main_tags: [rtc]
 key_ics: [RV-8803]
 outline:
   width_mm: 25.4
