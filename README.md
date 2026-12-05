@@ -1,6 +1,6 @@
 # PCB Parts MCP Server
 
-MCP server that gives Claude, Grok Build and other AI assistants electronic component data from JLCPCB, Mouser and DigiKey: parametric search over 630K+ in-stock JLCPCB parts, live stock and pricing on all three, KiCad footprints, reference boards, sensor picks and design rules. No API key required.
+MCP server that gives Claude, Grok Build and other AI assistants electronic component data from JLCPCB, Mouser and DigiKey: parametric search over 650K+ in-stock JLCPCB parts, live stock and pricing on all three, KiCad footprints, reference boards, sensor picks and design rules. No API key required.
 
 **Website:** [pcbparts.dev](https://pcbparts.dev) · **Endpoint:** `https://pcbparts.dev/mcp`
 

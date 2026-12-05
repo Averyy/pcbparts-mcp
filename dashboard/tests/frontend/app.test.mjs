@@ -1585,4 +1585,12 @@ test("estimated users a day sit under tool calls in the hero, only once the serv
   assert.match(text, /8 direct, 2 in apps/);
   app.renderKpis(app.view());
   assert.match(app.el("hero").textContent, /Users today so farestimated6/);
+
+  // a past day counted only partly says so in the headline too, as in the Apps card
+  const partial = setup(payload({ daily_users: { "2026-11-22": { ...users(10), complete: false } } }));
+  partial.renderKpis(partial.view("yesterday"));
+  assert.match(partial.el("hero").textContent, /8 direct, 2 in apps; counting began partway through a day in this range/);
+  // the Apps card's users line uses the same figures
+  app.render(); app.flush();
+  assert.match(app.el("clients").textContent, /Users today so far: 6/);
 });

@@ -857,7 +857,12 @@
             font-size: 0.65rem;
             color: #555;
             letter-spacing: 0.06em;
-            text-transform: uppercase;
+            /* titles are file paths, which are case-sensitive: shown as typed, not in capitals.
+               A long path shortens on a phone instead of pushing Copy out of the box */
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
         .copy-btn {
@@ -1146,6 +1151,9 @@
             .bento-right { grid-template-columns: 1fr; }
             .hero h1 { font-size: 1.6rem; }
             .terminal-body { font-size: 1rem; height: 320px; }
+            /* room for the longest setup path: the window dots go, the spacing tightens */
+            .code-block-header .dots { display: none; }
+            .code-block-header .title { letter-spacing: 0; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -1797,7 +1805,7 @@
                 <h1>Electronic component search<br>for <span class="copper">AI coding tools</span></h1>
 
                 <p class="hero-subtitle">
-                    Search 630K+ in-stock JLCPCB parts, then check live stock and pricing on JLCPCB, Mouser, and DigiKey. Datasheets and KiCad footprints included. No API key needed.
+                    Search 650K+ in-stock JLCPCB parts, then check live stock and pricing on JLCPCB, Mouser, and DigiKey. Datasheets and KiCad footprints included. No API key needed.
                 </p>
 
                 <div class="hero-cta">
@@ -2062,7 +2070,7 @@
                         <div class="bento-card" data-ref="U4">
                             <span class="card-icon">📦</span>
                             <h3>7M+ Parts</h3>
-                            <p>The full JLCPCB catalog, with 630K+ in-stock parts searchable by spec. Capacitors, resistors, MCUs, connectors across 45+ categories.</p>
+                            <p>The full JLCPCB catalog, with 650K+ in-stock parts searchable by spec. Capacitors, resistors, MCUs, connectors across 45+ categories.</p>
                         </div>
 
                         <div class="bento-card" data-ref="U5">

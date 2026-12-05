@@ -1245,24 +1245,36 @@ function digikeyTile(view, now) {
   return { label: "DigiKey now", value, nameValue: true, note: `${note}. ${sample.retained ? "Retained value" : "Checked"} ${sample.label}`, more: [budgets, splitLine] };
 }
 
-/** The second headline under tool calls: estimated users a day, null before the server counted any day in the range. */
-function heroUsers(view, partialLast) {
+/**
+ * The range's estimated users, shared by the headline and the Apps card: null before the server counted
+ * any day in it. The change is given only when every day on both sides was counted.
+ */
+function usersFigures(view) {
   const first = view.users.findIndex(Boolean);
   if (first < 0) return null;
   const avg = (key) => usersPerDay(view.users, (r) => r[key]);
-  // compared only when every day on both sides was counted (as in the Apps card's users line)
   const whole = view.users.every(Boolean) && view.prevUsers && view.prevUsers.every(Boolean);
-  const d = whole ? change(avg("users"), usersPerDay(view.prevUsers, (r) => r.users)) : null;
-  const label = view.key === "today" ? "Users today so far" : view.single ? "Users" : "Users a day";
+  const notes = [];
+  if (first > 0) notes.push(`counted from ${dayLabel(view.dates[first])}`);
+  if (view.users.some((r, i) => r && !r.complete && view.dates[i] < view.today)) notes.push("counting began partway through a day in this range");
+  return {
+    avg, notes,
+    d: whole ? change(avg("users"), usersPerDay(view.prevUsers, (r) => r.users)) : null,
+    label: view.key === "today" ? "Users today so far" : view.single ? "Users" : "Users a day",
+  };
+}
+
+/** The second headline under tool calls: estimated users a day, null before the server counted any day in the range. */
+function heroUsers(view, partialLast) {
+  const u = usersFigures(view);
+  if (!u) return null;
   const end = view.dates[view.dates.length - 1];
   const trend = Array.from({ length: 14 }, (_, i) => own(payload.daily_users, addDays(end, i - 13))?.users ?? null);
-  const notes = [`${full(avg("direct"))} direct, ${full(avg("in_apps"))} in apps`];
-  if (first > 0) notes.push(`counted from ${dayLabel(view.dates[first])}`);
   return h("div", { class: "hero-users" },
-    h("div", { class: "label" }, label, h("small", { text: "estimated" })),
-    h("div", { class: "value", text: full(avg("users")) }),
-    deltaEl(d, compareShort(view)) || "",
-    h("div", { class: "sub", text: notes.join("; ") }),
+    h("div", { class: "label" }, u.label, h("small", { text: "estimated" })),
+    h("div", { class: "value", text: full(u.avg("users")) }),
+    deltaEl(u.d, compareShort(view)) || "",
+    h("div", { class: "sub", text: [`${full(u.avg("direct"))} direct, ${full(u.avg("in_apps"))} in apps`, ...u.notes].join("; ") }),
     h("div", { class: "spark" }, sparkline(trend, { width: 300, height: 32, partialLast })));
 }
 
@@ -1842,22 +1854,16 @@ function usersPerDay(list, get) {
 
 /** The users line above the Apps table: all, direct and in apps, a day. */
 function usersSummary(view) {
-  const first = view.users.findIndex(Boolean);
-  if (first < 0) return null;
-  const avg = (key) => usersPerDay(view.users, (r) => r[key]);
-  const whole = view.users.every(Boolean) && view.prevUsers && view.prevUsers.every(Boolean);
-  const d = whole ? change(avg("users"), usersPerDay(view.prevUsers, (r) => r.users)) : null;
+  const u = usersFigures(view);
+  if (!u) return null;
+  const { avg, d, label } = u;
   const unknown = usersPerDay(view.users, (r) => own(r.apps, "unknown"));
-  const label = view.key === "today" ? "Users today so far" : view.single ? "Users" : "Users a day";
   const line = h("div", { class: "chart-sub" },
     h("span", {}, `${label}: `, h("strong", { text: full(avg("users")) }), d ? " " : "", deltaEl(d, compareShort(view)) || ""),
-    h("span", { title: "Apps people use themselves, such as Claude Code, Codex and Cursor", text: `${full(avg("direct"))} direct` }),
+    h("span", { title: "Apps people use themselves, such as Claude Code, Codex and Grok Build", text: `${full(avg("direct"))} direct` }),
     h("span", { title: "Apps that call pcbparts inside another product (Backplane and apps built on it), so their users may not know they use it", text: `${full(avg("in_apps"))} in apps` }),
     unknown >= 0.5 ? h("span", { text: `${full(unknown)} app not identified` }) : null);
-  const notes = [];
-  if (first > 0) notes.push(`counted from ${dayLabel(view.dates[first])}`);
-  if (view.users.some((r, i) => r && !r.complete && view.dates[i] < view.today)) notes.push("counting began partway through a day in this range");
-  if (notes.length) line.append(h("span", { text: notes.join("; ") }));
+  if (u.notes.length) line.append(h("span", { text: u.notes.join("; ") }));
   return line;
 }
 

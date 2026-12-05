@@ -1,6 +1,6 @@
 # PCB Parts MCP Server
 
-> MCP tools for electronic parts: parametric search of JLCPCB's in-stock catalog (daily snapshot, 630K+ parts), live JLCPCB, Mouser and DigiKey stock and prices, lifecycle status, EasyEDA pinouts and footprints, SamacSys KiCad files, reference boards, sensors and PCB design rules.
+> MCP tools for electronic parts: parametric search of JLCPCB's in-stock catalog (daily snapshot, 650K+ parts), live JLCPCB, Mouser and DigiKey stock and prices, lifecycle status, EasyEDA pinouts and footprints, SamacSys KiCad files, reference boards, sensors and PCB design rules.
 
 - Endpoint: `https://pcbparts.dev/mcp` (Streamable HTTP, stateless), no auth
 - Rate limit: 300 requests a minute per IP or IPv6 /64 (see Rate limit)
