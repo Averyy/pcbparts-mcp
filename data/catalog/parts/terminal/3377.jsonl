@@ -55,6 +55,7 @@
 {"l":"C3217460","m":"725996-2","f":"TE Connectivity","p":"Plugin","t":"e","c":3377,"d":"1 2 Brass Flag type Tin 插件 SMD Quick Terminal ROHS","a":[["Number of Leg","2"],["Body Material","Brass"],["Supplementary Features","Flag type"],["Ontology Coating","Tin"],["Number of Inserts","1"]],"x":0}
 {"l":"C3217724","m":"6102TR","f":"Keystone","p":"-","t":"e","c":3377,"d":"- SMD Quick Terminal ROHS","a":[],"x":0,"n":1}
 {"l":"C3217923","m":"140814-2","f":"TE Connectivity","p":"-","t":"e","c":3377,"d":"1 Brass Tin - SMD Quick Terminal ROHS","a":[["Body Material","Brass"],["Ontology Coating","Tin"],["Number of Inserts","1"]],"x":0}
+{"l":"C3218219","m":"63650-1","f":"TE Connectivity","p":"Plugin","t":"e","c":3377,"d":"插件 SMD Quick Terminal ROHS","a":[],"x":0}
 {"l":"C3218571","m":"2376591-2","f":"TE Connectivity","p":"Plugin","t":"e","c":3377,"d":"2 4 6.3mm Standard type Tin 插件 SMD Quick Terminal ROHS","a":[["Number of Leg","4"],["Supplementary Features","Standard type"],["Ontology Coating","Tin"],["Number of Inserts","2"],["Blade Width","6.3mm"]],"x":0}
 {"l":"C3218739","m":"2376579-2","f":"TE Connectivity","p":"Plugin","t":"e","c":3377,"d":"插件 SMD Quick Terminal ROHS","a":[["Number of Leg","3"],["Supplementary Features","Standard type"],["Ontology Coating","Nickel"],["Number of Inserts","1"],["Blade Width","6.35mm"]],"x":0}
 {"l":"C3218846","m":"60080-2","f":"TE Connectivity","p":"-","t":"e","c":3377,"d":"Brass Tin - SMD Quick Terminal ROHS","a":[["Ontology Coating","Tin"],["Number of Inserts","2"],["Blade Width","6.35mm"]],"x":0}
