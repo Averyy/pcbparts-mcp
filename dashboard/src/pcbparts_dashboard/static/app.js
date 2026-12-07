@@ -9,7 +9,7 @@ import {
 import {
   AMOUNT, NOT_NAMED_APPS, RANGES, addressBound, aggregate, allLatency, allStarts, budgetPause, budgetPool, buildView, callsByApp, completeDay,
   countedFrom, daily, digikeyPaths, heldBackOf, hourly, hoursInDay, limitSplit, mouserDayStartHour, namedApps, own, pathsOf, pausedNow, problemHours,
-  addressesOn, sumArr, sumObj, totals, trendDays, upstreamCounts,
+  addressesOn, sumArr, sumObj, toolCounts, totals, trendDays, upstreamCounts,
 } from "./data.js";
 import {
   DISTRIBUTOR_LABEL, ERROR_GROUPS, HARD_ERRORS, TOOL_SHORT, badRequestLabel, heldBackLabel, isFailureReason, linkedFailure,
@@ -642,7 +642,6 @@ function attentionItems(view, sc) {
       since: since(p?.per_ip_refusals?.total),
     });
   }
-  const blockedBound = addressBound(view.recs, "blocked_tried");
   for (const [name, lim] of Object.entries(a.distributor_limits || {})) {
     const who = DISTRIBUTOR_LABEL[name] || name;
     const causes = pathsOf(lim?.held_back, lim?.ext_held_back);
@@ -665,16 +664,8 @@ function attentionItems(view, sc) {
         since: since(pcauses[cause]?.all),
       });
     }
-    const blocked = causes.address_blocked?.all || 0;
-    if (blocked > 0) {
-      // the block list doing its job: information, never a warning
-      const bound = addressesOf(blockedBound, blocked);
-      const whoTried = bound === 1 ? "The blocked address" : bound > 1 ? `Blocked addresses (up to ${full(bound)})` : "Blocked addresses";
-      items.push({ key: `held_back:${name}:address_blocked`, count: blocked, level: "info", channel: name,
-        what: `${whoTried} tried ${plural(blocked, `${who} lookup`)}, none sent.`, short: `${whoTried} tried ${plural(blocked, "lookup")}, none sent`,
-        label: "lookups from the blocked address", detail: bound === 1 ? "The address is on the server's block list." : "Each address is on the server's block list.",
-        since: since(pcauses.address_blocked?.all || 0) });
-    }
+    // the block list's holds are the block list doing its job, not a service's trouble: never a notice
+    // here (the limits table counts them)
     const refusals = pathsOf(lim?.refusals, lim?.ext_refusals);
     const prefusals = pathsOf(pl?.refusals, pl?.ext_refusals);
     for (const [cause, n] of Object.entries(refusals)) {
@@ -1669,7 +1660,7 @@ function renderTools(view) {
   const names = new Set([...Object.keys(a.tools || {}), ...Object.keys(view.seen.tools)]);
   names.delete("unknown"); // calls to tools that don't exist: listed under rejected arguments
   const rows = [...names].map((t) => {
-    const v = own(a.tools, t) || {};
+    const v = toolCounts(a, t);
     const answered = (v.ok || 0) + (v.similar_only || 0) + (v.not_found || 0);
     const lat0 = own(a.latency, t)?.counts;
     const lat = sumArr(lat0) > 0 ? lat0 : null;
@@ -1782,7 +1773,7 @@ function fitDetail(inner) {
 }
 
 function toolDetail(view, t) {
-  const a = view.agg, v = own(a.tools, t) || {};
+  const a = view.agg, v = toolCounts(a, t);
   const wrap = h("div", { class: "split" });
   const answered = (v.ok || 0) + (v.similar_only || 0) + (v.not_found || 0);
 
@@ -1802,6 +1793,7 @@ function toolDetail(view, t) {
     ["Found something", v.ok ? `${full(v.ok)} (${percent(v.ok / answered)})` : "0"],
     v.similar_only ? ["Only similar parts", `${full(v.similar_only)} (${percent(v.similar_only / answered)})`] : [null],
     ["Found nothing", v.not_found ? `${full(v.not_found)} (${percent(v.not_found / answered)})` : "0"],
+    v.blocked ? ["From blocked addresses, not sent", full(v.blocked)] : [null],
     v.unsorted ? ["Unsorted (error replies from before 0.6.4)", full(v.unsorted)] : [null],
     ["Average time", a.avg_ms?.[t] == null ? "–" : ms(Math.round(a.avg_ms[t]))],
   ]));
@@ -2111,12 +2103,16 @@ function renderUpstreams(view) {
     const who = DISTRIBUTOR_LABEL[name];
     const budgetReset = resetHour(view.asOf, name === "mouser" ? mouserDayStartHour(payload?.health) : 0);
     const lim = own(a.distributor_limits, name);
-    const held = Object.entries(pathsOf(lim?.held_back, lim?.ext_held_back)).filter(([, n]) => n.all > 0);
+    const causes = pathsOf(lim?.held_back, lim?.ext_held_back);
+    // the block list's holds have a line of their own: the block list doing its job, not a limit's
+    const held = Object.entries(causes).filter(([c, n]) => n.all > 0 && c !== "address_blocked");
+    const blocked = causes.address_blocked?.all || 0;
     const refused = Object.entries(pathsOf(lim?.refusals, lim?.ext_refusals)).filter(([, n]) => n.all > 0);
     const asked = own(a.parts_asked, name)?.total;
     const extBit = (n) => (n.ext ? (n.api ? `, ${full(n.ext)} through ext` : ", all through ext") : "");
     const box = h("div", {}, h("h3", {}, `${who} lookups`, h("small", { text: "this range" })));
     const turnedAway = [`Turned away by our limits`, held.length ? held.map(([c, n]) => `${full(n.all)}: ${heldBackLabel(c, who, reset, budgetReset)}${extBit(n)}`) : "0"];
+    const fromBlocked = blocked ? ["From blocked addresses, not sent", full(blocked)] : [null];
     const refusedUs = refused.length ? [`${who} refused us`, refused.map(([c, n]) => `${full(n.all)}: ${refusedLabel(c, name)}${extBit(n)}`)] : [null];
     if (name === "mouser") {
       // a request goes out per lookup that the saved answers couldn't settle, and again for a resend or a
@@ -2128,7 +2124,7 @@ function renderUpstreams(view) {
         typeof asked === "number" ? ["Part numbers asked", full(asked)] : [null],
         ["Lookups answered wholly from saved answers", `${full(d.cached)}${share != null ? ` (at least ${percent(share)} of lookups)` : ""}`],
         ["Not real part numbers, so not sent", d.skipped ? full(d.skipped) : null],
-        turnedAway, refusedUs,
+        turnedAway, fromBlocked, refusedUs,
       ], { cls: "dist" }));
       if (view.key === "today") box.append(mouserQuota(view));
     } else {
@@ -2149,7 +2145,7 @@ function renderUpstreams(view) {
         typeof asked === "number" ? ["Part numbers asked", full(asked)] : [null],
         ["Answered from saved answers", `${full(d.cached)}${typeof asked === "number" && asked > 0 && d.cached ? ` (${percent(d.cached / asked)} of part numbers asked)` : ""}`],
         ["Not real part numbers, so not sent", d.skipped ? full(d.skipped) : null],
-        turnedAway, refusedUs,
+        turnedAway, fromBlocked, refusedUs,
       ], { cls: "dist" }));
     }
     split.append(box);
@@ -2160,7 +2156,7 @@ function renderUpstreams(view) {
     const r = apps.get(app) || { app, total: 0, away: 0 };
     r[tool] = (r[tool] || 0) + (o.calls || 0);
     r.total += o.calls || 0;
-    r.away += o.rate_limited || 0;
+    r.away += Math.max(0, (o.rate_limited || 0) - (o.blocked || 0)); // the block list's are no problem
     apps.set(app, r);
   }
   if (apps.size) {

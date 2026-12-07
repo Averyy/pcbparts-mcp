@@ -171,7 +171,32 @@ export function callsByApp(agg) {
       for (const o of OUTCOMES) out[app][o] += v[o] || 0;
     }
   }
+  // the block list's are no problem: out of rate_limited, into blocked
+  for (const byApp of Object.values(agg?.distributor_apps || {})) {
+    for (const [app, v] of Object.entries(byApp || {})) {
+      const n = v?.blocked || 0;
+      if (!n || !out[app]) continue;
+      const moved = Math.min(n, out[app].rate_limited);
+      out[app].rate_limited -= moved;
+      out[app].blocked = (out[app].blocked || 0) + moved;
+    }
+  }
   return out;
+}
+
+/** A Mouser/DigiKey tool's calls the block list turned away (server 0.10.21; 0 before, as their apps' counts). */
+export function blockedCalls(agg, tool) {
+  return Object.values(own(agg?.distributor_apps, tool) || {}).reduce((x, v) => x + (v?.blocked || 0), 0);
+}
+
+/**
+ * A tool's counts with the block list's calls taken out of rate_limited (turned away by our limits:
+ * a problem) and given as blocked (the block list doing its job: not one).
+ */
+export function toolCounts(agg, tool) {
+  const v = own(agg?.tools, tool) || {};
+  const blocked = Math.min(blockedCalls(agg, tool), v.rate_limited || 0);
+  return blocked ? { ...v, rate_limited: (v.rate_limited || 0) - blocked, blocked } : v;
 }
 
 /** First Eastern day each app, version and tool appears in the store. */

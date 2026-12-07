@@ -453,18 +453,42 @@ test("held-back labels keep address and DigiKey resets separate from Mouser's bu
   } };
   const app = setup(payload({ edays: [day("2026-11-23", whole(problems, { distributors }))] }));
   app.render();
-  // the block list's holds are information, not a warning
-  const blocked = app.attentionItems(app.view(), app.scope(app.view())).find((it) => it.key === "held_back:digikey:address_blocked");
-  assert.equal(blocked.level, "info");
-  assert.equal(blocked.channel, "digikey");
-  assert.equal(blocked.what, "The blocked address tried 1 DigiKey lookup, none sent.");
+  // the block list's holds are the block list doing its job: no notice, and not among the limits' holds
+  assert.ok(!app.attentionItems(app.view(), app.scope(app.view())).some((it) => it.key === "held_back:digikey:address_blocked"));
   for (const id of ["attention", "upstreams"]) {
     assert.match(app.el(id).textContent, /Mouser budget for the day ran out \(resets 1 AM\)/);
     assert.match(app.el(id).textContent, /address had used its daily allowance \(resets 7 PM\)/);
     assert.match(app.el(id).textContent, /DigiKey budget for the day ran out \(resets 7 PM\)/);
-    assert.match(app.el(id).textContent, /address is on the server's block list/);
-    assert.doesNotMatch(app.el(id).textContent, /block list \(resets/);
+    assert.doesNotMatch(app.el(id).textContent, /block list/);
   }
+  assert.doesNotMatch(app.el("attention").textContent, /blocked/i);
+  assert.match(app.el("upstreams").textContent, /From blocked addresses, not sent1/);
+});
+
+test("calls the block list turned away aren't problems in the tools, apps and lookups tables", () => {
+  // server 0.10.21: distributor_apps counts them apart (blocked), inside rate_limited
+  const app = setup(payload({ edays: [day("2026-11-23", { complete: false, partial_end: true,
+    tools: { jlc_search: { calls: 24, ok: 24 }, digikey_get_part: { calls: 10, ok: 4, rate_limited: 6 } },
+    tool_apps: { jlc_search: { cursor: { calls: 24, ok: 24 } },
+      digikey_get_part: { radar: { calls: 5, rate_limited: 5 }, cursor: { calls: 5, ok: 4, rate_limited: 1 } } },
+    distributor_apps: { digikey_get_part: { radar: { calls: 5, rate_limited: 5, blocked: 5 }, cursor: { calls: 5, rate_limited: 1, blocked: 0 } } },
+    distributors: { digikey: { sent: 4 } },
+    distributor_limits: { digikey: { held_back: { address_blocked: 5, address_daily: 1 } } } })] }));
+  app.render(); app.flush();
+  const byApp = app.context.callsByApp(app.view().agg);
+  assert.equal(byApp.radar.rate_limited, 0); assert.equal(byApp.radar.blocked, 5);
+  assert.equal(byApp.cursor.rate_limited, 1);
+  assert.match(app.el("tools").textContent, /1 turned away/);
+  assert.doesNotMatch(app.el("tools").textContent, /6 turned away/);
+  const detail = app.toolDetail(app.view(), "digikey_get_part"); document.body.append(detail); app.flush();
+  assert.match(detail.textContent, /From blocked addresses, not sent5/);
+  assert.match(detail.textContent, /Turned away by limits: 1(?!\d)/);
+  assert.match(app.el("clients").textContent, /1 turned away/);
+  assert.doesNotMatch(app.el("clients").textContent, /[56] turned away/);
+  const rows = app.el("upstreams").querySelectorAll("tr").map((r) => r.textContent);
+  assert.ok(rows.includes("radar5"), rows.join(" | "));
+  assert.ok(rows.includes("cursor51"), rows.join(" | "));
+  assert.match(app.el("upstreams").textContent, /From blocked addresses, not sent5/);
 });
 
 for (const name of ["digikey", "mouser"]) test(`a ${name} limit notice shows only its own cause's hours`, () => {
@@ -1007,7 +1031,7 @@ test("every count-based notice has a stable key, and live state has none", () =>
   })] }));
   const items = app.attentionItems(app.view(), app.scope(app.view()));
   assert.deepEqual([...items.map((it) => it.key ?? null)], ["failed:cse_get_kicad:cse_lookup_failed", null, null,
-    "per_ip_refusals", "held_back:digikey:distributor_refused", "datasheet:refused", "held_back:digikey:address_blocked", "lcsc:jlc_get_part:fallback"]);
+    "per_ip_refusals", "held_back:digikey:distributor_refused", "datasheet:refused", "lcsc:jlc_get_part:fallback"]);
   assert.equal(items[0].what, "3 cse_get_kicad calls failed: SamacSys search failed.");
   assert.match(items[2].what, /stats aren't kept across restarts/); // live state: it clears itself
   // each keyed notice's count is the one the dismissal rule counts with
@@ -1452,7 +1476,7 @@ function digikeyDay(failHour = 2, extra = {}) {
     hour_problems: hourProblems, hour_counts: hourCounts, ...extra });
 }
 
-test("a service's failed calls, error answers and blocked lookups are one row, placed in their hours", () => {
+test("a service's failed calls and error answers are one row, placed in their hours; blocked lookups aren't in it", () => {
   const app = setup(payload({ edays: [day("2026-11-22"), digikeyDay()] }));
   app.render();
   const rows = app.el("attention").querySelectorAll("li");
@@ -1461,16 +1485,16 @@ test("a service's failed calls, error answers and blocked lookups are one row, p
   assert.equal(rows[0].dataset.level, "critical");
   // the failed calls first (what callers saw), then why; detail and information after, quieter
   assert.equal(rows[0].querySelector(".row-text .what").textContent, "5 digikey_get_part calls failed; 5 timeouts (of 105 requests).");
-  assert.equal(rows[0].querySelector(".row-text .detail").textContent, "Blocked addresses tried 36 lookups, none sent.");
+  assert.equal(rows[0].querySelector(".row-text > p.detail"), null);
+  assert.doesNotMatch(rows[0].textContent, /blocked/i);
   // every notice in full under Details
   assert.match(rows[0].querySelector("details .notices").textContent, /^5 digikey_get_part calls failed: DigiKey request failed\.DigiKey API: 5 of 105 requests got an error answer\./);
   // the last problem, not the blocked address's later tries
   assert.equal(rows[0].querySelector(".last").textContent, "last 2–3 AM");
   const pulses = rows[0].querySelectorAll("g");
-  assert.equal(pulses.length, 2);
+  assert.equal(pulses.length, 1);
   assert.equal(pulses[0].getAttribute("class"), "critical");
   assert.equal(pulses[0].querySelector("title").textContent, "2–3 AM: 5 digikey_get_part calls failed; 5 error answers from DigiKey API");
-  assert.equal(pulses[1].getAttribute("class"), "info");
   assert.equal(rows[0].querySelector(".trace-led").getAttribute("class"), "trace-led earlier");
   assert.equal(app.el("attention").querySelector(".now-state").textContent, "Nothing in the last hour");
   assert.match(app.el("attention").querySelector("p.foot").textContent, /^Nothing from JLCPCB, Mouser, SamacSys, EasyEDA, LCSC or the server\./);
@@ -1540,12 +1564,12 @@ test("dismissing a row dismisses each of its notices, and Undo brings all of the
   liveNotices(app)[0].querySelector("button.dismiss").dispatch("click");
   await tick();
   assert.deepEqual(calls.filter((c) => c.method === "POST").map((c) => c.body.key),
-    ["failed:digikey_get_part:digikey_failed", "errors:digikey", "held_back:digikey:address_blocked"]);
+    ["failed:digikey_get_part:digikey_failed", "errors:digikey"]);
   assert.equal(liveNotices(app).length, 0);
   assert.match(app.el("attention").querySelector("p.undo").textContent, /Dismissed: 5 digikey_get_part calls failed; 5 timeouts/);
   app.el("undo-dismiss").dispatch("click");
   await tick();
-  assert.equal(calls.filter((c) => c.method === "DELETE").length, 3);
+  assert.equal(calls.filter((c) => c.method === "DELETE").length, 2);
   assert.equal(liveNotices(app).length, 1);
   assert.equal(document.activeElement.id, "notice-channel-digikey");
 });
@@ -1566,11 +1590,16 @@ test("a week's trace has an hour a cell, longer ranges a day a cell", () => {
   assert.equal(placed.el("attention").querySelector("li .last").textContent, "last 4–5 AM");
   // as are a distributor's held-back lookups, when the day held them back for one cause only
   const held = Array(24).fill(0); held[6] = 29;
+  const capped = setup(payload({ edays: [day("2026-11-22"), day("2026-11-23", { complete: false, partial_end: true,
+    distributor_limits: { mouser: { held_back: { address_daily: 29 }, held_back_hours: held } } })] }));
+  capped.render();
+  assert.equal(capped.el("attention").querySelector("li .last").textContent, "last 6–7 AM");
+  assert.equal(capped.el("attention").querySelector("li g title").textContent, "6–7 AM: 29 lookups turned away by our limits");
+  // a day whose only holds were the block list's has no row at all
   const blocked = setup(payload({ edays: [day("2026-11-22"), day("2026-11-23", { complete: false, partial_end: true,
     distributor_limits: { mouser: { held_back: { address_blocked: 29 }, held_back_hours: held } } })] }));
   blocked.render();
-  assert.equal(blocked.el("attention").querySelector("li .last").textContent, "last 6–7 AM");
-  assert.equal(blocked.el("attention").querySelector("li g title").textContent, "6–7 AM: 29 lookups from the blocked address");
+  assert.equal(blocked.el("attention").querySelectorAll("li").length, 0);
 });
 
 test("estimated users a day sit under tool calls in the hero, only once the server counts them", () => {
