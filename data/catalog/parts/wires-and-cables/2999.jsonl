@@ -390,6 +390,7 @@
 {"l":"C53155229","m":"HC-XH2Y-XH2Y-100722-RB-L200-A","f":"HCTL","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire ROHS","a":[],"x":0,"n":1}
 {"l":"C53183449","m":"XH2.54-2P-1-100(3)-24A-UL1007","f":"HanElectricity","p":"P=2.54mm","t":"e","c":2999,"d":"P=2.54mm Dupont wire / terminal block wire / electronic wire ROHS","a":[],"x":0,"n":1}
 {"l":"C53183450","m":"XH2.54-2P-1-200(3)-24A-UL1007","f":"HanElectricity","p":"P=2.54mm","t":"e","c":2999,"d":"P=2.54mm Dupont wire / terminal block wire / electronic wire ROHS","a":[],"x":0,"n":1}
+{"l":"C53183451","m":"XH2.54-2P-1-300(3)-24A-UL1007","f":"HanElectricity","p":"P=2.54mm","t":"e","c":2999,"d":"P=2.54mm Dupont wire / terminal block wire / electronic wire ROHS","a":[],"x":0,"n":1}
 {"l":"C53183452","m":"XH2.54-3P-1-100(3)-24A-UL1007","f":"HanElectricity","p":"P=2.54mm","t":"e","c":2999,"d":"P=2.54mm Dupont wire / terminal block wire / electronic wire ROHS","a":[],"x":0,"n":1}
 {"l":"C53183453","m":"XH2.54-3P-1-200(3)-24A-UL1007","f":"HanElectricity","p":"P=2.54mm","t":"e","c":2999,"d":"P=2.54mm Dupont wire / terminal block wire / electronic wire ROHS","a":[],"x":0,"n":1}
 {"l":"C53183455","m":"XH2.54-4P-1-100(3)-24A-UL1007","f":"HanElectricity","p":"P=2.54mm","t":"e","c":2999,"d":"P=2.54mm Dupont wire / terminal block wire / electronic wire ROHS","a":[],"x":0,"n":1}
@@ -714,7 +715,7 @@
 {"l":"C55265085","m":"ZJLQ-XHB2.54-5P-FX-UL1007-22AWG-L200mm","f":"Lingqiang","p":"P=2.54mm","t":"e","c":2999,"d":"P=2.54mm Dupont wire / terminal block wire / electronic wire ROHS","a":[],"x":0,"n":1}
 {"l":"C55265086","m":"ZJLQ-XHB2.54-6P-FX-UL1007-22AWG-L200mm","f":"Lingqiang","p":"P=2.54mm","t":"e","c":2999,"d":"P=2.54mm Dupont wire / terminal block wire / electronic wire ROHS","a":[],"x":0,"n":1}
 {"l":"C55265087","m":"ZJLQ-VH3.96-2P-SN3.0-UL1015-20AWG-L200mm","f":"Lingqiang","p":"P=3.96mm","t":"e","c":2999,"d":"P=3.96mm Dupont wire / terminal block wire / electronic wire ROHS","a":[],"x":0,"n":1}
-{"l":"C55265088","m":"ZJLQ-VH3.96-3P-SN3.0-UL1015-20AWG-L200mm","f":"Lingqiang","p":"P=3.96mm","t":"e","c":2999,"d":"P=3.96mm Dupont wire / terminal block wire / electronic wire ROHS","a":[],"x":0,"n":1}
+{"l":"C55265088","m":"ZJLQ-VH3.96-3P-SN3.0-UL1015-20AWG-L200mm","f":"Lingqiang","p":"P=3.96mm","t":"e","c":2999,"d":"P=3.96mm Dupont wire / terminal block wire / electronic wire ROHS","a":[],"x":0}
 {"l":"C55348913","m":"DT-ZH1.5-2P 200mm 28AWG","f":"FG","p":"P=1.5mm","t":"e","c":2999,"d":"P=1.5mm Dupont wire / terminal block wire / electronic wire ROHS","a":[],"x":0,"n":1}
 {"l":"C55348914","m":"DT-ZH1.5-3P 200mm 28AWG","f":"FG","p":"P=1.5mm","t":"e","c":2999,"d":"P=1.5mm Dupont wire / terminal block wire / electronic wire ROHS","a":[],"x":0,"n":1}
 {"l":"C55348915","m":"DT-ZH1.5-4P 200mm 28AWG","f":"FG","p":"P=1.5mm","t":"e","c":2999,"d":"P=1.5mm Dupont wire / terminal block wire / electronic wire ROHS","a":[],"x":0,"n":1}

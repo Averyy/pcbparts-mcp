@@ -4,7 +4,6 @@
 {"l":"C495003","m":"ECT818000387","f":"ECT","p":"-","t":"e","c":539,"d":"- Antenna spring ROHS","a":[],"x":2}
 {"l":"C495004","m":"ECT818000377","f":"ECT","p":"-","t":"e","c":539,"d":"0.4N Min 50Ω DC~3GHz - Antenna spring ROHS","a":[["frequency range","DC~3GHz"],["impedance","50Ω"],["Under pressure","0.4N Min"]],"x":0}
 {"l":"C495008","m":"ECT818000902","f":"ECT","p":"-","t":"e","c":539,"d":"-40℃~+65℃ 3.5*1.2mm 50Ω - Antenna spring ROHS","a":[["working temperature","-40℃~+65℃"],["frequency range","-"],["surface treatment","-"],["size","3.5*1.2mm"],["Battery count","-"],["material quality","-"],["impedance","50Ω"],["Under pressure","-"]],"x":0}
-{"l":"C495009","m":"ECT818000906","f":"ECT","p":"-","t":"e","c":539,"d":"-40℃-+65℃ 0.3N.Min 50Ω DC -3GHz Stainless steel - Antenna spring ROHS","a":[["working temperature","-40℃-+65℃"],["frequency range","DC -3GHz"],["surface treatment","-"],["size","-"],["Battery count","-"],["material quality","Stainless steel"],["impedance","50Ω"],["Under pressure","0.3N.Min"]],"x":0}
 {"l":"C495017","m":"ECT818000376","f":"ECT","p":"-","t":"e","c":539,"d":"- Antenna spring ROHS","a":[],"x":0}
 {"l":"C530679","m":"KH-281511-TP","f":"Shenzhen Kinghelm Elec","p":"-","t":"e","c":539,"d":"2.8*1.1mm Stainless steel - Antenna spring ROHS","a":[["working temperature","-"],["frequency range","-"],["surface treatment","-"],["size","2.8*1.1mm"],["Battery count","-"],["material quality","Stainless Steel"],["impedance","-"],["Under pressure","-"]],"x":0}
 {"l":"C530680","m":"KH-302015-TP","f":"Shenzhen Kinghelm Elec","p":"-","t":"e","c":539,"d":"Stainless steel - Antenna spring ROHS","a":[["frequency range","-"],["size","-"],["material quality","Stainless steel"],["impedance","-"],["Under pressure","-"]],"x":0}
@@ -43,6 +42,7 @@
 {"l":"C2826541","m":"BW0041BG-L2.5W1.0H1.5","f":"BAT WIRELESS","p":"-","t":"e","c":539,"d":"2.5x1x1.5mm Stainless steel - Antenna spring ROHS","a":[["frequency range","-"],["size","2.5x1x1.5mm"],["material quality","Stainless Steel"],["impedance","-"],["Under pressure","-"]],"x":0}
 {"l":"C2826542","m":"BW0041CG-L2.5W1.0H1.8","f":"BAT WIRELESS","p":"-","t":"e","c":539,"d":"2.5x1x1.8mm Stainless steel - Antenna spring ROHS","a":[["frequency range","-"],["size","2.5x1x1.8mm"],["material quality","Stainless Steel"],["impedance","-"],["Under pressure","-"]],"x":0}
 {"l":"C2826543","m":"BW0042CG-L3.2W2.0H3.5","f":"BAT WIRELESS","p":"-","t":"e","c":539,"d":"3.2*2*3.5mm Stainless steel - Antenna spring ROHS","a":[["working temperature","-"],["frequency range","-"],["surface treatment","-"],["size","3.2*2*3.5mm"],["Battery count","-"],["material quality","Stainless Steel"],["impedance","-"],["Under pressure","-"]],"x":0}
+{"l":"C2826544","m":"BW0098AG-L4.0W1.5H2.5","f":"BAT WIRELESS","p":"-","t":"e","c":539,"d":"4*2.55mm Stainless steel - Antenna spring ROHS","a":[["working temperature","-"],["frequency range","-"],["size","4*2.55mm"],["material quality","Stainless Steel"],["impedance","-"],["Under pressure","-"]],"x":0}
 {"l":"C2826545","m":"BW0098DG-L4.0W1.5H2.0","f":"BAT WIRELESS","p":"-","t":"e","c":539,"d":"-、-、- 4x1.5x2mm Stainless steel SUS301 - Antenna spring ROHS","a":[["frequency range","-、-、-"],["size","4x1.5x2mm"],["material quality","Stainless steel SUS301"]],"x":0}
 {"l":"C2837556","m":"KH-351543-TP","f":"Shenzhen Kinghelm Elec","p":"-","t":"e","c":539,"d":"3.5*4.3mm Stainless steel - Antenna spring ROHS","a":[["working temperature","-"],["frequency range","-"],["size","3.5*4.3mm"],["material quality","Stainless Steel"],["impedance","-"],["Under pressure","-"]],"x":0}
 {"l":"C2837557","m":"KH-351538-TP","f":"Shenzhen Kinghelm Elec","p":"-","t":"e","c":539,"d":"Stainless Steel 304 Twist 45°/1000mm, arch 5mm/1000mm - Antenna spring ROHS","a":[["frequency range","-"],["size","-"],["material quality","304 Stainless Steel"],["impedance","-"],["Under pressure","Twist 45°/1000mm, arch 5mm/1000mm"]],"x":0}
@@ -112,6 +112,7 @@
 {"l":"C30607525","m":"ASP-D1104-B01","f":"XUNPU","p":"SMD","t":"e","c":539,"d":"SMD Antenna spring ROHS","a":[],"x":0,"n":1}
 {"l":"C30607527","m":"ASP-D1403-B01","f":"XUNPU","p":"SMD","t":"e","c":539,"d":"SMD Antenna spring ROHS","a":[],"x":0,"n":1}
 {"l":"C30607528","m":"ASP-D1504-B01","f":"XUNPU","p":"-","t":"e","c":539,"d":"- Antenna spring ROHS","a":[],"x":0,"n":1}
+{"l":"C30607529","m":"ASP-D1505-B01","f":"XUNPU","p":"SMD","t":"e","c":539,"d":"SMD Antenna spring ROHS","a":[],"x":0,"n":1}
 {"l":"C30607531","m":"ASP-D1603-B01","f":"XUNPU","p":"-","t":"e","c":539,"d":"- Antenna spring ROHS","a":[],"x":0,"n":1}
 {"l":"C30607534","m":"ASP-D1805-B01","f":"XUNPU","p":"SMD","t":"e","c":539,"d":"SMD Antenna spring ROHS","a":[],"x":0,"n":1}
 {"l":"C30607536","m":"ASP-D2005-B01","f":"XUNPU","p":"SMD","t":"e","c":539,"d":"SMD Antenna spring ROHS","a":[],"x":0,"n":1}
@@ -135,4 +136,6 @@
 {"l":"C55160335","m":"KH-351514-TP-CY","f":"Shenzhen Kinghelm Elec","p":"SMD","t":"e","c":539,"d":"SMD Antenna spring ROHS","a":[],"x":0}
 {"l":"C55559809","m":"SPN155A-1101-01","f":"KRCONN Technology","p":"SMD","t":"e","c":539,"d":"SMD Antenna spring ROHS","a":[],"x":0,"n":1}
 {"l":"C55652076","m":"TXTP-120B1-0264A","f":"Hanbo Electronic","p":"SMD","t":"e","c":539,"d":"SMD Antenna spring ROHS","a":[],"x":0,"n":1}
+{"l":"C55652085","m":"TXTP-100B1-0246A","f":"Hanbo Electronic","p":"SMD","t":"e","c":539,"d":"SMD Antenna spring ROHS","a":[],"x":0,"n":1}
 {"l":"C55807192","m":"LCK002B10275A","f":"LCKELEC","p":"SMD","t":"e","c":539,"d":"SMD Antenna spring ROHS","a":[],"x":0,"n":1}
+{"l":"C56593847","m":"ZJLQ-SW0103A1","f":"Lingqiang","p":"SMD","t":"e","c":539,"d":"SMD Antenna spring ROHS","a":[],"x":0,"n":1}
