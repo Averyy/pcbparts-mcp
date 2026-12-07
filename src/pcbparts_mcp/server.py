@@ -697,8 +697,9 @@ class UsageStatsMiddleware(FastMCPMiddleware):
                 platform = addresses is not None and caller in addresses
             except RuntimeError:  # stdio / in-process calls have no caller address
                 pass
+            blocked = outcome == "rate_limited" and notes.get("address_blocked") is True
             _observe("call counts", stats.usage.record_call, tool, outcome, ms, caller,
-                     reason=reason, app=app, bad_request_reason=bad_reason)
+                     reason=reason, app=app, bad_request_reason=bad_reason, blocked=blocked)
             _observe("call log", call_log.recorder.record, tool, outcome, reason, bad_reason, ms, app, platform,
                      args, content, notes, stats.usage.tool_params.get(tool, set()), caller=caller)
             _observe("popular terms", stats.usage.record_terms, tool, outcome, args.get("query"),

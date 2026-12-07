@@ -221,11 +221,12 @@ LCSC_LOOKUP_TOOLS = ("jlc_get_part", "jlc_stock_check")
 LCSC_LOOKUP_EVENTS = ("snapshot", "live", "fallback", "live_failed")
 # From 0.10.2, per day (None on days saved before): calls to the tools that ask Mouser and DigiKey,
 # by app (the name it sent with initialize, cleaned and capped per tool as in apps): calls, and how
-# many of them were rate_limited (the call's outcome). A stateless server's tools/call carries no
+# many of them were rate_limited (the call's outcome), and from 0.10.21 how many of those the block
+# list turned away (blocked: the caller's address is on it; 0 on days before). A stateless server's tools/call carries no
 # app name, so server.AppsByAddress links a call to the app its address last connected with, kept
 # APP_LINK_MINUTES from that address's last initialize or call; none: "unknown".
 DISTRIBUTOR_TOOLS = ("mouser_get_part", "digikey_get_part", "part_lifecycle")
-DISTRIBUTOR_APP_COUNTS = ("calls", "rate_limited")
+DISTRIBUTOR_APP_COUNTS = ("calls", "rate_limited", "blocked")
 APP_LINK_MINUTES = 10
 # From 0.10.3: fixed, anonymous labels only, never an app/key number or a per-key count.
 DISTRIBUTOR_LIMIT_CAUSES = ("minute_cap", "daily_count", "address_daily", "address_blocked", "distributor_daily",
@@ -754,11 +755,12 @@ class UsageStats:
 
     def record_call(self, tool: str, outcome: str, ms: float, caller: str | None = None,
                     reason: str | None = None, app: str | None = None,
-                    bad_request_reason: str | None = None) -> None:
+                    bad_request_reason: str | None = None, blocked: bool = False) -> None:
         """One tool call. outcome is one of OUTCOMES (anything else counts as "failed"). caller is
         an IP, counted but not kept. reason says why it found nothing or failed: one of REASONS
         (anything else counts as "other"), on the same day as the call so the two add up. app: the
-        app behind the call (None: not known). bad_request_reason is separate from reasons."""
+        app behind the call (None: not known). bad_request_reason is separate from reasons. blocked:
+        the block list held back the call's lookups (counted only for a rate_limited distributor tool call)."""
         if self.tools is not None and tool not in self.tools:
             tool = "unknown"
         now = self._now()  # one reading for date and hour
@@ -808,6 +810,8 @@ class UsageStats:
             counts["calls"] += 1
             if outcome == "rate_limited":
                 counts["rate_limited"] += 1
+                if blocked:
+                    counts["blocked"] += 1
 
     def _count_caller(self, date: str, day: dict[str, Any], caller: str) -> None:
         if self._callers.add(date, caller):
@@ -1316,7 +1320,8 @@ class UsageStats:
                       "cache), fallback (JLCPCB didn't answer, or not within 10 s from 0.10.15, and the snapshot did: live_failed in the reply) "
                       "and live_failed (the live lookup failed and nothing answered instead: the error). "
                       "distributor_apps (from 0.10.2; null before): calls to mouser_get_part, digikey_get_part "
-                      "and part_lifecycle by app, and how many were rate_limited; a call counts under the app "
+                      "and part_lifecycle by app, how many were rate_limited, and (from 0.10.21; 0 before) how many of those "
+                      "were blocked (the caller's address is on the server's block list); a call counts under the app "
                       f"its address last connected with (remembered for {APP_LINK_MINUTES} minutes after the "
                       "address's last connection or tool call), else under unknown. "
                       "distributor_limits (from 0.10.3; null before): for mouser and digikey, held_back counts lookups "

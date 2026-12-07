@@ -4,6 +4,7 @@ import datetime
 import ipaddress
 import json
 import logging
+from types import SimpleNamespace
 
 import pytest
 
@@ -166,6 +167,30 @@ async def test_stored_answers_only_and_no_request(clients, clock, name):
     assert BLOCKED not in json.dumps(stats.usage.summary()["days"][0])
     assert "error" not in await client.get_part("TEST002", caller=OPEN)  # others are unaffected
     assert server._error_kind(BLOCKED_TEXT + ADVICE) == "rate_limited"
+
+
+@pytest.mark.parametrize("name", ["Mouser", "DigiKey"])
+async def test_a_call_the_block_list_turns_away_counts_as_blocked(clients, clock, name):
+    """0.10.21: distributor_apps counts the block list's rate_limited calls apart (blocked), so the
+    dashboard needn't show them as turned away by a limit; a cap reached isn't one of them."""
+    client, _, _ = clients(name, address_daily=blocked_day(clock, limit=1))
+    tool = f"{name.lower()}_get_part"
+
+    async def call(number, caller):
+        context = SimpleNamespace(message=SimpleNamespace(name=tool, arguments={"part_number": number}))
+
+        async def next_call(context):
+            return SimpleNamespace(structured_content=await client.get_part(number, caller=caller))
+
+        return (await server.UsageStatsMiddleware().on_call_tool(context, next_call)).structured_content
+
+    assert "error" in await call("TEST001", BLOCKED)  # the block list
+    assert "error" not in await call("TEST001", OPEN)
+    assert "error" in await call("TEST002", OPEN)  # its 1 lookup used: the cap, not the block list
+    day = stats.usage.summary()["days"][0]
+    assert day["tools"][tool]["rate_limited"] == 2
+    assert day["distributor_apps"][tool] == {"unknown": {"calls": 3, "rate_limited": 2, "blocked": 1}}
+    assert held_back(name.lower())["address_blocked"] == 1 and held_back(name.lower())["address_daily"] == 1
 
 
 async def test_mouser_batch_gives_stored_parts_and_not_checked(clients, clock):

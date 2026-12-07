@@ -400,6 +400,7 @@ class AddressDailyQuota:
         /mcp/stats here (addresses.blocked_tried: once a day, never the address itself)."""
         if self.blocked(caller):
             stats.count_address("blocked_tried", self._stats_address(caller))
+            stats.note(address_blocked=True)  # the call's distributor_apps blocked count
             return "address_blocked"
         return "address_daily"
 

@@ -34,17 +34,26 @@ class TestCounts:
                                    ("jlc_search", "ok", "cursor")):  # not a distributor tool
             usage.record_call(tool, outcome, 1, app=app)
         assert by_app(usage) == {
-            "mouser_get_part": {"cursor": {"calls": 1, "rate_limited": 1}},
-            "digikey_get_part": {"backplane-check": {"calls": 3, "rate_limited": 2},
-                                 "claude-ai": {"calls": 1, "rate_limited": 0},
-                                 "unknown": {"calls": 1, "rate_limited": 0}},
-            "part_lifecycle": {"bodd/b": {"calls": 1, "rate_limited": 0}}}  # cleaned as in apps
+            "mouser_get_part": {"cursor": {"calls": 1, "rate_limited": 1, "blocked": 0}},
+            "digikey_get_part": {"backplane-check": {"calls": 3, "rate_limited": 2, "blocked": 0},
+                                 "claude-ai": {"calls": 1, "rate_limited": 0, "blocked": 0},
+                                 "unknown": {"calls": 1, "rate_limited": 0, "blocked": 0}},
+            "part_lifecycle": {"bodd/b": {"calls": 1, "rate_limited": 0, "blocked": 0}}}  # cleaned as in apps
         assert list(by_app(usage)["digikey_get_part"]) == ["backplane-check", "claude-ai", "unknown"]
         day = usage.summary()["days"][0]
         for tool, apps in day["distributor_apps"].items():  # the apps add up to the tool's calls
             assert sum(c["calls"] for c in apps.values()) == day["tools"][tool]["calls"]
             assert sum(c["rate_limited"] for c in apps.values()) == day["tools"][tool]["rate_limited"]
         assert "distributor_apps" in usage.summary()["about"]
+
+    def test_blocked_counts_only_rate_limited_distributor_calls(self):
+        usage = UsageStats(clock=Clock())
+        usage.record_call("digikey_get_part", "rate_limited", 1, app="radar", blocked=True)
+        usage.record_call("digikey_get_part", "rate_limited", 1, app="radar")  # another limit
+        usage.record_call("digikey_get_part", "ok", 1, app="radar", blocked=True)  # stored answers only
+        usage.record_call("jlc_search", "rate_limited", 1, app="radar", blocked=True)  # not a distributor tool
+        assert by_app(usage) == {"digikey_get_part": {"radar": {"calls": 3, "rate_limited": 2, "blocked": 1}}}
+        assert "were blocked (the caller's address is on the server's block list)" in usage.summary()["about"]
 
     def test_names_are_capped_per_tool(self):
         usage = UsageStats(clock=Clock())
@@ -54,9 +63,9 @@ class TestCounts:
         usage.record_call("digikey_get_part", "ok", 1, app="app0")  # a name already counted still is
         usage.record_call("mouser_get_part", "ok", 1, app="one more")  # each tool has its own cap
         apps = by_app(usage)["digikey_get_part"]
-        assert apps["other"] == {"calls": 1, "rate_limited": 1} and "one more" not in apps
+        assert apps["other"] == {"calls": 1, "rate_limited": 1, "blocked": 0} and "one more" not in apps
         assert apps["app0"]["calls"] == 2 and len(apps) == MAX_APPS + 1
-        assert by_app(usage)["mouser_get_part"] == {"one more": {"calls": 1, "rate_limited": 0}}
+        assert by_app(usage)["mouser_get_part"] == {"one more": {"calls": 1, "rate_limited": 0, "blocked": 0}}
         assert all(len(name) <= stats.APP_NAME_LENGTH for name in apps)
 
     def test_totals_add_up_the_days(self):
@@ -67,8 +76,8 @@ class TestCounts:
             usage.record_call("part_lifecycle", "ok", 1)
             clock.advance(86400)
         totals = usage.summary()["totals"]["distributor_apps"]
-        assert totals == {"digikey_get_part": {"cursor": {"calls": 2, "rate_limited": 1}},
-                          "part_lifecycle": {"unknown": {"calls": 2, "rate_limited": 0}}}
+        assert totals == {"digikey_get_part": {"cursor": {"calls": 2, "rate_limited": 1, "blocked": 0}},
+                          "part_lifecycle": {"unknown": {"calls": 2, "rate_limited": 0, "blocked": 0}}}
 
     def test_days_before_are_null_and_it_survives_a_save(self, tmp_path):
         path, clock = tmp_path / "usage.json", Clock()
@@ -84,13 +93,13 @@ class TestCounts:
         saved = json.loads(path.read_text(encoding="utf-8"))["days"]
         assert saved["2026-10-16"]["distributor_apps"] is None
         assert saved["2026-10-17"]["distributor_apps"] == {
-            "digikey_get_part": {"cursor": {"calls": 1, "rate_limited": 1}}}
+            "digikey_get_part": {"cursor": {"calls": 1, "rate_limited": 1, "blocked": 0}}}
         again = UsageStats(clock=clock)
         again.open(path)
         assert [day["distributor_apps"] for day in again.summary()["days"]] == [
-            {"digikey_get_part": {"cursor": {"calls": 1, "rate_limited": 1}}}, None]
+            {"digikey_get_part": {"cursor": {"calls": 1, "rate_limited": 1, "blocked": 0}}}, None]
         again.record_call("digikey_get_part", "ok", 1, app="cursor")  # counting goes on from the saved counts
-        assert by_app(again)["digikey_get_part"]["cursor"] == {"calls": 2, "rate_limited": 1}
+        assert by_app(again)["digikey_get_part"]["cursor"] == {"calls": 2, "rate_limited": 1, "blocked": 0}
 
     @pytest.mark.parametrize("value", ["x", [1], 5, True])
     def test_not_a_dict_is_null(self, tmp_path, value):
@@ -100,7 +109,7 @@ class TestCounts:
         usage.open(path)
         assert by_app(usage) is None
         usage.record_call("mouser_get_part", "ok", 1, app="cursor")
-        assert by_app(usage) == {"mouser_get_part": {"cursor": {"calls": 1, "rate_limited": 0}}}
+        assert by_app(usage) == {"mouser_get_part": {"cursor": {"calls": 1, "rate_limited": 0, "blocked": 0}}}
 
     def test_malformed_values_are_dropped(self, tmp_path):
         """Never stops the server starting: anything malformed in the field is dropped or read as 0,
@@ -112,15 +121,15 @@ class TestCounts:
         path.write_text('{"days": {"2026-10-17": ' + day + '}}', encoding="utf-8")
         usage = UsageStats(clock=Clock())
         usage.open(path)
-        assert by_app(usage) == {"mouser_get_part": {"c": {"calls": 3, "rate_limited": 0},
-                                                     "b": {"calls": 0, "rate_limited": 0}},
-                                 "part_lifecycle": {"d": {"calls": 0, "rate_limited": 0}}}
+        assert by_app(usage) == {"mouser_get_part": {"c": {"calls": 3, "rate_limited": 0, "blocked": 0},
+                                                     "b": {"calls": 0, "rate_limited": 0, "blocked": 0}},
+                                 "part_lifecycle": {"d": {"calls": 0, "rate_limited": 0, "blocked": 0}}}
         assert usage.summary()["days"][0]["callers"] == 2
         assert path.exists() and not (tmp_path / "usage.json.corrupt").exists()
         usage.record_call("digikey_get_part", "ok", 1, app="b")  # counting works on top of the cleaned day
         usage.record_call("mouser_get_part", "ok", 1, app="b")
         assert by_app(usage)["mouser_get_part"]["b"]["calls"] == 1
-        assert by_app(usage)["digikey_get_part"] == {"b": {"calls": 1, "rate_limited": 0}}
+        assert by_app(usage)["digikey_get_part"] == {"b": {"calls": 1, "rate_limited": 0, "blocked": 0}}
 
 
 class TestAppsByAddress:
@@ -281,10 +290,10 @@ class TestServerWiring:
         assert users["apps"] == {"backplane-check": 1, "cursor": 1, "unknown": 1}
         day = body["days"][0]
         assert day["distributor_apps"] == {
-            "mouser_get_part": {"backplane-check": {"calls": 1, "rate_limited": 0}},
-            "digikey_get_part": {"backplane-check": {"calls": 2, "rate_limited": 1},
-                                 "cursor": {"calls": 1, "rate_limited": 0},
-                                 "unknown": {"calls": 1, "rate_limited": 0}}}
+            "mouser_get_part": {"backplane-check": {"calls": 1, "rate_limited": 0, "blocked": 0}},
+            "digikey_get_part": {"backplane-check": {"calls": 2, "rate_limited": 1, "blocked": 0},
+                                 "cursor": {"calls": 1, "rate_limited": 0, "blocked": 0},
+                                 "unknown": {"calls": 1, "rate_limited": 0, "blocked": 0}}}
         assert day["tools"]["digikey_get_part"]["rate_limited"] == 1 and day["tools"]["digikey_get_part"]["calls"] == 4
         assert day["apps"] == {"backplane-check": 1, "cursor": 1}
         assert body["totals"]["distributor_apps"] == day["distributor_apps"]
@@ -323,4 +332,4 @@ class TestServerWiring:
                     assert response.status_code == 200 and "result" in response.text
         day = stats.usage.summary()["days"][0]
         assert day["apps"] == {"cursor": 1}
-        assert day["distributor_apps"] == {"digikey_get_part": {"unknown": {"calls": 1, "rate_limited": 0}}}
+        assert day["distributor_apps"] == {"digikey_get_part": {"unknown": {"calls": 1, "rate_limited": 0, "blocked": 0}}}
