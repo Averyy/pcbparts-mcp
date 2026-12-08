@@ -106,7 +106,6 @@
 {"l":"C52198007","m":"AMC0100RDENR","f":"Texas Instruments","p":"VSON-8","t":"e","c":2315,"d":"VSON-8 Isolation Amplifiers ROHS","a":[],"x":0,"n":1}
 {"l":"C52287686","m":"AMC0381D10QDFXRQ1","f":"Texas Instruments","p":"SSOP-15","t":"e","c":2315,"d":"SSOP-15 Isolation Amplifiers ROHS","a":[],"x":0}
 {"l":"C52748995","m":"AMC0300DQDWVRQ1","f":"Texas Instruments","p":"SOIC-8","t":"e","c":2315,"d":"SOIC-8 Isolation Amplifiers ROHS","a":[],"x":0}
-{"l":"C52995519","m":"AMC0381R10QDFXRQ1","f":"Texas Instruments","p":"SSOP-15","t":"e","c":2315,"d":"SSOP-15 Isolation Amplifiers ROHS","a":[],"x":0}
 {"l":"C52995520","m":"AMC0381R06QDFXRQ1","f":"Texas Instruments","p":"SSOP-15","t":"e","c":2315,"d":"SSOP-15 Isolation Amplifiers ROHS","a":[["Operating Temperature","-40℃~+125℃"],["-3dB Bandwidth","145kHz"],["Vos - Input Offset Voltage","400uV"],["Output Type","Single-Ended"],["Voltage - Supply(Input)","3V~5.5V"],["Isolation Voltage(Vrms)","5000"],["Voltage - Supply(Output)","3V~5.5V"],["CMTI(kV/us)","150kV/us"]],"x":0}
 {"l":"C53201915","m":"AMC0302RDWVR","f":"Texas Instruments","p":"-","t":"e","c":2315,"d":"- Isolation Amplifiers ROHS","a":[],"x":0}
 {"l":"C53283831","m":"AMC0302DQDWVRQ1","f":"Texas Instruments","p":"SOIC-8","t":"e","c":2315,"d":"SOIC-8 Isolation Amplifiers ROHS","a":[],"x":0,"n":1}

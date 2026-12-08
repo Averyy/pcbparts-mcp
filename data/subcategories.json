@@ -3274,6 +3274,11 @@
     "category_id": 26,
     "category_name": "Instrumentation and meters"
   },
+  "3792": {
+    "name": "Voltage Probe",
+    "category_id": 26,
+    "category_name": "Instrumentation and meters"
+  },
   "3405": {
     "name": "Water Quality Analyzer",
     "category_id": 26,

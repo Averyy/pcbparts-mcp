@@ -72,7 +72,6 @@
 {"l":"C54321642","m":"MCP1085EVK","f":"Mysentech","p":"SMD,32x24mm","t":"e","c":3299,"d":"SMD,32x24mm Sensor Modules ROHS","a":[["Length","32mm"],["Voltage - Supply","2.5V~5.5V"],["Width","24mm"],["Interface","UART"]],"x":0,"n":1}
 {"l":"C54334350","m":"Rd-03_V2","f":"Ai-Thinker","p":"Plugin,20x20mm","t":"e","c":3299,"d":"插件,20x20mm Sensor Modules ROHS","a":[["Operating Temperature","-40℃~+85℃"],["Length","20mm"],["Voltage - Supply","3V~3.6V"],["Current - Supply","50mA"],["Width","20mm"],["Interface","UART"]],"x":0,"n":1}
 {"l":"C54334352","m":"Rd-03L_V2","f":"Ai-Thinker","p":"Plugin,19x17.5mm","t":"e","c":3299,"d":"插件,19x17.5mm Sensor Modules ROHS","a":[["Operating Temperature","-40℃~+85℃"],["Length","19mm"],["Sensor Type","-"],["Diameter (φD)","-"],["Voltage - Supply","3V~3.6V"],["Features","Low-power mode"],["Height","-"],["Current - Supply","200mA"],["Width","17.5mm"],["Interface","UART"]],"x":0,"n":1}
-{"l":"C54907489","m":"MER-MCP1081-260-26","f":"Mysentech","p":"-","t":"e","c":3299,"d":"- Sensor Modules ROHS","a":[],"x":0,"n":1}
 {"l":"C54944691","m":"WWS","f":"Mysentech","p":"-","t":"e","c":3299,"d":"- Sensor Modules ROHS","a":[],"x":0,"n":1}
 {"l":"C55121788","m":"LT-GDM-10","f":"LIGHT","p":"-","t":"e","c":3299,"d":"- Sensor Modules ROHS","a":[],"x":0,"n":1}
 {"l":"C55121804","m":"LT-GDM-13","f":"LIGHT","p":"-","t":"e","c":3299,"d":"- Sensor Modules ROHS","a":[],"x":0,"n":1}
