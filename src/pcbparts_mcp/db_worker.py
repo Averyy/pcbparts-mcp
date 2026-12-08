@@ -1,9 +1,12 @@
 """Bounded offloading for the runtime catalogs, and how long their jobs wait and run.
 
 Component reads (ComponentDatabase) run up to COMPONENT_POOL's DB_WORKERS (3) at once, each worker thread on
-its own read connection, with no lock held while a query runs. The other catalogs (stock history,
-sensors, boards) keep one connection each: every operation (including close) holds its instance's
-reentrant lock (@serialized), and nested board consensus and lazy initialization use the same lock.
+its own read connection, with no lock held while a query runs. Single-part and BOM reads (a part's
+snapshot row, jlc_get_parts, jlc_stock_history, footprint seeds) have LOOKUP_POOL's own 2 workers, so
+they never queue behind searches: each takes milliseconds, a broad search can take a second. The
+other catalogs (stock history, sensors, boards) keep one connection each: every operation (including
+close) holds its instance's reentrant lock (@serialized), and nested board consensus and lazy
+initialization use the same lock.
 The process-wide pools survive repeated app lifespans in tests. Queued or cancelled requests cannot
 create extra threads or connections.
 """
@@ -17,12 +20,13 @@ from functools import partial, wraps
 from typing import Any, Callable, NamedTuple, ParamSpec, TypeVar
 
 from . import stats
-from .config import DB_WORKERS
+from .config import DB_SLOW_SECONDS, DB_WORKERS
 
 P = ParamSpec("P")
 T = TypeVar("T")
 
 COMPONENT_POOL = ThreadPoolExecutor(max_workers=DB_WORKERS, thread_name_prefix="pcbparts-components")
+LOOKUP_POOL = ThreadPoolExecutor(max_workers=2, thread_name_prefix="pcbparts-lookups")
 BOARD_POOL = ThreadPoolExecutor(max_workers=1, thread_name_prefix="pcbparts-boards")
 SENSOR_POOL = ThreadPoolExecutor(max_workers=1, thread_name_prefix="pcbparts-sensors")
 RULES_POOL = ThreadPoolExecutor(max_workers=1, thread_name_prefix="pcbparts-rules")
@@ -52,6 +56,10 @@ class DatabasePressure:
         self._waiting: dict[ThreadPoolExecutor, dict[object, float]] = {}
         self._running: dict[ThreadPoolExecutor, dict[object, float]] = {}  # token: when it started
         self._last_start: dict[ThreadPoolExecutor, float] = {}  # when each pool last started a job
+
+    def now(self) -> float:
+        """The clock that times waits, for timing a job's run the same way."""
+        return self._clock()
 
     def enqueue(self, pool: ThreadPoolExecutor) -> object:
         token = object()
@@ -121,6 +129,12 @@ class DatabasePressure:
 database_pressure = DatabasePressure()
 
 
+def _pool_label(pool: ThreadPoolExecutor) -> str | None:
+    """A pool's stats.DB_POOLS name, read from the module's globals at call time (tests swap pools)."""
+    return {id(COMPONENT_POOL): "components", id(LOOKUP_POOL): "lookups", id(BOARD_POOL): "boards",
+            id(SENSOR_POOL): "sensors", id(RULES_POOL): "rules"}.get(id(pool))
+
+
 async def run_db(pool: ThreadPoolExecutor, func: Callable[P, T], *args: P.args, **kwargs: P.kwargs) -> T:
     """Run synchronous catalog work off-loop, preserving request context."""
     call = partial(func, *args, **kwargs)
@@ -130,16 +144,29 @@ async def run_db(pool: ThreadPoolExecutor, func: Callable[P, T], *args: P.args, 
 
     def invoke():
         wait = pressure.started(pool, token)
+        began = pressure.now()
+        # The call's tool (copy_context carries it here) and the UTC start time, captured now, so a
+        # delayed callback (or a query spanning midnight) still counts in the right hour
+        tool = started_at = None
         try:
-            # UsageStats belongs to the event loop. Capture the UTC start time here, so a
-            # delayed callback (or a query spanning midnight) still counts in the right hour.
-            try:
-                loop.call_soon_threadsafe(stats.count_db_wait, wait, pool is COMPONENT_POOL, stats.usage._now())
-            except Exception:
-                pass  # measurement must not stop work, even if a cancelled caller's loop closed
+            tool, started_at = stats.current_tool.get(), stats.usage._now()
+            label = _pool_label(pool)
+            # UsageStats belongs to the event loop. Both component pools count as components
+            # (db_waits.components predates the lookup pool)
+            loop.call_soon_threadsafe(stats.count_db_wait, wait, label in ("components", "lookups"), started_at,
+                                      tool, label)
+        except Exception:
+            pass  # measurement must not stop work, even if a cancelled caller's loop closed
+        try:
             return call()
         finally:
             pressure.discard(pool, token)  # no longer running
+            try:
+                ran = pressure.now() - began
+                if ran >= DB_SLOW_SECONDS and started_at is not None:
+                    loop.call_soon_threadsafe(stats.count_db_slow, ran, tool, started_at)
+            except Exception:
+                pass
 
     try:
         future = pool.submit(copy_context().run, invoke)

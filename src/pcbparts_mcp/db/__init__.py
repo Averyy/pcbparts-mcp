@@ -90,7 +90,7 @@ class ComponentDatabase:
     """SQLite database for parametric component search.
 
     Thread safety: operations (@_reads) run concurrently, each thread on its own read connection,
-    opened on its first use (COMPONENT_POOL's DB_WORKERS workers, or any other caller's thread) with the
+    opened on its first use (COMPONENT_POOL's and LOOKUP_POOL's workers, or any other caller's thread) with the
     same settings, and no lock is held while a query runs. One short lock (the _state condition)
     guards the instance's state: initialization, after the optional build of a missing database,
     happens once, before any connection is used; close() stops new operations, waits for running
@@ -283,7 +283,7 @@ class ComponentDatabase:
         """The calling thread's read connection, opened on its first use since initialization;
         None before initialization and after close(). Only this thread queries on it; it stays
         open until close() (which closes it once no operation runs), so the callers are long-lived
-        threads: the event loop (startup) and COMPONENT_POOL's workers."""
+        threads: the event loop (startup) and COMPONENT_POOL's and LOOKUP_POOL's workers."""
         slot = getattr(self._local, "slot", None)
         if slot is None or slot[0] != self._generation:
             with self._state:

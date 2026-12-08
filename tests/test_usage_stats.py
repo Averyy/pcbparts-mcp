@@ -266,7 +266,8 @@ class TestUsageStats:
                          "components": {"jobs": 0, "waited": 0, "longest_ms": 0,
                                         "waited_hours": [0] * 24, "longest_ms_hours": [0] * 24}},
             "jlcpcb_slot_waits": {"jobs": 0, "waited": 0, "longest_ms": 0, "waited_hours": [0] * 24,
-                                  "longest_ms_hours": [0] * 24}}
+                                  "longest_ms_hours": [0] * 24},
+            "db_jobs": None}  # from 0.10.22: null until a listed day has it
 
     def test_calls_per_utc_hour(self, tmp_path):
         clock = Clock(datetime.datetime(2026, 10, 18, 0, 30, tzinfo=UTC).timestamp())

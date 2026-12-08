@@ -575,6 +575,7 @@ class SearchEngine:
 
         # Stock filter
         stock_sql, stock_params = build_stock_clause(min_stock)
+        stock_at = len(count_parts)  # its place in count_parts, for the unlisted counts below
         if stock_sql:
             sql_parts.append(stock_sql)
             count_parts.append(stock_sql)
@@ -610,8 +611,11 @@ class SearchEngine:
                 params.extend(mount_params)
                 count_params.extend(mount_params)
 
-        # Everything but the spec filters, for counting parts a filter leaves out unlisted
+        # Everything but the spec filters, for counting parts a filter leaves out unlisted. Its
+        # examples are sorted by stock with a small LIMIT, so its stock filter keeps the index
         base_count_parts, base_count_params = list(count_parts), list(count_params)
+        if stock_sql:
+            base_count_parts[stock_at] = build_stock_clause(min_stock, ordered_by_stock=True)[0]
 
         # Spec filters
         post_filter_metadata: list[PostFilterMetadata] = []

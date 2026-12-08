@@ -170,17 +170,30 @@ def build_pcba_type_clause(pcba_type: str | None) -> str:
     return ""
 
 
-def build_stock_clause(min_stock: int) -> tuple[str, list[int]]:
+# From this minimum the stock index (idx_stock) narrows a search enough to be worth reading:
+# 10,000 kept 8% of the catalog on 2026-12-07 (55k of 656k parts), where it and a plain read
+# took about as long. Below it nearly every part passes (the default, 10, keeps all but 9).
+STOCK_INDEX_MIN = 10_000
+
+
+def build_stock_clause(min_stock: int, *, ordered_by_stock: bool = False) -> tuple[str, list[int]]:
     """Build minimum stock filter clause.
+
+    Below STOCK_INDEX_MIN SQLite still chose idx_stock for broad searches and fetched their rows
+    one by one across the table (0603: 0.9 s, 0.2 s without it), so "+stock" keeps the filter
+    off that index; the rows are the same. ordered_by_stock: the query is sorted by stock alone
+    with a small LIMIT, which reads the index in order and stops early, so it keeps the index.
 
     Args:
         min_stock: Minimum stock quantity required
+        ordered_by_stock: Keep the stock index for a query sorted by stock
 
     Returns:
         Tuple of (sql_clause, params)
     """
     if min_stock > 0:
-        return "AND stock >= ?", [min_stock]
+        column = "stock" if ordered_by_stock or min_stock >= STOCK_INDEX_MIN else "+stock"
+        return f"AND {column} >= ?", [min_stock]
     return "", []
 
 

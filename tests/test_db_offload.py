@@ -143,7 +143,7 @@ async def test_offloaded_tools_preserve_schemas():
 
 
 @pytest.mark.parametrize("pool_name,max_workers", [
-    ("COMPONENT_POOL", 3), ("BOARD_POOL", 1), ("SENSOR_POOL", 1), ("RULES_POOL", 1),
+    ("COMPONENT_POOL", 3), ("LOOKUP_POOL", 2), ("BOARD_POOL", 1), ("SENSOR_POOL", 1), ("RULES_POOL", 1),
 ])
 async def test_worker_limit_survives_cancellation(pool_name, max_workers):
     import threading

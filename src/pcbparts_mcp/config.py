@@ -141,6 +141,8 @@ PLATFORM_RATE_LIMIT = number_setting("PLATFORM_RATE_LIMIT", 1000, 1)
 DB_STUCK_WAIT_SECONDS = number_setting("DB_STUCK_WAIT_SECONDS", 60.0, 1.0)
 # Measurement only: a database job counts as having waited once its queue delay reaches this.
 DB_WAIT_COUNTED_SECONDS = 0.1
+# Measurement only: a database job that ran this long counts as slow (/mcp/stats db_jobs), by tool.
+DB_SLOW_SECONDS = 1.0
 # Anthropic's published outbound ranges (https://platform.claude.com/docs/en/api/ip-addresses, "will
 # not change without notice"), comma-separated; set empty to give them the normal limit
 ANTHROPIC_IP_RANGES = [r.strip() for r in os.getenv("ANTHROPIC_IP_RANGES", "160.79.104.0/21,153.61.208.0/20").split(",")

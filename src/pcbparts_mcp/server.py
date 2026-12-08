@@ -67,7 +67,8 @@ from .distributor_store import DistributorStore
 from .lifecycle import Entry, LifecycleLookup, Reading, STATUSES, makers_match, utc_text
 from .cse import CSEClient, CSEDown, CSEUnavailable
 from .mounting import english_package
-from .db_worker import BOARD_POOL, COMPONENT_POOL, RULES_POOL, SENSOR_POOL, database_pressure, offload, run_db
+from .db_worker import (BOARD_POOL, COMPONENT_POOL, LOOKUP_POOL, RULES_POOL, SENSOR_POOL, database_pressure, offload,
+                        run_db)
 from .db import get_db, close_db
 from .db.lookup import VIA, related_note
 from .history_db import get_history_db, close_history_db
@@ -640,6 +641,13 @@ def _observe(operation: str, fn: Callable, *args, **kwargs):
         _observation_errors.add(operation)
 
 
+def _counted_tool(name: Any) -> str:
+    """A called tool's name as /mcp/stats counts it: "unknown" for one the server doesn't serve."""
+    if not isinstance(name, str) or (stats.usage.tools is not None and name not in stats.usage.tools):
+        return "unknown"
+    return name
+
+
 class UsageStatsMiddleware(FastMCPMiddleware):
     """Counts tool calls and connecting apps for /mcp/stats (stats.py). Counting never breaks a call."""
 
@@ -657,6 +665,8 @@ class UsageStatsMiddleware(FastMCPMiddleware):
     async def on_call_tool(self, context, call_next):
         start = time.monotonic()
         token = _observe("start notes", stats.call_notes.set, {})
+        # For db_jobs: the database jobs this call starts count under its tool
+        tool_token = _observe("start tool", stats.current_tool.set, _counted_tool(context.message.name))
         try:
             try:
                 result = await call_next(context)
@@ -666,6 +676,8 @@ class UsageStatsMiddleware(FastMCPMiddleware):
             self._record(context, start, result=result)
             return result
         finally:
+            if tool_token is not None:
+                _observe("reset tool", stats.current_tool.reset, tool_token)
             if token is not None:
                 _observe("reset notes", stats.call_notes.reset, token)
 
@@ -685,9 +697,7 @@ class UsageStatsMiddleware(FastMCPMiddleware):
             caller = _caller_ip()
             app, app_version = _call_client(context, caller)
             ms = (time.monotonic() - start) * 1000
-            tool = context.message.name
-            if stats.usage.tools is not None and tool not in stats.usage.tools:
-                tool = "unknown"
+            tool = _counted_tool(context.message.name)
             if reason is not None and reason not in stats.REASONS:
                 reason = "other"
             args = getattr(context.message, "arguments", None) or {}
@@ -884,7 +894,7 @@ async def _cse_lcsc(arguments: Any) -> Any:
     code = arguments["lcsc"]
     if not (isinstance(code, str) and _LCSC_CODE_ARG.fullmatch(code.strip())):
         return arguments
-    part = await run_db(COMPONENT_POOL, get_db().get_by_lcsc, code.strip().upper())
+    part = await run_db(LOOKUP_POOL, get_db().get_by_lcsc, code.strip().upper())
     model = (part or {}).get("model")
     if not model:
         return arguments
@@ -963,7 +973,14 @@ class ArgumentAliasMiddleware(FastMCPMiddleware):
             message = context.message
             arguments = _with_argument_aliases(message.name, _without_surrogates(message.arguments))
             if message.name == "cse_get_kicad":
-                arguments = await _cse_lcsc(arguments)
+                # Before UsageStatsMiddleware (inside this one) names the call: its catalog read
+                # counts under the tool in db_jobs, not as background work
+                tool_token = _observe("start tool", stats.current_tool.set, _counted_tool(message.name))
+                try:
+                    arguments = await _cse_lcsc(arguments)
+                finally:
+                    if tool_token is not None:
+                        _observe("reset tool", stats.current_tool.reset, tool_token)
             if arguments is not message.arguments:
                 context = context.copy(message=message.model_copy(update={"arguments": arguments}))
         except Exception:
@@ -1687,7 +1704,7 @@ async def _stock_check_from_database(code: str, live_error: str, page: int, per_
         return db.get_part_snapshot(code, gone=gone), db.scraped_at(), db.prices_as_of(), db.price_tiers_as_of()
 
     try:
-        part, data_as_of, prices_as_of, tiers_as_of = await run_db(COMPONENT_POOL, read)
+        part, data_as_of, prices_as_of, tiers_as_of = await run_db(LOOKUP_POOL, read)
     except (OSError, sqlite3.Error):
         logger.exception("jlc_stock_check: snapshot lookup failed")
         return None
@@ -2834,7 +2851,7 @@ def jlc_search_help(
         openWorldHint=False,
     )
 )
-@offload(COMPONENT_POOL)
+@offload(LOOKUP_POOL)
 def jlc_stock_history(lcsc: str | list[str], days: Annotated[int, Field(ge=1, le=366, strict=True)] = 180) -> dict:
     """Recorded low-stock events, not live stock: one code gets the newest 100 events, a list 10 each.
     Recording is selective; no events doesn't mean stable stock, and gone isn't a confirmed stockout.
@@ -3147,7 +3164,7 @@ async def _part_from_database(code: str, live_error: str | None = None,
         return part, seed, maker, db.scraped_at(), db.prices_as_of(), db.price_tiers_as_of()
 
     try:
-        part, seed, maker, data_as_of, prices_as_of, tiers_as_of = await run_db(COMPONENT_POOL, read)
+        part, seed, maker, data_as_of, prices_as_of, tiers_as_of = await run_db(LOOKUP_POOL, read)
     except (OSError, sqlite3.Error):
         logger.exception("jlc_get_part: snapshot lookup failed")
         return None
@@ -3354,7 +3371,7 @@ PartsItem = Annotated[Any, WithJsonSchema({"anyOf": [{"type": "string"},
         openWorldHint=False,
     )
 )
-@offload(COMPONENT_POOL)
+@offload(LOOKUP_POOL)
 def jlc_get_parts(parts: list[PartsItem] | dict[str, Any] | str) -> dict:
     """BOM checks: up to 50 JLCPCB parts from the daily snapshot, no live requests;
     pcba says whether the parts allow Economic assembly. MPNs never match by full text;
@@ -4016,7 +4033,7 @@ async def part_lifecycle(parts: list[PartsItem] | dict[str, Any] | str) -> dict:
     codes = list(dict.fromkeys(e.lcsc for e in entries if e.error is None and e.lcsc and not (e.mpn and e.maker)))
     if codes:  # an LCSC code's MPN and maker from the catalog snapshot, or from a part kept after it left it
         try:
-            catalog = await run_db(COMPONENT_POOL, _catalog_identities, codes)
+            catalog = await run_db(LOOKUP_POOL, _catalog_identities, codes)
         except Exception:
             logger.exception("part_lifecycle: catalog lookup failed")
             catalog = None
