@@ -73,6 +73,9 @@ def _number(value) -> bool:
 # Queue waits by hour (jobs, waited, longest_ms, waited_hours, longest_ms_hours): the server's database
 # pools, and from server 0.10.15 the JLCPCB request slots
 WAIT_PATHS = (("db_waits",), ("db_waits", "components"), ("jlcpcb_slot_waits",))
+# Server 0.10.22's database jobs by tool: slow jobs by UTC hour (slow_hours); per tool, jobs (split
+# like slow_hours or db_waits' waited_hours) and longest_ms (a maximum: unknown once split)
+SLOW_HOURS = ("db_jobs", "slow_hours")
 
 
 def _hourly(path: tuple) -> bool:
@@ -80,6 +83,7 @@ def _hourly(path: tuple) -> bool:
         path in (("hours",), ("failed_hours",), ("refused_hours",))
         or (len(path) == 3 and path[0] == "distributor_limits" and path[-1] == "held_back_hours")
         or (path[:-1] in WAIT_PATHS and path[-1] in ("waited_hours", "longest_ms_hours"))
+        or path == SLOW_HOURS
     )
 
 
@@ -96,6 +100,8 @@ def _sibling(path):
         return ("distributor_limits", path[1], "held_back_hours")
     if path[:-1] in WAIT_PATHS and path[-1] == "waited":
         return path[:-1] + ("waited_hours",)
+    if len(path) == 4 and path[0] == "db_jobs" and path[-1] == "jobs":
+        return SLOW_HOURS if path[1] == "slow" else ("db_waits", "waited_hours")
     return ("hours",)
 
 
@@ -298,6 +304,8 @@ def _counters(record, path=()):
         return None
     if path[:-1] in WAIT_PATHS and path[-1] == "longest_ms":
         return None
+    if len(path) == 4 and path[0] == "db_jobs" and path[-1] == "longest_ms":
+        return None
     if not isinstance(record, dict):
         return deepcopy(record)
     if len(path) == 2 and path[0] == "latency":
@@ -355,6 +363,9 @@ def _family_groups(record):
         yield series, [("distributor_limits", name, "held_back", key) for key in held]
     for path in WAIT_PATHS:
         yield path + ("waited_hours",), [path + ("waited",)]
+    jobs = record.get("db_jobs") or {}
+    yield SLOW_HOURS, [("db_jobs", "slow", tool, "jobs") for tool in jobs.get("slow") or {}]
+    yield ("db_waits", "waited_hours"), [("db_jobs", "waited", tool, "jobs") for tool in jobs.get("waited") or {}]
 
 
 def _rescale(record, paths, target, fallback=None) -> bool:

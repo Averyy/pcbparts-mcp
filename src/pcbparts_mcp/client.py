@@ -74,7 +74,7 @@ from . import stats
 from .catalog_evidence import annotate_catalog, catalog_gap_note
 from .cache import Cooldown, SlidingWindowBudget
 from .subcategory_aliases import SUBCATEGORY_ALIASES, resolve_subcategory_name as _resolve_subcategory_name
-from .db_worker import COMPONENT_POOL, run_db
+from .db_worker import COMPONENT_POOL, LOOKUP_POOL, run_db
 from .easyeda_store import EasyEDAStore, FootprintAnswer, answer_problem, pick_answer
 from .land import CONNECTOR_LAND_HINT, LAND_NOTE, compare_land, first_pad, land_rank
 from .pinout import parse_easyeda_footprint
@@ -863,7 +863,7 @@ class JLCPCBClient:
             return seeds
 
         try:
-            return await run_db(COMPONENT_POOL, read_all)
+            return await run_db(LOOKUP_POOL, read_all)
         except Exception as e:
             logger.warning(f"EasyEDA footprint seed lookups failed: {type(e).__name__}: {e}")
             return None
@@ -876,7 +876,7 @@ class JLCPCBClient:
             seed = prefetched[lcsc]
         elif self._easyeda_seed is not None:
             try:
-                seed = await run_db(COMPONENT_POOL, self._easyeda_seed, lcsc)
+                seed = await run_db(LOOKUP_POOL, self._easyeda_seed, lcsc)
             except Exception as e:  # the seed is an optimization; a broken one must not break lookups
                 logger.warning(f"EasyEDA footprint seed lookup failed for {lcsc}: {type(e).__name__}: {e}")
         # Read mutable answers after the await: an invalidation/live answer may have
@@ -1751,7 +1751,7 @@ class JLCPCBClient:
         seeded = None
         if self._easyeda_pads_seed is not None:
             try:
-                seeded = await run_db(COMPONENT_POOL, self._easyeda_pads_seed, uuid)
+                seeded = await run_db(LOOKUP_POOL, self._easyeda_pads_seed, uuid)
             except Exception as e:  # the seed is an optimization; a broken one must not break lookups
                 logger.warning(f"EasyEDA pads seed lookup failed for {uuid}: {type(e).__name__}: {e}")
         if stored is not None or seeded is not None:
@@ -2248,7 +2248,7 @@ class JLCPCBClient:
             if top_scored and self._alternative_price_tiers is not None:
                 try:
                     candidate_tiers = await run_db(
-                        COMPONENT_POOL, self._alternative_price_tiers,
+                        LOOKUP_POOL, self._alternative_price_tiers,
                         [part["lcsc"] for _, part, _, _ in top_scored],
                     )
                 except Exception as exc:

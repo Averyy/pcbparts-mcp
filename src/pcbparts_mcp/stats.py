@@ -61,7 +61,7 @@ from typing import Any, Callable
 
 from . import __version__
 from .daily_users import DailyUsers
-from .config import DB_WAIT_COUNTED_SECONDS
+from .config import DB_SLOW_SECONDS, DB_WAIT_COUNTED_SECONDS
 from .private_files import private_open
 
 logger = logging.getLogger(__name__)
@@ -258,10 +258,18 @@ _START_TIME = re.compile(r"(?:[01][0-9]|2[0-3]):[0-5][0-9]\Z")
 DAILY_USERS_FILE = "daily_users.json"  # beside USAGE_STATS_PATH
 DATASHEET_LINK_EVENTS = ("visits", "reused", "signed", "waited", "refused", "failed", "not_found")
 LIFECYCLE_INPUT_FORMS = ("bare_number", "with_manufacturer", "lcsc_code")
+# db_worker's pools, as db_jobs.pools names them
+DB_POOLS = ("components", "lookups", "boards", "sensors", "rules")
+# A db_jobs tool label: a tool's name, "unknown" (a name the server doesn't serve) or "background"
+# (work outside a tool call: startup, shutdown)
+_DB_JOB_LABEL = re.compile(r"[a-z][a-z0-9_]{0,63}")
 
 
 # A fresh shared dict per call: copy_context() in db_worker carries it into offloaded tools.
 call_notes: contextvars.ContextVar[dict[str, Any] | None] = contextvars.ContextVar("usage_call_notes", default=None)
+# The tool a call is running (its counted name), for db_jobs: copy_context() in db_worker carries it
+# into the database jobs it starts. None outside a tool call.
+current_tool: contextvars.ContextVar[str | None] = contextvars.ContextVar("usage_current_tool", default=None)
 # The path a distributor lookup is taking when it isn't the API ("ext"), set by DigiKeyClient around
 # its calls into the extension, so the holds and refusals the extension counts there with
 # count_distributor_limit() also land in DISTRIBUTOR_LIMIT_PATHS. None: the API.
@@ -347,6 +355,45 @@ def _add_db_waits(total: dict[str, Any], counts: dict[str, Any]) -> None:
         _add_db_waits(total["components"], counts["components"])
 
 
+def _new_db_jobs() -> dict[str, Any]:
+    """db_jobs (from 0.10.22): by tool, the database jobs that ran at least DB_SLOW_SECONDS (slow,
+    and slow_hours by UTC hour) and those that waited at least DB_WAIT_COUNTED_SECONDS for a
+    worker (waited); by pool, the jobs started (pools). Tool names and fixed labels only."""
+    return {"slow": {}, "slow_hours": [0] * 24, "waited": {}, "pools": {}}
+
+
+def _clean_job_counts(value: Any) -> dict[str, dict[str, int]]:
+    return {str(tool): {"jobs": max(0, _int(counts.get("jobs"))), "longest_ms": max(0, _int(counts.get("longest_ms")))}
+            for tool, counts in _dict(value).items() if _DB_JOB_LABEL.fullmatch(str(tool)) and isinstance(counts, dict)}
+
+
+def _clean_db_jobs(value: Any) -> dict[str, Any] | None:
+    if not isinstance(value, dict):
+        return None
+    return {"slow": _clean_job_counts(value.get("slow")), "waited": _clean_job_counts(value.get("waited")),
+            "slow_hours": [max(0, h or 0) for h in (_hours(value.get("slow_hours")) or [0] * 24)],
+            "pools": {pool: max(0, _int(count)) for pool, count in _dict(value.get("pools")).items() if pool in DB_POOLS}}
+
+
+def _add_db_jobs(total: dict[str, Any], counts: dict[str, Any]) -> None:
+    for field in ("slow", "waited"):
+        for tool, job in counts[field].items():
+            into = total[field].setdefault(tool, {"jobs": 0, "longest_ms": 0})
+            into["jobs"] += job["jobs"]
+            into["longest_ms"] = max(into["longest_ms"], job["longest_ms"])
+    for hour in range(24):
+        total["slow_hours"][hour] += counts["slow_hours"][hour]
+    for pool, count in counts["pools"].items():
+        total["pools"][pool] = total["pools"].get(pool, 0) + count
+
+
+def _count_job(counts: dict[str, dict[str, int]], tool: str | None, milliseconds: int) -> None:
+    label = "background" if tool is None else tool if _DB_JOB_LABEL.fullmatch(tool) else "unknown"
+    job = counts.setdefault(label, {"jobs": 0, "longest_ms": 0})
+    job["jobs"] += 1
+    job["longest_ms"] = max(job["longest_ms"], milliseconds)
+
+
 def _new_day() -> dict[str, Any]:
     return {"tools": {}, "hours": [0] * 24, "apps": {}, "callers": 0, "distributors": {}, "reasons": {}, "why_empty": {},
             "upstream": {}, "parts_asked": {}, "per_ip_refusals": {}, "restarts": 0,
@@ -354,7 +401,7 @@ def _new_day() -> dict[str, Any]:
             "distributor_limits": {}, "datasheet_links": dict.fromkeys(DATASHEET_LINK_EVENTS, 0),
             "db_waits": _new_db_waits(), "lifecycle_inputs": dict.fromkeys(LIFECYCLE_INPUT_FORMS, 0),
             **{field: {} for field in SINCE_0_10_5}, "starts": [], "addresses": _new_addresses(),
-            "jlcpcb_slot_waits": _new_db_waits(components=False)}
+            "jlcpcb_slot_waits": _new_db_waits(components=False), "db_jobs": _new_db_jobs()}
 
 
 # The fields of a day this version writes; any other field in the file is a newer version's, kept as is
@@ -496,6 +543,7 @@ def _clean_day(day: dict) -> dict[str, Any]:
                                 if isinstance(links, dict) else None)
     clean["db_waits"] = _clean_db_waits(day.get("db_waits"))
     clean["jlcpcb_slot_waits"] = _clean_db_waits(day.get("jlcpcb_slot_waits"), components=False)
+    clean["db_jobs"] = _clean_db_jobs(day.get("db_jobs"))  # from 0.10.22; None: a day saved before
     forms = day.get("lifecycle_inputs")
     clean["lifecycle_inputs"] = ({form: max(0, _int(forms.get(form))) for form in LIFECYCLE_INPUT_FORMS}
                                   if isinstance(forms, dict) else None)
@@ -740,6 +788,8 @@ class UsageStats:
             day["db_waits"] = _new_db_waits()
         if day["jlcpcb_slot_waits"] is None:  # a day saved before 0.10.15: count from now on
             day["jlcpcb_slot_waits"] = _new_db_waits(components=False)
+        if day["db_jobs"] is None:  # a day saved before 0.10.22: count from now on
+            day["db_jobs"] = _new_db_jobs()
         if day["lifecycle_inputs"] is None:
             day["lifecycle_inputs"] = dict.fromkeys(LIFECYCLE_INPUT_FORMS, 0)
         if day["starts"] is None:  # a day saved before 0.10.12: starts and addresses count from now on
@@ -991,10 +1041,13 @@ class UsageStats:
             self._day()["lifecycle_inputs"][form] += 1
 
     def record_db_wait(self, seconds: float, components: bool = False,
-                       started_at: datetime.datetime | None = None) -> None:
-        """One started database job; queue delay only, no query time or identifying data."""
+                       started_at: datetime.datetime | None = None, tool: str | None = None,
+                       pool: str | None = None) -> None:
+        """One started database job; queue delay only, no query time or identifying data. tool: the
+        call's counted tool name (None: outside a call); pool: its DB_POOLS name (db_jobs)."""
         now = started_at or self._now()
-        counts = self._day(now)["db_waits"]
+        day = self._day(now)
+        counts = day["db_waits"]
         milliseconds = max(0, round(seconds * 1000))
         for target in (counts, counts["components"]) if components else (counts,):
             target["jobs"] += 1
@@ -1003,6 +1056,22 @@ class UsageStats:
             if seconds >= DB_WAIT_COUNTED_SECONDS:
                 target["waited"] += 1
                 target["waited_hours"][now.hour] += 1
+        jobs = day["db_jobs"]
+        if pool in DB_POOLS:
+            jobs["pools"][pool] = jobs["pools"].get(pool, 0) + 1
+        if seconds >= DB_WAIT_COUNTED_SECONDS:
+            _count_job(jobs["waited"], tool, milliseconds)
+
+    def record_db_slow(self, seconds: float, tool: str | None = None,
+                       started_at: datetime.datetime | None = None) -> None:
+        """One database job that ran at least DB_SLOW_SECONDS (counted in the hour it started): its
+        run time and the call's tool name, nothing else."""
+        if seconds < DB_SLOW_SECONDS:
+            return
+        now = started_at or self._now()
+        jobs = self._day(now)["db_jobs"]
+        _count_job(jobs["slow"], tool, max(0, round(seconds * 1000)))
+        jobs["slow_hours"][now.hour] += 1
 
     def record_jlcpcb_slot_wait(self, seconds: float, started_at: datetime.datetime | None = None) -> None:
         """One JLCPCB request given one of the client's slots (JLCPCB_CONCURRENT_LIMIT): how long it
@@ -1117,6 +1186,7 @@ class UsageStats:
         total_datasheet_links = dict.fromkeys(DATASHEET_LINK_EVENTS, 0)
         total_db_waits = _new_db_waits()
         total_slot_waits = _new_db_waits(components=False)
+        total_db_jobs = None  # None until a listed day has db_jobs (0.10.22)
         total_lifecycle_inputs = dict.fromkeys(LIFECYCLE_INPUT_FORMS, 0)
         total_hours = [0] * 24
         new_totals: dict[str, Any] = dict.fromkeys(SINCE_0_10_5)
@@ -1133,6 +1203,10 @@ class UsageStats:
                 _add_db_waits(total_db_waits, day["db_waits"])
             if day["jlcpcb_slot_waits"] is not None:
                 _add_db_waits(total_slot_waits, day["jlcpcb_slot_waits"])
+            if day["db_jobs"] is not None:
+                if total_db_jobs is None:
+                    total_db_jobs = _new_db_jobs()
+                _add_db_jobs(total_db_jobs, day["db_jobs"])
             for event, count in (day["datasheet_links"] or {}).items():
                 total_datasheet_links[event] += count
             for name, counts in (day["distributor_limits"] or {}).items():
@@ -1212,6 +1286,7 @@ class UsageStats:
                 "datasheet_links": day["datasheet_links"],
                 "db_waits": day["db_waits"],
                 "jlcpcb_slot_waits": day["jlcpcb_slot_waits"],
+                "db_jobs": day["db_jobs"],
                 "lifecycle_inputs": day["lifecycle_inputs"],
                 **{field: _recent_view(field, day[field])
                    for field in SINCE_0_10_5},
@@ -1348,6 +1423,14 @@ class UsageStats:
                       "client's shared request slots: requests (jobs, waits given up included), those that waited at least "
                       f"{DB_WAIT_COUNTED_SECONDS:g} s for a slot (waited, also upstream.jlcpcb.waited), the longest "
                       "wait (longest_ms), and waited_hours and longest_ms_hours by UTC hour. "
+                      "db_jobs (from 0.10.22; null before): database jobs by the tool whose call ran them "
+                      "(background: startup and shutdown work; unknown: a tool name the server doesn't serve): "
+                      f"those that ran at least {DB_SLOW_SECONDS:g} s (slow: jobs and the longest in ms; "
+                      "slow_hours: by the UTC hour they started), those that waited at least "
+                      f"{DB_WAIT_COUNTED_SECONDS:g} s for a worker (waited: jobs and the longest wait in ms), and "
+                      "jobs started per pool (pools: components for searches and other component reads, lookups "
+                      "for single-part and BOM reads, boards, sensors, rules); db_waits.components counts both "
+                      "components and lookups. "
                       "lifecycle_inputs (from 0.10.4; null before): part_lifecycle entries by input form, "
                       "before catalog resolution: bare_number, with_manufacturer or lcsc_code; invalid inputs "
                       "aren't counted. Counts only, no part numbers or maker names. "
@@ -1405,6 +1488,7 @@ class UsageStats:
                 "datasheet_links": total_datasheet_links,
                 "db_waits": total_db_waits,
                 "jlcpcb_slot_waits": total_slot_waits,
+                "db_jobs": total_db_jobs,
                 "lifecycle_inputs": total_lifecycle_inputs,
                 **{field: _recent_view(field, value)
                    for field, value in new_totals.items()},
@@ -1530,11 +1614,19 @@ def count_jlcpcb_slot_wait(seconds: float) -> None:
         logger.exception("Usage stats: couldn't count a JLCPCB slot wait")
 
 
-def count_db_wait(seconds: float, components: bool, started_at: datetime.datetime) -> None:
+def count_db_wait(seconds: float, components: bool, started_at: datetime.datetime,
+                  tool: str | None = None, pool: str | None = None) -> None:
     try:
-        usage.record_db_wait(seconds, components, started_at)
+        usage.record_db_wait(seconds, components, started_at, tool, pool)
     except Exception:
         logger.exception("Usage stats: couldn't count a database wait")
+
+
+def count_db_slow(seconds: float, tool: str | None, started_at: datetime.datetime) -> None:
+    try:
+        usage.record_db_slow(seconds, tool, started_at)
+    except Exception:
+        logger.exception("Usage stats: couldn't count a slow database job")
 
 
 def count_distributor(name: str, event: str, path: str | None = None) -> None:

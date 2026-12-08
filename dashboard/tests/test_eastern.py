@@ -171,6 +171,24 @@ def test_jlcpcb_slot_waits_by_eastern_hour(store):
     assert waits["waited_hours"] == [3, 1, 0] and waits["waited"] == 4
 
 
+def test_db_jobs_by_eastern_hour(store):
+    """Server 0.10.22's slow database jobs by tool are split into Eastern days by slow_hours, and a
+    tool's longest job (a maximum) is unknown once split instead of a wrong difference."""
+    first = save_day(store, "2026-11-20", snapshots=(23,)) | {
+        "db_jobs": {"slow": {"jlc_search": {"jobs": 3, "longest_ms": 2500}}, "slow_hours": [0] * 23 + [3],
+                    "waited": {}, "pools": {"components": 30, "lookups": 20}}}
+    second = save_day(store, "2026-11-21", snapshots=(2,)) | {
+        "db_jobs": {"slow": {"jlc_search": {"jobs": 1, "longest_ms": 1200}}, "slow_hours": [1] + [0] * 23,
+                    "waited": {}, "pools": {"components": 6, "lookups": 4}}}
+    store.merge_day(first, "2026-11-21T00:00:30Z")
+    store.merge_day(second, "2026-11-22T00:00:30Z")
+    result = EasternRecords(store, dt("2026-11-22T01:00:00Z")).window(
+        dt("2026-11-20T23:00:00Z"), dt("2026-11-21T02:00:00Z"))
+    jobs = result["db_jobs"]
+    assert jobs["slow_hours"] == [3, 1, 0]
+    assert jobs["slow"]["jlc_search"]["jobs"] == 4 and jobs["slow"]["jlc_search"]["longest_ms"] is None
+
+
 def test_missing_utc_day_marks_approx_and_preserves_known_fields(store):
     save_day(store, "2026-11-21", snapshots=(5,))
     records = EasternRecords(store, dt("2026-11-22T00:00:00Z"))
