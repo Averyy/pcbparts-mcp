@@ -2159,6 +2159,11 @@
     "category_id": 47,
     "category_name": "Hardware Fasteners"
   },
+  "662": {
+    "name": "Cross slot wall panel self-tapping screw",
+    "category_id": 47,
+    "category_name": "Hardware Fasteners"
+  },
   "665": {
     "name": "Cylindrical pins",
     "category_id": 47,
@@ -2224,6 +2229,11 @@
     "category_id": 47,
     "category_name": "Hardware Fasteners"
   },
+  "659": {
+    "name": "Hex flange drill tail self-tapping screw",
+    "category_id": 47,
+    "category_name": "Hardware Fasteners"
+  },
   "3606": {
     "name": "Hex socket screw with flat washer & spring washer assembly",
     "category_id": 47,
@@ -2231,11 +2241,6 @@
   },
   "273": {
     "name": "Hex socket screws with countersunk head",
-    "category_id": 47,
-    "category_name": "Hardware Fasteners"
-  },
-  "3599": {
-    "name": "Hex Washer Head Self-Drilling Screw",
     "category_id": 47,
     "category_name": "Hardware Fasteners"
   },
@@ -3654,6 +3659,11 @@
     "category_id": 49,
     "category_name": "Office Daily Use"
   },
+  "1663": {
+    "name": "Printer",
+    "category_id": 49,
+    "category_name": "Office Daily Use"
+  },
   "1207": {
     "name": "Reel",
     "category_id": 49,
@@ -3953,6 +3963,11 @@
     "name": "Isolated Power Modules",
     "category_id": 68,
     "category_name": "Power Modules"
+  },
+  "500": {
+    "name": "Safety warning labels",
+    "category_id": 56,
+    "category_name": "Safety/fire protection"
   },
   "2029": {
     "name": "SiC Diodes",

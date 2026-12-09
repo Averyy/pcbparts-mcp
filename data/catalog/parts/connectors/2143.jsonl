@@ -14,7 +14,6 @@
 {"l":"C201446","m":"1473250-1","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C210129","m":"1719057-1","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0,"n":1}
 {"l":"C210130","m":"1719057-2","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0,"n":1}
-{"l":"C219202","m":"171370-5","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C235877","m":"Z-SUBB0A0002QH82","f":"Nextron(Nextronics Engineering)","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C235878","m":"Z-SUBB0B0002QH82","f":"Nextron(Nextronics Engineering)","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C235880","m":"Z-SUBB0E0002QH82","f":"Nextron(Nextronics Engineering)","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0,"n":1}
@@ -158,6 +157,7 @@
 {"l":"C572807","m":"1969590-3","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C572825","m":"182923-1","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C572830","m":"206612-1","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
+{"l":"C572834","m":"213889-2","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C572862","m":"1478762-9","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C572866","m":"1658648-1","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C572874","m":"1897462-2","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
@@ -569,7 +569,6 @@
 {"l":"C6903876","m":"MHDTPK9-DB9S-K","f":"MH CONNECTORS","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C6903882","m":"MHDTZK15-DB15P-K","f":"MH CONNECTORS","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C6903892","m":"MHDU45ZK9-K","f":"MH CONNECTORS","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
-{"l":"C6931828","m":"DB24659","f":"ITT CANNON","p":"-","t":"e","c":2143,"d":"- Connector Housings","a":[],"x":0}
 {"l":"C6941135","m":"DX-50-CV1","f":"HRS(Hirose)","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C6947742","m":"FI-2015-CVS(50)","f":"HRS(Hirose)","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C6970291","m":"10314-3210-000","f":"3M","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0,"n":1}
@@ -652,6 +651,7 @@
 {"l":"C19860401","m":"MX19A002S54","f":"JAE Electronics","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C19860430","m":"MX34A18SFA","f":"JAE Electronics","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0,"n":1}
 {"l":"C19860431","m":"MX34M12SF1","f":"JAE Electronics","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
+{"l":"C19860460","m":"MX77A004SF1","f":"JAE Electronics","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C19860465","m":"MX77A040SF1","f":"JAE Electronics","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0,"n":1}
 {"l":"C19860473","m":"MX80A06SZ1A","f":"JAE Electronics","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0,"n":1}
 {"l":"C19860476","m":"MX80B02PZ1B","f":"JAE Electronics","p":"P=2.54mm","t":"e","c":2143,"d":"P=2.54mm Connector Housings ROHS","a":[],"x":0}

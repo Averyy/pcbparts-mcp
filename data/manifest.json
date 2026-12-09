@@ -1,112 +1,112 @@
 {
   "version": "1.0",
-  "scraped_at": "2026-12-08T11:53:02.077292+00:00",
+  "scraped_at": "2026-12-09T11:53:59.745427+00:00",
   "prices_updated_at": "2026-12-03T11:52:33.042414+00:00",
   "stock_threshold": 10,
-  "total_parts": 655306,
-  "sold_out_parts": 22532,
-  "price_tiers_parts": 655302,
+  "total_parts": 655699,
+  "sold_out_parts": 23451,
+  "price_tiers_parts": 655695,
   "categories": {
     "capacitors": {
       "id": 2,
       "name": "Capacitors",
-      "count": 55913,
+      "count": 55905,
       "status": "complete"
     },
     "power-management-pmic": {
       "id": 9,
       "name": "Power Management (PMIC)",
-      "count": 32341,
+      "count": 32355,
       "status": "complete"
     },
     "iot-communication-modules": {
       "id": 31,
       "name": "IoT/Communication Modules",
-      "count": 1393,
+      "count": 1401,
       "status": "complete"
     },
     "transistors-thyristors": {
       "id": 5,
       "name": "Transistors/Thyristors",
-      "count": 44977,
+      "count": 44961,
       "status": "complete"
     },
     "connectors": {
       "id": 8,
       "name": "Connectors",
-      "count": 140610,
+      "count": 140649,
       "status": "complete"
     },
     "sensors": {
       "id": 22,
       "name": "Sensors",
-      "count": 4809,
+      "count": 4804,
       "status": "complete"
     },
     "inductors-coils-chokes": {
       "id": 3,
       "name": "Inductors, Coils, Chokes",
-      "count": 43866,
+      "count": 44088,
       "status": "complete"
     },
     "circuit-protection": {
       "id": 11,
       "name": "Circuit Protection",
-      "count": 42559,
+      "count": 42620,
       "status": "complete"
     },
     "interface": {
       "id": 27,
       "name": "Interface",
-      "count": 8186,
+      "count": 8143,
       "status": "complete"
     },
     "rf-and-wireless": {
       "id": 33,
       "name": "RF and Wireless",
-      "count": 3766,
+      "count": 3764,
       "status": "complete"
     },
     "data-acquisition": {
       "id": 29,
       "name": "Data Acquisition",
-      "count": 3089,
+      "count": 3088,
       "status": "complete"
     },
     "memory": {
       "id": 21,
       "name": "Memory",
-      "count": 3400,
+      "count": 3404,
       "status": "complete"
     },
     "resistors": {
       "id": 1,
       "name": "Resistors",
-      "count": 109957,
+      "count": 109955,
       "status": "complete"
     },
     "signal-isolation-devices": {
       "id": 63,
       "name": "Signal Isolation Devices",
-      "count": 1460,
+      "count": 1459,
       "status": "complete"
     },
     "relays": {
       "id": 45,
       "name": "Relays",
-      "count": 2134,
+      "count": 2140,
       "status": "complete"
     },
     "amplifiers-comparators": {
       "id": 23,
       "name": "Amplifiers/Comparators",
-      "count": 11264,
+      "count": 11261,
       "status": "complete"
     },
     "audio-products-vibration-motors": {
       "id": 10,
       "name": "Audio Products / Vibration Motors",
-      "count": 2294,
+      "count": 2300,
       "status": "complete"
     },
     "building-materials-building-hardware": {
@@ -118,19 +118,19 @@
     "clock-timing": {
       "id": 20,
       "name": "Clock/Timing",
-      "count": 1288,
+      "count": 1293,
       "status": "complete"
     },
     "consumables-and-auxiliary-materials": {
       "id": 59,
       "name": "Consumables and auxiliary materials",
-      "count": 1,
-      "status": "complete"
+      "count": 0,
+      "status": "empty"
     },
     "crystals-oscillators-resonators": {
       "id": 7,
       "name": "Crystals, Oscillators, Resonators",
-      "count": 17091,
+      "count": 17138,
       "status": "complete"
     },
     "development-boards-tools": {
@@ -142,13 +142,13 @@
     "diodes": {
       "id": 4,
       "name": "Diodes",
-      "count": 38410,
+      "count": 38402,
       "status": "complete"
     },
     "displays": {
       "id": 65,
       "name": "Displays",
-      "count": 864,
+      "count": 870,
       "status": "complete"
     },
     "educational-kits": {
@@ -160,7 +160,7 @@
     "embedded-processors-controllers": {
       "id": 18,
       "name": "Embedded Processors & Controllers",
-      "count": 7247,
+      "count": 7220,
       "status": "complete"
     },
     "evaluation-boards": {
@@ -172,13 +172,13 @@
     "filters": {
       "id": 34,
       "name": "Filters",
-      "count": 10398,
+      "count": 10407,
       "status": "complete"
     },
     "gallium-nitride-gan-devices": {
       "id": 67,
       "name": "Gallium Nitride (GaN) Devices",
-      "count": 148,
+      "count": 147,
       "status": "complete"
     },
     "global-sourcing-parts": {
@@ -196,13 +196,13 @@
     "hardware-fasteners": {
       "id": 47,
       "name": "Hardware Fasteners",
-      "count": 2001,
+      "count": 1999,
       "status": "complete"
     },
     "industrial-control-electrical": {
       "id": 46,
       "name": "Industrial control electrical",
-      "count": 1440,
+      "count": 1435,
       "status": "complete"
     },
     "industrial-reagents-lubrication-rust-removal": {
@@ -226,19 +226,19 @@
     "led-drivers": {
       "id": 28,
       "name": "LED Drivers",
-      "count": 2335,
+      "count": 2340,
       "status": "complete"
     },
     "logic": {
       "id": 19,
       "name": "Logic",
-      "count": 10498,
+      "count": 10492,
       "status": "complete"
     },
     "magnetic-sensors": {
       "id": 70,
       "name": "Magnetic Sensors",
-      "count": 2184,
+      "count": 2189,
       "status": "complete"
     },
     "measuring-tools": {
@@ -250,13 +250,13 @@
     "motor-driver-ics": {
       "id": 69,
       "name": "Motor Driver ICs",
-      "count": 3485,
+      "count": 3490,
       "status": "complete"
     },
     "office-daily-use": {
       "id": 49,
       "name": "Office Daily Use",
-      "count": 203,
+      "count": 207,
       "status": "complete"
     },
     "old-batch": {
@@ -268,13 +268,13 @@
     "optoelectronics": {
       "id": 16,
       "name": "Optoelectronics",
-      "count": 9052,
+      "count": 9053,
       "status": "complete"
     },
     "optoisolators": {
       "id": 64,
       "name": "Optoisolators",
-      "count": 4170,
+      "count": 4174,
       "status": "complete"
     },
     "other": {
@@ -286,7 +286,7 @@
     "others": {
       "id": 35,
       "name": "Others",
-      "count": 13,
+      "count": 12,
       "status": "complete"
     },
     "pneumatic-hydraulic-valves-pumps": {
@@ -298,13 +298,19 @@
     "power-modules": {
       "id": 68,
       "name": "Power Modules",
-      "count": 6179,
+      "count": 6180,
       "status": "complete"
+    },
+    "safety-fire-protection": {
+      "id": 56,
+      "name": "Safety/fire protection",
+      "count": 0,
+      "status": "empty"
     },
     "silicon-carbide-sic-devices": {
       "id": 66,
       "name": "Silicon Carbide (SiC) Devices",
-      "count": 1500,
+      "count": 1494,
       "status": "complete"
     },
     "sourcing-parts": {
@@ -316,13 +322,13 @@
     "switches": {
       "id": 14,
       "name": "Switches",
-      "count": 21480,
+      "count": 21549,
       "status": "complete"
     },
     "terminal": {
       "id": 3357,
       "name": "Terminal",
-      "count": 1891,
+      "count": 1895,
       "status": "complete"
     },
     "tool-equipment": {
@@ -334,7 +340,7 @@
     "wires-and-cables": {
       "id": 61,
       "name": "Wires and cables",
-      "count": 1208,
+      "count": 1214,
       "status": "complete"
     }
   }
