@@ -61,7 +61,9 @@
 {"l":"C22457498","m":"TORX1952A(F)","f":"TOSHIBA","p":"Plugin","t":"e","c":2196,"d":"插件 Fiber Optical Transceivers ROHS","a":[["Features","-"]],"x":0,"n":1}
 {"l":"C22457719","m":"FB2M5KVR","f":"Firecomms","p":"Plugin","t":"e","c":2196,"d":"Plugin Fiber Optical Transceivers ROHS","a":[],"x":0,"n":1}
 {"l":"C38832453","m":"AFBR-59F2Z","f":"Broadcom Limited","p":"Plugin","t":"e","c":2196,"d":"Plugin Fiber Optical Transceivers ROHS","a":[],"x":0,"n":1}
+{"l":"C49269538","m":"AFBR-5803ATQZ","f":"Broadcom Limited","p":"-","t":"e","c":2196,"d":"- Fiber Optical Transceivers ROHS","a":[],"x":0,"n":1}
 {"l":"C49287169","m":"FR10MHIR","f":"Firecomms","p":"插件,22.9x10.2mm","t":"e","c":2196,"d":"插件,22.9x10.2mm Fiber Optical Transceivers ROHS","a":[],"x":0,"n":1}
+{"l":"C53160898","m":"FB2M5LVR","f":"Firecomms","p":"Plugin","t":"e","c":2196,"d":"Plugin Fiber Optical Transceivers ROHS","a":[],"x":0,"n":1}
 {"l":"C53262688","m":"NRS1521ETZ","f":"Neorock","p":"Plugin","t":"e","c":2196,"d":"-40℃~+85℃ 5MBd 650nm Transmitter 插件 Fiber Optical Transceivers ROHS","a":[["Operating Temperature","-40℃~+85℃"],["Type","Transmitter"],["Features","-"],["Signaling Rate","5MBd"],["Wavelength","650nm"]],"x":0,"n":1}
 {"l":"C53262689","m":"NRS2521ETZ","f":"Neorock","p":"Plugin","t":"e","c":2196,"d":"-40℃~+85℃ 50MBd 650nm Receivers 插件 Fiber Optical Transceivers ROHS","a":[["Operating Temperature","-40℃~+85℃"],["Type","Receivers"],["Features","-"],["Signaling Rate","50MBd"],["Wavelength","650nm"]],"x":0,"n":1}
 {"l":"C53262690","m":"NRS1521CZ","f":"Neorock","p":"Plugin","t":"e","c":2196,"d":"-40℃~+95℃ 50MBd 650nm Transmitter 插件 Fiber Optical Transceivers ROHS","a":[["Operating Temperature","-40℃~+95℃"],["Type","Transmitter"],["Features","-"],["Signaling Rate","50MBd"],["Wavelength","650nm"]],"x":0,"n":1}

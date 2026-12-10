@@ -1529,6 +1529,11 @@
     "category_id": 62,
     "category_name": "Building materials / Building hardware"
   },
+  "1544": {
+    "name": "Electric heating tape",
+    "category_id": 62,
+    "category_name": "Building materials / Building hardware"
+  },
   "2020": {
     "name": "Insulation Pipe",
     "category_id": 62,
@@ -3659,11 +3664,6 @@
     "category_id": 49,
     "category_name": "Office Daily Use"
   },
-  "1663": {
-    "name": "Printer",
-    "category_id": 49,
-    "category_name": "Office Daily Use"
-  },
   "1207": {
     "name": "Reel",
     "category_id": 49,
@@ -3676,6 +3676,11 @@
   },
   "198": {
     "name": "RJ sheath",
+    "category_id": 49,
+    "category_name": "Office Daily Use"
+  },
+  "860": {
+    "name": "Router",
     "category_id": 49,
     "category_name": "Office Daily Use"
   },
