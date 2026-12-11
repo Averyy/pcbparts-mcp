@@ -1529,11 +1529,6 @@
     "category_id": 62,
     "category_name": "Building materials / Building hardware"
   },
-  "1544": {
-    "name": "Electric heating tape",
-    "category_id": 62,
-    "category_name": "Building materials / Building hardware"
-  },
   "2020": {
     "name": "Insulation Pipe",
     "category_id": 62,
@@ -2879,6 +2874,11 @@
     "category_id": 46,
     "category_name": "Industrial control electrical"
   },
+  "3762": {
+    "name": "Lithium titanate cylindrical battery",
+    "category_id": 46,
+    "category_name": "Industrial control electrical"
+  },
   "1993": {
     "name": "Lithium-Ion Battery",
     "category_id": 46,
@@ -3141,6 +3141,11 @@
   },
   "1121": {
     "name": "Time relay",
+    "category_id": 46,
+    "category_name": "Industrial control electrical"
+  },
+  "3778": {
+    "name": "Tool Battery",
     "category_id": 46,
     "category_name": "Industrial control electrical"
   },
@@ -3969,11 +3974,6 @@
     "category_id": 68,
     "category_name": "Power Modules"
   },
-  "500": {
-    "name": "Safety warning labels",
-    "category_id": 56,
-    "category_name": "Safety/fire protection"
-  },
   "2029": {
     "name": "SiC Diodes",
     "category_id": 66,
@@ -4189,6 +4189,11 @@
     "category_id": 50,
     "category_name": "Tool Equipment"
   },
+  "156": {
+    "name": "Flat head screwdriver",
+    "category_id": 50,
+    "category_name": "Tool Equipment"
+  },
   "882": {
     "name": "Grease gun",
     "category_id": 50,
@@ -4196,6 +4201,11 @@
   },
   "1754": {
     "name": "Hex driver sleeve",
+    "category_id": 50,
+    "category_name": "Tool Equipment"
+  },
+  "157": {
+    "name": "Phillips screwdriver",
     "category_id": 50,
     "category_name": "Tool Equipment"
   },
@@ -4216,6 +4226,11 @@
   },
   "3734": {
     "name": "Specialty Screwdriver",
+    "category_id": 50,
+    "category_name": "Tool Equipment"
+  },
+  "3710": {
+    "name": "Spot Welder",
     "category_id": 50,
     "category_name": "Tool Equipment"
   },
