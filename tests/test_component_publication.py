@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 from datetime import datetime, timedelta, timezone
 import pytest
+from wafer import ChallengeDetected, ConnectionFailed, WaferHTTPError, WaferTimeout
 
 from conftest import write_catalog_category
 from pcbparts_mcp.catalog_files import read_catalog
@@ -504,6 +505,56 @@ async def test_empty_page_before_listed_total_is_retried(monkeypatch, caplog, em
     assert "empty page 2 with 100 of 250" in caplog.text
     if collected < 250:
         assert "collected 100 of 250 listed parts" in caplog.text
+
+
+class FlakySession:
+    """Serves a 250-part subcategory; page 2 raises (or returns) each of `faults` before answering."""
+
+    def __init__(self, faults):
+        self.faults, self.pages = list(faults), []
+
+    async def post(self, url, json, headers):
+        page = json["currentPage"]
+        self.pages.append(page)
+        fault = self.faults.pop(0) if page == 2 and self.faults else None
+        if isinstance(fault, Exception):
+            raise fault
+        start = (page - 1) * scrape.PAGE_SIZE
+        items = [{"componentCode": f"C{n}", "stockCount": 50, "componentLibraryType": "base"}
+                 for n in range(start + 1, min(start + scrape.PAGE_SIZE, 250) + 1)]
+        return FlakyReply(fault or 200, {"code": 200, "data": {"componentPageInfo": {"list": items, "total": 250}}})
+
+
+class FlakyReply:
+    def __init__(self, status, payload):
+        self.status, self.payload = status, payload
+
+    def raise_for_status(self):
+        if self.status >= 400:
+            raise WaferHTTPError(self.status, "jlcpcb")
+
+    def json(self):
+        return self.payload
+
+
+async def test_a_stalled_page_is_requested_again(monkeypatch):
+    # 2026-12-12: one 30 s stall failed four subcategories at once and aborted the whole scrape
+    monkeypatch.setattr(scrape, "PAGE_RETRY_PAUSES", (0, 0, 0, 0))
+    sub = scrape.Subcategory(2, "Zener Diodes", 1, "Diodes", "diodes")
+    session = FlakySession([WaferTimeout("jlcpcb", 30), ConnectionFailed("jlcpcb", "reset"), 503])
+    _, count = await scrape.scrape_subcategory(sub, session)
+    assert count == 250 and session.pages == [1, 2, 2, 2, 2, 3]
+
+
+@pytest.mark.parametrize("fault,requests", [(WaferTimeout("jlcpcb", 30), 3), (ChallengeDetected("waf", "jlcpcb", 403), 1)],
+                         ids=["outage", "challenge"])
+async def test_an_outage_still_fails_and_a_challenge_is_not_repeated(monkeypatch, fault, requests):
+    monkeypatch.setattr(scrape, "PAGE_RETRY_PAUSES", (0, 0))
+    sub = scrape.Subcategory(2, "Zener Diodes", 1, "Diodes", "diodes")
+    session = FlakySession([fault] * 10)
+    with pytest.raises(ValueError):
+        await scrape.scrape_subcategory(sub, session)
+    assert session.pages.count(2) == requests
 
 
 async def test_every_page_gets_its_own_empty_page_retries(monkeypatch):

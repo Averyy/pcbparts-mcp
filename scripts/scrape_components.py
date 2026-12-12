@@ -29,7 +29,9 @@ from collections.abc import Iterable
 from typing import Any
 
 import wafer
-from wafer import ChallengeDetected, ConnectionFailed, RateLimited, WaferTimeout
+from wafer import (
+    ChallengeDetected, ConnectionFailed, EmptyResponse, RateLimited, WaferHTTPError, WaferTimeout,
+)
 
 # Add parent directory to path for imports when running as script
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
@@ -59,6 +61,11 @@ REQUEST_TIMEOUT = 30.0   # Total budget per call (wafer>=0.2 counts retries+rota
 ATTEMPT_TIMEOUT = 10.0   # Per-attempt cap so the 10-rotation budget can actually fire under 403 storms.
 MAX_RETRIES = 3
 EMPTY_PAGE_RETRIES = 2   # Re-requests of a page that came back empty before the listed total
+# Seconds to wait before each re-request of a page JLCPCB didn't answer. It stalls now and then, and
+# the workers' requests all hang together: on 2026-12-12 one 30 s stall failed enough subcategories
+# at once to trip the circuit breaker. Only a page still unanswered after the last one fails its
+# subcategory, so the breaker trips on an outage of minutes, not on a stall.
+PAGE_RETRY_PAUSES = (15.0, 30.0, 60.0, 120.0)
 WORKER_STAGGER = 0.1
 GZIP_LEVEL = 9
 
@@ -247,6 +254,10 @@ def transform_part(item: dict[str, Any], subcategory_id: int) -> dict[str, Any]:
 
 # === API Functions ===
 
+class NoReply(ValueError):
+    """JLCPCB didn't answer (timeout, connection error, empty reply, 5xx): worth asking again later."""
+
+
 async def make_request(
     params: dict[str, Any],
     session: wafer.AsyncSession,
@@ -269,16 +280,41 @@ async def make_request(
     except RateLimited:
         raise ValueError("JLCPCB rate limited (rotations exhausted)")
     except ConnectionFailed as e:
-        raise ValueError(f"JLCPCB connection failed ({e.reason})")
+        raise NoReply(f"JLCPCB connection failed ({e.reason})")
     except WaferTimeout:
-        raise ValueError("JLCPCB request timed out")
-    response.raise_for_status()
+        raise NoReply("JLCPCB request timed out")
+    except EmptyResponse:
+        raise NoReply("JLCPCB sent an empty reply")
+    try:
+        response.raise_for_status()
+    except WaferHTTPError as e:
+        if e.status_code >= 500:
+            raise NoReply(f"JLCPCB server error (HTTP {e.status_code})")
+        raise
     data = without_surrogates(response.json())
 
     if data.get("code") != 200:
         raise ValueError(f"API error: {data.get('message', 'Unknown')}")
 
     return data
+
+
+async def request_patiently(
+    params: dict[str, Any],
+    session: wafer.AsyncSession,
+    what: str,
+) -> dict[str, Any]:
+    """make_request, asked again after each of PAGE_RETRY_PAUSES while JLCPCB doesn't answer. A
+    challenge or rate limit is raised at once: repeating the request would only make it worse.
+    (If its refusals take about 2 s each, wafer's 30 s run out first and it counts as a timeout;
+    wafer's "Rotation" lines in the log tell that from a stall.)"""
+    for pause in PAGE_RETRY_PAUSES:
+        try:
+            return await make_request(params, session)
+        except NoReply as e:
+            logger.warning(f"  {what}: {e}; trying again in {pause:.0f} s")
+            await asyncio.sleep(pause)
+    return await make_request(params, session)
 
 
 async def fetch_categories(session: wafer.AsyncSession) -> list[dict[str, Any]]:
@@ -290,7 +326,7 @@ async def fetch_categories(session: wafer.AsyncSession) -> list[dict[str, Any]]:
         "searchType": 3,
     }
 
-    data = await make_request(params, session)
+    data = await request_patiently(params, session, "Category list")
     sort_list = data.get("data", {}).get("sortAndCountVoList", [])
 
     categories = []
@@ -335,7 +371,7 @@ async def scrape_subcategory(
             "secondSortName": subcat.name,
         }
 
-        data = await make_request(params, session)
+        data = await request_patiently(params, session, f"{subcat.name} page {page}")
         page_info = data.get("data", {}).get("componentPageInfo", {})
         items = page_info.get("list", [])
         total = page_info.get("total", 0)
