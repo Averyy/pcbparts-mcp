@@ -3649,6 +3649,11 @@
     "category_id": 49,
     "category_name": "Office Daily Use"
   },
+  "3507": {
+    "name": "Graphics Card",
+    "category_id": 49,
+    "category_name": "Office Daily Use"
+  },
   "3790": {
     "name": "Memory Module",
     "category_id": 49,
@@ -3666,6 +3671,11 @@
   },
   "3275": {
     "name": "Power cord",
+    "category_id": 49,
+    "category_name": "Office Daily Use"
+  },
+  "1663": {
+    "name": "Printer",
     "category_id": 49,
     "category_name": "Office Daily Use"
   },
@@ -4184,6 +4194,11 @@
     "category_id": 50,
     "category_name": "Tool Equipment"
   },
+  "159": {
+    "name": "Crimping pliers",
+    "category_id": 50,
+    "category_name": "Tool Equipment"
+  },
   "3727": {
     "name": "Electric Soldering Iron",
     "category_id": 50,
@@ -4204,8 +4219,23 @@
     "category_id": 50,
     "category_name": "Tool Equipment"
   },
+  "1758": {
+    "name": "Hex screwdriver",
+    "category_id": 50,
+    "category_name": "Tool Equipment"
+  },
+  "1757": {
+    "name": "Palm screwdriver",
+    "category_id": 50,
+    "category_name": "Tool Equipment"
+  },
   "157": {
     "name": "Phillips screwdriver",
+    "category_id": 50,
+    "category_name": "Tool Equipment"
+  },
+  "2336": {
+    "name": "Putty knife",
     "category_id": 50,
     "category_name": "Tool Equipment"
   },
