@@ -78,6 +78,8 @@ async def test_other_catalog_paths_run_off_loop(monkeypatch, handler, args, owne
 
     monkeypatch.setattr(owner(), method, work)
     result = await handler(**args)
+    if handler is server.jlc_get_part:
+        result.pop("gone_matches", None)  # counts sold-out LM358 rows in the real catalog: changes daily
     assert result == ({"mpn": "LM358", "total": 1, "exact": True, "ambiguous": False, "results": reply,
                        "data_as_of": db.get_db().scraped_at(), "prices_as_of": db.get_db().prices_as_of(),
                        "price_tiers_as_of": db.get_db().price_tiers_as_of()}
