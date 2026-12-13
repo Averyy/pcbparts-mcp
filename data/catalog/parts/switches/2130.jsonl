@@ -14,7 +14,7 @@
 {"l":"C273386","m":"6JRED","f":"E-Switch","p":"-","t":"e","c":2130,"d":"Rectangular Red Switch Cap - Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Rectangular"],["Color","Red"]],"x":0}
 {"l":"C495922","m":"KTSC-22I","f":"Diptronics","p":"-","t":"e","c":2130,"d":"Cylinder Milky white Switch Cap - Switch Accessories / Caps ROHS","a":[["Type","Switch Cap"],["Shape","Cylinder"],["Color","Milky white"]],"x":0}
 {"l":"C515809","m":"SK-100R","f":"SUNGMUN","p":"-","t":"e","c":2130,"d":"Red Switch Cap - Switch Accessories / Caps ROHS","a":[["Type","Switch Cap"],["Color","Red"]],"x":0}
-{"l":"C668514","m":"508102000","f":"C&K","p":"-","t":"e","c":2130,"d":"Black Cylinder Switch Cap - Switch Accessories / Caps ROHS","a":[["Type","Switch Cap"],["Shape","Cylinder"],["Color","Black"]],"x":0}
+{"l":"C668514","m":"508102000","f":"C&K","p":"-","t":"e","c":2130,"d":"Black Cylinder Switch Cap - Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Black"]],"x":0}
 {"l":"C2689532","m":"PV RD","f":"C&K","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[],"x":0}
 {"l":"C2689628","m":"752703000","f":"C&K","p":"-","t":"e","c":2130,"d":"Cylinder Red Switch Cap - Switch Accessories / Caps ROHS","a":[["Type","Switch Cap"],["Shape","Cylinder"],["Color","Red"]],"x":0}
 {"l":"C2733567","m":"B32-1260","f":"Omron Electronics","p":"-","t":"e","c":2130,"d":"Rectangular Switch cap White - Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Rectangular"],["Color","White"]],"x":0}
@@ -40,9 +40,11 @@
 {"l":"C6466751","m":"AT3074JB","f":"NKK Switches","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","保护罩"],["Shape","Rectangular"]],"x":0}
 {"l":"C6466831","m":"AT467A","f":"NKK Switches","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Rectangular"]],"x":0}
 {"l":"C6655596","m":"1825604-1","f":"TE Connectivity","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[],"x":0}
+{"l":"C6747175","m":"AT4074J","f":"NKK Switches","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[],"x":0}
 {"l":"C7078125","m":"AT413A","f":"NKK Switches","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[],"x":0}
 {"l":"C7186133","m":"4JBLK","f":"E-Switch","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[],"x":0}
 {"l":"C7186135","m":"4JRED","f":"E-Switch","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[],"x":0,"n":1}
+{"l":"C7218021","m":"AT402S","f":"NKK Switches","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[],"x":0}
 {"l":"C7218037","m":"AT4074D","f":"NKK Switches","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[],"x":0}
 {"l":"C7406825","m":"U1331","f":"APEM","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Color","Black"]],"x":0}
 {"l":"C7471451","m":"OGL-31","f":"IDEC","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[],"x":0,"n":1}
@@ -58,6 +60,7 @@
 {"l":"C20101858","m":"AT4180","f":"NKK Switches","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[],"x":0}
 {"l":"C20239965","m":"5.00.645.036/0000","f":"RAFI","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[],"x":0}
 {"l":"C20240468","m":"5.46.001.058/0209","f":"RAFI","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[],"x":0}
+{"l":"C20240898","m":"5.46.168.043/0209","f":"RAFI","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[],"x":0}
 {"l":"C23770135","m":"KD500B1/4","f":"TE Connectivity","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[],"x":0,"n":1}
 {"l":"C25841678","m":"C23004","f":"TE Connectivity","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[["Type","Switch cap"],["Shape","Cylinder"],["Color","Black"]],"x":0}
 {"l":"C26492344","m":"5.46.681.021/1002","f":"RAFI","p":"-","t":"e","c":2130,"d":"- Switch Accessories / Caps ROHS","a":[],"x":0,"n":1}

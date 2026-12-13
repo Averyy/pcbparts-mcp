@@ -1524,8 +1524,18 @@
     "category_id": 10,
     "category_name": "Audio Products / Vibration Motors"
   },
+  "1935": {
+    "name": "Corner guard",
+    "category_id": 62,
+    "category_name": "Building materials / Building hardware"
+  },
   "1582": {
     "name": "Decorative panel",
+    "category_id": 62,
+    "category_name": "Building materials / Building hardware"
+  },
+  "1949": {
+    "name": "Handle",
     "category_id": 62,
     "category_name": "Building materials / Building hardware"
   },
@@ -1553,6 +1563,11 @@
     "name": "Water heater",
     "category_id": 62,
     "category_name": "Building materials / Building hardware"
+  },
+  "3561": {
+    "name": "electric hair dryer",
+    "category_id": 53,
+    "category_name": "Cleaning/daily necessities"
   },
   "2101": {
     "name": "555 Timers / Counters",
@@ -2026,6 +2041,11 @@
   },
   "3750": {
     "name": "Anti-Static CPP Resealable Bag",
+    "category_id": 52,
+    "category_name": "Handling/Packaging/Storage"
+  },
+  "3317": {
+    "name": "Anti-static workbench",
     "category_id": 52,
     "category_name": "Handling/Packaging/Storage"
   },
@@ -3299,6 +3319,11 @@
     "category_id": 26,
     "category_name": "Instrumentation and meters"
   },
+  "241": {
+    "name": "Labor protective gloves",
+    "category_id": 42,
+    "category_name": "Labor protection supplies"
+  },
   "3688": {
     "name": "Block",
     "category_id": 54,
@@ -3391,6 +3416,11 @@
   },
   "3678": {
     "name": "Milling Chuck",
+    "category_id": 54,
+    "category_name": "Lathes and accessories"
+  },
+  "2744": {
+    "name": "Motors and reducers",
     "category_id": 54,
     "category_name": "Lathes and accessories"
   },
@@ -3639,6 +3669,11 @@
     "category_id": 69,
     "category_name": "Motor Driver ICs"
   },
+  "586": {
+    "name": "Computer bag/T-shirt",
+    "category_id": 49,
+    "category_name": "Office Daily Use"
+  },
   "201": {
     "name": "Crystal head",
     "category_id": 49,
@@ -3649,8 +3684,18 @@
     "category_id": 49,
     "category_name": "Office Daily Use"
   },
-  "3507": {
-    "name": "Graphics Card",
+  "3498": {
+    "name": "flag",
+    "category_id": 49,
+    "category_name": "Office Daily Use"
+  },
+  "3418": {
+    "name": "Laser Printer",
+    "category_id": 49,
+    "category_name": "Office Daily Use"
+  },
+  "3655": {
+    "name": "massager",
     "category_id": 49,
     "category_name": "Office Daily Use"
   },
@@ -3669,13 +3714,18 @@
     "category_id": 49,
     "category_name": "Office Daily Use"
   },
+  "569": {
+    "name": "Phone case",
+    "category_id": 49,
+    "category_name": "Office Daily Use"
+  },
   "3275": {
     "name": "Power cord",
     "category_id": 49,
     "category_name": "Office Daily Use"
   },
-  "1663": {
-    "name": "Printer",
+  "3591": {
+    "name": "Projector",
     "category_id": 49,
     "category_name": "Office Daily Use"
   },
@@ -3699,6 +3749,11 @@
     "category_id": 49,
     "category_name": "Office Daily Use"
   },
+  "3589": {
+    "name": "Smartwatch",
+    "category_id": 49,
+    "category_name": "Office Daily Use"
+  },
   "1317": {
     "name": "Socket panel box",
     "category_id": 49,
@@ -3709,8 +3764,18 @@
     "category_id": 49,
     "category_name": "Office Daily Use"
   },
+  "1027": {
+    "name": "Storage products",
+    "category_id": 49,
+    "category_name": "Office Daily Use"
+  },
   "3717": {
     "name": "TF card",
+    "category_id": 49,
+    "category_name": "Office Daily Use"
+  },
+  "3500": {
+    "name": "Webcam",
     "category_id": 49,
     "category_name": "Office Daily Use"
   },
@@ -3984,6 +4049,11 @@
     "category_id": 68,
     "category_name": "Power Modules"
   },
+  "500": {
+    "name": "Safety warning labels",
+    "category_id": 56,
+    "category_name": "Safety/fire protection"
+  },
   "2029": {
     "name": "SiC Diodes",
     "category_id": 66,
@@ -4194,18 +4264,8 @@
     "category_id": 50,
     "category_name": "Tool Equipment"
   },
-  "159": {
-    "name": "Crimping pliers",
-    "category_id": 50,
-    "category_name": "Tool Equipment"
-  },
   "3727": {
     "name": "Electric Soldering Iron",
-    "category_id": 50,
-    "category_name": "Tool Equipment"
-  },
-  "156": {
-    "name": "Flat head screwdriver",
     "category_id": 50,
     "category_name": "Tool Equipment"
   },
@@ -4216,26 +4276,6 @@
   },
   "1754": {
     "name": "Hex driver sleeve",
-    "category_id": 50,
-    "category_name": "Tool Equipment"
-  },
-  "1758": {
-    "name": "Hex screwdriver",
-    "category_id": 50,
-    "category_name": "Tool Equipment"
-  },
-  "1757": {
-    "name": "Palm screwdriver",
-    "category_id": 50,
-    "category_name": "Tool Equipment"
-  },
-  "157": {
-    "name": "Phillips screwdriver",
-    "category_id": 50,
-    "category_name": "Tool Equipment"
-  },
-  "2336": {
-    "name": "Putty knife",
     "category_id": 50,
     "category_name": "Tool Equipment"
   },
@@ -4259,13 +4299,23 @@
     "category_id": 50,
     "category_name": "Tool Equipment"
   },
-  "3710": {
-    "name": "Spot Welder",
+  "3661": {
+    "name": "Tensile pressure testing machine",
     "category_id": 50,
     "category_name": "Tool Equipment"
   },
   "2362": {
     "name": "Tile drill bits",
+    "category_id": 50,
+    "category_name": "Tool Equipment"
+  },
+  "1763": {
+    "name": "Torque wrench",
+    "category_id": 50,
+    "category_name": "Tool Equipment"
+  },
+  "3614": {
+    "name": "Wire cutting knife",
     "category_id": 50,
     "category_name": "Tool Equipment"
   },

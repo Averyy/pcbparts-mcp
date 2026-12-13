@@ -553,8 +553,10 @@
 {"l":"C56440908","m":"PCB-M3-08","f":"DLL","p":"-","t":"e","c":104,"d":"- PCB Welding Terminal ROHS","a":[],"x":0,"n":1}
 {"l":"C56440909","m":"PCB-M3-09","f":"DLL","p":"-","t":"e","c":104,"d":"- PCB Welding Terminal ROHS","a":[],"x":0,"n":1}
 {"l":"C56440910","m":"PCB-M3-10","f":"DLL","p":"-","t":"e","c":104,"d":"- PCB Welding Terminal ROHS","a":[],"x":0,"n":1}
+{"l":"C56440911","m":"PCB-M4-08","f":"DLL","p":"DIP-4P,8x8mm","t":"e","c":104,"d":"DIP-4P,8x8mm PCB Welding Terminal ROHS","a":[],"x":0,"n":1}
 {"l":"C56440912","m":"PCB-M4-09","f":"DLL","p":"-","t":"e","c":104,"d":"- PCB Welding Terminal ROHS","a":[],"x":0,"n":1}
 {"l":"C56440913","m":"PCB-M4-10","f":"DLL","p":"-","t":"e","c":104,"d":"- PCB Welding Terminal ROHS","a":[],"x":0,"n":1}
+{"l":"C56440914","m":"PCB-M4-11","f":"DLL","p":"DIP-4P,8x8mm","t":"e","c":104,"d":"DIP-4P,8x8mm PCB Welding Terminal ROHS","a":[],"x":0,"n":1}
 {"l":"C56440915","m":"PCB-M4-12","f":"DLL","p":"-","t":"e","c":104,"d":"- PCB Welding Terminal ROHS","a":[],"x":0,"n":1}
 {"l":"C56440916","m":"PCB-M4-13","f":"DLL","p":"-","t":"e","c":104,"d":"- PCB Welding Terminal ROHS","a":[],"x":0,"n":1}
 {"l":"C56440917","m":"PCB-M4-14","f":"DLL","p":"-","t":"e","c":104,"d":"- PCB Welding Terminal ROHS","a":[],"x":0,"n":1}
@@ -569,6 +571,7 @@
 {"l":"C56440927","m":"PCB-M4-24","f":"DLL","p":"-","t":"e","c":104,"d":"- PCB Welding Terminal ROHS","a":[],"x":0,"n":1}
 {"l":"C56440928","m":"PCB-M4-25","f":"DLL","p":"-","t":"e","c":104,"d":"- PCB Welding Terminal ROHS","a":[],"x":0,"n":1}
 {"l":"C56440929","m":"PCB-M4-26","f":"DLL","p":"-","t":"e","c":104,"d":"- PCB Welding Terminal ROHS","a":[],"x":0,"n":1}
+{"l":"C56440930","m":"PCB-M4-27","f":"DLL","p":"DIP-4P,11.1x9.1mm","t":"e","c":104,"d":"DIP-4P,11.1x9.1mm PCB Welding Terminal ROHS","a":[],"x":0,"n":1}
 {"l":"C56440931","m":"PCB-M4-28","f":"DLL","p":"-","t":"e","c":104,"d":"- PCB Welding Terminal ROHS","a":[],"x":0,"n":1}
 {"l":"C56440932","m":"PCB-M4-29","f":"DLL","p":"-","t":"e","c":104,"d":"- PCB Welding Terminal ROHS","a":[],"x":0,"n":1}
 {"l":"C56440933","m":"PCB-M4-30","f":"DLL","p":"-","t":"e","c":104,"d":"- PCB Welding Terminal ROHS","a":[],"x":0,"n":1}
