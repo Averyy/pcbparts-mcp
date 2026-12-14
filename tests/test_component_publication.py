@@ -508,21 +508,26 @@ async def test_empty_page_before_listed_total_is_retried(monkeypatch, caplog, em
 
 
 class FlakySession:
-    """Serves a 250-part subcategory; page 2 raises (or returns) each of `faults` before answering."""
+    """Serves a 250-part subcategory; page `faulty` raises (or returns) each of `faults` before answering."""
 
-    def __init__(self, faults):
-        self.faults, self.pages = list(faults), []
+    def __init__(self, faults, faulty=2):
+        self.faults, self.faulty, self.pages = list(faults), faulty, []
 
     async def post(self, url, json, headers):
         page = json["currentPage"]
         self.pages.append(page)
-        fault = self.faults.pop(0) if page == 2 and self.faults else None
+        fault = self.faults.pop(0) if page == self.faulty and self.faults else None
         if isinstance(fault, Exception):
             raise fault
+        if isinstance(fault, dict):
+            return FlakyReply(200, fault)
         start = (page - 1) * scrape.PAGE_SIZE
         items = [{"componentCode": f"C{n}", "stockCount": 50, "componentLibraryType": "base"}
                  for n in range(start + 1, min(start + scrape.PAGE_SIZE, 250) + 1)]
-        return FlakyReply(fault or 200, {"code": 200, "data": {"componentPageInfo": {"list": items, "total": 250}}})
+        categories = [{"componentSortKeyId": 1, "sortName": "Diodes",
+                       "childSortList": [{"componentSortKeyId": 2, "sortName": "Zener Diodes"}]}]
+        return FlakyReply(fault or 200, {"code": 200, "data": {"componentPageInfo": {"list": items, "total": 250},
+                                                               "sortAndCountVoList": categories}})
 
 
 class FlakyReply:
@@ -544,6 +549,24 @@ async def test_a_stalled_page_is_requested_again(monkeypatch):
     session = FlakySession([WaferTimeout("jlcpcb", 30), ConnectionFailed("jlcpcb", "reset"), 503])
     _, count = await scrape.scrape_subcategory(sub, session)
     assert count == 250 and session.pages == [1, 2, 2, 2, 2, 3]
+
+
+HOLLOW_REPLY = {"code": 200, "data": {"componentPageInfo": None, "sortAndCountVoList": None}}
+
+
+async def test_a_category_list_reply_without_the_list_is_requested_again(monkeypatch):
+    monkeypatch.setattr(scrape, "PAGE_RETRY_PAUSES", (0, 0))
+    session = FlakySession([HOLLOW_REPLY], faulty=1)
+    categories = await scrape.fetch_categories(session)
+    assert [c["subcategories"][0]["name"] for c in categories] == ["Zener Diodes"] and session.pages == [1, 1]
+
+
+async def test_a_page_reply_without_the_page_is_requested_again(monkeypatch):
+    monkeypatch.setattr(scrape, "PAGE_RETRY_PAUSES", (0, 0))
+    sub = scrape.Subcategory(2, "Zener Diodes", 1, "Diodes", "diodes")
+    session = FlakySession([HOLLOW_REPLY, {"code": 200, "data": None}])
+    _, count = await scrape.scrape_subcategory(sub, session)
+    assert count == 250 and session.pages == [1, 2, 2, 2, 3]
 
 
 @pytest.mark.parametrize("fault,requests", [(WaferTimeout("jlcpcb", 30), 3), (ChallengeDetected("waf", "jlcpcb", 403), 1)],

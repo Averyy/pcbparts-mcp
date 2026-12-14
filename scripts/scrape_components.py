@@ -25,7 +25,7 @@ import time
 from dataclasses import dataclass, field
 from datetime import date, datetime, timezone
 from pathlib import Path
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from typing import Any
 
 import wafer
@@ -299,22 +299,41 @@ async def make_request(
     return data
 
 
-async def request_patiently(
+def listed_categories(data: dict[str, Any]) -> list[dict[str, Any]]:
+    """The reply's category list, or NoReply when JLCPCB answered without it."""
+    categories = (data.get("data") or {}).get("sortAndCountVoList")
+    if not categories:
+        raise NoReply("JLCPCB's reply has no category list")
+    return categories
+
+
+def listed_page(data: dict[str, Any]) -> dict[str, Any]:
+    """The reply's page of parts (`total` 0 and `list` null when none match), or NoReply when JLCPCB
+    answered without it."""
+    page = (data.get("data") or {}).get("componentPageInfo")
+    if not isinstance(page, dict) or not isinstance(page.get("total"), int):
+        raise NoReply("JLCPCB's reply has no part list")
+    return page
+
+
+async def request_patiently[T](
     params: dict[str, Any],
     session: wafer.AsyncSession,
     what: str,
-) -> dict[str, Any]:
-    """make_request, asked again after each of PAGE_RETRY_PAUSES while JLCPCB doesn't answer. A
-    challenge or rate limit is raised at once: repeating the request would only make it worse.
-    (If its refusals take about 2 s each, wafer's 30 s run out first and it counts as a timeout;
-    wafer's "Rotation" lines in the log tell that from a stall.)"""
+    read: Callable[[dict[str, Any]], T],
+) -> T:
+    """read(make_request(...)), asked again after each of PAGE_RETRY_PAUSES while JLCPCB doesn't
+    answer or answers without what `read` needs. A challenge or rate limit is raised at once:
+    repeating the request would only make it worse. (If its refusals take about 2 s each, wafer's 30 s
+    run out first and it counts as a timeout; wafer's "Rotation" lines in the log tell that from a
+    stall.)"""
     for pause in PAGE_RETRY_PAUSES:
         try:
-            return await make_request(params, session)
+            return read(await make_request(params, session))
         except NoReply as e:
             logger.warning(f"  {what}: {e}; trying again in {pause:.0f} s")
             await asyncio.sleep(pause)
-    return await make_request(params, session)
+    return read(await make_request(params, session))
 
 
 async def fetch_categories(session: wafer.AsyncSession) -> list[dict[str, Any]]:
@@ -326,8 +345,7 @@ async def fetch_categories(session: wafer.AsyncSession) -> list[dict[str, Any]]:
         "searchType": 3,
     }
 
-    data = await request_patiently(params, session, "Category list")
-    sort_list = data.get("data", {}).get("sortAndCountVoList", [])
+    sort_list = await request_patiently(params, session, "Category list", listed_categories)
 
     categories = []
     for cat in sort_list:
@@ -371,10 +389,9 @@ async def scrape_subcategory(
             "secondSortName": subcat.name,
         }
 
-        data = await request_patiently(params, session, f"{subcat.name} page {page}")
-        page_info = data.get("data", {}).get("componentPageInfo", {})
-        items = page_info.get("list", [])
-        total = page_info.get("total", 0)
+        page_info = await request_patiently(params, session, f"{subcat.name} page {page}", listed_page)
+        items = page_info.get("list") or []
+        total = page_info["total"]
 
         if not items:
             # An empty page while the API still lists more parts is a dropped page, not the end
