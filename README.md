@@ -1,6 +1,6 @@
 # PCB Parts MCP Server
 
-MCP server that gives Claude, Grok Build and other AI assistants electronic component data from JLCPCB, Mouser and DigiKey: parametric search over 650K+ in-stock JLCPCB parts, live stock and pricing on all three, KiCad footprints, reference boards, sensor picks and design rules. No API key required.
+MCP server that gives Claude, Grok Build and other AI assistants electronic component data from JLCPCB, Mouser and DigiKey: parametric search over 650K+ in-stock JLCPCB parts, live stock and pricing on all three, pinouts, reference boards, sensor picks and design rules. No API key required.
 
 **Website:** [pcbparts.dev](https://pcbparts.dev) · **Endpoint:** `https://pcbparts.dev/mcp`
 
@@ -10,7 +10,6 @@ MCP server that gives Claude, Grok Build and other AI assistants electronic comp
 - **Three distributors:** search JLCPCB's catalog, and check live price and stock on JLCPCB, Mouser and DigiKey
 - **Alternatives:** replacements checked against compatibility rules for 120+ part types, with no-assembly-fee parts first
 - **Part details:** lookup by LCSC code or manufacturer part number, with price tiers, datasheet PDFs, pinouts and EasyEDA footprints
-- **KiCad files:** symbols and footprints from SamacSys
 - **Reference boards:** ~470 open-source boards and Espressif DevKits, showing how real designs wire an IC (decoupling, crystals, pull-ups)
 - **Sensors:** 1,600+ sensor ICs and modules by what they measure, their bus and the platforms with drivers
 - **Design rules:** 46 reference files on power, protection, interfaces, MCUs, layout and EMC
@@ -31,6 +30,19 @@ To skip the approval prompt on every call, add this to `~/.claude/settings.json`
     "allow": ["mcp__pcbparts__*"]
   }
 }
+```
+
+### Codex
+
+```bash
+codex mcp add pcbparts --url https://pcbparts.dev/mcp
+```
+
+Or add to `~/.codex/config.toml` (shared with the Codex IDE extension and the ChatGPT desktop app):
+
+```toml
+[mcp_servers.pcbparts]
+url = "https://pcbparts.dev/mcp"
 ```
 
 ### Claude Desktop and claude.ai
@@ -105,7 +117,7 @@ The plugin package for Antigravity's Marketplace is in [`antigravity-plugin/`](a
 | `sensor_recommend` | Sensors by measurement, protocol or platform |
 | `get_design_rules` | Design rules and checklists by topic |
 
-A typical session goes `get_design_rules` or `board_search` → `jlc_search` → `jlc_get_part` → `jlc_find_alternatives` → `cse_get_kicad`.
+A typical session goes `get_design_rules` or `board_search` → `jlc_search` → `jlc_get_part` → `jlc_find_alternatives` → `jlc_get_pinout`.
 
 ## Example queries
 
@@ -114,7 +126,7 @@ A typical session goes `get_design_rules` or `board_search` → `jlc_search` →
 "100nF 25V capacitors in 0402 or 0603"
 "Find alternatives for C82899 in the basic library"
 "Look up TPS63020 stock and pricing on Mouser"
-"Get the KiCad footprint for ESP32-S3-WROOM-1"
+"Which pins on the ESP32-S3-WROOM-1-N16R8 carry USB D− and D+?"
 "What sensor should I use to measure CO2 on ESPHome?"
 "How is the RP2040 typically used? What decoupling and crystal do real boards use?"
 "What are the design rules for USB-C?"

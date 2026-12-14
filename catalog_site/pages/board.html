@@ -1,0 +1,35 @@
+<main class="sm board-guide">
+  <div class="sm-heading"><div>{{intro}}</div><a href="#sourcing">Stock &amp; pricing ↓</a></div>
+  <div class="sm-reference">
+    <figure class="sm-diagram">
+      <figcaption><strong>Top view</strong><span>$connector ↓</span><span>$total pins</span></figcaption>
+      <div class="sm-board" role="group" aria-label="Header pins, $connector at the bottom" aria-describedby="sm-controls">
+        <img src="/parts/assets/$name-board.svg" alt="$part viewed from the component side with the USB connector at the bottom">
+        <div class="sm-left" role="group" aria-label="Left row, top to bottom">$left</div>
+        <div class="sm-right" role="group" aria-label="Right row, top to bottom">$right</div>
+      </div>
+      <div class="sm-legend"><span id="sm-controls">Select a pin or use arrow keys</span><span>$legend</span></div>
+    </figure>
+    <section class="sm-inspect" aria-label="Pin details and bus connections">
+      <div class="sm-pin">
+        <div class="sm-readout" aria-live="polite" aria-atomic="true">
+          <h2><strong>$pin</strong> <span>$role</span></h2>
+          <p>$note</p>
+        </div>
+        <button class="sm-link" data-clip>Copy pin link</button>
+      </div>
+      <div class="sm-wires">
+        <h2>Interfaces</h2>
+        <p>$interface_note</p>
+        <div class="sm-options" role="group" aria-label="Highlight pins by interface">$interfaces</div>
+      </div>
+      <p class="sm-caution"><strong>$alert_title</strong> $alert</p>
+    </section>
+  </div>
+  <div id="part" class="market-module">
+    <div id="sourcing">$mpn <a href="/parts/?q=$code">$code ↗</a><span>JLCPCB · {{date}}</span></div>
+    {{supply}}
+  </div>
+  <div class="board-notes">$notes</div>
+  <div class="sm-sources"><strong>References</strong>$sources</div>
+</main>

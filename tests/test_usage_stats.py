@@ -260,6 +260,7 @@ class TestUsageStats:
             "upstream": {}, "parts_asked": {}, "per_ip_refusals": {"total": 0, "everyone_else": 0, "platform_ranges": 0, "server_busy": 0, "too_many_clients": 0},
             "lcsc_lookups": {}, "distributor_apps": {}, "distributor_limits": {},
             "datasheet_links": dict.fromkeys(stats.DATASHEET_LINK_EVENTS, 0),
+            "website": dict.fromkeys(stats.WEBSITE_EVENTS, 0),
             "lifecycle_inputs": dict.fromkeys(stats.LIFECYCLE_INPUT_FORMS, 0),
             "db_waits": {"jobs": 0, "waited": 0, "longest_ms": 0, "waited_hours": [0] * 24,
                          "longest_ms_hours": [0] * 24,
@@ -964,7 +965,10 @@ ERROR_REPLIES = {
 }
 NOT_TOOL_REPLIES = {"Unauthorized", "Rate limit exceeded", "Request body too large",  # HTTP answers
                     "Server is starting; try again in a moment", "No datasheet PDF found for {}",  # /mcp/datasheet
-                    "The datasheet source didn't answer; try again later"}
+                    "The datasheet source didn't answer; try again later",
+                    "Check the search filters and try again.", "Catalog unavailable. Try again later.",
+                    "Enter one LCSC code.", "Code not in this catalog.", "Catalog history unavailable.",
+                    "Usage unavailable."}
 
 # Exception messages the tools pass on as {"error": str(e)}
 EXCEPTION_MESSAGES = {

@@ -131,13 +131,13 @@ These are the building blocks of the visual language. Each maps to a real PCB fe
 
 ## UI Components
 
-### Navigation (Edge Connector)
-- Very dark bar (`rgba(5,13,8,0.97)`) with backdrop blur
-- Bottom edge styled as **gold fingers**: `repeating-linear-gradient(90deg)` alternating copper (48px) and gaps (4px) at 3px height — mimics PCB edge connector contact pads
-- Links: Space Mono, uppercase, 0.75rem, letter-spaced
-- Height: 72px
-- Hover: Copper text-shadow glow (no border-bottom — interferes with gold fingers)
-- Logo: **PCB** (bold 700) + Parts MCP (dim 400, `--silk-dim`) — same in nav and footer
+### Navigation
+- Every page uses `catalog_site/header.inc`, `landing/home/chrome.css` and `landing/home/chrome.js`.
+- The sticky header starts transparent. After 4px of scroll, solid PCB green (`#0b1a12`) and a single hairline extend to both screen edges, including over the cream tools section.
+- The inner bar measures `min(90%, 1260px)` by 72px. The 46px chip sits beside the 20px Space Mono 700 wordmark. Links use 15px IBM Plex Sans 500 with copper for hover and the current page.
+- Guides follow the groups in `pages.toml` and show 40px part icons. Escape closes a menu and returns focus to its summary. Choosing a link or moving focus outside also closes it.
+- At 1080px and below, Tools and GitHub leave the bar. At 860px and below, the bar is 62px tall and Menu includes all destinations. Part search stays beside Menu until 480px.
+- The copper “Connect to MCP” button opens the setup dialog on the homepage and links to `/#setup` elsewhere.
 
 ### Status Badge (LED)
 - Round LED indicator with copper pad ring (`box-shadow`)
@@ -225,9 +225,10 @@ These are the building blocks of the visual language. Each maps to a real PCB fe
 - Subtle, brief — simulates CRT color misalignment
 
 ### Footer
-- Copper top border (2px)
-- Dark background with slight transparency
-- Space Mono branding, small legal text
+- Every page uses `catalog_site/footer.inc`, styled in `landing/home/chrome.css`.
+- One row: the 34px chip and wordmark, then Part search, Distributors, Tools, Setup guides, llms.txt and GitHub. The guides aren't repeated here; they live in the header's Guides menu.
+- A hairline, then the credit with Privacy, Terms and Contact. A strip of gold edge contacts closes the page.
+- The footer's top padding (64px on phones, up to 112px on wide screens) is the only space above it: the element before it loses its bottom margin, so every page gets the same gap. It follows the FAQ column on the homepage and the article width on Privacy and Terms.
 
 ## Spacing & Layout
 
@@ -254,7 +255,7 @@ Currently using emoji for bento card icons. If replacing with custom icons, they
 
 ## File Naming
 
-- OG image: `pcbparts-og.png`
+- OG image: `landing/pcbparts-og.jpg`, 2400×1260 (1200×630 at 2x) JPEG at quality 90 (about 250 KB), the homepage hero captured by `scripts/og_image.cjs` (Node with Playwright, as for `tests/catalog_browser.cjs`) from the local preview (`scripts/preview_site.py`). Every page links it as `https://pcbparts.dev/pcbparts-og.jpg?v=N`; after regenerating it, raise `N` in `landing/index.html`, `landing/privacy.html`, `landing/terms.html` and `catalog_site/layout.html` so social sites fetch the new image.
 - Favicon files: unchanged (already green branded)
 - Assets: lowercase, hyphenated (`pcb-trace-pattern.svg`)
 

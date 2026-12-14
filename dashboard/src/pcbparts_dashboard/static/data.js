@@ -308,6 +308,7 @@ export const AMOUNT = {
   },
   dbJobs: (r) => r?.db_waits?.jobs || 0,
   datasheets: (r) => r?.datasheet_links?.visits || 0,
+  website: (r) => (r?.website == null ? 0 : 1),
   distributorApps: (r) => Object.values(r?.distributor_apps || {}).reduce((a, apps) => a + Object.values(apps || {}).reduce((x, v) => x + (v?.calls || 0), 0), 0),
   restarts: (r) => (r?.restarts == null ? 0 : 1), // recorded at all, even at zero
   digikeyPaths: (r) => (digikeyPaths([r]).split ? 1 : 0), // split by path at all, even with no ext lookups

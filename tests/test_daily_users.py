@@ -3,7 +3,7 @@
 import datetime
 import json
 
-from pcbparts_mcp import stats
+from pcbparts_mcp import daily_users, stats
 from pcbparts_mcp.daily_users import DailyUsers, eastern_date
 from pcbparts_mcp.server import AppsByAddress
 
@@ -60,7 +60,9 @@ def test_platform_calls_are_hosted_not_users():
     assert day["hosted_calls"] == {"Anthropic/ClaudeAI": 2}
 
 
-def test_estimate_close_for_many_users():
+def test_estimate_close_for_many_users(monkeypatch):
+    # A fixed salt: with random ones the small count is off by more than 3 in about 1 run of 55
+    monkeypatch.setattr(daily_users.secrets, "token_bytes", bytes)
     users = DailyUsers(Clock())
     for n in range(20_000):
         users.record(f"10.{n >> 16}.{(n >> 8) & 255}.{n & 255}", "claude-code", "1")

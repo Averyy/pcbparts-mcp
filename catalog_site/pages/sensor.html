@@ -1,0 +1,88 @@
+<main class="sensor">
+  <header>{{intro}}</header>
+  <div class="sensor-layout">
+    <section aria-labelledby="wire-title" class="wiring">
+      <div class="workbench-head">
+        <h2 id="wire-title">$bus wiring</h2>
+        <a href="#sourcing">Stock &amp; pricing ↓</a>
+        <button
+          class="inspect-toggle"
+          aria-haspopup="dialog"
+          aria-label="Enlarge wiring diagram"
+          title="Enlarge wiring diagram"
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            aria-hidden="true"
+          >
+            <path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6" />
+          </svg>
+        </button>
+      </div>
+      <div class="diagram-slot">
+        <div class="inspector">
+          <div class="signals">
+            $choices $power
+            <div class="terminals">
+              <a href="/parts/esp32-c3-supermini/#$anchor">ESP32-C3 SuperMini&nbsp;↗</a><span>$module</span>
+            </div>
+            <div class="signal-map">
+              <div class="controller-board">
+                <img
+                  src="/parts/assets/supermini-board.svg"
+                  width="360"
+                  height="490"
+                  alt="SuperMini top view, USB-C at the top"
+                />
+                <i hidden></i>
+              </div>
+              <div role="group" aria-label="Connections by signal name">$wires</div>
+              $illustration
+            </div>
+            $bridge $controls
+          </div>
+          <div class="wire-reading" aria-live="polite"><i></i><span>$purpose</span></div>
+        </div>
+      </div>
+      <dialog id="diagram-detail" aria-labelledby="diagram-title">
+        <div class="workbench-head">
+          <h2 id="diagram-title">$bus wiring</h2>
+          <form method="dialog">
+            <button aria-label="Close wiring diagram" class="inspect-toggle" autofocus>✕</button>
+          </form>
+        </div>
+      </dialog>
+      <div class="model-info">
+        <p id="model-note">$note</p>
+      </div>
+    </section>
+    <section class="yaml" aria-labelledby="code-title">
+      <div class="workbench-head">
+        <h2 id="code-title">ESPHome</h2>
+        <button data-clip>Copy YAML</button>
+      </div>
+      <pre><code>$yaml</code></pre>
+      <p>$config_note</p>
+    </section>
+  </div>
+  <div class="entities"><strong>Home Assistant entities</strong>$entities</div>
+  <div id="part" class="market-module">
+    <div id="sourcing">
+      JLCPCB $listing <a id="listing-code" href="/parts/?q=$lcsc">$lcsc ↗</a><span>Catalog · {{date}}</span>
+    </div>
+    {{supply}}
+  </div>
+  <section class="wiring-notes">
+    <h2>Setup notes</h2>
+    <dl>$notes</dl>
+  </section>
+  <section class="sensor-sources">
+    <h2>References</h2>
+    <div>$sources</div>
+  </section>
+</main>

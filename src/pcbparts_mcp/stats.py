@@ -257,6 +257,9 @@ MAX_STARTS = 50
 _START_TIME = re.compile(r"(?:[01][0-9]|2[0-3]):[0-5][0-9]\Z")
 DAILY_USERS_FILE = "daily_users.json"  # beside USAGE_STATS_PATH
 DATASHEET_LINK_EVENTS = ("visits", "reused", "signed", "waited", "refused", "failed", "not_found")
+WEBSITE_EVENTS = ("search_home_demo", "search_home_typed", "search_part_search", "search_distributors", "search_other",
+                  "search_cached", "search_not_modified", "search_empty", "search_invalid", "search_failed",
+                  "history", "history_not_modified", "history_not_found", "history_invalid", "history_failed")
 LIFECYCLE_INPUT_FORMS = ("bare_number", "with_manufacturer", "lcsc_code")
 # db_worker's pools, as db_jobs.pools names them
 DB_POOLS = ("components", "lookups", "boards", "sensors", "rules")
@@ -399,7 +402,7 @@ def _new_day() -> dict[str, Any]:
             "upstream": {}, "parts_asked": {}, "per_ip_refusals": {}, "restarts": 0,
             **{field: [0] * 24 for field in HOURLY_SINCE_0_10_1}, "lcsc_lookups": {}, "distributor_apps": {},
             "distributor_limits": {}, "datasheet_links": dict.fromkeys(DATASHEET_LINK_EVENTS, 0),
-            "db_waits": _new_db_waits(), "lifecycle_inputs": dict.fromkeys(LIFECYCLE_INPUT_FORMS, 0),
+            "website": dict.fromkeys(WEBSITE_EVENTS, 0), "db_waits": _new_db_waits(), "lifecycle_inputs": dict.fromkeys(LIFECYCLE_INPUT_FORMS, 0),
             **{field: {} for field in SINCE_0_10_5}, "starts": [], "addresses": _new_addresses(),
             "jlcpcb_slot_waits": _new_db_waits(components=False), "db_jobs": _new_db_jobs()}
 
@@ -541,6 +544,9 @@ def _clean_day(day: dict) -> dict[str, Any]:
     links = day.get("datasheet_links")
     clean["datasheet_links"] = ({event: _int(links.get(event)) for event in DATASHEET_LINK_EVENTS}
                                 if isinstance(links, dict) else None)
+    site = day.get("website")
+    clean["website"] = ({event: _int(site.get(event)) for event in WEBSITE_EVENTS}
+                        if isinstance(site, dict) else None)
     clean["db_waits"] = _clean_db_waits(day.get("db_waits"))
     clean["jlcpcb_slot_waits"] = _clean_db_waits(day.get("jlcpcb_slot_waits"), components=False)
     clean["db_jobs"] = _clean_db_jobs(day.get("db_jobs"))  # from 0.10.22; None: a day saved before
@@ -784,6 +790,8 @@ class UsageStats:
             day["distributor_limits"] = {}
         if day["datasheet_links"] is None:
             day["datasheet_links"] = dict.fromkeys(DATASHEET_LINK_EVENTS, 0)
+        if day["website"] is None:
+            day["website"] = dict.fromkeys(WEBSITE_EVENTS, 0)
         if day["db_waits"] is None:
             day["db_waits"] = _new_db_waits()
         if day["jlcpcb_slot_waits"] is None:  # a day saved before 0.10.15: count from now on
@@ -1035,6 +1043,11 @@ class UsageStats:
         if event in DATASHEET_LINK_EVENTS:
             self._day()["datasheet_links"][event] += 1
 
+    def record_website(self, event: str) -> None:
+        """Anonymous website search and history counts; no search text, code or page address is kept."""
+        if event in WEBSITE_EVENTS:
+            self._day()["website"][event] += 1
+
     def record_lifecycle_input(self, form: str) -> None:
         """One usable part_lifecycle input, before resolving its catalog identity. Fixed labels only."""
         if form in LIFECYCLE_INPUT_FORMS:
@@ -1184,6 +1197,7 @@ class UsageStats:
         total_distributor_limits: dict[str, dict[str, Any]] = {}
         unsplit_limits: set[tuple[str, str]] = set()  # (distributor, path count) some listed day held or refused without
         total_datasheet_links = dict.fromkeys(DATASHEET_LINK_EVENTS, 0)
+        total_website = dict.fromkeys(WEBSITE_EVENTS, 0)
         total_db_waits = _new_db_waits()
         total_slot_waits = _new_db_waits(components=False)
         total_db_jobs = None  # None until a listed day has db_jobs (0.10.22)
@@ -1209,6 +1223,8 @@ class UsageStats:
                 _add_db_jobs(total_db_jobs, day["db_jobs"])
             for event, count in (day["datasheet_links"] or {}).items():
                 total_datasheet_links[event] += count
+            for event, count in (day["website"] or {}).items():
+                total_website[event] += count
             for name, counts in (day["distributor_limits"] or {}).items():
                 total = total_distributor_limits.setdefault(name, _new_distributor_limits(name))
                 for kind in ("held_back", "refusals", *DISTRIBUTOR_LIMIT_PATHS.get(name, {})):
@@ -1284,6 +1300,7 @@ class UsageStats:
                 "distributor_apps": _distributor_apps_view(day["distributor_apps"]),
                 "distributor_limits": day["distributor_limits"],
                 "datasheet_links": day["datasheet_links"],
+                "website": day["website"],
                 "db_waits": day["db_waits"],
                 "jlcpcb_slot_waits": day["jlcpcb_slot_waits"],
                 "db_jobs": day["db_jobs"],
@@ -1415,6 +1432,14 @@ class UsageStats:
                       "datasheet_links (from 0.10.3; null before): visits to datasheet_pdf links: reused (no "
                       "JLCPCB request), signed (one was made), waited (of those, after waiting for a slot), "
                       "refused (429), failed (502), not_found (404). "
+                      "website (from 0.11.0; null before): requests from the pcbparts.dev website, labels only (no "
+                      "search text, code or page address). Searches answered (200 or 304), by the page that sent them: "
+                      "search_home_demo (the homepage's automatic demo and its preset parts), search_home_typed (sent "
+                      "from the homepage search box), search_part_search, search_distributors, search_other (another "
+                      "page or none named); of those search_cached (from this server's answer cache), "
+                      "search_not_modified (304) and search_empty (no results); search_invalid (400) and search_failed "
+                      "(503) aren't in the page counts. history: price and stock histories answered (200 or 304), of "
+                      "those history_not_modified; history_not_found (404), history_invalid (400), history_failed (503). "
                       "db_waits (from 0.10.3; null before): database jobs (jobs), those that waited at least "
                       f"{DB_WAIT_COUNTED_SECONDS:g} s for a worker (waited), the longest wait (longest_ms), and "
                       "waited_hours and longest_ms_hours by UTC hour; components: the same for the component "
@@ -1486,6 +1511,7 @@ class UsageStats:
                 "distributor_apps": _distributor_apps_view(total_distributor_apps),
                 "distributor_limits": total_distributor_limits,
                 "datasheet_links": total_datasheet_links,
+                "website": total_website,
                 "db_waits": total_db_waits,
                 "jlcpcb_slot_waits": total_slot_waits,
                 "db_jobs": total_db_jobs,
@@ -1716,6 +1742,13 @@ def count_datasheet_link(event: str) -> None:
         usage.record_datasheet_link(event)
     except Exception:
         logger.exception("Usage stats: couldn't count a datasheet link")
+
+
+def count_website(event: str) -> None:
+    try:
+        usage.record_website(event)
+    except Exception:
+        logger.exception("Usage stats: couldn't count a website request")
 
 
 def count_lifecycle_input(form: str) -> None:

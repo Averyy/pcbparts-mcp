@@ -1,0 +1,14 @@
+<svg class="peripheral" viewBox="-3 -3 260 239" aria-hidden="true">
+{{materials}}
+<rect y="4" width="254" height="229" fill="#051e31" rx="25"/><rect x="1" y="1" width="252" height="227" fill="url(#mask)" stroke="#6fabc5" stroke-width="2" rx="24"/><g opacity=".45" transform="translate(0 51)" fill="none" stroke="#66a8bb" stroke-width="2"><path d="M48 104h10l15 15v12l-22 22M90 152v-23l31-31h28l23-23h58M140 152v-19l20-20h17l20-20h43M176 152v-23l28-28h19M21 74h34l20 20h67l11 11h39l14-14h27M76 152v-19l26-26h39l16-16h64M50 83h70l15-15h33l14 14h25m-80 70v-19l-14-14V94"/></g>
+<use href="#mount" x="25.4" y="25.4"/><use href="#mount" x="25.4" y="203.6"/><use href="#mount" x="228.6" y="25.4"/><use href="#mount" x="228.6" y="203.6"/><use href="#jst" x="0" y="114.5"/><g transform="translate(254 114.5) scale(-1 1)"><use href="#jst" x="0" y="0"/></g>
+<g data-illustration="C3659421"><text x="127" y="23" fill="#f8f8e8" font-size="16" >SCD40</text></g><g data-illustration="C3659294" hidden="hidden"><text x="127" y="23" fill="#f8f8e8" font-size="16" >SCD41</text></g><text x="127" y="37" fill="#f8f8e8" font-size="9" >CO₂ · TEMP · RH</text><use href="#sot" x="57" y="167"/><use href="#sot" x="198" y="166"/><use href="#cap" x="90" y="46"/><use href="#cap" x="23" y="165"/><use href="#cap" x="130" y="173"/>
+<rect x="64" y="46" width="126" height="125" rx="10" fill="#0a1b2a"/>
+<rect x="67" y="46" width="120" height="120" rx="8" fill="url(#brass)" stroke="#fff7c5" stroke-width="2"/>
+<circle cx="127" cy="106" r="50" fill="url(#brass)" stroke="#b77e23" stroke-width="3"/>
+<circle cx="127" cy="106" r="44" fill="#e5e7db" stroke="#fffce7" stroke-width="4"/>
+<circle cx="127" cy="106" r="38" fill="#f7f7ee" stroke="#d7dbd4"/>
+<path d="M80 54h13m72 102h13" stroke="#b88032" stroke-width="4"/>
+<text x="76.2" y="224" fill="#f8f8e8" font-size="10" >VIN</text><g transform="translate(76.2 203.6) scale(1)" data-signal="VIN"><use href="#contact" x="0" y="0"/></g><text x="101.6" y="191" fill="#f8f8e8" font-size="10" >3Vo</text><g transform="translate(101.6 203.6) scale(1)" ><use href="#contact" x="0" y="0"/></g><text x="127.0" y="224" fill="#f8f8e8" font-size="10" >GND</text><g transform="translate(127.0 203.6) scale(1)" data-signal="GND"><use href="#contact" x="0" y="0"/></g><text x="152.4" y="191" fill="#f8f8e8" font-size="10" >SCL</text><g transform="translate(152.4 203.6) scale(1)" data-signal="SCL"><use href="#contact" x="0" y="0"/></g><text x="177.8" y="224" fill="#f8f8e8" font-size="10" >SDA</text><g transform="translate(177.8 203.6) scale(1)" data-signal="SDA"><use href="#contact" x="0" y="0"/></g>
+
+</svg>

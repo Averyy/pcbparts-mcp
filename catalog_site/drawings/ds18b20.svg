@@ -1,0 +1,16 @@
+<svg class="peripheral" viewBox="0 0 186 340" aria-hidden="true">
+{{materials}}
+<defs>
+<linearGradient id="tube"><stop stop-color="#5d6770"/><stop offset=".16" stop-color="#f2f0ed"/><stop offset=".54" stop-color="#939fa6"/><stop offset=".78" stop-color="#4b555b"/><stop offset="1" stop-color="#b7b9b1"/></linearGradient>
+</defs>
+<path d="M90 155c0 47-46 11-46 44s81 4 81 48v11" stroke="#111417" stroke-width="21" fill="none"/>
+<path d="M86 155c0 43-46 6-46 44s81 4 81 48v11" stroke="#404950" stroke-width="4" fill="none"/>
+<rect x="69" y="6" width="42" height="150" rx="12" fill="url(#tube)" stroke="#c6cccb" stroke-width="1.5"/>
+<rect x="67" y="119" width="46" height="47" rx="5" fill="url(#resin)" stroke="#484e53"/>
+<path d="M68 122h44M68 158h44" stroke="#565a57" stroke-width="2"/>
+<path d="M119 252C119 283 44 260 44 305" stroke="#db5a49" fill="none" stroke-width="7"/>
+<path d="M125 252C125 278 94 276 94 305" stroke="#eec156" fill="none" stroke-width="7"/>
+<path d="M131 252C131 278 144 276 144 305" stroke="#4c80b6" fill="none" stroke-width="7"/>
+<path d="M44 301v17m50-17v17m50-17v17" stroke="url(#tin)" stroke-width="5"/>
+<g transform="translate(44 316) scale(1)" data-signal="VDD"><use href="#contact" x="0" y="0"/></g><g transform="translate(94 316) scale(1)" data-signal="DQ"><use href="#contact" x="0" y="0"/></g><g transform="translate(144 316) scale(1)" data-signal="GND"><use href="#contact" x="0" y="0"/></g>
+</svg>

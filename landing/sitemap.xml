@@ -15,4 +15,22 @@
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
+  <url><loc>https://pcbparts.dev/parts/</loc></url>
+  <url><loc>https://pcbparts.dev/parts/mouser-digikey-mcp/</loc></url>
+  <url><loc>https://pcbparts.dev/parts/esp32-c3-supermini/</loc></url>
+  <url><loc>https://pcbparts.dev/parts/esp32-devkitc-v4/</loc></url>
+  <url><loc>https://pcbparts.dev/parts/arduino-nano/</loc></url>
+  <url><loc>https://pcbparts.dev/parts/esp32-s3-wroom-1-n16r8/</loc></url>
+  <url><loc>https://pcbparts.dev/parts/rp2040-crystal/</loc></url>
+  <url><loc>https://pcbparts.dev/parts/ld2410/</loc></url>
+  <url><loc>https://pcbparts.dev/parts/bme280/</loc></url>
+  <url><loc>https://pcbparts.dev/parts/dht11/</loc></url>
+  <url><loc>https://pcbparts.dev/parts/ds18b20/</loc></url>
+  <url><loc>https://pcbparts.dev/parts/scd4x/</loc></url>
+  <url><loc>https://pcbparts.dev/parts/bh1750/</loc></url>
+  <url><loc>https://pcbparts.dev/parts/2n3904/</loc></url>
+  <url><loc>https://pcbparts.dev/parts/2n2222a/</loc></url>
+  <url><loc>https://pcbparts.dev/parts/drv8833/</loc></url>
+  <url><loc>https://pcbparts.dev/parts/28byj-48/</loc></url>
+  <url><loc>https://pcbparts.dev/parts/kicad-footprints/</loc></url>
 </urlset>

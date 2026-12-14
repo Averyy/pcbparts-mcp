@@ -1,0 +1,218 @@
+[search]
+slug = ""
+title = "JLCPCB parts search | PCB Parts MCP"
+description = "Search in-stock JLCPCB components by specification, part number or LCSC code. Open stock and price history for any result or export the data as CSV."
+styles = ["foundation", "component", "find"]
+scripts = ["ui", "stock-chart", "find"]
+
+[suppliers]
+slug = "mouser-digikey-mcp"
+title = "Mouser and DigiKey MCP server | PCB Parts MCP"
+description = "Check a JLCPCB part number and prepare a Mouser and DigiKey price and stock comparison in your MCP client at a specific order quantity."
+styles = ["suppliers"]
+scripts = ["catalog", "suppliers"]
+
+[supermini]
+search_terms = ["C3 SuperMini"]
+group = "controllers"
+hint = "USB-C board pinout"
+slug = "esp32-c3-supermini"
+title = "ESP32-C3 SuperMini pinout, GPIO and ESPHome wiring | PCB Parts MCP"
+description = "Explore all 16 ESP32-C3 SuperMini header pins with USB-C at the top. Check boot pins, serial, I²C and 1-Wire connections for ESPHome."
+part = "ESP32-C3 SuperMini"
+detail = "pinout"
+lead = "16-pin board with USB-C at the top. Match the labels on your board before wiring."
+codes = []
+styles = ["supermini"]
+scripts = ["ui", "board-guide"]
+
+[devkit]
+search_terms = ["ESP32 DevKitC", "ESP32-DevKitC-32UE", "ESP32-WROOM-32UE"]
+group = "controllers"
+hint = "32UE module · 38 pins"
+slug = "esp32-devkitc-v4"
+title = "ESP32-DevKitC V4 pinout | ESP32-WROOM-32UE GPIO map | PCB Parts MCP"
+description = "Inspect the 38-pin ESP32-DevKitC V4 with ESP32-WROOM-32UE. Find I²C, UART, ADC1 and boot pins, check flash restrictions and see C20547324 prices."
+part = "ESP32-DevKitC V4"
+detail = "pinout"
+lead = "ESP32-WROOM-32UE · External antenna connector · 3.3 V logic · 38 header pins"
+connector = "Micro-B"
+interface_note = "These assignments use the Arduino ESP32 defaults for I²C and SPI. Set UART2 pins explicitly in your code."
+codes = ["C20547324"]
+supply = "C20547324"
+styles = ["supermini", "board-guide"]
+scripts = ["ui", "board-guide"]
+
+[nano]
+search_terms = ["Arduino Nano Classic", "Classic Nano", "A000005"]
+group = "controllers"
+hint = "Classic A000005 · 30 pins"
+slug = "arduino-nano"
+title = "Arduino Nano pinout | Classic A000005, I²C, SPI, PWM and analog pins | PCB Parts MCP"
+description = "Explore all 30 Arduino Nano Classic pins. Highlight I²C, SPI, serial, ADC and PWM, check A6 and A7 limitations and view stock and pricing for A000005."
+part = "Arduino Nano"
+detail = "pinout"
+lead = "Classic A000005 · ATmega328P · 5 V logic · 30 header pins"
+connector = "Mini-B"
+interface_note = "The Nano shares several pins between peripherals. Choose an interface to highlight the pins it uses."
+codes = ["C19189484"]
+supply = "C19189484"
+styles = ["supermini", "board-guide"]
+scripts = ["ui", "board-guide"]
+
+[component]
+search_terms = ["ESP32-S3-WROOM-1"]
+group = "controllers"
+hint = "N16R8 module pinout"
+label = "ESP32-S3-WROOM-1"
+slug = "esp32-s3-wroom-1-n16r8"
+title = "ESP32-S3-WROOM-1-N16R8 pinout, stock & pricing · C2913202 | PCB Parts MCP"
+description = "Explore the ESP32-S3-WROOM-1-N16R8 module pinout, USB signals, reserved PSRAM pins, stock history and JLCPCB quantity prices for C2913202."
+part = "ESP32-S3-WROOM-1-N16R8"
+lead = "Wi-Fi 2.4 GHz · Bluetooth 5 · 16 MB flash · 8 MB PSRAM · PCB antenna"
+codes = ["C2913202"]
+supply = "C2913202"
+styles = ["esp"]
+scripts = ["esp", "component"]
+
+[boards]
+group = "controllers"
+hint = "12 MHz crystal circuit"
+slug = "rp2040-crystal"
+title = "RP2040 crystal load capacitors on four 12 MHz boards | PCB Parts MCP"
+description = "Compare 12 MHz crystal circuits, load capacitors and series resistors from four open-source RP2040 boards, with schematic references."
+part = "RP2040"
+detail = "crystal load capacitors"
+lead = "All four designs use a 12 MHz crystal and a 1 kΩ series resistor. Load capacitors range from 10 to 30 pF per side."
+codes = ["C2040"]
+styles = ["boards"]
+scripts = ["boards-data", "boards"]
+
+[ld2410]
+search_terms = ["HLK-LD2410"]
+group = "sensors"
+hint = "Radar presence · UART"
+slug = "ld2410"
+title = "LD2410B & LD2410C pinout and ESPHome wiring for ESP32 | PCB Parts MCP"
+description = "Wire Hi-Link LD2410B or LD2410C presence radar to an ESP32-C3. Check header order, UART speed, ESPHome YAML, price and availability for each module."
+detail = "presence sensor"
+
+[bme280]
+search_terms = ["BME280 ESP32"]
+group = "sensors"
+hint = "Humidity & pressure · I²C"
+slug = "bme280"
+title = "BME280 ESP32 wiring and ESPHome YAML for 0x76 or 0x77 | PCB Parts MCP"
+description = "Connect a BME280 breakout over I²C to an ESP32-C3. Select 0x76 or 0x77, copy ESPHome YAML and check Bosch BME280 stock and prices for C92489."
+detail = "temperature, humidity & pressure"
+addresses = ["0x77", "0x76"]
+jumpers = ["Leave ADDR open.", "Bridge ADDR or connect SDO to GND."]
+
+[dht11]
+search_terms = ["DHT11 ESP32"]
+group = "sensors"
+hint = "Temperature & humidity"
+slug = "dht11"
+title = "DHT11 pinout, datasheet and ESPHome wiring for ESP32 | PCB Parts MCP"
+description = "Check the four-pin Aosong DHT11 orientation, 3.3 V supply requirements and pull-up resistor. Copy ESPHome YAML and see JLCPCB prices for C117051."
+detail = "temperature & humidity"
+
+[ds18b20]
+module_icon = "probe"
+group = "sensors"
+hint = "Temperature · 1-Wire"
+slug = "ds18b20"
+title = "DS18B20 wiring with ESP32 and ESPHome 1-Wire setup | PCB Parts MCP"
+description = "Connect a three-wire DS18B20 probe to ESP32 GPIO3 with a 4.7 kΩ pull-up. Copy the ESPHome dallas_temp configuration and check DS18B20+ stock."
+detail = "temperature probe"
+bridge = "4.7 kΩ from DQ to 3V3"
+
+[scd4x]
+group = "sensors"
+hint = "CO₂ & humidity · I²C"
+slug = "scd4x"
+title = "SCD40 & SCD41 ESPHome CO₂ sensor wiring for ESP32 | PCB Parts MCP"
+description = "Connect an SCD40 or SCD41 breakout to ESP32. Check the 0x62 I²C address, logic jumper, CO₂ ranges, ESPHome setup and sensor prices."
+detail = "CO₂ sensor"
+
+[bh1750]
+group = "sensors"
+hint = "Ambient light · I²C"
+slug = "bh1750"
+title = "BH1750 ESP32 wiring, I²C address and ESPHome configuration | PCB Parts MCP"
+description = "Wire a BH1750 lux sensor to an ESP32-C3. Select address 0x23 or 0x5C and copy ESPHome YAML for Home Assistant. Check ROHM BH1750FVI-TR pricing."
+detail = "ambient light sensor"
+addresses = ["0x23", "0x5C"]
+jumpers = ["Leave AD0 open.", "Bridge AD0 or pull ADDR high."]
+
+[pinout]
+drawing_title = "onsemi 2N3904, case 135AN"
+case = "CASE 135AN"
+marking = "3904"
+group = "analog"
+hint = "TO-92 transistor pinout"
+slug = "2n3904"
+title = "2N3904 pinout | onsemi TO-92 emitter, base and collector | PCB Parts MCP"
+description = "Check the onsemi 2N3904 TO-92 pinout from the front or back. Identify the emitter, base and collector and compare stock and prices for four order codes."
+part = "2N3904"
+detail = "pinout"
+lead = "With the <strong>flat face</strong> toward you and leads pointing down, read left to right."
+codes = ["C124482", "C258184", "C258185", "C900703"]
+supply = "C124482"
+styles = ["pinout"]
+scripts = ["pinout"]
+
+[p2222]
+group = "analog"
+hint = "HXY TO-92 pinout"
+slug = "2n2222a"
+title = "2N2222A pinout, HXY TO-92 emitter and collector | PCB Parts MCP"
+description = "Identify the HXY 2N2222A TO-92 pins from either side. Check the reversed outer pins on onsemi P2N2222A, HXY limits and JLCPCB stock for C20616319."
+part = "2N2222A"
+drawing_title = "HXY 2N2222A, TO-92-3"
+case = "TO-92-3"
+marking = "2222A"
+detail = "pinout"
+lead = "HXY C20616319 with the <strong>flat face</strong> toward you and leads down. Check the manufacturer before wiring."
+codes = ["C20616319"]
+supply = "C20616319"
+styles = ["pinout"]
+scripts = ["pinout"]
+
+[driver]
+group = "analog"
+hint = "Dual H-bridge logic"
+slug = "drv8833"
+title = "DRV8833 pinout and H-bridge logic · DRV8833PWPR · PCB Parts MCP"
+description = "Check the DRV8833PWPR motor driver pinout, test both H-bridges with an interactive truth table and inspect JLCPCB stock and pricing for C50506."
+part = "DRV8833"
+detail = "pinout"
+lead = "DRV8833PWPR motor driver IC for two brushed DC motors or one bipolar stepper."
+codes = ["C50506"]
+supply = "C50506"
+styles = ["driver"]
+scripts = ["driver"]
+
+[stepper]
+search_terms = ["ULN2003A", "ULN2003AN", "28BYJ-48 stepper motor"]
+module_icon = "uln2003"
+group = "analog"
+hint = "Stepper & ULN2003A"
+label = "28BYJ-48"
+slug = "28byj-48"
+title = "28BYJ-48 stepper motor wiring with ULN2003A and ESP32 | PCB Parts MCP"
+description = "Connect a 5 V 28BYJ-48 motor to a ULN2003A driver board, follow the ESP32 signal and supply wiring and copy ESPHome YAML for a Home Assistant button."
+detail = "stepper wiring"
+
+[kicad]
+group = "analog"
+hint = "Pinout & KiCad footprints"
+slug = "kicad-footprints"
+title = "LM358 pinout and KiCad footprints for SOIC-8, TSSOP-8 and PDIP-8 | PCB Parts MCP"
+description = "Compare TI LM358DR, LM358PWR and LM358P pinouts, pad spacing and KiCad footprint IDs for SOIC-8, TSSOP-8 and PDIP-8 packages."
+part = "LM358"
+detail = "pinout & footprints"
+lead = "All three packages share the same pinout. Match the pitch and mounting style to your PCB."
+codes = ["C5423", "C7951", "C5213"]
+styles = ["foundation", "kicad-guide"]
+scripts = ["catalog", "kicad-guide"]

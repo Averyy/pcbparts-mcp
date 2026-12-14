@@ -34,7 +34,7 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse, RedirectResponse
 from starlette.routing import Route
 
-from . import __version__, call_log, file_logging, platform_ranges, stats
+from . import __version__, call_log, catalog_web, file_logging, platform_ranges, stats
 # Re-export the classifiers for existing imports and tests.
 from .tool_outcomes import (
     _NOT_FOUND_ERRORS, _BAD_REQUEST_ERRORS, _ERROR_KINDS, _NOT_FOUND_REASONS,
@@ -490,7 +490,7 @@ async def _persist_usage(*, prune: bool) -> None:
 mcp = FastMCP(
     name="pcbparts",
     version=__version__,  # serverInfo.version: this server's, not fastmcp's
-    instructions="PCB design assistant. Start with jlc_search (fast, daily in-stock snapshot); jlc_get_parts for BOMs, jlc_stock_check for live stock. Mouser/DigiKey share small daily limits across all users: use for parts JLCPCB does not carry or a requested distributor; batch Mouser. part_lifecycle for lifecycle. Design workflow: get_design_rules / board_search → board_get(focus=IC) → jlc_search → jlc_get_part → jlc_find_alternatives → cse_get_kicad. Full tool reference (arguments, defaults, limits, replies): https://pcbparts.dev/llms.txt.",
+    instructions="PCB design assistant. Start with jlc_search (fast, daily in-stock snapshot); jlc_get_parts for BOMs, jlc_stock_check for live stock. Mouser/DigiKey share small daily limits across all users: use for parts JLCPCB does not carry or a requested distributor; batch Mouser. part_lifecycle for lifecycle. Design workflow: get_design_rules / board_search → board_get(focus=IC) → jlc_search → jlc_get_part → jlc_find_alternatives → jlc_get_pinout. Full tool reference (arguments, defaults, limits, replies): https://pcbparts.dev/llms.txt.",
     lifespan=lifespan,
     # Don't leak raw exception text (SQL, file paths, internals) to anonymous clients.
     # Intentional user-facing errors are returned as dicts, not raised, so masking is UX-free.
@@ -3698,7 +3698,6 @@ def _is_polarized_pair(pins: list[dict[str, Any]]) -> bool:
 async def jlc_get_pinout(lcsc: str | None = None, uuid: str | None = None, footprint: bool = False) -> dict:
     """EasyEDA symbol pins. Numbers match footprint pads, which may differ from datasheet numbering;
     connect polarized two-pin parts by name. Absent electrical means unknown.
-    KiCad files: cse_get_kicad.
 
     Args:
         lcsc: LCSC code, e.g. "C8304"; wins over uuid.
@@ -4622,6 +4621,9 @@ def create_app():
     # Under /mcp because the pcbparts.dev proxy forwards only /mcp* and /health to this app
     app.routes.append(Route("/mcp/stats", usage_stats))
     app.routes.append(Route("/mcp/datasheet/{lcsc}", datasheet_redirect))
+    app.routes.append(catalog_web.search_route(jlc_search))
+    app.routes.append(catalog_web.history_route())
+    app.routes.append(catalog_web.usage_route())
 
     return app
 
@@ -4634,7 +4636,7 @@ class _HealthFilterLog(logging.Filter):
 
     def filter(self, record: logging.LogRecord) -> bool:
         msg = record.getMessage()
-        return "/health" not in msg
+        return "/health" not in msg and "/mcp/catalog/" not in msg
 
 
 def main():

@@ -2263,6 +2263,36 @@ function renderSearch(view) {
   sec.append(split);
 }
 
+function renderWebsite(view) {
+  const sec = $("website");
+  const cov = countedFrom(view, AMOUNT.website);
+  sec.replaceChildren(cardHead(sec, "Website",
+    `Part searches and price charts on pcbparts.dev${cov.text ? `, ${cov.text}` : ""}. Counts only: the server keeps no search text, part numbers or addresses.`));
+  const w = view.agg.website;
+  if (!cov.has || !w) {
+    sec.append(h("div", { class: "empty", text: "The server counts website requests from version 0.11.0; this range has none of its days." }));
+    return;
+  }
+  const n = (k) => w[k] || 0;
+  const searches = n("search_home_demo") + n("search_home_typed") + n("search_part_search") + n("search_distributors") + n("search_other");
+  const problems = [
+    [n("search_invalid"), "invalid search", "invalid searches"], [n("search_failed"), "failed search", "failed searches"],
+    [n("history_not_found"), "chart for a part not in the catalog", "charts for parts not in the catalog"],
+    [n("history_invalid"), "invalid chart request"], [n("history_failed"), "failed chart"],
+  ].filter(([count]) => count);
+  sec.append(kv([
+    ["Searches typed on the homepage", full(n("search_home_typed"))],
+    ["Searches by the homepage demo", full(n("search_home_demo"))],
+    ["Searches on the part search page", full(n("search_part_search"))],
+    ["Part checks on the Mouser & DigiKey page", full(n("search_distributors"))],
+    n("search_other") ? ["Searches from other pages", full(n("search_other"))] : [null],
+    searches ? ["Searches that found nothing", `${full(n("search_empty"))} of ${full(searches)}`] : [null],
+    searches ? ["Searches answered from the server's cache", `${full(n("search_cached"))} (${percent(n("search_cached") / searches)})`] : [null],
+    ["Price charts opened", full(n("history"))],
+    problems.length ? ["Errors", problems.map(([count, one, many]) => plural(count, one, many)).join(", ")] : [null],
+  ], { stack: true }));
+}
+
 // ---------------------------------------------------------------- U8 deploys, restarts and new apps
 
 /**
@@ -2425,6 +2455,7 @@ function render({ rangeOnly = false } = {}) {
   renderUpstreams(view);
   renderCapacity(view);
   renderSearch(view);
+  renderWebsite(view);
   // Recent events cover at least 30 days, so most range switches leave this section unchanged.
   const eventStart = (v) => v.dates[0] < addDays(v.today, -29) ? v.dates[0] : addDays(v.today, -29);
   if (!rangeOnly || !previous || eventStart(previous) !== eventStart(view)) renderEvents(view);

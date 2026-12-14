@@ -18,15 +18,16 @@
     <meta property="og:url" content="https://pcbparts.dev/terms.html">
     <meta property="og:title" content="Terms of Service - PCB Parts MCP">
     <meta property="og:description" content="Terms for using the pcbparts.dev MCP server: read-only parts data, acceptable use and limits of liability.">
-    <meta property="og:image" content="https://pcbparts.dev/pcbparts-og.png">
+    <meta property="og:image" content="https://pcbparts.dev/pcbparts-og.jpg?v=1">
     <meta property="og:site_name" content="PCB Parts MCP">
 
     <meta name="theme-color" content="#0B1A12">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
-        :root {
+        @font-face { font-family: 'Space Mono'; src: url(/home/assets/space-mono-regular.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+        @font-face { font-family: 'Space Mono'; src: url(/home/assets/space-mono.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+        @font-face { font-family: 'IBM Plex Sans'; src: url(/home/assets/ibm-plex-sans.woff2) format('woff2'); font-weight: 100 700; font-display: swap; }
+        @font-face { font-family: 'JetBrains Mono'; src: url(/home/assets/jetbrains-mono.woff2) format('woff2'); font-weight: 100 800; font-display: swap; }
+        :root{
             --pcb-bg: #0B1A12;
             --pcb-surface: #0F2318;
             --pcb-card: #0D1F16;
@@ -40,9 +41,9 @@
             --silk-dim: #8A9A8E;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        *{ margin: 0; padding: 0; box-sizing: border-box; }
 
-        body {
+        body{
             font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             background: var(--pcb-bg);
             background-image:
@@ -55,48 +56,9 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        .container { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+        .container{ max-width: 820px; margin: 0 auto; padding: 0 24px; }
 
-        header {
-            border-bottom: 2px solid var(--copper);
-            background: rgba(11, 26, 18, 0.92);
-        }
-
-        header .container {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            padding-top: 18px;
-            padding-bottom: 18px;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: var(--silk);
-            font-family: 'Space Mono', monospace;
-            font-weight: 700;
-            text-decoration: none;
-            word-spacing: -0.2em;
-        }
-
-        .brand img { height: 24px; }
-        .brand .dim { color: var(--silk-dim); font-weight: 400; }
-
-        .back {
-            color: var(--silk-dim);
-            font-family: 'Space Mono', monospace;
-            font-size: 0.8rem;
-            letter-spacing: 0.04em;
-            text-decoration: none;
-            text-transform: uppercase;
-        }
-
-        .back:hover { color: var(--copper-bright); }
-
-        main {
+        main{
             background: rgba(13, 31, 22, 0.94);
             border: 1px solid var(--pcb-trace);
             border-radius: 4px;
@@ -104,7 +66,7 @@
             padding: 48px 56px;
         }
 
-        .zone {
+        .zone{
             color: var(--copper);
             font-family: 'Space Mono', monospace;
             font-size: 0.75rem;
@@ -113,21 +75,21 @@
             margin-bottom: 8px;
         }
 
-        h1, h2, h3 {
+        h1,h2,h3{
             font-family: 'Space Mono', monospace;
             font-weight: 700;
             line-height: 1.3;
         }
 
-        h1 { font-size: 2rem; margin-bottom: 8px; }
+        h1{ font-size: 2rem; margin-bottom: 8px; }
 
-        .updated {
+        .updated{
             color: var(--silk-dim);
             font-size: 0.9rem;
             margin-bottom: 32px;
         }
 
-        h2 {
+        h2{
             font-size: 1.15rem;
             color: var(--copper-bright);
             margin: 40px 0 12px;
@@ -135,25 +97,25 @@
             border-top: 1px solid var(--pcb-trace);
         }
 
-        h3 { font-size: 0.95rem; margin: 24px 0 8px; }
+        h3{ font-size: 0.95rem; margin: 24px 0 8px; }
 
-        p, li { color: #d6d2c6; }
-        p { margin-bottom: 14px; }
-        ul { margin: 0 0 14px 22px; }
-        li { margin-bottom: 8px; }
-        li::marker { color: var(--copper); }
-        strong { color: var(--silk); font-weight: 600; }
+        p,li{ color: #d6d2c6; }
+        p{ margin-bottom: 14px; }
+        ul{ margin: 0 0 14px 22px; }
+        li{ margin-bottom: 8px; }
+        li::marker{ color: var(--copper); }
+        strong{ color: var(--silk); font-weight: 600; }
 
-        a {
+        a{
             color: var(--copper-bright);
             text-decoration: underline;
             text-underline-offset: 2px;
             text-decoration-color: var(--copper);
         }
 
-        a:hover { color: var(--silk); }
+        a:hover{ color: var(--silk); }
 
-        code {
+        code{
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.85em;
             background: var(--pcb-surface);
@@ -162,32 +124,32 @@
             padding: 1px 5px;
         }
 
-        .summary {
+        .summary{
             background: var(--copper-dim);
             border-left: 3px solid var(--copper);
             padding: 20px 24px;
             margin-bottom: 8px;
         }
 
-        .summary ul { margin-bottom: 0; }
-        .summary li:last-child { margin-bottom: 0; }
+        .summary ul{ margin-bottom: 0; }
+        .summary li:last-child{ margin-bottom: 0; }
 
-        .table-wrap { overflow-x: auto; margin-bottom: 14px; }
+        .table-wrap{ overflow-x: auto; margin-bottom: 14px; }
 
-        table {
+        table{
             width: 100%;
             border-collapse: collapse;
             font-size: 0.92rem;
         }
 
-        th, td {
+        th,td{
             text-align: left;
             vertical-align: top;
             padding: 10px 12px;
             border-bottom: 1px solid var(--pcb-trace);
         }
 
-        th {
+        th{
             font-family: 'Space Mono', monospace;
             font-size: 0.75rem;
             letter-spacing: 0.06em;
@@ -196,35 +158,37 @@
             font-weight: 400;
         }
 
-        td { color: #d6d2c6; }
-
-        footer {
-            color: var(--silk-dim);
-            font-size: 0.8rem;
-            padding-bottom: 48px;
-            text-align: center;
-        }
-
-        footer a { color: var(--silk-dim); }
+        td{ color: #d6d2c6; }
 
         @media (max-width: 640px) {
-            .container { padding: 0 16px; }
-            main { margin: 24px auto; padding: 28px 20px; border-left: none; border-right: none; border-radius: 0; }
-            h1 { font-size: 1.5rem; }
-            th, td { padding: 8px 6px; }
+            .container{ padding: 0 16px; }
+            main{ margin: 24px auto; padding: 28px 20px; border-left: none; border-right: none; border-radius: 0; }
+            h1{ font-size: 1.5rem; }
+            th,td{ padding: 8px 6px; }
         }
     </style>
+    <link rel="stylesheet" href="/home/chrome.css?v=e7296aa590a6">
+    <script defer src="/home/chrome.js?v=c0679b5291ec"></script>
 </head>
 <body>
-    <header>
-        <div class="container">
-            <a class="brand" href="/">
-                <img src="/favicon.svg" alt="">
-                <span>PCB <span class="dim">Parts MCP</span></span>
-            </a>
-            <a class="back" href="/">&larr; Home</a>
-        </div>
-    </header>
+    <header class="site-header">
+  <div class="site-bar">
+    <a class="site-brand" href="/"><img src="/home/assets/pcb.svg" width="46" height="46" alt="">PCB Parts MCP</a>
+    <nav class="site-nav" aria-label="Site">
+      <a class="part-search" href="/parts/">Part search</a>
+      <details class="site-guides"><summary>Guides</summary><div class="guide-menu"><section><strong>Boards &amp; controllers</strong><a href="/parts/esp32-c3-supermini/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#supermini"/></svg><span>ESP32-C3 SuperMini<small>USB-C board pinout</small></span></a><a href="/parts/esp32-devkitc-v4/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#devkit"/></svg><span>ESP32-DevKitC V4<small>32UE module · 38 pins</small></span></a><a href="/parts/arduino-nano/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#nano"/></svg><span>Arduino Nano<small>Classic A000005 · 30 pins</small></span></a><a href="/parts/esp32-s3-wroom-1-n16r8/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#component"/></svg><span>ESP32-S3-WROOM-1<small>N16R8 module pinout</small></span></a><a href="/parts/rp2040-crystal/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#boards"/></svg><span>RP2040<small>12 MHz crystal circuit</small></span></a></section>
+<section><strong>Home sensors</strong><a href="/parts/ld2410/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#ld2410"/></svg><span>LD2410B / LD2410C<small>Radar presence · UART</small></span></a><a href="/parts/bme280/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#bme280"/></svg><span>BME280<small>Humidity &amp; pressure · I²C</small></span></a><a href="/parts/dht11/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#dht11"/></svg><span>DHT11<small>Temperature &amp; humidity</small></span></a><a href="/parts/ds18b20/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#ds18b20"/></svg><span>DS18B20<small>Temperature · 1-Wire</small></span></a><a href="/parts/scd4x/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#scd4x"/></svg><span>SCD40 / SCD41<small>CO₂ &amp; humidity · I²C</small></span></a><a href="/parts/bh1750/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#bh1750"/></svg><span>BH1750<small>Ambient light · I²C</small></span></a></section>
+<section><strong>Analog &amp; drivers</strong><a href="/parts/2n3904/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#pinout"/></svg><span>2N3904<small>TO-92 transistor pinout</small></span></a><a href="/parts/2n2222a/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#p2222"/></svg><span>2N2222A<small>HXY TO-92 pinout</small></span></a><a href="/parts/drv8833/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#driver"/></svg><span>DRV8833<small>Dual H-bridge logic</small></span></a><a href="/parts/28byj-48/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#stepper"/></svg><span>28BYJ-48<small>Stepper &amp; ULN2003A</small></span></a><a href="/parts/kicad-footprints/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#kicad"/></svg><span>LM358<small>Pinout &amp; KiCad footprints</small></span></a></section></div></details>
+      <a href="/parts/mouser-digikey-mcp/">Distributors</a>
+      <a class="wide" href="/#tools">Tools</a>
+      <a class="wide" href="https://github.com/Averyy/pcbparts-mcp" target="_blank" rel="noopener">GitHub <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav>
+    <details class="site-menu"><summary>Menu</summary><div class="menu-panel"><nav aria-label="Menu"><a href="/parts/">Part search</a><a href="/parts/mouser-digikey-mcp/">Distributors</a><a href="/#tools">Tools</a><a href="/#connect">Setup guides</a><a href="https://github.com/Averyy/pcbparts-mcp" target="_blank" rel="noopener">GitHub</a></nav><section><strong>Boards &amp; controllers</strong><a href="/parts/esp32-c3-supermini/">ESP32-C3 SuperMini</a><a href="/parts/esp32-devkitc-v4/">ESP32-DevKitC V4</a><a href="/parts/arduino-nano/">Arduino Nano</a><a href="/parts/esp32-s3-wroom-1-n16r8/">ESP32-S3-WROOM-1</a><a href="/parts/rp2040-crystal/">RP2040</a></section>
+<section><strong>Home sensors</strong><a href="/parts/ld2410/">LD2410B / LD2410C</a><a href="/parts/bme280/">BME280</a><a href="/parts/dht11/">DHT11</a><a href="/parts/ds18b20/">DS18B20</a><a href="/parts/scd4x/">SCD40 / SCD41</a><a href="/parts/bh1750/">BH1750</a></section>
+<section><strong>Analog &amp; drivers</strong><a href="/parts/2n3904/">2N3904</a><a href="/parts/2n2222a/">2N2222A</a><a href="/parts/drv8833/">DRV8833</a><a href="/parts/28byj-48/">28BYJ-48</a><a href="/parts/kicad-footprints/">LM358</a></section></div></details>
+    <a class="site-connect" href="/#setup" data-open="setup"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 7 7-7 7m9-1h7"/></svg><span>Connect<span class="long"> to MCP</span></span></a>
+  </div>
+</header>
 
     <div class="container">
         <main>
@@ -284,9 +248,16 @@
             <p>Questions about these terms: <a href="mailto:info@pcbparts.dev">info@pcbparts.dev</a>, or open an issue on <a href="https://github.com/Averyy/pcbparts-mcp/issues">GitHub</a>.</p>
         </main>
 
-        <footer>
-            <p>&copy; 2026 PCB Parts MCP &middot; <a href="/">Home</a> &middot; <a href="/privacy.html">Privacy</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; <a href="https://github.com/Averyy/pcbparts-mcp">GitHub</a></p>
-        </footer>
     </div>
+    <footer class="site-footer">
+  <div class="footer-top">
+    <a class="footer-brand" href="/"><img src="/home/assets/pcb.svg" width="34" height="34" alt="">PCB Parts MCP</a>
+    <nav class="footer-links" aria-label="Site links"><a href="/parts/">Part search</a><a href="/parts/mouser-digikey-mcp/">Distributors</a><a href="/#tools">Tools</a><a href="/#connect">Setup guides</a><a href="/llms.txt">llms.txt</a><a href="https://github.com/Averyy/pcbparts-mcp" target="_blank" rel="noopener">GitHub <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav>
+  </div>
+  <div class="site-legal">
+    <p>An independent project by <a href="https://github.com/Averyy" rel="author noopener" target="_blank">Avery Levitt</a>. MIT licensed.</p>
+    <nav aria-label="Legal"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="mailto:info@pcbparts.dev">Contact</a></nav>
+  </div>
+</footer>
 </body>
 </html>

@@ -18,15 +18,16 @@
     <meta property="og:url" content="https://pcbparts.dev/privacy.html">
     <meta property="og:title" content="Privacy Policy - PCB Parts MCP">
     <meta property="og:description" content="No accounts, no cookies, no tracking. What the pcbparts.dev MCP server collects and why.">
-    <meta property="og:image" content="https://pcbparts.dev/pcbparts-og.png">
+    <meta property="og:image" content="https://pcbparts.dev/pcbparts-og.jpg?v=1">
     <meta property="og:site_name" content="PCB Parts MCP">
 
     <meta name="theme-color" content="#0B1A12">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
-        :root {
+        @font-face { font-family: 'Space Mono'; src: url(/home/assets/space-mono-regular.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+        @font-face { font-family: 'Space Mono'; src: url(/home/assets/space-mono.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+        @font-face { font-family: 'IBM Plex Sans'; src: url(/home/assets/ibm-plex-sans.woff2) format('woff2'); font-weight: 100 700; font-display: swap; }
+        @font-face { font-family: 'JetBrains Mono'; src: url(/home/assets/jetbrains-mono.woff2) format('woff2'); font-weight: 100 800; font-display: swap; }
+        :root{
             --pcb-bg: #0B1A12;
             --pcb-surface: #0F2318;
             --pcb-card: #0D1F16;
@@ -40,9 +41,9 @@
             --silk-dim: #8A9A8E;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        *{ margin: 0; padding: 0; box-sizing: border-box; }
 
-        body {
+        body{
             font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             background: var(--pcb-bg);
             background-image:
@@ -55,48 +56,9 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        .container { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+        .container{ max-width: 820px; margin: 0 auto; padding: 0 24px; }
 
-        header {
-            border-bottom: 2px solid var(--copper);
-            background: rgba(11, 26, 18, 0.92);
-        }
-
-        header .container {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            padding-top: 18px;
-            padding-bottom: 18px;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: var(--silk);
-            font-family: 'Space Mono', monospace;
-            font-weight: 700;
-            text-decoration: none;
-            word-spacing: -0.2em;
-        }
-
-        .brand img { height: 24px; }
-        .brand .dim { color: var(--silk-dim); font-weight: 400; }
-
-        .back {
-            color: var(--silk-dim);
-            font-family: 'Space Mono', monospace;
-            font-size: 0.8rem;
-            letter-spacing: 0.04em;
-            text-decoration: none;
-            text-transform: uppercase;
-        }
-
-        .back:hover { color: var(--copper-bright); }
-
-        main {
+        main{
             background: rgba(13, 31, 22, 0.94);
             border: 1px solid var(--pcb-trace);
             border-radius: 4px;
@@ -104,7 +66,7 @@
             padding: 48px 56px;
         }
 
-        .zone {
+        .zone{
             color: var(--copper);
             font-family: 'Space Mono', monospace;
             font-size: 0.75rem;
@@ -113,21 +75,21 @@
             margin-bottom: 8px;
         }
 
-        h1, h2, h3 {
+        h1,h2,h3{
             font-family: 'Space Mono', monospace;
             font-weight: 700;
             line-height: 1.3;
         }
 
-        h1 { font-size: 2rem; margin-bottom: 8px; }
+        h1{ font-size: 2rem; margin-bottom: 8px; }
 
-        .updated {
+        .updated{
             color: var(--silk-dim);
             font-size: 0.9rem;
             margin-bottom: 32px;
         }
 
-        h2 {
+        h2{
             font-size: 1.15rem;
             color: var(--copper-bright);
             margin: 40px 0 12px;
@@ -135,25 +97,25 @@
             border-top: 1px solid var(--pcb-trace);
         }
 
-        h3 { font-size: 0.95rem; margin: 24px 0 8px; }
+        h3{ font-size: 0.95rem; margin: 24px 0 8px; }
 
-        p, li { color: #d6d2c6; }
-        p { margin-bottom: 14px; }
-        ul { margin: 0 0 14px 22px; }
-        li { margin-bottom: 8px; }
-        li::marker { color: var(--copper); }
-        strong { color: var(--silk); font-weight: 600; }
+        p,li{ color: #d6d2c6; }
+        p{ margin-bottom: 14px; }
+        ul{ margin: 0 0 14px 22px; }
+        li{ margin-bottom: 8px; }
+        li::marker{ color: var(--copper); }
+        strong{ color: var(--silk); font-weight: 600; }
 
-        a {
+        a{
             color: var(--copper-bright);
             text-decoration: underline;
             text-underline-offset: 2px;
             text-decoration-color: var(--copper);
         }
 
-        a:hover { color: var(--silk); }
+        a:hover{ color: var(--silk); }
 
-        code {
+        code{
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.85em;
             background: var(--pcb-surface);
@@ -162,32 +124,32 @@
             padding: 1px 5px;
         }
 
-        .summary {
+        .summary{
             background: var(--copper-dim);
             border-left: 3px solid var(--copper);
             padding: 20px 24px;
             margin-bottom: 8px;
         }
 
-        .summary ul { margin-bottom: 0; }
-        .summary li:last-child { margin-bottom: 0; }
+        .summary ul{ margin-bottom: 0; }
+        .summary li:last-child{ margin-bottom: 0; }
 
-        .table-wrap { overflow-x: auto; margin-bottom: 14px; }
+        .table-wrap{ overflow-x: auto; margin-bottom: 14px; }
 
-        table {
+        table{
             width: 100%;
             border-collapse: collapse;
             font-size: 0.92rem;
         }
 
-        th, td {
+        th,td{
             text-align: left;
             vertical-align: top;
             padding: 10px 12px;
             border-bottom: 1px solid var(--pcb-trace);
         }
 
-        th {
+        th{
             font-family: 'Space Mono', monospace;
             font-size: 0.75rem;
             letter-spacing: 0.06em;
@@ -196,47 +158,49 @@
             font-weight: 400;
         }
 
-        td { color: #d6d2c6; }
-
-        footer {
-            color: var(--silk-dim);
-            font-size: 0.8rem;
-            padding-bottom: 48px;
-            text-align: center;
-        }
-
-        footer a { color: var(--silk-dim); }
+        td{ color: #d6d2c6; }
 
         @media (max-width: 640px) {
-            .container { padding: 0 16px; }
-            main { margin: 24px auto; padding: 28px 20px; border-left: none; border-right: none; border-radius: 0; }
-            h1 { font-size: 1.5rem; }
-            th, td { padding: 8px 6px; }
+            .container{ padding: 0 16px; }
+            main{ margin: 24px auto; padding: 28px 20px; border-left: none; border-right: none; border-radius: 0; }
+            h1{ font-size: 1.5rem; }
+            th,td{ padding: 8px 6px; }
         }
     </style>
+    <link rel="stylesheet" href="/home/chrome.css?v=e7296aa590a6">
+    <script defer src="/home/chrome.js?v=c0679b5291ec"></script>
 </head>
 <body>
-    <header>
-        <div class="container">
-            <a class="brand" href="/">
-                <img src="/favicon.svg" alt="">
-                <span>PCB <span class="dim">Parts MCP</span></span>
-            </a>
-            <a class="back" href="/">&larr; Home</a>
-        </div>
-    </header>
+    <header class="site-header">
+  <div class="site-bar">
+    <a class="site-brand" href="/"><img src="/home/assets/pcb.svg" width="46" height="46" alt="">PCB Parts MCP</a>
+    <nav class="site-nav" aria-label="Site">
+      <a class="part-search" href="/parts/">Part search</a>
+      <details class="site-guides"><summary>Guides</summary><div class="guide-menu"><section><strong>Boards &amp; controllers</strong><a href="/parts/esp32-c3-supermini/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#supermini"/></svg><span>ESP32-C3 SuperMini<small>USB-C board pinout</small></span></a><a href="/parts/esp32-devkitc-v4/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#devkit"/></svg><span>ESP32-DevKitC V4<small>32UE module · 38 pins</small></span></a><a href="/parts/arduino-nano/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#nano"/></svg><span>Arduino Nano<small>Classic A000005 · 30 pins</small></span></a><a href="/parts/esp32-s3-wroom-1-n16r8/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#component"/></svg><span>ESP32-S3-WROOM-1<small>N16R8 module pinout</small></span></a><a href="/parts/rp2040-crystal/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#boards"/></svg><span>RP2040<small>12 MHz crystal circuit</small></span></a></section>
+<section><strong>Home sensors</strong><a href="/parts/ld2410/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#ld2410"/></svg><span>LD2410B / LD2410C<small>Radar presence · UART</small></span></a><a href="/parts/bme280/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#bme280"/></svg><span>BME280<small>Humidity &amp; pressure · I²C</small></span></a><a href="/parts/dht11/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#dht11"/></svg><span>DHT11<small>Temperature &amp; humidity</small></span></a><a href="/parts/ds18b20/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#ds18b20"/></svg><span>DS18B20<small>Temperature · 1-Wire</small></span></a><a href="/parts/scd4x/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#scd4x"/></svg><span>SCD40 / SCD41<small>CO₂ &amp; humidity · I²C</small></span></a><a href="/parts/bh1750/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#bh1750"/></svg><span>BH1750<small>Ambient light · I²C</small></span></a></section>
+<section><strong>Analog &amp; drivers</strong><a href="/parts/2n3904/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#pinout"/></svg><span>2N3904<small>TO-92 transistor pinout</small></span></a><a href="/parts/2n2222a/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#p2222"/></svg><span>2N2222A<small>HXY TO-92 pinout</small></span></a><a href="/parts/drv8833/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#driver"/></svg><span>DRV8833<small>Dual H-bridge logic</small></span></a><a href="/parts/28byj-48/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#stepper"/></svg><span>28BYJ-48<small>Stepper &amp; ULN2003A</small></span></a><a href="/parts/kicad-footprints/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#kicad"/></svg><span>LM358<small>Pinout &amp; KiCad footprints</small></span></a></section></div></details>
+      <a href="/parts/mouser-digikey-mcp/">Distributors</a>
+      <a class="wide" href="/#tools">Tools</a>
+      <a class="wide" href="https://github.com/Averyy/pcbparts-mcp" target="_blank" rel="noopener">GitHub <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav>
+    <details class="site-menu"><summary>Menu</summary><div class="menu-panel"><nav aria-label="Menu"><a href="/parts/">Part search</a><a href="/parts/mouser-digikey-mcp/">Distributors</a><a href="/#tools">Tools</a><a href="/#connect">Setup guides</a><a href="https://github.com/Averyy/pcbparts-mcp" target="_blank" rel="noopener">GitHub</a></nav><section><strong>Boards &amp; controllers</strong><a href="/parts/esp32-c3-supermini/">ESP32-C3 SuperMini</a><a href="/parts/esp32-devkitc-v4/">ESP32-DevKitC V4</a><a href="/parts/arduino-nano/">Arduino Nano</a><a href="/parts/esp32-s3-wroom-1-n16r8/">ESP32-S3-WROOM-1</a><a href="/parts/rp2040-crystal/">RP2040</a></section>
+<section><strong>Home sensors</strong><a href="/parts/ld2410/">LD2410B / LD2410C</a><a href="/parts/bme280/">BME280</a><a href="/parts/dht11/">DHT11</a><a href="/parts/ds18b20/">DS18B20</a><a href="/parts/scd4x/">SCD40 / SCD41</a><a href="/parts/bh1750/">BH1750</a></section>
+<section><strong>Analog &amp; drivers</strong><a href="/parts/2n3904/">2N3904</a><a href="/parts/2n2222a/">2N2222A</a><a href="/parts/drv8833/">DRV8833</a><a href="/parts/28byj-48/">28BYJ-48</a><a href="/parts/kicad-footprints/">LM358</a></section></div></details>
+    <a class="site-connect" href="/#setup" data-open="setup"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 7 7-7 7m9-1h7"/></svg><span>Connect<span class="long"> to MCP</span></span></a>
+  </div>
+</header>
 
     <div class="container">
         <main>
             <div class="zone">Legal</div>
             <h1>Privacy Policy</h1>
-            <p class="updated">Effective November 27, 2026</p>
+            <p class="updated">Effective December 14, 2026</p>
 
             <div class="summary">
                 <ul>
                     <li><strong>No accounts, no sign-in, no cookies, no ads, no analytics trackers.</strong></li>
                     <li>We use what your AI assistant sends a tool (search text, part numbers, filters) to answer that call. We keep text from searches and lookups that found nothing or failed for 7 days to fix search.</li>
-                    <li>We count popular search words once enough different callers use them. Usage counts and diagnostic records are private.</li>
+                    <li>We count popular search words once enough different callers use them. Usage counts and diagnostic records are private, except three totals our homepage shows: tool calls, estimated daily users and median response time.</li>
                     <li>Your IP address is used for rate limiting and abuse prevention. When you use us through a hosted AI app such as ChatGPT or claude.ai, the address we see is that company's server, not yours. Our logs keep it only in hourly summaries of Mouser and DigiKey lookups and of requests turned away by our rate limit, and it is never stored in our usage statistics.</li>
                     <li>To answer some calls our server sends part numbers or search text, never your IP address, to JLCPCB, LCSC, EasyEDA, Mouser, DigiKey or SamacSys. Links in our answers open providers' sites; short datasheet links pass through this server and redirect there.</li>
                     <li>We don't sell or share data for advertising, and we don't use it to train AI models.</li>
@@ -274,7 +238,7 @@
             <p>When an MCP client connects, it reports its own name, for example <code>claude-ai</code> or <code>cursor</code>. We count connections per app name per day, and calls and outcomes per app name and tool per day for every tool. A call doesn't carry the app's name, so the server remembers the name each IP address (for IPv6, its /64 block) last connected with, in memory only, until that address has made no connection or tool call for about 10 minutes. These counts are private: per-tool app counts last 30 days; app connection counts and the Mouser, DigiKey and lifecycle per-app counts last 365 days. In individual call records, an app name is kept only if it is a well-known client or has been used from at least 10 different caller addresses that UTC day when the records are written; other names become <code>other</code>, and an unknown app has no name. Well-known clients use a fixed spelling; other retained names use lowercase with normalized spaces, both for the threshold and in the record. For this threshold, all AI-platform addresses count as one caller, and other IPv6 addresses are grouped by /48.</p>
 
             <h3>4. Private usage statistics and diagnostic records</h3>
-            <p>We keep daily counts so we can see which tools are useful and which ones fail. For each day, we keep calls per tool and their outcome (found, similar parts only, nothing found, invalid request, rate-limited, failed), the average response time, response-time buckets (excluding invalid and rate-limited calls), calls per hour (and, separately, failed calls per hour), Mouser and DigiKey lookup counts, for failed, empty or invalid calls a reason chosen from fixed labels, server starts by version and the time of each, and totals for how the checks behind empty searches turned out. We also count the requests our server sent to JLCPCB, LCSC, EasyEDA, SamacSys, Mouser and DigiKey and the answers our caches gave instead. For these counted requests, we also keep results by type, such as HTTP status group, timeout, connection failure or challenge. We count how many part numbers were asked for with Mouser and DigiKey (including ones our shared limits turned away) and how many of them were different, how many part numbers we didn't send to them because no distributor could list them (a value such as "10k", or an LCSC code), how many requests the per-IP rate limit turned away, per day and per hour (for the days version 0.10.0 ran, also the requests a since-removed busy-server limit turned away), how many different addresses per day the rate limit turned away, reached the daily Mouser and DigiKey lookup limit for one address, or tried a live lookup while blocked from them, and how part lookups by LCSC code were answered (from our daily snapshot, live from JLCPCB, or from the snapshot when JLCPCB didn't answer). These counts are private and contain no IP addresses or individual search or lookup records. The per-tool app counts and response-time buckets are kept for 30 days. App connection counts and the Mouser, DigiKey and lifecycle per-app counts (<code>distributor_apps</code>) are kept for 365 days, as are other daily counts. If an unreadable stats file is moved aside as <code>usage_stats.json.corrupt</code>, that backup is deleted once its last modification is more than 30 days old, checked at startup and hourly. Our own usage dashboard, on the same server behind a password, keeps a copy of these daily counts indefinitely.</p>
+            <p>We keep daily counts so we can see which tools are useful and which ones fail. For each day, we keep calls per tool and their outcome (found, similar parts only, nothing found, invalid request, rate-limited, failed), the average response time, response-time buckets (excluding invalid and rate-limited calls), calls per hour (and, separately, failed calls per hour), Mouser and DigiKey lookup counts, for failed, empty or invalid calls a reason chosen from fixed labels, server starts by version and the time of each, and totals for how the checks behind empty searches turned out. We also count the requests our server sent to JLCPCB, LCSC, EasyEDA, SamacSys, Mouser and DigiKey and the answers our caches gave instead. For these counted requests, we also keep results by type, such as HTTP status group, timeout, connection failure or challenge. We count how many part numbers were asked for with Mouser and DigiKey (including ones our shared limits turned away) and how many of them were different, how many part numbers we didn't send to them because no distributor could list them (a value such as "10k", or an LCSC code), how many requests the per-IP rate limit turned away, per day and per hour (for the days version 0.10.0 ran, also the requests a since-removed busy-server limit turned away), how many different addresses per day the rate limit turned away, reached the daily Mouser and DigiKey lookup limit for one address, or tried a live lookup while blocked from them, and how part lookups by LCSC code were answered (from our daily snapshot, live from JLCPCB, or from the snapshot when JLCPCB didn't answer), and the website's part searches and price-chart lookups by page and outcome (described in section 5). These counts are private and contain no IP addresses or individual search or lookup records. The homepage shows three totals from them, served to anyone at <code>/mcp/usage</code>: tool calls since counting began, the average estimated daily users over the last seven complete days, and the median response time over the last seven complete days. The per-tool app counts and response-time buckets are kept for 30 days. App connection counts and the Mouser, DigiKey and lifecycle per-app counts (<code>distributor_apps</code>) are kept for 365 days, as are other daily counts. If an unreadable stats file is moved aside as <code>usage_stats.json.corrupt</code>, that backup is deleted once its last modification is more than 30 days old, checked at startup and hourly. Our own usage dashboard, on the same server behind a password, keeps a copy of these daily counts indefinitely.</p>
             <p>We also count normalized search words, once per word per call, keeping only words used by at least 10 different callers that UTC day. All addresses in the AI platforms' ranges count as one caller, and other IPv6 addresses are grouped by /48 (the same first 48 bits). Only the top 200 qualifying words per day are saved, for 30 days. These can include part-number tokens; we don't save whole phrases in these counts. Words below the threshold are held only in memory for that day's checks. A restart keeps qualifying counts already saved but clears the evidence for words that have not reached the threshold.</p>
             <p>To count distinct callers, we hash each IP address with a random salt that is held in memory only. To count the different addresses the rate limit turned away, that reached the daily lookup limit or that tried a lookup while blocked, we hash those addresses (IPv6 by /64 block, except addresses in the AI platforms' published ranges, each counted on its own) the same way. To count how many different part numbers were asked for with Mouser and DigiKey, we hash each part number the same way, with salts of their own. Each salt and its hashes are replaced the first time they are needed on a new UTC day, and a restart discards them too. The per-word and per-app caller checks also use hashes with separate random salts, new each UTC day and after a restart. App hashes can remain in memory for delayed call-record writes. None of these hashes or salts is written to disk; only the counts and qualifying popular words are saved in the usage statistics.</p>
             <p>To estimate daily users, we hash each caller's address (IPv6 by /64 block) together with the app name and version it connected with, using a random salt, and fold the hashes into a compact estimate (a HyperLogLog sketch) that keeps no addresses or hashes. Calls from the AI platforms' published ranges aren't counted as users. So that a restart doesn't count anyone twice, that day's salt and sketches are written to a private file on disk; both are replaced when the day ends (midnight US Eastern time), and only the estimated counts are kept after that.</p>
@@ -282,7 +246,7 @@
             <p><strong>Failed-search text:</strong> for 7 days, a separate private store keeps text from searches and lookups that found nothing or failed, including individual missed or failed rows in an otherwise successful batch. We normalize the text, limit it to 200 characters and combine repeats into a count for each tool, reason and text. At most 5,000 distinct entries are kept per UTC day; after that, existing entries still gain counts but new ones aren't kept. Invalid requests, live stock checks labelled <code>stock_below_minimum</code> (the requested LCSC code was found below the requested stock), pages past the end of results, and lookups not sent because the input wasn't a usable part number are excluded. Other empty searches with text, including those blocked by stock or other filters such as <code>blocked_by_min_stock</code>, are recorded. Each entry has only the date, tool, reason, text and count, with no IP address, app name or link to a caller. These files aren't served over HTTP.</p>
 
             <h3>5. The website</h3>
-            <p>The website uses no cookies, no analytics, and no tracking scripts. Its fonts are loaded from Google Fonts, so your browser connects to Google when you open a page; Google's handling of that connection is covered by the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+            <p>The website uses no cookies, no analytics scripts, and no tracking scripts, and it serves its fonts and images from this server. Its part search and price charts send your search text, filters or LCSC code to our server to answer them. These requests count toward the per-IP rate limit above, and recent search answers are kept in memory, keyed by the search, until the server restarts. They aren't recorded in call records, failed-search text or per-request log lines. Our daily usage counts include them with fixed labels only: searches by the page that sent them (the homepage demo, the homepage search box, part search, the Mouser and DigiKey page, or another page) and by outcome, and price-chart lookups by outcome. These counts hold no search text, part numbers, page addresses or IP addresses.</p>
 
             <h3>6. Email</h3>
             <p>If you email us, we keep your message and email address so we can reply, and for as long as needed to handle your request.</p>
@@ -354,9 +318,16 @@
             <p>Questions about privacy: <a href="mailto:info@pcbparts.dev">info@pcbparts.dev</a>, or open an issue on <a href="https://github.com/Averyy/pcbparts-mcp/issues">GitHub</a>.</p>
         </main>
 
-        <footer>
-            <p>&copy; 2026 PCB Parts MCP &middot; <a href="/">Home</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; <a href="https://github.com/Averyy/pcbparts-mcp">GitHub</a></p>
-        </footer>
     </div>
+    <footer class="site-footer">
+  <div class="footer-top">
+    <a class="footer-brand" href="/"><img src="/home/assets/pcb.svg" width="34" height="34" alt="">PCB Parts MCP</a>
+    <nav class="footer-links" aria-label="Site links"><a href="/parts/">Part search</a><a href="/parts/mouser-digikey-mcp/">Distributors</a><a href="/#tools">Tools</a><a href="/#connect">Setup guides</a><a href="/llms.txt">llms.txt</a><a href="https://github.com/Averyy/pcbparts-mcp" target="_blank" rel="noopener">GitHub <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav>
+  </div>
+  <div class="site-legal">
+    <p>An independent project by <a href="https://github.com/Averyy" rel="author noopener" target="_blank">Avery Levitt</a>. MIT licensed.</p>
+    <nav aria-label="Legal"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="mailto:info@pcbparts.dev">Contact</a></nav>
+  </div>
+</footer>
 </body>
 </html>

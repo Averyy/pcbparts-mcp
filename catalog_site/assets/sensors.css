@@ -1,0 +1,482 @@
+.sensor {
+  padding: var(--section-space) 0 42px;
+}
+.sensor :is(h2, p, dl, dd, pre) {
+  margin: 0;
+}
+.sensor a {
+  color: var(--bright);
+}
+.sensor a:hover {
+  color: var(--copper);
+}
+.sensor-layout {
+  margin-top: var(--section-space);
+  display: grid;
+  grid-template-columns: minmax(0, 1.44fr) minmax(0, 1fr);
+  border-top: 1px solid var(--rule);
+  column-gap: var(--column-gap);
+}
+.workbench-head, .variant-choices, .wire-reading, .addresses, .entities, .sensor-sources div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.workbench-head {
+  height: 72px;
+  font-size: 14px;
+}
+.workbench-head h2 {
+  margin-right: auto;
+}
+.signals, .yaml pre {
+  background: #06100d;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+.signals {
+  margin: 0;
+  padding: 19px 4% 14px;
+  background:
+    radial-gradient(ellipse at 52% 60%, #1c4f3428, transparent 75%),
+    radial-gradient(#a4c6bd17 .8px, transparent 1px) center / 16px 16px,
+    #0b1e17;
+}
+.terminals {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+  font-weight: 520;
+}
+.terminals a {text-wrap: balance}
+.terminals span {
+  text-align: right;
+}
+.signal-map {
+  display: grid;
+  grid-template-columns: 22% 1fr 28%;
+  gap: 2%;
+  align-items: center;
+  margin: 17px auto 12px;
+  min-height: 164px;
+}
+.signal-map svg {
+  width: 100%;
+  filter: drop-shadow(0 6px 6px #0008);
+}
+.controller-board {
+  position: relative;
+  width: min(90%, 124px);
+  justify-self: center;
+}
+.controller-board img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 5px 6px #0009);
+}
+.controller-board i {
+  position: absolute;
+  width: 14%;
+  min-width: 11px;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: var(--line);
+  border-radius: 50%;
+  border: 2px solid #071b13;
+  box-shadow: 0 0 0 2px var(--line), 0 0 12px 3px #071611c9;
+}
+.wire, .sensor-layout, .inspector {
+  --line: #f3b578;
+}
+[data-wire="1"] { --line: #b9c4d4 }
+[data-wire="2"] { --line: #7ce4b0 }
+[data-wire="3"] { --line: #80bfff }
+.wire {
+  background: transparent;
+  border: none;
+  padding: 4px 0;
+  height: 41px;
+  display: grid;
+  width: 100%;
+  grid-template-columns: 65px 1fr 65px;
+  font: 550 14px/1.25 var(--mono);
+  color: var(--line);
+  align-items: center;
+}
+.wire i {
+  position: relative;
+  height: 2px;
+  background: currentColor;
+  opacity: .64;
+}
+.wire i::before,.wire i::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  height: 8px;
+  width: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 2px #0c2119;
+}
+.wire i::after {
+  left: auto;
+  right: -3px;
+}
+.wire span {
+  padding: 5px 0;
+  border: 1px solid #adbcb642;
+  background: #0b1a14;
+  border-radius: 4px;
+  transition: border-color .18s, background .18s;
+}
+.wire.inspecting span {
+  border-color: var(--line);
+  background: color-mix(in srgb, var(--line) 12%, #0b1a14);
+}
+.wire.inspecting i {
+  opacity: 1;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--line) 45%, transparent);
+}
+.header-order:not([hidden]), .jumper {
+  border-top: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 0 0;
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: var(--soft);
+  gap: 8px 16px;
+}
+.jumper {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.header-order {
+  list-style: none;
+}
+.header-order li {
+  font: 13px/1.6 var(--mono);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.header-order b {
+  border-radius: 3px;
+  background: #c6d6cd1a;
+  font-size: 12px;
+  width: 1.65em;
+  text-align: center;
+}
+.header-order .connected b {
+  color: var(--pcb);
+  background: var(--line);
+}
+.yaml .connected, .header-order .connected {
+  color: var(--line);
+}
+.yaml .connected {
+  background: color-mix(in srgb, var(--line) 14%, transparent);
+  outline: 2px solid color-mix(in srgb, var(--line) 14%, transparent);
+  border-radius: 2px;
+}
+.pullup {
+  text-align: center;
+  font: 500 13px/1.45 var(--mono);
+  color: var(--copper);
+}
+.wire-reading {
+  font-size: 15px;
+  color: var(--silk);
+  min-height: 68px;
+  padding: 12px 0;
+}
+.wire-reading i {
+  width: 8px;
+  height: 8px;
+  background: var(--line);
+  flex: none;
+  border-radius: 50%;
+}
+.model-info {
+  border-top: 1px solid var(--rule);
+  padding: 15px 0 0;
+}
+.variant-choices {
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+#model-note, .yaml p, .wiring-notes dd {
+  color: var(--soft);
+  font-size: 15px;
+  text-wrap: pretty;
+}
+.yaml pre {
+  padding: 17px 21px;
+  overflow: auto;
+  tab-size: 2;
+  scrollbar-width: thin;
+}
+.yaml code {
+  display: block;
+  font: 440 13px/1.52 var(--mono);
+  color: #f4c686;
+}
+.yaml b {
+  font-weight: 450;
+  color: #b7dac7;
+}
+.yaml i {
+  font-style: normal;
+  color: var(--bright);
+}
+.yaml p {
+  margin-top: 12px;
+  font-size: 14px;
+}
+.variant-choices button, .yaml button, .addresses select {
+  font: 540 13px/1.4 var(--mono);
+  padding: 7px 11px;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--soft);
+}
+.addresses {
+  font-size: 13px;
+  color: var(--soft);
+  gap: 6px;
+}
+.addresses select {
+  color: var(--silk);
+  padding-inline: 6px;
+}
+.variant-choices button[aria-pressed="true"], .yaml button {
+  background: var(--selected);
+  color: #b2f9bf;
+  border-color: #91d3a054;
+}
+.yaml button:hover, .variant-choices button:hover {
+  border-color: var(--bright);
+}
+.entities {
+  margin: 22px 0 0;
+  border-block: 1px solid var(--rule);
+  font-size: 14px;
+  padding: 18px 0;
+  column-gap: 21px;
+  flex-wrap: wrap;
+}
+.entities strong {
+  font-weight: 560;
+  font-size: 16px;
+}
+.entities span {
+  color: var(--soft);
+  font: 13px/1.6 var(--mono);
+}
+.wiring-notes, .sensor-sources {
+  padding: 24px 0 0;
+  margin-top: 8px;
+  border-top: 1px solid var(--rule);
+}
+.wiring-notes dl {
+  display: grid;
+  gap: 22px var(--column-gap);
+  grid-template-columns: 1fr 1fr;
+  padding: 22px 0;
+}
+.wiring-notes dt {
+  margin-bottom: 4px;
+  font-weight: 580;
+}
+.sensor-sources div {
+  margin-top: 16px;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  font-size: 15px;
+}
+@media(max-width:1080px){
+  .sensor-layout {grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr)}
+  .wire {grid-template-columns: 55px 1fr 55px; font-size:13px}
+}
+@media(max-width:870px){
+  .sensor-layout, .wiring-notes dl {grid-template-columns: minmax(0,1fr)}
+  .sensor-layout {row-gap: 23px}
+  .yaml {border-top:1px solid var(--rule)}
+  .workbench-head {height:64px}
+  .entities strong {width:100%}
+  .signal-map svg {max-width:220px; justify-self:center}
+}
+@media(max-width:520px){
+  .terminals {font-size:13px}
+  .signals {padding-inline:11px}
+  .signal-map {grid-template-columns:44% 52%;gap:12px 4%}
+  .signal-map [role="group"] {grid-column:1 / -1;grid-row:2}
+  .signal-map .controller-board {width:min(75%,125px)}
+  .signal-map .wire {grid-template-columns:72px 1fr 72px; font-size:14px}
+  .wire {grid-template-columns:49px 1fr 49px;font-size:12px}
+  .signal-map svg {width:100%}
+  .wire-reading {min-height:88px}
+  .yaml pre {padding:14px}
+  .yaml code {font-size:clamp(10.5px,3.25vw,13px)}
+  .controller-board {width:93%}
+  .header-order:not([hidden]) {gap:0; justify-content:space-around}
+  .header-order li {flex-direction:column; gap:3px; font-size:12px}
+  .jumper {font-size:13px;gap:6px 9px}
+  .yaml button, .variant-choices button {font-size:12px;padding-inline:8px}
+  .workbench-head {gap:6px}
+}
+
+
+.external {
+  text-align: center;
+  font-size: 14px;
+  color: var(--soft);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 12px;
+  margin: 0 0 15px;
+}
+.external strong {
+  color: var(--copper);
+}
+.external button {
+  margin: 0 auto;
+  max-width: 415px;
+  grid-template-columns: 116px 1fr 68px;
+}
+.external button:first-of-type {
+  margin-top: 8px;
+}
+[data-wire="4"] { --line: #d2a6ff }
+[data-wire="5"] { --line: #efb7bd }
+
+.signal-map .peripheral {
+  display:block;
+  max-height:206px;
+  font-family:var(--mono);
+  font-weight:650;
+  text-anchor:middle;
+  overflow:visible;
+}
+.peripheral [hidden] {display:none}
+[data-signal], .controller-board span {cursor:pointer}
+[data-signal] > circle {
+  fill:transparent;
+  stroke:transparent;
+  stroke-width:3;
+  transition:stroke .12s,fill .12s;
+}
+[data-signal].lit > circle {
+  stroke:var(--line);
+  fill:color-mix(in srgb,var(--line) 35%, transparent);
+  paint-order:stroke;
+}
+.controller-board span {
+  position:absolute;
+  transform:translate(-50%,-50%);
+  width:20%;
+  aspect-ratio:1;
+}
+.controller-board i {pointer-events:none}
+.wire {height:44px; transition:opacity .15s}
+.wire i {transition:opacity .15s,box-shadow .15s}
+.wire:not(.inspecting) {opacity:.78}
+.wire:not(.inspecting) i {opacity:.37}
+.wire.inspecting i::after {box-shadow:0 0 9px var(--line)}
+.inspect-toggle {
+  display:grid;
+  place-items:center;
+  height:40px;
+  width:40px;
+  border-radius:6px;
+  background:transparent;
+  border:1px solid var(--rule);
+  color:var(--bright);
+}
+.inspect-toggle:hover {background:var(--selected)}
+#diagram-detail {
+  width:min(95vw,1110px);
+  max-height:94dvh;
+  padding:0 clamp(14px,3vw,34px) 8px;
+  background:var(--pcb);
+  border:1px solid #68876f;
+  color:var(--silk);
+  border-radius:14px;
+  overscroll-behavior:contain;
+}
+#diagram-detail::backdrop {background:#010804d9}
+#diagram-detail .workbench-head {position:sticky;top:0;z-index:2;background:var(--pcb)}
+#diagram-detail .signal-map {grid-template-columns:26% 1fr 36%}
+#diagram-detail .controller-board {width:min(94%,255px)}
+#diagram-detail .peripheral {max-width:none; max-height:385px}
+#diagram-detail .wire {height:clamp(44px,6vw,62px)}
+html:has(#diagram-detail[open]) {overflow:hidden}
+@media(max-width:680px){
+  #diagram-detail .signal-map {grid-template-columns:37% 59%;gap:12px 4%}
+  #diagram-detail .signal-map [role=group] {grid-column:1 / -1;grid-row:2}
+  #diagram-detail .peripheral {max-height:260px}
+}
+@media(max-width:410px){
+  .sensor .wiring .workbench-head {font-size:12px}
+  .sensor .wiring .workbench-head h2 {font-size:17px}
+  .inspect-toggle {width:36px; height:40px}
+  .workbench-head a {max-width:96px; text-align:right; text-wrap:balance}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .peripheral [data-illustration]:not([hidden]), #diagram-detail[open] {animation:place-module .27s cubic-bezier(.25,.75,.2,1)}
+  @keyframes place-module { from {opacity:.25; translate:0 5px} }
+}
+
+.gpio-line {display:inline-block;min-width:100%;transition:background .14s}
+.gpio-line:has(.connected) {background:color-mix(in srgb,var(--line) 6%,transparent)}
+
+.lab-control, .lab-control label, .lab-control button {display:flex;align-items:center;gap:8px}
+.lab-control {
+  padding-top:12px;
+  margin-top:12px;
+  border-top:1px solid var(--rule);
+  font-size:14px;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  color:var(--soft);
+}
+.lab-control button, .lab-control select {
+  padding:0 11px;
+  min-height:40px;
+  border-radius:5px;
+  background:#0d1b16;
+  border:1px solid #95bc9a55;
+  color:var(--silk);
+  font:500 13px/1.45 var(--mono);
+}
+.lab-control button:hover,.lab-control select:hover {border-color:var(--bright)}
+.lab-control output, #yaml-interval, #yaml-address {color:var(--bright);font:500 13px/1.4 var(--mono)}
+.lab-control select {color:var(--silk)}
+.lab-control label {cursor:pointer;min-height:40px}
+.lab-control input[type=checkbox] {accent-color:#85e2a2;width:17px;height:17px;margin:0}
+#address-strap {padding:3px 10px 3px 5px}
+#address-strap[aria-pressed=false] .solder {transform:scaleX(.15);opacity:0}
+.solder {transform-box:fill-box;transform-origin:center;transition:transform .18s,opacity .15s}
+.ppm-scale {margin:10px 0; height:6px; background:#3d5b4b; border-radius:3px}
+.ppm-scale i {display:block; height:100%;transform:scaleX(.347826);border-radius:3px; transform-origin:left; background:var(--bright); transition:transform .26s cubic-bezier(.3,.8,.24,1)}
+.bus-strip,.sensor-pullup {display:block;width:min(100%,395px);margin:9px auto 0;font-family:var(--mono)}
+.sensor-pullup {max-width:320px}
+.phase-control div {margin-right:auto}
+.phase-control div:last-child {display:flex; gap:7px;margin:0}
+.phase-control output {display:block}
+.phase-control button:disabled {opacity:.5;cursor:default}
+#phase-pointer {transform-origin:41px 41px;transition:transform .24s ease-in-out}
+#step-cycle {min-width:104px;justify-content:center}
+[data-coil].powered {fill:#ff9261;stroke:#ffd1a3;stroke-width:2}
+.signals .lab-hint {margin:6px 0;color:var(--soft);font-size:13px}
+.addresses select,.variant-choices button,.yaml button {min-height:40px}
+@media(max-width:520px) {
+  .lab-control {gap:5px 9px;font-size:13px}
+  .strap-control > span {font-size:12px}
+  .yaml code {font-size:clamp(12px,3.45vw,13px)}
+}

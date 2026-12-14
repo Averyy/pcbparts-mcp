@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 360 490">
+  <title>ESP32-C3 SuperMini, component side, USB-C at the top</title>
+  <defs>
+    <linearGradient id="board" x2=".7" y2="1">
+      <stop stop-color="#272e2d"/>
+      <stop offset=".54" stop-color="#191e1e"/>
+      <stop offset="1" stop-color="#232625"/>
+    </linearGradient>
+    <linearGradient id="black" x2=".4" y2="1">
+      <stop stop-color="#454847"/>
+      <stop offset=".65" stop-color="#292c2c"/>
+      <stop offset="1" stop-color="#222525"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".2" y2="1">
+      <stop stop-color="#fff0bb"/>
+      <stop offset=".44" stop-color="#dfbc65"/>
+      <stop offset="1" stop-color="#ae8041"/>
+    </linearGradient>
+    <linearGradient id="tin" x2=".1" y2="1">
+      <stop stop-color="#f7f3e9"/>
+      <stop offset=".3" stop-color="#aca9a5"/>
+      <stop offset=".75" stop-color="#d9d7d0"/>
+      <stop offset="1" stop-color="#666564"/>
+    </linearGradient>
+    <linearGradient id="steel">
+      <stop stop-color="#575b5c"/>
+      <stop offset=".02" stop-color="#fbf9eb"/>
+      <stop offset=".06" stop-color="#b0b2b0"/>
+      <stop offset=".19" stop-color="#d5d4cd"/>
+      <stop offset=".5" stop-color="#f1efe6"/>
+      <stop offset=".85" stop-color="#c2c3c0"/>
+      <stop offset=".95" stop-color="#959998"/>
+      <stop offset=".98" stop-color="#e8e9da"/>
+      <stop offset="1" stop-color="#777774"/>
+    </linearGradient>
+    <pattern id="brushed" width="3" height="3" patternUnits="userSpaceOnUse">
+      <path d="M0 1h3" stroke="#242e2a" stroke-width=".5" opacity=".18"/>
+    </pattern>
+    <filter id="texture">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <g id="pad">
+      <path d="M2-17H27A17 17 0 0 1 27 17H2V8a8 8 0 0 0 0-16Z" fill="url(#gold)" stroke="#f2d397" stroke-width="1.5"/>
+      <circle cx="27" r="9.8" fill="#9e7438" stroke="#ffeab1" stroke-width="1.5"/>
+      <circle cx="27" r="8" cy="1.4" fill="#edeedf"/>
+    </g>
+    <g id="row">
+      <use xlink:href="#pad" y="72"/>
+      <use xlink:href="#pad" y="123"/>
+      <use xlink:href="#pad" y="174"/>
+      <use xlink:href="#pad" y="225"/>
+      <use xlink:href="#pad" y="276"/>
+      <use xlink:href="#pad" y="327"/>
+      <use xlink:href="#pad" y="378"/>
+      <use xlink:href="#pad" y="429"/>
+    </g>
+    <g id="key">
+      <rect width="100" height="32" x="-50" y="-15" rx="5" fill="url(#gold)"/>
+      <rect width="98" height="23" x="-49" y="-11" rx="2" fill="url(#tin)"/>
+      <rect width="82" height="64" x="-41" y="-28" rx="6" fill="#101310"/>
+      <rect width="81" height="62" x="-40.5" y="-31" rx="4" fill="url(#tin)" stroke="#faf7f2"/>
+      <rect width="73" height="53" x="-36.5" y="-27" rx="2" fill="#d4d3cc" stroke="#a6a59e"/>
+      <path d="M-29-22v10m58-10v10M-29 12v10m58-10v10" stroke="#90918e" stroke-width="4"/>
+      <circle r="17" fill="#5c5f5d" stroke="#efede9" stroke-width="2"/>
+      <circle r="14.5" cy="-1" fill="url(#black)" stroke="#191a19" stroke-width="1.4"/>
+    </g>
+    <g id="cap">
+      <rect width="21" height="11" rx="2" fill="url(#tin)"/>
+      <rect x="5" width="11" height="10" fill="currentColor" rx="1"/>
+      <path d="M5 1h11" stroke="#fff" opacity=".4"/>
+    </g>
+    <g id="pins">
+      <path d="M0 0H77" stroke="#caa661" stroke-width="11" stroke-dasharray="7 3"/>
+      <path d="M1 0H77" stroke="url(#tin)" stroke-width="9" stroke-dasharray="5 5"/>
+    </g>
+    <g id="via">
+      <circle r="3.5" fill="#565448"/>
+      <circle r="2" fill="#0b0e0b"/>
+    </g>
+  </defs>
+  <path fill="url(#board)" stroke="#0a1210" stroke-width="2" d="M2 41H358V64a8 8 0 0 0 0 16v35a8 8 0 0 0 0 16v35a8 8 0 0 0 0 16v35a8 8 0 0 0 0 16v35a8 8 0 0 0 0 16v35a8 8 0 0 0 0 16v35a8 8 0 0 0 0 16v35a8 8 0 0 0 0 16v51H2v-51a8 8 0 0 0 0-16v-35a8 8 0 0 0 0-16v-35a8 8 0 0 0 0-16v-35a8 8 0 0 0 0-16v-35a8 8 0 0 0 0-16v-35a8 8 0 0 0 0-16v-35a8 8 0 0 0 0-16Z"/>
+  <g fill="none" stroke="#3e4137" opacity=".53" stroke-width="3" stroke-linejoin="round">
+    <path d="M30 72h20l40 40v16l15 15v80l77 77M28 123h12l47 47v69l75 75M29 174h17l31 31v38l67 67M30 225h20l34 34h32l45 45M28 276h96l40 40M32 327h18l41 41h41l23-23M30 378h16l42-42h47l14-14M31 429h105l47-47"/>
+    <path d="M332 72h-61l-42 42v84l-32 32v44M331 174h-48l-32 32v63l-22 22M330 225h-20l-36 36h-35l-21 21M329 276h-16l-27 27h-46M331 327h-31l-14-14h-50M330 378h-31l-34-34h-24l-32-32M333 429h-42l-65-65M322 420h-29l-61-61"/>
+    <path d="M114 396h37l28-28m-65 36h40l32-32M179 453v-22l23-23v-34M50 404h-9l-12 12M187 147v95l13 13v12M194 147v93l13 13v24"/>
+  </g>
+  <use xlink:href="#row"/>
+  <use xlink:href="#row" transform="translate(360) scale(-1 1)"/>
+  <use xlink:href="#via" x="75" y="98"/>
+  <use xlink:href="#via" x="78" y="134"/>
+  <use xlink:href="#via" x="303" y="346"/>
+  <use xlink:href="#via" x="184" y="406"/>
+  <use xlink:href="#via" x="120" y="347"/>
+  <g color="#bd9659">
+    <use xlink:href="#cap" x="48" y="113"/>
+    <use xlink:href="#cap" x="283" y="87"/>
+    <use xlink:href="#cap" x="283" y="100" color="#353939"/>
+    <use xlink:href="#cap" x="48" y="83" color="#353939"/>
+    <use xlink:href="#cap" x="48" y="96" color="#353939"/>
+    <use xlink:href="#cap" x="48" y="70" color="#353939"/>
+    <use xlink:href="#cap" x="48" y="57" color="#353939"/>
+    <use xlink:href="#cap" x="47" y="130" color="#353939"/>
+    <use xlink:href="#cap" x="48" y="247" color="#353939"/>
+    <use xlink:href="#cap" x="50" y="334" color="#353939"/>
+    <use xlink:href="#cap" x="123" y="264"/>
+    <use xlink:href="#cap" x="169" y="249"/>
+    <use xlink:href="#cap" x="233" y="253"/>
+    <use xlink:href="#cap" x="233" y="266" color="#353939"/>
+    <use xlink:href="#cap" x="279" y="314"/>
+    <use xlink:href="#cap" x="279" y="327" color="#353939"/>
+    <use xlink:href="#cap" x="129" y="380"/>
+    <use xlink:href="#cap" x="231" y="385"/>
+    <use xlink:href="#cap" x="231" y="398" color="#353939"/>
+    <use xlink:href="#cap" transform="translate(165 395) rotate(90)"/>
+    <use xlink:href="#cap" transform="translate(224 412) rotate(45)" color="#353939"/>
+    <use xlink:href="#cap" transform="translate(273 375) rotate(90)" color="#353939"/>
+    <use xlink:href="#cap" transform="translate(304 249) rotate(90)" color="#353939"/>
+  </g>
+  <g fill="#f5f6ed" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle">
+    <text x="298" y="79">5V</text>
+    <text x="298" y="130">G</text>
+    <text x="298" y="181">3.3</text>
+    <text x="18" y="471">21</text>
+    <text x="341" y="471">0</text>
+    <text transform="translate(66 216) rotate(-90)" font-size="17">BOOT</text>
+    <text transform="translate(300 216) rotate(-90)" font-size="17">RST</text>
+  </g>
+  <g>
+    <rect x="78" y="58" width="204" height="30" rx="7" fill="url(#tin)"/>
+    <rect x="78" y="127" width="204" height="32" rx="7" fill="url(#tin)"/>
+    <path d="M111 162h139" stroke="url(#gold)" stroke-dasharray="6 4" stroke-width="19"/>
+    <rect x="85" y="6" width="190" height="155" rx="5" fill="#10120f"/>
+    <path fill="url(#steel)" stroke="#616661" stroke-width="1.4" d="M88 3h184l2 3v148h-26v-19h-38v7h23v12H127v-12h23v-7h-38v19H86V6Z"/>
+    <path d="M88 6h184v122H88Z" fill="url(#brushed)"/>
+    <path d="M88 5h184" stroke="#fff" stroke-width="4"/>
+    <path d="M92 10h176" stroke="#838783" stroke-width="2"/>
+    <path d="M106 150h-8V43m162 107h4V43" stroke="#fff" stroke-width="2" opacity=".5" fill="none"/>
+    <path d="M116 155v-16h28m100 16v-16h-28" fill="none" stroke="#303331" stroke-width="4"/>
+  </g>
+  <use xlink:href="#key" x="126" y="214"/>
+  <use xlink:href="#key" x="236" y="214"/>
+  <g transform="translate(45 266)">
+    <path d="M9 0v63M49 0v63M29 0v29" stroke="url(#tin)" stroke-width="11"/>
+    <rect width="59" height="31" y="15" rx="3" fill="url(#black)" stroke="#0c0e0d" stroke-width="2"/>
+    <path d="M5 17h47" stroke="#767a74"/>
+    <circle r="2.5" cx="8" cy="22" fill="#131714"/>
+  </g>
+  <g transform="translate(193 329) rotate(45)">
+    <use xlink:href="#pins" x="-38.5" y="-54"/>
+    <use xlink:href="#pins" x="-38.5" y="54"/>
+    <use xlink:href="#pins" x="-38.5" y="-54" transform="rotate(90)"/>
+    <use xlink:href="#pins" x="-38.5" y="54" transform="rotate(90)"/>
+    <rect x="-50" y="-50" width="100" height="100" fill="url(#black)" rx="2" stroke="#101211" stroke-width="1.5"/>
+    <path d="M-49 48v-97h97" stroke="#737671" fill="none"/>
+    <circle r="5.5" fill="#1b1e1e" stroke="#80817b" cx="39" cy="39"/>
+    <g transform="rotate(180)" fill="#a4a7a0">
+      <text text-anchor="middle" y="14" font-size="14" font-weight="600" font-family="Arial, sans-serif">ESP32-C3</text>
+      <path d="M-16-19a16 16 0 1 1 16 16m-16-12a12 12 0 0 1 12 12m-12-6a6 6 0 0 1 6 6m-6-18a18 18 0 0 1 18 18" stroke="#a4a7a0" stroke-width="2" fill="none"/>
+    </g>
+  </g>
+  <g transform="translate(60 365)">
+    <rect width="67" height="45" fill="url(#gold)" rx="3"/>
+    <rect x="1" y="3" width="65" height="39" fill="url(#tin)" stroke="#7d7b75" rx="3"/>
+    <rect x="6" y="7" width="55" height="30" fill="url(#steel)" stroke="#96988c" rx="5"/>
+    <circle cx="13" cy="30" r="2" fill="#888981"/>
+  </g>
+  <rect x="256" y="257" width="32" height="15" rx="2" fill="url(#tin)"/>
+  <rect x="263" y="257" width="18" height="15" fill="#e5eadb"/>
+  <rect x="266" y="261" width="12" height="7" fill="#495dca"/>
+  <rect x="49" y="145" width="17" height="29" fill="url(#gold)"/>
+  <rect x="50" y="151" width="15" height="16" fill="#dce4da"/>
+  <rect x="54" y="154" width="7" height="10" fill="#b03829"/>
+  <g transform="translate(180 463) rotate(180)">
+    <rect x="-71" y="-21" width="142" height="42" fill="url(#gold)"/>
+    <rect x="-61" y="-20" width="122" height="40" fill="#b13023"/>
+    <path d="M-53-19v38h31v-38" fill="url(#tin)"/>
+    <path d="M-16 16v-32H2v32h18v-32h18v32h14v-32" stroke="#771913" fill="none" stroke-width="3"/>
+    <text font-family="Arial, sans-serif" font-weight="700" font-size="29" fill="#f4e4d7" text-anchor="middle" y="10">C3</text>
+  </g>
+  <rect x="3" y="42" width="354" height="445" opacity=".1" filter="url(#texture)"/>
+</svg>

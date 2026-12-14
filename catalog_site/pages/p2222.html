@@ -1,0 +1,89 @@
+<main class="po">
+  <section class="po-main" aria-label="Transistor pinout">
+    <div class="po-intro">
+      <p class="po-tag">HXY <i></i> TO-92 <i></i> NPN transistor</p>
+      {{intro}}
+    </div>
+{{transistor}}
+    <div class="po-guide">
+      <div class="po-cols"><span>Pin</span><span>Low-side switch wiring</span></div>
+      <div class="po-rows">
+        <details data-pin="1" name="lead" id="po-detail1">
+          <summary><b>1</b><strong>Emitter</strong><span>To ground</span></summary>
+          <p>Connect the emitter to the common ground shared by the control signal and the load supply.</p>
+        </details>
+        <details data-pin="2" name="lead" id="po-detail2">
+          <summary><b>2</b><strong>Base</strong><span>Input through a resistor</span></summary>
+          <p>
+            Use a resistor to limit base current. HXY specifies a 15 mA base current for its 150 mA saturation test. Check your controller’s output limit before driving the base.
+          </p>
+        </details>
+        <details data-pin="3" name="lead" id="po-detail3">
+          <summary><b>3</b><strong>Collector</strong><span>To the load</span></summary>
+          <p>
+            Connect the load between its positive supply and the collector. When the transistor turns on, current flows
+            from the load to ground through the emitter.
+          </p>
+        </details>
+      </div>
+      <div class="po-actions">
+        <a href="#sourcing">Stock &amp; pricing ↓</a>
+        <a href="https://datasheet.lcsc.com/datasheet/pdf/1da405ef7db84bf64cc64b3aa862e099.pdf" target="_blank" rel="noopener"
+          >HXY datasheet <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
+        ></a>
+      </div>
+    </div>
+  </section>
+  <div id="part" class="market-module">
+    <div id="sourcing">
+      HXY 2N2222A <a href="/parts/?q=C20616319">C20616319 ↗</a><span>JLCPCB · {{date}}</span>
+    </div>
+    {{supply}}
+  </div>
+  <div class="po-bottom">
+    <section>
+      <h2>Electrical limits</h2>
+      <p>Absolute maximum ratings at 25 °C. Treat each as a separate limit. Check dissipation and available base drive before choosing the load.</p>
+      <table>
+        <tbody>
+          <tr>
+            <th scope="row">Collector to emitter</th>
+            <td>V<sub>CEO</sub></td>
+            <td>40 V</td>
+          </tr>
+          <tr>
+            <th scope="row">Collector to base</th>
+            <td>V<sub>CBO</sub></td>
+            <td>75 V</td>
+          </tr>
+          <tr>
+            <th scope="row">Emitter to base</th>
+            <td>V<sub>EBO</sub></td>
+            <td>6 V</td>
+          </tr>
+          <tr>
+            <th scope="row">Continuous collector current</th>
+            <td>I<sub>C</sub></td>
+            <td>600 mA</td>
+          </tr>
+        </tbody>
+      </table>
+      <a href="https://datasheet.lcsc.com/datasheet/pdf/1da405ef7db84bf64cc64b3aa862e099.pdf#page=1" target="_blank" rel="noopener"
+        >HXY 2N2222A · p. 1 ↗</a
+      >
+    </section>
+    <section>
+      <h2>Check the prefix before wiring</h2>
+      <p>Look up the full part number and manufacturer on the bag or reel. Two TO-92 transistors with similar markings can have opposite lead orders.</p>
+      <table>
+        <thead><tr><th scope="col">Manufacturer and part</th><th scope="col">Pin 1</th><th scope="col">Pin 3</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">HXY 2N2222A</th><td>Emitter</td><td>Collector</td></tr>
+          <tr><th scope="row">onsemi P2N2222A</th><td>Collector</td><td>Emitter</td></tr>
+        </tbody>
+      </table>
+      <a href="https://www.onsemi.com/download/data-sheet/pdf/p2n2222a-d.pdf">onsemi case 29, style 17 ↗</a>
+      <a href="/parts/2n3904/">See the onsemi 2N3904 pinout →</a>
+    </section>
+  </div>
+</main>

@@ -1,0 +1,119 @@
+[nano]
+left = [
+  ["D1", "TX", "io", "The Nano sends 5 V serial data here. Connect to the other device’s RX and check its voltage tolerance. USB serial uses this line too."],
+  ["D0", "RX", "io", "Serial input from the other device’s TX. Disconnect anything driving D0 if a sketch fails to upload over USB."],
+  ["RESET", "RST", "control", "Pull low briefly to restart the sketch. Both RESET pins and the onboard button share this signal."],
+  ["GND", "0 V", "ground", "Connect the ground of a serial device here so both devices share a voltage reference."],
+  ["D2", "INT0", "io", "External interrupt 0. Use digitalPinToInterrupt(2) when a switch or sensor needs to interrupt the sketch."],
+  ["D3", "PWM", "io", "Timer 2 PWM output and external interrupt 1. Use digitalPinToInterrupt(3) for a second interrupt input."],
+  ["D4", "GPIO", "io", "A general digital pin on PD4. For a pushbutton, use INPUT_PULLUP and connect the switch between D4 and GND."],
+  ["D5", "PWM", "io", "Timer 0 PWM output OC0B. Use analogWrite(5, value) for a duty cycle from 0 to 255."],
+  ["D6", "PWM", "io", "Timer 0 PWM output OC0A. It shares the timer with D5, so changing the timer frequency affects both pins."],
+  ["D7", "GPIO", "io", "Digital I/O on PD7. It can also serve as the negative input to the analog comparator. Use an A pin for analogRead()."],
+  ["D8", "ICP1", "io", "The Timer 1 input capture pin can timestamp pulse edges in hardware. It also works as ordinary digital I/O."],
+  ["D9", "PWM", "io", "Timer 1 PWM output OC1A. Check for libraries using Timer 1 if PWM stops working on D9 and D10."],
+  ["D10", "SS", "io", "Hardware SPI chip select and Timer 1 PWM output. For a single SPI peripheral, wire its CS pin here and configure D10 as an output."],
+  ["D11", "MOSI", "io", "SPI data from the Nano to the peripheral, also called COPI. This pin also supports Timer 2 PWM."],
+  ["D12", "MISO", "io", "SPI data back to the Nano, also called CIPO. Connect to the peripheral’s data output."],
+]
+right = [
+  ["VIN", "7–12 V", "power", "External input to the onboard regulator. Connect a 7–12 V supply here and its negative terminal to the adjacent GND."],
+  ["GND", "0 V", "ground", "Ground return beside VIN. Both GND headers connect to the same net."],
+  ["RESET", "RST", "control", "Connect a momentary switch from RESET to GND for an external reset button. The opposite RESET pin is on the same net."],
+  ["5V", "Power", "power", "The board’s 5 V rail. Use it for low-current peripherals rated for 5 V. Applying VIN voltage here bypasses the regulator and can damage the board."],
+  ["A7", "ADC7", "io", "Analog input only. Use analogRead(A7) for a voltage reading. A7 has no digital output or internal pull-up."],
+  ["A6", "ADC6", "io", "Analog input only. A6 can read a potentiometer, but a digital sensor or a pushbutton using INPUT_PULLUP needs a different pin."],
+  ["A5", "SCL", "io", "I²C clock for Wire. Connect to SCL. A5 also serves as ADC5 or digital pin D19 when the bus is unused."],
+  ["A4", "SDA", "io", "I²C data for Wire. Connect to SDA. A4 also serves as ADC4 or digital pin D18 when the bus is unused."],
+  ["A3", "ADC3", "io", "Analog channel 3 or digital pin D17. This is the last general analog pin before the A4 and A5 pair used for I²C."],
+  ["A2", "ADC2", "io", "Analog channel 2 or digital pin D16. Use analogRead(A2) for a sensor with a voltage output."],
+  ["A1", "ADC1", "io", "Analog channel 1 or digital pin D15. It shares the selected voltage reference with all seven other analog inputs."],
+  ["A0", "ADC0", "io", "Analog channel 0 or digital pin D14. Connect a potentiometer’s wiper here and its outer terminals to 5V and GND."],
+  ["AREF", "Ref", "control", "Analog reference input. Leave open for the default reference. For an external reference, select EXTERNAL with analogReference() before the first analogRead()."],
+  ["3V3", "50 mA", "power", "3.3 V output with a 50 mA limit. The Nano’s digital pins still use 5 V logic when a sensor is powered here."],
+  ["D13", "SCK", "io", "SPI clock and LED_BUILTIN. The onboard LED may flicker during SPI transfers because it shares the clock signal."],
+]
+interfaces = [
+  ["I²C", "SDA A4 · SCL A5", ["A4", "A5"]],
+  ["UART", "TX D1 · RX D0", ["D1", "D0"]],
+  ["SPI", "MOSI D11 · MISO D12 · SCK D13 · SS D10", ["D11", "D12", "D13", "D10"]],
+  ["ADC", "A0–A7 · 10-bit readings", ["A0", "A1", "A2", "A3", "A4", "A5", "A6", "A7"]],
+  ["PWM", "D3 · D5 · D6 · D9 · D10 · D11", ["D3", "D5", "D6", "D9", "D10", "D11"]],
+]
+notes = [
+  ["Board check", "The classic A000005 has Mini-B USB beside D12 and D13. The six-pin ICSP header sits at the opposite end, between D1 and VIN. Other Nano models have different electrical limits."],
+  ["5 V logic", "Check that a sensor accepts 5 V signals even if it takes 3.3 V power. Use a level shifter for 3.3 V-only inputs. Arduino specifies 20 mA per I/O pin and 50 mA total from 3V3."],
+  ["Analog pins", "A0–A5 double as D14–D19. A6 and A7 only measure voltage. With the default reference, analogRead() returns 0–1023 over the range from ground to the supply voltage."],
+  ["USB uploads", "The USB bridge shares D0 and D1 with Serial. If uploads fail, disconnect serial peripherals from those pins and retry with a Mini-B data cable."],
+]
+sources = [
+  ["Arduino Nano A000005", "https://docs.arduino.cc/hardware/nano/"],
+  ["Arduino pinout PDF", "https://docs.arduino.cc/resources/pinouts/A000005-full-pinout.pdf"],
+  ["Arduino specifications", "https://store.arduino.cc/products/arduino-nano"],
+  ["Arduino schematic", "https://docs.arduino.cc/resources/schematics/A000005-schematics.pdf"],
+]
+
+[devkit]
+left = [
+  ["3V3", "Power", "power", "Regulated 3.3 V rail. With Micro-USB connected, use this rail to power small 3.3 V sensors. Never feed 5 V here."],
+  ["EN", "Reset", "control", "Chip enable, also called CHIP_PU. Pull EN low and release it to restart the ESP32, just like pressing the EN button."],
+  ["VP", "ADC1_CH0", "io", "GPIO36 is input only. It can read an analog sensor while Wi-Fi is active. A digital switch here needs an external pull-up or pull-down."],
+  ["VN", "ADC1_CH3", "io", "GPIO39 is an independent input. Use it for an analog sensor referenced to GND. It has no internal pull-up or pull-down."],
+  ["IO34", "ADC1_CH6", "io", "GPIO34 is input only and works with ADC1 during Wi-Fi use. Fit an external resistor if your sensor leaves the input floating."],
+  ["IO35", "ADC1_CH7", "io", "GPIO35 is input only, without internal pulls. For a button to ground, add an external pull-up to 3V3."],
+  ["IO32", "ADC1_CH4", "io", "GPIO32 supports analog input, digital I/O and capacitive touch channel 9. A useful ADC1 input when Wi-Fi is on."],
+  ["IO33", "ADC1_CH5", "io", "GPIO33 supports analog input, digital I/O and capacitive touch channel 8. It can drive an output, unlike IO34 and IO35."],
+  ["IO25", "DAC1", "io", "GPIO25 can generate an analog voltage on DAC channel 1. Its analog input is ADC2 channel 8, which shares hardware with Wi-Fi."],
+  ["IO26", "DAC2", "io", "GPIO26 is the second analog voltage output. For analog input it uses ADC2 channel 9. Use an ADC1 pin for readings with Wi-Fi."],
+  ["IO27", "Touch 7", "io", "GPIO27 supports touch channel 7, digital I/O and ADC2 channel 7. Digital use is available while Wi-Fi runs."],
+  ["IO14", "TMS", "io", "GPIO14 carries JTAG mode select or the HSPI clock. Keep it free when debugging with an external JTAG probe."],
+  ["IO12", "Strap", "boot", "A high level on GPIO12 at reset can select 1.8 V for the flash supply and prevent booting. Avoid peripherals that pull it high during reset."],
+  ["GND", "0 V", "ground", "Ground on the left header, between IO12 and IO13. All three GND pins share the same reference."],
+  ["IO13", "TCK", "io", "GPIO13 can carry HSPI MOSI or the JTAG clock. It also supports touch channel 4 and ADC2 channel 4."],
+  ["D2", "NC", "reserved", "Flash data 2 on the generic board drawing. The 32UE module keeps GPIO9 internal. Leave this header open."],
+  ["D3", "NC", "reserved", "Flash data 3. The 32UE module does not expose GPIO10 here. Leave this header open."],
+  ["CMD", "NC", "reserved", "The module keeps the GPIO11 flash command line internal. Leave CMD open."],
+  ["5V", "Power", "power", "To supply the board here, disconnect Micro-USB first and connect a regulated 5 V source between 5V and GND."],
+]
+right = [
+  ["GND", "0 V", "ground", "Ground nearest the antenna end on the right header. Use this return for a nearby peripheral."],
+  ["IO23", "MOSI", "io", "GPIO23 sends SPI data from the ESP32 to a peripheral. Connect to the display or sensor’s data input, often marked DIN or SDI."],
+  ["IO22", "SCL", "io", "GPIO22 is the default I²C clock in the generic Arduino ESP32 variant. Check that the sensor’s SCL pull-up goes to 3.3 V."],
+  ["TX", "GPIO1", "io", "UART0 transmit goes to the USB bridge. Startup messages appear here. Use IO17 for a separate serial device."],
+  ["RX", "GPIO3", "io", "UART0 receive is driven by the USB bridge during flashing. An external transmitter on RX can block uploads."],
+  ["IO21", "SDA", "io", "GPIO21 is the default I²C data line in the generic Arduino ESP32 variant. Connect to SDA and use IO22 for SCL."],
+  ["GND", "0 V", "ground", "Ground beside IO21 and IO19. Connect the sensor ground here when wiring I²C or SPI."],
+  ["IO19", "MISO", "io", "GPIO19 receives SPI data from a peripheral. Connect to its data output, often marked SDO. Write-only displays may omit this signal."],
+  ["IO18", "SCK", "io", "GPIO18 supplies the SPI clock in the generic Arduino ESP32 variant. Connect it to the peripheral’s SCK or CLK pin."],
+  ["IO5", "SS", "boot", "GPIO5 is the usual SPI chip select and a startup strap for SDIO timing. Keep it high through reset when using an active-low chip select."],
+  ["IO17", "TX2", "io", "Set UART2 TX to GPIO17 and connect it to the peripheral’s RX. This 32UE board has no PSRAM using these pins."],
+  ["IO16", "RX2", "io", "Set UART2 RX to GPIO16 and connect it to the peripheral’s 3.3 V TX. Check the module first because some PSRAM variants reserve IO16."],
+  ["IO4", "Touch 0", "io", "GPIO4 supports touch channel 0, digital I/O and ADC2 channel 0. For analog readings during Wi-Fi use, choose ADC1 instead."],
+  ["IO0", "BOOT", "boot", "The BOOT button pulls GPIO0 low. Hold BOOT, tap EN, then release BOOT to enter the serial downloader."],
+  ["IO2", "Strap", "boot", "Leave GPIO2 floating or low to enter the serial downloader. A sensor pulling it high may prevent uploads."],
+  ["IO15", "Strap", "boot", "Pulling GPIO15 low at reset silences the ROM boot log. This pin also serves as JTAG TDO and touch channel 3."],
+  ["D1", "NC", "reserved", "Flash data 1. GPIO8 stays inside the 32UE module. Leave this pin open and use TX for UART0 transmit."],
+  ["D0", "NC", "reserved", "Flash data 0. GPIO7 stays inside the 32UE module. For GPIO0, use IO0 further up this header."],
+  ["CLK", "NC", "reserved", "The flash clock on GPIO6 is internal to the 32UE module. Use IO18 for the external SPI clock."],
+]
+interfaces = [
+  ["I²C", "SDA IO21 · SCL IO22", ["IO21", "IO22"]],
+  ["UART", "UART2 TX IO17 · RX IO16", ["IO17", "IO16"]],
+  ["SPI", "MOSI IO23 · MISO IO19 · SCK IO18 · SS IO5", ["IO23", "IO19", "IO18", "IO5"]],
+  ["ADC", "ADC1 · VP, VN, IO32–IO35", ["VP", "VN", "IO32", "IO33", "IO34", "IO35"]],
+  ["DAC", "DAC1 IO25 · DAC2 IO26", ["IO25", "IO26"]],
+]
+notes = [
+  ["Board check", "The 38-pin ESP32-DevKitC-32UE uses an ESP32-WROOM-32UE module with 4 MB flash and an external antenna connector. Attach a suitable 2.4 GHz antenna before radio use."],
+  ["One supply", "Choose Micro-USB, 5V and GND, or regulated 3V3 and GND. Never connect multiple supplies at once. All GPIO signals use 3.3 V logic."],
+  ["Bus pins", "I²C and SPI follow the generic Arduino ESP32 pin map. Set UART2 explicitly to TX 17 and RX 16 to leave UART0 free for USB uploads and logs."],
+  ["Analog and Wi-Fi", "Use ADC1 while Wi-Fi is active. VP, VN, IO34 and IO35 are inputs only and have no internal pull resistors. IO32 and IO33 support both input and output."],
+  ["Flash pins", "D0–D3, CMD and CLK appear on the generic V4 header diagram. The 32UE module keeps these six flash lines internal, so leave their header positions open."],
+]
+sources = [
+  ["Espressif V4 board guide", "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html"],
+  ["ESP32-WROOM-32UE datasheet", "https://documentation.espressif.com/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf#page=12"],
+  ["GPIO restrictions", "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/gpio.html"],
+  ["Boot mode selection", "https://docs.espressif.com/projects/esptool/en/latest/esp32/advanced-topics/boot-mode-selection.html"],
+  ["Arduino ESP32 pin map", "https://github.com/espressif/arduino-esp32/blob/master/variants/esp32/pins_arduino.h"],
+]
