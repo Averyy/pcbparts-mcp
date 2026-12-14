@@ -276,7 +276,6 @@
 {"l":"C590408","m":"1-487545-2","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C590423","m":"1-163038-0","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C590442","m":"520212-1","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
-{"l":"C590457","m":"1658691-1","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C590520","m":"1-1971773-3","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C590581","m":"1744036-5","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C591501","m":"2007132-1","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
@@ -407,6 +406,7 @@
 {"l":"C4460186","m":"HR30-8R-12SC(31)","f":"HRS(Hirose)","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0,"n":1}
 {"l":"C4462385","m":"RP13A-12RA-20PC(71)","f":"HRS(Hirose)","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C4462801","m":"DEU-9PF-F0","f":"JAE Electronics","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0,"n":1}
+{"l":"C4464251","m":"RTS6BS14N19SHEC03","f":"Amphenol ICC","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C4464373","m":"HR10A-7P-4SC(73)","f":"HRS(Hirose)","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C5118717","m":"CS-63N005","f":"JST","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C5118731","m":"HILR-02VF-2-R","f":"JST","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
@@ -620,7 +620,6 @@
 {"l":"C17633021","m":"926500-1","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C17641535","m":"353251-1","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C17642242","m":"1544351-1","f":"TE Connectivity","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0,"n":1}
-{"l":"C17646564","m":"17700005004","f":"Harting Tech","p":"-","t":"e","c":2143,"d":"- Connector Housings ROHS","a":[],"x":0}
 {"l":"C17688075","m":"TSDF-07-D-S","f":"Samtec","p":"P=1.27mm","t":"e","c":2143,"d":"-55℃~+125℃ 1.27mm 2 2x7P 7 Black LCP Non-Latching UL94V-0 Without Fins P=1.27mm Connector Housings ROHS","a":[["Holes Structure","2x7P"],["Operating Temperature","-55℃~+125℃"],["Number of Rows","2"],["With Wings","Without Fins"],["Flame Retardant Rating","UL94V-0"],["With Locker","Non-Latching"],["Color","Black"],["Pitch","1.27mm"],["Plastic Material","LCP"],["Number of PINs Per Row","7"]],"x":0}
 {"l":"C17701737","m":"GT17HSK-4S-HU","f":"HRS(Hirose)","p":"Plugin","t":"e","c":2143,"d":"Plugin Connector Housings ROHS","a":[],"x":0}
 {"l":"C18212231","m":"U90A1111001","f":"Amphenol ICC","p":"Plugin","t":"e","c":2143,"d":"插件 Connector Housings ROHS","a":[],"x":0}
