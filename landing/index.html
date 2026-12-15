@@ -4,7 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#0b1a12">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#eff3e9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141716">
+<script>
+try {
+  const scheme = localStorage.getItem("pcbparts-theme")
+  if (scheme === "light" || scheme === "dark") {
+    document.documentElement.dataset.scheme = scheme
+    document.querySelector('meta[name="color-scheme"]').content = scheme
+    const [light, dark] = document.querySelectorAll('meta[name="theme-color"]')
+    light.content = dark.content = scheme === "light" ? light.content : dark.content
+  }
+} catch {}
+</script>
 <meta name="description" content="Connect PCB Parts MCP to your AI assistant. Search 650K+ JLCPCB parts, check Mouser and DigiKey pricing, compare alternatives and check pinouts.">
 <title>PCB Parts MCP | Electronic component search for AI coding tools</title>
 <link rel="canonical" href="https://pcbparts.dev/">
@@ -41,11 +54,11 @@
 <link rel="preload" as="fetch" href="/mcp/catalog/search?q=ESP32-S3-WROOM-1" crossorigin>
 <link rel="preload" as="font" href="/home/assets/ibm-plex-sans.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="/home/assets/space-mono.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/home/home.css?v=d223c557268c">
-<link rel="stylesheet" href="/home/chrome.css?v=e7296aa590a6">
+<link rel="stylesheet" href="/home/home.css?v=9fc260b824b7">
+<link rel="stylesheet" href="/home/chrome.css?v=74a2a1ccaeec">
 <noscript><style>.parts,#demo,.choices,.example,[data-copy],.cta,footer button{display:none!important}.method[hidden]{display:block!important}</style></noscript>
-<script defer src="/home/home.js?v=1a658e135b89"></script>
-<script defer src="/home/chrome.js?v=c0679b5291ec"></script>
+<script defer src="/home/home.js?v=de7255f4ff91"></script>
+<script defer src="/home/chrome.js?v=b5cc5e8b8649"></script>
 </head>
 <body data-theme="conveyor" data-layout="arc">
 <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
@@ -96,6 +109,12 @@
 <header class="site-header">
   <div class="site-bar">
     <a class="site-brand" href="/"><img src="/home/assets/pcb.svg" width="46" height="46" alt="">PCB Parts MCP</a>
+    <button class="theme-toggle" type="button" hidden>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path class="moon" d="M20.8 14.4A9 9 0 0 1 9.6 3.2a9 9 0 1 0 11.2 11.2Z"/>
+        <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+      </svg>
+    </button>
     <nav class="site-nav" aria-label="Site">
       <a class="part-search" href="/parts/">Part search</a>
       <details class="site-guides"><summary>Guides</summary><div class="guide-menu"><section><strong>Boards &amp; controllers</strong><a href="/parts/esp32-c3-supermini/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#supermini"/></svg><span>ESP32-C3 SuperMini<small>USB-C board pinout</small></span></a><a href="/parts/esp32-devkitc-v4/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#devkit"/></svg><span>ESP32-DevKitC V4<small>32UE module · 38 pins</small></span></a><a href="/parts/arduino-nano/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#nano"/></svg><span>Arduino Nano<small>Classic A000005 · 30 pins</small></span></a><a href="/parts/esp32-s3-wroom-1-n16r8/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#component"/></svg><span>ESP32-S3-WROOM-1<small>N16R8 module pinout</small></span></a><a href="/parts/rp2040-crystal/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#boards"/></svg><span>RP2040<small>12 MHz crystal circuit</small></span></a></section>
@@ -105,10 +124,26 @@
       <a class="wide" href="/#tools">Tools</a>
       <a class="wide" href="https://github.com/Averyy/pcbparts-mcp" target="_blank" rel="noopener">GitHub <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </nav>
-    <details class="site-menu"><summary>Menu</summary><div class="menu-panel"><nav aria-label="Menu"><a href="/parts/">Part search</a><a href="/parts/mouser-digikey-mcp/">Distributors</a><a href="/#tools">Tools</a><a href="/#connect">Setup guides</a><a href="https://github.com/Averyy/pcbparts-mcp" target="_blank" rel="noopener">GitHub</a></nav><section><strong>Boards &amp; controllers</strong><a href="/parts/esp32-c3-supermini/">ESP32-C3 SuperMini</a><a href="/parts/esp32-devkitc-v4/">ESP32-DevKitC V4</a><a href="/parts/arduino-nano/">Arduino Nano</a><a href="/parts/esp32-s3-wroom-1-n16r8/">ESP32-S3-WROOM-1</a><a href="/parts/rp2040-crystal/">RP2040</a></section>
-<section><strong>Home sensors</strong><a href="/parts/ld2410/">LD2410B / LD2410C</a><a href="/parts/bme280/">BME280</a><a href="/parts/dht11/">DHT11</a><a href="/parts/ds18b20/">DS18B20</a><a href="/parts/scd4x/">SCD40 / SCD41</a><a href="/parts/bh1750/">BH1750</a></section>
-<section><strong>Analog &amp; drivers</strong><a href="/parts/2n3904/">2N3904</a><a href="/parts/2n2222a/">2N2222A</a><a href="/parts/drv8833/">DRV8833</a><a href="/parts/28byj-48/">28BYJ-48</a><a href="/parts/kicad-footprints/">LM358</a></section></div></details>
     <a class="site-connect" href="/#setup" data-open="setup"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 7 7-7 7m9-1h7"/></svg><span>Connect<span class="long"> to MCP</span></span></a>
+    <details class="site-menu">
+      <summary aria-label="Menu"><span>Menu</span></summary>
+      <div class="menu-panel">
+        <nav aria-label="Menu">
+          <a href="/parts/">Part search</a>
+          <a href="/parts/mouser-digikey-mcp/">Distributors</a>
+          <a href="/#tools">Tools</a>
+          <a href="/#connect">Setup guides</a>
+          <a href="https://github.com/Averyy/pcbparts-mcp" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+        <div class="menu-guides">
+          <strong>Guides</strong>
+          <details name="guides"><summary>Boards &amp; controllers</summary><a href="/parts/esp32-c3-supermini/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#supermini"/></svg><span>ESP32-C3 SuperMini<small>USB-C board pinout</small></span></a><a href="/parts/esp32-devkitc-v4/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#devkit"/></svg><span>ESP32-DevKitC V4<small>32UE module · 38 pins</small></span></a><a href="/parts/arduino-nano/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#nano"/></svg><span>Arduino Nano<small>Classic A000005 · 30 pins</small></span></a><a href="/parts/esp32-s3-wroom-1-n16r8/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#component"/></svg><span>ESP32-S3-WROOM-1<small>N16R8 module pinout</small></span></a><a href="/parts/rp2040-crystal/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#boards"/></svg><span>RP2040<small>12 MHz crystal circuit</small></span></a></details>
+<details name="guides"><summary>Home sensors</summary><a href="/parts/ld2410/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#ld2410"/></svg><span>LD2410B / LD2410C<small>Radar presence · UART</small></span></a><a href="/parts/bme280/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#bme280"/></svg><span>BME280<small>Humidity &amp; pressure · I²C</small></span></a><a href="/parts/dht11/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#dht11"/></svg><span>DHT11<small>Temperature &amp; humidity</small></span></a><a href="/parts/ds18b20/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#ds18b20"/></svg><span>DS18B20<small>Temperature · 1-Wire</small></span></a><a href="/parts/scd4x/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#scd4x"/></svg><span>SCD40 / SCD41<small>CO₂ &amp; humidity · I²C</small></span></a><a href="/parts/bh1750/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#bh1750"/></svg><span>BH1750<small>Ambient light · I²C</small></span></a></details>
+<details name="guides"><summary>Analog &amp; drivers</summary><a href="/parts/2n3904/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#pinout"/></svg><span>2N3904<small>TO-92 transistor pinout</small></span></a><a href="/parts/2n2222a/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#p2222"/></svg><span>2N2222A<small>HXY TO-92 pinout</small></span></a><a href="/parts/drv8833/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#driver"/></svg><span>DRV8833<small>Dual H-bridge logic</small></span></a><a href="/parts/28byj-48/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#stepper"/></svg><span>28BYJ-48<small>Stepper &amp; ULN2003A</small></span></a><a href="/parts/kicad-footprints/"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#kicad"/></svg><span>LM358<small>Pinout &amp; KiCad footprints</small></span></a></details>
+        </div>
+        <button class="theme-toggle" type="button" role="switch" aria-checked="false" hidden>Dark mode</button>
+      </div>
+    </details>
   </div>
 </header>
 <main>
@@ -118,7 +153,7 @@
     <p id="strap">Search 650K+ electronic components by spec. Check live stock and prices at JLCPCB, Mouser and DigiKey.</p>
     <div class="quick">
       <div class="command">
-        <code id="install"><b>claude mcp add</b> <span>--transport http</span> <strong>pcbparts</strong> https://pcbparts.dev/mcp</code>
+        <code id="install"><b>claude mcp add</b> <span>--transport http</span> <strong>pcbparts</strong> <span>https://pcbparts.dev/mcp</span></code>
         <button type="button" data-copy aria-label="Copy Claude Code install command"><svg><use href="#copy"/></svg><span>Copy</span></button>
       </div>
       <a href="#connect">Other setups <svg><use href="#next"/></svg></a>
@@ -251,27 +286,29 @@
     <a class="guide" href="https://github.com/Averyy/pcbparts-mcp#self-hosting" target="_blank" rel="noopener">Self-hosting guide <svg><use href="#out"/></svg></a>
   </div>
   <div class="clients">
-    <div class="choices" aria-label="Choose an assistant" role="group">
-      <button aria-controls="cli" aria-pressed="true">Claude Code</button>
-      <button aria-controls="codex" aria-pressed="false">Codex</button>
-      <button aria-controls="antigravity" aria-pressed="false">Antigravity</button>
-      <button aria-controls="desktop" aria-pressed="false">Claude Desktop</button>
-      <button aria-controls="grok" aria-pressed="false">Grok Build</button>
+    <div id="client-tabs" class="choices" aria-label="Choose an assistant" role="tablist">
+      <button id="tab-cli" role="tab" aria-controls="cli" aria-selected="true">Claude Code</button>
+      <button id="tab-codex" role="tab" aria-controls="codex" aria-selected="false" tabindex="-1">Codex</button>
+      <button id="tab-antigravity" role="tab" aria-controls="antigravity" aria-selected="false" tabindex="-1">Antigravity</button>
+      <button id="tab-desktop" role="tab" aria-controls="desktop" aria-selected="false" tabindex="-1">Claude Desktop</button>
+      <button id="tab-grok" role="tab" aria-controls="grok" aria-selected="false" tabindex="-1">Grok Build</button>
     </div>
-    <div id="cli" class="method">
+    <button type="button" class="tab-scroll" data-step="-1" aria-controls="client-tabs" aria-label="Scroll to earlier assistants"></button>
+    <button type="button" class="tab-scroll" data-step="1" aria-controls="client-tabs" aria-label="Scroll to later assistants"></button>
+    <div id="cli" class="method" role="tabpanel" aria-labelledby="tab-cli" tabindex="0">
       <p>Run this in your terminal to add PCB Parts MCP to the current project.</p>
-      <div class="copyline"><code>claude mcp add --transport http pcbparts https://pcbparts.dev/mcp</code><button data-copy>Copy</button></div>
+      <div class="copyline"><code>claude mcp add <span>--transport</span> http pcbparts <span>https://pcbparts.dev/mcp</span></code><button data-copy>Copy</button></div>
       <p>To use it across all your projects, install for your user instead.</p>
-      <div class="copyline"><code>claude mcp add -s user --transport http pcbparts https://pcbparts.dev/mcp</code><button data-copy>Copy</button></div>
+      <div class="copyline"><code>claude mcp add <span>-s user</span> <span>--transport</span> http pcbparts <span>https://pcbparts.dev/mcp</span></code><button data-copy>Copy</button></div>
     </div>
-    <div id="codex" class="method" hidden>
+    <div id="codex" class="method" role="tabpanel" aria-labelledby="tab-codex" tabindex="0" hidden>
       <p>Run this in your terminal to add PCB Parts MCP to Codex.</p>
-      <div class="copyline"><code>codex mcp add pcbparts --url https://pcbparts.dev/mcp</code><button data-copy>Copy</button></div>
+      <div class="copyline"><code>codex mcp add pcbparts <span>--url</span> <span>https://pcbparts.dev/mcp</span></code><button data-copy>Copy</button></div>
       <p>Or add this entry to <code>~/.codex/config.toml</code>.</p>
       <div class="copyline"><code>[mcp_servers.pcbparts]
 url = "https://pcbparts.dev/mcp"</code><button data-copy>Copy</button></div>
     </div>
-    <div id="antigravity" class="method" hidden>
+    <div id="antigravity" class="method" role="tabpanel" aria-labelledby="tab-antigravity" tabindex="0" hidden>
       <p>Use <code>~/.gemini/config/mcp_config.json</code> for all projects or <code>.agents/mcp_config.json</code> in a single workspace.</p>
       <div class="copyline"><code>{
   "mcpServers": {
@@ -281,11 +318,11 @@ url = "https://pcbparts.dev/mcp"</code><button data-copy>Copy</button></div>
   }
 }</code><button data-copy>Copy</button></div>
     </div>
-    <div id="desktop" class="method" hidden>
+    <div id="desktop" class="method" role="tabpanel" aria-labelledby="tab-desktop" tabindex="0" hidden>
       <p>In Claude Desktop or claude.ai, open <strong>Customize → Connectors → + Add → Add custom connector</strong>. Name it PCB Parts and paste the server URL.</p>
       <div class="copyline"><code>https://pcbparts.dev/mcp</code><button data-copy>Copy</button></div>
     </div>
-    <div id="grok" class="method" hidden>
+    <div id="grok" class="method" role="tabpanel" aria-labelledby="tab-grok" tabindex="0" hidden>
       <p>Add the server in <code>~/.cursor/mcp.json</code> for Grok Build, formerly Cursor.</p>
       <div class="copyline"><code>{
   "mcpServers": {
@@ -303,7 +340,7 @@ url = "https://pcbparts.dev/mcp"</code><button data-copy>Copy</button></div>
    <details>
      <summary>How fresh are the stock and price figures?</summary>
      <div class="answer">
-       <p>The search demo reads the daily JLCPCB catalog for parts with at least 10 units in stock. The dates below each search show when the data was collected. Ask your assistant for a live stock check before ordering. It can also look up current prices at JLCPCB, Mouser and DigiKey.</p>
+       <p>The search demo reads the daily JLCPCB catalog for parts with at least 10 units in stock. <span class="demo-dates">The dates below each search show when the data was collected.</span><span class="search-dates"><a href="/parts/">Part search</a> shows when stock and price data were collected.</span> Ask your assistant for a live stock check before ordering. It can also look up current prices at JLCPCB, Mouser and DigiKey.</p>
      </div>
    </details>
    <details>
@@ -341,15 +378,22 @@ url = "https://pcbparts.dev/mcp"</code><button data-copy>Copy</button></div>
 </div>
 <dialog id="setup-dialog" aria-labelledby="setup-title">
  <form method="dialog"><button aria-label="Close"><svg><use href="#close"/></svg></button></form>
- <h2 id="setup-title">Connect PCB Parts MCP</h2>
+ <h2 id="setup-title" tabindex="-1">Connect <span>PCB Parts MCP</span></h2>
+ <fieldset>
+   <legend>Connection method</legend>
+   <label><input type="radio" name="command" value="project-command" checked>For the current Claude Code project</label>
+   <label><input type="radio" name="command" value="user-command">For all your Claude Code projects</label>
+   <label><input type="radio" name="command" value="codex-command">For Codex</label>
+   <label><input type="radio" name="command" value="server-url">For a custom connector, use the server URL.</label>
+ </fieldset>
  <p>For the current Claude Code project</p>
- <div class="copyline"><code>claude mcp add --transport http pcbparts https://pcbparts.dev/mcp</code><button data-copy>Copy</button></div>
+ <div class="copyline" id="project-command"><code>claude mcp add <span>--transport</span> http pcbparts <span>https://pcbparts.dev/mcp</span></code><button data-copy>Copy</button></div>
  <p>For all your Claude Code projects</p>
- <div class="copyline"><code>claude mcp add -s user --transport http pcbparts https://pcbparts.dev/mcp</code><button data-copy>Copy</button></div>
+ <div class="copyline" id="user-command"><code>claude mcp add <span>-s user</span> <span>--transport</span> http pcbparts <span>https://pcbparts.dev/mcp</span></code><button data-copy>Copy</button></div>
  <p>For Codex</p>
- <div class="copyline"><code>codex mcp add pcbparts --url https://pcbparts.dev/mcp</code><button data-copy>Copy</button></div>
+ <div class="copyline" id="codex-command"><code>codex mcp add pcbparts <span>--url</span> <span>https://pcbparts.dev/mcp</span></code><button data-copy>Copy</button></div>
  <p>For a custom connector, use the server URL.</p>
- <div class="copyline"><code>https://pcbparts.dev/mcp</code><button data-copy>Copy</button></div>
+ <div class="copyline" id="server-url"><code><span>https://pcbparts.dev/mcp</span></code><button data-copy>Copy</button></div>
  <a href="#connect">All setup guides <svg><use href="#next"/></svg></a>
  <p class="policy">By connecting, you agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms of Service</a> and <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
 </dialog>

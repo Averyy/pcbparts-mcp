@@ -38,7 +38,7 @@
     500 14px var(--sans);
 }
 .drv-by a {
-  color: #add9bb;
+  color: var(--pcb-code);
   font: 13px var(--mono);
 }
 .drv-by i {
@@ -53,9 +53,9 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  color: #d5e3db;
-  background: #11241d;
-  border: 1px solid #95b19a52;
+  color: var(--soft);
+  background: var(--surface);
+  border: 1px solid var(--rule);
   padding: 8px 13px;
   border-radius: var(--radius);
   font:
@@ -63,7 +63,7 @@
   white-space: nowrap;
 }
 .drv-source a:hover {
-  background: #1e382c;
+  background: var(--selected);
   color: var(--bright);
 }
 .drv-source svg {
@@ -85,6 +85,7 @@
   flex-direction: column;
   color: var(--ink);
   background-color: var(--cream);
+  box-shadow: 0 0 0 1px var(--rule);
   border-radius: var(--radius);
   overflow: hidden;
   position: relative;
@@ -96,7 +97,7 @@
   inset: 0;
   z-index: -1;
   background-image:
-    linear-gradient(#285f3620 1px, transparent 1px), linear-gradient(90deg, #285f3620 1px, transparent 1px);
+    linear-gradient(var(--pcb-grid) 1px, transparent 1px), linear-gradient(90deg, var(--pcb-grid) 1px, transparent 1px);
   background-size: 21px 21px;
   background-position: center;
   mask-image: linear-gradient(transparent 2%, #000a 26%, #000a 66%, transparent 88%);
@@ -105,7 +106,7 @@
 .plate-tail {
   font: 500 13px var(--mono);
   padding: 15px 20px;
-  color: #495e50;
+  color: var(--muted);
   gap: 10px;
 }
 .plate-head strong {
@@ -145,7 +146,7 @@
   font: 500 2.66cqw/1 var(--mono);
   padding-inline: 1.15%;
   transform: translateY(-50%);
-  color: #274334;
+  color: var(--soft);
 }
 #drv-pins button.right {
   right: 0;
@@ -156,34 +157,31 @@
 }
 #drv-pins button small {
   font-size: 0.83em;
-  color: #627468;
+  color: inherit;
 }
 #drv-pins button.on {
-  color: #095b34;
-  background: #c5e4cb;
+  color: var(--bright);
+  background: var(--selected);
 }
 #drv-pins button.floating {
-  background: #d0d9cf;
-  color: #314739;
+  background: var(--rule);
+  color: var(--ink);
 }
 #drv-pins button.high {
-  background: #ffda95;
-  color: #5f3300;
+  background: var(--pcb-tint);
+  color: var(--copper);
 }
 #drv-pins button:is(:hover, [aria-pressed="true"]) {
-  color: #fbfff2;
+  color: var(--paper);
   background: var(--ink);
-}
-#drv-pins button:is(:hover, [aria-pressed="true"]) small {
-  color: #a8d6ba;
 }
 .drv-readout {
   margin-top: auto;
   justify-content: start;
   gap: 15px;
   padding: 13px 20px;
-  border-top: 1px solid #0f412729;
-  background: #e2e8d8;
+  border-top: 1px solid var(--rule);
+  background: var(--pcb-board);
   min-height: 74px;
 }
 .drv-readout strong,
@@ -197,12 +195,12 @@
 }
 .drv-readout small {
   margin-top: 4px;
-  color: #475f4e;
+  color: var(--muted);
   font: 13px var(--mono);
 }
 .drv-readout p {
   font-size: 15px;
-  color: #1c3928;
+  color: var(--soft);
   line-height: 1.42;
 }
 .drv-logic {
@@ -210,7 +208,7 @@
   align-self: center;
 }
 .drv-switch {
-  border: 1px solid #aacdb13d;
+  border: 1px solid var(--rule);
   padding: 2px;
   border-radius: var(--radius);
 }
@@ -223,7 +221,7 @@
 }
 .drv-switch [aria-pressed="true"] {
   color: var(--bright);
-  background: #204831;
+  background: var(--selected);
 }
 .drv-switch button:hover {
   color: var(--copper);
@@ -260,9 +258,9 @@
   height: 34px;
   position: relative;
   font: 600 15px/32px var(--mono);
-  background: #173a28;
+  background: var(--selected);
   color: var(--bright);
-  border: 1px solid #a8d0b639;
+  border: 1px solid var(--rule);
   padding-left: 29px;
 }
 .drv-inputs i:before {
@@ -277,10 +275,10 @@
   transition: transform 0.15s;
 }
 .drv-inputs [aria-pressed="true"] i {
-  color: #ffbd62;
-  background: #452f1a;
+  color: var(--copper);
+  background: var(--pcb-tint);
   padding: 0 29px 0 0;
-  border-color: #e3ac6d62;
+  border-color: var(--copper);
 }
 .drv-inputs [aria-pressed="true"] i:before {
   transform: translateX(34px);
@@ -321,13 +319,13 @@
     500 15px var(--sans);
 }
 #drv-rows button[aria-pressed="true"] {
-  background: #9defab24;
+  background: var(--selected);
   color: var(--bright);
   box-shadow: inset 3px 0 var(--bright);
 }
 #drv-rows button:hover {
   color: var(--copper);
-  background: #f4b34c17;
+  background: var(--pcb-tint);
 }
 .drv-mode {
   gap: 14px;
@@ -341,7 +339,7 @@
   font-weight: 600;
 }
 .drv-mode span {
-  color: #d2e0d6;
+  color: var(--soft);
 }
 .drv-note {
   color: var(--quiet);

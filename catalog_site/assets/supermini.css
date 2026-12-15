@@ -45,8 +45,8 @@
   scroll-margin-top: 18px;
 }
 .sm-diagram {
-  --faint: #546858;
-  --accent: #14543b;
+  --faint: var(--muted);
+  --accent: var(--bright);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -55,7 +55,8 @@
   container-type: inline-size;
   color: var(--ink);
   background-color: var(--paper);
-  background-image: radial-gradient(#15362024 0.75px, transparent 0.9px);
+  box-shadow: inset 0 0 0 1px var(--rule);
+  background-image: radial-gradient(var(--rule) 0.75px, transparent 0.9px);
   background-size: 13px 13px;
   background-position: center;
   border-radius: var(--radius);
@@ -88,7 +89,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #b25a14;
+  background: var(--copper);
 }
 .sm-board {
   position: relative;
@@ -100,7 +101,7 @@
   height: auto;
   display: block;
   margin: auto;
-  filter: drop-shadow(1px 4px 1px #0a160f30) drop-shadow(0 9px 10px #0a160f24);
+  filter: drop-shadow(1px 4px 1px var(--pcb-shadow)) drop-shadow(0 9px 10px var(--pcb-shadow));
 }
 .sm-left,
 .sm-right {
@@ -118,7 +119,7 @@
   right: 0;
 }
 .sm-board button {
-  --line: #5f7763;
+  --line: var(--pcb-line);
   --spot: 6.29%;
   position: relative;
   display: flex;
@@ -144,7 +145,6 @@
   height: 1px;
   background: var(--line);
   flex: 1;
-  box-shadow: 0 1px #fff6;
 }
 .sm-board button::before {
   position: absolute;
@@ -175,36 +175,37 @@
   right: -1px;
   top: 50%;
   margin-top: -3.5px;
+  box-shadow: 0 0 0 1px var(--paper);
 }
 .sm-board span {
   color: var(--faint);
   min-width: 3.2em;
 }
 .sm-power b {
-  color: #974121;
+  color: var(--copper);
 }
 .sm-board button:is(:hover, .paired, [aria-pressed="true"]) {
-  --line: #0e774b;
+  --line: var(--bright);
 }
 .sm-board button:is(:hover, .paired) b {
   box-shadow: inset 0 0 0 1.5px var(--line);
-  background: #e0efdc;
+  background: var(--selected);
 }
 .sm-board button:is(:hover, .paired, [aria-pressed="true"])::after {
   height: 2px;
 }
 .sm-board button[aria-pressed="true"] b {
-  color: white;
+  color: var(--pcb-inset);
   background: var(--accent);
   box-shadow: none;
 }
 .sm-board button:is(.paired, [aria-pressed="true"])::before {
   width: 7%;
-  box-shadow: 0 0 0 2px #edffdc, 0 0 0 4px var(--accent);
+  box-shadow: 0 0 0 2px var(--pcb-inset), 0 0 0 4px var(--accent);
 }
 .sm-board button[aria-pressed="true"]::before {
-  background: #a6fbc2;
-  box-shadow: 0 0 0 3px var(--accent), 0 0 0 5px #b2ffce;
+  background: var(--pcb-inset);
+  box-shadow: 0 0 0 3px var(--accent), 0 0 0 5px var(--pcb-inset);
 }
 .sm-board button:is(.paired, [aria-pressed="true"]) span {
   color: var(--accent);
@@ -276,7 +277,7 @@
 }
 .sm-options button[aria-pressed="true"] {
   background: var(--selected);
-  border-color: #82d39e70;
+  border-color: var(--pcb-line);
   box-shadow: inset 3px 0 var(--bright);
 }
 .sm-options button[aria-pressed="true"] :is(strong, b),

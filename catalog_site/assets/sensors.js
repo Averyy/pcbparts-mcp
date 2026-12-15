@@ -137,8 +137,8 @@
     return (
       '<g transform="translate(' +
       x +
-      ' 0)"><g stroke="#0a1911" stroke-width="5"><path d="M-10 14v69M0 56v27"/></g>' +
-      ["#f3b578", "#7ce4b0", "#b9c4d4"]
+      ' 0)"><g stroke="var(--paper)" stroke-width="5"><path d="M-10 14v69M0 56v27"/></g>' +
+      ["var(--wire-power)", "var(--wire-data)", "var(--wire-ground)"]
         .map((c, j) => {
           const y = [10, 52, 70][j]
           return (
@@ -156,7 +156,7 @@
           )
         })
         .join("") +
-      '<rect x="-18" y="82" width="36" height="20" rx="5" fill="#273b35" stroke="#88988f"/><text y="96" text-anchor="middle" fill="#f1f3ea" font-size="11">P' +
+      '<rect x="-18" y="82" width="36" height="20" rx="5" fill="var(--selected)" stroke="var(--pcb-line)"/><text y="96" text-anchor="middle" fill="var(--silk)" font-size="11">P' +
       (i + 1) +
       "</text></g>"
     )

@@ -12,16 +12,29 @@
     <meta property="og:description" content="$description">
     <meta property="og:url" content="$url">
     <meta property="og:type" content="website">
-    <meta name="theme-color" content="#0a1511">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#eff3e9">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141716">
+    <script>
+    try {
+      const scheme = localStorage.getItem("pcbparts-theme")
+      if (scheme === "light" || scheme === "dark") {
+        document.documentElement.dataset.scheme = scheme
+        document.querySelector('meta[name="color-scheme"]').content = scheme
+        const [light, dark] = document.querySelectorAll('meta[name="theme-color"]')
+        light.content = dark.content = scheme === "light" ? light.content : dark.content
+      }
+    } catch {}
+    </script>
     <meta property="og:site_name" content="PCB Parts MCP">
     <meta property="og:image" content="https://pcbparts.dev/pcbparts-og.jpg?v=1">
     <meta property="og:image:alt" content="PCB Parts MCP: Electronic component search for AI coding tools">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://pcbparts.dev/pcbparts-og.jpg?v=1">
     <script type="application/ld+json">$breadcrumbs</script>
-    <link rel="stylesheet" href="/home/chrome.css?v=e7296aa590a6">
+    <link rel="stylesheet" href="/home/chrome.css?v=74a2a1ccaeec">
     $assets
-    <script defer src="/home/chrome.js?v=c0679b5291ec"></script>
+    <script defer src="/home/chrome.js?v=b5cc5e8b8649"></script>
   </head>
   <body class="$kind" data-page="$name">
     $header

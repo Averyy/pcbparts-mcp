@@ -272,7 +272,7 @@ def search_references(catalog):
     return json.dumps(lookup, ensure_ascii=False, separators=(",", ":"))
 
 
-def reference_links(with_icons):
+def reference_links(mobile=False):
     groups = []
     for group, heading in GROUPS.items():
         links = []
@@ -280,20 +280,20 @@ def reference_links(with_icons):
             if page.get("group") != group:
                 continue
             title = escape(page.get("label", page["part"]))
-            if with_icons:
-                title = (
-                    f'<svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#{name}"/></svg>'
-                    f"<span>{title}<small>{escape(page['hint'])}</small></span>"
-                )
+            title = (
+                f'<svg aria-hidden="true" viewBox="0 0 64 64"><use href="/parts/assets/parts.svg#{name}"/></svg>'
+                f"<span>{title}<small>{escape(page['hint'])}</small></span>"
+            )
             links.append(f'<a href="{page_path(page)}">{title}</a>')
-        groups.append(
-            f"<section><strong>{escape(heading)}</strong>{''.join(links)}</section>"
-        )
+        if mobile:
+            groups.append(f'<details name="guides"><summary>{escape(heading)}</summary>{"".join(links)}</details>')
+        else:
+            groups.append(f"<section><strong>{escape(heading)}</strong>{''.join(links)}</section>")
     return "\n".join(groups)
 
 
 def chrome():
-    header = template("header.inc").substitute(guides=reference_links(True), menu=reference_links(False))
+    header = template("header.inc").substitute(guides=reference_links(), menu=reference_links(mobile=True))
     footer = template("footer.inc").substitute()
     return header.strip(), footer.strip()
 

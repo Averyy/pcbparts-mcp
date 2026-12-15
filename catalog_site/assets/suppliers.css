@@ -6,8 +6,8 @@ main {
     14px/1.55 IBM,
     sans-serif;
   color: var(--silk);
-  --dim: #a9bab0;
-  --green: #a6d3b1;
+  --dim: var(--muted);
+  --green: var(--bright);
   --pad: clamp(22px, 3vw, 42px);
 }
 main :is(p, h1, h2, h3, dl, dd, fieldset) {
@@ -76,7 +76,7 @@ fieldset label,
   gap: 12px;
 }
 #prompt {
-  background: #0003;
+  background: var(--pcb-inset);
   border: 1px solid var(--rule);
   border-radius: 4px;
   padding: 14px 16px;
@@ -118,17 +118,17 @@ fieldset label,
 }
 .fields input {
   margin-top: 6px;
-  border: 1px solid #9daf9e54;
+  border: 1px solid var(--pcb-line);
   border-radius: 4px;
-  background: #0002;
+  background: var(--pcb-inset);
   width: 100%;
   padding: 8px 12px;
   font-size: 16px;
   line-height: 1.5;
 }
 .fields input:focus {
-  outline: 1px solid var(--green);
-  outline-offset: 0;
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
 }
 .fields label,
 legend {
@@ -148,7 +148,7 @@ legend {
   font-weight: 400;
   text-decoration: underline;
   text-underline-offset: 3px;
-  text-decoration-color: #93b49966;
+  text-decoration-color: var(--pcb-line);
 }
 .lookup h2 {
   margin: 24px 0 9px;
@@ -207,11 +207,11 @@ legend {
   color: var(--silk);
 }
 .tiers button:hover {
-  background: #bed8bf12;
+  background: var(--selected);
 }
 .tiers button[aria-current="true"] {
   box-shadow: inset 0 -2px var(--copper);
-  background: #d59c4910;
+  background: var(--pcb-tint);
   color: var(--copper);
 }
 .tiers button:focus-visible {
@@ -226,7 +226,7 @@ legend {
 [data-copy] {
   white-space: nowrap;
   background: var(--green);
-  color: #0a1d12;
+  color: var(--pcb-inset);
   border-radius: 4px;
   padding: 7px 14px;
   font: 600 14px IBM;
@@ -235,9 +235,9 @@ legend {
   margin-top: 12px;
 }
 #match:hover,
-[data-copy]:hover {
-  background: #c4e6cc;
-  color: #091d13;
+main button[data-copy]:hover {
+  background: var(--pcb-code);
+  color: var(--pcb-inset);
 }
 [data-copy]:disabled {
   opacity: 0.55;
@@ -412,7 +412,7 @@ fieldset input {
 }
 
 .intent {display:flex;flex-wrap:wrap;gap:7px 15px;align-items:center;justify-content:space-between;margin-top:12px;font-size:15px;color:var(--soft)}
-.intent select {font-size:15px;border-radius:5px;border:1px solid var(--rule);min-height:42px;padding:7px 12px;background:#0b1b14;color:var(--silk)}
+.intent select {font-size:15px;border-radius:5px;border:1px solid var(--pcb-line);min-height:42px;padding:7px 12px;background:var(--surface);color:var(--silk)}
 .result .intent + .row {margin-top:18px}
 .result fieldset label, .result .row button {min-height:40px}
 .result p a {color:var(--bright);text-decoration:underline;text-underline-offset:3px}

@@ -49,8 +49,8 @@ function mountStockChart(part, signal) {
     el("plot-note").textContent = stockNote + " · " + priceNote + missingNote
     const cx = x(current)
     const dots = [
-      [d.stock, y, "#98f0ae"],
-      [d.price, u, "#f2b659"],
+      [d.stock, y, "var(--leaf)"],
+      [d.price, u, "var(--gold)"],
     ].filter(([v]) => valid(v))
     const dateX = Math.min(right - 25, Math.max(left + 25, cx))
     const guides = dots
@@ -72,7 +72,7 @@ function mountStockChart(part, signal) {
           cy +
           '" r="5" fill="' +
           color +
-          '" stroke="#0b2116" stroke-width="2"/>'
+          '" stroke="var(--pcb)" stroke-width="2"/>'
         )
       })
       .join("")
@@ -81,13 +81,13 @@ function mountStockChart(part, signal) {
       cx +
       " 9 V" +
       baseline +
-      '" stroke="#c6e5c99c" stroke-dasharray="3 4"/>' +
+      '" stroke="var(--pcb-line)" stroke-dasharray="3 4"/>' +
       guides +
       '<g class="date-tag" transform="translate(' +
       dateX +
       " " +
       (baseline + 20) +
-      ')"><rect x="-28" y="-12" rx="4" width="56" height="21" fill="#d8f5dc"/><text y="3" text-anchor="middle" font-weight="600" fill="#10271b">' +
+      ')"><rect x="-28" y="-12" rx="4" width="56" height="21" fill="var(--silk)"/><text y="3" text-anchor="middle" font-weight="600" fill="var(--pcb)">' +
       shortDate(d.date) +
       "</text></g>"
   }
@@ -172,17 +172,17 @@ function mountStockChart(part, signal) {
         cy +
         " H" +
         r +
-        '" stroke="#bbf6cf29"/><text x="' +
+        '" stroke="var(--rule)"/><text x="' +
         (l - 9) +
         '" y="' +
         (cy + 4) +
-        '" text-anchor="end" fill="#a3deaf">' +
+        '" text-anchor="end" fill="var(--leaf)">' +
         stockLabel(i * stockStep) +
         '</text><text x="' +
         (r + 9) +
         '" y="' +
         (cy + 4) +
-        '" fill="#ecc284">' +
+        '" fill="var(--gold)">' +
         unitLabel(unitMin + i * unitStep) +
         "</text>"
       )
@@ -195,7 +195,7 @@ function mountStockChart(part, signal) {
         x(i) +
         '" y="' +
         (height - 8) +
-        '" fill="#adbfaf" text-anchor="middle">' +
+        '" fill="var(--muted)" text-anchor="middle">' +
         shortDate(days[i].date) +
         "</text>"
       )
@@ -223,7 +223,7 @@ function mountStockChart(part, signal) {
       segments("stock", y)
         .map((g) => {
           if (g.length === 1)
-            return '<circle cx="' + g[0][0] + '" cy="' + g[0][1] + '" r="3" fill="#8feaab"/>'
+            return '<circle cx="' + g[0][0] + '" cy="' + g[0][1] + '" r="3" fill="var(--leaf)"/>'
           const path = "M" + g.map(([a, b]) => a + " " + b).join(" L")
           return (
             '<path d="' +
@@ -234,7 +234,7 @@ function mountStockChart(part, signal) {
             g[0][0] +
             ' Z" fill="url(#leaf-fade)"/><path d="' +
             path +
-            '" fill="none" stroke="#8feaab" stroke-width="2.6"/>'
+            '" fill="none" stroke="var(--leaf)" stroke-width="2.6"/>'
           )
         })
         .join("") +
@@ -244,9 +244,9 @@ function mountStockChart(part, signal) {
           for (let i = 1; i < g.length; i++) unit += " H" + g[i][0] + " V" + g[i][1]
           const marks = g
             .filter(([a, b, d], i) => !i || d !== g[i - 1][2] || b !== g[i - 1][1])
-            .map(([a, b]) => '<circle cx="' + a + '" cy="' + b + '" r="3.4" fill="#eeb15a"/>')
+            .map(([a, b]) => '<circle cx="' + a + '" cy="' + b + '" r="3.4" fill="var(--gold)"/>')
             .join("")
-          return '<path d="' + unit + '" fill="none" stroke="#eeb15a" stroke-width="2"/>' + marks
+          return '<path d="' + unit + '" fill="none" stroke="var(--gold)" stroke-width="2"/>' + marks
         })
         .join("")
     plot.innerHTML =
@@ -254,7 +254,7 @@ function mountStockChart(part, signal) {
       width +
       " " +
       height +
-      '"><defs><linearGradient id="leaf-fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#62e696" stop-opacity=".34"/><stop offset="1" stop-color="#6cf5a0" stop-opacity=".018"/></linearGradient><pattern id="missing-day" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6L6 0" stroke="#b8cbbe" opacity=".24"/></pattern></defs>' +
+      '"><defs><linearGradient id="leaf-fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--leaf)" stop-opacity=".26"/><stop offset="1" stop-color="var(--leaf)" stop-opacity=".018"/></linearGradient><pattern id="missing-day" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6L6 0" stroke="var(--muted)" opacity=".24"/></pattern></defs>' +
       grid +
       gaps +
       '<g class="dates">' +
@@ -283,7 +283,13 @@ function mountStockChart(part, signal) {
       }
     })
     observer.observe(plot)
-    signal.addEventListener("abort", () => observer.disconnect())
+    const scheme = new MutationObserver(drawPlot)
+    scheme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-scheme"] })
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawPlot, { signal })
+    signal.addEventListener("abort", () => {
+      observer.disconnect()
+      scheme.disconnect()
+    })
     function pointer(e) {
       if (e.type === "pointerdown" && e.pointerType !== "mouse") plot.setPointerCapture(e.pointerId)
       if (offset === undefined || e.type === "pointerdown") offset = plot.getBoundingClientRect().left

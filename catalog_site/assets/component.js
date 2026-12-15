@@ -343,7 +343,7 @@
             '" r="' +
             (label === b.ref ? 5 : 1.45) +
             '" fill="' +
-            (label === b.ref ? "#febc62" : "#9bdbab") +
+            (label === b.ref ? "var(--gold)" : "var(--leaf)") +
             '"/>',
         )
         .join("")

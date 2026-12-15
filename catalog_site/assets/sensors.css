@@ -30,7 +30,7 @@
   margin-right: auto;
 }
 .signals, .yaml pre {
-  background: #06100d;
+  background: var(--pcb-inset);
   border: 1px solid var(--rule);
   border-radius: var(--radius);
 }
@@ -38,9 +38,9 @@
   margin: 0;
   padding: 19px 4% 14px;
   background:
-    radial-gradient(ellipse at 52% 60%, #1c4f3428, transparent 75%),
-    radial-gradient(#a4c6bd17 .8px, transparent 1px) center / 16px 16px,
-    #0b1e17;
+    radial-gradient(ellipse at 52% 60%, var(--selected), transparent 75%),
+    radial-gradient(var(--rule) .8px, transparent 1px) center / 16px 16px,
+    var(--paper);
 }
 .terminals {
   display: flex;
@@ -63,7 +63,7 @@
 }
 .signal-map svg {
   width: 100%;
-  filter: drop-shadow(0 6px 6px #0008);
+  filter: drop-shadow(0 6px 6px var(--pcb-shadow));
 }
 .controller-board {
   position: relative;
@@ -74,7 +74,7 @@
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 5px 6px #0009);
+  filter: drop-shadow(0 5px 6px var(--pcb-shadow));
 }
 .controller-board i {
   position: absolute;
@@ -84,15 +84,15 @@
   transform: translate(-50%, -50%);
   background: var(--line);
   border-radius: 50%;
-  border: 2px solid #071b13;
-  box-shadow: 0 0 0 2px var(--line), 0 0 12px 3px #071611c9;
+  border: 2px solid var(--pcb-inset);
+  box-shadow: 0 0 0 2px var(--line), 0 0 12px 3px var(--pcb-shadow);
 }
 .wire, .sensor-layout, .inspector {
-  --line: #f3b578;
+  --line: var(--wire-power);
 }
-[data-wire="1"] { --line: #b9c4d4 }
-[data-wire="2"] { --line: #7ce4b0 }
-[data-wire="3"] { --line: #80bfff }
+[data-wire="1"] { --line: var(--wire-ground) }
+[data-wire="2"] { --line: var(--wire-data) }
+[data-wire="3"] { --line: var(--wire-blue) }
 .wire {
   background: transparent;
   border: none;
@@ -109,7 +109,7 @@
   position: relative;
   height: 2px;
   background: currentColor;
-  opacity: .64;
+  opacity: .72;
 }
 .wire i::before,.wire i::after {
   content: "";
@@ -120,7 +120,7 @@
   width: 8px;
   border-radius: 50%;
   background: currentColor;
-  box-shadow: 0 0 0 2px #0c2119;
+  box-shadow: 0 0 0 2px var(--paper);
 }
 .wire i::after {
   left: auto;
@@ -128,14 +128,14 @@
 }
 .wire span {
   padding: 5px 0;
-  border: 1px solid #adbcb642;
-  background: #0b1a14;
+  border: 1px solid var(--rule);
+  background: var(--pcb-inset);
   border-radius: 4px;
   transition: border-color .18s, background .18s;
 }
 .wire.inspecting span {
   border-color: var(--line);
-  background: color-mix(in srgb, var(--line) 12%, #0b1a14);
+  background: color-mix(in srgb, var(--line) 12%, var(--pcb-inset));
 }
 .wire.inspecting i {
   opacity: 1;
@@ -167,7 +167,7 @@
 }
 .header-order b {
   border-radius: 3px;
-  background: #c6d6cd1a;
+  background: var(--pcb-grid);
   font-size: 12px;
   width: 1.65em;
   text-align: center;
@@ -180,8 +180,8 @@
   color: var(--line);
 }
 .yaml .connected {
-  background: color-mix(in srgb, var(--line) 14%, transparent);
-  outline: 2px solid color-mix(in srgb, var(--line) 14%, transparent);
+  background: color-mix(in srgb, var(--line) 10%, transparent);
+  outline: 2px solid color-mix(in srgb, var(--line) 10%, transparent);
   border-radius: 2px;
 }
 .pullup {
@@ -224,11 +224,11 @@
 .yaml code {
   display: block;
   font: 440 13px/1.52 var(--mono);
-  color: #f4c686;
+  color: var(--copper);
 }
 .yaml b {
   font-weight: 450;
-  color: #b7dac7;
+  color: var(--soft);
 }
 .yaml i {
   font-style: normal;
@@ -254,11 +254,12 @@
 .addresses select {
   color: var(--silk);
   padding-inline: 6px;
+  border-color: var(--pcb-line);
 }
 .variant-choices button[aria-pressed="true"], .yaml button {
   background: var(--selected);
-  color: #b2f9bf;
-  border-color: #91d3a054;
+  color: var(--pcb-code);
+  border-color: var(--pcb-line);
 }
 .yaml button:hover, .variant-choices button:hover {
   border-color: var(--bright);
@@ -352,8 +353,8 @@
 .external button:first-of-type {
   margin-top: 8px;
 }
-[data-wire="4"] { --line: #d2a6ff }
-[data-wire="5"] { --line: #efb7bd }
+[data-wire="4"] { --line: var(--wire-violet) }
+[data-wire="5"] { --line: var(--wire-rose) }
 
 .signal-map .peripheral {
   display:block;
@@ -374,6 +375,7 @@
 [data-signal].lit > circle {
   stroke:var(--line);
   fill:color-mix(in srgb,var(--line) 35%, transparent);
+  filter:drop-shadow(0 0 1px var(--pcb-inset));
   paint-order:stroke;
 }
 .controller-board span {
@@ -383,10 +385,8 @@
   aspect-ratio:1;
 }
 .controller-board i {pointer-events:none}
-.wire {height:44px; transition:opacity .15s}
+.wire {height:44px}
 .wire i {transition:opacity .15s,box-shadow .15s}
-.wire:not(.inspecting) {opacity:.78}
-.wire:not(.inspecting) i {opacity:.37}
 .wire.inspecting i::after {box-shadow:0 0 9px var(--line)}
 .inspect-toggle {
   display:grid;
@@ -404,12 +404,11 @@
   max-height:94dvh;
   padding:0 clamp(14px,3vw,34px) 8px;
   background:var(--pcb);
-  border:1px solid #68876f;
+  border:1px solid var(--pcb-line);
   color:var(--silk);
   border-radius:14px;
   overscroll-behavior:contain;
 }
-#diagram-detail::backdrop {background:#010804d9}
 #diagram-detail .workbench-head {position:sticky;top:0;z-index:2;background:var(--pcb)}
 #diagram-detail .signal-map {grid-template-columns:26% 1fr 36%}
 #diagram-detail .controller-board {width:min(94%,255px)}
@@ -449,8 +448,8 @@ html:has(#diagram-detail[open]) {overflow:hidden}
   padding:0 11px;
   min-height:40px;
   border-radius:5px;
-  background:#0d1b16;
-  border:1px solid #95bc9a55;
+  background:var(--pcb-inset);
+  border:1px solid var(--pcb-line);
   color:var(--silk);
   font:500 13px/1.45 var(--mono);
 }
@@ -458,11 +457,11 @@ html:has(#diagram-detail[open]) {overflow:hidden}
 .lab-control output, #yaml-interval, #yaml-address {color:var(--bright);font:500 13px/1.4 var(--mono)}
 .lab-control select {color:var(--silk)}
 .lab-control label {cursor:pointer;min-height:40px}
-.lab-control input[type=checkbox] {accent-color:#85e2a2;width:17px;height:17px;margin:0}
+.lab-control input[type=checkbox] {accent-color:var(--bright);width:17px;height:17px;margin:0}
 #address-strap {padding:3px 10px 3px 5px}
 #address-strap[aria-pressed=false] .solder {transform:scaleX(.15);opacity:0}
 .solder {transform-box:fill-box;transform-origin:center;transition:transform .18s,opacity .15s}
-.ppm-scale {margin:10px 0; height:6px; background:#3d5b4b; border-radius:3px}
+.ppm-scale {margin:10px 0; height:6px; background:var(--rule); border-radius:3px}
 .ppm-scale i {display:block; height:100%;transform:scaleX(.347826);border-radius:3px; transform-origin:left; background:var(--bright); transition:transform .26s cubic-bezier(.3,.8,.24,1)}
 .bus-strip,.sensor-pullup {display:block;width:min(100%,395px);margin:9px auto 0;font-family:var(--mono)}
 .sensor-pullup {max-width:320px}

@@ -12,7 +12,7 @@
     VINT: "Internal supply bypass. Connect a 2.2 µF, 6.3 V capacitor from this pin to ground.",
   }
   const levels = { H: "High", L: "Low", Z: "High-Z" }
-  const tone = { H: "#ffbd62", L: "#93e9ab", Z: "#b7c8bd" }
+  const tone = { H: "var(--copper)", L: "var(--bright)", Z: "var(--muted)" }
   const modes = [
     ["Coast", "Z", "Z", "Both outputs are high impedance. Fast decay."],
     ["Reverse", "L", "H", "OUT2 drives high and OUT1 drives low."],
@@ -74,7 +74,7 @@
       const y = 153 + ((left ? i : 15 - i) - 3.5) * 35.75
       const axis = left ? "" : "translate(580 0) scale(-1 1)"
       legs += '<use href="#leg" transform="' + axis + " translate(0 " + (y - 7) + ')"/>'
-      traces += '<path d="M102 ' + y + 'h12" transform="' + axis + '" stroke="#6d8675" stroke-width="1.35"/>'
+      traces += '<path d="M102 ' + y + 'h12" transform="' + axis + '" stroke="var(--pcb-line)" stroke-width="1.35"/>'
     })
     get("drv-legs").innerHTML = legs
     get("drv-traces").innerHTML = traces

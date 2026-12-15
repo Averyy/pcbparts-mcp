@@ -58,10 +58,10 @@ main button {
   padding: 10px 13px 10px 14px;
 }
 #choices button:hover {
-  background: #d1ebd90a;
+  background: var(--surface);
 }
 #choices button[aria-pressed="true"] {
-  background: #132c20;
+  background: var(--selected);
   box-shadow: inset 3px 0 var(--bright);
 }
 .name {
@@ -117,7 +117,8 @@ main button {
   min-width: 0;
   border-radius: var(--radius);
   overflow: hidden;
-  background: #eef0e5;
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--rule);
   color: var(--ink);
 }
 .toolbar,
@@ -125,7 +126,7 @@ main button {
   padding: 10px 18px;
 }
 .toolbar {
-  border-bottom: 1px solid #1b432930;
+  border-bottom: 1px solid var(--rule);
 }
 .toolbar strong {
   font-size: 16px;
@@ -134,7 +135,7 @@ main button {
 }
 .switch {
   display: flex;
-  border: 1px solid #223f3061;
+  border: 1px solid var(--pcb-line);
   border-radius: 4px;
   overflow: hidden;
   flex-shrink: 0;
@@ -146,18 +147,19 @@ main button {
 }
 .switch button[aria-pressed="true"] {
   background: var(--ink);
-  color: #f4f5ed;
+  color: var(--pcb);
 }
 .switch button[aria-pressed="false"]:hover {
-  background: #d2decf;
+  background: var(--selected);
 }
 .switch button:focus-visible {
+  outline-color: currentColor;
   outline-offset: -3px;
 }
 .drawing {
-  background-color: #f5f4e9;
+  background-color: var(--pcb-board);
   background-image:
-    linear-gradient(90deg, #35583c0c 1px, transparent 1px), linear-gradient(#35583c0c 1px, transparent 1px);
+    linear-gradient(90deg, var(--pcb-grid) 1px, transparent 1px), linear-gradient(var(--pcb-grid) 1px, transparent 1px);
   background-position: center;
   background-size: 20px 20px;
   flex: auto;
@@ -177,17 +179,23 @@ main button {
   fill: var(--ink);
 }
 .drawing svg .hot {
-  fill: #983819;
+  fill: var(--copper);
 }
-.drawing svg .white {
+.drawing svg .inverse {
+  fill: var(--paper);
+}
+.drawing svg .chip-body {
+  fill: #13392d;
+}
+.drawing svg .marking {
   fill: #f9f6e8;
 }
 .drawing svg .minor {
   font-size: 13.5px;
 }
 .caption {
-  border-top: 1px solid #1b432930;
-  color: #435249;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
   flex-wrap: wrap;
   line-height: 1.45;
 }
@@ -195,7 +203,7 @@ main button {
   font: 12px var(--mono);
 }
 .caption a {
-  color: #285437;
+  color: var(--bright);
   font-size: 14px;
   font-weight: 560;
 }
@@ -220,10 +228,10 @@ main button {
   margin-top: 13px;
   font-size: 15.5px;
   line-height: 1.55;
-  color: #c7d6cc;
+  color: var(--soft);
 }
 .math {
-  background: #102419;
+  background: var(--surface);
   border-left: 2px solid var(--copper);
   font: 14px/1.5 var(--mono);
   padding: 14px 15px;
@@ -231,18 +239,18 @@ main button {
   flex-wrap: wrap;
 }
 .math strong {
-  color: #f4bd73;
+  color: var(--copper);
   font: 500 15px var(--mono);
 }
 #copy {
-  border: 1px solid #aacaaf55;
+  border: 1px solid var(--rule);
   font:
     500 13px var(--sans);
   border-radius: 4px;
   padding: 6px 12px;
 }
 #copy:hover {
-  background: #213b2e;
+  background: var(--selected);
   color: var(--bright);
 }
 #nets {
@@ -260,11 +268,11 @@ main button {
   padding: 10px 0;
 }
 #nets b {
-  color: #f1bb73;
+  color: var(--copper);
   font-weight: 500;
 }
 #nets span {
-  color: #dce7da;
+  color: var(--soft);
 }
 .copy {
   flex-wrap: wrap;
@@ -435,7 +443,7 @@ main button {
 
 .capacitors {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:13px}
 .capacitors label {color:var(--soft);font-size:14px;white-space:nowrap}
-.capacitors input {color:var(--silk);font:16px/1.5 var(--mono);border:1px solid #9bceb359;border-radius:5px;background:#06100d;display:block;width:100%;margin-top:6px;padding:8px}
+.capacitors input {color:var(--silk);font:16px/1.5 var(--mono);border:1px solid var(--pcb-line);border-radius:5px;background:var(--pcb-inset);display:block;width:100%;margin-top:6px;padding:8px}
 .capacitors input:invalid {border-color:var(--copper)}
 #reset-load {padding:8px 11px;min-height:40px;background:none;border:1px solid var(--rule);border-radius:5px;color:var(--bright);font-size:14px}
 #reset-load:hover {background:var(--selected)}

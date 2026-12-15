@@ -1,8 +1,7 @@
 body {
-  background: #0a1511;
-  --dim: #9bb1a6;
-  --line: #a8cdb128;
-  --mint: #98e5aa;
+  --dim: var(--muted);
+  --line: var(--rule);
+  --mint: var(--bright);
 }
 main {
   width: min(90%, 1260px);
@@ -31,12 +30,12 @@ main {
 #find {
   gap: 12px;
   border-radius: 6px;
-  background: #07120e;
-  border: 1px solid #49705a;
+  background: var(--pcb-inset);
+  border: 1px solid var(--pcb-line);
   padding: 6px 6px 6px 17px;
 }
 #find:focus-within {
-  outline: 2px solid #83da9a;
+  outline: 2px solid var(--bright);
   outline-offset: 2px;
 }
 #find input {
@@ -57,7 +56,6 @@ main {
 }
 #find .key span {
   font-size: 18px;
-  opacity: 0.68;
 }
 .tryparts {
   flex-wrap: wrap;
@@ -68,9 +66,9 @@ main {
 }
 .tryparts button {
   font: 12px var(--mono);
-  color: #c3d7c8;
+  color: var(--soft);
   text-decoration: underline;
-  text-decoration-color: #668276;
+  text-decoration-color: var(--pcb-line);
   text-underline-offset: 4px;
 }
 .tryparts button:hover,
@@ -120,9 +118,9 @@ aside h2,
   max-width: 100%;
   font-size: 14px;
   border-radius: 5px;
-  background: #0f2119;
-  border: 1px solid #395144;
-  color: #e0ede2;
+  background: var(--surface);
+  border: 1px solid var(--pcb-line);
+  color: var(--silk);
 }
 .references,
 .sheetdate {
@@ -184,7 +182,7 @@ aside h2,
     13px IBM,
     sans-serif;
   color: var(--soft);
-  background: #14271e;
+  background: var(--selected);
   border-radius: 4px 4px 0 0;
 }
 .tablehead :nth-child(5),
@@ -205,7 +203,7 @@ aside h2,
 }
 .row:hover,
 .row.open {
-  background: #12271d;
+  background: var(--pcb-board);
 }
 .row strong {
   font: 500 14px/1.45 var(--mono);
@@ -240,7 +238,7 @@ aside h2,
   font: 400 13px var(--mono);
 }
 .code {
-  color: #f0ba75;
+  color: var(--copper);
 }
 .row .openpart {
   font: 400 20px/1 var(--mono);
@@ -249,7 +247,7 @@ aside h2,
 }
 .specrow {
   padding: 20px 22px;
-  background: #102319;
+  background: var(--surface);
   border-top: 1px solid var(--line);
 }
 .specrow dl {
@@ -513,7 +511,7 @@ aside h2,
 
 #more-filters summary {
   font-size: 14px;
-  color: #b9d3c1;
+  color: var(--soft);
   padding-block: 6px;
 }
 #more-filters[open] summary {
@@ -577,13 +575,13 @@ aside h2,
   min-height: 33px;
   font: 500 13px/1.3 IBM, sans-serif;
   border-radius: 6px;
-  color: #bbe0c8;
+  color: var(--pcb-code);
   transition: color .15s, background-color .15s;
 }
 .view-history svg {
   width: 16px;
   height: 16px;
-  stroke: #85cb9d;
+  stroke: currentColor;
   stroke-width: 1.65;
   fill: none;
   stroke-linecap: round;
@@ -591,21 +589,20 @@ aside h2,
 }
 .row .view-history:hover,
 .row .view-history[aria-expanded=true] {
-  color: #aff2bf;
-  background: #215439;
+  color: var(--pcb-inset);
+  background: var(--bright);
 }
 .row:has(.view-history[aria-expanded=true]) {
-  background: #153326;
+  background: var(--selected);
   box-shadow: inset 2px 0 var(--mint);
 }
 body:has(.result-history) {overflow-anchor:none}
 #part.result-history {
   --sans: IBM, sans-serif;
-  --muted: #afc9b9;
   --radius: 6px;
   position: relative;
-  background: linear-gradient(135deg, #10291d, #0a1a13 70%);
-  border-top: 1px solid #90d3a438;
+  background: linear-gradient(135deg, var(--surface), var(--pcb-bg) 70%);
+  border-top: 1px solid var(--rule);
   box-shadow: inset 2px 0 var(--mint);
   padding: 18px clamp(15px, 2vw, 28px) 19px;
 }
@@ -621,7 +618,7 @@ body:has(.result-history) {overflow-anchor:none}
 }
 #chart-heading {
   font: 500 13px/1.45 var(--mono);
-  color: #a9d8ba;
+  color: var(--pcb-code);
   overflow-wrap: anywhere;
 }
 #part .close-chart {
@@ -633,7 +630,7 @@ body:has(.result-history) {overflow-anchor:none}
 }
 #part .close-chart:hover {
   color: var(--silk);
-  background: #88dca320;
+  background: var(--selected);
 }
 #part .chart-status[aria-busy="true"] {
   min-height: calc(clamp(184px, 18vw, 230px) + 230px);
@@ -718,8 +715,8 @@ body:has(.result-history) {overflow-anchor:none}
   margin: 10px 0 0;
   align-items: center;
   padding: 11px 15px;
-  background: #10281d;
-  border: 1px solid #8bd6a13d;
+  background: var(--surface);
+  border: 1px solid var(--rule);
   border-radius: 6px;
 }
 #reference-match svg {

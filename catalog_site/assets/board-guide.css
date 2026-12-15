@@ -41,7 +41,7 @@
 }
 .board-guide .sm-left button span { order: 0 }
 .board-guide .sm-reserved b {
-  color: #656b65;
+  color: var(--muted);
   text-decoration: line-through;
 }
 [data-page="nano"] .sm-legend span:last-child::before { display: none }

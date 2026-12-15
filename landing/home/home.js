@@ -12,7 +12,7 @@ const queries = [
   "100uF 16V electrolytic",
   "LM358",
   "USB-C",
-  "BME280",
+  "pressure sensor",
   "ESP32",
   "green LED through hole",
   "10k 0603 1%",
@@ -236,7 +236,7 @@ function selectCenter(transfer = false) {
   )
   arrival.push(
     $(".tool i").animate(
-      [{ scale: "1" }, { scale: "1.55", background: "#ffe0a5", offset: 0.25 }, { scale: "1" }],
+      [{ scale: "1" }, { scale: "1.55", background: "var(--pcb-copper)", offset: 0.25 }, { scale: "1" }],
       { duration: 330, delay: 455, easing: "ease-out" },
     ),
   )
@@ -673,15 +673,23 @@ for (const dialog of $$("dialog")) {
     }
   })
 }
-$$("[data-open]").forEach(
-  (b) =>
-    (b.onclick = (event) => {
-      event.preventDefault()
-      $("#setup-dialog").showModal()
-      schedule()
-    }),
-)
-$('#setup-dialog a[href="#connect"]').onclick = () => $("#setup-dialog").close()
+const setupDialog = $("#setup-dialog")
+function showCommand() {
+  const selected = setupDialog.querySelector("input:checked").value
+  for (const line of setupDialog.querySelectorAll(".copyline")) {
+    line.toggleAttribute("data-current", line.id === selected)
+  }
+}
+setupDialog.addEventListener("change", showCommand)
+$('[data-open="setup"]').onclick = (event) => {
+  event.preventDefault()
+  event.currentTarget.focus({ preventScroll: true })
+  showCommand()
+  $("#setup-title").toggleAttribute("autofocus", event.detail > 0)
+  setupDialog.showModal()
+  schedule()
+}
+$('#setup-dialog a[href="#connect"]').onclick = () => setupDialog.close()
 const movingAnswers = new Set()
 function reserveFaqSpace() {
   const site = $(".site")
@@ -730,14 +738,48 @@ for (const details of $$(".faq details")) {
     }
   })
 }
-for (const choice of $$(".choices button")) {
-  choice.onclick = () => {
-    for (const button of $$(".choices button")) {
-      const active = button === choice
-      button.setAttribute("aria-pressed", String(active))
-      document.getElementById(button.getAttribute("aria-controls")).hidden = !active
-    }
+const choices = $(".choices")
+const tabs = $$(".choices button")
+function fadeTabs() {
+  choices.toggleAttribute("data-left", choices.scrollLeft > 1)
+  choices.toggleAttribute("data-right", choices.scrollWidth - choices.clientWidth - choices.scrollLeft > 1)
+}
+choices.addEventListener("scroll", fadeTabs, { passive: true })
+new ResizeObserver(fadeTabs).observe(choices)
+document.fonts.ready.then(fadeTabs)
+for (const button of $$(".tab-scroll")) {
+  button.onclick = () => {
+    choices.scrollBy({
+      left: Number(button.dataset.step) * (choices.clientWidth - 2 * button.offsetWidth),
+      behavior: reduced.matches ? "instant" : "smooth",
+    })
   }
+}
+function selectTab(choice) {
+  for (const tab of tabs) {
+    const active = tab === choice
+    tab.setAttribute("aria-selected", String(active))
+    tab.tabIndex = active ? 0 : -1
+    document.getElementById(tab.getAttribute("aria-controls")).hidden = !active
+  }
+  if (!compact.matches) return
+  choices.scrollTo({
+    left: choice.offsetLeft - (choices.clientWidth - choice.offsetWidth) / 2,
+    behavior: reduced.matches ? "instant" : "smooth",
+  })
+}
+for (const tab of tabs) tab.onclick = () => selectTab(tab)
+choices.onkeydown = (event) => {
+  const index = tabs.indexOf(event.target)
+  let next
+  if (event.key === "Home") next = tabs[0]
+  else if (event.key === "End") next = tabs.at(-1)
+  else if (event.key === "ArrowRight") next = tabs[(index + 1) % tabs.length]
+  else if (event.key === "ArrowLeft") next = tabs.at(index - 1)
+  else return
+  event.preventDefault()
+  next.focus({ preventScroll: true })
+  selectTab(next)
 }
 async function copy(button, text) {
   if (button.hasAttribute("data-copied")) return

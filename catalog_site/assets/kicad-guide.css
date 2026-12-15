@@ -40,7 +40,7 @@
   content: "";
   height: 14px;
   width: 14px;
-  border: 1.5px solid #a4c1a6aa;
+  border: 1.5px solid var(--pcb-line);
   border-radius: 50%;
 }
 .kc-options button[aria-pressed="true"]:before {
@@ -76,9 +76,9 @@
   align-items: center;
 }
 .kc-links .key {
-  background: #19372a;
-  color: #b2e6c3;
-  border: 1px solid #467d59;
+  background: var(--selected);
+  color: var(--pcb-code);
+  border: 1px solid var(--pcb-line);
   padding: 9px 13px;
   min-height: 38px;
   border-radius: var(--radius);
@@ -86,7 +86,7 @@
   gap: 8px;
 }
 .kc-links .key:hover {
-  background: var(--selected);
+  border-color: var(--bright);
   color: var(--bright) !important;
 }
 .kc-links .key span {
@@ -94,7 +94,7 @@
 }
 .kc-source {
   font-weight: 500;
-  color: #cdddd0;
+  color: var(--soft);
   font-size: 14px;
 }
 .kc-source:hover {
@@ -110,8 +110,8 @@
 .kc-display {
   overflow: hidden;
   border-radius: var(--radius);
-  border: 1px solid #9eb5a83d;
-  background: #10291f;
+  border: 1px solid var(--rule);
+  background: var(--paper);
 }
 .kc-bar,
 .kc-bar > div,
@@ -133,7 +133,7 @@
 }
 .kc-bar > div {
   border: 1px solid var(--rule);
-  background: #081510;
+  background: var(--pcb-inset);
   padding: 2px;
   border-radius: var(--radius);
   gap: 2px;
@@ -143,12 +143,12 @@
   gap: 7px;
   padding: 6px 12px;
   border-radius: 3px;
-  color: #abc5b7;
+  color: var(--muted);
   font-weight: 500;
 }
 .kc-bar button[aria-pressed="true"] {
-  color: #d3f0dd;
-  background: #253f32;
+  color: var(--pcb-code);
+  background: var(--selected);
 }
 .kc-bar button:hover {
   color: var(--bright);
@@ -165,7 +165,7 @@
 .kc-bar > span {
   font:
     550 14px var(--mono);
-  color: #b5d2c1;
+  color: var(--soft);
 }
 .kc-svg {
   display: block;
@@ -179,16 +179,27 @@
   text-anchor: middle;
 }
 .kc-name {
-  fill: #e2f6e8;
+  fill: var(--silk);
   font-size: 21px;
 }
 .kc-num {
+  fill: var(--copper);
   font-size: 17px;
   font-weight: 700;
 }
+.kc-pad {
+  stroke: #061e17;
+}
+.kc-hole {
+  fill: #051612;
+  stroke: #866639;
+}
+.kc-num.on-pad {
+  fill: #302612;
+}
 .kc-reference,
 .kc-part {
-  fill: #f9f7e7;
+  fill: var(--silk);
 }
 .kc-reference {
   font-size: 32px;
@@ -198,7 +209,7 @@
   font-size: 20px;
 }
 .kc-view {
-  fill: #c4d9c2;
+  fill: var(--soft);
   font-size: 13px;
   letter-spacing: 0.12em;
 }
@@ -211,7 +222,7 @@
 .kc-stats > div {
   font:
     450 12px/1.35 var(--mono);
-  color: #a9c1af;
+  color: var(--muted);
 }
 .kc-stats strong {
   display: block;
@@ -264,9 +275,9 @@
   font:
     450 15px var(--mono);
   padding: 10px;
-  border: 1px solid #88af9960;
+  border: 1px solid var(--pcb-line);
   border-radius: 4px;
-  background: #0e1e18;
+  background: var(--pcb-inset);
 }
 .kc-lower a {
   font-weight: 500;
@@ -285,37 +296,37 @@
   transition: fill 0.12s;
 }
 #kc-lines [data-terminal]:hover .kc-band {
-  fill: #89dba31a;
+  fill: var(--pcb-grid);
 }
 #kc-lines [data-terminal].kc-selected .kc-band {
-  fill: #64d08728;
-  stroke: #9bebb566;
+  fill: color-mix(in srgb, var(--bright) 10%, transparent);
+  stroke: var(--pcb-line);
   stroke-width: 1.4;
 }
 .kc-selected .kc-name {
-  fill: #a4ffc0;
+  fill: var(--bright);
 }
 .kc-inspect {
   padding: 8px 13px;
   gap: 10px;
-  background: #0c2119;
+  background: var(--pcb-board);
   border-top: 1px solid var(--rule);
 }
 .kc-inspect button {
   flex: none;
   width: 35px;
   height: 30px;
-  border: 1px solid #5d866a7d;
+  border: 1px solid var(--pcb-line);
   border-radius: var(--radius);
   font: 17px var(--mono);
 }
 .kc-inspect button:hover,
 .kc-id button:hover {
-  background: #275039;
-  color: #dbf8dc;
+  background: var(--bright);
+  color: var(--pcb-inset);
 }
 #kc-active {
-  color: #d4f2dc;
+  color: var(--silk);
   text-align: center;
   font: 13px/1.45 var(--mono);
 }
@@ -336,7 +347,7 @@
   margin-top: 17px;
   border: 1px solid var(--rule);
   border-radius: var(--radius);
-  background: #0b1c15;
+  background: var(--pcb-inset);
   padding: 13px 15px;
 }
 .kc-id span,
@@ -348,13 +359,13 @@
 .kc-id code {
   font: 500 14px/1.55 var(--mono);
   overflow-wrap: anywhere;
-  color: #daf1df;
+  color: var(--pcb-code);
 }
 .kc-id button {
   grid-area: 1/2/3/3;
-  background: #1a3727;
-  color: #b2e6c3;
-  border: 1px solid #41614a;
+  background: var(--selected);
+  color: var(--pcb-code);
+  border: 1px solid var(--pcb-line);
   border-radius: var(--radius);
   min-width: 72px;
   padding: 8px 9px;
@@ -379,7 +390,7 @@
   padding: 7px 10px;
   font-size: 14px;
   text-align: left;
-  color: #c9d9ce;
+  color: var(--soft);
 }
 .kc-pins button + button {
   border-top: 1px solid var(--rule);
@@ -389,15 +400,15 @@
   font: 500 14px/1.4 var(--mono);
 }
 .kc-pins b {
-  color: #ebbf80;
+  color: var(--copper);
 }
 .kc-pins button:hover {
-  background: #16291e;
+  background: var(--surface);
 }
 .kc-pins button[aria-pressed="true"] {
-  background: #173326;
-  color: #b2f2c6;
-  box-shadow: inset 2px 0 #8fdeaa;
+  background: var(--selected);
+  color: var(--pcb-code);
+  box-shadow: inset 2px 0 var(--bright);
 }
 .kc-lookup {
   grid-column: 1/-1;
@@ -406,12 +417,13 @@
 }
 .kc-lookup .quiet {
   height: 45px;
-  color: #c7edd3;
-  background: #153322;
-  border-color: #405f4c;
+  color: var(--pcb-code);
+  background: var(--selected);
+  border-color: var(--pcb-line);
 }
 .kc-lookup .quiet:hover {
-  background: #21523a;
+  background: var(--bright);
+  color: var(--pcb-inset);
 }
 @media (max-width: 1080px) {
   .kc-top,
@@ -592,9 +604,9 @@
 
 .kc-size {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:17px 0 6px}
 .kc .kc-size button {background:transparent;border:0;display:grid;justify-items:center;gap:4px;color:var(--soft);padding:0;font:12px/1.4 var(--mono)}
-.kc-size svg {display:block;background-color:#071b14;width:min(100%,112px);height:auto;border-radius:5px;border:1px solid var(--rule);transition:border-color .17s}
+.kc-size svg {display:block;background-color:var(--pcb-inset);width:min(100%,112px);height:auto;border-radius:5px;border:1px solid var(--rule);transition:border-color .17s}
 .kc .kc-size button:is(:hover,[aria-pressed=true]) {color:var(--bright)}
-.kc-size button:is(:hover,[aria-pressed=true]) svg {border-color:#7ee29b99}
+.kc-size button:is(:hover,[aria-pressed=true]) svg {border-color:var(--bright)}
 .kc-size button b {font-weight:500}
 .kc-size [data-pad-number].marked {fill:var(--bright);stroke:var(--bright);stroke-width:.12}
 .kc .kc-scale-note {color:var(--soft);font-size:13px;margin:6px 0 14px}

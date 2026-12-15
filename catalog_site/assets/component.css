@@ -30,7 +30,7 @@
 }
 #part :focus-visible,
 #photo-view :focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--copper);
   outline-offset: 3px;
 }
 #part svg {
@@ -66,7 +66,7 @@
 }
 #part .part-path svg {
   width: 13px;
-  color: #6d9179;
+  color: var(--pcb-line);
 }
 .part-path time {
   margin-left: auto;
@@ -83,7 +83,7 @@
 #photo-view {
   isolation: isolate;
   position: relative;
-  background: radial-gradient(ellipse at 49% 46%, #39986363, #164e3133 63%, #0e2b1b00 83%);
+  background: radial-gradient(ellipse at 49% 46%, var(--selected), transparent 83%);
   border-radius: var(--radius);
 }
 #part #stage {
@@ -98,7 +98,7 @@
   inset: 0;
   z-index: -1;
   background-image:
-    linear-gradient(#9bdeb414 1px, transparent 1px), linear-gradient(90deg, #9bdeb414 1px, transparent 1px);
+    linear-gradient(var(--pcb-grid) 1px, transparent 1px), linear-gradient(90deg, var(--pcb-grid) 1px, transparent 1px);
   background-size: 24px 24px;
   background-position: center;
   mask-image: radial-gradient(ellipse, black 45%, transparent 83%);
@@ -106,7 +106,7 @@
 .crossmarks {
   inset: 7px;
   position: absolute;
-  --mark: linear-gradient(#a7dbaa90, #a7dbaa90);
+  --mark: linear-gradient(var(--pcb-line), var(--pcb-line));
   background:
     var(--mark) left 5px top,
     var(--mark) left top 5px,
@@ -125,7 +125,7 @@
   position: relative;
   background: url(/parts/assets/parts-1.webp) left top/400% 300% no-repeat;
   transform: translate(-7.5%, -5.5%);
-  filter: drop-shadow(0 10px 12px #0009);
+  filter: drop-shadow(0 10px 12px var(--pcb-shadow));
 }
 #stage svg {
   position: absolute;
@@ -159,7 +159,7 @@
   font: 500 12px var(--mon);
   padding: 3px 7px;
   color: var(--gold);
-  background: #d8953730;
+  background: var(--pcb-tint);
   border-radius: 4px;
 }
 .part-tags span:last-child {
@@ -176,15 +176,15 @@
 #part .part-actions > * {
   padding: 9px 15px;
   border-radius: var(--radius);
-  border: 1px solid #c6f4ce48;
+  border: 1px solid var(--rule);
 }
 #part .part-actions a:first-child {
   background: var(--gold);
-  color: #162516;
+  color: var(--pcb-on-copper);
   border-color: transparent;
 }
 #part .part-actions a:first-child:hover {
-  background: #ffd291;
+  background: var(--pcb-copper-hover);
 }
 #part .part-actions a:last-child {
   border-color: transparent;
@@ -214,7 +214,7 @@
   color: var(--muted);
 }
 #ranges {
-  border: 1px solid #c7edc433;
+  border: 1px solid var(--rule);
   border-radius: var(--radius);
   padding: 2px;
   font: 500 12px var(--mon);
@@ -225,7 +225,7 @@
   height: 26px;
 }
 #part #ranges [aria-pressed="true"] {
-  background: #9edeaf33;
+  background: var(--selected);
   color: var(--leaf);
 }
 .metrics {
@@ -294,14 +294,14 @@
   gap: 10px;
   padding: 7px 10px;
   border-radius: 4px;
-  color: #cdddcf;
+  color: var(--soft);
 }
 #breaks i {
-  border-bottom: 1px dotted #accfac40;
+  border-bottom: 1px dotted var(--rule);
   flex: auto;
 }
 #part #breaks button:is([aria-pressed="true"], :hover) {
-  background: #91d7971f;
+  background: var(--selected);
   color: var(--leaf);
 }
 .estimate {
@@ -320,10 +320,10 @@
 }
 .estimate input {
   width: 100%;
-  border: 1px solid #add0b24d;
+  border: 1px solid var(--pcb-line);
   border-radius: var(--radius);
   font: 16px var(--mon);
-  background: #05120d;
+  background: var(--pcb-inset);
   padding: 7px 10px;
   color: var(--silk);
 }
@@ -383,7 +383,7 @@
 }
 #part tr[aria-current] {
   color: var(--leaf);
-  background: #62bf8619;
+  background: var(--selected);
 }
 #part .board-link {
   display: flex;
@@ -396,7 +396,7 @@
   width: 82px;
   height: 102px;
   border-radius: var(--radius);
-  background: #153526;
+  background: var(--selected);
   stroke: none;
 }
 .board-link div {
@@ -424,14 +424,11 @@
   z-index: 50;
 }
 #photo-view {
-  background-color: #081911;
-  border: 1px solid #b1efb93b;
+  background-color: var(--pcb);
+  border: 1px solid var(--rule);
   color: var(--silk);
   padding: 36px;
   text-align: center;
-}
-#photo-view::backdrop {
-  background: #030805cf;
 }
 #photo-view .part-photo {
   margin: auto;
@@ -700,9 +697,9 @@
   color: var(--leaf);
 }
 #order-code {
-  background: #133827;
+  background: var(--selected);
   padding: 8px 12px;
-  border: 1px solid #abdbb338;
+  border: 1px solid var(--pcb-line);
   border-radius: var(--radius);
   font: 500 15px var(--mon);
 }
@@ -771,7 +768,7 @@
 #part-plot:not(.scrubbing) .date-tag, #part-plot.scrubbing .dates {visibility:hidden}
 #part-plot.scrubbing .dates {opacity:0}
 #part #csv {width:40px;height:40px;border-radius:4px}
-#part #csv:hover {background:#9edeaf1a;color:var(--bright)}
+#part #csv:hover {background:var(--selected);color:var(--bright)}
 #part #ranges button {height:33px;min-width:40px}
 #part #ranges button:hover {color:var(--bright)}
 #plot-note {min-height:2.9em}

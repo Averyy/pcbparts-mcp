@@ -67,15 +67,10 @@ h2 em {
 }
 .paper {
   background-color: var(--paper);
-  color: #0d2d21;
-  color-scheme: light;
-  --rule: #163d2b35;
-  --bright: #1d7148;
-  --soft: #446453;
+  color: var(--ink);
 }
-.paper a:hover,
-.quiet:hover {
-  color: #22824e;
+.paper a:hover {
+  color: var(--bright);
 }
 .key,
 .quiet {
@@ -89,21 +84,21 @@ h2 em {
   min-height: 44px;
   padding: 11px 20px;
   line-height: 1.25;
-  background: #a8e9b4;
-  color: #0a2317;
+  background: var(--bright);
+  color: var(--pcb-inset);
   transition: background 0.16s;
 }
 .key:hover {
-  background: #bef8c5;
-  color: #0a2317 !important;
+  background: var(--pcb-code);
+  color: var(--pcb-inset) !important;
 }
 .quiet {
-  background: #ffffff06;
+  background: var(--surface);
   color: inherit;
   border: 1px solid var(--rule);
 }
 .quiet:hover {
-  background: #77bc8a20;
+  background: var(--selected);
   color: inherit;
 }
 .micro {
@@ -118,8 +113,8 @@ h2 em {
   align-items: center;
   justify-content: space-between;
   text-align: left;
-  background: #04150e;
-  border: 1px solid #78c39461;
+  background: var(--pcb-inset);
+  border: 1px solid var(--pcb-line);
   border-radius: 9px;
   padding: 10px 10px 10px 18px;
   width: 100%;
@@ -131,14 +126,14 @@ h2 em {
     monospace;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  color: #b0f2bd;
+  color: var(--pcb-code);
 }
 .copy-box button {
   font-size: 14px;
   border-radius: 5px;
   padding: 9px 14px;
   background: var(--silk);
-  color: #092219;
+  color: var(--pcb-inset);
   font-weight: 600;
 }
 .bottomlink {

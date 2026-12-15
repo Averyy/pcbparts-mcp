@@ -99,16 +99,16 @@
             />
             <clipPath id="texture-area"><use href="#outline" /></clipPath>
           </defs>
-          <g fill="none" stroke="#b1dfc9" opacity=".28" stroke-width=".9">
+          <g fill="none" stroke="var(--muted)" opacity=".28" stroke-width=".9">
             <path d="M320 0V20M86 134H205M435 134H554M117 241H523" stroke-dasharray="4 5" />
             <path d="M125 30v206M118 26h71M118 241h71M120 32l10-11m-10 225 10-11" />
             <path d="M185 10h-14v14M455 10h14v14M185 258h-14v-14M455 258h14v-14" />
           </g>
-          <g fill="#b0cdba" font-family="JB,monospace" font-size="13" letter-spacing="1">
+          <g fill="var(--muted)" font-family="JB,monospace" font-size="13" letter-spacing="1">
             <text transform="translate(110 133) rotate(-90)" text-anchor="middle">{{case}}</text>
             <text x="541" y="68" text-anchor="middle">NPN</text>
           </g>
-          <g stroke-linecap="round" stroke-width="2.6" fill="none" stroke="#b8d6c6" transform="translate(540 134)">
+          <g stroke-linecap="round" stroke-width="2.6" fill="none" stroke="var(--soft)" transform="translate(540 134)">
             <circle r="39" stroke-width="1.5" stroke-opacity=".45" />
             <path d="M-13-23V23" stroke-width="5" />
             <path d="M-13-11L15-29V-50" stroke="var(--c)" />
@@ -174,7 +174,7 @@
             <path d="M214 30Q320 19 426 30" fill="none" stroke="#bdccc8" opacity=".47" stroke-width="1.3" />
             <path d="M211 238Q318 241 429 238" fill="none" stroke="#0f1112" stroke-width="2" />
           </g>
-          <g class="po-joints" stroke="#152923" stroke-width="2">
+          <g class="po-joints" stroke="var(--paper)" stroke-width="2">
             <circle cx="260" cy="303" r="6" class="po-left" />
             <circle cx="320" cy="330" r="6" class="po-mid" />
             <circle cx="380" cy="303" r="6" class="po-right" />

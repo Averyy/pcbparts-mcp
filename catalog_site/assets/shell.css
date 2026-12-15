@@ -17,22 +17,68 @@
   font-display: swap;
 }
 :root{
-  --silk: #f2f0e6;
-  --bright: #9aefac;
-  --copper: #e8a94f;
-  --rule: #bacfb62d;
-  --pcb: #081911;
-  --paper: #efefe4;
-  --soft: #b6cbbd;
+  --pcb: var(--pcb-bg);
+  --surface: var(--pcb-surface);
+  --paper: var(--pcb-surface);
+  --selected: var(--pcb-wash);
+  --ink: var(--pcb-ink);
+  --silk: var(--pcb-ink);
+  --soft: var(--pcb-text);
+  --muted: var(--pcb-muted);
+  --bright: var(--pcb-green);
+  --copper: var(--pcb-copper);
+  --rule: var(--pcb-rule);
+  --wire-power: light-dark(#8a3c12, #f3b578);
+  --wire-ground: light-dark(#3a4e65, #b9c4d4);
+  --wire-data: light-dark(#08583a, #7ce4b0);
+  --wire-blue: light-dark(#164e81, #80bfff);
+  --wire-violet: light-dark(#633f91, #d2a6ff);
+  --wire-rose: light-dark(#893046, #efb7bd);
+  --collector: light-dark(#185567, #94c9d6);
+  --backdrop: light-dark(#0c2c2059, #030805cf);
   --page: min(89%, 1280px);
   --mono: JB, monospace;
-  color-scheme: dark;
+}
+@supports not (color: light-dark(white, black)) {
+  :root {
+    --wire-power: #f3b578;
+    --wire-ground: #b9c4d4;
+    --wire-data: #7ce4b0;
+    --wire-blue: #80bfff;
+    --wire-violet: #d2a6ff;
+    --wire-rose: #efb7bd;
+    --collector: #94c9d6;
+    --backdrop: #030805cf;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-scheme="dark"]) {
+      --wire-power: #8a3c12;
+      --wire-ground: #3a4e65;
+      --wire-data: #08583a;
+      --wire-blue: #164e81;
+      --wire-violet: #633f91;
+      --wire-rose: #893046;
+      --collector: #185567;
+      --backdrop: #0c2c2059;
+    }
+  }
+  :root[data-scheme="light"] {
+    --wire-power: #8a3c12;
+    --wire-ground: #3a4e65;
+    --wire-data: #08583a;
+    --wire-blue: #164e81;
+    --wire-violet: #633f91;
+    --wire-rose: #893046;
+    --collector: #185567;
+    --backdrop: #0c2c2059;
+  }
 }
 *{
   box-sizing: border-box;
 }
 body{
   margin: 0;
+  isolation: isolate;
   background: var(--pcb);
   color: var(--silk);
   font:
@@ -48,6 +94,10 @@ button,input,select,textarea{
   font: inherit;
   color: inherit;
 }
+main ::placeholder{
+  color: var(--muted);
+  opacity: 1;
+}
 button,select,summary{
   cursor: pointer;
 }
@@ -55,9 +105,12 @@ button,select,summary{
   outline: 2px solid var(--copper);
   outline-offset: 4px;
 }
+dialog::backdrop{
+  background: var(--backdrop, #030805cf);
+}
 ::selection{
-  background: #f5c882;
-  color: #092318;
+  background: var(--copper);
+  color: var(--pcb-on-copper);
 }
 @keyframes show-references {
   from { opacity: 0; transform: translateY(-6px) }
@@ -70,9 +123,9 @@ body:is(.tool,.reference)::before{
   inset:0 0 auto;
   height:345px;
   background:
-    linear-gradient(#57bf8412 1px, transparent 1px),
-    linear-gradient(90deg,#57bf8412 1px, transparent 1px),
-    radial-gradient(ellipse at 30% 0%, #113d2a80, transparent 72%);
+    linear-gradient(var(--pcb-grid) 1px, transparent 1px),
+    linear-gradient(90deg,var(--pcb-grid) 1px, transparent 1px),
+    radial-gradient(ellipse at 30% 0%, color-mix(in srgb, var(--pcb-glow) 65%, transparent), transparent 72%);
   background-size:48px 48px,48px 48px,100% 100%;
   mask-image:linear-gradient(black,transparent);
   pointer-events:none;

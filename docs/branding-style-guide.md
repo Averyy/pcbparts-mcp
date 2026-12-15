@@ -17,64 +17,73 @@ The aesthetic is **"you're looking at a PCB."** Every visual decision should rei
 **Principles:**
 - **Authentic, not decorative** — Visual elements reference real PCB features (traces, vias, pads, silkscreen, copper pour) rather than generic tech ornamentation
 - **Engineering nerdy** — Lean into the technical. Component designators, zone labels, monospaced text, mounting holes. The audience knows what these things are and will appreciate the detail
-- **Dark and dense** — The dark solder mask green background creates depth. Copper accents provide warmth. The overall feel is a board under a magnifying glass
+- **A board under magnification** — Give the photographed parts space to move. Use deep solder mask or warm silkscreen as the ground, then bring the eye to a single detail in copper.
 - **Functional first** — Every decorative element serves the theme but never compromises readability or usability
 
-## Color Palette
+## Color palette and themes
 
-### Primary Colors
+[chrome.css](../landing/home/chrome.css) owns the palette. Each `light-dark()` pair follows the active CSS `color-scheme`. Use a warm pale sage in light mode. In dark mode, the homepage uses solder-mask green through the usage figures. The Tools grid starts the graphite background used by the rest of the page, menus, dialogs and catalog. The `--pcb-hero-*` tokens keep that green independent of the shared palette. In light mode they match the corresponding shared values. Keep the photographic sprites and brass details in both schemes.
 
-| Token | Hex | Usage |
-|---|---|---|
-| `--pcb-bg` | `#0B1A12` | Page background — dark solder mask green |
-| `--pcb-surface` | `#0F2318` | Elevated surfaces, section backgrounds |
-| `--pcb-card` | `#0D1F16` | Card backgrounds |
-| `--pcb-trace` | `#1B4D35` | Trace-colored borders, dividers, grid lines |
-| `--pcb-trace-dim` | `#153D2A` | Subtle grid lines, secondary traces |
-| `--pcb-bright` | `#00875A` | Bright green accent (buttons, links, active states) |
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `--pcb-bg` | `#eff3e9` | `#141716` | Page, sticky bar, menu and browser bar |
+| `--pcb-surface` | `#f9fbf3` | `#202422` | Legal articles, menus and Connect dialog |
+| `--pcb-board` | `#e7eddf` | `#191d1b` | Tools section and the midtones of the board |
+| `--pcb-glow` | `#fbfdf5` | `#282e2b` | Light on the setup section and guides |
+| `--pcb-inset` | `#fdfff9` | `#0e1110` | Command wells |
+| `--pcb-rail` | `#c4d8c7` | `#00110dc2` | Channel under the moving parts |
+| `--pcb-rail-glint` | `#fffffbb3` | `#ffffff00` | Reflected light on the bevel and across the channel |
+| `--pcb-rail-edge` | `#234c3659` | `#00000000` | Recessed edges of the light channel |
+| `--pcb-ink` | `#0c2c20` | `#f2f0e6` | Headings, wordmark, main text and primary part numbers |
+| `--pcb-text` | `#28483a` | `#d5d8d4` | Body copy and descriptions |
+| `--pcb-muted` | `#465f51` | `#b1b8b3` | Secondary labels, hints, dates and credits |
+| `--pcb-green` | `#0d6440` | `#a1dfb1` | Stock, tool names, links and successful actions |
+| `--pcb-code` | `#155632` | `#c5e6cc` | Commands, configuration and server URLs |
+| `--pcb-copper` | `#a94703` | `#e8a94f` | Links, part codes, fine outlines and focus rings |
+| `--pcb-copper-fill` | `#bf5505` | `#e8a94f` | Primary action fills and display lettering |
+| `--pcb-copper-bright` | `#ce6509` | `#e8a94f` | Highlights on large display type only |
+| `--pcb-copper-hover` | `#a24102` | `#ffca7c` | Hovered copper actions and moving dial contact |
+| `--pcb-on-copper` | `#ffffff` | `#102415` | Text and icons on copper actions |
+| `--pcb-tint` | `#f4e5d2` | `#352d1b` | Pinned state and legal summaries |
+| `--pcb-wash` | `#dcead9` | `#2a322e` | Copy prompts and selected guides |
+| `--pcb-line` | `#557564` | `#808c85` | Input outlines and controls |
+| `--pcb-rule` | `#173a2c33` | `#c9d4ce37` | Dividers and internal borders |
+| `--pcb-grid` | `#163c2610` | `#a3b3a911` | Background grid and technical drawings |
+| `--pcb-shadow` | `#213c2621` | `#0006` | Cast shadows and channel shading |
+| `--pcb-hero-bg` | `#eff3e9` | `#0b1a12` | Outer edge of the hero and stats |
+| `--pcb-hero-surface` | `#f9fbf3` | `#10281c` | Search input and dial contact |
+| `--pcb-hero-board` | `#e7eddf` | `#0c2118` | Midtones of the hero |
+| `--pcb-hero-glow` | `#fbfdf5` | `#113725` | Light behind the headline |
+| `--pcb-hero-inset` | `#fdfff9` | `#05150e` | Install command and search results |
+| `--pcb-hero-text` | `#28483a` | `#c9dacf` | Strapline, package names and usage labels |
+| `--pcb-hero-muted` | `#465f51` | `#abc2b2` | Flags, catalog label and dates |
+| `--pcb-hero-green` | `#0d6440` | `#9aefac` | Stock, match count and usage accents |
+| `--pcb-hero-code` | `#155632` | `#b6f6bd` | Install command and search button text |
+| `--pcb-hero-wash` | `#dcead9` | `#1a3d2b` | Search button and component socket |
+| `--pcb-hero-line` | `#557564` | `#72987f` | Dial marks, command border and search outlines |
+| `--pcb-hero-rule` | `#173a2c33` | `#bacfb637` | Demo and usage dividers |
+| `--pcb-hero-grid` | `#163c2610` | `#87cda411` | Grid behind the components |
 
-### Copper Accents
+For filled actions, `--copper-finish` grades from `--pcb-copper-fill` to `--pcb-copper` and back. Pair it with `--pcb-on-copper`. Reserve the brighter gradient for the hero and setup headings. These gradients resolve to the original solid copper in dark mode.
 
-| Token | Hex | Usage |
-|---|---|---|
-| `--copper` | `#CD7F32` | Primary copper — borders, interactive elements, prompts |
-| `--copper-bright` | `#E8A94F` | Hover states, highlighted text, prices |
-| `--copper-dim` | `rgba(205,127,50,0.15)` | Solder pad dots, subtle copper fills |
+### Theme selection
 
-### Text Colors
+The system preference applies without JavaScript and follows live changes until a visitor chooses a theme. Use the sun or moon in the desktop header or the **Dark mode** switch inside the mobile menu. The choice is stored as `light` or `dark` in `localStorage` under `pcbparts-theme`. The root element uses `data-scheme`. Leave `body[data-theme="conveyor"]` for the component arc.
 
-| Token | Hex | Usage |
-|---|---|---|
-| `--silk` | `#E8E4D9` | Primary text — warm silkscreen white |
-| `--silk-dim` | `#8A9A8E` | Secondary text — faded silkscreen |
-| `--silk-faint` | `rgba(232,228,217,0.06)` | Ghost text, background labels |
+Keep the two media-qualified `theme-color` tags in sync with `--pcb-bg` and the small script ahead of the stylesheets in `landing/index.html`, `landing/privacy.html`, `landing/terms.html` and `catalog_site/layout.html`. The script restores the choice before paint. [chrome.js](../landing/home/chrome.js) keeps the switch and Safari bar in sync.
 
-### Terminal / Phosphor
-
-| Token | Hex | Usage |
-|---|---|---|
-| `--phosphor` | `#33FF33` | Terminal text — classic green phosphor |
-| `--phosphor-dim` | `#1a8a1a` | Dim terminal text |
-
-### Terminal Result Colors
-
-| Class | Color | Usage |
-|---|---|---|
-| `.term-lcsc` | Copper `#CD7F32` | LCSC part codes (C3006824) |
-| `.term-mpn` | Silkscreen `#e0e0d0` | Manufacturer part numbers |
-| `.term-price` | Copper bright `#E8A94F` | Price values |
-| `.term-stock` | Dim green `#1a8a1a` | Stock counts |
-| `.term-pkg` | Silk dim `#8A9A8E` | Package type (desktop+ only, hidden on mobile via `display: none`) |
+For browsers without `light-dark()`, mirror palette edits in the plain-color `@supports not` block. Its dark base applies unless the visitor explicitly selects light or the system prefers light and there is no stored choice.
 
 ## Typography
 
 | Role | Font | Weight | Style |
 |---|---|---|---|
-| **Headings** | Space Mono | 700 | Monospaced, technical, nerdy. All headings. |
+| **Display headings** | Space Mono | 700 | Hero, Tools and setup titles. |
+| **Tool steps** | Manrope | 650 | Numbered headings within Tools at all widths. |
 | **Body text** | IBM Plex Sans | 400, 500, 600 | Industrial, clean, readable. Has IBM engineering heritage. |
 | **Code blocks** | JetBrains Mono | 400, 500 | Code snippets, config examples, tool names. |
-| **Terminal** | VT323 | 400 | Retro CRT phosphor display. Terminal animation only. |
-| **Labels/badges** | Space Mono | 400, 700 | Uppercase, letter-spaced. Nav links, tabs, status badges, zone labels. |
+| **Search demo** | JetBrains Mono | 400, 500, 600 | Queries, package names, stock and prices. |
+| **Navigation and tabs** | IBM Plex Sans | 500, 600 | Sentence case. Use Space Mono for the wordmark and primary mobile destinations. |
 
 **Never use:** Inter, Roboto, Arial, system fonts, or any generic sans-serif for display purposes.
 
@@ -91,7 +100,7 @@ These are the building blocks of the visual language. Each maps to a real PCB fe
 
 ### Vias
 - Annular ring: Copper stroke (`#CD7F32`), 1.5px, r=5, opacity 0.2
-- Drill hole: Background color fill (`#0B1A12`), r=2
+- Fill drill holes with the surrounding background, using `--pcb-bg` or `--pcb-hero-bg` and a radius of 2.
 - Via stitching: Smaller (r=3.5), lower opacity (0.1), in rows along edges and power rails
 
 ### Component Footprints
@@ -120,36 +129,30 @@ These are the building blocks of the visual language. Each maps to a real PCB fe
 - **Test points**: Exposed copper circles (r=7 ring, r=3 fill) at strategic points
 - **Zone labels**: "ZONE: GND" in copper, uppercase Space Mono, opacity 0.15
 
-### Setup Section (Pick-and-Place Machine View)
-- Background: `#060E09` — darker than page background
-- **Alignment grid**: Major grid (80px, copper 0.07 opacity) + minor grid (16px, copper 0.025)
-- **Corner SVGs**: Four separate SVGs (`.pnp-corner-tl`, `-tr`, `-bl`, `-br`) pinned to section corners via CSS `position: absolute`. Each is 240px wide (viewBox 220×180). This avoids `preserveAspectRatio` clipping issues on wide viewports.
-- **Mounting holes**: Copper annular rings (r=18 outer, r=10 inner) with dark filled center (`#040a06`, r=9) for drilled-out look. Positioned near corner of each SVG.
-- **Scan line**: Horizontal copper gradient line that sweeps top-to-bottom via `pnp-scan` animation (8s ease-in-out)
-- **Machine status readouts**: JetBrains Mono 10px text, opacity 0.2-0.3 — `FEEDER: 01  NOZZLE: N2`, `STATUS: READY`, coordinates, rotation, board count, cycle time
-- Copper top/bottom borders (1px)
+### Setup section
+
+Leave the central reading column clear. Above 620px the sprites move in the outer margins, with two columns on each side above 1240px. At 620px and below they travel in two horizontal rows above the heading. Keep the point-based `linear(0, .25, .5, .75, 1)` timing for the tracks and the equivalent `steady` arc easing so Safari continues to animate during scrolling. Respect reduced motion.
 
 ## UI Components
 
 ### Navigation
-- Every page uses `catalog_site/header.inc`, `landing/home/chrome.css` and `landing/home/chrome.js`.
-- The sticky header starts transparent. After 4px of scroll, solid PCB green (`#0b1a12`) and a single hairline extend to both screen edges, including over the cream tools section.
-- The inner bar measures `min(90%, 1260px)` by 72px. The 46px chip sits beside the 20px Space Mono 700 wordmark. Links use 15px IBM Plex Sans 500 with copper for hover and the current page.
-- Guides follow the groups in `pages.toml` and show 40px part icons. Escape closes a menu and returns focus to its summary. Choosing a link or moving focus outside also closes it.
-- At 1080px and below, Tools and GitHub leave the bar. At 860px and below, the bar is 62px tall and Menu includes all destinations. Part search stays beside Menu until 480px.
-- The copper “Connect to MCP” button opens the setup dialog on the homepage and links to `/#setup` elsewhere.
+
+- Every page uses [header.inc](../catalog_site/header.inc), [chrome.css](../landing/home/chrome.css) and [chrome.js](../landing/home/chrome.js). The sticky bar occupies `min(90%, 1260px)`, with a 46px chip and 20px Space Mono wordmark. It is 72px high and goes solid after 4px of scroll. The sun or moon sits between the wordmark and the navigation.
+- Guides opens a floating panel up to 1010px wide with three columns, 40px component drawings and short descriptions. [pages.toml](../catalog_site/pages.toml) supplies the guide groups and links. Tools and GitHub leave the top bar at 1080px.
+- At 860px the bar becomes 62px high. The rightmost Menu button opens a full page of destinations below the bar. Numbered guide groups expand individually. The theme switch follows them. Part search remains beside Connect above 530px.
+- Choosing a link or leaving the menu closes it. Escape returns focus to the trigger. Keep phone controls at least 44px and show outlines for keyboard focus.
+- The copper **Connect to MCP** action opens a dialog on the homepage. At 530px and below the outlined face matches the 34px chip and retains a 44px touch target. Above 620px the dialog shows all four labeled commands and URLs with individual Copy buttons. At 620px and below the visitor chooses one method at a time. Elsewhere the action links to `/#setup`. Escape restores focus to Connect.
 
 ### Status Badge (LED)
 - Round LED indicator with copper pad ring (`box-shadow`)
 - Pulsing green glow when online
 - Space Mono uppercase text
 
-### Install Command
-- Black background with phosphor green text
-- Text glow (`text-shadow`) for CRT feel
-- Prompt `$` in copper
-- Server name in copper-bright
-- Flags in grey
+### Install command
+
+Above 620px, keep the compact command and component arc together. Show **Other setups** beside the command above 1040px. From 621px through 1040px show both **Other setups** and **Tools** below it. The demo includes the stock and price dates and four example searches.
+
+At 620px and below, give the headline, strapline, command, arc and search room to breathe. Hide both setup links, the dates and suggestions. Keep the Copy button at least 44px tall and keep flags and the URL intact across line breaks.
 
 ### Terminal Animation (CRT)
 - VT323 font — retro CRT phosphor look
@@ -164,16 +167,9 @@ These are the building blocks of the visual language. Each maps to a real PCB fe
 - **Letter spacing**: `0.06em` on tablet+ for wider terminal text (mobile keeps default)
 - Terminal header title: "serial monitor" — references real embedded dev tooling
 
-### Code Blocks
-- Black background, JetBrains Mono
-- Header bar: dark (#111) with dots, title, copy button
-- String values highlighted in phosphor green (`.str` class)
-- Copy button: Space Mono, uppercase, bordered
+### Code blocks and client tabs
 
-### Tabs
-- Space Mono uppercase, small
-- Active tab: `--pcb-trace` background
-- Contained in a dark bordered pill
+Use JetBrains Mono in `--pcb-code` on `--pcb-inset`. A copper underline marks the active tab. At 620px and below, the five tabs stay on one line and horizontal scrolling snaps to a tab. Fades and tappable chevrons appear at edges with more tabs. The chevrons scroll without changing the selected client. Left and Right wrap, and Home and End move to the first and last client. All instructions remain visible without JavaScript.
 
 ### Bento Cards
 - Background: `--pcb-card`
@@ -191,12 +187,6 @@ These are the building blocks of the visual language. Each maps to a real PCB fe
 - Stroke: `var(--copper)`, opacity 0.2–0.25
 - Labels: Space Mono, 5px, copper, opacity 0.15
 - Fade in via Intersection Observer (0.3s delay after section reveal)
-
-### Copper Shine Sweep (CTA Button)
-- `::after` pseudo-element with diagonal white gradient
-- Slides from left to right on hover (`transform: translateX`)
-- Creates a metallic light-sweep effect on the copper CTA button
-- `overflow: hidden` on parent clips the shine element
 
 ### Animated Signal Flow
 - 5 selected SVG trace paths in the background have `.trace-signal` class
@@ -225,10 +215,8 @@ These are the building blocks of the visual language. Each maps to a real PCB fe
 - Subtle, brief — simulates CRT color misalignment
 
 ### Footer
-- Every page uses `catalog_site/footer.inc`, styled in `landing/home/chrome.css`.
-- One row: the 34px chip and wordmark, then Part search, Distributors, Tools, Setup guides, llms.txt and GitHub. The guides aren't repeated here; they live in the header's Guides menu.
-- A hairline, then the credit with Privacy, Terms and Contact. A strip of gold edge contacts closes the page.
-- The footer's top padding (64px on phones, up to 112px on wide screens) is the only space above it: the element before it loses its bottom margin, so every page gets the same gap. It follows the FAQ column on the homepage and the article width on Privacy and Terms.
+
+Every page uses [footer.inc](../catalog_site/footer.inc) and [chrome.css](../landing/home/chrome.css). Align the brand and credit on the left and the two link groups on the right. At a footer width of 760px or less, the links sit under the brand. At 520px or less they form three columns. On phones up to 620px wide, center both rows and use a three-column link grid. Keep the 15 gold contacts centered and flush with the bottom edge.
 
 ## Spacing & Layout
 

@@ -1,7 +1,7 @@
 .po {
   --e: var(--bright);
   --b: var(--copper);
-  --c: #94c9d6;
+  --c: var(--collector);
   --left: var(--e);
   --right: var(--c);
 }
@@ -41,7 +41,7 @@
   width: 3px;
   height: 3px;
   border-radius: 50%;
-  background: #a7bca6;
+  background: var(--pcb-line);
 }
 .reference-lead strong {
   color: var(--silk);
@@ -51,7 +51,7 @@
   position: relative;
   grid-area: 1/1/3/2;
   background: var(--surface);
-  border: 1px solid #9eb5a83d;
+  border: 1px solid var(--rule);
   border-radius: var(--radius);
   isolation: isolate;
   display: flex;
@@ -73,8 +73,8 @@
 .po-art:before {
   opacity: 0.65;
   background-image:
-    linear-gradient(#9bffcd0c 1px, transparent 1px), linear-gradient(90deg, #9bffcd0c 1px, transparent 1px),
-    radial-gradient(circle, #9bffcd2c 0.85px, transparent 1.25px);
+    linear-gradient(var(--pcb-grid) 1px, transparent 1px), linear-gradient(90deg, var(--pcb-grid) 1px, transparent 1px),
+    radial-gradient(circle, var(--rule) 0.85px, transparent 1.25px);
   background-size:
     28px 28px,
     28px 28px,
@@ -86,7 +86,7 @@
 }
 .po-art:after {
   inset: 12px;
-  --hair: linear-gradient(#aac9a592 0 0);
+  --hair: linear-gradient(var(--pcb-line) 0 0);
   background:
     var(--hair) top 5px left,
     var(--hair) top left 5px,
@@ -123,25 +123,25 @@
 }
 .po-orient {
   gap: 2px;
-  background: #081510;
-  border: 1px solid #94c7a345;
+  background: var(--pcb-inset);
+  border: 1px solid var(--rule);
   border-radius: var(--radius);
   padding: 2px;
 }
 .po-orient button {
   gap: 7px;
   padding: 6px 12px;
-  color: #b6cbbe;
+  color: var(--soft);
   font-weight: 500;
   font-size: 13px;
   border-radius: 3px;
 }
 .po-orient button[aria-pressed="true"] {
-  color: #d3f0dd;
-  background: #253f32;
+  color: var(--pcb-code);
+  background: var(--selected);
 }
 .po-orient button:hover {
-  color: white;
+  color: var(--silk);
 }
 .po-orient svg,
 .po-actions svg {
@@ -213,7 +213,7 @@
   height: 23px;
   color: var(--pin);
   border-radius: 4px;
-  background: color-mix(in srgb, var(--pin) 10%, transparent);
+  background: color-mix(in srgb, var(--pin) 7%, transparent);
   border: 1px solid color-mix(in srgb, var(--pin) 27%, transparent);
   font: 550 13px/1 var(--mono);
 }
@@ -229,7 +229,7 @@
 .po-pads button:hover,
 .po-pads button[aria-expanded="true"],
 .po-pads button.linked {
-  background: color-mix(in srgb, var(--pin) 10%, transparent);
+  background: color-mix(in srgb, var(--pin) 7%, transparent);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pin) 30%, transparent);
 }
 .po-cols,
@@ -241,7 +241,7 @@
 }
 .po-cols {
   font-size: 12px;
-  color: #a1b7aa;
+  color: var(--muted);
   padding: 0 0 8px;
   border-bottom: 1px solid var(--rule);
 }
@@ -289,7 +289,7 @@
   color: var(--pin);
 }
 .po details p {
-  color: #c9dbd0;
+  color: var(--soft);
   padding: 0 20px 16px 34px;
   font-size: 15px;
   max-width: 50ch;
@@ -307,17 +307,18 @@
   line-height: 1.35;
 }
 .po-actions a:first-child {
-  background: #19372a;
-  color: #b2e6c3;
-  border: 1px solid #467d59;
+  background: var(--selected);
+  color: var(--pcb-code);
+  border: 1px solid var(--pcb-line);
   padding: 9px 13px;
   border-radius: var(--radius);
 }
 .po-actions a:first-child:hover {
-  background: var(--selected);
+  border-color: var(--bright);
+  color: var(--bright);
 }
 .po-actions a:last-child {
-  color: #c9d6cc;
+  color: var(--soft);
   font-size: 14px;
 }
 .po-actions a:last-child:hover,

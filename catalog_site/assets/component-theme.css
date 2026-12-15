@@ -1,15 +1,4 @@
 .reference {
-  --pcb: #0a1511;
-  --silk: #f2f0e6;
-  --soft: #b6cbbd;
-  --muted: #a7bdb0;
-  --bright: #9aefac;
-  --copper: #efb465;
-  --rule: #bacfb62d;
-  --surface: #11241b;
-  --selected: #244e3a;
-  --paper: #eef0e3;
-  --ink: #132a20;
   --sans: IBM, sans-serif;
   --mono: JB, monospace;
   --title-size: clamp(32px, 3.1vw, 40px);

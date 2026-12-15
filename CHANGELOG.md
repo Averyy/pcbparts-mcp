@@ -4,6 +4,20 @@ Notable changes to PCB Parts MCP, newest first.
 
 Versions follow semver. While the project is in beta (0.x), a minor release such as 0.7.0 can change replies; its **Breaking** section lists what to check. Patch releases don't change tool names, arguments or reply fields, except where noted. Entries before 0.6.0 are brief; the commit history has the details. Each version is tagged `vX.Y.Z`; from 0.10.5 only minor and major versions are GitHub releases, with every entry since the last one as the notes (0.8.21 to 0.10.4: every version).
 
+## 0.11.2 (2026-12-15)
+
+### Added
+
+- **Website**: light and dark themes on every page. They follow the system setting, and a switch in the header and menu keeps your choice.
+
+### Changed
+
+- **Website**: on phones, a roomier homepage, a scrolling row of assistant tabs, a centered footer, a full-screen menu and a Connect dialog that shows one command at a time.
+
+### Fixed
+
+- **Website**: the homepage demo's sensor example searches for pressure sensors, since BME280 can drop below the demo's 10-unit stock floor and show no matches.
+
 ## 0.11.1 (2026-12-14)
 
 ### Fixed

@@ -63,7 +63,7 @@ packages.forEach((part, i) => {
   button.innerHTML =
     '<svg viewBox="-6 -6 12 12" aria-hidden="true"><defs><pattern id="pitch-' +
     i +
-    '" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M1 0H0V1" fill="none" stroke="#9cedbc59" stroke-width=".06"/></pattern></defs><rect x="-6" y="-6" width="12" height="12" fill="url(#pitch-' +
+    '" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M1 0H0V1" fill="none" stroke="var(--rule)" stroke-width=".06"/></pattern></defs><rect x="-6" y="-6" width="12" height="12" fill="url(#pitch-' +
     i +
     ')"/>' +
     drawFootprint({ ...part, scale: 1 }, true) +
@@ -83,7 +83,7 @@ function drawFootprint(part, comparison = false) {
   const h = height * scale
   let art = comparison ? "<g>" : '<g transform="translate(310 172)">'
   art +=
-    '<g fill="none" stroke="#f3f6db" stroke-width=".12" stroke-linecap="round" stroke-linejoin="round" transform="scale(' +
+    '<g fill="none" stroke="var(--silk)" stroke-width=".12" stroke-linecap="round" stroke-linejoin="round" transform="scale(' +
     scale +
     ')">'
   if (drill) {
@@ -112,7 +112,7 @@ function drawFootprint(part, comparison = false) {
       "V" +
       tip +
       '"/>'
-    art += '<path d="M-' + mx + " -" + my + 'l-.24-.33h.48Z" fill="#f3f6db"/>'
+    art += '<path d="M-' + mx + " -" + my + 'l-.24-.33h.48Z" fill="var(--silk)"/>'
   }
   art += "</g>"
   names.forEach((name, i) => {
@@ -135,15 +135,15 @@ function drawFootprint(part, comparison = false) {
         h +
         '" rx="' +
         r +
-        '" fill="#efbe6b"/>'
-      if (drill) art += '<circle cx="' + x + '" cy="' + y + '" r="' + drill / 2 + '" fill="#071912"/>'
+        '" fill="var(--copper)"/>'
+      if (drill) art += '<circle cx="' + x + '" cy="' + y + '" r="' + drill / 2 + '" fill="var(--pcb-inset)"/>'
       return
     }
     art += '<g data-terminal="' + (i + 1) + '" transform="translate(0 ' + y + ')">'
     const left = side < 0 ? -308 : 48
     const lineHeight = Math.min(55, pitch * scale)
     art += `<rect class="kc-band" x="${left}" y="${-lineHeight / 2}" width="260" height="${lineHeight}" rx="5"/>`
-    art += '<path d="M' + x + " 0H" + side * 203 + '" stroke="#70965a" opacity=".48" stroke-width="5"/>'
+    art += '<path d="M' + x + " 0H" + side * 203 + '" stroke="var(--pcb-line)" stroke-width="5"/>'
     art +=
       '<rect x="' +
       (x - w / 2) +
@@ -155,7 +155,7 @@ function drawFootprint(part, comparison = false) {
       h +
       '" rx="' +
       r +
-      '" fill="url(#gold)" stroke="#061e17" stroke-width="6"/>'
+      '" class="kc-pad" fill="url(#gold)" stroke-width="6"/>'
     art +=
       '<rect x="' +
       (x - w / 2) +
@@ -174,17 +174,17 @@ function drawFootprint(part, comparison = false) {
         x +
         '" r="' +
         (drill * scale) / 2 +
-        '" fill="#051612" stroke="#866639" stroke-width="2"/>'
+        '" class="kc-hole" stroke-width="2"/>'
     const number = drill ? side * (outer + 19) : x
     art +=
       '<text x="' +
       number +
-      '" class="kc-num" fill="' +
-      (drill ? "#ffdf92" : "#302612") +
+      '" class="kc-num' +
+      (drill ? "" : " on-pad") +
       '">' +
       (i + 1) +
       "</text>"
-    art += '<circle cx="' + side * 203 + '" r="4.8" fill="#163c2b" stroke="#9cbc80" stroke-width="2"/>'
+    art += '<circle cx="' + side * 203 + '" r="4.8" fill="var(--paper)" stroke="var(--bright)" stroke-width="2"/>'
     art += '<text x="' + side * 255 + '" class="kc-name">' + name + "</text></g>"
   })
   if (comparison) return art + "</g>"
@@ -198,9 +198,9 @@ function drawSymbol() {
   for (const [index, y] of [91, 253].entries()) {
     const [top, bottom, out] = index ? [5, 6, 7] : [3, 2, 1]
     art +=
-      '<g transform="translate(0 ' + y + ')"><path d="M116-37H195M116 37H195M334 0H407" stroke="#a9efab"/>'
+      '<g transform="translate(0 ' + y + ')"><path d="M116-37H195M116 37H195M334 0H407" stroke="var(--bright)"/>'
     art +=
-      '<path d="M195-74V74L334 0Z" stroke="#f2cb77" fill="#2b533e"/><path d="M210-37h16m-8-8v16m-8 66h16" stroke="#f2cb77"/>'
+      '<path d="M195-74V74L334 0Z" stroke="var(--copper)" fill="var(--selected)"/><path d="M210-37h16m-8-8v16m-8 66h16" stroke="var(--copper)"/>'
     art += '<text class="kc-part" x="247" y="1">U1' + (index ? "B" : "A") + "</text>"
     for (const [x, offset, n] of [
       [116, -37, top],
@@ -209,7 +209,7 @@ function drawSymbol() {
     ]) {
       const left = x === 116 ? 12 : 333
       art += `<g data-terminal="${n}"><rect class="kc-band" x="${left}" y="${offset - 28}" width="181" height="56" rx="6"/>`
-      art += '<circle cx="' + x + '" cy="' + offset + '" r="5" stroke="#a9efab"/>'
+      art += '<circle cx="' + x + '" cy="' + offset + '" r="5" stroke="var(--bright)"/>'
       art +=
         '<text class="kc-name" x="' +
         (x === 116 ? 61 : 456) +
@@ -219,7 +219,7 @@ function drawSymbol() {
         names[n - 1] +
         "</text>"
       art +=
-        '<text class="kc-num" fill="#f3c36e" x="' +
+        '<text class="kc-num" x="' +
         (x === 116 ? 155 : 366) +
         '" y="' +
         (offset - 15) +
@@ -230,15 +230,15 @@ function drawSymbol() {
     art += "</g>"
   }
   art +=
-    '<path d="M554 62V132M554 212V282" stroke="#aceca8"/><path d="M530 132h48v80h-48Z" stroke="#f2cb77" fill="#2b533e"/>'
+    '<path d="M554 62V132M554 212V282" stroke="var(--bright)"/><path d="M530 132h48v80h-48Z" stroke="var(--copper)" fill="var(--selected)"/>'
   for (const [pin, cy, labelY, numY] of [
     [8, 62, 36, 95],
     [4, 282, 308, 244],
   ]) {
     art += `<g data-terminal="${pin}"><rect class="kc-band" x="516" y="${pin === 8 ? 12 : 218}" width="76" height="112" rx="6"/>
-      <circle cx="554" cy="${cy}" r="5" stroke="#a9efab"/>
+      <circle cx="554" cy="${cy}" r="5" stroke="var(--bright)"/>
       <text x="554" y="${labelY}" class="kc-name">${names[pin - 1]}</text>
-      <text x="534" y="${numY}" class="kc-num" fill="#f3c36e">${pin}</text></g>`
+      <text x="534" y="${numY}" class="kc-num">${pin}</text></g>`
   }
   art += '<text x="554" y="172" class="kc-view">U1C</text></g>'
   return art
