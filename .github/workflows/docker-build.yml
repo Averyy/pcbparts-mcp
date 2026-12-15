@@ -196,12 +196,7 @@ jobs:
             git checkout origin/main -- docker-compose.yml
             git checkout origin/main -- landing/
 
-            # Deploy the landing page and its optional .well-known directory.
             mkdir -p /var/www/pcbparts
-            cp -rp landing/* /var/www/pcbparts/
-            if [ -d landing/.well-known ]; then
-              cp -rp landing/.well-known /var/www/pcbparts/
-            fi
 
             # Pull the new image while the old container still serves, then swap containers. Stopping
             # first (down, then pull) left the site down for the whole download: calls during deploys
@@ -230,6 +225,13 @@ jobs:
               fi
             else
               echo "Catalog pages not copied; the site keeps the previous ones"
+            fi
+
+            # Deploy the landing page and its optional .well-known directory only now, after the
+            # catalog pages it links to are in place.
+            cp -rp landing/* /var/www/pcbparts/
+            if [ -d landing/.well-known ]; then
+              cp -rp landing/.well-known /var/www/pcbparts/
             fi
 
             # The usage dashboard comes second and on its own: a failed pull or start there never

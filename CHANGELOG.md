@@ -4,6 +4,14 @@ Notable changes to PCB Parts MCP, newest first.
 
 Versions follow semver. While the project is in beta (0.x), a minor release such as 0.7.0 can change replies; its **Breaking** section lists what to check. Patch releases don't change tool names, arguments or reply fields, except where noted. Entries before 0.6.0 are brief; the commit history has the details. Each version is tagged `vX.Y.Z`; from 0.10.5 only minor and major versions are GitHub releases, with every entry since the last one as the notes (0.8.21 to 0.10.4: every version).
 
+## 0.11.1 (2026-12-14)
+
+### Fixed
+
+- **Website**: the homepage's moving parts no longer freeze while the page scrolls in Safari, or stop when scrolled out of view.
+- **Website**: the homepage demo's example searches keep their own server cache until the next data update, and browsers keep them for a day.
+- **Deploys**: the homepage goes live only after the `/parts/` pages it links to, so a deploy no longer shows broken links.
+
 ## 0.11.0 (2026-12-14)
 
 ### Added

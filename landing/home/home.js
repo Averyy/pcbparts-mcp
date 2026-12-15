@@ -58,6 +58,9 @@ const stageRows = [
   [1, 10, 14, 16, 18, 21, 20, 11, 3, 15, 22, 8],
 ]
 const arcInterval = 4600
+const steady = CSS.supports("animation-timing-function", "linear(0, .25, .5, .75, 1)")
+  ? "linear(0, .25, .5, .75, 1)"
+  : "linear"
 const compact = matchMedia("(max-width:620px)")
 const narrowFooter = matchMedia("(max-width:1240px)")
 let rotation = [],
@@ -136,7 +139,7 @@ function buildColumns() {
 }
 narrowFooter.addEventListener("change", buildColumns)
 function updateRotation() {
-  const run = playing && demoVisible && !document.hidden && !$("dialog[open]")
+  const run = playing && !document.hidden && !$("dialog[open]")
   if (run === rotationRunning) return
   rotationRunning = run
   for (const animation of rotation) {
@@ -267,7 +270,7 @@ function build() {
         duration: arcInterval * arcOrder.length,
         delay: -offset * arcInterval,
         iterations: Infinity,
-        easing: "linear",
+        easing: steady,
       }),
     )
   })
@@ -463,7 +466,7 @@ async function search(query, typed = false) {
   setText(previous, "")
   field.value = query
   const cached = cache.get(query)
-  if (cached && Date.now() - cached.at < 900000) {
+  if (cached && Date.now() - cached.at < 86400000) {
     show(cached.data)
     animateSearch()
     schedule()
@@ -651,13 +654,11 @@ document.addEventListener("keydown", (e) => {
   }
 })
 document.addEventListener("visibilitychange", schedule)
-new IntersectionObserver(([entry]) =>
-  $(".columns").classList.toggle("visible", entry.isIntersecting),
-).observe($(".outro"))
 new IntersectionObserver(([entry]) => {
+  const returning = entry.isIntersecting && !demoVisible
   demoVisible = entry.isIntersecting
-  rail.classList.toggle("offscreen", !demoVisible)
-  schedule()
+  if (returning && playing && !custom && !editing && !pinned && !hovered && rotation.length) selectCenter()
+  else schedule()
 }).observe($(".hero"))
 reduced.addEventListener("change", () => {
   if (reduced.matches) setPlayback(false)

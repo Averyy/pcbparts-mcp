@@ -29,8 +29,8 @@ em{font:italic 430 1.04em/1.06 Georgia,serif;letter-spacing:-.055em;color:var(--
 
 [data-theme=conveyor] #rail{mask-image:linear-gradient(90deg,transparent 0%,#000 6%,#000 94%,transparent)}
 .track,.track>div{display:flex;width:max-content}
-.track{position:relative;animation:feed 82s linear infinite;will-change:transform}
-.track+.track{animation:reversefeed 92s linear infinite}
+.track{position:relative;animation:feed 82s linear infinite;animation-timing-function:linear(0,.25,.5,.75,1);will-change:transform}
+.track+.track{animation:reversefeed 92s linear infinite;animation-timing-function:linear(0,.25,.5,.75,1)}
 .track>div{align-items:center}
 @keyframes feed{from{transform:translate3d(calc(50vw - var(--slot)*5.5),0,0)}to{transform:translate3d(calc(50vw - var(--slot)*17.5),0,0)}}
 @keyframes reversefeed{from{transform:translate3d(calc(50vw - var(--slot)*17.5),0,0)}to{transform:translate3d(calc(50vw - var(--slot)*5.5),0,0)}}
@@ -509,7 +509,7 @@ body[data-layout] .suggestions{justify-content:center;margin-top:18px}
 [data-layout=arc] .rim:not(.reader){display:none}
 [data-layout=arc] #rail .track:before,[data-layout=arc] #rail .track:after{content:"";position:absolute;left:50%;translate:-50%;width:calc(2 * var(--radius) + 1.11 * var(--slot));aspect-ratio:1;bottom:0;border-radius:50%;border:1px solid #bce5b924}
 [data-layout=arc] #rail .track:after{width:calc(2 * var(--radius) - 1.11 * var(--slot));bottom:calc(1.11 * var(--slot))}
-body[data-layout] #rail.offscreen :is(.track,.part),body[data-layout]:is(.paused,:has(dialog[open])) #rail :is(.track,.part){animation-play-state:paused}
+body[data-layout]:is(.paused,:has(dialog[open])) #rail :is(.track,.part){animation-play-state:paused}
 @media(min-width:1041px) and (max-height:900px){
  body[data-layout=arc] .pitch{margin-top:clamp(26px,calc(17vh - 99px),54px)}
  body[data-layout=arc] h1{font-size:clamp(58px,10vh,6.4vw)}
@@ -693,7 +693,7 @@ body[data-layout=arc] #data{min-height:202px}
 }
 [data-layout=arc] .columns .part{pointer-events:none}
 [data-layout=arc] .columns .part span{filter:none}
-[data-layout=arc] .columns .track{position:absolute;display:block;top:0;animation:column-flow 69s linear -34.5s infinite}
+[data-layout=arc] .columns .track{position:absolute;display:block;top:0;animation:column-flow 69s linear -34.5s infinite;animation-timing-function:linear(0,.25,.5,.75,1)}
 [data-layout=arc] .columns .track>div{display:grid;grid-template-columns:var(--slot);grid-auto-rows:var(--step)}
 @supports (height:round(10px,1px)){
  [data-layout=arc] .columns .track>div{grid-auto-rows:round(var(--step),1px)}
@@ -706,7 +706,7 @@ body[data-layout=arc] #data{min-height:202px}
  [data-layout=arc] .columns .track:nth-child(2){left:calc(2.55vw + var(--slot))}
  [data-layout=arc] .columns .track:nth-child(3){right:calc(2.55vw + var(--slot))}
 }
-[data-layout=arc] .columns:not(.visible) .track,.paused[data-layout=arc] .columns .track,body[data-layout=arc]:has(dialog[open]) .columns .track{animation-play-state:paused}
+.paused[data-layout=arc] .columns .track,body[data-layout=arc]:has(dialog[open]) .columns .track{animation-play-state:paused}
 [data-layout=arc] #connect,[data-layout=arc] .faq,[data-layout=arc] .site-footer{width:min(54%,810px)}
 [data-layout=arc] #connect{display:block;text-align:center;padding:clamp(70px,7vw,114px) 0 50px}
 [data-layout=arc] #connect h2{font-family:var(--headline),IBM,sans-serif;font-weight:var(--weight);font-size:calc(clamp(36px,4.05vw,76px)*var(--scale));letter-spacing:var(--tracking)}

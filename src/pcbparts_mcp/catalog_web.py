@@ -30,6 +30,8 @@ USAGE_WEEK = 7
 HISTORY_DB = DEFAULT_DATA_DIR / "history/build/catalog_history.db"
 _PARAMETERS = {"q", "offset", "stock", "library", "package", "manufacturer", "sort"}
 _MAX_ENTRIES = 160
+_MAX_DEMO_ENTRIES = 64
+_DEMO_KEEP = "max-age=86400"
 _MAX_ENTRY_BYTES = 128 * 1024
 _PAGES = {
     "/": "home",
@@ -102,8 +104,8 @@ def _encoded(data: dict) -> tuple[bytes, str]:
     return body, '"' + hashlib.sha256(body).hexdigest() + '"'
 
 
-def _revalidate(request: Request, body: bytes, tag: str) -> Response:
-    headers = {"ETag": tag, "Cache-Control": "private, no-cache"}
+def _revalidate(request: Request, body: bytes, tag: str, keep: str = "no-cache") -> Response:
+    headers = {"ETag": tag, "Cache-Control": "private, " + keep}
     if any(
         t.strip().removeprefix("W/") in ("*", tag)
         for t in request.headers.get("if-none-match", "").split(",")
@@ -114,8 +116,10 @@ def _revalidate(request: Request, body: bytes, tag: str) -> Response:
 
 def search_route(search: Callable[..., Awaitable[dict]]) -> Route:
     @lru_cache(maxsize=1)
-    def responses(database: ComponentDatabase) -> OrderedDict[tuple, tuple[bytes, str, bool]]:
-        return OrderedDict()
+    def responses(
+        database: ComponentDatabase,
+    ) -> tuple[dict[tuple, tuple[bytes, str, bool]], OrderedDict[tuple, tuple[bytes, str, bool]]]:
+        return {}, OrderedDict()
 
     async def catalog_search(request: Request) -> Response:
         uncached = {"Cache-Control": "no-store"}
@@ -125,9 +129,12 @@ def search_route(search: Callable[..., Awaitable[dict]]) -> Route:
             stats.count_website("search_invalid")
             return JSONResponse({"error": str(exc)}, status_code=400, headers=uncached)
         source = "search_" + _search_source(request)
-        cache = responses(get_db())
+        demo, cache = responses(get_db())
         key = tuple(args.items())
-        if key in cache:
+        if key in demo:
+            body, tag, empty = demo[key]
+            stats.count_website("search_cached")
+        elif key in cache:
             cache.move_to_end(key)
             body, tag, empty = cache[key]
             stats.count_website("search_cached")
@@ -155,10 +162,14 @@ def search_route(search: Callable[..., Awaitable[dict]]) -> Route:
                     headers=uncached,
                 )
             if len(body) <= _MAX_ENTRY_BYTES:
-                cache[key] = body, tag, empty
-                if len(cache) > _MAX_ENTRIES:
-                    cache.popitem(last=False)
-        response = _revalidate(request, body, tag)
+                if source == "search_home_demo" and len(demo) < _MAX_DEMO_ENTRIES:
+                    demo[key] = body, tag, empty
+                else:
+                    cache[key] = body, tag, empty
+                    if len(cache) > _MAX_ENTRIES:
+                        cache.popitem(last=False)
+        keep = _DEMO_KEEP if source == "search_home_demo" else "no-cache"
+        response = _revalidate(request, body, tag, keep)
         stats.count_website(source)
         if empty:
             stats.count_website("search_empty")

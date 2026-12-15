@@ -6,7 +6,7 @@ from pathlib import Path
 import httpx
 from conftest import first_stocked
 
-from pcbparts_mcp import server, stats
+from pcbparts_mcp import catalog_web, server, stats
 from pcbparts_mcp.catalog_web import USAGE_PATH, history_days, public_usage
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
@@ -227,6 +227,23 @@ async def test_website_requests_are_counted_by_page_and_outcome():
         "search_failed": 0, "history": 2, "history_not_modified": 1, "history_not_found": 1, "history_invalid": 1,
         "history_failed": 0,
     }
+
+
+async def test_homepage_demo_answers_stay_cached_while_visitor_searches_churn(monkeypatch):
+    monkeypatch.setattr(catalog_web, "_MAX_ENTRIES", 1)
+    site = "http://localhost"
+    demo = {"Referer": site + "/"}
+    transport = httpx.ASGITransport(app=server.create_app())
+    async with httpx.AsyncClient(transport=transport, base_url=site) as client:
+        first = await client.get(PATH, params={"q": "BME280"}, headers=demo)
+        assert first.headers["cache-control"] == "private, max-age=86400"
+        for query in ("LM358", "RP2040", "SMA connector"):
+            visitor = await client.get(PATH, params={"q": query}, headers={"Referer": site + "/parts/"})
+            assert visitor.headers["cache-control"] == "private, no-cache"
+        before = server.stats.usage.summary()["totals"]["website"]["search_cached"]
+        again = await client.get(PATH, params={"q": "BME280"}, headers=demo)
+    assert again.content == first.content
+    assert server.stats.usage.summary()["totals"]["website"]["search_cached"] == before + 1
 
 
 def test_website_counts_survive_a_restart_and_old_days_stay_null(tmp_path):
