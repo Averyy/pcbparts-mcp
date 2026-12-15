@@ -1,0 +1,316 @@
+[ld2410]
+name = "LD2410B / LD2410C"
+lead = "Cross TX and RX and use 256000 baud. The B and C modules put TX, RX and OUT on different pins."
+config_note = "Leave OUT open for UART. If you changed the radar’s baud rate, match it here."
+bus = "UART"
+module = "Hi-Link radar"
+headers = [["OUT", "TX", "RX", "GND", "VCC"], ["TX", "RX", "OUT", "GND", "VCC"]]
+wires = [
+  ["5V", "VCC", "Power the radar from the USB 5 V rail."],
+  ["GND", "GND", "Give the radar and ESP32 a common ground."],
+  ["GPIO6", "RX", "Send commands from the ESP32 to the radar."],
+  ["GPIO7", "TX", "Receive presence reports from the radar."],
+]
+yaml = """
+uart:
+  tx_pin: GPIO6
+  rx_pin: GPIO7
+  baud_rate: 256000
+  parity: NONE
+  stop_bits: 1
+
+ld2410: {}
+
+binary_sensor:
+  - platform: ld2410
+    has_target:
+      name: "Presence"
+    has_moving_target:
+      name: "Moving Target"
+    has_still_target:
+      name: "Still Target"
+"""
+entities = ["Presence", "Moving Target", "Still Target"]
+notes = [
+  ["Supply and logic", "Allow more than 200 mA for the radar on the 5 V rail. Its serial output is 3.3 V, so keep 5 V off the GPIO pins."],
+  ["Header order", "Locate pin 1 using the board markings before counting along the header. The OUT pin provides a binary presence signal if you only need an on/off reading."],
+  ["No reports", "Check that TX goes to RX in both directions. If you changed the radar’s baud rate, replace the factory value of 256000 in the YAML."],
+  ["Presence test", "Watch Presence in Home Assistant while standing still. It should stay on when Moving Target clears and Still Target turns on."],
+]
+sources = [
+  ["ESPHome LD2410", "https://esphome.io/components/sensor/ld2410/"],
+  ["Hi-Link module comparison", "https://www.hlktech.net/index.php?id=65"],
+  ["LD2410B pinout, pp. 4–5", "https://electronperdido.com/wp-content/uploads/2022/05/LD2410B-Serial-communication-protocol-V1.07.pdf#page=4"],
+  ["LD2410C pinout, pp. 7–8", "https://naylampmechatronics.com/img/cms/001080/HLK-LD2410C_datasheet.pdf#page=7"],
+]
+variants = [
+  ["HLK-LD2410B-P", "C5183132", "LD2410B · 35 × 7 mm. Pin 1 is OUT. Leave it open when using UART."],
+  ["HLK-LD2410C-P", "C19723500", "LD2410C · 22 × 16 mm. Pin 3 is OUT. Leave it open when using UART."],
+]
+
+[bme280]
+name = "BME280"
+lead = "On the Adafruit breakout, connect SDA to SDI and SCL to SCK. Leave CS open for I²C."
+config_note = "Reuse your existing i2c section if it uses these pins. Check the address in the ESPHome scan log."
+bus = "I²C"
+module = "Adafruit BME280 STEMMA QT"
+wires = [
+  ["3V3", "VIN", "Supply 3.3 V to the breakout’s power input."],
+  ["GND", "GND", "Connect the breakout ground to the ESP32 ground."],
+  ["GPIO4", "SDI", "Use SDI as the I²C data line (SDA)."],
+  ["GPIO5", "SCK", "Use SCK as the I²C clock line (SCL)."],
+]
+yaml = """
+i2c:
+  sda: GPIO4
+  scl: GPIO5
+  scan: true
+
+sensor:
+  - platform: bme280_i2c
+    address: 0x77
+    temperature:
+      name: "BME280 Temperature"
+    humidity:
+      name: "BME280 Humidity"
+    pressure:
+      name: "BME280 Pressure"
+    update_interval: 30s
+"""
+entities = ["BME280 Temperature", "BME280 Humidity", "BME280 Pressure"]
+notes = [
+  ["I²C mode", "This STEMMA QT board pulls CS high and includes pull-ups on both I²C lines. Leave CS disconnected."],
+  ["Address jumper", "With the ADDR jumper open, the board uses 0x77. Closing ADDR or connecting SDO to ground selects 0x76."],
+  ["Missing humidity", "Check the part number if the bus scan finds the sensor but setup fails. The similar BMP280 measures temperature and pressure only."],
+  ["Placement", "Keep the vent clear and away from splashes. Mount the breakout away from the ESP32 regulator so its heat does not skew the readings."],
+]
+sources = [
+  ["ESPHome BME280", "https://esphome.io/components/sensor/bme280/"],
+  ["Adafruit pinout and address", "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts"],
+  ["Adafruit PCB layout", "https://github.com/adafruit/Adafruit-BMP280-Breakout-PCB"],
+  ["Adafruit breakout schematic", "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/downloads"],
+  ["Bosch BME280 datasheet", "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf"],
+]
+variants = [
+  ["BME280", "C92489", "Bosch 2.5 × 2.5 mm LGA-8 sensor. The wiring above uses a breakout with this chip."],
+]
+
+[ds18b20]
+name = "DS18B20"
+lead = "Share GPIO3 and one 4.7 kΩ pull-up across the probes on a single bus."
+config_note = "One probe is detected automatically. For permanent installations, replace each index with its address from the startup log. Adding or replacing probes can change the index order."
+bus = "1-Wire"
+module = "Adafruit DS18B20 three-wire probe"
+wires = [
+  ["3V3", "VDD", "Connect the red wire on the Adafruit probe to 3V3."],
+  ["GND", "GND", "Connect the blue or black wire on the Adafruit probe to ground."],
+  ["GPIO3", "DQ", "Connect the yellow or white data lead to GPIO3."],
+]
+yaml = """
+one_wire:
+  - platform: gpio
+    pin: GPIO3
+
+sensor:
+  - platform: dallas_temp
+    name: "Probe Temperature"
+    update_interval: 30s
+"""
+entities = ["Probe Temperature"]
+notes = [
+  ["Pull-up resistor", "On a breadboard, put one resistor leg in the same row as DQ and the GPIO jumper. Put the other leg on the 3V3 rail."],
+  ["Probe leads", "On Adafruit’s three-wire probe, red is power, blue or black is ground, and yellow or white is data. Check the supplier’s lead map before wiring a different probe."],
+  ["One probe", "ESPHome finds a single sensor automatically. If no device appears in the startup log, check the pull-up and the ground connection."],
+  ["More probes", "Share the same data wire and pull-up. Use the unique address from the startup log in each dallas_temp entry so the entity stays with its probe."],
+]
+sources = [
+  ["ESPHome Dallas temperature", "https://esphome.io/components/sensor/dallas_temp/"],
+  ["ESPHome 1-Wire bus", "https://esphome.io/components/one_wire/"],
+  ["Adafruit probe leads", "https://www.adafruit.com/product/381"],
+  ["Analog Devices DS18B20 datasheet", "https://www.analog.com/media/en/technical-documentation/data-sheets/DS18B20.pdf"],
+]
+variants = [
+  ["DS18B20+", "C9753", "The JLCPCB listing is the DS18B20+ in a TO-92 package. The sealed probe and cable are separate."],
+]
+
+[scd4x]
+name = "SCD40 / SCD41"
+lead = "Both sensors use address 0x62. With 5 V on VIN, keep the Adafruit breakout’s I²C logic jumper at 3.3 V."
+config_note = "Both models use the scd4x platform. The update interval sets how often ESPHome reports a value."
+bus = "I²C"
+module = "Adafruit SCD-40 or SCD-41"
+wires = [
+  ["5V", "VIN", "Use USB 5 V at VIN with the Adafruit board’s I²C logic jumper set to 3.3 V."],
+  ["GND", "GND", "Connect the breakout and ESP32 grounds."],
+  ["GPIO4", "SDA", "Connect SDA to GPIO4. Keep the logic jumper at 3.3 V."],
+  ["GPIO5", "SCL", "Connect the 3.3 V I²C clock line."],
+]
+yaml = """
+i2c:
+  sda: GPIO4
+  scl: GPIO5
+  scan: true
+
+sensor:
+  - platform: scd4x
+    address: 0x62
+    co2:
+      name: "SCD4x CO2"
+    temperature:
+      name: "SCD4x Temperature"
+    humidity:
+      name: "SCD4x Humidity"
+    update_interval: 30s
+"""
+entities = ["SCD4x CO2", "SCD4x Temperature", "SCD4x Humidity"]
+notes = [
+  ["Power jumpers", "With the Adafruit factory settings, VIN powers the sensor and the I²C pull-ups stay at 3.3 V. Check the pinout guide before applying power if the jumpers have been changed."],
+  ["Fixed address", "Both models use 0x62. To read two sensors, put them on separate buses or use an I²C multiplexer."],
+  ["Fresh air", "The default automatic calibration assumes exposure to air near 400 ppm CO₂ at least once a week. Check that assumption before installing the sensor in a continuously occupied space."],
+  ["Enclosure", "Leave the white membrane in place. Give it airflow and keep it clear of heat from the ESP32."],
+]
+sources = [
+  ["ESPHome SCD4x", "https://esphome.io/components/sensor/scd4x/"],
+  ["Adafruit PCB layout", "https://github.com/adafruit/Adafruit-SCD-4x-PCB"],
+  ["Adafruit power and logic jumpers", "https://learn.adafruit.com/adafruit-scd-40-and-scd-41/pinouts"],
+  ["Sensirion SCD4x datasheet", "https://sensirion.com/media/documents/48C4B7FB/67FE0194/CD_DS_SCD4x_Datasheet_D1.pdf"],
+]
+variants = [
+  ["SCD40-D-R2", "C3659421", "SCD40-D-R2 is the bare sensor. The diagram shows Adafruit’s SCD-40 breakout."],
+  ["SCD41-D-R2", "C3659294", "SCD41-D-R2 is the bare sensor. The diagram shows Adafruit’s SCD-41 breakout."],
+]
+
+[bh1750]
+name = "BH1750"
+lead = "The AD0 jumper selects 0x23 or 0x5C. Use one of each address to run two light sensors on the same I²C bus."
+config_note = "Connect both boards in parallel to use one I²C bus. Check the addresses in the startup log."
+bus = "I²C"
+module = "Adafruit BH1750 STEMMA QT"
+wires = [
+  ["3V3", "VIN", "Supply 3.3 V to VIN so the breakout’s logic matches the ESP32."],
+  ["GND", "GND", "Connect the breakout ground to the ESP32 ground."],
+  ["GPIO4", "SDA", "Connect the I²C data line."],
+  ["GPIO5", "SCL", "Connect the I²C clock line."],
+]
+yaml = """
+i2c:
+  sda: GPIO4
+  scl: GPIO5
+  scan: true
+
+sensor:
+  - platform: bh1750
+    address: 0x23
+    name: "Illuminance"
+    update_interval: 10s
+"""
+entities = ["Illuminance"]
+notes = [
+  ["Address jumper", "Leave the AD0 jumper open for 0x23. Bridge it or pull ADDR high for 0x5C."],
+  ["Pull-ups", "The Adafruit board includes 10 kΩ pull-ups on SDA and SCL. For one breakout on short wires, use the resistors already on the board."],
+  ["Choose a threshold", "Read the measured lux at dusk where the sensor will sit. Use that value as the threshold for your Home Assistant automation."],
+  ["Lamp feedback", "Keep the sensor out of the lamp’s direct beam. Otherwise turning the lamp on can push the reading above your daylight threshold."],
+]
+sources = [
+  ["ESPHome BH1750", "https://esphome.io/components/sensor/bh1750/"],
+  ["Adafruit PCB layout", "https://github.com/adafruit/Adafruit-BH1750-PCB"],
+  ["Adafruit pinout and address", "https://learn.adafruit.com/adafruit-bh1750-ambient-light-sensor/pinouts"],
+  ["ROHM BH1750FVI datasheet", "https://www.mouser.com/datasheet/2/348/bh1750fvi-e-186247.pdf"],
+]
+variants = [
+  ["BH1750FVI-TR", "C78960", "ROHM light sensor in a six-pad WSOF package. Use the assembled breakout for jumper wires."],
+]
+
+[dht11]
+name = "DHT11"
+lead = "Hold the four-pin sensor with the grille facing you and the leads down. Count from the left and leave pin 3 open."
+config_note = "Set the model explicitly for the DHT11. Keep at least two seconds between readings."
+bus = "GPIO"
+module = "Aosong DHT11, four pins"
+headers = [["VDD", "DATA", "NC", "GND"]]
+wires = [
+  ["3V3", "VDD", "Use short leads at 3.3 V. Check that your version supports 3.3 V before connecting pin 1."],
+  ["GND", "GND", "Connect pin 4 to the ESP32 ground."],
+  ["GPIO10", "DATA", "Wire pin 2 directly to GPIO10 and add a 4.7 kΩ pull-up from DATA to 3V3."],
+]
+yaml = """
+sensor:
+  - platform: dht
+    model: DHT11
+    pin: GPIO10
+    temperature:
+      name: "DHT11 Temperature"
+    humidity:
+      name: "DHT11 Humidity"
+    update_interval: 60s
+"""
+entities = ["DHT11 Temperature", "DHT11 Humidity"]
+notes = [
+  ["Pin order", "Pin 3 has no internal connection. Three-pin breakout boards use a different header."],
+  ["Supply voltage", "Aosong’s V1.3 manual allows 3.3 V with short leads. If your sensor specifies a 3.5 V minimum, choose a 3.3 V version for this circuit."],
+  ["Pull-up resistor", "Place a 4.7 kΩ resistor between pins 1 and 2 so the data line rests at 3.3 V. Never pull an ESP32 GPIO up to 5 V."],
+  ["Unstable readings", "Check the pull-up and shorten the jumpers first. Leave more than two seconds between readings if you change the interval."],
+]
+sources = [
+  ["ESPHome DHT11", "https://esphome.io/components/sensor/dht/"],
+  ["Aosong DHT11 V1.3 manual", "https://akizukidenshi.com/goodsaffix/DHT11_20180119.pdf"],
+  ["LCSC DHT11 supply rating", "https://www.lcsc.com/product-detail/C117051.html"],
+]
+variants = [
+  ["DHT11", "C117051", "Aosong SIP-4 sensor rated for 3.3–5.5 V. The four-pin part needs an external pull-up resistor."],
+]
+
+[stepper]
+name = "28BYJ-48 + ULN2003A"
+lead = "Connect the 5 V motor to the ULN2003A board. Use a separate motor supply and share ground with the ESP32."
+config_note = "Each press advances 256 half steps. With sleep_when_done enabled, the motor releases at rest."
+bus = "GPIO"
+module = "ULN2003A driver board"
+wires = [
+  ["External 5V", "VCC", "Connect the separate regulated 5 V supply’s positive lead to the driver’s VCC (+)."],
+  ["GND", "GND", "Join the supply’s negative lead, driver GND (−) and ESP32 GND."],
+  ["GPIO4", "IN1", "Connect pin_a to the driver’s first input."],
+  ["GPIO5", "IN2", "Connect pin_b to the second input."],
+  ["GPIO6", "IN3", "Connect pin_c to the third input."],
+  ["GPIO7", "IN4", "Connect pin_d to the fourth input."],
+]
+yaml = """
+stepper:
+  - platform: uln2003
+    id: motor
+    pin_a: GPIO4
+    pin_b: GPIO5
+    pin_c: GPIO6
+    pin_d: GPIO7
+    step_mode: HALF_STEP
+    max_speed: 128 steps/s
+    sleep_when_done: true
+
+button:
+  - platform: template
+    name: "Advance 256 Half Steps"
+    on_press:
+      - stepper.report_position:
+          id: motor
+          position: 0
+      - stepper.set_target:
+          id: motor
+          target: 256
+"""
+entities = ["Advance 256 Half Steps"]
+notes = [
+  ["Motor power", "Use a separate regulated 5 V supply rated for at least 0.5 A and power the ESP32 over USB. Share ground and keep the motor supply’s positive lead off the ESP32."],
+  ["Motor plug", "With power off, plug the 5 V 28BYJ-48’s five-wire connector into the driver board. Fit the board’s motor power jumper if present."],
+  ["Input order", "Connect GPIO4–7 to IN1–4 in order. These pins double as I²C and UART in the other SuperMini examples. Move any conflicting signals before combining circuits."],
+  ["First move", "Test without a load and let the motor finish all 256 half steps before pressing again. The driver releases the coils at rest, so the motor has no powered holding torque."],
+]
+sources = [
+  ["ESPHome ULN2003 stepper", "https://esphome.io/components/stepper/#uln2003-component"],
+  ["ESPHome template button", "https://esphome.io/components/button/template/"],
+  ["5 V 28BYJ-48 datasheet", "https://www.mouser.com/datasheet/2/758/stepd-01-data-sheet-1143075.pdf"],
+  ["TI ULN2003A datasheet", "https://www.ti.com/lit/ds/symlink/uln2003a.pdf"],
+  ["Driver wiring and power", "https://www.nznelectronics.co.nz/blogs/guides/28byj-48-arduino-uln2003-guide"],
+]
+variants = [
+  ["ULN2003AN", "C90448", "Stock and pricing cover only the Texas Instruments PDIP-16 driver IC. This project needs an assembled driver board and a 5 V unipolar 28BYJ-48 motor."],
+]

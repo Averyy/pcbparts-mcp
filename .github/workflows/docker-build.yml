@@ -29,6 +29,13 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Index the last 31 days of catalog snapshots
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python3 scripts/build_catalog_history.py
 
       # Price breaks (data/catalog/price_tiers.tsv.gz) aren't in git: each daily scrape uploads them
       # as the price-tiers artifact, kept 7 days. Take the one from the scrape workflow's newest run
@@ -191,9 +198,9 @@ jobs:
 
             # Deploy the landing page and its optional .well-known directory.
             mkdir -p /var/www/pcbparts
-            cp -r landing/* /var/www/pcbparts/
+            cp -rp landing/* /var/www/pcbparts/
             if [ -d landing/.well-known ]; then
-              cp -r landing/.well-known /var/www/pcbparts/
+              cp -rp landing/.well-known /var/www/pcbparts/
             fi
 
             # Pull the new image while the old container still serves, then swap containers. Stopping
@@ -205,6 +212,24 @@ jobs:
             if ! docker compose up -d --remove-orphans pcbparts-mcp; then
               echo "MCP server failed to start; deployment failed."
               exit 1
+            fi
+
+            if [ ! -e /var/www/pcbparts/parts ] && [ -d /var/www/pcbparts-parts.old ]; then
+              mv /var/www/pcbparts-parts.old /var/www/pcbparts/parts
+            fi
+            rm -rf /var/www/pcbparts-parts.new /var/www/pcbparts-parts.old
+            if docker cp pcbparts-mcp:/app/site/parts /var/www/pcbparts-parts.new; then
+              if [ -d /var/www/pcbparts/parts ]; then mv /var/www/pcbparts/parts /var/www/pcbparts-parts.old; fi
+              if [ ! -e /var/www/pcbparts/parts ] && mv /var/www/pcbparts-parts.new /var/www/pcbparts/parts; then
+                rm -rf /var/www/pcbparts-parts.old
+              else
+                echo "Catalog pages not moved into place; the site keeps the previous ones"
+                if [ ! -e /var/www/pcbparts/parts ] && [ -d /var/www/pcbparts-parts.old ]; then
+                  mv /var/www/pcbparts-parts.old /var/www/pcbparts/parts
+                fi
+              fi
+            else
+              echo "Catalog pages not copied; the site keeps the previous ones"
             fi
 
             # The usage dashboard comes second and on its own: a failed pull or start there never

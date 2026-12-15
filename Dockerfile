@@ -64,6 +64,12 @@ RUN --mount=type=bind,source=data/history,target=/app/data/history \
     python scripts/build_history_db.py --data-dir /app/data --output /app/data/stock_history.db \
     && chown appuser:appuser /app/data/stock_history.db
 
+RUN --mount=type=bind,source=data/history,target=/tmp/history \
+    if [ -f /tmp/history/build/catalog_history.db ]; then \
+        install -D -m 0444 /tmp/history/build/catalog_history.db /app/data/history/build/catalog_history.db \
+        || echo "Catalog history not installed"; \
+    fi
+
 # Build sensor database from scraped sensor JSON data
 COPY --chown=appuser:appuser data/sensors/ /app/data/sensors/
 COPY --chown=appuser:appuser scripts/build_sensor_db.py /app/scripts/
@@ -103,6 +109,11 @@ ENV CALL_LOG_DIR=/app/cache/call-log
 
 # Run as non-root user
 USER appuser
+
+RUN --mount=type=bind,target=/tmp/context \
+    timeout 600 python -B /tmp/context/scripts/build_site.py --db /app/data/components.db \
+        --history /tmp/context/data/part_observations.json --output /app/site/parts \
+    || { echo "Catalog pages not built"; rm -rf /app/site/parts; }
 
 EXPOSE 8080
 

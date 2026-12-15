@@ -1,0 +1,111 @@
+<main class="po">
+  <section class="po-main" aria-label="Transistor pinout">
+    <div class="po-intro">
+      <p class="po-tag">onsemi <i></i> TO-92 <i></i> NPN transistor</p>
+      {{intro}}
+    </div>
+{{transistor}}
+    <div class="po-guide">
+      <div class="po-cols"><span>Pin</span><span>Low-side switch wiring</span></div>
+      <div class="po-rows">
+        <details data-pin="1" name="lead" id="po-detail1">
+          <summary><b>1</b><strong>Emitter</strong><span>To ground</span></summary>
+          <p>Connect the emitter to the common ground shared by the control signal and the load supply.</p>
+        </details>
+        <details data-pin="2" name="lead" id="po-detail2">
+          <summary><b>2</b><strong>Base</strong><span>Input through a resistor</span></summary>
+          <p>
+            The resistor limits input current. At 10 mA of collector current, onsemi tests saturation with 1 mA of base
+            current.
+          </p>
+        </details>
+        <details data-pin="3" name="lead" id="po-detail3">
+          <summary><b>3</b><strong>Collector</strong><span>To the load</span></summary>
+          <p>
+            Connect the load between its positive supply and the collector. When the transistor turns on, current flows
+            from the load to ground through the emitter.
+          </p>
+        </details>
+      </div>
+      <div class="po-actions">
+        <a href="#sourcing">Stock &amp; pricing ↓</a>
+        <a href="https://www.onsemi.com/pdf/datasheet/2n3904-d.pdf" target="_blank" rel="noopener"
+          >onsemi datasheet <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
+        ></a>
+      </div>
+    </div>
+  </section>
+  <div id="part" class="market-module">
+    <div id="sourcing">
+      <label for="order-code">onsemi · Order code</label
+      ><select id="order-code" aria-label="Order code for stock history">
+        <option value="C124482">2N3904BU</option>
+        <option value="C258184">2N3904TA</option>
+        <option value="C900703">2N3904TF</option>
+        <option value="C258185">2N3904TFR</option></select
+      ><a id="listing-code" href="/parts/?q=C124482">C124482 ↗</a><span>JLCPCB · {{date}}</span>
+    </div>
+    {{supply}}
+  </div>
+  <div class="po-bottom">
+    <section>
+      <h2>Electrical limits</h2>
+      <p>Absolute maximum ratings at 25 °C. For switching, onsemi describes a useful range up to 100 mA.</p>
+      <table>
+        <tbody>
+          <tr>
+            <th scope="row">Collector to emitter</th>
+            <td>V<sub>CEO</sub></td>
+            <td>40 V</td>
+          </tr>
+          <tr>
+            <th scope="row">Collector to base</th>
+            <td>V<sub>CBO</sub></td>
+            <td>60 V</td>
+          </tr>
+          <tr>
+            <th scope="row">Emitter to base</th>
+            <td>V<sub>EBO</sub></td>
+            <td>6 V</td>
+          </tr>
+          <tr>
+            <th scope="row">Continuous collector current</th>
+            <td>I<sub>C</sub></td>
+            <td>200 mA</td>
+          </tr>
+        </tbody>
+      </table>
+      <a href="https://www.onsemi.com/pdf/datasheet/2n3904-d.pdf#page=1" target="_blank" rel="noopener"
+        >2N3904/D · Rev. 3 · p. 1 ↗</a
+      >
+    </section>
+    <section>
+      <h2>Order codes</h2>
+      <p>
+        These onsemi TO-92 parts share the pin numbers above. Check the lead shape against your footprint before
+        ordering. JLCPCB stock on {{date}} and unit prices on {{pricesDate}}.
+      </p>
+      <nav aria-label="Find onsemi parts by LCSC number">
+        <a href="/parts/?q=C124482"
+          ><strong>2N3904BU</strong><span>Bulk</span><span>C124482</span
+          ><span class="quote">{{C124482.stock}} pcs · {{C124482.price}}</span></a
+        >
+        <a href="/parts/?q=C258184"
+          ><strong>2N3904TA</strong><span>Fan-fold</span><span>C258184</span
+          ><span class="quote">{{C258184.stock}} pcs · {{C258184.price}}</span></a
+        >
+        <a href="/parts/?q=C900703"
+          ><strong>2N3904TF</strong><span>Tape &amp; reel</span><span>C900703</span
+          ><span class="quote">{{C900703.stock}} pcs · {{C900703.price}}</span></a
+        >
+        <a href="/parts/?q=C258185"
+          ><strong>2N3904TFR</strong><span>Tape &amp; reel</span><span>C258185</span
+          ><span class="quote">{{C258185.stock}} pcs · {{C258185.price}}</span></a
+        >
+      </nav>
+      <a href="https://www.onsemi.com/pdf/datasheet/2n3904-d.pdf#page=6" target="_blank" rel="noopener"
+        >Ordering and package drawings · pp. 6–8 ↗</a
+      >
+    </section>
+  </div>
+</main>

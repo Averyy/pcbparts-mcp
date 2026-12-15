@@ -4,6 +4,23 @@ Notable changes to PCB Parts MCP, newest first.
 
 Versions follow semver. While the project is in beta (0.x), a minor release such as 0.7.0 can change replies; its **Breaking** section lists what to check. Patch releases don't change tool names, arguments or reply fields, except where noted. Entries before 0.6.0 are brief; the commit history has the details. Each version is tagged `vX.Y.Z`; from 0.10.5 only minor and major versions are GitHub releases, with every entry since the last one as the notes (0.8.21 to 0.10.4: every version).
 
+## 0.11.0 (2026-12-14)
+
+### Added
+
+- **Website**: a new pcbparts.dev homepage with a live JLCPCB search demo, setup for five AI tools and an FAQ.
+- **Website**: JLCPCB part search at `/parts/`, with filters, CSV export and up to 31 days of stock and price history per part.
+- **Website**: 16 reference guides with pinouts, wiring, ESPHome YAML and JLCPCB stock and prices, and a page that prepares Mouser and DigiKey lookups for your MCP client.
+- **Website**: the homepage's usage figures come from the server's own counts through `/mcp/usage` and update daily.
+- **Usage stats**: `website` counts the website's part searches by the page that sent them and by outcome, and its price charts; no search text is kept.
+- **Usage dashboard**: a Website card with those searches, price charts opened and errors.
+
+### Changed
+
+- **Server instructions**: the suggested design workflow ends at `jlc_get_pinout` instead of `cse_get_kicad`, and `jlc_get_pinout`'s description no longer points to it.
+- **EasyEDA footprint checks**: the committed seed answers 12,425 more parts (523,278 in all), so prod asks EasyEDA less.
+- **Privacy policy**: covers the website's part search, its usage counts and the three totals the homepage shows; the site's fonts now come from pcbparts.dev instead of Google Fonts.
+
 ## 0.10.24 (2026-12-14)
 
 ### Fixed

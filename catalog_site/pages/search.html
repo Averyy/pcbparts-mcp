@@ -1,0 +1,132 @@
+<main>
+  <div class="finder">
+    <div class="finder-title">
+      <h1>JLCPCB part search</h1>
+      <span>{{total}} in-stock parts</span>
+    </div>
+    <form id="find">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+        <circle cx="10" cy="10" r="7" />
+        <path d="m15 15 7 7" /></svg
+      ><input
+        name="q"
+        spellcheck="false"
+        autocapitalize="off"
+        autocomplete="off"
+        aria-label="Part number, LCSC code or specification"
+        placeholder="Part number, LCSC code or specifications"
+        maxlength="500"
+        required
+        value="10k 0603 1%"
+      /><button class="key">Search <span>↵</span></button>
+    </form>
+    <div class="tryparts">
+      Examples <button>10k 0603 1%</button><button>ESP32-S3</button><button>BME280</button><button>LD2410</button>
+      <button>DS18B20</button><button>USB-C</button><button>100nF 0402 X7R</button>
+    </div>
+  </div>
+  <div class="work">
+    <aside>
+      <form class="filters">
+        <div class="filter-title">
+          <h2>Filters</h2>
+          <button type="reset" class="clear">Reset</button>
+        </div>
+        <label
+          >Library<select name="library">
+            <option value="">All parts</option>
+            <option value="no_fee">Basic &amp; Preferred</option>
+            <option value="basic">Basic</option>
+            <option value="preferred">Preferred</option>
+            <option value="extended">Extended</option>
+          </select></label
+        >
+        <label
+          >Minimum stock<select name="stock">
+            <option value="10">10 pcs</option>
+            <option value="100">100 pcs</option>
+            <option value="1000">1,000 pcs</option>
+            <option value="10000">10,000 pcs</option>
+            <option value="100000">100,000 pcs</option>
+          </select></label
+        >
+        <label
+          >Sort by<select name="sort">
+            <option value="recommended">No fee first</option>
+            <option value="stock">Highest stock</option>
+            <option value="price">Lowest price</option>
+          </select></label
+        >
+        <details id="more-filters">
+          <summary>Package &amp; maker</summary>
+          <label>Package<input name="package" placeholder="e.g. 0603" maxlength="200" spellcheck="false" /></label>
+          <label
+            >Manufacturer<input name="manufacturer" placeholder="e.g. YAGEO" maxlength="200" spellcheck="false"
+          /></label>
+          <button type="submit" class="quiet">Apply filters</button>
+        </details>
+      </form>
+      <nav class="references" aria-label="Component guides">
+        <h2>Component guides</h2>
+        <a href="/parts/2n3904/"
+          ><svg viewBox="0 0 28 28"><path d="M6 14V8Q6 3 14 3T22 8V14ZM9 14V25M14 14V25M19 14V25" /></svg>2N3904</a
+        >
+        <a href="/parts/drv8833/"
+          ><svg viewBox="0 0 28 28">
+            <path d="M7 4H21V24H7ZM3 8H7M3 12H7M3 16H7M3 20H7M21 8H25M21 12H25M21 16H25M21 20H25" />
+            <circle cx="11" cy="8" r="1" /></svg
+          >DRV8833</a
+        >
+        <a href="/parts/esp32-s3-wroom-1-n16r8/"
+          ><svg viewBox="0 0 28 28">
+            <path
+              d="M6 2H22V26H6ZM9 11H19V22H9ZM9 8V5H12V8H15V5H19M3 11H6M3 16H6M3 21H6M22 11H25M22 16H25M22 21H25"
+            /></svg
+          ><span
+            >ESP32-S3<span class="suffix">-WROOM-1<br />N16R8</span></span
+          ></a
+        >
+        <a href="/parts/kicad-footprints/">
+          <svg viewBox="0 0 28 28"><path d="M5 6H23V22H5ZM8 2V6M12 2V6M16 2V6M20 2V6M8 22V26M12 22V26M16 22V26M20 22V26M10 10L18 14L10 18Z"/></svg>
+          LM358
+        </a>
+        <a href="/parts/rp2040-crystal/">
+          <svg viewBox="0 0 28 28"><path d="M2 14H7M7 7V21M10 5H18V23H10ZM21 7V21M21 14H26"/></svg>
+          RP2040
+        </a>
+      </nav>
+      <div class="sheetdate">
+        <span>Stock <time data-date="data_as_of">{{date}}</time></span
+        ><span>Prices <time data-date="prices_as_of">{{pricesDate}}</time></span>
+      </div>
+    </aside>
+    <section class="listarea">
+      <a id="reference-match" hidden data-references="{{references}}">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><use href="/parts/assets/parts.svg#supermini"/></svg>
+        <span><strong></strong><small></small></span>
+        <span>View guide →</span>
+      </a>
+      <div class="countline">
+        <h2 aria-live="polite" id="count">Searching…</h2>
+        <button class="down quiet" disabled title="Download this page of results as CSV">Export CSV ↓</button>
+      </div>
+      <div id="rows" data-guides="{{guides}}"></div>
+      <div class="page">
+        <button class="quiet" disabled id="prev">← Previous</button><span class="micro"></span
+        ><button class="quiet" disabled id="next">Next →</button>
+      </div>
+    </section>
+  </div>
+  <template id="result-history">
+    <section id="part" class="result-history" aria-labelledby="chart-heading">
+      <div class="chart-header">
+        <h3 id="chart-heading"></h3>
+        <button type="button" class="close-chart" aria-label="Close stock and price history">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></svg>
+        </button>
+      </div>
+      <p class="chart-status" role="status">Loading stock and price history…</p>
+      <div class="chart-body" hidden>{{chart}}</div>
+    </section>
+  </template>
+</main>

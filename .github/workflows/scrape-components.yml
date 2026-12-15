@@ -160,6 +160,21 @@ jobs:
               raise SystemExit("; ".join(failures))
           PY
 
+      - name: Record website part history
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          git fetch --quiet origin main
+          if git diff --quiet HEAD origin/main -- data/part_observations.json; then
+            python scripts/record_part_history.py
+            git add data/part_observations.json
+          else
+            echo "::warning::data/part_observations.json changed on main during the scrape; today's website history is skipped"
+          fi
+
+      - name: Drop an unstaged website history
+        run: git checkout -- data/part_observations.json 2>/dev/null || true
+
       - name: Commit and push data files
         id: commit
         run: |

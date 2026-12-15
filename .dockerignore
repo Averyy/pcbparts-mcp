@@ -25,6 +25,7 @@ data/easyeda/*.tmp
 tests
 docs
 landing
+output
 .env
 .env.example
 *.md

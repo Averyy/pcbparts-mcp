@@ -1,0 +1,4556 @@
+{
+  "C2913202": {
+    "lcsc": "C2913202",
+    "mpn": "ESP32-S3-WROOM-1-N16R8",
+    "manufacturer": "Espressif Systems",
+    "package": "SMD,25.5x18mm",
+    "library_type": "e",
+    "pcba_type": "s",
+    "stock": 31962,
+    "price": 5.4441,
+    "days": [
+      {
+        "date": "2026-11-12",
+        "stock": 22329,
+        "price": 5.3796,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-13",
+        "stock": 22289,
+        "price": 5.3796,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-14",
+        "stock": 21560,
+        "price": 5.3796,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-15",
+        "stock": 21161,
+        "price": 5.3796,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-16",
+        "stock": 14563,
+        "price": 5.3796,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-17",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-18",
+        "stock": 8548,
+        "price": 5.3796,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-19",
+        "stock": 18977,
+        "price": 5.3513,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-20",
+        "stock": 27304,
+        "price": 5.3513,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-21",
+        "stock": 26598,
+        "price": 5.3513,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-22",
+        "stock": 26308,
+        "price": 5.3513,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-23",
+        "stock": 31310,
+        "price": 5.3513,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-24",
+        "stock": 37882,
+        "price": 5.3513,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-25",
+        "stock": 36605,
+        "price": 5.3513,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-26",
+        "stock": 34913,
+        "price": 5.2976,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-27",
+        "stock": 32912,
+        "price": 5.2976,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-28",
+        "stock": 31897,
+        "price": 5.2976,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-29",
+        "stock": 29220,
+        "price": 5.2976,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-30",
+        "stock": 28325,
+        "price": 5.2976,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-01",
+        "stock": 26776,
+        "price": 5.2976,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-02",
+        "stock": 44352,
+        "price": 5.2976,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-03",
+        "stock": 43229,
+        "price": 5.457,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-04",
+        "stock": 42814,
+        "price": 5.457,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-05",
+        "stock": 41178,
+        "price": 5.457,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-06",
+        "stock": 42981,
+        "price": 5.457,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-07",
+        "stock": 40555,
+        "price": 5.457,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-08",
+        "stock": 39004,
+        "price": 5.457,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-09",
+        "stock": 37369,
+        "price": 5.457,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-10",
+        "stock": 35046,
+        "price": 5.4441,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-11",
+        "stock": 33410,
+        "price": 5.4441,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-12",
+        "stock": 31962,
+        "price": 5.4441,
+        "prices_as_of": "2026-12-10"
+      }
+    ]
+  },
+  "C2040": {
+    "lcsc": "C2040",
+    "mpn": "RP2040",
+    "manufacturer": "Raspberry Pi",
+    "package": "LQFN-56(7x7)",
+    "library_type": "e",
+    "pcba_type": "e",
+    "stock": 44637,
+    "price": 1.0859,
+    "days": [
+      {
+        "date": "2026-11-12",
+        "stock": 82961,
+        "price": 1.0861,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-13",
+        "stock": 80711,
+        "price": 1.0861,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-14",
+        "stock": 80313,
+        "price": 1.0861,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-15",
+        "stock": 79886,
+        "price": 1.0861,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-16",
+        "stock": 77964,
+        "price": 1.0861,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-17",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-18",
+        "stock": 75713,
+        "price": 1.0861,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-19",
+        "stock": 73518,
+        "price": 1.087,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-20",
+        "stock": 70153,
+        "price": 1.087,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-21",
+        "stock": 69591,
+        "price": 1.087,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-22",
+        "stock": 69498,
+        "price": 1.087,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-23",
+        "stock": 61507,
+        "price": 1.087,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-24",
+        "stock": 94311,
+        "price": 1.087,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-25",
+        "stock": 93246,
+        "price": 1.087,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-26",
+        "stock": 92531,
+        "price": 1.0867,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-27",
+        "stock": 91295,
+        "price": 1.0867,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-28",
+        "stock": 89469,
+        "price": 1.0867,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-29",
+        "stock": 87152,
+        "price": 1.0867,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-30",
+        "stock": 86452,
+        "price": 1.0867,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-01",
+        "stock": 81720,
+        "price": 1.0867,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-02",
+        "stock": 67006,
+        "price": 1.0867,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-03",
+        "stock": 76301,
+        "price": 1.0882,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-04",
+        "stock": 75271,
+        "price": 1.0882,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-05",
+        "stock": 74275,
+        "price": 1.0882,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-06",
+        "stock": 74067,
+        "price": 1.0882,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-07",
+        "stock": 73278,
+        "price": 1.0882,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-08",
+        "stock": 72579,
+        "price": 1.0882,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-09",
+        "stock": 53331,
+        "price": 1.0882,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-10",
+        "stock": 50392,
+        "price": 1.0859,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-11",
+        "stock": 46131,
+        "price": 1.0859,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-12",
+        "stock": 44637,
+        "price": 1.0859,
+        "prices_as_of": "2026-12-10"
+      }
+    ]
+  },
+  "C92489": {
+    "lcsc": "C92489",
+    "mpn": "BME280",
+    "manufacturer": "Bosch Sensortec",
+    "package": "LGA-8(2.5x2.5)",
+    "library_type": "e",
+    "pcba_type": "s",
+    "stock": 431,
+    "price": 11.6584,
+    "days": [
+      {
+        "date": "2026-11-12",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-13",
+        "stock": 244,
+        "price": 9.0684,
+        "prices_as_of": "2026-11-13"
+      },
+      {
+        "date": "2026-11-14",
+        "stock": 187,
+        "price": 9.0684,
+        "prices_as_of": "2026-11-13"
+      },
+      {
+        "date": "2026-11-15",
+        "stock": 146,
+        "price": 9.0684,
+        "prices_as_of": "2026-11-13"
+      },
+      {
+        "date": "2026-11-16",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-17",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-18",
+        "stock": 13,
+        "price": 9.0783,
+        "prices_as_of": "2026-11-18"
+      },
+      {
+        "date": "2026-11-19",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-20",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-21",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-22",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-23",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-24",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-25",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-26",
+        "stock": 781,
+        "price": 9.0715,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-27",
+        "stock": 708,
+        "price": 9.0715,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-28",
+        "stock": 549,
+        "price": 9.0715,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-29",
+        "stock": 539,
+        "price": 9.0715,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-30",
+        "stock": 465,
+        "price": 9.0715,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-01",
+        "stock": 306,
+        "price": 9.0715,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-02",
+        "stock": 196,
+        "price": 9.0715,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-03",
+        "stock": 7153,
+        "price": 11.5596,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-04",
+        "stock": 7121,
+        "price": 11.5596,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-05",
+        "stock": 7098,
+        "price": 11.5596,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-06",
+        "stock": 7013,
+        "price": 11.5596,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-07",
+        "stock": 6996,
+        "price": 11.5596,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-08",
+        "stock": 6310,
+        "price": 11.5596,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-09",
+        "stock": 6080,
+        "price": 11.5596,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-10",
+        "stock": 965,
+        "price": 11.6584,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-11",
+        "stock": 722,
+        "price": 11.6584,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-12",
+        "stock": 431,
+        "price": 11.6584,
+        "prices_as_of": "2026-12-10"
+      }
+    ]
+  },
+  "C5183132": {
+    "lcsc": "C5183132",
+    "mpn": "HLK-LD2410B-P",
+    "manufacturer": "HI-LINK",
+    "package": "-",
+    "library_type": "e",
+    "pcba_type": "e",
+    "stock": 725,
+    "price": 5.1236,
+    "days": [
+      {
+        "date": "2026-11-12",
+        "stock": 220,
+        "price": 5.5383,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-13",
+        "stock": 212,
+        "price": 5.5383,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-14",
+        "stock": 212,
+        "price": 5.5383,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-15",
+        "stock": 212,
+        "price": 5.5383,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-16",
+        "stock": 211,
+        "price": 5.5383,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-17",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-18",
+        "stock": 211,
+        "price": 5.5383,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-19",
+        "stock": 210,
+        "price": 5.5429,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-20",
+        "stock": 205,
+        "price": 5.5429,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-21",
+        "stock": 205,
+        "price": 5.5429,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-22",
+        "stock": 205,
+        "price": 5.5429,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-23",
+        "stock": 205,
+        "price": 5.5429,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-24",
+        "stock": 205,
+        "price": 5.5429,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-25",
+        "stock": 204,
+        "price": 5.5429,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-26",
+        "stock": 202,
+        "price": 5.5415,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-27",
+        "stock": 202,
+        "price": 5.5415,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-28",
+        "stock": 202,
+        "price": 5.5415,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-29",
+        "stock": 200,
+        "price": 5.5415,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-30",
+        "stock": 200,
+        "price": 5.5415,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-01",
+        "stock": 200,
+        "price": 5.5415,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-02",
+        "stock": 736,
+        "price": 5.5415,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-03",
+        "stock": 734,
+        "price": 5.1342,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-04",
+        "stock": 734,
+        "price": 5.1342,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-05",
+        "stock": 734,
+        "price": 5.1342,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-06",
+        "stock": 734,
+        "price": 5.1342,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-07",
+        "stock": 734,
+        "price": 5.1342,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-08",
+        "stock": 724,
+        "price": 5.1342,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-09",
+        "stock": 725,
+        "price": 5.1342,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-10",
+        "stock": 725,
+        "price": 5.1236,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-11",
+        "stock": 725,
+        "price": 5.1236,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-12",
+        "stock": 725,
+        "price": 5.1236,
+        "prices_as_of": "2026-12-10"
+      }
+    ]
+  },
+  "C19723500": {
+    "lcsc": "C19723500",
+    "mpn": "HLK-LD2410C-P",
+    "manufacturer": "HI-LINK",
+    "package": "-",
+    "library_type": "e",
+    "pcba_type": "e",
+    "stock": 563,
+    "price": 5.0483,
+    "days": [
+      {
+        "date": "2026-11-12",
+        "stock": 10,
+        "price": 5.3437,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-13",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-14",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-15",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-16",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-17",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-18",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-19",
+        "stock": 43,
+        "price": 5.0534,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-20",
+        "stock": 43,
+        "price": 5.0534,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-21",
+        "stock": 43,
+        "price": 5.0534,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-22",
+        "stock": 43,
+        "price": 5.0534,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-23",
+        "stock": 38,
+        "price": 5.0534,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-24",
+        "stock": 38,
+        "price": 5.0534,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-25",
+        "stock": 32,
+        "price": 5.0534,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-26",
+        "stock": 27,
+        "price": 5.0521,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-27",
+        "stock": 27,
+        "price": 5.0521,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-28",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-29",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-30",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-12-01",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-12-02",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-12-03",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-12-04",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-12-05",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-12-06",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-12-07",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-12-08",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-12-09",
+        "stock": 571,
+        "price": 5.0502,
+        "prices_as_of": "2026-12-09"
+      },
+      {
+        "date": "2026-12-10",
+        "stock": 566,
+        "price": 5.0483,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-11",
+        "stock": 566,
+        "price": 5.0483,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-12",
+        "stock": 563,
+        "price": 5.0483,
+        "prices_as_of": "2026-12-10"
+      }
+    ]
+  },
+  "C9753": {
+    "lcsc": "C9753",
+    "mpn": "DS18B20+",
+    "manufacturer": "Analog Devices Inc./Maxim Integrated",
+    "package": "TO-92",
+    "library_type": "e",
+    "pcba_type": "e",
+    "stock": 79957,
+    "price": 1.1497,
+    "days": [
+      {
+        "date": "2026-11-12",
+        "stock": 100421,
+        "price": 1.1515,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-13",
+        "stock": 52802,
+        "price": 1.1515,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-14",
+        "stock": 51770,
+        "price": 1.1515,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-15",
+        "stock": 51756,
+        "price": 1.1515,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-16",
+        "stock": 71668,
+        "price": 1.1515,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-17",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-18",
+        "stock": 69591,
+        "price": 1.1515,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-19",
+        "stock": 79422,
+        "price": 1.1852,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-20",
+        "stock": 78797,
+        "price": 1.1852,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-21",
+        "stock": 79164,
+        "price": 1.1852,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-22",
+        "stock": 80518,
+        "price": 1.1852,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-23",
+        "stock": 80371,
+        "price": 1.1852,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-24",
+        "stock": 80224,
+        "price": 1.1852,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-25",
+        "stock": 80226,
+        "price": 1.1852,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-26",
+        "stock": 79597,
+        "price": 1.1506,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-27",
+        "stock": 80055,
+        "price": 1.1506,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-28",
+        "stock": 79930,
+        "price": 1.1506,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-29",
+        "stock": 79926,
+        "price": 1.1506,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-30",
+        "stock": 79788,
+        "price": 1.1506,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-01",
+        "stock": 77848,
+        "price": 1.1506,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-02",
+        "stock": 80230,
+        "price": 1.1506,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-03",
+        "stock": 78116,
+        "price": 1.1521,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-04",
+        "stock": 73984,
+        "price": 1.1521,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-05",
+        "stock": 71979,
+        "price": 1.1521,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-06",
+        "stock": 71975,
+        "price": 1.1521,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-07",
+        "stock": 79241,
+        "price": 1.1521,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-08",
+        "stock": 79277,
+        "price": 1.1521,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-09",
+        "stock": 79134,
+        "price": 1.1521,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-10",
+        "stock": 78965,
+        "price": 1.1497,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-11",
+        "stock": 78824,
+        "price": 1.1497,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-12",
+        "stock": 79957,
+        "price": 1.1497,
+        "prices_as_of": "2026-12-10"
+      }
+    ]
+  },
+  "C3659421": {
+    "lcsc": "C3659421",
+    "mpn": "SCD40-D-R2",
+    "manufacturer": "Sensirion",
+    "package": "LGA-20(10.1x10.1)",
+    "library_type": "e",
+    "pcba_type": "s",
+    "stock": 2082,
+    "price": 15.889,
+    "days": [
+      {
+        "date": "2026-11-12",
+        "stock": 2371,
+        "price": 15.8918,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-13",
+        "stock": 2368,
+        "price": 15.8918,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-14",
+        "stock": 2368,
+        "price": 15.8918,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-15",
+        "stock": 2368,
+        "price": 15.8918,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-16",
+        "stock": 2368,
+        "price": 15.8918,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-17",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-18",
+        "stock": 2368,
+        "price": 15.8918,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-19",
+        "stock": 2368,
+        "price": 15.905,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-20",
+        "stock": 2368,
+        "price": 15.905,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-21",
+        "stock": 2368,
+        "price": 15.905,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-22",
+        "stock": 2368,
+        "price": 15.905,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-23",
+        "stock": 2368,
+        "price": 15.905,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-24",
+        "stock": 2358,
+        "price": 15.905,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-25",
+        "stock": 2358,
+        "price": 15.905,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-26",
+        "stock": 2348,
+        "price": 15.9009,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-27",
+        "stock": 2342,
+        "price": 15.9009,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-28",
+        "stock": 2342,
+        "price": 15.9009,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-29",
+        "stock": 2342,
+        "price": 15.9009,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-30",
+        "stock": 2342,
+        "price": 15.9009,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-01",
+        "stock": 2330,
+        "price": 15.9009,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-02",
+        "stock": 2330,
+        "price": 15.9009,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-03",
+        "stock": 2328,
+        "price": 15.9219,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-04",
+        "stock": 2279,
+        "price": 15.9219,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-05",
+        "stock": 2179,
+        "price": 15.9219,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-06",
+        "stock": 2179,
+        "price": 15.9219,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-07",
+        "stock": 2164,
+        "price": 15.9219,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-08",
+        "stock": 2143,
+        "price": 15.9219,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-09",
+        "stock": 2132,
+        "price": 15.9219,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-10",
+        "stock": 2132,
+        "price": 15.889,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-11",
+        "stock": 2082,
+        "price": 15.889,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-12",
+        "stock": 2082,
+        "price": 15.889,
+        "prices_as_of": "2026-12-10"
+      }
+    ]
+  },
+  "C3659294": {
+    "lcsc": "C3659294",
+    "mpn": "SCD41-D-R2",
+    "manufacturer": "Sensirion",
+    "package": "LGA-20",
+    "library_type": "e",
+    "pcba_type": "s",
+    "stock": 113,
+    "price": 19.4278,
+    "days": [
+      {
+        "date": "2026-11-12",
+        "stock": 1757,
+        "price": 19.4313,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-13",
+        "stock": 1707,
+        "price": 19.4313,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-14",
+        "stock": 1687,
+        "price": 19.4313,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-15",
+        "stock": 1681,
+        "price": 19.4313,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-16",
+        "stock": 1670,
+        "price": 19.4313,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-17",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-18",
+        "stock": 1145,
+        "price": 19.4313,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-19",
+        "stock": 1102,
+        "price": 19.4474,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-20",
+        "stock": 1092,
+        "price": 19.4474,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-21",
+        "stock": 1090,
+        "price": 19.4474,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-22",
+        "stock": 1079,
+        "price": 19.4474,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-23",
+        "stock": 1070,
+        "price": 19.4474,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-24",
+        "stock": 1052,
+        "price": 19.4474,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-25",
+        "stock": 398,
+        "price": 19.4474,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-26",
+        "stock": 378,
+        "price": 19.4424,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-27",
+        "stock": 373,
+        "price": 19.4424,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-28",
+        "stock": 361,
+        "price": 19.4424,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-29",
+        "stock": 361,
+        "price": 19.4424,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-30",
+        "stock": 337,
+        "price": 19.4424,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-01",
+        "stock": 336,
+        "price": 19.4424,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-02",
+        "stock": 334,
+        "price": 19.4424,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-03",
+        "stock": 286,
+        "price": 19.4681,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-04",
+        "stock": 299,
+        "price": 19.4681,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-05",
+        "stock": 271,
+        "price": 19.4681,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-06",
+        "stock": 259,
+        "price": 19.4681,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-07",
+        "stock": 259,
+        "price": 19.4681,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-08",
+        "stock": 257,
+        "price": 19.4681,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-09",
+        "stock": 238,
+        "price": 19.4681,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-10",
+        "stock": 238,
+        "price": 19.4278,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-11",
+        "stock": 113,
+        "price": 19.4278,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-12",
+        "stock": 113,
+        "price": 19.4278,
+        "prices_as_of": "2026-12-10"
+      }
+    ]
+  },
+  "C78960": {
+    "lcsc": "C78960",
+    "mpn": "BH1750FVI-TR",
+    "manufacturer": "ROHM Semicon",
+    "package": "WSOF-6",
+    "library_type": "e",
+    "pcba_type": "e",
+    "stock": 22551,
+    "price": 0.924,
+    "days": [
+      {
+        "date": "2026-11-12",
+        "stock": 30737,
+        "price": 0.916,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-13",
+        "stock": 30240,
+        "price": 0.916,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-14",
+        "stock": 30207,
+        "price": 0.916,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-15",
+        "stock": 30201,
+        "price": 0.916,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-16",
+        "stock": 30147,
+        "price": 0.916,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-17",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-18",
+        "stock": 29979,
+        "price": 0.916,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-19",
+        "stock": 29947,
+        "price": 0.9642,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-20",
+        "stock": 29836,
+        "price": 0.9642,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-21",
+        "stock": 29578,
+        "price": 0.9642,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-22",
+        "stock": 29559,
+        "price": 0.9642,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-23",
+        "stock": 29551,
+        "price": 0.9642,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-24",
+        "stock": 29554,
+        "price": 0.9642,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-25",
+        "stock": 27478,
+        "price": 0.9642,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-26",
+        "stock": 27080,
+        "price": 0.9247,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-27",
+        "stock": 26823,
+        "price": 0.9247,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-28",
+        "stock": 26743,
+        "price": 0.9247,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-29",
+        "stock": 26729,
+        "price": 0.9247,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-30",
+        "stock": 26683,
+        "price": 0.9247,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-01",
+        "stock": 23851,
+        "price": 0.9247,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-02",
+        "stock": 23628,
+        "price": 0.9247,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-03",
+        "stock": 23575,
+        "price": 0.9259,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-04",
+        "stock": 23130,
+        "price": 0.9259,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-05",
+        "stock": 23314,
+        "price": 0.9259,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-06",
+        "stock": 23292,
+        "price": 0.9259,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-07",
+        "stock": 23219,
+        "price": 0.9259,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-08",
+        "stock": 23156,
+        "price": 0.9259,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-09",
+        "stock": 22857,
+        "price": 0.9259,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-10",
+        "stock": 22667,
+        "price": 0.924,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-11",
+        "stock": 22583,
+        "price": 0.924,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-12",
+        "stock": 22551,
+        "price": 0.924,
+        "prices_as_of": "2026-12-10"
+      }
+    ]
+  },
+  "C2913201": {
+    "lcsc": "C2913201",
+    "mpn": "ESP32-S3-WROOM-1-N8R8",
+    "manufacturer": "Espressif Systems",
+    "package": "SMD,25.5x18mm",
+    "library_type": "e",
+    "pcba_type": "s",
+    "stock": 10494,
+    "price": 5.0402,
+    "days": [
+      {
+        "date": "2026-11-12",
+        "stock": 11465,
+        "price": 5.0345,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-13",
+        "stock": 10984,
+        "price": 5.0345,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-14",
+        "stock": 10813,
+        "price": 5.0345,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-15",
+        "stock": 10746,
+        "price": 5.0345,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-16",
+        "stock": 10915,
+        "price": 5.0345,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-17",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-18",
+        "stock": 10349,
+        "price": 5.0345,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-19",
+        "stock": 11945,
+        "price": 5.0387,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-20",
+        "stock": 11252,
+        "price": 5.0387,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-21",
+        "stock": 11126,
+        "price": 5.0387,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-22",
+        "stock": 11013,
+        "price": 5.0387,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-23",
+        "stock": 10152,
+        "price": 5.0387,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-24",
+        "stock": 10080,
+        "price": 5.0387,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-25",
+        "stock": 10655,
+        "price": 5.0387,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-26",
+        "stock": 10534,
+        "price": 4.8688,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-27",
+        "stock": 10500,
+        "price": 4.8688,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-28",
+        "stock": 10336,
+        "price": 4.8688,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-29",
+        "stock": 10322,
+        "price": 4.8688,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-30",
+        "stock": 11039,
+        "price": 4.8688,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-01",
+        "stock": 14260,
+        "price": 4.8688,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-02",
+        "stock": 14145,
+        "price": 4.8688,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-03",
+        "stock": 14072,
+        "price": 5.0506,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-04",
+        "stock": 13650,
+        "price": 5.0506,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-05",
+        "stock": 13267,
+        "price": 5.0506,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-06",
+        "stock": 13013,
+        "price": 5.0506,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-07",
+        "stock": 11755,
+        "price": 5.0506,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-08",
+        "stock": 12507,
+        "price": 5.0506,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-09",
+        "stock": 11333,
+        "price": 5.0506,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-10",
+        "stock": 11119,
+        "price": 5.0402,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-11",
+        "stock": 10531,
+        "price": 5.0402,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-12",
+        "stock": 10494,
+        "price": 5.0402,
+        "prices_as_of": "2026-12-10"
+      }
+    ]
+  },
+  "C12345": {
+    "lcsc": "C12345",
+    "mpn": "STM32F407VGT6",
+    "manufacturer": "STMicroelectronics",
+    "package": "LQFP-100(14x14)",
+    "library_type": "e",
+    "pcba_type": "e",
+    "stock": 30,
+    "price": 5.1007,
+    "days": [
+      {
+        "date": "2026-11-12",
+        "stock": 4446,
+        "price": 5.0133,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-13",
+        "stock": 202,
+        "price": 5.0133,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-14",
+        "stock": 72,
+        "price": 5.0133,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-15",
+        "stock": 104,
+        "price": 5.0133,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-16",
+        "stock": 140,
+        "price": 5.0133,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-17",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-18",
+        "stock": 189,
+        "price": 5.0133,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-19",
+        "stock": 236,
+        "price": 5.0518,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-20",
+        "stock": 120,
+        "price": 5.0518,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-21",
+        "stock": 22,
+        "price": 5.0518,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-22",
+        "stock": 149,
+        "price": 5.0518,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-23",
+        "stock": 22,
+        "price": 5.0518,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-24",
+        "stock": 113,
+        "price": 5.0518,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-25",
+        "stock": 35,
+        "price": 5.0518,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-26",
+        "stock": 841,
+        "price": 5.1045,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-27",
+        "stock": 348,
+        "price": 5.1045,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-28",
+        "stock": 666,
+        "price": 5.1045,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-29",
+        "stock": 669,
+        "price": 5.1045,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-30",
+        "stock": 83,
+        "price": 5.1045,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-01",
+        "stock": 7095,
+        "price": 5.1045,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-02",
+        "stock": 6152,
+        "price": 5.1045,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-03",
+        "stock": 7858,
+        "price": 5.1112,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-04",
+        "stock": 6610,
+        "price": 5.1112,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-05",
+        "stock": 6199,
+        "price": 5.1112,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-06",
+        "stock": 5936,
+        "price": 5.1112,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-07",
+        "stock": 6749,
+        "price": 5.1112,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-08",
+        "stock": 22,
+        "price": 5.1112,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-09",
+        "stock": 22,
+        "price": 5.1112,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-10",
+        "stock": 81,
+        "price": 5.1007,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-11",
+        "stock": 154,
+        "price": 5.1007,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-12",
+        "stock": 30,
+        "price": 5.1007,
+        "prices_as_of": "2026-12-10"
+      }
+    ]
+  },
+  "C60420": {
+    "lcsc": "C60420",
+    "mpn": "STM32F411CEU6",
+    "manufacturer": "STMicroelectronics",
+    "package": "UFQFPN-48(7x7)",
+    "library_type": "e",
+    "pcba_type": "e",
+    "stock": 671,
+    "price": 5.31,
+    "days": [
+      {
+        "date": "2026-11-12",
+        "stock": 616,
+        "price": 5.3109,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-13",
+        "stock": 388,
+        "price": 5.3109,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-14",
+        "stock": 327,
+        "price": 5.3109,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-15",
+        "stock": 579,
+        "price": 5.3109,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-16",
+        "stock": 284,
+        "price": 5.3109,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-17",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-18",
+        "stock": 71,
+        "price": 5.3109,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-19",
+        "stock": 61,
+        "price": 5.3153,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-20",
+        "stock": 91,
+        "price": 5.3153,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-21",
+        "stock": 187,
+        "price": 5.3153,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-22",
+        "stock": 532,
+        "price": 5.3153,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-23",
+        "stock": 455,
+        "price": 5.3153,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-24",
+        "stock": 3453,
+        "price": 5.3153,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-25",
+        "stock": 3390,
+        "price": 5.3153,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-26",
+        "stock": 2735,
+        "price": 5.314,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-27",
+        "stock": 2597,
+        "price": 5.314,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-28",
+        "stock": 2516,
+        "price": 5.314,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-29",
+        "stock": 2364,
+        "price": 5.314,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-30",
+        "stock": 2309,
+        "price": 5.314,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-01",
+        "stock": 1683,
+        "price": 5.314,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-02",
+        "stock": 1652,
+        "price": 5.314,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-03",
+        "stock": 1273,
+        "price": 5.321,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-04",
+        "stock": 1263,
+        "price": 5.321,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-05",
+        "stock": 1187,
+        "price": 5.321,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-06",
+        "stock": 1155,
+        "price": 5.321,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-07",
+        "stock": 1066,
+        "price": 5.321,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-08",
+        "stock": 945,
+        "price": 5.321,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-09",
+        "stock": 871,
+        "price": 5.321,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-10",
+        "stock": 724,
+        "price": 5.31,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-11",
+        "stock": 696,
+        "price": 5.31,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-12",
+        "stock": 671,
+        "price": 5.31,
+        "prices_as_of": "2026-12-10"
+      }
+    ]
+  },
+  "C50506": {
+    "lcsc": "C50506",
+    "mpn": "DRV8833PWPR",
+    "manufacturer": "Texas Instruments",
+    "package": "TSSOP-16-EP",
+    "library_type": "e",
+    "pcba_type": "e",
+    "stock": 33725,
+    "price": 1.5781,
+    "days": [
+      {
+        "date": "2026-11-12",
+        "stock": 27030,
+        "price": 1.6128,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-13",
+        "stock": 37997,
+        "price": 1.6128,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-14",
+        "stock": 37856,
+        "price": 1.6128,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-15",
+        "stock": 37300,
+        "price": 1.6128,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-16",
+        "stock": 37148,
+        "price": 1.6128,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-17",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-18",
+        "stock": 36899,
+        "price": 1.6128,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-19",
+        "stock": 37332,
+        "price": 1.5896,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-20",
+        "stock": 37291,
+        "price": 1.5896,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-21",
+        "stock": 37238,
+        "price": 1.5896,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-22",
+        "stock": 37220,
+        "price": 1.5896,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-23",
+        "stock": 36726,
+        "price": 1.5896,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-24",
+        "stock": 36650,
+        "price": 1.5896,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-25",
+        "stock": 36531,
+        "price": 1.5896,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-26",
+        "stock": 36485,
+        "price": 1.5793,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-27",
+        "stock": 36416,
+        "price": 1.5793,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-28",
+        "stock": 36046,
+        "price": 1.5793,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-29",
+        "stock": 36093,
+        "price": 1.5793,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-30",
+        "stock": 36231,
+        "price": 1.5793,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-01",
+        "stock": 35943,
+        "price": 1.5793,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-02",
+        "stock": 35721,
+        "price": 1.5793,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-03",
+        "stock": 35340,
+        "price": 1.5814,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-04",
+        "stock": 34809,
+        "price": 1.5814,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-05",
+        "stock": 34755,
+        "price": 1.5814,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-06",
+        "stock": 34709,
+        "price": 1.5814,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-07",
+        "stock": 34619,
+        "price": 1.5814,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-08",
+        "stock": 34617,
+        "price": 1.5814,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-09",
+        "stock": 34243,
+        "price": 1.5814,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-10",
+        "stock": 34104,
+        "price": 1.5781,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-11",
+        "stock": 33946,
+        "price": 1.5781,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-12",
+        "stock": 33725,
+        "price": 1.5781,
+        "prices_as_of": "2026-12-10"
+      }
+    ]
+  },
+  "C2874602": {
+    "lcsc": "C2874602",
+    "mpn": "2N3904",
+    "manufacturer": "JSMSEMI",
+    "package": "TO-92",
+    "library_type": "e",
+    "pcba_type": "e",
+    "stock": 43350,
+    "price": 0.0116,
+    "days": [
+      {
+        "date": "2026-11-12",
+        "stock": 37508,
+        "price": 0.0116,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-13",
+        "stock": 37394,
+        "price": 0.0116,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-14",
+        "stock": 37282,
+        "price": 0.0116,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-15",
+        "stock": 37975,
+        "price": 0.0116,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-16",
+        "stock": 37925,
+        "price": 0.0116,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-17",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-18",
+        "stock": 37413,
+        "price": 0.0116,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-19",
+        "stock": 37309,
+        "price": 0.0117,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-20",
+        "stock": 37209,
+        "price": 0.0117,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-21",
+        "stock": 37159,
+        "price": 0.0117,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-22",
+        "stock": 36909,
+        "price": 0.0117,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-23",
+        "stock": 36832,
+        "price": 0.0117,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-24",
+        "stock": 36732,
+        "price": 0.0117,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-25",
+        "stock": 36432,
+        "price": 0.0117,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-26",
+        "stock": 36330,
+        "price": 0.0117,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-27",
+        "stock": 46930,
+        "price": 0.0117,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-28",
+        "stock": 46830,
+        "price": 0.0117,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-29",
+        "stock": 46780,
+        "price": 0.0117,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-30",
+        "stock": 46525,
+        "price": 0.0117,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-01",
+        "stock": 46279,
+        "price": 0.0117,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-02",
+        "stock": 46019,
+        "price": 0.0117,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-03",
+        "stock": 45969,
+        "price": 0.0117,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-04",
+        "stock": 45807,
+        "price": 0.0117,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-05",
+        "stock": 45665,
+        "price": 0.0117,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-06",
+        "stock": 44615,
+        "price": 0.0117,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-07",
+        "stock": 44515,
+        "price": 0.0117,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-08",
+        "stock": 44287,
+        "price": 0.0117,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-09",
+        "stock": 43933,
+        "price": 0.0117,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-10",
+        "stock": 43682,
+        "price": 0.0116,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-11",
+        "stock": 43432,
+        "price": 0.0116,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-12",
+        "stock": 43350,
+        "price": 0.0116,
+        "prices_as_of": "2026-12-10"
+      }
+    ]
+  },
+  "C124482": {
+    "lcsc": "C124482",
+    "mpn": "2N3904BU",
+    "manufacturer": "onsemi",
+    "package": "TO-92",
+    "library_type": "e",
+    "pcba_type": "e",
+    "stock": 31634,
+    "price": 0.1005,
+    "days": [
+      {
+        "date": "2026-11-12",
+        "stock": 30731,
+        "price": 0.1016,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-13",
+        "stock": 30506,
+        "price": 0.1016,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-14",
+        "stock": 30341,
+        "price": 0.1016,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-15",
+        "stock": 30118,
+        "price": 0.1016,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-16",
+        "stock": 30052,
+        "price": 0.1016,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-17",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-18",
+        "stock": 29932,
+        "price": 0.1016,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-19",
+        "stock": 29904,
+        "price": 0.1017,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-20",
+        "stock": 29803,
+        "price": 0.1017,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-21",
+        "stock": 29834,
+        "price": 0.1017,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-22",
+        "stock": 29809,
+        "price": 0.1017,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-23",
+        "stock": 29743,
+        "price": 0.1017,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-24",
+        "stock": 29620,
+        "price": 0.1017,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-25",
+        "stock": 29328,
+        "price": 0.1017,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-26",
+        "stock": 29126,
+        "price": 0.1017,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-27",
+        "stock": 28992,
+        "price": 0.1017,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-28",
+        "stock": 28612,
+        "price": 0.1017,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-29",
+        "stock": 28532,
+        "price": 0.1017,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-30",
+        "stock": 33469,
+        "price": 0.1017,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-01",
+        "stock": 33087,
+        "price": 0.1017,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-02",
+        "stock": 33034,
+        "price": 0.1017,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-03",
+        "stock": 32886,
+        "price": 0.1007,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-04",
+        "stock": 32761,
+        "price": 0.1007,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-05",
+        "stock": 32697,
+        "price": 0.1007,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-06",
+        "stock": 32670,
+        "price": 0.1007,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-07",
+        "stock": 32583,
+        "price": 0.1007,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-08",
+        "stock": 31809,
+        "price": 0.1007,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-09",
+        "stock": 31532,
+        "price": 0.1007,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-10",
+        "stock": 31429,
+        "price": 0.1005,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-11",
+        "stock": 31664,
+        "price": 0.1005,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-12",
+        "stock": 31634,
+        "price": 0.1005,
+        "prices_as_of": "2026-12-10"
+      }
+    ]
+  },
+  "C258184": {
+    "lcsc": "C258184",
+    "mpn": "2N3904TA",
+    "manufacturer": "onsemi",
+    "package": "TO-92-3L",
+    "library_type": "e",
+    "pcba_type": "e",
+    "stock": 861,
+    "price": 0.1433,
+    "days": [
+      {
+        "date": "2026-11-12",
+        "stock": 1106,
+        "price": 0.1427,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-13",
+        "stock": 1054,
+        "price": 0.1427,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-14",
+        "stock": 1054,
+        "price": 0.1427,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-15",
+        "stock": 1054,
+        "price": 0.1427,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-16",
+        "stock": 1047,
+        "price": 0.1427,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-17",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-18",
+        "stock": 1042,
+        "price": 0.1427,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-19",
+        "stock": 1042,
+        "price": 0.1428,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-20",
+        "stock": 1094,
+        "price": 0.1428,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-21",
+        "stock": 1037,
+        "price": 0.1428,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-22",
+        "stock": 1037,
+        "price": 0.1428,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-23",
+        "stock": 1037,
+        "price": 0.1428,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-24",
+        "stock": 1037,
+        "price": 0.1428,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-25",
+        "stock": 1032,
+        "price": 0.1428,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-26",
+        "stock": 1020,
+        "price": 0.1428,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-27",
+        "stock": 1020,
+        "price": 0.1428,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-28",
+        "stock": 1020,
+        "price": 0.1428,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-29",
+        "stock": 1020,
+        "price": 0.1428,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-30",
+        "stock": 1020,
+        "price": 0.1428,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-01",
+        "stock": 963,
+        "price": 0.1428,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-02",
+        "stock": 963,
+        "price": 0.1428,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-03",
+        "stock": 959,
+        "price": 0.1436,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-04",
+        "stock": 951,
+        "price": 0.1436,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-05",
+        "stock": 951,
+        "price": 0.1436,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-06",
+        "stock": 946,
+        "price": 0.1436,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-07",
+        "stock": 946,
+        "price": 0.1436,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-08",
+        "stock": 998,
+        "price": 0.1436,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-09",
+        "stock": 993,
+        "price": 0.1436,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-10",
+        "stock": 988,
+        "price": 0.1433,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-11",
+        "stock": 873,
+        "price": 0.1433,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-12",
+        "stock": 861,
+        "price": 0.1433,
+        "prices_as_of": "2026-12-10"
+      }
+    ]
+  },
+  "C258185": {
+    "lcsc": "C258185",
+    "mpn": "2N3904TFR",
+    "manufacturer": "onsemi",
+    "package": "TO-92-3",
+    "library_type": "e",
+    "pcba_type": "e",
+    "stock": 2055,
+    "price": 0.1348,
+    "days": [
+      {
+        "date": "2026-11-12",
+        "stock": 1371,
+        "price": 0.1348,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-13",
+        "stock": 1337,
+        "price": 0.1348,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-14",
+        "stock": 1337,
+        "price": 0.1348,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-15",
+        "stock": 1337,
+        "price": 0.1348,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-16",
+        "stock": 332,
+        "price": 0.1348,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-17",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-18",
+        "stock": 332,
+        "price": 0.1348,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-19",
+        "stock": 300,
+        "price": 0.1349,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-20",
+        "stock": 300,
+        "price": 0.1349,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-21",
+        "stock": 307,
+        "price": 0.1349,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-22",
+        "stock": 307,
+        "price": 0.1349,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-23",
+        "stock": 307,
+        "price": 0.1349,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-24",
+        "stock": 307,
+        "price": 0.1349,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-25",
+        "stock": 307,
+        "price": 0.1349,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-26",
+        "stock": 205,
+        "price": 0.1349,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-27",
+        "stock": 205,
+        "price": 0.1349,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-28",
+        "stock": 205,
+        "price": 0.1349,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-29",
+        "stock": 205,
+        "price": 0.1349,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-30",
+        "stock": 205,
+        "price": 0.1349,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-01",
+        "stock": 205,
+        "price": 0.1349,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-02",
+        "stock": 2205,
+        "price": 0.1349,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-03",
+        "stock": 2205,
+        "price": 0.1351,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-04",
+        "stock": 2055,
+        "price": 0.1351,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-05",
+        "stock": 2055,
+        "price": 0.1351,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-06",
+        "stock": 2055,
+        "price": 0.1351,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-07",
+        "stock": 2055,
+        "price": 0.1351,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-08",
+        "stock": 2055,
+        "price": 0.1351,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-09",
+        "stock": 2055,
+        "price": 0.1351,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-10",
+        "stock": 2055,
+        "price": 0.1348,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-11",
+        "stock": 2055,
+        "price": 0.1348,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-12",
+        "stock": 2055,
+        "price": 0.1348,
+        "prices_as_of": "2026-12-10"
+      }
+    ]
+  },
+  "C900703": {
+    "lcsc": "C900703",
+    "mpn": "2N3904TF",
+    "manufacturer": "onsemi",
+    "package": "TO-92-3",
+    "library_type": "e",
+    "pcba_type": "e",
+    "stock": 19,
+    "price": 0.3225,
+    "days": [
+      {
+        "date": "2026-11-12",
+        "stock": 219,
+        "price": 0.3226,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-13",
+        "stock": 219,
+        "price": 0.3226,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-14",
+        "stock": 219,
+        "price": 0.3226,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-15",
+        "stock": 219,
+        "price": 0.3226,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-16",
+        "stock": 19,
+        "price": 0.3226,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-17",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-18",
+        "stock": 19,
+        "price": 0.3226,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-19",
+        "stock": 19,
+        "price": 0.3229,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-20",
+        "stock": 19,
+        "price": 0.3229,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-21",
+        "stock": 19,
+        "price": 0.3229,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-22",
+        "stock": 19,
+        "price": 0.3229,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-23",
+        "stock": 19,
+        "price": 0.3229,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-24",
+        "stock": 19,
+        "price": 0.3229,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-25",
+        "stock": 19,
+        "price": 0.3229,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-26",
+        "stock": 19,
+        "price": 0.3228,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-27",
+        "stock": 19,
+        "price": 0.3228,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-28",
+        "stock": 19,
+        "price": 0.3228,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-29",
+        "stock": 19,
+        "price": 0.3228,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-30",
+        "stock": 19,
+        "price": 0.3228,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-01",
+        "stock": 19,
+        "price": 0.3228,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-02",
+        "stock": 19,
+        "price": 0.3228,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-03",
+        "stock": 19,
+        "price": 0.3232,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-04",
+        "stock": 19,
+        "price": 0.3232,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-05",
+        "stock": 19,
+        "price": 0.3232,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-06",
+        "stock": 19,
+        "price": 0.3232,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-07",
+        "stock": 19,
+        "price": 0.3232,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-08",
+        "stock": 19,
+        "price": 0.3232,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-09",
+        "stock": 19,
+        "price": 0.3232,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-10",
+        "stock": 19,
+        "price": 0.3225,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-11",
+        "stock": 19,
+        "price": 0.3225,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-12",
+        "stock": 19,
+        "price": 0.3225,
+        "prices_as_of": "2026-12-10"
+      }
+    ]
+  },
+  "C19189484": {
+    "lcsc": "C19189484",
+    "mpn": "A000005",
+    "manufacturer": "Arduino",
+    "package": "-",
+    "stock": 56,
+    "price": 37.3805,
+    "library_type": "e",
+    "pcba_type": "e",
+    "days": [
+      {
+        "date": "2026-11-12",
+        "stock": 60,
+        "price": 37.9565,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-13",
+        "stock": 60,
+        "price": 37.9565,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-14",
+        "stock": 60,
+        "price": 37.9565,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-15",
+        "stock": 60,
+        "price": 37.9565,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-16",
+        "stock": 60,
+        "price": 37.9565,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-17",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-18",
+        "stock": 59,
+        "price": 37.9565,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-19",
+        "stock": 59,
+        "price": 37.9878,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-20",
+        "stock": 59,
+        "price": 37.9878,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-21",
+        "stock": 59,
+        "price": 37.9878,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-22",
+        "stock": 59,
+        "price": 37.9878,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-23",
+        "stock": 59,
+        "price": 37.9878,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-24",
+        "stock": 59,
+        "price": 37.9878,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-25",
+        "stock": 59,
+        "price": 37.9878,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-26",
+        "stock": 59,
+        "price": 37.9781,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-27",
+        "stock": 59,
+        "price": 37.9781,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-28",
+        "stock": 59,
+        "price": 37.9781,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-29",
+        "stock": 59,
+        "price": 37.9781,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-30",
+        "stock": 59,
+        "price": 37.9781,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-01",
+        "stock": 59,
+        "price": 37.9781,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-02",
+        "stock": 59,
+        "price": 37.9781,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-03",
+        "stock": 59,
+        "price": 37.4581,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-04",
+        "stock": 59,
+        "price": 37.4581,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-05",
+        "stock": 59,
+        "price": 37.4581,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-06",
+        "stock": 59,
+        "price": 37.4581,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-07",
+        "stock": 59,
+        "price": 37.4581,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-08",
+        "stock": 59,
+        "price": 37.4581,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-09",
+        "stock": 59,
+        "price": 37.4581,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-10",
+        "stock": 58,
+        "price": 37.3805,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-11",
+        "stock": 58,
+        "price": 37.3805,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-12",
+        "stock": 56,
+        "price": 37.3805,
+        "prices_as_of": "2026-12-10"
+      }
+    ]
+  },
+  "C20547324": {
+    "lcsc": "C20547324",
+    "mpn": "ESP32-DEVKITC-32UE",
+    "manufacturer": "Espressif Systems",
+    "package": "-",
+    "stock": 10,
+    "price": 13.7892,
+    "library_type": "e",
+    "pcba_type": "e",
+    "days": [
+      {
+        "date": "2026-11-12",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-13",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-14",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-15",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-16",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-17",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-18",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-19",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-20",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-21",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-22",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-23",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-24",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-25",
+        "stock": 12,
+        "price": 13.813,
+        "prices_as_of": "2026-11-25"
+      },
+      {
+        "date": "2026-11-26",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-27",
+        "stock": 12,
+        "price": 13.8186,
+        "prices_as_of": "2026-11-27"
+      },
+      {
+        "date": "2026-11-28",
+        "stock": 12,
+        "price": 13.8186,
+        "prices_as_of": "2026-11-27"
+      },
+      {
+        "date": "2026-11-29",
+        "stock": 10,
+        "price": 13.8186,
+        "prices_as_of": "2026-11-27"
+      },
+      {
+        "date": "2026-11-30",
+        "stock": 10,
+        "price": 13.8186,
+        "prices_as_of": "2026-11-27"
+      },
+      {
+        "date": "2026-12-01",
+        "stock": 10,
+        "price": 13.8186,
+        "prices_as_of": "2026-11-27"
+      },
+      {
+        "date": "2026-12-02",
+        "stock": 10,
+        "price": 13.8186,
+        "prices_as_of": "2026-11-27"
+      },
+      {
+        "date": "2026-12-03",
+        "stock": 10,
+        "price": 13.8178,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-04",
+        "stock": 10,
+        "price": 13.8178,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-05",
+        "stock": 10,
+        "price": 13.8178,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-06",
+        "stock": 10,
+        "price": 13.8178,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-07",
+        "stock": 10,
+        "price": 13.8178,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-08",
+        "stock": 10,
+        "price": 13.8178,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-09",
+        "stock": 10,
+        "price": 13.8178,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-10",
+        "stock": 10,
+        "price": 13.7892,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-11",
+        "stock": 10,
+        "price": 13.7892,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-12",
+        "stock": 10,
+        "price": 13.7892,
+        "prices_as_of": "2026-12-10"
+      }
+    ]
+  },
+  "C20616319": {
+    "lcsc": "C20616319",
+    "mpn": "2N2222A",
+    "manufacturer": "HXY MOSFET",
+    "package": "TO-92",
+    "stock": 1467,
+    "price": 0.022,
+    "library_type": "e",
+    "pcba_type": "e",
+    "days": [
+      {
+        "date": "2026-11-12",
+        "stock": 3106,
+        "price": 0.022,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-13",
+        "stock": 3002,
+        "price": 0.022,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-14",
+        "stock": 3002,
+        "price": 0.022,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-15",
+        "stock": 2952,
+        "price": 0.022,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-16",
+        "stock": 2952,
+        "price": 0.022,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-17",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-18",
+        "stock": 2952,
+        "price": 0.022,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-19",
+        "stock": 2952,
+        "price": 0.022,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-20",
+        "stock": 2901,
+        "price": 0.022,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-21",
+        "stock": 2948,
+        "price": 0.022,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-22",
+        "stock": 2936,
+        "price": 0.022,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-23",
+        "stock": 2936,
+        "price": 0.022,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-24",
+        "stock": 2936,
+        "price": 0.022,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-25",
+        "stock": 2936,
+        "price": 0.022,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-26",
+        "stock": 2936,
+        "price": 0.022,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-27",
+        "stock": 2786,
+        "price": 0.022,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-28",
+        "stock": 2786,
+        "price": 0.022,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-29",
+        "stock": 2782,
+        "price": 0.022,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-30",
+        "stock": 2782,
+        "price": 0.022,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-01",
+        "stock": 2740,
+        "price": 0.022,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-02",
+        "stock": 2740,
+        "price": 0.022,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-03",
+        "stock": 2740,
+        "price": 0.022,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-04",
+        "stock": 2740,
+        "price": 0.022,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-05",
+        "stock": 2740,
+        "price": 0.022,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-06",
+        "stock": 2740,
+        "price": 0.022,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-07",
+        "stock": 2740,
+        "price": 0.022,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-08",
+        "stock": 2740,
+        "price": 0.022,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-09",
+        "stock": 2628,
+        "price": 0.022,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-10",
+        "stock": 2626,
+        "price": 0.022,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-11",
+        "stock": 467,
+        "price": 0.022,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-12",
+        "stock": 1467,
+        "price": 0.022,
+        "prices_as_of": "2026-12-10"
+      }
+    ]
+  },
+  "C117051": {
+    "lcsc": "C117051",
+    "mpn": "DHT11",
+    "manufacturer": "Aosong (Guangzhou) Elec",
+    "package": "SIP-4",
+    "stock": 14514,
+    "price": 1.3427,
+    "library_type": "e",
+    "pcba_type": "e",
+    "days": [
+      {
+        "date": "2026-11-12",
+        "stock": 6461,
+        "price": 1.3674,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-13",
+        "stock": 6343,
+        "price": 1.3674,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-14",
+        "stock": 6214,
+        "price": 1.3674,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-15",
+        "stock": 6206,
+        "price": 1.3674,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-16",
+        "stock": 6139,
+        "price": 1.3674,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-17",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-18",
+        "stock": 5933,
+        "price": 1.3674,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-19",
+        "stock": 5787,
+        "price": 1.3686,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-20",
+        "stock": 5768,
+        "price": 1.3686,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-21",
+        "stock": 5747,
+        "price": 1.3686,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-22",
+        "stock": 5745,
+        "price": 1.3686,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-23",
+        "stock": 5608,
+        "price": 1.3686,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-24",
+        "stock": 5635,
+        "price": 1.3686,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-25",
+        "stock": 5564,
+        "price": 1.3686,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-26",
+        "stock": 5449,
+        "price": 1.3437,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-27",
+        "stock": 5409,
+        "price": 1.3437,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-28",
+        "stock": 4605,
+        "price": 1.3437,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-29",
+        "stock": 4499,
+        "price": 1.3437,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-30",
+        "stock": 4369,
+        "price": 1.3437,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-01",
+        "stock": 4211,
+        "price": 1.3437,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-02",
+        "stock": 4205,
+        "price": 1.3437,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-12-03",
+        "stock": 4153,
+        "price": 1.3454,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-04",
+        "stock": 16646,
+        "price": 1.3454,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-05",
+        "stock": 15462,
+        "price": 1.3454,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-06",
+        "stock": 15458,
+        "price": 1.3454,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-07",
+        "stock": 15074,
+        "price": 1.3454,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-08",
+        "stock": 14769,
+        "price": 1.3454,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-09",
+        "stock": 14747,
+        "price": 1.3454,
+        "prices_as_of": "2026-12-03"
+      },
+      {
+        "date": "2026-12-10",
+        "stock": 14557,
+        "price": 1.3427,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-11",
+        "stock": 14529,
+        "price": 1.3427,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-12",
+        "stock": 14514,
+        "price": 1.3427,
+        "prices_as_of": "2026-12-10"
+      }
+    ]
+  },
+  "C90448": {
+    "lcsc": "C90448",
+    "mpn": "ULN2003AN",
+    "manufacturer": "Texas Instruments",
+    "package": "PDIP-16",
+    "stock": 413,
+    "price": 1.1301,
+    "library_type": "e",
+    "pcba_type": "e",
+    "days": [
+      {
+        "date": "2026-11-12",
+        "stock": 25,
+        "price": 0.6739,
+        "prices_as_of": "2026-11-12"
+      },
+      {
+        "date": "2026-11-13",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-14",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-15",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-16",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-17",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-18",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-19",
+        "stock": 10,
+        "price": 0.6745,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-20",
+        "stock": 35,
+        "price": 0.6745,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-21",
+        "stock": 25,
+        "price": 0.6745,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-22",
+        "stock": 25,
+        "price": 0.6745,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-23",
+        "stock": 25,
+        "price": 0.6745,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-24",
+        "stock": 25,
+        "price": 0.6745,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-25",
+        "stock": 25,
+        "price": 0.6745,
+        "prices_as_of": "2026-11-19"
+      },
+      {
+        "date": "2026-11-26",
+        "stock": 25,
+        "price": 0.6743,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-27",
+        "stock": 25,
+        "price": 0.6743,
+        "prices_as_of": "2026-11-26"
+      },
+      {
+        "date": "2026-11-28",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-29",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-11-30",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-12-01",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-12-02",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-12-03",
+        "stock": null,
+        "price": null,
+        "prices_as_of": null
+      },
+      {
+        "date": "2026-12-04",
+        "stock": 375,
+        "price": 0.6752,
+        "prices_as_of": "2026-12-04"
+      },
+      {
+        "date": "2026-12-05",
+        "stock": 375,
+        "price": 0.6752,
+        "prices_as_of": "2026-12-04"
+      },
+      {
+        "date": "2026-12-06",
+        "stock": 375,
+        "price": 0.6752,
+        "prices_as_of": "2026-12-04"
+      },
+      {
+        "date": "2026-12-07",
+        "stock": 325,
+        "price": 0.6752,
+        "prices_as_of": "2026-12-04"
+      },
+      {
+        "date": "2026-12-08",
+        "stock": 270,
+        "price": 0.6752,
+        "prices_as_of": "2026-12-04"
+      },
+      {
+        "date": "2026-12-09",
+        "stock": 270,
+        "price": 0.6752,
+        "prices_as_of": "2026-12-04"
+      },
+      {
+        "date": "2026-12-10",
+        "stock": 465,
+        "price": 1.1301,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-11",
+        "stock": 413,
+        "price": 1.1301,
+        "prices_as_of": "2026-12-10"
+      },
+      {
+        "date": "2026-12-12",
+        "stock": 413,
+        "price": 1.1301,
+        "prices_as_of": "2026-12-10"
+      }
+    ]
+  }
+}

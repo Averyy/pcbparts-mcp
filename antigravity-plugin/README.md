@@ -14,7 +14,6 @@ No account, API key or sign-in. Every tool is read-only.
 - Recommend sensors by what they measure, their interface (I2C, SPI, UART) and the platforms with driver support (Arduino, ESPHome, MicroPython, Zephyr).
 - Search over 470 open-source reference boards by the chips they use, and show how a real board wires a chip: decoupling, crystals, pull-ups and power.
 - Give PCB design rules with cited sources for USB, power supplies, protection, interfaces and RF layout.
-- Fetch KiCad symbol and footprint files for a part.
 
 ## Example prompts
 

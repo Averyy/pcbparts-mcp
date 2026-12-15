@@ -432,7 +432,7 @@ async def test_shutdown_saves_before_ext_close_starts(monkeypatch, tmp_path):
     await pending.wait()
     shutdown = asyncio.create_task(cm.__aexit__(None, None, None))
     try:
-        await asyncio.wait_for(closing.wait(), 10)
+        await asyncio.wait_for(closing.wait(), 60)  # only stops a hang: a busy machine took over 10 s
         assert events.index("lookup stopped") < events.index("stats saved")
         assert all(events.index(name) < events.index("ext close") for name in (
             "address saved", "tally flushed", "stats saved", "call log flushed"))

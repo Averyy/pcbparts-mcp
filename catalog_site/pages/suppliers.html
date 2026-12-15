@@ -1,0 +1,113 @@
+<main>
+  <div class="intro">
+    <h1>Mouser &amp; DigiKey MCP server</h1>
+    <p>Enter a manufacturer part number and quantity to prepare an exact-part lookup for your assistant.</p>
+  </div>
+  <div class="work">
+    <section class="lookup" aria-label="Catalog lookup">
+      <form id="lookup">
+        <div class="fields">
+          <label
+            >Manufacturer part number<input
+              id="mpn"
+              value="PCF8575DBR"
+              minlength="3"
+              maxlength="40"
+              required
+              spellcheck="false"
+              autocomplete="off"
+          /></label>
+          <label>Quantity<input id="qty" type="number" min="1" max="1000000" required value="100" /></label>
+        </div>
+        <div class="examples">
+          <span>Examples</span><button type="button">PCF8575DBR</button><button type="button">MMBT2222A,215</button
+          ><button type="button">CC0603KRX7R9BB104</button>
+        </div>
+        <h2>JLCPCB snapshot</h2>
+        <div id="snapshot" aria-live="polite"></div>
+        <button type="submit" id="match" hidden>Check exact MPN</button>
+      </form>
+    </section>
+    <section class="result">
+      <fieldset>
+        <legend>Suppliers to compare</legend>
+        <label><input type="checkbox" value="Mouser" checked />Mouser</label
+        ><label><input type="checkbox" value="DigiKey" checked />DigiKey</label
+        ><label><input type="checkbox" value="JLCPCB" checked />JLCPCB</label>
+      </fieldset>
+      <label class="intent">What do you need?
+        <select id="goal">
+          <option value="cost">Price this order</option>
+          <option value="coverage">Find enough stock</option>
+          <option value="breaks">Check price breaks</option>
+        </select>
+      </label>
+      <div class="row">
+        <h2>MCP prompt</h2>
+        <button data-copy="prompt">Copy prompt</button>
+      </div>
+      <div id="prompt" aria-live="polite"></div>
+      <p>Paste into your <a href="/#setup">connected assistant</a> to run distributor lookups. This page only queries JLCPCB catalog data.</p>
+    </section>
+  </div>
+  <section class="limits">
+    <h2>Tool reference</h2>
+    <div class="toolgrid">
+      <div>
+        <h3>Mouser</h3>
+        <code>mouser_get_part</code>
+        <p>
+          Up to 10 full MPNs or Mouser numbers per call, separated by <code>|</code>. Check <code>matched_by</code> for
+          prefix matches.
+        </p>
+        <dl>
+          <dt>Requests per minute</dt>
+          <dd>25</dd>
+          <dt>Daily reset</dt>
+          <dd>06:00 UTC</dd>
+          <dt>Cached results</dt>
+          <dd>3 days</dd>
+        </dl>
+      </div>
+      <div>
+        <h3>DigiKey</h3>
+        <code>digikey_get_part</code>
+        <p>One full MPN or DigiKey number per call. A partial number can consume a request and return no results.</p>
+        <dl>
+          <dt>Requests per minute</dt>
+          <dd>100</dd>
+          <dt>Daily reset</dt>
+          <dd>00:00 UTC</dd>
+          <dt>Cached results</dt>
+          <dd>1 day</dd>
+        </dl>
+      </div>
+      <div>
+        <h3>JLCPCB</h3>
+        <code>jlc_get_parts</code>
+        <p>
+          Check up to 50 MPNs or LCSC codes against the daily snapshot. For a live check, use
+          <code>jlc_get_part</code> with <code>live=true</code> and the LCSC code.
+        </p>
+        <nav><a href="/parts/">Search the catalog →</a></nav>
+      </div>
+    </div>
+    <details class="quotas">
+      <summary>Hosted limits and lifecycle lookups</summary>
+      <p>
+        Daily distributor limits are shared across pcbparts.dev. Each address gets 300 Mouser and DigiKey lookups
+        combined per UTC day. IPv6 addresses share a /64 allowance. Recognized AI platform addresses are exempt from the
+        per-address limit.
+      </p>
+      <p>
+        Stored answers and retries don’t count against your address. Check <code>observed_at</code> before ordering. If a
+        tool reports a quota error, wait until the reset. For independent limits,
+        <a href="https://github.com/Averyy/pcbparts-mcp#self-hosting">self-host with your own keys ↗</a>.
+      </p>
+      <p>
+        For lifecycle status alone, <code>part_lifecycle</code> checks up to 50 parts. It uses stored readings first. New
+        lookups count toward the same limits.
+      </p>
+    </details>
+  </section>
+</main>

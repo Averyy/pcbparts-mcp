@@ -1,0 +1,145 @@
+<main class="sm">
+  <div class="sm-heading">
+    <div>{{intro}}</div>
+    <a href="#esphome">ESPHome example ↓</a>
+  </div>
+  <div class="sm-reference">
+    <figure class="sm-diagram">
+      <figcaption>
+        <strong>Top view</strong>
+        <span>USB-C ↑</span>
+        <span>13 GPIO</span>
+      </figcaption>
+      <div class="sm-board" role="group" aria-label="Header pins, USB-C at the top" aria-describedby="sm-controls">
+        <img src="/parts/assets/supermini-board.svg" width="360" height="490" alt="SuperMini with BOOT to the left of RST, and a red ceramic antenna at the bottom" />
+        <div class="sm-left" role="group" aria-label="Left row, top to bottom">
+          <button data-pin="gpio5" data-role="I²C clock" data-note="Connect SCL to the sensor’s clock pin. GPIO5 works for digital signals. Avoid it for analog readings because ADC2 has a hardware limitation on the C3.">
+            <b>GPIO5</b><span>SCL</span>
+          </button>
+          <button data-pin="gpio6" data-role="UART transmit" data-note="Connect TX on the SuperMini to RX on the sensor. Set tx_pin to GPIO6 and match the sensor’s baud rate.">
+            <b>GPIO6</b><span>TX</span>
+          </button>
+          <button data-pin="gpio7" data-role="UART receive" data-note="Connect RX on the SuperMini to TX on the sensor. Set rx_pin to GPIO7. Use a level shifter if the sensor sends 5 V signals.">
+            <b>GPIO7</b><span>RX</span>
+          </button>
+          <button data-pin="gpio8" class="sm-strap" data-role="Blue LED · boot strap" data-note="A low output lights the onboard LED on this layout. Hold GPIO8 high during download mode. External devices that pull it low can prevent flashing.">
+            <b>GPIO8</b><span>LED</span>
+          </button>
+          <button data-pin="gpio9" class="sm-strap" data-role="BOOT button · boot strap" data-note="BOOT pulls this pin low. Leave it high during reset for normal startup. A sensor holding it low can send the board into download mode.">
+            <b>GPIO9</b><span>BOOT</span>
+          </button>
+          <button data-pin="gpio10" data-role="Digital input or output" data-note="Digital I/O used for the DHT11 data line. For a pushbutton, connect the button between GPIO10 and ground and enable the internal pull-up.">
+            <b>GPIO10</b><span>I/O</span>
+          </button>
+          <button data-pin="gpio20" data-role="UART0 receive" data-note="Default RX for UART0. Connect to TX on a 3.3 V serial adapter and share ground. The USB-C port uses separate pins.">
+            <b>GPIO20</b><span>RX0</span>
+          </button>
+          <button data-pin="gpio21" data-role="UART0 transmit" data-note="Default TX for UART0. Boot messages can appear here during reset. Use a different TX pin if a connected device could interpret them as commands.">
+            <b>GPIO21</b><span>TX0</span>
+          </button>
+        </div>
+        <div class="sm-right" role="group" aria-label="Right row, top to bottom">
+          <button data-pin="5v" class="sm-power" data-role="5 V supply" data-note="On this layout the 5V header shares the USB supply. Disconnect USB before feeding regulated 5 V here. Never connect 5 V to a GPIO.">
+            <b>5V</b><span>Power</span>
+          </button>
+          <button data-pin="gnd" data-role="Common ground" data-note="Connect the sensor’s ground to GND, marked G on the board. A separately powered sensor still needs a common ground for its signals.">
+            <b>GND</b><span>G</span>
+          </button>
+          <button data-pin="3v3" class="sm-power" data-role="Regulated 3.3 V" data-note="With USB connected, use this rail for low-current 3.3 V sensors and pull-ups. Regulator capacity varies by board. Check your sensor’s peak current.">
+            <b>3V3</b><span>3.3 V</span>
+          </button>
+          <button data-pin="gpio4" data-role="I²C data · ADC1 CH4" data-note="Connect SDA to the sensor’s data pin and GPIO5 to SCL. Pull both lines up to 3.3 V. Many breakouts already include these resistors." aria-pressed="true">
+            <b>GPIO4</b><span>SDA</span>
+          </button>
+          <button data-pin="gpio3" data-role="1-Wire data · ADC1 CH3" data-note="Connect the DS18B20 data line to GPIO3. For a typical short cable, fit one 4.7 kΩ resistor between data and 3V3 unless the module already has a pull-up.">
+            <b>GPIO3</b><span>DQ</span>
+          </button>
+          <button data-pin="gpio2" class="sm-strap" data-role="Boot strap · ADC1 CH2" data-note="Espressif recommends a pull-up on GPIO2 for reliable startup. Avoid sensors that pull it low at reset. GPIO0 or GPIO1 is an easier choice for analog input.">
+            <b>GPIO2</b><span>Strap</span>
+          </button>
+          <button data-pin="gpio1" data-role="Analog input · ADC1 CH1" data-note="Use GPIO1 for an analog sensor or digital I/O. Set the ADC attenuation for the expected signal and scale higher voltages down to the ADC’s input range.">
+            <b>GPIO1</b><span>ADC1</span>
+          </button>
+          <button data-pin="gpio0" data-role="Analog input · ADC1 CH0" data-note="Use GPIO0 for an analog sensor or digital I/O. The BOOT button on this C3 layout is GPIO9, so GPIO0 is free at startup.">
+            <b>GPIO0</b><span>ADC1</span>
+          </button>
+        </div>
+      </div>
+      <div class="sm-legend">
+        <span id="sm-controls">Select a pin or use arrow keys</span>
+        <span>Boot strap</span>
+      </div>
+    </figure>
+    <section class="sm-inspect" aria-label="Pin details and bus connections">
+      <div class="sm-pin">
+        <div class="sm-readout" aria-live="polite" aria-atomic="true">
+          <h2><strong>GPIO4</strong> <span>I²C data · ADC1 CH4</span></h2>
+          <p>Connect SDA to the sensor’s data pin and GPIO5 to SCL. Pull both lines up to 3.3 V. Many breakouts already include these resistors.</p>
+        </div>
+        <button class="sm-link" data-clip>Copy pin link</button>
+      </div>
+      <div class="sm-wires">
+        <h2>ESPHome wiring</h2>
+        <p>These examples set pins explicitly. Some board defaults put I²C on GPIO8 and GPIO9, shared with the LED and BOOT.</p>
+        <div class="sm-options" role="group" aria-label="Highlight example connections">
+          <button data-bus="i2c" data-pins="gpio4 gpio5" aria-pressed="true">
+            <strong>I²C</strong><span>SDA <b>GPIO4</b></span><span>SCL <b>GPIO5</b></span>
+          </button>
+          <button data-bus="uart" data-pins="gpio6 gpio7" aria-pressed="false">
+            <strong>UART</strong><span>TX <b>GPIO6</b></span><span>RX <b>GPIO7</b></span>
+          </button>
+          <button data-bus="one-wire" data-pins="gpio3" aria-pressed="false">
+            <strong>1-Wire</strong><span>DQ <b>GPIO3</b></span><span>4.7 kΩ to 3V3</span>
+          </button>
+        </div>
+      </div>
+      <p class="sm-caution"><strong>3.3 V logic only.</strong> GPIO2, GPIO8 and GPIO9 are sampled at reset. Keep GPIO4–7 free if you use external JTAG.</p>
+    </section>
+  </div>
+  <div class="sm-bottom">
+    <section id="esphome">
+      <h2>Test the LED in Home Assistant</h2>
+      <p>Create a device in ESPHome Device Builder. Replace its <code>esp32:</code> block and add the switch below, keeping your Wi-Fi, API and OTA settings. If you have a <code>switch:</code> list, append the item to it.</p>
+      <div class="sm-code">
+        <pre><code><b>esp32:</b>
+  variant: esp32c3
+
+<b>switch:</b>
+  - platform: gpio
+    name: Blue LED
+    pin:
+      number: GPIO8
+      inverted: true</code></pre>
+        <button class="sm-link" data-clip>Copy YAML</button>
+      </div>
+      <p>Install over USB, then add the device in Home Assistant’s ESPHome integration. Toggle <strong>Blue LED</strong>. On this board a low signal turns it on. A GPIO8 strapping warning is expected.</p>
+      <details>
+        <summary>USB upload stuck on “Connecting”?</summary>
+        <p>Use a USB data cable. Hold BOOT, press and release RST, then release BOOT. Select the USB port again and install. Press RST after flashing to start the program.</p>
+        <p>Native USB uses GPIO18 and GPIO19 internally. Leave the header pins GPIO20 and GPIO21 for UART0.</p>
+      </details>
+    </section>
+    <section class="sm-guides">
+      <h2>Connect a sensor or motor</h2>
+      <p>Follow the wiring and ESPHome configuration for your module.</p>
+      <a href="/parts/bme280/"><b>BME280</b><span>Temperature, humidity, pressure</span><small>I²C</small></a>
+      <a href="/parts/bh1750/"><b>BH1750</b><span>Ambient light</span><small>I²C</small></a>
+      <a href="/parts/scd4x/"><b>SCD4x</b><span>CO₂, temperature, humidity</span><small>I²C</small></a>
+      <a href="/parts/ds18b20/"><b>DS18B20</b><span>Temperature probe</span><small>1-Wire</small></a>
+      <a href="/parts/dht11/"><b>DHT11</b><span>Temperature, humidity</span><small>GPIO</small></a>
+      <a href="/parts/28byj-48/"><b>28BYJ-48</b><span>Stepper motor driver</span><small>GPIO</small></a>
+      <a href="/parts/ld2410/"><b>LD2410</b><span>Presence radar</span><small>UART</small></a>
+      <p class="sm-variant"><strong>Check your board.</strong> SuperMini boards vary. This top view follows the black 16-pin layout with a red C3 antenna, BOOT on the left and RST on the right. Check the power labels on the underside before connecting a sensor.</p>
+    </section>
+  </div>
+  <section class="sm-sources" aria-label="Sources">
+    <strong>References</strong>
+    <a href="https://github.com/sigmdel/supermini_esp32c3_sketches/blob/main/images/pinout_top_big.png">Board layout</a>
+    <a href="https://randomnerdtutorials.com/getting-started-esp32-c3-super-mini/#pinout">SuperMini guide</a>
+    <a href="https://documentation.espressif.com/esp32-c3_datasheet_en.pdf">ESP32-C3 datasheet</a>
+    <a href="https://docs.espressif.com/projects/esptool/en/latest/esp32c3/advanced-topics/boot-mode-selection.html">Boot modes</a>
+    <a href="https://docs.espressif.com/projects/esp-idf/en/latest/esp32c3/api-reference/peripherals/adc/adc_oneshot.html">ADC limitations</a>
+    <a href="https://esphome.io/components/esp32/">ESPHome ESP32</a>
+    <a href="https://esphome.io/components/switch/gpio/">GPIO switch</a>
+  </section>
+</main>

@@ -1,6 +1,6 @@
 # PCB Parts MCP Server
 
-> MCP tools for electronic parts: parametric search of JLCPCB's in-stock catalog (daily snapshot, 650K+ parts), live JLCPCB, Mouser and DigiKey stock and prices, lifecycle status, EasyEDA pinouts and footprints, SamacSys KiCad files, reference boards, sensors and PCB design rules.
+> MCP tools for electronic parts: parametric search of JLCPCB's in-stock catalog (daily snapshot, 650K+ parts), live JLCPCB, Mouser and DigiKey stock and prices, lifecycle status, EasyEDA pinouts and footprints, reference boards, sensors and PCB design rules.
 
 - Endpoint: `https://pcbparts.dev/mcp` (Streamable HTTP, stateless), no auth
 - Rate limit: 300 requests a minute per IP or IPv6 /64 (see Rate limit)
@@ -24,7 +24,7 @@
 - A replacement: `jlc_find_alternatives(lcsc=...)`.
 - Mouser or DigiKey: `mouser_get_part`, `digikey_get_part` share small daily limits across all users: use them for parts JLCPCB doesn't carry or when the user asks for that distributor.
 - Lifecycle (NRND, last time buy, obsolete) of up to 50 parts: `part_lifecycle`.
-- Pins and footprint pads: `jlc_get_pinout`. KiCad files: `cse_get_kicad` (slow).
+- Use `jlc_get_pinout` for pin assignments. Include `footprint=true` for the pads.
 - How real boards wire an IC: `board_search(component=...)`, then `board_get(slug, focus=IC)`.
 - Sensors: `sensor_recommend`. Design guidance: `get_design_rules`.
 

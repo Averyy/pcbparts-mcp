@@ -100,7 +100,7 @@ function setup(p = payload()) {
   globalThis.Node = Element;
   globalThis.getComputedStyle = () => ({ getPropertyValue: () => "#cd7f32" });
   globalThis.innerWidth = 1200; globalThis.innerHeight = 900;
-  for (const id of ["main", "boot", "app", "footer", "board-status", "led", "led-text", "fetch-state", "fetch-text", "refresh", "ranges", "range-text", "attention", "hero", "tiles", "traffic", "tools", "clients", "errors", "upstreams", "capacity", "search", "events", "footer-time", "footer-source", "tooltip"]) {
+  for (const id of ["main", "boot", "app", "footer", "board-status", "led", "led-text", "fetch-state", "fetch-text", "refresh", "ranges", "range-text", "attention", "hero", "tiles", "traffic", "tools", "clients", "errors", "upstreams", "capacity", "search", "website", "events", "footer-time", "footer-source", "tooltip"]) {
     const el = new Element(id === "refresh" ? "button" : "div"); el.id = id; body.append(el);
   }
   const frames = [];
@@ -1679,4 +1679,28 @@ test("the users chart draws addresses as a separate dashed line and leaves out e
   assert.doesNotMatch(box.textContent, /DirectIn apps|Direct/);
   assert.ok([...box.querySelectorAll("i")].some((e) => /\bdash\b/.test(e.getAttribute("class") || "")));
   assert.ok([...box.querySelectorAll("path")].some((e) => e.getAttribute("stroke-dasharray")));
+});
+
+test("website card: searches by page, empty and cached shares, charts opened and errors", () => {
+  const website = { search_home_demo: 40, search_home_typed: 3, search_part_search: 12, search_distributors: 2, search_other: 0,
+    search_cached: 30, search_not_modified: 1, search_empty: 4, search_invalid: 1, search_failed: 0,
+    history: 5, history_not_modified: 0, history_not_found: 2, history_invalid: 0, history_failed: 0 };
+  const app = setup(payload({ edays: [day("2026-11-22"), day("2026-11-23", { complete: false, partial_end: true, website })] }));
+  app.render();
+  const text = app.el("website").textContent;
+  assert.match(text, /Searches typed on the homepage3/);
+  assert.match(text, /Searches by the homepage demo40/);
+  assert.match(text, /Searches on the part search page12/);
+  assert.match(text, /Part checks on the Mouser & DigiKey page2/);
+  assert.doesNotMatch(text, /other pages/);
+  assert.match(text, /Searches that found nothing4 of 57/);
+  assert.match(text, /answered from the server's cache30 \(53%\)/);
+  assert.match(text, /Price charts opened5/);
+  assert.match(text, /Errors1 invalid search, 2 charts for parts not in the catalog/);
+});
+
+test("website card before server 0.11.0 says when counting starts", () => {
+  const app = setup(payload());
+  app.render();
+  assert.match(app.el("website").textContent, /counts website requests from version 0\.11\.0/);
 });

@@ -1,0 +1,86 @@
+.board-guide .sm-diagram {
+  justify-content: center;
+}
+.board-guide .sm-board {
+  --art-width: 39%;
+  --pin-count: 19;
+  height: clamp(490px, 82cqi, 538px);
+}
+[data-page="nano"] .sm-board {
+  --art-width: 32%;
+  --pin-count: 15;
+  height: clamp(435px, 76cqi, 505px);
+}
+.board-guide .sm-board img {
+  width: var(--art-width);
+  height: 100%;
+}
+.board-guide :is(.sm-left, .sm-right) {
+  top: 2%;
+  height: 96%;
+  width: calc(50% - var(--art-width) * .42);
+  grid-template-rows: repeat(var(--pin-count), minmax(0, 1fr));
+}
+.board-guide .sm-board button {
+  --spot: 0%;
+  display: flex;
+  gap: .42em;
+  font-size: clamp(11px, 2cqi, 13px);
+  line-height: 1.15;
+  min-height: 0;
+}
+.board-guide .sm-board b {
+  align-self: center;
+  width: 4.4em;
+  padding-block: .15em;
+}
+.board-guide .sm-board span {
+  align-self: center;
+  min-width: 0;
+  font-size: .93em;
+}
+.board-guide .sm-left button span { order: 0 }
+.board-guide .sm-reserved b {
+  color: #656b65;
+  text-decoration: line-through;
+}
+[data-page="nano"] .sm-legend span:last-child::before { display: none }
+.board-guide .sm-options button {
+  grid-template-columns: 4em auto;
+  gap: 5px;
+  font-size: clamp(12px, 1vw, 14px);
+  min-height: 47px;
+}
+.board-guide .sm-inspect {justify-content: start; gap: 24px}
+.board-guide .sm-readout p {overflow-wrap: anywhere}
+.board-guide .market-module {
+  margin-top: var(--section-space);
+  border-top: 1px solid var(--rule);
+}
+.board-notes {
+  border-block: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-block: var(--section-space);
+  gap: 22px var(--column-gap);
+}
+.board-notes p { margin-top: 8px; overflow-wrap: anywhere }
+@container (max-width: 541px) {
+  .board-guide .sm-board { --art-width: 46% }
+  [data-page="nano"] .sm-board { --art-width: 38% }
+  .board-guide .sm-board button { font-size: 12px }
+  .board-guide .sm-board span { display: none }
+}
+@media (max-width: 880px) {
+  .board-guide .sm-inspect { gap: 17px }
+  .board-guide .sm-reference { gap: 14px }
+  .board-notes { grid-template-columns: 1fr }
+}
+@media (max-width: 500px) {
+  .board-guide .sm-pin h2 { flex-direction: row; align-items: center; gap: 12px; padding-right: 83px }
+  .board-guide .sm-pin h2 span { font-size: 15px }
+  .board-guide .sm-pin p { min-height: 4.5em }
+  .board-guide .sm-board { height: 475px }
+  [data-page="nano"] .sm-board { height: 403px }
+}
+

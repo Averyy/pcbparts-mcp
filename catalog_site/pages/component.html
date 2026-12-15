@@ -1,0 +1,845 @@
+<main id="part">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="copy-part" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="12" height="13" rx="2" />
+      <path d="M15 5V3H3v13h2" />
+    </symbol>
+    <symbol id="out-part" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+    <symbol id="chev-part" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></symbol>
+    <symbol id="pdf-part" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h5" /></symbol>
+  </svg>
+  <div class="part-path">
+    <a href="/parts/">Catalog</a><svg><use href="#chev-part" /></svg> <a href="/parts/?q=WiFi%20Modules">WiFi Modules</a
+    ><svg><use href="#chev-part" /></svg>
+    <a href="/parts/?q=ESP32-S3-WROOM-1">ESP32-S3-WROOM-1</a>
+    <time id="part-date">JLCPCB snapshot · {{date}}</time>
+  </div>
+  <section class="identity">
+    <div class="identity-text">
+      <div class="maker">
+        Espressif Systems <span></span>
+        <button data-copy="C2913202" aria-label="Copy LCSC code">
+          C2913202 <svg><use href="#copy-part" /></svg>
+        </button>
+      </div>
+      {{intro}}
+    </div>
+    <div class="part-actions">
+      <a
+        href="https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf"
+        target="_blank"
+        rel="noopener"
+        ><svg><use href="#pdf-part" /></svg>Datasheet <svg><use href="#out-part" /></svg
+      ></a>
+      <button data-copy="ESP32-S3-WROOM-1-N16R8">
+        <svg><use href="#copy-part" /></svg> Copy MPN
+      </button>
+      <a href="#variants"
+        ><span class="full-variant">Compare variants</span><span class="short-variant">Variants</span> <span>↓</span></a
+      >
+      <a class="stock-link" href="#sourcing">{{C2913202.stock}} in stock &nbsp;·&nbsp; {{C2913202.price}} / pc ↓</a>
+    </div>
+  </section>
+  <section id="pinout" class="pin-grid" aria-label="ESP32-S3-WROOM-1-N16R8 interactive pinout">
+    <div class="map-frame">
+      <div class="map-legend"><span>Module · top view</span><span>41 pads</span></div>
+      <button id="stage" aria-label="Enlarge module illustration">
+        Detail <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5" /></svg>
+      </button>
+      <div class="pin-board" role="group" aria-label="Module pins. Arrow keys move between pads.">
+        <div class="module-body" aria-hidden="true">
+          <svg viewBox="0 0 288 87" class="rf-traces">
+            <path d="M18 85V12h29v46h31V12h29v46h32V12h31v46h31V12h31v46h33V13h-10 M47 12v73" />
+          </svg>
+          <div class="steel">
+            <div class="stamp">ESP32-S3<br /><span>WROOM-1</span></div>
+            <div class="stamp-code">N16R8</div>
+          </div>
+        </div>
+        <button
+          class="pad west"
+          type="button"
+          data-index="1"
+          data-code="GND"
+          data-name="GND"
+          data-groups="power"
+          data-functions="Ground"
+          data-note="Ground connection. Pads 1, 40 and 41 share ground."
+          style="--i: 0"
+          aria-label="Pad 1, GND"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>GND</b><span>1</span><i></i>
+        </button>
+        <button
+          class="pad west"
+          type="button"
+          data-index="2"
+          data-code="3V3"
+          data-name="3V3"
+          data-groups="power"
+          data-functions="Supply"
+          data-note="3.3 V supply input. Espressif specifies an operating range of 3.0 to 3.6 V."
+          style="--i: 1"
+          aria-label="Pad 2, 3V3"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>3V3</b><span>2</span><i></i>
+        </button>
+        <button
+          class="pad west"
+          type="button"
+          data-index="3"
+          data-code="EN"
+          data-name="EN"
+          data-groups="power"
+          data-functions="Chip enable"
+          data-note="High enables the chip. Low powers it off. Do not leave this input floating."
+          style="--i: 2"
+          aria-label="Pad 3, EN"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>EN</b><span>3</span><i></i>
+        </button>
+        <button
+          class="pad west"
+          type="button"
+          data-index="4"
+          data-code="GPIO4"
+          data-name="IO4"
+          data-groups="adc"
+          data-functions="Touch 4 · ADC1_CH3 · RTC_GPIO4"
+          data-note=""
+          style="--i: 3"
+          aria-label="Pad 4, GPIO4"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>IO4</b><span>4</span><i></i>
+        </button>
+        <button
+          class="pad west"
+          type="button"
+          data-index="5"
+          data-code="GPIO5"
+          data-name="IO5"
+          data-groups="adc"
+          data-functions="Touch 5 · ADC1_CH4 · RTC_GPIO5"
+          data-note=""
+          style="--i: 4"
+          aria-label="Pad 5, GPIO5"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>IO5</b><span>5</span><i></i>
+        </button>
+        <button
+          class="pad west"
+          type="button"
+          data-index="6"
+          data-code="GPIO6"
+          data-name="IO6"
+          data-groups="adc"
+          data-functions="Touch 6 · ADC1_CH5 · RTC_GPIO6"
+          data-note=""
+          style="--i: 5"
+          aria-label="Pad 6, GPIO6"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>IO6</b><span>6</span><i></i>
+        </button>
+        <button
+          class="pad west"
+          type="button"
+          data-index="7"
+          data-code="GPIO7"
+          data-name="IO7"
+          data-groups="adc"
+          data-functions="Touch 7 · ADC1_CH6 · RTC_GPIO7"
+          data-note=""
+          style="--i: 6"
+          aria-label="Pad 7, GPIO7"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>IO7</b><span>7</span><i></i>
+        </button>
+        <button
+          class="pad west"
+          type="button"
+          data-index="8"
+          data-code="GPIO15"
+          data-name="IO15"
+          data-groups="adc uart"
+          data-functions="U0RTS · ADC2_CH4 · XTAL_32K_P · RTC_GPIO15"
+          data-note=""
+          style="--i: 7"
+          aria-label="Pad 8, GPIO15"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>IO15</b><span>8</span><i></i>
+        </button>
+        <button
+          class="pad west"
+          type="button"
+          data-index="9"
+          data-code="GPIO16"
+          data-name="IO16"
+          data-groups="adc uart"
+          data-functions="U0CTS · ADC2_CH5 · XTAL_32K_N · RTC_GPIO16"
+          data-note=""
+          style="--i: 8"
+          aria-label="Pad 9, GPIO16"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>IO16</b><span>9</span><i></i>
+        </button>
+        <button
+          class="pad west"
+          type="button"
+          data-index="10"
+          data-code="GPIO17"
+          data-name="IO17"
+          data-groups="adc uart"
+          data-functions="U1TXD · ADC2_CH6 · RTC_GPIO17"
+          data-note=""
+          style="--i: 9"
+          aria-label="Pad 10, GPIO17"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>IO17</b><span>10</span><i></i>
+        </button>
+        <button
+          class="pad west"
+          type="button"
+          data-index="11"
+          data-code="GPIO18"
+          data-name="IO18"
+          data-groups="adc uart"
+          data-functions="U1RXD · ADC2_CH7 · CLK_OUT3 · RTC_GPIO18"
+          data-note=""
+          style="--i: 10"
+          aria-label="Pad 11, GPIO18"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>IO18</b><span>11</span><i></i>
+        </button>
+        <button
+          class="pad west"
+          type="button"
+          data-index="12"
+          data-code="GPIO8"
+          data-name="IO8"
+          data-groups="adc"
+          data-functions="Touch 8 · ADC1_CH7 · SUBSPICS1 · RTC_GPIO8"
+          data-note=""
+          style="--i: 11"
+          aria-label="Pad 12, GPIO8"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>IO8</b><span>12</span><i></i>
+        </button>
+        <button
+          class="pad west"
+          type="button"
+          data-index="13"
+          data-code="GPIO19"
+          data-name="IO19"
+          data-groups="usb adc uart"
+          data-functions="USB D− · U1RTS · ADC2_CH8 · CLK_OUT2 · RTC_GPIO19"
+          data-note="USB data minus. Pair with GPIO20 on pad 14 for the module’s native USB interface."
+          style="--i: 12"
+          aria-label="Pad 13, GPIO19"
+          aria-pressed="true"
+          tabindex="0"
+        >
+          <b>IO19</b><span>13</span><i></i>
+        </button>
+        <button
+          class="pad west"
+          type="button"
+          data-index="14"
+          data-code="GPIO20"
+          data-name="IO20"
+          data-groups="usb adc uart"
+          data-functions="USB D+ · U1CTS · ADC2_CH9 · CLK_OUT1 · RTC_GPIO20"
+          data-note="USB data plus. Pair with GPIO19 on pad 13 for the module’s native USB interface."
+          style="--i: 13"
+          aria-label="Pad 14, GPIO20"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>IO20</b><span>14</span><i></i>
+        </button>
+        <button
+          class="pad south"
+          type="button"
+          data-index="15"
+          data-code="GPIO3"
+          data-name="IO3"
+          data-groups="adc boot"
+          data-functions="Touch 3 · ADC1_CH2 · RTC_GPIO3"
+          data-note="Strapping pin. The level at reset can select the JTAG signal source, depending on eFuse configuration."
+          style="--i: 0"
+          aria-label="Pad 15, GPIO3"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>IO3</b><span>15</span><i></i>
+        </button>
+        <button
+          class="pad south"
+          type="button"
+          data-index="16"
+          data-code="GPIO46"
+          data-name="IO46"
+          data-groups="boot"
+          data-functions="Boot mode · ROM output"
+          data-note="Strapping pin. Hold GPIO46 and GPIO0 low at reset for joint download mode. GPIO46 can also affect ROM logging."
+          style="--i: 1"
+          aria-label="Pad 16, GPIO46"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>IO46</b><span>16</span><i></i>
+        </button>
+        <button
+          class="pad south"
+          type="button"
+          data-index="17"
+          data-code="GPIO9"
+          data-name="IO9"
+          data-groups="adc spi"
+          data-functions="Touch 9 · ADC1_CH8 · FSPIHD · SUBSPIHD · RTC_GPIO9"
+          data-note=""
+          style="--i: 2"
+          aria-label="Pad 17, GPIO9"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>IO9</b><span>17</span><i></i>
+        </button>
+        <button
+          class="pad south"
+          type="button"
+          data-index="18"
+          data-code="GPIO10"
+          data-name="IO10"
+          data-groups="adc spi"
+          data-functions="Touch 10 · ADC1_CH9 · FSPICS0 · FSPIIO4 · SUBSPICS0 · RTC_GPIO10"
+          data-note=""
+          style="--i: 3"
+          aria-label="Pad 18, GPIO10"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>IO10</b><span>18</span><i></i>
+        </button>
+        <button
+          class="pad south"
+          type="button"
+          data-index="19"
+          data-code="GPIO11"
+          data-name="IO11"
+          data-groups="adc spi"
+          data-functions="Touch 11 · ADC2_CH0 · FSPID · FSPIIO5 · SUBSPID · RTC_GPIO11"
+          data-note=""
+          style="--i: 4"
+          aria-label="Pad 19, GPIO11"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>IO11</b><span>19</span><i></i>
+        </button>
+        <button
+          class="pad south"
+          type="button"
+          data-index="20"
+          data-code="GPIO12"
+          data-name="IO12"
+          data-groups="adc spi"
+          data-functions="Touch 12 · ADC2_CH1 · FSPICLK · FSPIIO6 · SUBSPICLK · RTC_GPIO12"
+          data-note=""
+          style="--i: 5"
+          aria-label="Pad 20, GPIO12"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>IO12</b><span>20</span><i></i>
+        </button>
+        <button
+          class="pad south"
+          type="button"
+          data-index="21"
+          data-code="GPIO13"
+          data-name="IO13"
+          data-groups="adc spi"
+          data-functions="Touch 13 · ADC2_CH2 · FSPIQ · FSPIIO7 · SUBSPIQ · RTC_GPIO13"
+          data-note=""
+          style="--i: 6"
+          aria-label="Pad 21, GPIO13"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>IO13</b><span>21</span><i></i>
+        </button>
+        <button
+          class="pad south"
+          type="button"
+          data-index="22"
+          data-code="GPIO14"
+          data-name="IO14"
+          data-groups="adc spi"
+          data-functions="Touch 14 · ADC2_CH3 · FSPIWP · FSPIDQS · SUBSPIWP · RTC_GPIO14"
+          data-note=""
+          style="--i: 7"
+          aria-label="Pad 22, GPIO14"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>IO14</b><span>22</span><i></i>
+        </button>
+        <button
+          class="pad south"
+          type="button"
+          data-index="23"
+          data-code="GPIO21"
+          data-name="IO21"
+          data-groups=""
+          data-functions="Digital I/O · RTC_GPIO21"
+          data-note=""
+          style="--i: 8"
+          aria-label="Pad 23, GPIO21"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>IO21</b><span>23</span><i></i>
+        </button>
+        <button
+          class="pad south"
+          type="button"
+          data-index="24"
+          data-code="GPIO47"
+          data-name="IO47"
+          data-groups=""
+          data-functions="SPICLK_P_DIFF · SUBSPICLK_P_DIFF"
+          data-note=""
+          style="--i: 9"
+          aria-label="Pad 24, GPIO47"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>IO47</b><span>24</span><i></i>
+        </button>
+        <button
+          class="pad south"
+          type="button"
+          data-index="25"
+          data-code="GPIO48"
+          data-name="IO48"
+          data-groups=""
+          data-functions="SPICLK_N_DIFF · SUBSPICLK_N_DIFF"
+          data-note=""
+          style="--i: 10"
+          aria-label="Pad 25, GPIO48"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>IO48</b><span>25</span><i></i>
+        </button>
+        <button
+          class="pad south"
+          type="button"
+          data-index="26"
+          data-code="GPIO45"
+          data-name="IO45"
+          data-groups="boot"
+          data-functions="VDD_SPI fixed by eFuse"
+          data-note="On the N16R8 module, eFuses set VDD_SPI independently of GPIO45."
+          style="--i: 11"
+          aria-label="Pad 26, GPIO45"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>IO45</b><span>26</span><i></i>
+        </button>
+        <button
+          class="pad east"
+          type="button"
+          data-index="27"
+          data-code="GPIO0"
+          data-name="IO0"
+          data-groups="boot"
+          data-functions="Boot mode · RTC_GPIO0"
+          data-note="At reset, GPIO0 high selects SPI boot. GPIO0 and GPIO46 both low select joint download mode. GPIO0 has an internal weak pull-up."
+          style="--i: 13"
+          aria-label="Pad 27, GPIO0"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>IO0</b><span>27</span><i></i>
+        </button>
+        <button
+          class="pad east fixed"
+          type="button"
+          data-index="28"
+          data-code="GPIO35"
+          data-name="IO35"
+          data-groups="psram"
+          data-functions="Octal PSRAM · SPIIO6"
+          data-note="This pad is connected internally to octal PSRAM on the N16R8. It is unavailable for external signals."
+          style="--i: 12"
+          aria-label="Pad 28, GPIO35, reserved for PSRAM"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>IO35</b><span>28</span><i></i>
+        </button>
+        <button
+          class="pad east fixed"
+          type="button"
+          data-index="29"
+          data-code="GPIO36"
+          data-name="IO36"
+          data-groups="psram"
+          data-functions="Octal PSRAM · SPIIO7"
+          data-note="This pad is connected internally to octal PSRAM on the N16R8. It is unavailable for external signals."
+          style="--i: 11"
+          aria-label="Pad 29, GPIO36, reserved for PSRAM"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>IO36</b><span>29</span><i></i>
+        </button>
+        <button
+          class="pad east fixed"
+          type="button"
+          data-index="30"
+          data-code="GPIO37"
+          data-name="IO37"
+          data-groups="psram"
+          data-functions="Octal PSRAM · SPIDQS"
+          data-note="This pad is connected internally to octal PSRAM on the N16R8. It is unavailable for external signals."
+          style="--i: 10"
+          aria-label="Pad 30, GPIO37, reserved for PSRAM"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>IO37</b><span>30</span><i></i>
+        </button>
+        <button
+          class="pad east"
+          type="button"
+          data-index="31"
+          data-code="GPIO38"
+          data-name="IO38"
+          data-groups="spi"
+          data-functions="FSPIWP · SUBSPIWP"
+          data-note=""
+          style="--i: 9"
+          aria-label="Pad 31, GPIO38"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>IO38</b><span>31</span><i></i>
+        </button>
+        <button
+          class="pad east"
+          type="button"
+          data-index="32"
+          data-code="GPIO39"
+          data-name="IO39"
+          data-groups="jtag"
+          data-functions="MTCK · CLK_OUT3 · SUBSPICS1"
+          data-note=""
+          style="--i: 8"
+          aria-label="Pad 32, GPIO39"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>IO39</b><span>32</span><i></i>
+        </button>
+        <button
+          class="pad east"
+          type="button"
+          data-index="33"
+          data-code="GPIO40"
+          data-name="IO40"
+          data-groups="jtag"
+          data-functions="MTDO · CLK_OUT2"
+          data-note=""
+          style="--i: 7"
+          aria-label="Pad 33, GPIO40"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>IO40</b><span>33</span><i></i>
+        </button>
+        <button
+          class="pad east"
+          type="button"
+          data-index="34"
+          data-code="GPIO41"
+          data-name="IO41"
+          data-groups="jtag"
+          data-functions="MTDI · CLK_OUT1"
+          data-note=""
+          style="--i: 6"
+          aria-label="Pad 34, GPIO41"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>IO41</b><span>34</span><i></i>
+        </button>
+        <button
+          class="pad east"
+          type="button"
+          data-index="35"
+          data-code="GPIO42"
+          data-name="IO42"
+          data-groups="jtag"
+          data-functions="MTMS"
+          data-note=""
+          style="--i: 5"
+          aria-label="Pad 35, GPIO42"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>IO42</b><span>35</span><i></i>
+        </button>
+        <button
+          class="pad east"
+          type="button"
+          data-index="36"
+          data-code="GPIO44"
+          data-name="RXD0"
+          data-groups="uart"
+          data-functions="U0RXD · CLK_OUT2"
+          data-note="Default receive pin for UART0. The module labels this pad RXD0."
+          style="--i: 4"
+          aria-label="Pad 36, GPIO44"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>RXD0</b><span>36</span><i></i>
+        </button>
+        <button
+          class="pad east"
+          type="button"
+          data-index="37"
+          data-code="GPIO43"
+          data-name="TXD0"
+          data-groups="uart"
+          data-functions="U0TXD · CLK_OUT1"
+          data-note="Default transmit pin for UART0. The module labels this pad TXD0."
+          style="--i: 3"
+          aria-label="Pad 37, GPIO43"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>TXD0</b><span>37</span><i></i>
+        </button>
+        <button
+          class="pad east"
+          type="button"
+          data-index="38"
+          data-code="GPIO2"
+          data-name="IO2"
+          data-groups="adc"
+          data-functions="Touch 2 · ADC1_CH1 · RTC_GPIO2"
+          data-note=""
+          style="--i: 2"
+          aria-label="Pad 38, GPIO2"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>IO2</b><span>38</span><i></i>
+        </button>
+        <button
+          class="pad east"
+          type="button"
+          data-index="39"
+          data-code="GPIO1"
+          data-name="IO1"
+          data-groups="adc"
+          data-functions="Touch 1 · ADC1_CH0 · RTC_GPIO1"
+          data-note=""
+          style="--i: 1"
+          aria-label="Pad 39, GPIO1"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>IO1</b><span>39</span><i></i>
+        </button>
+        <button
+          class="pad east"
+          type="button"
+          data-index="40"
+          data-code="GND"
+          data-name="GND"
+          data-groups="power"
+          data-functions="Ground"
+          data-note="Ground connection. Pads 1, 40 and 41 share ground."
+          style="--i: 0"
+          aria-label="Pad 40, GND"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>GND</b><span>40</span><i></i>
+        </button>
+        <button
+          class="pad center"
+          type="button"
+          data-index="41"
+          data-code="EPAD"
+          data-name="EPAD"
+          data-groups="power"
+          data-functions="Ground · Exposed pad"
+          data-note="The large pad underneath the module is ground. Its position is shown through the shield in this top view."
+          style="--i: -1"
+          aria-label="Pad 41, EPAD"
+          aria-pressed="false"
+          tabindex="-1"
+        >
+          <b>EPAD</b><span>41</span><i></i>
+        </button>
+      </div>
+    </div>
+    <div class="inspector">
+      <div class="pin-caption">
+        <h2>Pinout</h2>
+        <a
+          class="ref-link"
+          href="https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf#page=10"
+          target="_blank"
+          rel="noopener"
+          >Espressif · pp. 10–12 ↗</a
+        >
+      </div>
+      <div class="pin-tools">
+        <div class="pin-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10" cy="10" r="7" />
+            <path d="m15 15 6 6" /></svg
+          ><input
+            type="search"
+            id="signal"
+            aria-label="Find a pin number, GPIO or function"
+            placeholder="Pad, GPIO or signal"
+            autocomplete="off"
+            spellcheck="false"
+          /><span id="match-total"></span>
+        </div>
+        <select id="pin-function" aria-label="Highlight pins by function">
+          <option value="">All functions</option>
+          <option value="usb">USB</option>
+          <option value="uart">UART</option>
+          <option value="adc">ADC</option>
+          <option value="spi">FSPI</option>
+          <option value="power">Power / EN</option>
+          <option value="boot">Strapping</option>
+          <option value="jtag">JTAG</option>
+          <option value="psram">PSRAM</option>
+        </select>
+      </div>
+      <div class="signal-line" role="group" aria-label="Highlight signals">
+        <button type="button" data-filter="usb" aria-pressed="false">USB</button
+        ><button type="button" data-filter="uart" aria-pressed="false">UART</button
+        ><button type="button" data-filter="adc" aria-pressed="false">ADC</button
+        ><button type="button" data-filter="spi" aria-pressed="false">FSPI</button
+        ><button type="button" data-filter="boot" aria-pressed="false">Boot</button
+        ><button type="button" data-filter="psram" aria-pressed="false">PSRAM</button>
+      </div>
+      <div class="readout" aria-live="polite">
+        <div class="read-top">
+          <strong id="pad-name">GPIO19</strong><span id="pad-no">Pad 13</span>
+          <div>
+            <button type="button" id="back-pin" aria-label="Previous matching pin">←</button
+            ><button type="button" id="next-pin" aria-label="Next matching pin">→</button>
+          </div>
+        </div>
+        <div id="pad-functions">USB D− · U1RTS · ADC2_CH8 · CLK_OUT2 · RTC_GPIO19</div>
+        <p id="pad-note">USB data minus. Pair with GPIO20 on pad 14 for the module’s native USB interface.</p>
+      </div>
+      <div class="pin-footer">
+        <button type="button" id="link-pin">
+          <svg viewBox="0 0 24 24"><path d="m10 13 4-4m-6 1-2 2a5 5 0 0 0 7 7l3-3m0-2 2-2a5 5 0 0 0-7-7L8 8" /></svg
+          ><span>Copy pin link</span></button
+        ><span role="status" id="pin-status"></span>
+      </div>
+      <p class="reserve">
+        <b>N16R8</b> GPIO35–37 connect to the module’s 8 MB octal PSRAM. These three pads are unavailable for external
+        use.
+      </p>
+    </div>
+  </section>
+  <div id="sourcing">{{supply}}</div>
+  <section class="part-details">
+    <div class="electrical">
+      <h2>Module specifications</h2>
+      <dl>
+        <dt>Assembly</dt>
+        <dd><span id="part-library"></span> · <span id="part-assembly"></span></dd>
+        <dt>Package</dt>
+        <dd>SMD · 18 × 25.5 mm</dd>
+        <dt>Supply voltage</dt>
+        <dd>3.0–3.6 V</dd>
+        <dt>Frequency</dt>
+        <dd>2.4 GHz</dd>
+        <dt>Wi-Fi TX, 802.11b</dt>
+        <dd>20.5 dBm typical</dd>
+        <dt>BLE sensitivity</dt>
+        <dd>−103.5 dBm at 125 kbps</dd>
+        <dt>Supply capability</dt>
+        <dd>≥ 500 mA</dd>
+        <dt>Operating temperature</dt>
+        <dd>−40 to +65 °C</dd>
+        <dt>Interfaces</dt>
+        <dd>UART, SPI, I²C, GPIO, I²S, USB</dd>
+      </dl>
+    </div>
+    <div class="boards-using">
+      <h2>Boards using this module</h2>
+      <div id="part-boards"></div>
+    </div>
+  </section>
+  <section id="variants">
+    <h2>Compare ESP32-S3-WROOM-1 variants</h2>
+    <div class="variant-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Module</th>
+            <th>LCSC code</th>
+            <th>In stock</th>
+            <th>1 pc</th>
+            <th>100 pcs</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{variants}}
+        </tbody>
+      </table>
+    </div>
+    <p class="part-notes">
+      <span id="variant-dates"
+        >Stock on {{date}} · Single-unit prices from {{pricesDate}} · Quantity breaks from {{tiersDate}}.</span
+      >
+      Check pin availability and memory requirements before substituting.
+    </p>
+  </section>
+  <div role="status" id="part-status" hidden></div>
+</main>
+<dialog id="photo-view">
+  <button aria-label="Close illustration">×</button><span class="part-photo"></span>
+  <p>ESP32-S3-WROOM-1 · Package illustration</p>
+</dialog>

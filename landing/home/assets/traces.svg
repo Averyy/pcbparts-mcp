@@ -1,0 +1,579 @@
+    <svg class="pcb-traces-svg" viewBox="0 0 1440 3600" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg">
+
+        <!-- ============ SIGNAL TRACES (45° chamfer routing) ============ -->
+        <g stroke="#1B4D35" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.38">
+            <!-- Top-left cluster: QFP breakout fan -->
+            <path d="M 150,160 H 240 L 270,190 V 340"/>
+            <path d="M 150,175 H 225 L 255,205 V 380"/>
+            <path d="M 150,190 H 210 L 240,220 V 420"/>
+            <path d="M 150,205 H 195 L 225,235 V 450"/>
+            <path d="M 270,130 H 370 L 400,160 H 520"/>
+            <path d="M 270,145 H 355 L 385,175 H 480 V 300"/>
+            <path d="M 285,130 V 80 L 315,50 H 480"/>
+            <path d="M 300,130 V 95 L 330,65 H 520"/>
+
+            <!-- Top-right cluster: connector breakout -->
+            <path d="M 1440,180 H 1300 L 1270,210 V 380"/>
+            <path d="M 1440,195 H 1315 L 1285,225 V 400"/>
+            <path d="M 1440,210 H 1330 L 1300,240 V 420"/>
+            <path d="M 1270,380 L 1240,410 H 1100 L 1070,440 V 600"/>
+            <path d="M 1285,400 L 1255,430 H 1130 L 1100,460 V 620"/>
+            <path d="M 1300,420 L 1270,450 H 1160 V 580"/>
+
+            <!-- Mid-left routing channel -->
+            <path d="M 0,550 H 120 L 150,580 V 720 L 180,750 H 350"/>
+            <path d="M 0,570 H 100 L 130,600 V 700 L 160,730 H 320 V 900"/>
+            <path d="M 350,750 L 380,780 H 520 L 550,810 V 980"/>
+            <path d="M 320,900 L 350,930 H 460 V 1100"/>
+
+            <!-- Mid-right routing -->
+            <path d="M 1440,700 H 1280 L 1250,730 V 880 L 1220,910 H 1050"/>
+            <path d="M 1440,720 H 1300 L 1270,750 V 860"/>
+            <path d="M 1050,910 L 1020,940 V 1100 L 990,1130 H 850"/>
+
+            <!-- Center area: bus routing (parallel traces) -->
+            <path d="M 580,1200 H 860"/>
+            <path d="M 580,1212 H 860"/>
+            <path d="M 580,1224 H 860"/>
+            <path d="M 580,1236 H 860"/>
+            <path d="M 860,1200 L 890,1230 V 1400"/>
+            <path d="M 860,1212 L 890,1242 V 1420"/>
+            <path d="M 860,1224 L 890,1254 V 1440"/>
+            <path d="M 860,1236 L 890,1266 V 1460"/>
+
+            <!-- Bottom-left: passive routing -->
+            <path d="M 0,1500 H 180 L 210,1530 V 1650"/>
+            <path d="M 210,1650 L 240,1680 H 380 V 1800"/>
+            <path d="M 0,1540 H 140 V 1720 L 170,1750 H 310"/>
+            <path d="M 380,1800 L 410,1830 H 560 L 590,1860 V 2000"/>
+            <path d="M 310,1750 L 340,1780 H 450 V 1950"/>
+
+            <!-- Bottom-right cluster -->
+            <path d="M 1440,1600 H 1280 L 1250,1630 V 1800"/>
+            <path d="M 1440,1620 H 1300 L 1270,1650 V 1820"/>
+            <path d="M 1250,1800 L 1220,1830 H 1080 V 2050"/>
+            <path d="M 1270,1820 L 1240,1850 H 1120 V 2020"/>
+            <path d="M 1080,2050 L 1050,2080 H 920 V 2250"/>
+
+            <!-- Additional routing for new components -->
+            <path d="M 700,500 L 730,530 H 850 V 410"/>
+            <path d="M 850,370 L 880,400 V 580"/>
+            <path d="M 400,1300 L 430,1330 H 580 V 1200"/>
+            <path d="M 700,1600 L 730,1630 H 860"/>
+            <path d="M 1200,1100 L 1230,1130 H 1280"/>
+            <path d="M 290,2100 V 2200 L 320,2230 H 450"/>
+
+            <!-- Deep routing - lower sections -->
+            <path d="M 0,2200 H 200 L 230,2230 V 2400"/>
+            <path d="M 230,2400 L 260,2430 H 450 L 480,2460 V 2600"/>
+            <path d="M 0,2240 H 160 V 2450 L 190,2480 H 380"/>
+            <path d="M 1440,2300 H 1260 L 1230,2330 V 2500 L 1200,2530 H 1040"/>
+            <path d="M 1440,2320 H 1280 L 1250,2350 V 2480"/>
+            <path d="M 1040,2530 V 2700 L 1010,2730 H 870"/>
+
+            <!-- Bottom traces -->
+            <path d="M 500,2800 H 700 L 730,2830 V 3000"/>
+            <path d="M 500,2815 H 680 L 710,2845 V 3020"/>
+            <path d="M 730,3000 L 760,3030 H 950"/>
+            <path d="M 200,2900 H 380 L 410,2930 V 3100"/>
+            <path d="M 1200,2800 V 3000 L 1170,3030 H 1000"/>
+            <path d="M 1220,2820 V 2980 L 1190,3010 H 1040 V 3200"/>
+        </g>
+
+        <!-- ============ POWER/GROUND TRACES (wider) ============ -->
+        <g stroke="#1B4D35" fill="none" stroke-linecap="round" opacity="0.22">
+            <!-- VCC rail -->
+            <path d="M 0,850 H 1440" stroke-width="5"/>
+            <!-- GND rail -->
+            <path d="M 0,870 H 1440" stroke-width="6"/>
+            <!-- Mid power -->
+            <path d="M 0,1900 H 1440" stroke-width="5"/>
+            <path d="M 0,1920 H 1440" stroke-width="6"/>
+            <!-- Bottom power -->
+            <path d="M 0,3050 H 1440" stroke-width="5"/>
+            <!-- Vertical power drops -->
+            <path d="M 400,850 V 1100" stroke-width="4"/>
+            <path d="M 1050,850 V 1150" stroke-width="4"/>
+            <path d="M 700,1900 V 2150" stroke-width="4"/>
+        </g>
+
+        <!-- ============ DIFFERENTIAL PAIRS ============ -->
+        <g stroke="#1B4D35" fill="none" stroke-width="1.5" stroke-linecap="round" opacity="0.3">
+            <!-- USB diff pair -->
+            <path d="M 620,350 L 650,380 H 820 L 850,410 V 580"/>
+            <path d="M 620,358 L 650,388 H 820 L 850,418 V 588"/>
+            <!-- Another diff pair -->
+            <path d="M 1000,1400 V 1600 L 970,1630 H 780"/>
+            <path d="M 1008,1400 V 1600 L 978,1630 H 788"/>
+        </g>
+
+        <!-- ============ COPPER PADS (component landings) ============ -->
+        <g fill="#CD7F32" opacity="0.1">
+            <!-- QFP-48 pads (top-left IC) -->
+            <!-- Top side pads -->
+            <rect x="165" y="125" width="8" height="3" rx="0.5"/>
+            <rect x="180" y="125" width="8" height="3" rx="0.5"/>
+            <rect x="195" y="125" width="8" height="3" rx="0.5"/>
+            <rect x="210" y="125" width="8" height="3" rx="0.5"/>
+            <rect x="225" y="125" width="8" height="3" rx="0.5"/>
+            <rect x="240" y="125" width="8" height="3" rx="0.5"/>
+            <rect x="255" y="125" width="8" height="3" rx="0.5"/>
+            <rect x="270" y="125" width="8" height="3" rx="0.5"/>
+            <rect x="285" y="125" width="8" height="3" rx="0.5"/>
+            <rect x="300" y="125" width="8" height="3" rx="0.5"/>
+            <rect x="315" y="125" width="8" height="3" rx="0.5"/>
+            <rect x="330" y="125" width="8" height="3" rx="0.5"/>
+            <!-- Left side pads -->
+            <rect x="145" y="140" width="3" height="8" rx="0.5"/>
+            <rect x="145" y="155" width="3" height="8" rx="0.5"/>
+            <rect x="145" y="170" width="3" height="8" rx="0.5"/>
+            <rect x="145" y="185" width="3" height="8" rx="0.5"/>
+            <rect x="145" y="200" width="3" height="8" rx="0.5"/>
+            <rect x="145" y="215" width="3" height="8" rx="0.5"/>
+            <rect x="145" y="230" width="3" height="8" rx="0.5"/>
+            <rect x="145" y="245" width="3" height="8" rx="0.5"/>
+            <rect x="145" y="260" width="3" height="8" rx="0.5"/>
+            <rect x="145" y="275" width="3" height="8" rx="0.5"/>
+            <rect x="145" y="290" width="3" height="8" rx="0.5"/>
+            <rect x="145" y="305" width="3" height="8" rx="0.5"/>
+            <!-- Bottom side pads -->
+            <rect x="165" y="325" width="8" height="3" rx="0.5"/>
+            <rect x="180" y="325" width="8" height="3" rx="0.5"/>
+            <rect x="195" y="325" width="8" height="3" rx="0.5"/>
+            <rect x="210" y="325" width="8" height="3" rx="0.5"/>
+            <rect x="225" y="325" width="8" height="3" rx="0.5"/>
+            <rect x="240" y="325" width="8" height="3" rx="0.5"/>
+            <rect x="255" y="325" width="8" height="3" rx="0.5"/>
+            <rect x="270" y="325" width="8" height="3" rx="0.5"/>
+            <rect x="285" y="325" width="8" height="3" rx="0.5"/>
+            <rect x="300" y="325" width="8" height="3" rx="0.5"/>
+            <rect x="315" y="325" width="8" height="3" rx="0.5"/>
+            <rect x="330" y="325" width="8" height="3" rx="0.5"/>
+            <!-- Right side pads -->
+            <rect x="345" y="140" width="3" height="8" rx="0.5"/>
+            <rect x="345" y="155" width="3" height="8" rx="0.5"/>
+            <rect x="345" y="170" width="3" height="8" rx="0.5"/>
+            <rect x="345" y="185" width="3" height="8" rx="0.5"/>
+            <rect x="345" y="200" width="3" height="8" rx="0.5"/>
+            <rect x="345" y="215" width="3" height="8" rx="0.5"/>
+            <rect x="345" y="230" width="3" height="8" rx="0.5"/>
+            <rect x="345" y="245" width="3" height="8" rx="0.5"/>
+            <rect x="345" y="260" width="3" height="8" rx="0.5"/>
+            <rect x="345" y="275" width="3" height="8" rx="0.5"/>
+            <rect x="345" y="290" width="3" height="8" rx="0.5"/>
+            <rect x="345" y="305" width="3" height="8" rx="0.5"/>
+
+            <!-- 0805 passive pads (scattered pairs) -->
+            <rect x="520" y="440" width="5" height="8" rx="0.5"/>
+            <rect x="536" y="440" width="5" height="8" rx="0.5"/>
+
+            <rect x="480" y="290" width="5" height="8" rx="0.5"/>
+            <rect x="496" y="290" width="5" height="8" rx="0.5"/>
+
+            <rect x="420" y="510" width="8" height="5" rx="0.5"/>
+            <rect x="420" y="526" width="8" height="5" rx="0.5"/>
+
+            <rect x="350" y="750" width="5" height="8" rx="0.5"/>
+            <rect x="366" y="750" width="5" height="8" rx="0.5"/>
+
+            <rect x="1050" y="900" width="5" height="8" rx="0.5"/>
+            <rect x="1066" y="900" width="5" height="8" rx="0.5"/>
+
+            <rect x="850" y="1090" width="8" height="5" rx="0.5"/>
+            <rect x="850" y="1106" width="8" height="5" rx="0.5"/>
+
+            <rect x="460" y="1090" width="5" height="8" rx="0.5"/>
+            <rect x="476" y="1090" width="5" height="8" rx="0.5"/>
+
+            <!-- Decoupling caps near ICs -->
+            <rect x="158" y="342" width="4" height="7" rx="0.5"/>
+            <rect x="170" y="342" width="4" height="7" rx="0.5"/>
+
+            <rect x="330" y="342" width="4" height="7" rx="0.5"/>
+            <rect x="342" y="342" width="4" height="7" rx="0.5"/>
+
+            <!-- SOIC-8 pads (right side, mid) -->
+            <rect x="1060" y="430" width="3" height="7" rx="0.5"/>
+            <rect x="1060" y="445" width="3" height="7" rx="0.5"/>
+            <rect x="1060" y="460" width="3" height="7" rx="0.5"/>
+            <rect x="1060" y="475" width="3" height="7" rx="0.5"/>
+            <rect x="1095" y="430" width="3" height="7" rx="0.5"/>
+            <rect x="1095" y="445" width="3" height="7" rx="0.5"/>
+            <rect x="1095" y="460" width="3" height="7" rx="0.5"/>
+            <rect x="1095" y="475" width="3" height="7" rx="0.5"/>
+
+            <!-- SOT-23 pads -->
+            <rect x="618" y="570" width="4" height="6" rx="0.5"/>
+            <rect x="630" y="570" width="4" height="6" rx="0.5"/>
+            <rect x="624" y="592" width="4" height="6" rx="0.5"/>
+
+            <!-- Through-hole connector pads (right edge) -->
+            <circle cx="1410" cy="170" r="4"/>
+            <circle cx="1410" cy="185" r="4"/>
+            <circle cx="1410" cy="200" r="4"/>
+            <circle cx="1410" cy="215" r="4"/>
+            <circle cx="1410" cy="230" r="4"/>
+            <circle cx="1410" cy="245" r="4"/>
+
+            <!-- Through-hole pin header pads (bottom area) -->
+            <circle cx="200" cy="2900" r="4"/>
+            <circle cx="215" cy="2900" r="4"/>
+            <circle cx="230" cy="2900" r="4"/>
+            <circle cx="245" cy="2900" r="4"/>
+            <circle cx="260" cy="2900" r="4"/>
+            <circle cx="200" cy="2915" r="4"/>
+            <circle cx="215" cy="2915" r="4"/>
+            <circle cx="230" cy="2915" r="4"/>
+            <circle cx="245" cy="2915" r="4"/>
+            <circle cx="260" cy="2915" r="4"/>
+
+            <!-- More 0805 passives in lower sections -->
+            <rect x="590" y="1850" width="5" height="8" rx="0.5"/>
+            <rect x="606" y="1850" width="5" height="8" rx="0.5"/>
+
+            <rect x="450" y="1940" width="5" height="8" rx="0.5"/>
+            <rect x="466" y="1940" width="5" height="8" rx="0.5"/>
+
+            <rect x="1120" y="2010" width="8" height="5" rx="0.5"/>
+            <rect x="1120" y="2026" width="8" height="5" rx="0.5"/>
+
+            <rect x="870" y="2240" width="5" height="8" rx="0.5"/>
+            <rect x="886" y="2240" width="5" height="8" rx="0.5"/>
+
+            <rect x="1040" y="2520" width="5" height="8" rx="0.5"/>
+            <rect x="1056" y="2520" width="5" height="8" rx="0.5"/>
+
+            <rect x="480" y="2590" width="5" height="8" rx="0.5"/>
+            <rect x="496" y="2590" width="5" height="8" rx="0.5"/>
+        </g>
+
+        <!-- ============ VIAS ============ -->
+        <g>
+            <!-- Annular rings -->
+            <g fill="none" stroke="#CD7F32" stroke-width="1.5" opacity="0.2">
+                <!-- Signal vias at trace junctions -->
+                <circle cx="270" cy="190" r="5"/>
+                <circle cx="255" cy="205" r="5"/>
+                <circle cx="400" cy="160" r="5"/>
+                <circle cx="1270" cy="210" r="5"/>
+                <circle cx="1250" cy="240" r="5"/>
+                <circle cx="150" cy="580" r="5"/>
+                <circle cx="130" cy="600" r="5"/>
+                <circle cx="180" cy="750" r="5"/>
+                <circle cx="380" cy="780" r="5"/>
+                <circle cx="550" cy="810" r="5"/>
+                <circle cx="1250" cy="730" r="5"/>
+                <circle cx="1220" cy="910" r="5"/>
+                <circle cx="990" cy="1130" r="5"/>
+                <circle cx="890" cy="1230" r="5"/>
+                <circle cx="890" cy="1242" r="5"/>
+                <circle cx="890" cy="1254" r="5"/>
+                <circle cx="890" cy="1266" r="5"/>
+                <circle cx="210" cy="1530" r="5"/>
+                <circle cx="240" cy="1680" r="5"/>
+                <circle cx="170" cy="1750" r="5"/>
+                <circle cx="1250" cy="1630" r="5"/>
+                <circle cx="1220" cy="1830" r="5"/>
+                <circle cx="1050" cy="2080" r="5"/>
+                <circle cx="230" cy="2230" r="5"/>
+                <circle cx="260" cy="2430" r="5"/>
+                <circle cx="1230" cy="2330" r="5"/>
+                <circle cx="1200" cy="2530" r="5"/>
+                <circle cx="730" cy="2830" r="5"/>
+                <circle cx="410" cy="2930" r="5"/>
+                <circle cx="1170" cy="3030" r="5"/>
+            </g>
+            <!-- Drill holes -->
+            <g fill="#0B1A12" stroke="none">
+                <circle cx="270" cy="190" r="2"/>
+                <circle cx="255" cy="205" r="2"/>
+                <circle cx="400" cy="160" r="2"/>
+                <circle cx="1270" cy="210" r="2"/>
+                <circle cx="1250" cy="240" r="2"/>
+                <circle cx="150" cy="580" r="2"/>
+                <circle cx="130" cy="600" r="2"/>
+                <circle cx="180" cy="750" r="2"/>
+                <circle cx="380" cy="780" r="2"/>
+                <circle cx="550" cy="810" r="2"/>
+                <circle cx="1250" cy="730" r="2"/>
+                <circle cx="1220" cy="910" r="2"/>
+                <circle cx="990" cy="1130" r="2"/>
+                <circle cx="890" cy="1230" r="2"/>
+                <circle cx="890" cy="1242" r="2"/>
+                <circle cx="890" cy="1254" r="2"/>
+                <circle cx="890" cy="1266" r="2"/>
+                <circle cx="210" cy="1530" r="2"/>
+                <circle cx="240" cy="1680" r="2"/>
+                <circle cx="170" cy="1750" r="2"/>
+                <circle cx="1250" cy="1630" r="2"/>
+                <circle cx="1220" cy="1830" r="2"/>
+                <circle cx="1050" cy="2080" r="2"/>
+                <circle cx="230" cy="2230" r="2"/>
+                <circle cx="260" cy="2430" r="2"/>
+                <circle cx="1230" cy="2330" r="2"/>
+                <circle cx="1200" cy="2530" r="2"/>
+                <circle cx="730" cy="2830" r="2"/>
+                <circle cx="410" cy="2930" r="2"/>
+                <circle cx="1170" cy="3030" r="2"/>
+            </g>
+
+            <!-- Via stitching rows (ground plane stitching) -->
+            <g fill="none" stroke="#CD7F32" stroke-width="1" opacity="0.1">
+                <!-- Top edge stitching -->
+                <circle cx="50" cy="30" r="3.5"/><circle cx="100" cy="30" r="3.5"/><circle cx="150" cy="30" r="3.5"/><circle cx="200" cy="30" r="3.5"/><circle cx="250" cy="30" r="3.5"/><circle cx="300" cy="30" r="3.5"/>
+                <circle cx="1140" cy="30" r="3.5"/><circle cx="1190" cy="30" r="3.5"/><circle cx="1240" cy="30" r="3.5"/><circle cx="1290" cy="30" r="3.5"/><circle cx="1340" cy="30" r="3.5"/><circle cx="1390" cy="30" r="3.5"/>
+                <!-- Left edge stitching -->
+                <circle cx="25" cy="100" r="3.5"/><circle cx="25" cy="150" r="3.5"/><circle cx="25" cy="200" r="3.5"/><circle cx="25" cy="250" r="3.5"/><circle cx="25" cy="300" r="3.5"/>
+                <circle cx="25" cy="1000" r="3.5"/><circle cx="25" cy="1050" r="3.5"/><circle cx="25" cy="1100" r="3.5"/><circle cx="25" cy="1150" r="3.5"/><circle cx="25" cy="1200" r="3.5"/>
+                <circle cx="25" cy="2500" r="3.5"/><circle cx="25" cy="2550" r="3.5"/><circle cx="25" cy="2600" r="3.5"/><circle cx="25" cy="2650" r="3.5"/>
+                <!-- Right edge stitching -->
+                <circle cx="1415" cy="400" r="3.5"/><circle cx="1415" cy="450" r="3.5"/><circle cx="1415" cy="500" r="3.5"/><circle cx="1415" cy="550" r="3.5"/>
+                <circle cx="1415" cy="1300" r="3.5"/><circle cx="1415" cy="1350" r="3.5"/><circle cx="1415" cy="1400" r="3.5"/><circle cx="1415" cy="1450" r="3.5"/>
+                <circle cx="1415" cy="2600" r="3.5"/><circle cx="1415" cy="2650" r="3.5"/><circle cx="1415" cy="2700" r="3.5"/>
+                <!-- Power rail stitching (along power traces) -->
+                <circle cx="500" cy="850" r="3.5"/><circle cx="600" cy="850" r="3.5"/><circle cx="700" cy="850" r="3.5"/><circle cx="800" cy="850" r="3.5"/><circle cx="900" cy="850" r="3.5"/>
+                <circle cx="500" cy="870" r="3.5"/><circle cx="600" cy="870" r="3.5"/><circle cx="700" cy="870" r="3.5"/><circle cx="800" cy="870" r="3.5"/><circle cx="900" cy="870" r="3.5"/>
+            </g>
+            <!-- Via stitching drill holes -->
+            <g fill="#0B1A12" opacity="0.6">
+                <circle cx="50" cy="30" r="1.2"/><circle cx="100" cy="30" r="1.2"/><circle cx="150" cy="30" r="1.2"/><circle cx="200" cy="30" r="1.2"/><circle cx="250" cy="30" r="1.2"/><circle cx="300" cy="30" r="1.2"/>
+                <circle cx="1140" cy="30" r="1.2"/><circle cx="1190" cy="30" r="1.2"/><circle cx="1240" cy="30" r="1.2"/><circle cx="1290" cy="30" r="1.2"/><circle cx="1340" cy="30" r="1.2"/><circle cx="1390" cy="30" r="1.2"/>
+                <circle cx="25" cy="100" r="1.2"/><circle cx="25" cy="150" r="1.2"/><circle cx="25" cy="200" r="1.2"/><circle cx="25" cy="250" r="1.2"/><circle cx="25" cy="300" r="1.2"/>
+                <circle cx="25" cy="1000" r="1.2"/><circle cx="25" cy="1050" r="1.2"/><circle cx="25" cy="1100" r="1.2"/><circle cx="25" cy="1150" r="1.2"/><circle cx="25" cy="1200" r="1.2"/>
+            </g>
+        </g>
+
+        <!-- ============ COMPONENT FOOTPRINTS (silkscreen outlines) ============ -->
+        <g stroke="#E8E4D9" fill="none" opacity="0.055">
+            <!-- QFP-48 body (top-left) -->
+            <rect x="155" y="130" width="190" height="200" rx="3" stroke-width="1"/>
+            <circle cx="168" cy="143" r="4" stroke-width="0.8"/>
+
+            <!-- SOIC-8 body (right side) -->
+            <rect x="1063" y="425" width="35" height="65" rx="1.5" stroke-width="0.8"/>
+            <path d="M 1073,425 A 5 3 0 0 1 1088,425" stroke-width="0.8"/>
+
+            <!-- SOT-23 (center-left) -->
+            <rect x="614" y="568" width="24" height="30" rx="1" stroke-width="0.8"/>
+
+            <!-- 0805 outlines (many scattered) -->
+            <rect x="517" y="437" width="27" height="14" rx="1" stroke-width="0.6"/>
+            <rect x="477" y="287" width="27" height="14" rx="1" stroke-width="0.6"/>
+            <rect x="416" y="507" width="14" height="27" rx="1" stroke-width="0.6"/>
+            <rect x="347" y="747" width="27" height="14" rx="1" stroke-width="0.6"/>
+            <rect x="1047" y="897" width="27" height="14" rx="1" stroke-width="0.6"/>
+            <rect x="846" y="1087" width="14" height="27" rx="1" stroke-width="0.6"/>
+            <rect x="457" y="1087" width="27" height="14" rx="1" stroke-width="0.6"/>
+            <rect x="587" y="1847" width="27" height="14" rx="1" stroke-width="0.6"/>
+            <rect x="447" y="1937" width="27" height="14" rx="1" stroke-width="0.6"/>
+            <rect x="1117" y="2007" width="14" height="27" rx="1" stroke-width="0.6"/>
+            <rect x="867" y="2237" width="27" height="14" rx="1" stroke-width="0.6"/>
+            <rect x="1037" y="2517" width="27" height="14" rx="1" stroke-width="0.6"/>
+            <rect x="477" y="2587" width="27" height="14" rx="1" stroke-width="0.6"/>
+
+            <!-- Decoupling cap outlines -->
+            <rect x="155" y="339" width="22" height="12" rx="1" stroke-width="0.6"/>
+            <rect x="327" y="339" width="22" height="12" rx="1" stroke-width="0.6"/>
+
+            <!-- Through-hole connector (right edge) -->
+            <rect x="1395" y="162" width="30" height="92" rx="2" stroke-width="1"/>
+
+            <!-- Pin header 2x5 (bottom area) -->
+            <rect x="192" y="2892" width="78" height="30" rx="1.5" stroke-width="0.8"/>
+
+            <!-- QFN-24 body (mid-right area) -->
+            <rect x="1150" y="1620" width="50" height="50" rx="2" stroke-width="0.8"/>
+            <circle cx="1160" cy="1630" r="3" stroke-width="0.6"/>
+
+            <!-- Electrolytic cap (circle) -->
+            <circle cx="560" cy="980" r="14" stroke-width="0.8"/>
+            <path d="M 553,968 V 992" stroke-width="0.6"/>
+
+            <!-- Crystal oscillator -->
+            <rect x="430" y="350" width="18" height="10" rx="1" stroke-width="0.6"/>
+
+            <!-- USB connector outline (top center-ish) -->
+            <rect x="600" y="340" width="45" height="22" rx="2" stroke-width="1"/>
+
+            <!-- Module footprint (large, lower area) -->
+            <rect x="900" y="2050" width="80" height="55" rx="2" stroke-width="1"/>
+            <circle cx="912" cy="2062" r="3" stroke-width="0.6"/>
+        </g>
+
+        <!-- Copper pour zones removed for cleaner background -->
+
+        <!-- ============ TEST POINTS ============ -->
+        <g fill="none" stroke="#CD7F32" opacity="0.15">
+            <circle cx="560" cy="620" r="7" stroke-width="2"/>
+            <circle cx="820" cy="780" r="7" stroke-width="2"/>
+            <circle cx="380" cy="1450" r="7" stroke-width="2"/>
+            <circle cx="1100" cy="1150" r="7" stroke-width="2"/>
+            <circle cx="650" cy="2400" r="7" stroke-width="2"/>
+        </g>
+        <g fill="#CD7F32" opacity="0.1">
+            <circle cx="560" cy="620" r="3"/>
+            <circle cx="820" cy="780" r="3"/>
+            <circle cx="380" cy="1450" r="3"/>
+            <circle cx="1100" cy="1150" r="3"/>
+            <circle cx="650" cy="2400" r="3"/>
+        </g>
+
+        <!-- ============ MOUNTING HOLES ============ -->
+        <g>
+            <g fill="none" stroke="#CD7F32" stroke-width="2" opacity="0.12">
+                <circle cx="60" cy="60" r="12"/>
+                <circle cx="1380" cy="60" r="12"/>
+                <circle cx="60" cy="3540" r="12"/>
+                <circle cx="1380" cy="3540" r="12"/>
+            </g>
+            <g fill="#050D08" stroke="none">
+                <circle cx="60" cy="60" r="6"/>
+                <circle cx="1380" cy="60" r="6"/>
+                <circle cx="60" cy="3540" r="6"/>
+                <circle cx="1380" cy="3540" r="6"/>
+            </g>
+        </g>
+
+        <!-- ============ FIDUCIAL MARKERS ============ -->
+        <g stroke="#CD7F32" fill="none" opacity="0.14">
+            <circle cx="720" cy="50" r="6" stroke-width="2"/>
+            <circle cx="720" cy="50" r="2" stroke-width="1"/>
+            <circle cx="720" cy="3550" r="6" stroke-width="2"/>
+            <circle cx="720" cy="3550" r="2" stroke-width="1"/>
+        </g>
+
+        <!-- ============ SILKSCREEN TEXT ============ -->
+        <g fill="#E8E4D9" font-family="Space Mono, monospace" letter-spacing="0.1em">
+            <!-- Component designators -->
+            <g opacity="0.04" font-size="7" font-weight="700">
+                <text x="220" y="120">U1</text>
+                <text x="1072" y="420">U2</text>
+                <text x="1155" y="1615">U3</text>
+                <text x="610" y="565">Q1</text>
+                <text x="527" y="435">R1</text>
+                <text x="487" y="285">R2</text>
+                <text x="357" y="745">R3</text>
+                <text x="1057" y="895">R4</text>
+                <text x="527" y="445" font-size="5">10K</text>
+                <text x="487" y="295" font-size="5">4K7</text>
+                <text x="557" y="968" font-size="6">C1</text>
+                <text x="155" y="352" font-size="5">100n</text>
+                <text x="327" y="352" font-size="5">100n</text>
+                <text x="430" y="348" font-size="5">Y1</text>
+                <text x="600" y="338" font-size="6">J1</text>
+                <text x="1395" y="160" font-size="6">J2</text>
+                <text x="192" y="2890" font-size="6">J3</text>
+                <text x="905" y="2048" font-size="6">U4</text>
+            </g>
+            <!-- Board info -->
+            <g opacity="0.04" font-size="9">
+                <text x="60" y="3580">pcbparts.dev</text>
+                <text x="1280" y="3580">REV 2.4</text>
+            </g>
+            <g opacity="0.03" font-size="7">
+                <text x="580" y="3580">PCB PARTS MCP — MADE WITH ELECTRONS</text>
+            </g>
+        </g>
+
+        <!-- ============ ADDITIONAL COMPONENT FOOTPRINTS (at signal endpoints) ============ -->
+        <!-- SOIC-16 at signal 2 endpoint (~1070, 600) -->
+        <g fill="#CD7F32" opacity="0.1">
+            <rect x="1045" y="590" width="3" height="7" rx="0.5"/>
+            <rect x="1045" y="604" width="3" height="7" rx="0.5"/>
+            <rect x="1045" y="618" width="3" height="7" rx="0.5"/>
+            <rect x="1045" y="632" width="3" height="7" rx="0.5"/>
+            <rect x="1045" y="646" width="3" height="7" rx="0.5"/>
+            <rect x="1045" y="660" width="3" height="7" rx="0.5"/>
+            <rect x="1045" y="674" width="3" height="7" rx="0.5"/>
+            <rect x="1045" y="688" width="3" height="7" rx="0.5"/>
+            <rect x="1095" y="590" width="3" height="7" rx="0.5"/>
+            <rect x="1095" y="604" width="3" height="7" rx="0.5"/>
+            <rect x="1095" y="618" width="3" height="7" rx="0.5"/>
+            <rect x="1095" y="632" width="3" height="7" rx="0.5"/>
+            <rect x="1095" y="646" width="3" height="7" rx="0.5"/>
+            <rect x="1095" y="660" width="3" height="7" rx="0.5"/>
+            <rect x="1095" y="674" width="3" height="7" rx="0.5"/>
+            <rect x="1095" y="688" width="3" height="7" rx="0.5"/>
+        </g>
+        <g stroke="#E8E4D9" fill="none" opacity="0.055">
+            <rect x="1048" y="585" width="50" height="115" rx="1.5" stroke-width="0.8"/>
+            <path d="M 1060,585 A 5 3 0 0 1 1080,585" stroke-width="0.8"/>
+        </g>
+
+        <!-- DIP-8 at signal 4 endpoint (~890, 1400) -->
+        <g fill="#CD7F32" opacity="0.1">
+            <circle cx="880" cy="1405" r="4"/>
+            <circle cx="880" cy="1420" r="4"/>
+            <circle cx="880" cy="1435" r="4"/>
+            <circle cx="880" cy="1450" r="4"/>
+            <circle cx="920" cy="1405" r="4"/>
+            <circle cx="920" cy="1420" r="4"/>
+            <circle cx="920" cy="1435" r="4"/>
+            <circle cx="920" cy="1450" r="4"/>
+        </g>
+        <g stroke="#E8E4D9" fill="none" opacity="0.055">
+            <rect x="870" y="1395" width="60" height="65" rx="2" stroke-width="0.8"/>
+            <path d="M 890,1395 A 5 4 0 0 1 910,1395" stroke-width="0.8"/>
+        </g>
+
+        <!-- Voltage regulator SOT-223 near signal 5 endpoint (~920, 2250) -->
+        <g fill="#CD7F32" opacity="0.1">
+            <rect x="905" y="2245" width="4" height="8" rx="0.5"/>
+            <rect x="917" y="2245" width="4" height="8" rx="0.5"/>
+            <rect x="929" y="2245" width="4" height="8" rx="0.5"/>
+            <rect x="910" y="2275" width="18" height="4" rx="0.5"/>
+        </g>
+        <g stroke="#E8E4D9" fill="none" opacity="0.055">
+            <rect x="900" y="2240" width="40" height="45" rx="1.5" stroke-width="0.8"/>
+        </g>
+
+        <!-- Extra scattered passives to fill sparse areas -->
+        <g fill="#CD7F32" opacity="0.1">
+            <!-- 0805 pair near (700, 500) -->
+            <rect x="695" y="495" width="5" height="8" rx="0.5"/>
+            <rect x="711" y="495" width="5" height="8" rx="0.5"/>
+            <!-- 0805 pair near (850, 350) -->
+            <rect x="845" y="345" width="8" height="5" rx="0.5"/>
+            <rect x="845" y="361" width="8" height="5" rx="0.5"/>
+            <!-- 0402 pair near (400, 1300) -->
+            <rect x="396" y="1296" width="4" height="6" rx="0.5"/>
+            <rect x="408" y="1296" width="4" height="6" rx="0.5"/>
+            <!-- 0805 pair near (700, 1600) -->
+            <rect x="695" y="1595" width="5" height="8" rx="0.5"/>
+            <rect x="711" y="1595" width="5" height="8" rx="0.5"/>
+            <!-- Inductor / large passive near (300, 2100) -->
+            <rect x="290" y="2090" width="8" height="12" rx="1"/>
+            <rect x="310" y="2090" width="8" height="12" rx="1"/>
+            <!-- SOT-23 near (1200, 1100) -->
+            <rect x="1195" y="1095" width="4" height="6" rx="0.5"/>
+            <rect x="1207" y="1095" width="4" height="6" rx="0.5"/>
+            <rect x="1201" y="1115" width="4" height="6" rx="0.5"/>
+        </g>
+        <g stroke="#E8E4D9" fill="none" opacity="0.055">
+            <rect x="692" y="492" width="27" height="14" rx="1" stroke-width="0.6"/>
+            <rect x="842" y="342" width="14" height="27" rx="1" stroke-width="0.6"/>
+            <rect x="393" y="1293" width="22" height="12" rx="1" stroke-width="0.6"/>
+            <rect x="692" y="1592" width="27" height="14" rx="1" stroke-width="0.6"/>
+            <rect x="286" y="2086" width="36" height="20" rx="1.5" stroke-width="0.8"/>
+            <rect x="1191" y="1091" width="24" height="30" rx="1" stroke-width="0.8"/>
+        </g>
+
+        <!-- Extra silkscreen designators for new components -->
+        <g fill="#E8E4D9" font-family="Space Mono, monospace" letter-spacing="0.1em" opacity="0.04" font-size="6" font-weight="700">
+            <text x="1050" y="582">U5</text>
+            <text x="872" y="1390">U6</text>
+            <text x="902" y="2237">U7</text>
+            <text x="702" y="490">R5</text>
+            <text x="848" y="340">R6</text>
+            <text x="398" y="1290">R7</text>
+            <text x="702" y="1590">R8</text>
+            <text x="290" y="2083">L1</text>
+            <text x="1195" y="1088">Q2</text>
+        </g>
+
+        <!-- ============ BOARD EDGE ============ -->
+        <g stroke="#CD7F32" fill="none" stroke-width="1.5" opacity="0.08">
+            <rect x="10" y="10" width="1420" height="3580" rx="6"/>
+        </g>
+
+    </svg>

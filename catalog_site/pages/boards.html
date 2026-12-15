@@ -1,0 +1,70 @@
+<main>
+  {{intro}}
+  <div class="study">
+    <section>
+      <div class="sectionbar">
+        <h2>Reference boards</h2>
+        <span>Each cap</span><span>In series</span>
+      </div>
+      <div id="choices" role="group" aria-label="Board"></div>
+    </section>
+    <section class="sheet">
+      <div class="toolbar">
+        <strong aria-live="polite" id="active"></strong>
+        <div class="switch" role="group" aria-label="Drawing type">
+          <button id="schema" aria-pressed="true">Circuit</button
+          ><button id="layout" aria-pressed="false">Placement</button>
+        </div>
+      </div>
+      <div class="drawing" id="drawing"></div>
+      <div class="caption"><span id="viewRemark"></span><a id="original">Schematic ↗</a></div>
+    </section>
+  </div>
+  <div class="reading">
+    <section>
+      <div class="net-header"><h2>Crystal load calculator</h2><button id="reset-load">Reset</button></div>
+      <div class="capacitors">
+        <label><span id="cap-left">C1</span> (pF)<input id="cap-a" type="number" inputmode="decimal" min="0" step="any" required/></label>
+        <label><span id="cap-right">C2</span> (pF)<input id="cap-b" type="number" inputmode="decimal" min="0" step="any" required/></label>
+        <label>Stray (pF)<input id="cap-stray" type="number" inputmode="decimal" min="0" step="any" value="3" required/></label>
+      </div>
+      <div class="math" aria-live="polite"><span id="pair"></span><strong id="series"></strong></div>
+      <p id="explain"></p>
+      <p>
+        C<sub>L</sub> = (C₁ × C₂) / (C₁ + C₂) + C<sub>stray</sub>. The board drawing keeps the published values as you edit.
+      </p>
+      <p>
+        <a href="https://datasheets.raspberrypi.com/rp2040/hardware-design-with-rp2040.pdf#page=10"
+          >Raspberry Pi’s reference circuit ↗</a
+        >
+        uses two 15 pF capacitors. The 3 pF starting estimate for the PCB and pins gives 10.5 pF in that example.
+      </p>
+      <p>
+        Check the load specification for your exact crystal and test startup on your own board. Actual stray capacitance
+        depends on the layout.
+      </p>
+    </section>
+    <section>
+      <div class="net-header">
+        <h2>Oscillator netlist</h2>
+        <button id="copy">Copy nets</button>
+      </div>
+      <p id="detail"></p>
+      <div id="nets"></div>
+      <div class="copy"><a id="nettitle"></a><a href="/parts/?q=12MHz%20crystal">Find 12 MHz crystals →</a></div>
+    </section>
+  </div>
+  <aside class="rp-supply">
+    <strong>RP2040 · C2040</strong><span>{{C2040.stock}} in stock · {{date}}</span
+    ><span>{{C2040.price}} per chip · {{pricesDate}}</span><a href="/parts/?q=C2040&amp;history=C2040">View history →</a>
+  </aside>
+  <section class="sources">
+    <h2>Sources and scope</h2>
+    <p>
+      Each schematic specifies a 12 MHz crystal and shows the oscillator connections. The diagrams isolate the RP2040,
+      crystal, two load capacitors and series resistor. The Corne example shows the left half. Values reflect the
+      published schematics and may differ from production builds.
+    </p>
+    <div id="sources"></div>
+  </section>
+</main>

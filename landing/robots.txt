@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /mcp/
 
 Sitemap: https://pcbparts.dev/sitemap.xml
 Llms-txt: https://pcbparts.dev/llms.txt
