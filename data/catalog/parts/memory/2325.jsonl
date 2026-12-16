@@ -1,7 +1,6 @@
 {"l":"C1352511","m":"IS41LV16105D-50TLI","f":"ISSI(Integrated Silicon Solution)","p":"TSOP-44-10.2mm","t":"e","c":2325,"d":"-40℃~+85℃ 16Mbit 3V~3.6V DRAM TSOP-44-10.2mm DRAM ROHS","a":[["Operating Temperature","-40℃~+85℃"],["Memory Size","16Mbit"],["Voltage - Supply","60mA、3V~3.6V"],["Features","-"],["Refresh Current","90mA"]],"x":0}
 {"l":"C2919816","m":"H5GC8H24AJR-R2C","f":"SK HYNIX","p":"-","t":"e","c":2325,"d":"- DRAM ROHS","a":[],"x":0,"n":1}
 {"l":"C2920049","m":"K4A4G085WE-BCTD","f":"Samsung","p":"FBGA-78","t":"e","c":2325,"d":"FBGA-78 DRAM ROHS","a":[],"x":0,"n":1}
-{"l":"C2920055","m":"K4A4G165WE-BCTD","f":"Samsung","p":"FBGA-96","t":"e","c":2325,"d":"0℃~+85℃ 1.2V 4Gbit DDR4 FBGA-96 DRAM ROHS","a":[["Operating Temperature","0℃~+85℃"],["Memory Size","4Gbit"],["Voltage - Supply","1.2V"],["Interface","DDR4"]],"x":0,"n":1}
 {"l":"C2920056","m":"K4A4G165WE-BCWE","f":"Samsung","p":"FBGA-96","t":"e","c":2325,"d":"0℃~+85℃ 1.2V 4Gbit DDR4 FBGA-96 DRAM ROHS","a":[["Operating Temperature","0℃~+85℃"],["Memory Size","4Gbit"],["Voltage - Supply","1.2V"],["Interface","DDR4"]],"x":0,"n":1}
 {"l":"C2920066","m":"K4A8G085WB-BCTD","f":"Samsung","p":"FBGA-78","t":"e","c":2325,"d":"FBGA-78 DRAM ROHS","a":[],"x":0,"n":1}
 {"l":"C2920155","m":"K4B2G0846F-BCNB","f":"Samsung","p":"FBGA-78","t":"e","c":2325,"d":"FBGA-78 DRAM ROHS","a":[],"x":0,"n":1}

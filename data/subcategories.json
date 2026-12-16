@@ -1524,11 +1524,6 @@
     "category_id": 10,
     "category_name": "Audio Products / Vibration Motors"
   },
-  "1528": {
-    "name": "Aluminosilicate insulation board",
-    "category_id": 62,
-    "category_name": "Building materials / Building hardware"
-  },
   "1582": {
     "name": "Decorative panel",
     "category_id": 62,
@@ -1556,11 +1551,6 @@
   },
   "3396": {
     "name": "Water heater",
-    "category_id": 62,
-    "category_name": "Building materials / Building hardware"
-  },
-  "1571": {
-    "name": "waterproof membrane",
     "category_id": 62,
     "category_name": "Building materials / Building hardware"
   },
@@ -2044,11 +2034,6 @@
     "category_id": 52,
     "category_name": "Handling/Packaging/Storage"
   },
-  "3303": {
-    "name": "Packaging Bag",
-    "category_id": 52,
-    "category_name": "Handling/Packaging/Storage"
-  },
   "3626": {
     "name": "Aluminum Profile Heat Dissipation Accessories",
     "category_id": 47,
@@ -2116,6 +2101,11 @@
   },
   "724": {
     "name": "Cross pan head machine screws",
+    "category_id": 47,
+    "category_name": "Hardware Fasteners"
+  },
+  "751": {
+    "name": "Cross round head screws and square washer combination",
     "category_id": 47,
     "category_name": "Hardware Fasteners"
   },
@@ -2194,6 +2184,11 @@
     "category_id": 47,
     "category_name": "Hardware Fasteners"
   },
+  "718": {
+    "name": "Double End Studs",
+    "category_id": 47,
+    "category_name": "Hardware Fasteners"
+  },
   "677": {
     "name": "Elastic cylindrical pin",
     "category_id": 47,
@@ -2261,6 +2256,11 @@
   },
   "273": {
     "name": "Hex socket screws with countersunk head",
+    "category_id": 47,
+    "category_name": "Hardware Fasteners"
+  },
+  "711": {
+    "name": "Hexagon bolt with flat washer three combinations",
     "category_id": 47,
     "category_name": "Hardware Fasteners"
   },
@@ -2416,6 +2416,11 @@
   },
   "3607": {
     "name": "Phillips pan head washer self-drilling screw",
+    "category_id": 47,
+    "category_name": "Hardware Fasteners"
+  },
+  "743": {
+    "name": "phillips round head with flat tail self-tapping screws",
     "category_id": 47,
     "category_name": "Hardware Fasteners"
   },
@@ -2886,6 +2891,11 @@
   },
   "3754": {
     "name": "Lithium Manganese Button Battery",
+    "category_id": 46,
+    "category_name": "Industrial control electrical"
+  },
+  "3767": {
+    "name": "Lithium manganese oxide cylindrical battery",
     "category_id": 46,
     "category_name": "Industrial control electrical"
   },
@@ -3719,11 +3729,6 @@
     "category_id": 49,
     "category_name": "Office Daily Use"
   },
-  "856": {
-    "name": "Sticky hook",
-    "category_id": 49,
-    "category_name": "Office Daily Use"
-  },
   "3717": {
     "name": "TF card",
     "category_id": 49,
@@ -3999,11 +4004,6 @@
     "category_id": 68,
     "category_name": "Power Modules"
   },
-  "989": {
-    "name": "Fire protection cover",
-    "category_id": 56,
-    "category_name": "Safety/fire protection"
-  },
   "2029": {
     "name": "SiC Diodes",
     "category_id": 66,
@@ -4219,11 +4219,6 @@
     "category_id": 50,
     "category_name": "Tool Equipment"
   },
-  "156": {
-    "name": "Flat head screwdriver",
-    "category_id": 50,
-    "category_name": "Tool Equipment"
-  },
   "882": {
     "name": "Grease gun",
     "category_id": 50,
@@ -4231,31 +4226,6 @@
   },
   "1754": {
     "name": "Hex driver sleeve",
-    "category_id": 50,
-    "category_name": "Tool Equipment"
-  },
-  "1758": {
-    "name": "Hex screwdriver",
-    "category_id": 50,
-    "category_name": "Tool Equipment"
-  },
-  "1757": {
-    "name": "Palm screwdriver",
-    "category_id": 50,
-    "category_name": "Tool Equipment"
-  },
-  "157": {
-    "name": "Phillips screwdriver",
-    "category_id": 50,
-    "category_name": "Tool Equipment"
-  },
-  "1818": {
-    "name": "Pry bar",
-    "category_id": 50,
-    "category_name": "Tool Equipment"
-  },
-  "2336": {
-    "name": "Putty knife",
     "category_id": 50,
     "category_name": "Tool Equipment"
   },
@@ -4276,11 +4246,6 @@
   },
   "3734": {
     "name": "Specialty Screwdriver",
-    "category_id": 50,
-    "category_name": "Tool Equipment"
-  },
-  "1749": {
-    "name": "Star-shaped screwdrivers",
     "category_id": 50,
     "category_name": "Tool Equipment"
   },
