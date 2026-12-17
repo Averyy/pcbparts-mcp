@@ -52,3 +52,4 @@
 {"l":"C41361218","m":"HT9172 (LX)","f":"lingxingic","p":"DIP-18","t":"e","c":2174,"d":"DIP-18 Telecom Interface ICs ROHS","a":[["Operating Temperature","-40℃~+85℃"],["Power(Watts)","-"],["Type","-"],["Voltage - Supply","2.5V~5.5V"],["Features","DTMF detection"],["Current - Supply","3mA、7mA"]],"x":0,"n":1}
 {"l":"C42421922","m":"KA2411-TD","f":"TDSEMIC","p":"SOP-8","t":"e","c":2174,"d":"1-Channel Class AB SOP-8 Telecom Interface ICs ROHS","a":[["Features","-"],["Class","Class AB"],["Speaker Channels","1-Channel"]],"x":0,"n":1}
 {"l":"C56732173","m":"LM567CN-TUDI","f":"Tudi","p":"DIP-8","t":"e","c":2174,"d":"DIP-8 Telecom Interface ICs ROHS","a":[],"x":0,"n":1}
+{"l":"C56732174","m":"LM567CMX/NOPB-TUDI","f":"Tudi","p":"SOP-8","t":"e","c":2174,"d":"SOP-8 Telecom Interface ICs ROHS","a":[],"x":0,"n":1}

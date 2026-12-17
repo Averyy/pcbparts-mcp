@@ -2229,6 +2229,11 @@
     "category_id": 47,
     "category_name": "Hardware Fasteners"
   },
+  "750": {
+    "name": "Flat head rivets",
+    "category_id": 47,
+    "category_name": "Hardware Fasteners"
+  },
   "667": {
     "name": "Flat key",
     "category_id": 47,
@@ -2591,6 +2596,11 @@
   },
   "3600": {
     "name": "Torx Machine Screw with Plain & Spring Washer Combo",
+    "category_id": 47,
+    "category_name": "Hardware Fasteners"
+  },
+  "2021": {
+    "name": "Triangle Groove Round Head Self-Tapping Screws",
     "category_id": 47,
     "category_name": "Hardware Fasteners"
   },
