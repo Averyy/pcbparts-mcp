@@ -69,6 +69,7 @@
 {"l":"C2902325","m":"BS-12-B3AA007","f":"MYOUNG","p":"-","t":"e","c":3739,"d":"-25~85℃ Battery base CR1220 Phosphor bronze - Battery holder base ROHS","a":[["Operating Temperature","-25~85℃"],["Contact material","Phosphor Bronze"],["Type","Battery base"],["Applicable battery specifications","CR1220"]],"x":0}
 {"l":"C2902327","m":"BS-06-A4AA003","f":"MYOUNG","p":"-","t":"e","c":3739,"d":"-25~85℃ Battery base CR2032 Gold plating Phosphor bronze - Battery holder base ROHS","a":[["Operating Temperature","-25~85℃"],["Contact material","Phosphor Bronze"],["Type","Battery base"],["Applicable battery specifications","CR2032"],["Contact coating","Gold plating"]],"x":0}
 {"l":"C2902328","m":"BS-11-B2BA001","f":"MYOUNG","p":"-","t":"e","c":3739,"d":"-25~85℃ Battery base CR2032 Phosphor bronze - Battery holder base ROHS","a":[["Operating Temperature","-25~85℃"],["Contact material","Phosphor Bronze"],["Type","Battery base"],["Applicable battery specifications","CR2032"]],"x":0}
+{"l":"C2902329","m":"BS-24-B4AK023","f":"MYOUNG","p":"-","t":"e","c":3739,"d":"-25~85℃ Battery base CR2450 Phosphor bronze Tin plated - Battery holder base ROHS","a":[["Operating Temperature","-25~85℃"],["Contact material","Phosphor Bronze"],["Type","Battery base"],["Applicable battery specifications","CR2450"],["Contact coating","Tin Plated"]],"x":0}
 {"l":"C2979166","m":"BS-16-A4AK004","f":"MYOUNG","p":"-","t":"e","c":3739,"d":"-40~100℃ Battery base Phosphor bronze Tin plated - Battery holder base ROHS","a":[["Operating Temperature","-40~100℃"],["Contact material","Phosphor Bronze"],["Type","Battery base"],["Contact coating","Tin Plated"]],"x":0}
 {"l":"C2979168","m":"BS-12-B3BA003","f":"MYOUNG","p":"-","t":"e","c":3739,"d":"-25~85℃ Battery base CR1220 Phosphor bronze - Battery holder base ROHS","a":[["Operating Temperature","-25~85℃"],["Contact material","Phosphor Bronze"],["Type","Battery base"],["Applicable battery specifications","CR1220"]],"x":0}
 {"l":"C2979169","m":"BS-06-B4BK007","f":"MYOUNG","p":"-","t":"e","c":3739,"d":"-25~85℃ Battery base CR2032 Phosphor bronze Tin plated - Battery holder base ROHS","a":[["Operating Temperature","-25~85℃"],["Contact material","Phosphor Bronze"],["Type","Battery base"],["Applicable battery specifications","CR2032"],["Contact coating","Tin Plated"]],"x":0}
@@ -87,6 +88,7 @@
 {"l":"C5377561","m":"BS08A3B0J001-TP","f":"Q&J","p":"-","t":"e","c":3739,"d":"-55℃~+85℃ BR2032,CR2032,ML2032 Battery Holder Patch - Battery holder base ROHS","a":[["Applicable battery specifications","BR2032,CR2032,ML2032"],["temperature range","-55℃~+85℃"],["Connector type","Battery Holder Patch"]],"x":0}
 {"l":"C5457092","m":"BS-13-B5BA001","f":"MYOUNG","p":"-","t":"e","c":3739,"d":"-25~85℃ Battery base CR2032 Gold plating Stainless steel, phosphor bronze - Battery holder base ROHS","a":[["Operating Temperature","-25~85℃"],["Contact material","Stainless steel, phosphor bronze"],["Type","Battery base"],["Applicable battery specifications","CR2032"],["Contact coating","Gold plating"]],"x":0}
 {"l":"C5457093","m":"BS-13-B5BK001","f":"MYOUNG","p":"-","t":"e","c":3739,"d":"-25~85℃ Battery base CR2032 Stainless steel, phosphor bronze Tin plated - Battery holder base ROHS","a":[["Operating Temperature","-25~85℃"],["Contact material","Stainless steel, phosphor bronze"],["Type","Battery base"],["Applicable battery specifications","CR2032"],["Contact coating","Tin Plated"]],"x":0}
+{"l":"C5510152","m":"504TR","f":"Keystone","p":"-","t":"e","c":3739,"d":"- Battery holder base ROHS","a":[],"x":0,"n":1}
 {"l":"C6060329","m":"HU2450N-LF","f":"RENATA","p":"-","t":"e","c":3739,"d":"- Battery holder base ROHS","a":[],"x":0,"n":1}
 {"l":"C6067422","m":"131","f":"Keystone","p":"-","t":"e","c":3739,"d":"- Battery holder base ROHS","a":[],"x":0}
 {"l":"C6229711","m":"SMTU2032-C","f":"RENATA","p":"-","t":"e","c":3739,"d":"- Battery holder base ROHS","a":[],"x":0,"n":1}
@@ -118,16 +120,16 @@
 {"l":"C52259954","m":"KST-2002","f":"CHAOCHUANG","p":"-","t":"e","c":3739,"d":"- Battery holder base","a":[],"x":0,"n":1}
 {"l":"C52259959","m":"KST-2011","f":"CHAOCHUANG","p":"-","t":"e","c":3739,"d":"- Battery holder base","a":[],"x":0,"n":1}
 {"l":"C52259961","m":"KST-1205","f":"CHAOCHUANG","p":"-","t":"e","c":3739,"d":"- Battery holder base","a":[],"x":0}
-{"l":"C52259962","m":"KST-2018","f":"CHAOCHUANG","p":"-","t":"e","c":3739,"d":"- Battery holder base","a":[],"x":0,"n":1}
+{"l":"C52259962","m":"KST-2018","f":"CHAOCHUANG","p":"-","t":"e","c":3739,"d":"- Battery holder base","a":[],"x":0}
 {"l":"C52259963","m":"KST-2007","f":"CHAOCHUANG","p":"-","t":"e","c":3739,"d":"- Battery holder base","a":[],"x":0,"n":1}
-{"l":"C52748069","m":"BT-M-G0-R-CR2450C","f":"Antenk","p":"-","t":"e","c":3739,"d":"- Battery holder base","a":[],"x":0,"n":1}
-{"l":"C52748071","m":"BT-S-SN-A-CR2032B","f":"Antenk","p":"-","t":"e","c":3739,"d":"- Battery holder base","a":[],"x":0,"n":1}
-{"l":"C52748080","m":"BT-M-SN-R-CR2032P","f":"Antenk","p":"-","t":"e","c":3739,"d":"- Battery holder base","a":[],"x":0,"n":1}
-{"l":"C52748081","m":"BT-S-G0-A-CR1225B","f":"Antenk","p":"-","t":"e","c":3739,"d":"- Battery holder base","a":[],"x":0,"n":1}
-{"l":"C52748083","m":"BT-M-SN-R-CR2032I","f":"Antenk","p":"-","t":"e","c":3739,"d":"- Battery holder base","a":[],"x":0,"n":1}
+{"l":"C52748069","m":"BT-M-G0-R-CR2450C","f":"Antenk","p":"-","t":"e","c":3739,"d":"- Battery holder base","a":[],"x":0}
+{"l":"C52748071","m":"BT-S-SN-A-CR2032B","f":"Antenk","p":"-","t":"e","c":3739,"d":"- Battery holder base","a":[],"x":0}
+{"l":"C52748080","m":"BT-M-SN-R-CR2032P","f":"Antenk","p":"-","t":"e","c":3739,"d":"- Battery holder base","a":[],"x":0}
+{"l":"C52748081","m":"BT-S-G0-A-CR1225B","f":"Antenk","p":"-","t":"e","c":3739,"d":"- Battery holder base","a":[],"x":0}
+{"l":"C52748083","m":"BT-M-SN-R-CR2032I","f":"Antenk","p":"-","t":"e","c":3739,"d":"- Battery holder base","a":[],"x":0}
 {"l":"C53069203","m":"BS-M-SI-R-CR3002A-1","f":"Antenk","p":"-","t":"e","c":3739,"d":"- Battery holder base","a":[],"x":0,"n":1}
 {"l":"C53069206","m":"BS-M-SI-R-CR3002A","f":"Antenk","p":"-","t":"e","c":3739,"d":"- Battery holder base","a":[],"x":0,"n":1}
-{"l":"C53069208","m":"BT-S-G0-A-CR1620A","f":"Antenk","p":"-","t":"e","c":3739,"d":"- Battery holder base","a":[],"x":0,"n":1}
+{"l":"C53069208","m":"BT-S-G0-A-CR1620A","f":"Antenk","p":"-","t":"e","c":3739,"d":"- Battery holder base","a":[],"x":0}
 {"l":"C56525286","m":"C1103-D002-701","f":"SYNWIN","p":"SMD","t":"e","c":3739,"d":"SMD Battery holder base ROHS","a":[],"x":0,"n":1}
 {"l":"C56525287","m":"C1133-G002-111","f":"SYNWIN","p":"SMD","t":"e","c":3739,"d":"SMD Battery holder base ROHS","a":[],"x":0,"n":1}
 {"l":"C56525288","m":"BAF00-02402-8700P-01","f":"SYNWIN","p":"Plugin","t":"e","c":3739,"d":"Plugin Battery holder base ROHS","a":[],"x":0,"n":1}

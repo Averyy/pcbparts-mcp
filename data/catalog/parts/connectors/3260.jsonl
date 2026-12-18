@@ -64,7 +64,6 @@
 {"l":"C3025483","m":"D-HDMIM19P-FC00","f":"Ckmtw(Shenzhen Cankemeng)","p":"Plugin","t":"e","c":3260,"d":"-55℃~+85℃ 19P Female HDMI-A Right Angle 插件 HDMI Connectors ROHS","a":[["Operating Temperature","-55℃~+85℃"],["Voltage Rating","-"],["Number of Pins","19P"],["Connector Type","HDMI-A"],["Current Rating","-"],["Gender","Female"],["Mounting Type","Right Angle"]],"x":0}
 {"l":"C5147182","m":"A71-06H0-111N1","f":"XKB Connection","p":"SMD","t":"e","c":3260,"d":"-25℃~+85℃ 19P 500mA Female HDMI-A Vertical, Flag SMD HDMI Connectors ROHS","a":[["Operating Temperature","-25℃~+85℃"],["Voltage Rating","-"],["Current Rating","500mA"],["Number of Pins","19P"],["Connector Type","HDMI-A"],["Gender","Female"],["Mounting Type","Side Entry"]],"x":0}
 {"l":"C5151728","m":"HDMI-A-19F-S-D","f":"XFCN","p":"SMD","t":"e","c":3260,"d":"19P Female HDMI-A Surface Mount, Right Angle SMD HDMI Connectors ROHS","a":[["Operating Temperature","-"],["Voltage Rating","-"],["Number of Pins","19P"],["Connector Type","HDMI-A"],["Current Rating","-"],["Gender","Female"],["Mounting Type","Surface Mount, Right Angle"]],"x":0}
-{"l":"C5163587","m":"1747981-2","f":"TE Connectivity","p":"Plugin","t":"e","c":3260,"d":"插件 HDMI Connectors ROHS","a":[["Number of Pins","19P"],["Gender","Female"],["Mounting Type","Surface Mount, Right Angle"]],"x":0}
 {"l":"C5164790","m":"1-1747981-1","f":"TE Connectivity","p":"Plugin","t":"e","c":3260,"d":"插件 HDMI Connectors ROHS","a":[["Number of Pins","19P"],["Gender","Female"],["Mounting Type","Surface Mount, Right Angle"]],"x":0}
 {"l":"C5184845","m":"HX HDMI 19PIN","f":"hanxia","p":"SMD","t":"e","c":3260,"d":"-25℃~+80℃ 19P 300mA 40V 6.14mm Female HDMI-A Surface Mount, Right Angle SMD HDMI Connectors ROHS","a":[["Operating Temperature","-25℃~+80℃"],["Voltage Rating","40V"],["Current Rating","300mA"],["Number of Pins","19P"],["Connector Type","HDMI-A"],["Height Above Board","6.14mm"],["Gender","Female"],["Mounting Type","Surface Mount, Right Angle"]],"x":0}
 {"l":"C5204136","m":"KH-HDMI-0002","f":"Shenzhen Kinghelm Elec","p":"SMD","t":"e","c":3260,"d":"-20℃~+85℃ 19P 40V 500mA Female HDMI-C Surface Mount, Right Angle SMD HDMI Connectors ROHS","a":[["Operating Temperature","-20℃~+85℃"],["Voltage Rating","40V"],["Current Rating","500mA"],["Connector Type","HDMI-C"],["Number of Pins","19P"],["Gender","Female"],["Mounting Type","Surface Mount, Right Angle"]],"x":0}
@@ -315,7 +314,10 @@
 {"l":"C56622903","m":"JBL-105010142","f":"JBL","p":"SMD","t":"e","c":3260,"d":"SMD HDMI Connectors ROHS","a":[],"x":0,"n":1}
 {"l":"C56622904","m":"JBL-105010202","f":"JBL","p":"SMD","t":"e","c":3260,"d":"SMD HDMI Connectors ROHS","a":[],"x":0,"n":1}
 {"l":"C56622905","m":"JBL-105010812","f":"JBL","p":"SMD","t":"e","c":3260,"d":"SMD HDMI Connectors ROHS","a":[],"x":0,"n":1}
+{"l":"C56717880","m":"FG-HDMI-019-F03-1.75","f":"FG","p":"Plugin","t":"e","c":3260,"d":"Plugin HDMI Connectors ROHS","a":[],"x":0,"n":1}
+{"l":"C56717881","m":"FG-HDMI-019-LS13.0","f":"FG","p":"SMD","t":"e","c":3260,"d":"SMD HDMI Connectors ROHS","a":[],"x":0,"n":1}
 {"l":"C56717882","m":"FG-HDMI-D-CH155-00","f":"FG","p":"SMD","t":"e","c":3260,"d":"SMD HDMI Connectors ROHS","a":[],"x":0,"n":1}
 {"l":"C56717883","m":"FG-HDMI-D-QCHT-001","f":"FG","p":"SMD","t":"e","c":3260,"d":"SMD HDMI Connectors ROHS","a":[],"x":0,"n":1}
 {"l":"C56717884","m":"FG-HDMI-19PIN-001","f":"FG","p":"SMD","t":"e","c":3260,"d":"SMD HDMI Connectors ROHS","a":[],"x":0,"n":1}
 {"l":"C56717885","m":"FG-HDMI-19PIN-002","f":"FG","p":"SMD","t":"e","c":3260,"d":"SMD HDMI Connectors ROHS","a":[],"x":0,"n":1}
+{"l":"C56737110","m":"920-761A2021D10104","f":"Jing Extension of the Electronic Co.","p":"SMD","t":"e","c":3260,"d":"SMD HDMI Connectors ROHS","a":[],"x":0,"n":1}

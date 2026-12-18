@@ -80,16 +80,16 @@
 {"l":"C55144875","m":"TCP6-MCP1081","f":"Mysentech","p":"-","t":"e","c":3299,"d":"- Sensor Modules ROHS","a":[],"x":0,"n":1}
 {"l":"C55169130","m":"HDS","f":"Mysentech","p":"-","t":"e","c":3299,"d":"- Sensor Modules ROHS","a":[],"x":0,"n":1}
 {"l":"C55213612","m":"WT4102A-C01L","f":"WT(Guangzhou Wei Chuang Elec)","p":"-","t":"e","c":3299,"d":"- Sensor Modules ROHS","a":[],"x":0,"n":1}
-{"l":"C55213613","m":"WT4102A-C01","f":"WT(Guangzhou Wei Chuang Elec)","p":"-","t":"e","c":3299,"d":"- Sensor Modules ROHS","a":[],"x":0,"n":1}
-{"l":"C55213614","m":"WT4101B-C05","f":"WT(Guangzhou Wei Chuang Elec)","p":"-","t":"e","c":3299,"d":"- Sensor Modules ROHS","a":[],"x":0,"n":1}
-{"l":"C55213615","m":"WT4101B-C04L","f":"WT(Guangzhou Wei Chuang Elec)","p":"-","t":"e","c":3299,"d":"- Sensor Modules ROHS","a":[],"x":0,"n":1}
-{"l":"C55213616","m":"WT4101A-C04L","f":"WT(Guangzhou Wei Chuang Elec)","p":"-","t":"e","c":3299,"d":"- Sensor Modules ROHS","a":[],"x":0,"n":1}
-{"l":"C55213617","m":"WT4101A-C04","f":"WT(Guangzhou Wei Chuang Elec)","p":"-","t":"e","c":3299,"d":"- Sensor Modules ROHS","a":[],"x":0,"n":1}
-{"l":"C55213618","m":"WT4101A-C01","f":"WT(Guangzhou Wei Chuang Elec)","p":"-","t":"e","c":3299,"d":"- Sensor Modules ROHS","a":[],"x":0,"n":1}
+{"l":"C55213613","m":"WT4102A-C01","f":"WT(Guangzhou Wei Chuang Elec)","p":"-","t":"e","c":3299,"d":"- Sensor Modules ROHS","a":[],"x":0}
+{"l":"C55213614","m":"WT4101B-C05","f":"WT(Guangzhou Wei Chuang Elec)","p":"-","t":"e","c":3299,"d":"- Sensor Modules ROHS","a":[],"x":0}
+{"l":"C55213615","m":"WT4101B-C04L","f":"WT(Guangzhou Wei Chuang Elec)","p":"-","t":"e","c":3299,"d":"- Sensor Modules ROHS","a":[],"x":0}
+{"l":"C55213616","m":"WT4101A-C04L","f":"WT(Guangzhou Wei Chuang Elec)","p":"-","t":"e","c":3299,"d":"- Sensor Modules ROHS","a":[],"x":0}
+{"l":"C55213617","m":"WT4101A-C04","f":"WT(Guangzhou Wei Chuang Elec)","p":"-","t":"e","c":3299,"d":"- Sensor Modules ROHS","a":[],"x":0}
+{"l":"C55213618","m":"WT4101A-C01","f":"WT(Guangzhou Wei Chuang Elec)","p":"-","t":"e","c":3299,"d":"- Sensor Modules ROHS","a":[],"x":0}
 {"l":"C55213630","m":"WT4001A-C01","f":"WT(Guangzhou Wei Chuang Elec)","p":"-","t":"e","c":3299,"d":"- Sensor Modules ROHS","a":[],"x":0}
-{"l":"C55223355","m":"WT4102B-C03","f":"WT(Guangzhou Wei Chuang Elec)","p":"-","t":"e","c":3299,"d":"- Sensor Modules ROHS","a":[],"x":0,"n":1}
-{"l":"C55223356","m":"WT4102B-C01","f":"WT(Guangzhou Wei Chuang Elec)","p":"-","t":"e","c":3299,"d":"- Sensor Modules ROHS","a":[],"x":0,"n":1}
-{"l":"C55223357","m":"WT4203A-C02","f":"WT(Guangzhou Wei Chuang Elec)","p":"-","t":"e","c":3299,"d":"- Sensor Modules ROHS","a":[],"x":0,"n":1}
+{"l":"C55223355","m":"WT4102B-C03","f":"WT(Guangzhou Wei Chuang Elec)","p":"-","t":"e","c":3299,"d":"- Sensor Modules ROHS","a":[],"x":0}
+{"l":"C55223356","m":"WT4102B-C01","f":"WT(Guangzhou Wei Chuang Elec)","p":"-","t":"e","c":3299,"d":"- Sensor Modules ROHS","a":[],"x":0}
+{"l":"C55223357","m":"WT4203A-C02","f":"WT(Guangzhou Wei Chuang Elec)","p":"-","t":"e","c":3299,"d":"- Sensor Modules ROHS","a":[],"x":0}
 {"l":"C55232026","m":"FS-IMU601","f":"FS","p":"SMD,16.2x15.6mm","t":"e","c":3299,"d":"SMD,16.2x15.6mm Sensor Modules ROHS","a":[],"x":0,"n":1}
 {"l":"C56290685","m":"MYCM-5S-PJZ","f":"Mysentech","p":"-","t":"e","c":3299,"d":"- Sensor Modules ROHS","a":[],"x":0,"n":1}
 {"l":"C56343468","m":"FDE Sensor","f":"Mysentech","p":"-","t":"e","c":3299,"d":"- Sensor Modules ROHS","a":[],"x":0,"n":1}
@@ -105,5 +105,5 @@
 {"l":"C56647417","m":"MWFD-MCP1081-D10.5","f":"Mysentech","p":"-","t":"e","c":3299,"d":"- Sensor Modules ROHS","a":[],"x":0,"n":1}
 {"l":"C56647418","m":"MWFD-MCP1081-D12.5","f":"Mysentech","p":"-","t":"e","c":3299,"d":"- Sensor Modules ROHS","a":[],"x":0,"n":1}
 {"l":"C56740803","m":"MRS261L","f":"Possumic","p":"SMD,12x8mm","t":"e","c":3299,"d":"SMD,12x8mm Sensor Modules ROHS","a":[],"x":0,"n":1}
-{"l":"C56740804","m":"MRS6130-P1806","f":"Possumic","p":"SMD,18.5x6.5mm","t":"e","c":3299,"d":"SMD,18.5x6.5mm Sensor Modules ROHS","a":[],"x":0,"n":1}
-{"l":"C56740805","m":"MRS6240-P2512","f":"Possumic","p":"SMD,25x12mm","t":"e","c":3299,"d":"SMD,25x12mm Sensor Modules ROHS","a":[],"x":0,"n":1}
+{"l":"C56740804","m":"MRS6130-P1806","f":"Possumic","p":"SMD,18.5x6.5mm","t":"e","c":3299,"d":"SMD,18.5x6.5mm Sensor Modules ROHS","a":[],"x":0}
+{"l":"C56740805","m":"MRS6240-P2512","f":"Possumic","p":"SMD,25x12mm","t":"e","c":3299,"d":"SMD,25x12mm Sensor Modules ROHS","a":[],"x":0}
