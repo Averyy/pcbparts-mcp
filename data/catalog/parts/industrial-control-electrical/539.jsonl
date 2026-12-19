@@ -62,10 +62,10 @@
 {"l":"C3308715","m":"2199248-6","f":"TE Connectivity","p":"-","t":"e","c":539,"d":"- Antenna spring ROHS","a":[],"x":0}
 {"l":"C3308716","m":"S7271-45R","f":"Harwin","p":"-","t":"e","c":539,"d":"- Antenna spring ROHS","a":[],"x":0}
 {"l":"C3308717","m":"2199248-4","f":"TE Connectivity","p":"-","t":"e","c":539,"d":"Stainless Steel - Antenna spring ROHS","a":[["working temperature","-"],["frequency range","-"],["surface treatment","-"],["size","-"],["Battery count","-"],["material quality","Stainless Steel"],["impedance","-"],["Under pressure","-"]],"x":0}
-{"l":"C3308719","m":"S7061-46R","f":"Harwin","p":"-","t":"e","c":539,"d":"- ROHS","a":[],"x":0}
 {"l":"C3308722","m":"S7061-42R","f":"Harwin","p":"-","t":"e","c":539,"d":"- ROHS","a":[],"x":0}
 {"l":"C3308726","m":"1551572-5","f":"TE Connectivity","p":"-","t":"e","c":539,"d":"- Antenna spring ROHS","a":[],"x":0}
 {"l":"C3308739","m":"2108612-5","f":"TE Connectivity","p":"-","t":"e","c":539,"d":"- Antenna spring ROHS","a":[],"x":0}
+{"l":"C3308749","m":"1565322-1","f":"TE Connectivity","p":"-","t":"e","c":539,"d":"- Antenna spring ROHS","a":[],"x":0}
 {"l":"C5163200","m":"1447009-8","f":"TE Connectivity","p":"SMD","t":"e","c":539,"d":"SMD Antenna spring ROHS","a":[],"x":0,"n":1}
 {"l":"C18724123","m":"YZT21R-0351525UG-01","f":"Xinyangze","p":"-","t":"e","c":539,"d":"- Antenna spring ROHS","a":[],"x":0}
 {"l":"C18724130","m":"YZT211X-8024733PA-01","f":"Xinyangze","p":"-","t":"e","c":539,"d":"- Antenna spring ROHS","a":[],"x":0,"n":1}
@@ -134,6 +134,7 @@
 {"l":"C52034438","m":"HYCW-TXT351514A","f":"HOAUC","p":"SMD","t":"e","c":539,"d":"SMD Antenna spring ROHS","a":[],"x":0,"n":1}
 {"l":"C55160335","m":"KH-351514-TP-CY","f":"Shenzhen Kinghelm Elec","p":"SMD","t":"e","c":539,"d":"SMD Antenna spring ROHS","a":[],"x":0}
 {"l":"C55559809","m":"SPN155A-1101-01","f":"KRCONN Technology","p":"SMD","t":"e","c":539,"d":"SMD Antenna spring ROHS","a":[],"x":0,"n":1}
+{"l":"C55651699","m":"TXTP-155B1-0289A","f":"Hanbo Electronic","p":"SMD","t":"e","c":539,"d":"SMD Antenna spring ROHS","a":[],"x":0,"n":1}
 {"l":"C55652076","m":"TXTP-120B1-0264A","f":"Hanbo Electronic","p":"SMD","t":"e","c":539,"d":"SMD Antenna spring ROHS","a":[],"x":0,"n":1}
 {"l":"C55652085","m":"TXTP-100B1-0246A","f":"Hanbo Electronic","p":"SMD","t":"e","c":539,"d":"SMD Antenna spring ROHS","a":[],"x":0,"n":1}
 {"l":"C55807192","m":"LCK002B10275A","f":"LCKELEC","p":"SMD","t":"e","c":539,"d":"SMD Antenna spring ROHS","a":[],"x":0,"n":1}
