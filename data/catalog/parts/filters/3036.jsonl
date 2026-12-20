@@ -124,6 +124,7 @@
 {"l":"C76883","m":"BLM15AG102SN1D","f":"Murata Electronics","p":"0402","t":"e","c":3036,"d":"1 1kΩ@100MHz 300mA 650mΩ ±25% 0402 Ferrite Beads ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Impedance @ Frequency","1kΩ@100MHz"],["Tolerance","±25%"],["Current Rating","300mA"],["Number of Circuits","1"],["DC Resistance(DCR)","650mΩ"]],"x":0}
 {"l":"C76884","m":"BLM15AG601SN1D","f":"Murata Electronics","p":"0402","t":"e","c":3036,"d":"-55℃~+125℃ 1 300mA 520mΩ 600Ω@100MHz ±25% 0402 Ferrite Beads ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Impedance @ Frequency","600Ω@100MHz"],["Tolerance","±25%"],["Current Rating","300mA"],["Number of Circuits","1"],["DC Resistance(DCR)","520mΩ"]],"x":0}
 {"l":"C76885","m":"BLM15AX221SN1D","f":"Murata Electronics","p":"0402","t":"e","c":3036,"d":"1 180mΩ 220Ω@100MHz 600mA ±25% 0402 Ferrite Beads ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Impedance @ Frequency","220Ω@100MHz"],["Tolerance","±25%"],["Current Rating","600mA"],["Number of Circuits","1"],["DC Resistance(DCR)","180mΩ"]],"x":0}
+{"l":"C76886","m":"BLM15AX601SN1D","f":"Murata Electronics","p":"0402","t":"e","c":3036,"d":"1 340mΩ 500mA 600Ω@100MHz ±25% 0402 Ferrite Beads ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Impedance @ Frequency","600Ω@100MHz"],["Tolerance","±25%"],["Current Rating","500mA"],["Number of Circuits","1"],["DC Resistance(DCR)","340mΩ"]],"x":0}
 {"l":"C76887","m":"BLM15BB470SN1D","f":"Murata Electronics","p":"0402","t":"e","c":3036,"d":"1 300mA 350mΩ 47Ω@100MHz ±25% 0402 Ferrite Beads ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Impedance @ Frequency","47Ω@100MHz"],["Tolerance","±25%"],["Current Rating","300mA"],["Number of Circuits","1"],["DC Resistance(DCR)","350mΩ"]],"x":0}
 {"l":"C76888","m":"BLM15HD182SN1D","f":"Murata Electronics","p":"0402","t":"e","c":3036,"d":"-55℃~+125℃ 1 1.8kΩ@100MHz 2.2Ω 200mA ±25% 0402 Ferrite Beads ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Impedance @ Frequency","1.8kΩ@100MHz"],["Tolerance","±25%"],["Current Rating","200mA"],["Number of Circuits","1"],["DC Resistance(DCR)","2.2Ω"]],"x":0}
 {"l":"C76889","m":"BLM15HG102SN1D","f":"Murata Electronics","p":"0402","t":"e","c":3036,"d":"-55℃~+125℃ 1 1.1Ω 1kΩ@100MHz 250mA ±25% 0402 Ferrite Beads ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Impedance @ Frequency","1kΩ@100MHz"],["Tolerance","±25%"],["Current Rating","250mA"],["Number of Circuits","1"],["DC Resistance(DCR)","1.1Ω"]],"x":0}
@@ -166,6 +167,7 @@
 {"l":"C85824","m":"BLM18AG102SN1D","f":"Murata Electronics","p":"0603","t":"e","c":3036,"d":"-55℃~+125℃ 1 1kΩ@100MHz 450mA 500mΩ ±25% 0603 Ferrite Beads ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Impedance @ Frequency","1kΩ@100MHz"],["Tolerance","±25%"],["Current Rating","450mA"],["Number of Circuits","1"],["DC Resistance(DCR)","500mΩ"]],"x":0}
 {"l":"C85825","m":"BLM18BB141SN1D","f":"Murata Electronics","p":"0603","t":"e","c":3036,"d":"-55℃~+125℃ 1 140Ω@100MHz 350mΩ 500mA ±25% 0603 Ferrite Beads ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Impedance @ Frequency","140Ω@100MHz"],["Tolerance","±25%"],["Current Rating","500mA"],["Number of Circuits","1"],["DC Resistance(DCR)","350mΩ"]],"x":0}
 {"l":"C85826","m":"BLM18BB221SN1D","f":"Murata Electronics","p":"0603","t":"e","c":3036,"d":"-55℃~+125℃ 1 220Ω@100MHz 450mA 450mΩ ±25% 0603 Ferrite Beads ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Impedance @ Frequency","220Ω@100MHz"],["Tolerance","±25%"],["Current Rating","450mA"],["Number of Circuits","1"],["DC Resistance(DCR)","450mΩ"]],"x":0}
+{"l":"C85827","m":"BLM18EG221SN1D","f":"Murata Electronics","p":"0603","t":"e","c":3036,"d":"-55℃~+125℃ 1 220Ω@100MHz 2A 50mΩ ±25% 0603 Ferrite Beads ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Impedance @ Frequency","220Ω@100MHz"],["Tolerance","±25%"],["Current Rating","2A"],["Number of Circuits","1"],["DC Resistance(DCR)","50mΩ"]],"x":0}
 {"l":"C85828","m":"BLM18HE102SN1D","f":"Murata Electronics","p":"0603","t":"e","c":3036,"d":"-55℃~+125℃ 1 1kΩ@100MHz 350mΩ 600mA ±25% 0603 Ferrite Beads ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Impedance @ Frequency","1kΩ@100MHz"],["Tolerance","±25%"],["Current Rating","600mA"],["Number of Circuits","1"],["DC Resistance(DCR)","350mΩ"]],"x":0}
 {"l":"C85829","m":"BLM18HG471SN1D","f":"Murata Electronics","p":"0603","t":"e","c":3036,"d":"1 200mA 470Ω@100MHz 850mΩ ±25% 0603 Ferrite Beads ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Impedance @ Frequency","470Ω@100MHz"],["Tolerance","±25%"],["Current Rating","200mA"],["Number of Circuits","1"],["DC Resistance(DCR)","850mΩ"]],"x":0}
 {"l":"C85830","m":"BLM18HG601SN1D","f":"Murata Electronics","p":"0603","t":"e","c":3036,"d":"1 1Ω 200mA 600Ω@100MHz ±25% 0603 Ferrite Beads ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Impedance @ Frequency","600Ω@100MHz"],["Tolerance","±25%"],["Current Rating","200mA"],["Number of Circuits","1"],["DC Resistance(DCR)","1Ω"]],"x":0}
@@ -2419,6 +2421,7 @@
 {"l":"C2844584","m":"MLB2012F-720T","f":"MetalLions","p":"0805","t":"e","c":3036,"d":"-55℃~+125℃ 1 72Ω@100MHz ±25% 0805 Ferrite Beads ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Impedance @ Frequency","72Ω@100MHz"],["Tolerance","±25%"],["Current Rating","-"],["Number of Circuits","1"],["DC Resistance(DCR)","-"]],"x":0}
 {"l":"C2844585","m":"MLB2012F-800T","f":"MetalLions","p":"0805","t":"e","c":3036,"d":"-55℃~+125℃ 1 180mΩ 500mA 80Ω@100MHz ±25% 0805 Ferrite Beads ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Impedance @ Frequency","80Ω@100MHz"],["Tolerance","±25%"],["Current Rating","500mA"],["Number of Circuits","1"],["DC Resistance(DCR)","180mΩ"]],"x":0}
 {"l":"C2844586","m":"MLB2012F-900T","f":"MetalLions","p":"0805","t":"e","c":3036,"d":"-55℃~+125℃ 1 90Ω@100MHz ±25% 0805 Ferrite Beads ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Impedance @ Frequency","90Ω@100MHz"],["Tolerance","±25%"],["Current Rating","-"],["Number of Circuits","1"],["DC Resistance(DCR)","-"]],"x":0}
+{"l":"C2844587","m":"MLB2012F-101T","f":"MetalLions","p":"0805","t":"e","c":3036,"d":"1 100Ω@100MHz 180mΩ 500mA ±25% 0805 Ferrite Beads ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Impedance @ Frequency","100Ω@100MHz"],["Tolerance","±25%"],["Current Rating","500mA"],["Number of Circuits","1"],["DC Resistance(DCR)","180mΩ"]],"x":0}
 {"l":"C2844588","m":"MLB2012F-121T","f":"MetalLions","p":"0805","t":"e","c":3036,"d":"-55℃~+125℃ 1 120Ω@100MHz 180mΩ 500mA ±25% 0805 Ferrite Beads ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Impedance @ Frequency","120Ω@100MHz"],["Tolerance","±25%"],["Current Rating","500mA"],["Number of Circuits","1"],["DC Resistance(DCR)","180mΩ"]],"x":0}
 {"l":"C2844589","m":"MLB2012F-151T","f":"MetalLions","p":"0805","t":"e","c":3036,"d":"-55℃~+125℃ 1 150Ω@100MHz 200mΩ 400mA ±25% 0805 Ferrite Beads ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Impedance @ Frequency","150Ω@100MHz"],["Tolerance","±25%"],["Current Rating","400mA"],["Number of Circuits","1"],["DC Resistance(DCR)","200mΩ"]],"x":0}
 {"l":"C2844590","m":"MLB2012F-181T","f":"MetalLions","p":"0805","t":"e","c":3036,"d":"-55℃~+125℃ 1 180Ω@100MHz 300mΩ 400mA ±25% 0805 Ferrite Beads ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Impedance @ Frequency","180Ω@100MHz"],["Tolerance","±25%"],["Current Rating","400mA"],["Number of Circuits","1"],["DC Resistance(DCR)","300mΩ"]],"x":0}
@@ -2500,6 +2503,7 @@
 {"l":"C2939799","m":"CBW252009U751T","f":"FH (Guangdong Fenghua Advanced Tech)","p":"SMD,2.5x2mm","t":"e","c":3036,"d":"SMD,2.5x2mm Ferrite Beads ROHS","a":[["Operating Temperature","-55℃~+125℃"]],"x":0}
 {"l":"C2941379","m":"FBH1005A-121Y","f":"Linekey","p":"0402","t":"e","c":3036,"d":"-55℃~+125℃ 120Ω@100MHz 250mΩ 450mA ±25% 0402 Ferrite Beads ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Impedance @ Frequency","120Ω@100MHz"],["Tolerance","±25%"],["Current Rating","450mA"],["Number of Circuits","-"],["DC Resistance(DCR)","250mΩ"]],"x":0}
 {"l":"C2941524","m":"FBG1608-101Y","f":"Linekey","p":"0603","t":"e","c":3036,"d":"-55℃~+125℃ 1 100Ω@100MHz ±25% 0603 Ferrite Beads ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Impedance @ Frequency","100Ω@100MHz"],["Tolerance","±25%"],["Current Rating","-"],["Number of Circuits","1"],["DC Resistance(DCR)","-"]],"x":0}
+{"l":"C2941525","m":"FBG1608-121Y","f":"Linekey","p":"0603","t":"e","c":3036,"d":"-55℃~+125℃ 120Ω@100MHz 200mA 300mΩ ±25% 0603 Ferrite Beads ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Impedance @ Frequency","120Ω@100MHz"],["Tolerance","±25%"],["Current Rating","200mA"],["Number of Circuits","-"],["DC Resistance(DCR)","300mΩ"]],"x":0}
 {"l":"C2941528","m":"FBG2012-301Y","f":"Linekey","p":"0805","t":"e","c":3036,"d":"-55℃~+125℃ 300mA 300Ω@100MHz 350mΩ ±25% 0805 Ferrite Beads ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Impedance @ Frequency","300Ω@100MHz"],["Tolerance","±25%"],["Current Rating","300mA"],["Number of Circuits","-"],["DC Resistance(DCR)","350mΩ"]],"x":0}
 {"l":"C2941529","m":"FBG2012-600Y","f":"Linekey","p":"0805","t":"e","c":3036,"d":"-55℃~+125℃ 150mΩ 60Ω@100MHz 900mA ±25% 0805 Ferrite Beads ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Impedance @ Frequency","60Ω@100MHz"],["Tolerance","±25%"],["Current Rating","900mA"],["Number of Circuits","-"],["DC Resistance(DCR)","150mΩ"]],"x":0}
 {"l":"C2941530","m":"FBG2012-601Y","f":"Linekey","p":"0805","t":"e","c":3036,"d":"-55℃~+125℃ 300mA 400mΩ 600Ω@100MHz ±25% 0805 Ferrite Beads ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Impedance @ Frequency","600Ω@100MHz"],["Tolerance","±25%"],["Current Rating","300mA"],["Number of Circuits","-"],["DC Resistance(DCR)","400mΩ"]],"x":0}
@@ -2958,6 +2962,7 @@
 {"l":"C6807763","m":"HPZ1608G221-R80TF","f":"Sunlord","p":"0603","t":"e","c":3036,"d":"-55℃~+125℃ 220Ω@100MHz 250mΩ 800mA ±25% 0603 Ferrite Beads ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Impedance @ Frequency","220Ω@100MHz"],["Tolerance","±25%"],["Current Rating","800mA"],["DC Resistance(DCR)","250mΩ"]],"x":0}
 {"l":"C6807773","m":"GZ0603U700TF","f":"Sunlord","p":"0201","t":"e","c":3036,"d":"200mA 400mΩ 70Ω@100MHz ±25% 0201 Ferrite Beads ROHS","a":[["Impedance @ Frequency","70Ω@100MHz"],["Tolerance","±25%"],["Current Rating","200mA"],["DC Resistance(DCR)","400mΩ"]],"x":2}
 {"l":"C6827677","m":"742792093","f":"Wurth Elektronik","p":"0805","t":"e","c":3036,"d":"-55℃~+125℃ 1 2.2kΩ@100MHz 600mΩ 800mA ±25% 0805 Ferrite Beads ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Impedance @ Frequency","2.2kΩ@100MHz"],["Tolerance","±25%"],["Current Rating","800mA"],["Number of Circuits","1"],["DC Resistance(DCR)","600mΩ"]],"x":0}
+{"l":"C6827698","m":"7427927310","f":"Wurth Elektronik","p":"0402","t":"e","c":3036,"d":"1 10Ω@100MHz 30mΩ 0402 Ferrite Beads ROHS","a":[["Impedance @ Frequency","10Ω@100MHz"],["Number of Circuits","1"],["DC Resistance(DCR)","30mΩ"]],"x":0}
 {"l":"C6848492","m":"74279221111","f":"Wurth Elektronik","p":"1206","t":"e","c":3036,"d":"-55℃~+125℃ 1 110Ω@100MHz 15mΩ 5.4A ±25% 1206 Ferrite Beads ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Impedance @ Frequency","110Ω@100MHz"],["Current Rating","5.4A"],["Tolerance","±25%"],["Number of Circuits","1"],["DC Resistance(DCR)","15mΩ"]],"x":0}
 {"l":"C6869198","m":"BLM15BD152SN1D","f":"Murata Electronics","p":"0402","t":"e","c":3036,"d":"-55℃~+125℃ 1 1.5kΩ@100MHz 190mA 1Ω ±25% 0402 Ferrite Beads ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Impedance @ Frequency","1.5kΩ@100MHz"],["Current Rating","190mA"],["Tolerance","±25%"],["Number of Circuits","1"],["DC Resistance(DCR)","1Ω"]],"x":0}
 {"l":"C6869202","m":"BLM21HE601SH1L","f":"Murata Electronics","p":"0805","t":"e","c":3036,"d":"1 55mΩ 600Ω@100MHz 0805 Ferrite Beads ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Impedance @ Frequency","600Ω@100MHz"],["Tolerance","±25%"],["Current Rating","2.3A"],["Number of Circuits","1"],["DC Resistance(DCR)","55mΩ"]],"x":0}
@@ -3750,6 +3755,7 @@
 {"l":"C53063736","m":"SCBW100505U050T","f":"Yanchuang","p":"0402","t":"e","c":3036,"d":"1.8A 15Ω@100MHz 40mΩ 0402 Ferrite Beads ROHS","a":[["Impedance @ Frequency","15Ω@100MHz"],["Current Rating","1.8A"],["DC Resistance(DCR)","40mΩ"]],"x":0}
 {"l":"C53063737","m":"SCBW100505U070T","f":"Yanchuang","p":"0402","t":"e","c":3036,"d":"1.8A 15Ω@100MHz 40mΩ 0402 Ferrite Beads ROHS","a":[["Impedance @ Frequency","15Ω@100MHz"],["Current Rating","1.8A"],["DC Resistance(DCR)","40mΩ"]],"x":0}
 {"l":"C53063738","m":"SCBW100505U090T","f":"Yanchuang","p":"0402","t":"e","c":3036,"d":"1.8A 15Ω@100MHz 40mΩ 0402 Ferrite Beads ROHS","a":[["Impedance @ Frequency","15Ω@100MHz"],["Current Rating","1.8A"],["DC Resistance(DCR)","40mΩ"]],"x":0}
+{"l":"C53063740","m":"SCBW100505U110T","f":"Yanchuang","p":"0402","t":"e","c":3036,"d":"1.8A 15Ω@100MHz 40mΩ 0402 Ferrite Beads ROHS","a":[["Impedance @ Frequency","15Ω@100MHz"],["Current Rating","1.8A"],["DC Resistance(DCR)","40mΩ"]],"x":0}
 {"l":"C53063741","m":"SCBM321609U220T","f":"Yanchuang","p":"1206","t":"e","c":3036,"d":"15mΩ 22Ω@100MHz 6A ±25% 1206 Ferrite Beads ROHS","a":[["Impedance @ Frequency","22Ω@100MHz"],["Tolerance","±25%"],["Current Rating","6A"],["DC Resistance(DCR)","15mΩ"]],"x":0}
 {"l":"C53063742","m":"SCBE252011A301T","f":"Yanchuang","p":"1008","t":"e","c":3036,"d":"15Ω@100MHz 1008 Ferrite Beads ROHS","a":[["Impedance @ Frequency","15Ω@100MHz"]],"x":0}
 {"l":"C53063743","m":"SCBW100505U301T","f":"Yanchuang","p":"0402","t":"e","c":3036,"d":"300Ω@100MHz 400mA 400mΩ ±25% 0402 Ferrite Beads ROHS","a":[["Impedance @ Frequency","300Ω@100MHz"],["Tolerance","±25%"],["Current Rating","400mA"],["DC Resistance(DCR)","400mΩ"]],"x":0}
@@ -4163,7 +4169,11 @@
 {"l":"C56390363","m":"MZBJPB3225L600T-6A","f":"DMBJ","p":"1210","t":"e","c":3036,"d":"1210 Ferrite Beads ROHS","a":[],"x":0,"n":1}
 {"l":"C56390365","m":"MZBJPB3225L800T-6A","f":"DMBJ","p":"1210","t":"e","c":3036,"d":"1210 Ferrite Beads ROHS","a":[],"x":0,"n":1}
 {"l":"C56390380","m":"MZBJPB3225L102T-2A5","f":"DMBJ","p":"1210","t":"e","c":3036,"d":"1210 Ferrite Beads ROHS","a":[],"x":0,"n":1}
+{"l":"C56390401","m":"MZBJRZ1608L000T","f":"DMBJ","p":"0603","t":"e","c":3036,"d":"0603 Ferrite Beads ROHS","a":[],"x":0,"n":1}
+{"l":"C56390402","m":"MZBJRZ1608L090T","f":"DMBJ","p":"0603","t":"e","c":3036,"d":"0603 Ferrite Beads ROHS","a":[],"x":0,"n":1}
+{"l":"C56390403","m":"MZBJRZ1608L110T","f":"DMBJ","p":"0603","t":"e","c":3036,"d":"0603 Ferrite Beads ROHS","a":[],"x":0,"n":1}
 {"l":"C56390404","m":"MZBJRZ1608L150T","f":"DMBJ","p":"0603","t":"e","c":3036,"d":"0603 Ferrite Beads ROHS","a":[],"x":0,"n":1}
+{"l":"C56390405","m":"MZBJRZ1608L190T","f":"DMBJ","p":"0603","t":"e","c":3036,"d":"0603 Ferrite Beads ROHS","a":[],"x":0,"n":1}
 {"l":"C56390406","m":"MZBJRZ1608L260T","f":"DMBJ","p":"0603","t":"e","c":3036,"d":"0603 Ferrite Beads ROHS","a":[],"x":0,"n":1}
 {"l":"C56390407","m":"MZBJRZ1608L300T","f":"DMBJ","p":"0603","t":"e","c":3036,"d":"0603 Ferrite Beads ROHS","a":[],"x":0,"n":1}
 {"l":"C56390408","m":"MZBJRZ1608L310T","f":"DMBJ","p":"0603","t":"e","c":3036,"d":"0603 Ferrite Beads ROHS","a":[],"x":0,"n":1}
@@ -4184,10 +4194,15 @@
 {"l":"C56390423","m":"MZBJRZ2012L000T","f":"DMBJ","p":"0805","t":"e","c":3036,"d":"0805 Ferrite Beads ROHS","a":[],"x":0,"n":1}
 {"l":"C56390424","m":"MZBJRZ2012L090T","f":"DMBJ","p":"0805","t":"e","c":3036,"d":"0805 Ferrite Beads ROHS","a":[],"x":0,"n":1}
 {"l":"C56390425","m":"MZBJRZ2012L110T","f":"DMBJ","p":"0805","t":"e","c":3036,"d":"0805 Ferrite Beads ROHS","a":[],"x":0,"n":1}
+{"l":"C56390426","m":"MZBJRZ2012L150T","f":"DMBJ","p":"0805","t":"e","c":3036,"d":"0805 Ferrite Beads ROHS","a":[],"x":0,"n":1}
+{"l":"C56390427","m":"MZBJRZ2012L190T","f":"DMBJ","p":"0805","t":"e","c":3036,"d":"0805 Ferrite Beads ROHS","a":[],"x":0,"n":1}
 {"l":"C56390428","m":"MZBJRZ2012L260T","f":"DMBJ","p":"0805","t":"e","c":3036,"d":"0805 Ferrite Beads ROHS","a":[],"x":0,"n":1}
 {"l":"C56390429","m":"MZBJRZ2012L300T","f":"DMBJ","p":"0805","t":"e","c":3036,"d":"0805 Ferrite Beads ROHS","a":[],"x":0,"n":1}
+{"l":"C56390430","m":"MZBJRZ2012L310T","f":"DMBJ","p":"0805","t":"e","c":3036,"d":"0805 Ferrite Beads ROHS","a":[],"x":0,"n":1}
+{"l":"C56390431","m":"MZBJRZ2012L330T","f":"DMBJ","p":"0805","t":"e","c":3036,"d":"0805 Ferrite Beads ROHS","a":[],"x":0,"n":1}
 {"l":"C56390432","m":"MZBJRZ2012L500T","f":"DMBJ","p":"0805","t":"e","c":3036,"d":"0805 Ferrite Beads ROHS","a":[],"x":0,"n":1}
 {"l":"C56390433","m":"MZBJRZ2012L600T","f":"DMBJ","p":"0805","t":"e","c":3036,"d":"0805 Ferrite Beads ROHS","a":[],"x":0,"n":1}
+{"l":"C56390434","m":"MZBJRZ2012L700T","f":"DMBJ","p":"0805","t":"e","c":3036,"d":"0805 Ferrite Beads ROHS","a":[],"x":0,"n":1}
 {"l":"C56390435","m":"MZBJRZ2012L800T","f":"DMBJ","p":"0805","t":"e","c":3036,"d":"0805 Ferrite Beads ROHS","a":[],"x":0,"n":1}
 {"l":"C56390436","m":"MZBJRZ2012L101T","f":"DMBJ","p":"0805","t":"e","c":3036,"d":"0805 Ferrite Beads ROHS","a":[],"x":0,"n":1}
 {"l":"C56390437","m":"MZBJRZ2012L121T","f":"DMBJ","p":"0805","t":"e","c":3036,"d":"0805 Ferrite Beads ROHS","a":[],"x":0,"n":1}
@@ -4200,14 +4215,26 @@
 {"l":"C56390444","m":"MZBJRZ2012L801T","f":"DMBJ","p":"0805","t":"e","c":3036,"d":"0805 Ferrite Beads ROHS","a":[],"x":0,"n":1}
 {"l":"C56390445","m":"MZBJRZ2012L102T","f":"DMBJ","p":"0805","t":"e","c":3036,"d":"0805 Ferrite Beads ROHS","a":[],"x":0,"n":1}
 {"l":"C56390446","m":"MZBJRZ3216L000T","f":"DMBJ","p":"1206","t":"e","c":3036,"d":"1206 Ferrite Beads ROHS","a":[],"x":0,"n":1}
+{"l":"C56390447","m":"MZBJRZ3216L090T","f":"DMBJ","p":"1206","t":"e","c":3036,"d":"1206 Ferrite Beads ROHS","a":[],"x":0,"n":1}
 {"l":"C56390448","m":"MZBJRZ3216L110T","f":"DMBJ","p":"1206","t":"e","c":3036,"d":"1206 Ferrite Beads ROHS","a":[],"x":0,"n":1}
+{"l":"C56390449","m":"MZBJRZ3216L150T","f":"DMBJ","p":"1206","t":"e","c":3036,"d":"1206 Ferrite Beads ROHS","a":[],"x":0,"n":1}
+{"l":"C56390450","m":"MZBJRZ3216L190T","f":"DMBJ","p":"1206","t":"e","c":3036,"d":"1206 Ferrite Beads ROHS","a":[],"x":0,"n":1}
+{"l":"C56390451","m":"MZBJRZ3216L260T","f":"DMBJ","p":"1206","t":"e","c":3036,"d":"1206 Ferrite Beads ROHS","a":[],"x":0,"n":1}
 {"l":"C56390452","m":"MZBJRZ3216L300T","f":"DMBJ","p":"1206","t":"e","c":3036,"d":"1206 Ferrite Beads ROHS","a":[],"x":0,"n":1}
 {"l":"C56390453","m":"MZBJRZ3216L310T","f":"DMBJ","p":"1206","t":"e","c":3036,"d":"1206 Ferrite Beads ROHS","a":[],"x":0,"n":1}
+{"l":"C56390454","m":"MZBJRZ3216L500T","f":"DMBJ","p":"1206","t":"e","c":3036,"d":"1206 Ferrite Beads ROHS","a":[],"x":0,"n":1}
 {"l":"C56390455","m":"MZBJRZ3216L600T","f":"DMBJ","p":"1206","t":"e","c":3036,"d":"1206 Ferrite Beads ROHS","a":[],"x":0,"n":1}
+{"l":"C56390456","m":"MZBJRZ3216L700T","f":"DMBJ","p":"1206","t":"e","c":3036,"d":"1206 Ferrite Beads ROHS","a":[],"x":0,"n":1}
+{"l":"C56390457","m":"MZBJRZ3216L800T","f":"DMBJ","p":"1206","t":"e","c":3036,"d":"1206 Ferrite Beads ROHS","a":[],"x":0,"n":1}
 {"l":"C56390458","m":"MZBJRZ3216L101T","f":"DMBJ","p":"1206","t":"e","c":3036,"d":"1206 Ferrite Beads ROHS","a":[],"x":0,"n":1}
+{"l":"C56390459","m":"MZBJRZ3216L121T","f":"DMBJ","p":"1206","t":"e","c":3036,"d":"1206 Ferrite Beads ROHS","a":[],"x":0,"n":1}
+{"l":"C56390460","m":"MZBJRZ3216L151T","f":"DMBJ","p":"1206","t":"e","c":3036,"d":"1206 Ferrite Beads ROHS","a":[],"x":0,"n":1}
+{"l":"C56390461","m":"MZBJRZ3216L181T","f":"DMBJ","p":"1206","t":"e","c":3036,"d":"1206 Ferrite Beads ROHS","a":[],"x":0,"n":1}
 {"l":"C56390462","m":"MZBJRZ3216L221T","f":"DMBJ","p":"1206","t":"e","c":3036,"d":"1206 Ferrite Beads ROHS","a":[],"x":0,"n":1}
 {"l":"C56390463","m":"MZBJRZ3216L301T","f":"DMBJ","p":"1206","t":"e","c":3036,"d":"1206 Ferrite Beads ROHS","a":[],"x":0,"n":1}
+{"l":"C56390464","m":"MZBJRZ3216L501T","f":"DMBJ","p":"1206","t":"e","c":3036,"d":"1206 Ferrite Beads ROHS","a":[],"x":0,"n":1}
 {"l":"C56390465","m":"MZBJRZ3216L601T","f":"DMBJ","p":"1206","t":"e","c":3036,"d":"1206 Ferrite Beads ROHS","a":[],"x":0,"n":1}
+{"l":"C56390467","m":"MZBJRZ3216L102T","f":"DMBJ","p":"1206","t":"e","c":3036,"d":"1206 Ferrite Beads ROHS","a":[],"x":0,"n":1}
 {"l":"C56396533","m":"BLM31KG-601T40","f":"MetalLions","p":"1206","t":"e","c":3036,"d":"1206 Ferrite Beads ROHS","a":[],"x":0,"n":1}
 {"l":"C56435053","m":"FBC1005-601Y","f":"Linekey","p":"0402","t":"e","c":3036,"d":"0402 Ferrite Beads ROHS","a":[],"x":0,"n":1}
 {"l":"C56506487","m":"APBE4516-800WTD13","f":"APV","p":"1806","t":"e","c":3036,"d":"1806 Ferrite Beads ROHS","a":[],"x":0,"n":1}

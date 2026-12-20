@@ -295,6 +295,7 @@
 {"l":"C574126","m":"1-643067-0","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C574195","m":"31819","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C574226","m":"641777-1","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
+{"l":"C574227","m":"643075-2","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C574292","m":"1-1469491-2","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"-55℃~+105℃ 1A 50V 7 - Connector Accessories ROHS","a":[["Operating Temperature","-55℃~+105℃"],["Number of Rows","7"],["Voltage Rating","50V"],["Current Rating","1A"]],"x":0}
 {"l":"C574347","m":"1744544-3","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C574442","m":"1-640724-0","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
@@ -405,6 +406,7 @@
 {"l":"C591472","m":"62307-2","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C591969","m":"0462-201-16141","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C592187","m":"1027-017-1200","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"Mounting hardware - Connector Accessories ROHS","a":[["Type","Mounting hardware"]],"x":0}
+{"l":"C592634","m":"499252-1","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C592649","m":"344261-1","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C592820","m":"1587724-1","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C592857","m":"2005319-3","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
@@ -1346,10 +1348,12 @@
 {"l":"C20466477","m":"2302452-3","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C20471017","m":"6648236-1","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C20472453","m":"1011-240-0605","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
+{"l":"C20485237","m":"DTM12S-BT-BK","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C20489193","m":"DTP4P-BT","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C20489832","m":"2388278-3","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C20490243","m":"2298509-1","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C20493577","m":"2177526-4","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
+{"l":"C20502712","m":"1011-244-0805","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C20503241","m":"2287497-1","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"1 Sealing plug - Connector Accessories ROHS","a":[["Type","Sealing plug"],["Number of Pins","1"]],"x":0}
 {"l":"C20505510","m":"2371245-1","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C20507551","m":"2363714-1","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
@@ -1370,6 +1374,7 @@
 {"l":"C20539198","m":"HC-VYH-4S-05","f":"HCTL","p":"Plugin,P=6.5mm","t":"e","c":3287,"d":"4 Holder VYH Plugin,P=6.5mm Connector Accessories ROHS","a":[["Type","Holder"],["Reference Series","VYH"],["Number of Pins","4"]],"x":0}
 {"l":"C20547897","m":"DT12-L012-GKT","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C20548621","m":"132-NUT SMA GLD","f":"Amphenol ICC","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
+{"l":"C20567946","m":"1011-248-1205","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C20569250","m":"2298126-1","f":"TE Connectivity","p":"-","t":"e","c":3287,"d":"- Connector Accessories ROHS","a":[],"x":0}
 {"l":"C20608139","m":"XD-VL-1S","f":"chxunda","p":"P=6.2mm","t":"e","c":3287,"d":"1 Holder VL P=6.2mm Connector Accessories ROHS","a":[["Type","Holder"],["Reference Series","VL"],["Number of Pins","1"]],"x":0}
 {"l":"C20608140","m":"XD-VL-2S","f":"chxunda","p":"P=6.2mm","t":"e","c":3287,"d":"2 Holder VL P=6.2mm Connector Accessories ROHS","a":[["Type","Holder"],["Reference Series","VL"],["Number of Pins","2"]],"x":0}
