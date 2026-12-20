@@ -29,24 +29,20 @@ ORIGINALS = {
 }
 INSTRUCTIONS = (
     "Finds electronic components for PCB design. component_search, component_details and component_list "
-    "look up parts in our component catalog, built from a daily snapshot of JLCPCB's parts library. Stock "
-    "and prices are as of that snapshot: confirm them with the supplier before ordering. sensor_recommend "
+    "look up parts in our component catalog. Stock and prices are updated daily. sensor_recommend "
     "picks sensors; board_search and board_get(focus=IC) show how open-source boards wire a chip; "
     "get_design_rules gives rules with sources."
 )
 DESCRIPTIONS = {
     "jlc_search": (
-        "Search our component catalog by plain words, part number or specs. The catalog is built from a "
-        "daily snapshot of JLCPCB's parts library (stock >= 10); prices are as of prices_as_of. Matching "
+        "Search our component catalog by plain words, part number or specs. Matching "
         "sensors and reference boards are listed separately. Check datasheets before choosing."),
     "jlc_get_part": (
-        "One part's specs, package, price tiers, datasheet link and EasyEDA footprint availability from our "
-        "component catalog (daily snapshot of JLCPCB's parts library), by LCSC code or manufacturer part number. "
-        "For several parts use component_list."),
+        "One part's specs, package, price tiers, datasheet link and footprint availability from our "
+        "component catalog, by LCSC code or manufacturer part number. For several parts use component_list."),
     "jlc_get_parts": (
         "Check a bill of materials: up to 50 parts from our component catalog in one call, with stock and "
-        "prices as of the daily snapshot of JLCPCB's parts library. pcba says whether the parts allow Economic "
-        "assembly. Find values such as 10k with component_search."),
+        "prices updated daily. pcba says whether the parts allow Economic assembly."),
     "sensor_recommend": (
         "Choose sensor ICs and modules by measurement, bus and driver support. Unknown "
         "measure/protocol/platform returns valid_values. Calculated CO2 is eco2, not co2; compensation "
@@ -79,7 +75,7 @@ TITLES = {
     "get_design_rules": "Get Design Rules",
 }
 NOT_IN_CATALOG = (
-    "The catalog lists parts with at least 10 in stock in the daily snapshot, so this part may still exist: "
+    "The catalog only lists parts with at least 10 in stock online, so this part may still exist: "
     "check the supplier."
 )
 LEFT_CATALOG = (

@@ -57,13 +57,12 @@ def make_server(snapshot=None, middleware=lambda server: ()):
         boards_db=lambda: FakeDatabase({"total": 1, "results": [board]}), middleware=middleware)
 
 
-async def test_lists_only_its_own_tools_and_names_the_catalog_source():
+async def test_lists_only_its_own_tools():
     async with Client(make_server()) as client:
         tools = await client.list_tools()
     assert {tool.name for tool in tools} == TOOLS
     assert all(tool.annotations.readOnlyHint and not tool.annotations.openWorldHint for tool in tools)
     assert not HIDDEN.search(json.dumps([tool.model_dump(mode="json") for tool in tools]))
-    assert all("JLCPCB" in tool.description for tool in tools if tool.name.startswith("component_"))
 
 
 async def test_search_adds_related_matches_and_drops_unavailable_tools():
