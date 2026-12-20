@@ -39,7 +39,7 @@ DESCRIPTIONS = {
         "sensors and reference boards are listed separately. Check datasheets before choosing."),
     "jlc_get_part": (
         "One part's specs, package, price tiers, datasheet link and footprint availability from our "
-        "component catalog, by LCSC code or manufacturer part number. For several parts use component_list."),
+        "component catalog, by LCSC code or manufacturer part number."),
     "jlc_get_parts": (
         "Check a bill of materials: up to 50 parts from our component catalog in one call, with stock and "
         "prices updated daily. pcba says whether the parts allow Economic assembly."),
@@ -49,7 +49,7 @@ DESCRIPTIONS = {
         "inputs aren't measurements."),
     "board_search": (
         "Find open-source reference boards: component for an IC's wiring, query for a function, tag to "
-        "browse. board_get(slug, focus=IC) shows pin-by-pin connections; 2+ boards add component consensus."),
+        "browse. When 2+ boards use the component, results add how they usually wire it."),
     "board_get": (
         "One reference board's details; focus returns one part's pin neighborhood and cross-board consensus."),
     "get_design_rules": (
@@ -64,6 +64,7 @@ ARGUMENT_TEXT = {
             "results' specs; a name that doesn't apply returns suggestions. Unitless uses V, A, ohms, F, H, Hz, W, "
             "mm, bytes. Repeated = on one spec is OR; = on a range means it includes the value."),
     },
+    "board_get": {"slug": "A board's slug, as in search results; max 200 characters."},
 }
 TITLES = {
     "jlc_search": "Search Components",

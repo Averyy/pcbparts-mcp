@@ -63,6 +63,9 @@ async def test_lists_only_its_own_tools():
     assert {tool.name for tool in tools} == TOOLS
     assert all(tool.annotations.readOnlyHint and not tool.annotations.openWorldHint for tool in tools)
     assert not HIDDEN.search(json.dumps([tool.model_dump(mode="json") for tool in tools]))
+    for tool in tools:
+        text = tool.description + json.dumps(tool.inputSchema)
+        assert not [other for other in TOOLS - {tool.name} if other in text], tool.name
 
 
 async def test_search_adds_related_matches_and_drops_unavailable_tools():
