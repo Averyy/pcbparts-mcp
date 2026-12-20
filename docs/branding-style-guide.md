@@ -169,7 +169,7 @@ At 620px and below, give the headline, strapline, command, arc and search room t
 
 ### Code blocks and client tabs
 
-Use JetBrains Mono in `--pcb-code` on `--pcb-inset`. A copper underline marks the active tab. At 620px and below, the five tabs stay on one line and horizontal scrolling snaps to a tab. Fades and tappable chevrons appear at edges with more tabs. The chevrons scroll without changing the selected client. Left and Right wrap, and Home and End move to the first and last client. All instructions remain visible without JavaScript.
+Use JetBrains Mono in `--pcb-code` on `--pcb-inset`. A copper underline marks the active tab. At 620px and below, the six tabs stay on one line and horizontal scrolling snaps to a tab. Fades and tappable chevrons appear at edges with more tabs. The chevrons scroll without changing the selected client. Left and Right wrap, and Home and End move to the first and last client. All instructions remain visible without JavaScript.
 
 ### Bento Cards
 - Background: `--pcb-card`

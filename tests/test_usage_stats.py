@@ -261,6 +261,7 @@ class TestUsageStats:
             "lcsc_lookups": {}, "distributor_apps": {}, "distributor_limits": {},
             "datasheet_links": dict.fromkeys(stats.DATASHEET_LINK_EVENTS, 0),
             "website": dict.fromkeys(stats.WEBSITE_EVENTS, 0),
+            "server_calls": dict.fromkeys(stats.SERVERS, 0),
             "lifecycle_inputs": dict.fromkeys(stats.LIFECYCLE_INPUT_FORMS, 0),
             "db_waits": {"jobs": 0, "waited": 0, "longest_ms": 0, "waited_hours": [0] * 24,
                          "longest_ms_hours": [0] * 24,

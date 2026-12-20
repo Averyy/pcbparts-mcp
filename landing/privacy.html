@@ -216,7 +216,7 @@
         <main>
             <div class="zone">Legal</div>
             <h1>Privacy Policy</h1>
-            <p class="updated">Effective December 15, 2026</p>
+            <p class="updated">Effective December 20, 2026</p>
 
             <div class="summary">
                 <ul>
@@ -224,13 +224,13 @@
                     <li>We use what your AI assistant sends a tool (search text, part numbers, filters) to answer that call. We keep text from searches and lookups that found nothing or failed for 7 days to fix search.</li>
                     <li>We count popular search words once enough different callers use them. Usage counts and diagnostic records are private, except three totals our homepage shows: tool calls, estimated daily users and median response time.</li>
                     <li>Your IP address is used for rate limiting and abuse prevention. When you use us through a hosted AI app such as ChatGPT or claude.ai, the address we see is that company's server, not yours. Our logs keep it only in hourly summaries of Mouser and DigiKey lookups and of requests turned away by our rate limit, and it is never stored in our usage statistics.</li>
-                    <li>To answer some calls our server sends part numbers or search text, never your IP address, to JLCPCB, LCSC, EasyEDA, Mouser, DigiKey or SamacSys. Links in our answers open providers' sites; short datasheet links pass through this server and redirect there.</li>
+                    <li>To answer some calls our server sends part numbers or search text, never your IP address, to JLCPCB, LCSC, EasyEDA, Mouser, DigiKey or SamacSys. Links in our answers open providers' sites; short datasheet links pass through this server and redirect there. Tool calls to the smaller PCB design server send nothing to these companies.</li>
                     <li>We don't sell or share data for advertising, and we don't use it to train AI models.</li>
                 </ul>
             </div>
 
             <h2>Who we are and what this covers</h2>
-            <p>PCB Parts MCP is an independent, open-source project run by Avery Levitt ("we", "us"). This policy covers the hosted service we run: the website at <a href="https://pcbparts.dev">pcbparts.dev</a> and the MCP server at <code>https://pcbparts.dev/mcp</code>, including when you use it through a connector in Claude, ChatGPT, Grok Build or any other MCP client.</p>
+            <p>PCB Parts MCP is an independent, open-source project run by Avery Levitt ("we", "us"). This policy covers the hosted service we run: the website at <a href="https://pcbparts.dev">pcbparts.dev</a> and the MCP servers at <code>https://pcbparts.dev/mcp</code> and <code>https://pcbparts.dev/mcp-design</code> (our smaller <a href="/design.html">PCB design server</a>), including when you use it through a connector in Claude, ChatGPT, Grok Build or any other MCP client.</p>
             <p>The <a href="https://github.com/Averyy/pcbparts-mcp">source code</a> is public, so you can check everything described here. If you or your organization run your own copy of the server, that copy is not covered by this policy; whoever runs it is responsible for it.</p>
 
             <h2>What we collect and why</h2>
@@ -284,6 +284,7 @@
                 <li><strong>Mouser Electronics</strong> and <strong>DigiKey</strong> for part lookups</li>
                 <li><strong>SamacSys ComponentSearchEngine</strong> for ECAD models and KiCad files</li>
             </ul>
+            <p>The PCB design server at <code>https://pcbparts.dev/mcp-design</code> answers every tool call from our own databases, so it sends nothing to these providers and uses no Mouser, DigiKey or SamacSys lookups. The one exception isn't a tool call: opening a short datasheet link from its answers makes our server ask JLCPCB or LCSC for that file, as described below.</p>
             <p>Our answers also contain links, such as datasheets, LCSC product pages, manufacturers' datasheets and reference-board sources on GitHub. Our short datasheet links (<code>pcbparts.dev/mcp/datasheet/…</code>) redirect to the PDF on JLCPCB's servers or, when JLCPCB has none, to the manufacturer's datasheet or LCSC's PDF. Opening any of these links connects your browser or AI assistant directly to that site, which then sees the address of whatever opened it: your own, or your AI app's server.</p>
             <p>Each provider handles the requests it receives under its own privacy policy. Our server runs on a rented virtual server whose hosting provider can technically access the machine. We may also disclose information if the law requires it.</p>
             <p>Your AI assistant (for example Claude, ChatGPT or Grok Build) is run by a separate company, and its own privacy policy covers your conversations with it.</p>

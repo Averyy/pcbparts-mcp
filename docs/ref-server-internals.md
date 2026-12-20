@@ -4,6 +4,27 @@ Reference notes on how the server's limits, stored data and statistics work, mov
 (which holds rules only). Read the section you need when working in that area; the code and its
 comments are the source of truth, and `CHANGELOG.md` has the history.
 
+## The PCB design server at `/mcp-design` (0.11.3)
+
+`directory_server.py` is a second FastMCP server in the same app, for Anthropic's connector directory. It has
+seven tools and makes no live, Mouser, DigiKey or SamacSys request:
+
+| Tool | Runs |
+|---|---|
+| `component_search` | `jlc_search`, plus up to 3 matching sensors and 3 boards on the first page |
+| `component_details` | `jlc_get_part`'s snapshot reply only; no `live` argument |
+| `component_list` | `jlc_get_parts` |
+| `sensor_recommend`, `board_search`, `board_get`, `get_design_rules` | the same tools |
+
+`RenamedTools` turns a call's public name into the original before any other middleware sees it, so argument
+aliases, `/mcp/stats` and the call log count it under the original tool. `server_calls` in `/mcp/stats` splits the
+same calls by address: `full` (`/mcp`) and `design`. A name this server doesn't have counts as `unknown`. On the way out it renames tools in hints
+and errors, drops sentences about tools or live lookups this server doesn't have, and removes `lifecycle`, which
+comes from Mouser and DigiKey. `datasheet_pdf` links point to `/mcp/datasheet/<lcsc>`, which asks JLCPCB for the
+file only when someone opens the link. A tool added to `server.py` isn't exposed here unless it's added to
+`create_directory_server`'s handlers. The address is `DIRECTORY_MCP_PATH` in `config.py`. Its setup
+page is `landing/design.html`.
+
 ## Call log, failed queries and popular terms (0.10.5)
 
 `CALL_LOG_DIR` enables two private stores (`/app/cache/call-log` in Docker; empty disables both).

@@ -34,7 +34,7 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse, RedirectResponse
 from starlette.routing import Route
 
-from . import __version__, call_log, catalog_web, file_logging, platform_ranges, stats
+from . import __version__, call_log, catalog_web, directory_server, file_logging, platform_ranges, stats
 # Re-export the classifiers for existing imports and tests.
 from .tool_outcomes import (
     _NOT_FOUND_ERRORS, _BAD_REQUEST_ERRORS, _ERROR_KINDS, _NOT_FOUND_REASONS,
@@ -54,7 +54,7 @@ from .config import (
     DISTRIBUTOR_DAILY_LIMIT, DISTRIBUTOR_DAILY_PER_ADDRESS, DISTRIBUTOR_BLOCKED_ADDRESSES, DIGIKEY_PER_MINUTE,
     MOUSER_PER_MINUTE, MAX_ALTERNATIVES,
     clamp_limit, MAX_LIST_PARAM_ITEMS, MAX_MEASURE_ITEMS, MAX_REQUEST_BODY_BYTES,
-    ALLOWED_HOSTS, ALLOWED_ORIGINS, EASYEDA_STORE_PATH, DISTRIBUTOR_QUOTA_PATH, USAGE_STATS_PATH,
+    ALLOWED_HOSTS, ALLOWED_ORIGINS, DIRECTORY_MCP_PATH, EASYEDA_STORE_PATH, DISTRIBUTOR_QUOTA_PATH, USAGE_STATS_PATH,
     CSE_STORE_PATH, DISTRIBUTOR_STORE_PATH, LIFECYCLE_MAX_PARTS, GET_PARTS_MAX_ITEMS, GET_PARTS_MAX_MATCHES,
     CALL_LOG_DIR, STATS_TOKEN,
 )
@@ -651,6 +651,9 @@ def _counted_tool(name: Any) -> str:
 class UsageStatsMiddleware(FastMCPMiddleware):
     """Counts tool calls and connecting apps for /mcp/stats (stats.py). Counting never breaks a call."""
 
+    def __init__(self, server: str = "full"):
+        self.server = server
+
     async def on_initialize(self, context, call_next):
         try:
             client_info = context.message.params.clientInfo
@@ -671,9 +674,9 @@ class UsageStatsMiddleware(FastMCPMiddleware):
             try:
                 result = await call_next(context)
             except Exception as e:
-                self._record(context, start, error=e)
+                self._record(context, start, error=e, server=self.server)
                 raise
-            self._record(context, start, result=result)
+            self._record(context, start, result=result, server=self.server)
             return result
         finally:
             if tool_token is not None:
@@ -682,7 +685,8 @@ class UsageStatsMiddleware(FastMCPMiddleware):
                 _observe("reset notes", stats.call_notes.reset, token)
 
     @staticmethod
-    def _record(context, start: float, result: Any = None, error: Exception | None = None) -> None:
+    def _record(context, start: float, result: Any = None, error: Exception | None = None,
+                server: str = "full") -> None:
         try:
             outcome = _exception_outcome(error) if error is not None else _call_outcome(result)
             content = getattr(result, "structured_content", None)
@@ -709,7 +713,7 @@ class UsageStatsMiddleware(FastMCPMiddleware):
                 pass
             blocked = outcome == "rate_limited" and notes.get("address_blocked") is True
             _observe("call counts", stats.usage.record_call, tool, outcome, ms, caller,
-                     reason=reason, app=app, bad_request_reason=bad_reason, blocked=blocked)
+                     reason=reason, app=app, bad_request_reason=bad_reason, blocked=blocked, server=server)
             _observe("call log", call_log.recorder.record, tool, outcome, reason, bad_reason, ms, app, platform,
                      args, content, notes, stats.usage.tool_params.get(tool, set()), caller=caller)
             _observe("popular terms", stats.usage.record_terms, tool, outcome, args.get("query"),
@@ -968,6 +972,9 @@ def _without_surrogates(value: Any) -> Any:
 class ArgumentAliasMiddleware(FastMCPMiddleware):
     """Accepts ARGUMENT_ALIASES in tool calls. Never breaks a call: on any surprise the call goes on as sent."""
 
+    def __init__(self, server: FastMCP | None = None):
+        self.server = server
+
     async def on_call_tool(self, context, call_next):
         try:
             message = context.message
@@ -991,8 +998,10 @@ class ArgumentAliasMiddleware(FastMCPMiddleware):
             # Counted by UsageStatsMiddleware (inside this one) with its usual label first.
             try:
                 tool = context.message.name
-                params = stats.usage.tool_params.get(tool) or next(
-                    (set(t.parameters.get("properties", {})) for t in await mcp.list_tools(run_middleware=False)
+                declared = None if self.server else stats.usage.tool_params.get(tool)
+                params = declared or next(
+                    (set(t.parameters.get("properties", {}))
+                     for t in await (self.server or mcp).list_tools(run_middleware=False)
                      if t.name == tool), set())
                 clearer = _unknown_argument_error(tool, context.message.arguments, error, params)
             except Exception:
@@ -3141,8 +3150,8 @@ def _live_failed_note(part: dict[str, Any], data_as_of: str | None, slow: bool =
     return f"{lead}, so this is the daily snapshot of {_snapshot_date(data_as_of)} (stock >= 10 then). {again}"
 
 
-async def _part_from_database(code: str, live_error: str | None = None,
-                              gone: bool | None = None) -> dict[str, Any] | None:
+async def _part_from_database(code: str, live_error: str | None = None, gone: bool | None = None,
+                              need_tiers: bool = True) -> dict[str, Any] | None:
     """jlc_get_part(lcsc=code)'s reply from the database alone, with no request of any kind: the
     snapshot's part with the live reply's field names for what the snapshot has (every price
     break in prices when loaded, this server's datasheet_pdf link unless JLCPCB lists no
@@ -3151,11 +3160,12 @@ async def _part_from_database(code: str, live_error: str | None = None,
     With live_error (the live lookup failed): marked live_failed, with that error and a note
     instead of the hint, and a part kept after it left the snapshot (gone) answers too. None when
     the database has neither, or can't be read; without live_error also when the database has no
-    price tiers (price_tiers_as_of None), so the live reply gives every tier, as before 0.10.2."""
+    price tiers (price_tiers_as_of None), so the live reply gives every tier, as before 0.10.2;
+    need_tiers=False answers anyway, for the directory server, which makes no live request."""
     db, client = get_db(), _client
 
     def read() -> tuple[Any, ...]:
-        if live_error is None and db.price_tiers_as_of() is None:
+        if need_tiers and live_error is None and db.price_tiers_as_of() is None:
             return None, None, None, None, None, None
         part = db.get_part_snapshot(code, gone=live_error is not None if gone is None else gone)
         listed = part is not None and not part.get("gone")
@@ -4624,6 +4634,20 @@ def create_app():
     app.routes.append(catalog_web.search_route(jlc_search))
     app.routes.append(catalog_web.history_route())
     app.routes.append(catalog_web.usage_route())
+
+    directory = directory_server.create_directory_server(
+        version=__version__,
+        search=jlc_search,
+        get_part=jlc_get_part,
+        part_from_database=_part_from_database,
+        get_parts=jlc_get_parts,
+        design_tools=(sensor_recommend, board_search, board_get, get_design_rules),
+        sensor_db=get_sensor_db,
+        boards_db=get_boards_db,
+        middleware=lambda server: (ArgumentAliasMiddleware(server), UsageStatsMiddleware("design")),
+    )
+    directory_server.add_to_app(app, directory, DIRECTORY_MCP_PATH,
+                                allowed_hosts=ALLOWED_HOSTS, allowed_origins=ALLOWED_ORIGINS)
 
     return app
 

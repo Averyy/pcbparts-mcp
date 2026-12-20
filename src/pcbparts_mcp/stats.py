@@ -219,6 +219,7 @@ HOURLY_SINCE_0_10_1 = ("failed_hours", "refused_hours")
 # nothing answered instead: the error)
 LCSC_LOOKUP_TOOLS = ("jlc_get_part", "jlc_stock_check")
 LCSC_LOOKUP_EVENTS = ("snapshot", "live", "fallback", "live_failed")
+SERVERS = ("full", "design")
 # From 0.10.2, per day (None on days saved before): calls to the tools that ask Mouser and DigiKey,
 # by app (the name it sent with initialize, cleaned and capped per tool as in apps): calls, and how
 # many of them were rate_limited (the call's outcome), and from 0.10.21 how many of those the block
@@ -402,7 +403,7 @@ def _new_day() -> dict[str, Any]:
             "upstream": {}, "parts_asked": {}, "per_ip_refusals": {}, "restarts": 0,
             **{field: [0] * 24 for field in HOURLY_SINCE_0_10_1}, "lcsc_lookups": {}, "distributor_apps": {},
             "distributor_limits": {}, "datasheet_links": dict.fromkeys(DATASHEET_LINK_EVENTS, 0),
-            "website": dict.fromkeys(WEBSITE_EVENTS, 0), "db_waits": _new_db_waits(), "lifecycle_inputs": dict.fromkeys(LIFECYCLE_INPUT_FORMS, 0),
+            "website": dict.fromkeys(WEBSITE_EVENTS, 0), "server_calls": dict.fromkeys(SERVERS, 0), "db_waits": _new_db_waits(), "lifecycle_inputs": dict.fromkeys(LIFECYCLE_INPUT_FORMS, 0),
             **{field: {} for field in SINCE_0_10_5}, "starts": [], "addresses": _new_addresses(),
             "jlcpcb_slot_waits": _new_db_waits(components=False), "db_jobs": _new_db_jobs()}
 
@@ -544,6 +545,9 @@ def _clean_day(day: dict) -> dict[str, Any]:
     links = day.get("datasheet_links")
     clean["datasheet_links"] = ({event: _int(links.get(event)) for event in DATASHEET_LINK_EVENTS}
                                 if isinstance(links, dict) else None)
+    servers = day.get("server_calls")
+    clean["server_calls"] = ({server: _int(servers.get(server)) for server in SERVERS}
+                             if isinstance(servers, dict) else None)
     site = day.get("website")
     clean["website"] = ({event: _int(site.get(event)) for event in WEBSITE_EVENTS}
                         if isinstance(site, dict) else None)
@@ -792,6 +796,8 @@ class UsageStats:
             day["datasheet_links"] = dict.fromkeys(DATASHEET_LINK_EVENTS, 0)
         if day["website"] is None:
             day["website"] = dict.fromkeys(WEBSITE_EVENTS, 0)
+        if day["server_calls"] is None:
+            day["server_calls"] = dict.fromkeys(SERVERS, 0)
         if day["db_waits"] is None:
             day["db_waits"] = _new_db_waits()
         if day["jlcpcb_slot_waits"] is None:  # a day saved before 0.10.15: count from now on
@@ -813,12 +819,13 @@ class UsageStats:
 
     def record_call(self, tool: str, outcome: str, ms: float, caller: str | None = None,
                     reason: str | None = None, app: str | None = None,
-                    bad_request_reason: str | None = None, blocked: bool = False) -> None:
+                    bad_request_reason: str | None = None, blocked: bool = False, server: str = "full") -> None:
         """One tool call. outcome is one of OUTCOMES (anything else counts as "failed"). caller is
         an IP, counted but not kept. reason says why it found nothing or failed: one of REASONS
         (anything else counts as "other"), on the same day as the call so the two add up. app: the
         app behind the call (None: not known). bad_request_reason is separate from reasons. blocked:
-        the block list held back the call's lookups (counted only for a rate_limited distributor tool call)."""
+        the block list held back the call's lookups (counted only for a rate_limited distributor tool call).
+        server: one of SERVERS, the address the call came in on."""
         if self.tools is not None and tool not in self.tools:
             tool = "unknown"
         now = self._now()  # one reading for date and hour
@@ -826,6 +833,8 @@ class UsageStats:
         day = self._day(now)
         counts = day["tools"].setdefault(tool, dict.fromkeys(TOOL_COUNTS, 0))
         counts["calls"] += 1
+        if server in SERVERS:
+            day["server_calls"][server] += 1
         outcome = outcome if outcome in OUTCOMES else "failed"
         counts[outcome] += 1
         counts["ms"] += round(ms)
@@ -1198,6 +1207,7 @@ class UsageStats:
         unsplit_limits: set[tuple[str, str]] = set()  # (distributor, path count) some listed day held or refused without
         total_datasheet_links = dict.fromkeys(DATASHEET_LINK_EVENTS, 0)
         total_website = dict.fromkeys(WEBSITE_EVENTS, 0)
+        total_server_calls = dict.fromkeys(SERVERS, 0)
         total_db_waits = _new_db_waits()
         total_slot_waits = _new_db_waits(components=False)
         total_db_jobs = None  # None until a listed day has db_jobs (0.10.22)
@@ -1223,6 +1233,8 @@ class UsageStats:
                 _add_db_jobs(total_db_jobs, day["db_jobs"])
             for event, count in (day["datasheet_links"] or {}).items():
                 total_datasheet_links[event] += count
+            for server, count in (day["server_calls"] or {}).items():
+                total_server_calls[server] += count
             for event, count in (day["website"] or {}).items():
                 total_website[event] += count
             for name, counts in (day["distributor_limits"] or {}).items():
@@ -1301,6 +1313,7 @@ class UsageStats:
                 "distributor_limits": day["distributor_limits"],
                 "datasheet_links": day["datasheet_links"],
                 "website": day["website"],
+                "server_calls": day["server_calls"],
                 "db_waits": day["db_waits"],
                 "jlcpcb_slot_waits": day["jlcpcb_slot_waits"],
                 "db_jobs": day["db_jobs"],
@@ -1432,6 +1445,8 @@ class UsageStats:
                       "datasheet_links (from 0.10.3; null before): visits to datasheet_pdf links: reused (no "
                       "JLCPCB request), signed (one was made), waited (of those, after waiting for a slot), "
                       "refused (429), failed (502), not_found (404). "
+                      "server_calls (from 0.11.3; null before): the same tool calls by address: full (/mcp) and "
+                      "design (/mcp-design, whose calls count in tools under the full server's tool names). "
                       "website (from 0.11.0; null before): requests from the pcbparts.dev website, labels only (no "
                       "search text, code or page address). Searches answered (200 or 304), by the page that sent them: "
                       "search_home_demo (the homepage's automatic demo and its preset parts), search_home_typed (sent "
@@ -1512,6 +1527,7 @@ class UsageStats:
                 "distributor_limits": total_distributor_limits,
                 "datasheet_links": total_datasheet_links,
                 "website": total_website,
+                "server_calls": total_server_calls,
                 "db_waits": total_db_waits,
                 "jlcpcb_slot_waits": total_slot_waits,
                 "db_jobs": total_db_jobs,

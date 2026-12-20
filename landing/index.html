@@ -54,7 +54,7 @@ try {
 <link rel="preload" as="fetch" href="/mcp/catalog/search?q=ESP32-S3-WROOM-1" crossorigin>
 <link rel="preload" as="font" href="/home/assets/ibm-plex-sans.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="/home/assets/space-mono.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/home/home.css?v=9fc260b824b7">
+<link rel="stylesheet" href="/home/home.css?v=a4c01219efbd">
 <link rel="stylesheet" href="/home/chrome.css?v=74a2a1ccaeec">
 <noscript><style>.parts,#demo,.choices,.example,[data-copy],.cta,footer button{display:none!important}.method[hidden]{display:block!important}</style></noscript>
 <script defer src="/home/home.js?v=de7255f4ff91"></script>
@@ -288,6 +288,7 @@ try {
   <div class="clients">
     <div id="client-tabs" class="choices" aria-label="Choose an assistant" role="tablist">
       <button id="tab-cli" role="tab" aria-controls="cli" aria-selected="true">Claude Code</button>
+      <button id="tab-chatgpt" role="tab" aria-controls="chatgpt" aria-selected="false" tabindex="-1">ChatGPT</button>
       <button id="tab-codex" role="tab" aria-controls="codex" aria-selected="false" tabindex="-1">Codex</button>
       <button id="tab-antigravity" role="tab" aria-controls="antigravity" aria-selected="false" tabindex="-1">Antigravity</button>
       <button id="tab-desktop" role="tab" aria-controls="desktop" aria-selected="false" tabindex="-1">Claude Desktop</button>
@@ -300,6 +301,11 @@ try {
       <div class="copyline"><code>claude mcp add <span>--transport</span> http pcbparts <span>https://pcbparts.dev/mcp</span></code><button data-copy>Copy</button></div>
       <p>To use it across all your projects, install for your user instead.</p>
       <div class="copyline"><code>claude mcp add <span>-s user</span> <span>--transport</span> http pcbparts <span>https://pcbparts.dev/mcp</span></code><button data-copy>Copy</button></div>
+    </div>
+    <div id="chatgpt" class="method" role="tabpanel" aria-labelledby="tab-chatgpt" tabindex="0" hidden>
+      <p>Open PCB Parts in the ChatGPT plugin directory and connect it.</p>
+      <a class="open-plugin" href="https://chatgpt.com/plugins/plugin_asdk_app_6b141058d5788191a469f941874acc8d" target="_blank" rel="noopener">Open in ChatGPT <svg aria-hidden="true"><use href="#out"/></svg></a>
+      <p>Then type <strong>@PCB Parts</strong> in a new chat to use it.</p>
     </div>
     <div id="codex" class="method" role="tabpanel" aria-labelledby="tab-codex" tabindex="0" hidden>
       <p>Run this in your terminal to add PCB Parts MCP to Codex.</p>

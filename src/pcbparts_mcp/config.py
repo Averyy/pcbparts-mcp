@@ -166,6 +166,8 @@ ALLOWED_HOSTS = [h.strip() for h in os.getenv("MCP_ALLOWED_HOSTS", "pcbparts.dev
 # Server-side clients (Claude Code, claude.ai) send no Origin header and are unaffected.
 ALLOWED_ORIGINS = [f"https://{h}" for h in ALLOWED_HOSTS]
 
+DIRECTORY_MCP_PATH = "/mcp-design"
+
 # JLCPCB API endpoints
 JLCPCB_SEARCH_URL = "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList"
 JLCPCB_DETAIL_URL = "https://cart.jlcpcb.com/shoppingCart/smtGood/getComponentDetail"

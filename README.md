@@ -1,6 +1,6 @@
 # PCB Parts MCP Server
 
-MCP server that gives Claude, Grok Build and other AI assistants electronic component data from JLCPCB, Mouser and DigiKey: parametric search over 650K+ in-stock JLCPCB parts, live stock and pricing on all three, pinouts, reference boards, sensor picks and design rules. No API key required.
+MCP server that gives Claude, ChatGPT, Grok Build and other AI assistants electronic component data from JLCPCB, Mouser and DigiKey: parametric search over 650K+ in-stock JLCPCB parts, live stock and pricing on all three, pinouts, reference boards, sensor picks and design rules. No API key required.
 
 **Website:** [pcbparts.dev](https://pcbparts.dev) · **Endpoint:** `https://pcbparts.dev/mcp`
 
@@ -31,6 +31,10 @@ To skip the approval prompt on every call, add this to `~/.claude/settings.json`
   }
 }
 ```
+
+### ChatGPT
+
+Open [PCB Parts in the ChatGPT plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6b141058d5788191a469f941874acc8d), connect it, then type `@PCB Parts` in a new chat.
 
 ### Codex
 

@@ -23,7 +23,7 @@ GROUPS = {
     "sensors": "Home sensors",
     "analog": "Analog & drivers",
 }
-LANDING_PAGES = ("index.html", "privacy.html", "terms.html")
+LANDING_PAGES = ("index.html", "design.html", "privacy.html", "terms.html")
 SHARED_ASSETS = re.compile(r"/home/((?:home|chrome)\.(?:css|js))(?:\?v=\w+)?")
 CHROME_BLOCKS = (
     re.compile(r'<header class="site-header">.*?</header>', re.DOTALL),

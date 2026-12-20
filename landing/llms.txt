@@ -10,6 +10,7 @@
 ## Setup
 
 - Claude Code: `claude mcp add -s user --transport http pcbparts https://pcbparts.dev/mcp`
+- ChatGPT: connect the PCB Parts plugin at https://chatgpt.com/plugins/plugin_asdk_app_6b141058d5788191a469f941874acc8d
 - Claude Desktop, claude.ai: Customize → Connectors → "Add custom connector" with the endpoint (`claude_desktop_config.json` runs local servers only).
 - Grok Build, formerly Cursor (`~/.cursor/mcp.json`), VS Code (`.vscode/mcp.json`, key `"servers"`): `{"mcpServers": {"pcbparts": {"type": "http", "url": "https://pcbparts.dev/mcp"}}}`
 - Antigravity (`~/.gemini/config/mcp_config.json`): `{"mcpServers": {"pcbparts": {"serverUrl": "https://pcbparts.dev/mcp"}}}`
