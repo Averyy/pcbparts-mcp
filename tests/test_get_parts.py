@@ -392,13 +392,15 @@ class TestReviewFixes:
         assert sent.structured_content["counts"] == {"found": 1, "gone": 0, "not_found": 0, "error": 1}
 
     async def test_deeply_nested_json_is_an_argument_error(self, db, monkeypatch):
-        """json.loads raises RecursionError past Python's nesting limit (on the event loop's thread at
-        least: how deep a worker thread gets varies by version), which failed the call with an exception."""
+        """Past 100 levels, whatever this Python's json.loads allows (tens of thousands on Linux from 3.14),
+        and where json.loads itself raises RecursionError, which failed the call with an exception."""
         monkeypatch.setattr(server, "_mouser_client", object())  # part_lifecycle parses only with a distributor
-        deep = "[" * 100_000 + "]" * 100_000
-        reply = await server.part_lifecycle(deep)
-        assert reply["error"] == "Invalid parts: not a valid JSON array"
-        assert server._error_kind(reply["error"]) == "bad_request"
+        for depth in (101, 100_000):
+            reply = await server.part_lifecycle("[" * depth + "]" * depth)
+            assert reply["error"] == "Invalid parts: not a valid JSON array"
+            assert server._error_kind(reply["error"]) == "bad_request"
+        many = json.dumps([{"mpn": "[[[{" * 40}] * 30)
+        assert server._loads_argument(many) == json.loads(many)  # brackets inside strings and side by side don't nest
 
         def too_deep(text):
             raise RecursionError("maximum recursion depth exceeded while decoding a JSON array")
