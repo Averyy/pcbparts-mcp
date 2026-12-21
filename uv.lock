@@ -525,7 +525,7 @@ wheels = [
 
 [[package]]
 name = "pcbparts-mcp"
-version = "0.12.0"
+version = "0.12.1"
 source = { editable = "." }
 dependencies = [
     { name = "httpx" },
@@ -558,7 +558,7 @@ requires-dist = [
     { name = "pyyaml", specifier = "==6.0.5" },
     { name = "starlette", specifier = "==1.11.2" },
     { name = "uvicorn", extras = ["standard"], specifier = "==0.58.0" },
-    { name = "wafer-py", specifier = "==0.8.2" },
+    { name = "wafer-py", specifier = "==0.8.3" },
     { name = "wreq", specifier = "==0.13.1" },
 ]
 provides-extras = ["dev"]
@@ -1105,15 +1105,15 @@ wheels = [
 
 [[package]]
 name = "wafer-py"
-version = "0.8.2"
+version = "0.8.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cryptography" },
     { name = "wreq" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/cc/71/dac7bc739bbec82bc7bd638d0af008eff528bc35a8b2378d56e6fc71c220/wafer_py-0.8.2.tar.gz", hash = "sha256:574eee607ffa036b27ff3298fd92b4aa5564b0bd1f4552c8342e6616ecf7e2ee", size = 2377191, upload-time = "2026-12-13T03:29:37.98Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/08/4a/7406160ae9ab46d289328641e644381b5b592e80307deaecdc846081ffd7/wafer_py-0.8.3.tar.gz", hash = "sha256:646949807cbcb02165079fbac6b10e2134e1aa306dc93b53d589e410894feed8", size = 2382560, upload-time = "2026-12-21T18:02:10.48Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e8/57/55d38eab0a6bd71379207658140ccbdf7ee3245951bc31fe118126045df8/wafer_py-0.8.2-py3-none-any.whl", hash = "sha256:1f29445db6c4e8a63ab5407e2910a4fb118ee9a5f7f2d0ef098f6213c23abb9c", size = 851500, upload-time = "2026-12-13T03:29:36.07Z" },
+    { url = "https://files.pythonhosted.org/packages/ea/35/3e14df3041bdd8d7f5251f75fb942867ff00975c84c91dbba551a36aa162/wafer_py-0.8.3-py3-none-any.whl", hash = "sha256:440bbc328549043a86d633c062c8165230f3103384342362d0778a7b28fb13cd", size = 852925, upload-time = "2026-12-21T18:02:08.486Z" },
 ]
 
 [[package]]
