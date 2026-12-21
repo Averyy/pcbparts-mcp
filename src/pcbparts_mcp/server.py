@@ -87,7 +87,7 @@ from .alternatives import SPEC_PARSERS
 from .search.spec_filter import ATTRIBUTE_ALIASES, SPEC_TO_COLUMN, BatterySizeFilter, ConnectorFilter, FuseFilter, ScopedTextFilter
 from .parsers import parse_resistance
 from .pinout import parse_easyeda_footprint, parse_easyeda_pins
-from .text import without_surrogates
+from .text import nested_too_deeply, without_surrogates
 from .design_rules import get_design_rules as _get_design_rules, _RULES_DIR, _build_index
 
 logger = logging.getLogger(__name__)
@@ -1408,12 +1408,14 @@ def _loads_argument(text: str, check_text: bool = True) -> Any:
     way text that can't be encoded as UTF-8 gets in: the MCP layer refuses a lone surrogate in the
     request itself, but json.loads turns an escaped one ("\\ud800" inside the string) into one,
     which SQLite and the reply's serialisation then fail on. Raises json.JSONDecodeError for
-    invalid JSON, including what json.loads raises otherwise (both failed the call): RecursionError
-    for nesting past Python's limit, and a plain ValueError for an integer over Python's digit limit
+    invalid JSON, for nesting past MAX_JSON_NESTING, and for what json.loads raises otherwise (both
+    failed the call): RecursionError, and a plain ValueError for an integer over Python's digit limit
     (sys.get_int_max_str_digits, 4,300). With check_text, raises _UnencodableArgument when any
     string in it can't be encoded, which shows that string escaped, never raw. Without check_text
     the caller checks each string itself (jlc_get_parts and part_lifecycle make it that row's
     error)."""
+    if nested_too_deeply(text):
+        raise json.JSONDecodeError("nested too deeply", text[:100], 0)
     try:
         value = json.loads(text)
     except json.JSONDecodeError:

@@ -5,6 +5,24 @@ import re
 from typing import Any
 
 _SURROGATE = re.compile("[\ud800-\udfff]")
+_JSON_STRING = re.compile(r'"[^"\\]*(?:\\.[^"\\]*)*"?', re.S)
+MAX_JSON_NESTING = 100
+
+
+def nested_too_deeply(text: str, limit: int = MAX_JSON_NESTING) -> bool:
+    """Whether JSON text nests more than limit arrays and objects. Python's own limit varies: a few
+    thousand levels up to 3.13, tens of thousands on Linux from 3.14."""
+    if text.count("[") + text.count("{") <= limit:
+        return False
+    depth = 0
+    for character in _JSON_STRING.sub("", text):
+        if character in "[{":
+            depth += 1
+            if depth > limit:
+                return True
+        elif character in "]}":
+            depth -= 1
+    return False
 
 
 def without_surrogates(value: Any, max_depth: int = 100, _depth: int = 0) -> Any:
