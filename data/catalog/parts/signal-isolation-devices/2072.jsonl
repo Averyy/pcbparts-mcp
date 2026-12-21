@@ -25,4 +25,5 @@
 {"l":"C53951242","m":"TPA8101-SOBR","f":"3PEAK","p":"WSOP16","t":"e","c":2072,"d":"WSOP16 Isolated ADCs ROHS","a":[],"x":0,"n":1}
 {"l":"C53951243","m":"TPA8102-SOAR","f":"3PEAK","p":"WSOP8","t":"e","c":2072,"d":"WSOP8 Isolated ADCs ROHS","a":[],"x":0}
 {"l":"C54557214","m":"CA-IS1306M05G","f":"Chipanalog","p":"SOIC-8-WB","t":"e","c":2072,"d":"SOIC-8-WB Isolated ADCs ROHS","a":[],"x":0,"n":1}
+{"l":"C55539412","m":"TPA8101-DG5R","f":"3PEAK","p":"DFN-8(2.7x3.5)","t":"e","c":2072,"d":"DFN-8(2.7x3.5) Isolated ADCs ROHS","a":[],"x":0,"n":1}
 {"l":"C56136798","m":"CMT1306M05","f":"HopeRF Micro-electronics","p":"SOW-8-300mil","t":"e","c":2072,"d":"SOW-8-300mil Isolated ADCs ROHS","a":[],"x":0,"n":1}
