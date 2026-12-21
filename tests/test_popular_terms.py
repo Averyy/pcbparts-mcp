@@ -44,7 +44,7 @@ def test_threshold_platforms_and_outcomes(tmp_path):
     assert terms(usage) == {"rare": 40}
     for i, outcome in enumerate(stats.OUTCOMES):
         usage.record_terms("jlc_search", outcome, "rare", f"another{i}")
-    assert terms(usage) == {"rare": 45}
+    assert terms(usage) == {"rare": 40 + len(stats.OUTCOMES) - 1}  # all but bad_request
     assert len(usage._terms["rare"][1]) == 10
     assert all(isinstance(value, bytes) for value in usage._terms["rare"][1])
 

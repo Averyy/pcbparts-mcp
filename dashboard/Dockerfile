@@ -1,4 +1,4 @@
-FROM python:3.12-slim
+FROM python:3.14-slim
 
 # uv installs the exact versions in uv.lock (mounted for that step only); the image never runs pip.
 ENV UV_PROJECT_ENVIRONMENT=/app/.venv \
@@ -14,7 +14,7 @@ RUN adduser --disabled-password --gecos "" appuser \
 
 COPY pyproject.toml uv.lock README.md ./
 COPY src ./src
-RUN --mount=from=ghcr.io/astral-sh/uv:0.12.24,source=/uv,target=/bin/uv \
+RUN --mount=from=ghcr.io/astral-sh/uv:0.14.0,source=/uv,target=/bin/uv \
     uv sync --frozen --no-dev --no-editable
 
 USER appuser

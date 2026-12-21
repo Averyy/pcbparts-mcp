@@ -15,7 +15,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import httpx
 import pytest
-from fastmcp import Client
+from _client import Client
 
 from pcbparts_mcp.config import CSE_FOUND_TTL, CSE_NOT_FOUND_TTL
 from pcbparts_mcp.cse import CSEClient
@@ -227,6 +227,32 @@ class TestClient:
             result = await second.get_kicad(query="P1")
         assert second.urls == []
         assert result["kicad_symbol"] == "(kicad_symbol_lib)"
+
+    async def test_a_download_whose_caller_left_is_kept_for_the_next_one(self, tmp_path):
+        search = {"status": "Success", "partCount": 1, "parts": [part(1)]}
+        client = client_with(tmp_path / "cse.db", None)
+        sent, answer = asyncio.Event(), asyncio.Event()
+
+        async def get(url, **kwargs):
+            client.urls.append(str(url))
+            if "alligator" in str(url):
+                return response(search)
+            sent.set()
+            await answer.wait()
+            return response(content=kicad_zip())
+
+        client._http.get = get
+        with patch("pcbparts_mcp.cse.CSE_USER", "user"), patch("pcbparts_mcp.cse.CSE_PASS", "pass"):
+            left = asyncio.create_task(client.get_kicad(query="P1"))
+            await sent.wait()
+            left.cancel()
+            with pytest.raises(asyncio.CancelledError):
+                await left
+            answer.set()
+            await asyncio.gather(*client._requests._tasks)
+            result = await client.get_kicad(query="P1")
+        assert result["kicad_symbol"] == "(kicad_symbol_lib)"
+        assert len(client.urls) == 2  # search, download
 
     async def test_store_counts(self, tmp_path):
         assert CSEClient().store_counts() is None
@@ -536,7 +562,7 @@ class TestDownloadRefusals:
         async def lifespan(app):
             yield {}
 
-        monkeypatch.setattr(server.mcp, "_lifespan", lifespan)
+        monkeypatch.setattr(server.mcp._lowlevel_server, "lifespan", lifespan)
         monkeypatch.setattr(server, "_cse_client", client)
         async with Client(server.mcp) as mcp:
             first = await mcp.call_tool("cse_get_kicad", {"query": "P1"})

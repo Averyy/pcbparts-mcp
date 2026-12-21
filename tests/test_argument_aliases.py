@@ -2,7 +2,7 @@
 send for it: digikey_get_part's old product_number (built into clients) and mpn."""
 
 import pytest
-from fastmcp import Client
+from _client import Client
 
 from pcbparts_mcp import server
 
@@ -42,7 +42,7 @@ async def called(monkeypatch):
 async def test_tool_list_shows_one_name_for_both_tools():
     tools = {tool.name: tool for tool in await server.mcp.list_tools()}
     for name in ("mouser_get_part", "digikey_get_part"):
-        schema = tools[name].parameters
+        schema = tools[name].input_schema
         assert list(schema["properties"]) == ["part_number"] and schema["required"] == ["part_number"]
 
 
@@ -78,8 +78,8 @@ def test_only_the_named_tools_and_dict_arguments_are_touched():
 async def test_batch_tools_accept_each_others_list_name():
     """jlc_get_parts(lcsc=...) and jlc_stock_history(parts=...): both seen in prod's rejected calls."""
     tools = {tool.name: tool for tool in await server.mcp.list_tools()}
-    assert "lcsc" not in tools["jlc_get_parts"].parameters["properties"]
-    assert "parts" not in tools["jlc_stock_history"].parameters["properties"]
+    assert "lcsc" not in tools["jlc_get_parts"].input_schema["properties"]
+    assert "parts" not in tools["jlc_stock_history"].input_schema["properties"]
     async with Client(server.mcp) as client:
         by_alias = await client.call_tool("jlc_get_parts", {"lcsc": ["C999999999999"]}, raise_on_error=False)
         by_name = await client.call_tool("jlc_get_parts", {"parts": ["C999999999999"]}, raise_on_error=False)
@@ -96,7 +96,7 @@ async def test_batch_tools_accept_each_others_list_name():
 async def test_jlc_get_parts_takes_the_list_names_prod_saw_on_2026_11_21():
     """lcsc_codes (4 calls, three as a JSON string) and identifiers (1, a JSON string), refused before 0.10.5."""
     tools = {tool.name: tool for tool in await server.mcp.list_tools()}
-    assert set(tools["jlc_get_parts"].parameters["properties"]) == {"parts"}
+    assert set(tools["jlc_get_parts"].input_schema["properties"]) == {"parts"}
     async with Client(server.mcp) as client:
         by_name = await client.call_tool("jlc_get_parts", {"parts": ["C999999999999"]}, raise_on_error=False)
         for alias, value in (("lcsc_codes", ["C999999999999"]), ("lcsc_codes", '["C999999999999"]'),

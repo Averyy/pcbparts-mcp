@@ -73,6 +73,7 @@ Python runs through `uv`, never pip.
 - A code path that queues many `run_db` jobs at once should batch them into one.
 - `/mcp/stats` stays same-origin; if another site ever needs it, allow that domain only, never `*`.
 - Don't do server-side work the calling AI can already do (for example downloading or parsing PDFs).
+- Before any `mcp` bump, minor ones included, run the old and new servers side by side with `scripts/compare_servers.py`: minor releases have changed reply texts, and `mcpkit.Server._each_request` uses a provisional API.
 
 ## Gotchas
 

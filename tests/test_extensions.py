@@ -11,7 +11,7 @@ from types import SimpleNamespace
 
 import httpx
 import pytest
-from fastmcp import Client
+from _client import Client
 
 from pcbparts_mcp import call_log, extensions, server, stats
 from pcbparts_mcp import client as client_module

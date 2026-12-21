@@ -97,7 +97,7 @@ def local_alternatives(client, database):
 
 async def snapshot(db_path):
     # Patch the module default used by get_db(); no production code changes.
-    from fastmcp import Client
+    from mcp import Client
     from pcbparts_mcp import boards_db, db, sensor_db, server
 
     sources = {
@@ -128,12 +128,12 @@ async def snapshot(db_path):
             "USAGE_STATS_PATH", "MOUSER_API_KEY", "DIGIKEY_CLIENT_ID", "DIGIKEY_CLIENT_SECRET",
         ):
             stack.enter_context(patch.object(server, name, ""))
-        async with Client(server.mcp) as client:
+        async with Client(server.mcp, mode="legacy") as client:
             for index, query in enumerate(queries, 1):
                 with ExitStack() as call_stack:
                     if query["tool"] == "jlc_find_alternatives":
                         call_stack.enter_context(local_alternatives(server._client, db.get_db()))
-                    reply = await client.call_tool(query["tool"], query["args"], raise_on_error=False)
+                    reply = await client.call_tool(query["tool"], query["args"])
                 response = reply.structured_content
                 if response is None:
                     response = {"error" if reply.is_error else "content": [

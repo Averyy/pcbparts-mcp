@@ -11,7 +11,7 @@ import zipfile
 
 import httpx
 import pytest
-from fastmcp import Client
+from _client import Client
 
 import pcbparts_mcp.server as server
 from pcbparts_mcp import cse as cse_module, stats

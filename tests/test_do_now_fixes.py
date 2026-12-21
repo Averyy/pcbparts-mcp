@@ -52,16 +52,10 @@ class TestJlcSearchLimitFloor:
 
 # --- #9: error masking --------------------------------------------------------------
 
-def test_mask_error_details_enabled():
-    # FastMCP stores the ctor kwarg on the private attr; masking prevents raw exception
-    # text (SQL, file paths) from reaching anonymous clients.
-    assert server.mcp._mask_error_details is True
-
-
 # --- #9 follow-up: client ValueErrors must survive masking as {"error": ...} -------
 
 class TestClientErrorsSurviveMasking:
-    """mask_error_details=True must NOT hide the client's actionable JLCPCB messages,
+    """Masking an unexpected exception (tests/test_error_masking.py) must NOT hide the client's actionable JLCPCB messages,
     which are raised as ValueError (rate limited / WAF / timeout) — the tools catch them."""
 
     async def test_stock_check_returns_actionable_error(self, monkeypatch):
@@ -259,7 +253,7 @@ def test_sensor_db_floor_rejects_truncated():
         build_db({"S1": {}}, Path("/tmp/pcbparts_floor_test_should_not_exist.db"))
 
 
-# --- fastmcp 3.x Host-header (DNS-rebinding) protection ------------------------------
+# --- Host-header (DNS-rebinding) protection ------------------------------
 
 def _app_client(**transport_options):
     """In-process client for server.app. ASGITransport skips the lifespan, so app state isn't set up."""
@@ -279,15 +273,19 @@ async def test_host_header_protection():
 
 async def test_origin_header_protection():
     """Browser Origin for the public https origin must pass even though TLS terminates at the
-    proxy (the app sees scheme http, so same-origin matching alone would 403 it); foreign
-    origins stay blocked."""
+    proxy (the app sees scheme http, so same-origin matching alone would 403 it). /health,
+    /mcp and /mcp-design answer any Origin with CORS headers; /mcp/stats still blocks a foreign one."""
     from pcbparts_mcp.config import ALLOWED_HOSTS
     host = ALLOWED_HOSTS[0]
     async with _app_client() as client:  # requests arrive as http://, mirroring the proxied app
-        ok = await client.get("/health", headers={"host": host, "origin": f"https://{host}"})
-        assert ok.status_code == 200
-        evil = await client.get("/health", headers={"host": host, "origin": "https://evil.example"})
+        ok = await client.get("/mcp/stats", headers={"host": host, "origin": f"https://{host}"})
+        assert ok.status_code != 403
+        evil = await client.get("/mcp/stats", headers={"host": host, "origin": "https://evil.example"})
         assert evil.status_code == 403
+        assert "access-control-allow-origin" not in evil.headers
+        open_path = await client.get("/health", headers={"host": host, "origin": "https://evil.example"})
+        assert open_path.status_code == 200
+        assert open_path.headers["access-control-allow-origin"] == "*"
 
 
 # --- #11: request body size cap ------------------------------------------------------

@@ -12,7 +12,7 @@ import types
 from pathlib import Path
 
 import pytest
-from fastmcp import Client
+from _client import Client
 from wafer import ChallengeDetected, ConnectionFailed, EmptyResponse, RateLimited, WaferError, WaferHTTPError, WaferTimeout
 
 from conftest import write_catalog_category
@@ -567,8 +567,8 @@ async def test_the_bom_tool_reads_the_snapshot_and_gone_replies(env):
 async def test_live_is_an_argument_clients_can_send(env):
     async with Client(server.mcp) as client:
         tool = next(t for t in await client.list_tools() if t.name == "jlc_get_part")
-        assert tool.inputSchema["properties"]["live"] == {
-            "default": False, "description": tool.inputSchema["properties"]["live"]["description"], "type": "boolean"}
+        assert tool.input_schema["properties"]["live"] == {
+            "default": False, "description": tool.input_schema["properties"]["live"]["description"], "type": "boolean"}
         server._client = env.client  # the lifespan made its own; this test's fakes refuse requests
         reply = (await client.call_tool("jlc_get_part", {"lcsc": "C7950"})).structured_content
         assert reply["data_source"]["kind"] == "snapshot"

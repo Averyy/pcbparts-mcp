@@ -73,6 +73,7 @@ from .config import (
 from . import stats
 from .catalog_evidence import annotate_catalog, catalog_gap_note
 from .cache import Cooldown, SlidingWindowBudget
+from .shielded import Shielded
 from .subcategory_aliases import SUBCATEGORY_ALIASES, resolve_subcategory_name as _resolve_subcategory_name
 from .db_worker import COMPONENT_POOL, LOOKUP_POOL, run_db
 from .easyeda_store import EasyEDAStore, FootprintAnswer, answer_problem, pick_answer
@@ -375,6 +376,7 @@ class JLCPCBClient:
         self._datasheet_tokens = float(DATASHEET_BURST)
         self._datasheet_updated: float | None = None
         self._datasheet_inflight: dict[str, asyncio.Task[str | None]] = {}
+        self._requests = Shielded()
         # Locks for thread-safe cache access during concurrent async operations
         self._easyeda_cache_lock: asyncio.Lock | None = None
         self._easyeda_component_cache_lock: asyncio.Lock | None = None
@@ -570,6 +572,7 @@ class JLCPCBClient:
             task.cancel()
         if pending:
             await asyncio.gather(*pending, return_exceptions=True)
+        await self._requests.close()
         self._jlcpcb_session = None
         self._easyeda_session = None
         self._easyeda_products_session = None
@@ -1028,6 +1031,10 @@ class JLCPCBClient:
             _count_upstream("easyeda_products", "rate_limited")
             return unknown_result, "cooldown"
 
+        return await self._requests.run(self._request_easyeda_footprint(lcsc, unknown_result))
+
+    async def _request_easyeda_footprint(self, lcsc: str, unknown_result: dict[str, Any]) -> tuple[dict[str, Any], str]:
+        cooldown = self._easyeda_products_cooldown
         # Use semaphore to limit concurrent requests
         async with self._get_easyeda_semaphore():
             # Check again after waiting: a block may have started while this call was queued

@@ -5,7 +5,7 @@ from pathlib import Path
 import sqlite3
 
 import pytest
-from fastmcp import Client
+from _client import Client
 
 from pcbparts_mcp import server
 from pcbparts_mcp.parsers import parse_current, parse_voltage

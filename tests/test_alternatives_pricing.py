@@ -248,7 +248,7 @@ async def test_order_quantities_are_capped(pricing, quantities):
 async def test_the_server_wires_the_snapshot_tiers(pricing_db, monkeypatch):
     """The real startup (lifespan) hands the database's batch tier lookup and its date to the client,
     so a jlc_find_alternatives call through the server prices at quantity from the snapshot."""
-    from fastmcp import Client
+    from _client import Client
     import pcbparts_mcp.server as server
 
     original = {"lcsc": "C1", "price": 0.2, "prices": ORIGINAL_TIERS, "library_type": "extended", "package": "0402",

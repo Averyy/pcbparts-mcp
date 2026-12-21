@@ -2,7 +2,7 @@
 (LDO)"), and a plural name follows its singular's alias ("ceramic capacitors" = SMD MLCCs)."""
 
 import pytest
-from fastmcp import Client
+from _client import Client
 
 from pcbparts_mcp import server
 from pcbparts_mcp.subcategory_aliases import resolve_subcategory_name

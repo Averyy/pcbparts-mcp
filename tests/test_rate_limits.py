@@ -12,7 +12,7 @@ from pathlib import Path
 
 import httpx
 import pytest
-from fastmcp import FastMCP
+from mcp_types import ToolAnnotations
 from starlette.applications import Starlette
 from starlette.middleware import Middleware
 from starlette.responses import PlainTextResponse, Response, StreamingResponse
@@ -20,6 +20,7 @@ from starlette.routing import Route
 
 from pcbparts_mcp import server, stats
 from pcbparts_mcp.cache import SELF_HOSTING_URL, CallerTally
+from pcbparts_mcp.mcpkit import Server
 from pcbparts_mcp.platform_ranges import PlatformRanges
 
 UTC = datetime.timezone.utc
@@ -309,6 +310,16 @@ class TestPlatformLimitFloor:
         assert (limiter._limit_for("160.79.104.10"), limiter._limit_for(A)) == (9000, 5000)
 
 
+def ping_app():
+    mcp = Server(name="t", version="1", instructions="t")
+
+    @mcp.tool(annotations=ToolAnnotations(title="Ping"))
+    async def ping() -> dict:
+        return {"reply": "pong"}
+
+    return mcp.http_app("/mcp")
+
+
 class TestRealApp:
     async def test_health_and_stats(self, stats_headers):
         async with client(server.create_app()) as c:
@@ -322,14 +333,8 @@ class TestRealApp:
 
     async def test_mcp_stream(self, clock):
         """A real streamable-HTTP MCP reply (SSE) carries the headers and arrives whole."""
-        mcp = FastMCP("t")
-
-        @mcp.tool
-        def ping() -> str:
-            return "pong"
-
-        app = mcp.http_app(path="/mcp", transport="streamable-http", stateless_http=True,
-                           middleware=[Middleware(server.RateLimitMiddleware, requests_per_minute=5, clock=clock)])
+        app = ping_app()
+        app.add_middleware(server.RateLimitMiddleware, requests_per_minute=5, clock=clock)
         headers = {"Accept": "application/json, text/event-stream", "X-Forwarded-For": A}
         calls = [{"jsonrpc": "2.0", "id": 1, "method": "initialize",
                   "params": {"protocolVersion": "2025-06-18", "capabilities": {},
@@ -345,7 +350,7 @@ class TestRealApp:
         data = [[json.loads(line[len("data: "):]) for line in r.text.splitlines() if line.startswith("data: ")]
                 for r in replies]
         assert data[0][0]["result"]["serverInfo"]["name"] == "t"
-        assert data[1][0]["result"]["content"][0]["text"] == "pong"
+        assert json.loads(data[1][0]["result"]["content"][0]["text"]) == {"reply": "pong"}
 
 
 async def test_stream_not_buffered(clock):
@@ -508,16 +513,9 @@ class TestBodies:
         request was charged); a declared size over it is refused before the limiter, uncharged. A
         client that leaves mid-body gets a reply too, charged as any request. The SDK logs those
         two as errors, as before 0.10.0."""
-        mcp = FastMCP("t")
-
-        @mcp.tool
-        def ping() -> str:
-            return "pong"
-
-        app = mcp.http_app(path="/mcp", transport="streamable-http", stateless_http=True,
-                           middleware=[Middleware(server.BodySizeLimitMiddleware),
-                                       Middleware(server.RateLimitMiddleware, requests_per_minute=5, clock=clock,
-                                                  wall_clock=clock)])
+        app = ping_app()
+        app.add_middleware(server.RateLimitMiddleware, requests_per_minute=5, clock=clock, wall_clock=clock)
+        app.add_middleware(server.BodySizeLimitMiddleware)
         headers = {"Accept": "application/json, text/event-stream", "Content-Type": "application/json",
                    "X-Forwarded-For": A}
 

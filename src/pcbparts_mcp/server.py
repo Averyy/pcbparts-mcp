@@ -23,13 +23,8 @@ from difflib import get_close_matches
 from pathlib import Path
 from typing import Annotated, Any, Awaitable, Callable, Literal, NamedTuple
 
-from fastmcp import FastMCP
-from fastmcp.exceptions import NotFoundError, ValidationError
-from fastmcp.server.dependencies import get_http_request
-from fastmcp.server.middleware import Middleware as FastMCPMiddleware
-from mcp.types import ToolAnnotations
+from mcp_types import ToolAnnotations
 from pydantic import BeforeValidator, Field, WithJsonSchema, ValidationError as PydanticValidationError
-from starlette.middleware import Middleware
 from starlette.requests import Request
 from starlette.responses import JSONResponse, RedirectResponse
 from starlette.routing import Route
@@ -54,9 +49,13 @@ from .config import (
     DISTRIBUTOR_DAILY_LIMIT, DISTRIBUTOR_DAILY_PER_ADDRESS, DISTRIBUTOR_BLOCKED_ADDRESSES, DIGIKEY_PER_MINUTE,
     MOUSER_PER_MINUTE, MAX_ALTERNATIVES,
     clamp_limit, MAX_LIST_PARAM_ITEMS, MAX_MEASURE_ITEMS, MAX_REQUEST_BODY_BYTES,
-    ALLOWED_HOSTS, ALLOWED_ORIGINS, DIRECTORY_MCP_PATH, EASYEDA_STORE_PATH, DISTRIBUTOR_QUOTA_PATH, USAGE_STATS_PATH,
+    ALLOWED_HOSTS, DIRECTORY_MCP_PATH, EASYEDA_STORE_PATH, DISTRIBUTOR_QUOTA_PATH, USAGE_STATS_PATH,
     CSE_STORE_PATH, DISTRIBUTOR_STORE_PATH, LIFECYCLE_MAX_PARTS, GET_PARTS_MAX_ITEMS, GET_PARTS_MAX_MATCHES,
     CALL_LOG_DIR, STATS_TOKEN,
+)
+from .mcpkit import (
+    Cors, HostGuard, LoneSurrogates, Middleware as CallMiddleware, NotFoundError, SameOrigin, Server, ValidationError,
+    get_http_request,
 )
 from .client import (DATASHEET_SIGNINGS_PER_MINUTE, DatasheetLinkBusy, EasyEDAComponentNotFound, JLCPCBClient,
                      JLCPCBUnavailable)
@@ -314,9 +313,8 @@ async def lifespan(app):
     if USAGE_STATS_PATH:
         stats.usage.open(USAGE_STATS_PATH)
     stats.usage.record_start()  # this day's restarts, beside its callers and distinct part numbers
-    tools = await mcp.list_tools(run_middleware=False)
-    stats.usage.tools = {tool.name for tool in tools}
-    stats.usage.tool_params = {tool.name: set(tool.parameters.get("properties", {})) for tool in tools}
+    stats.usage.tools = set(mcp.tools)
+    stats.usage.tool_params = {name: set(tool.parameters.get("properties", {})) for name, tool in mcp.tools.items()}
     await call_log.recorder.open(CALL_LOG_DIR)
     catalog_task = asyncio.create_task(_load_call_catalog(call_log.recorder, db)) if CALL_LOG_DIR else None
     logger.info(f"Usage stats: {f'kept in {USAGE_STATS_PATH}' if USAGE_STATS_PATH else 'memory only'}")
@@ -458,6 +456,7 @@ async def _every_minute() -> None:
                 _refused_callers.flush_if_due()
                 stats.usage.flush_failed_calls()
                 _apps_by_address.expire()  # expire quiet links even while persistence is stalled
+                _recent_clients.expire()
                 # Bound outstanding persistence to one task. Cancellation cannot stop an OS
                 # write; timing it out and launching another would accumulate stuck workers.
                 if persistence is None or persistence.done():
@@ -486,22 +485,68 @@ async def _persist_usage(*, prune: bool) -> None:
         logger.exception("Usage persistence failed; trying again in a minute")
 
 
-# Create MCP server
-mcp = FastMCP(
+def _count_connect(client: Any) -> None:
+    try:
+        client = client if isinstance(client, dict) else {}
+        name = client.get("name")
+        stats.usage.record_app(name)
+        _apps_by_address.remember(_caller_ip(), name, client.get("version"))
+    except Exception:
+        logger.exception("Usage stats: couldn't count an app")
+
+
+class RecentClients:
+    def __init__(self, lifetime: float = stats.APP_LINK_MINUTES * 60, max_size: int = 10_000,
+                 clock: Callable[[], float] = time.monotonic):
+        self.lifetime, self.max_size, self._clock = lifetime, max_size, clock
+        self._seen: dict[tuple[str, str], float] = {}
+
+    def expire(self) -> None:
+        now = self._clock()
+        while self._seen and now - self._seen[first := next(iter(self._seen))] >= self.lifetime:
+            del self._seen[first]
+
+    def is_new(self, caller: str, app: str) -> bool:
+        self.expire()
+        key = (_address_key(caller), app)
+        new = self._seen.pop(key, None) is None
+        self._seen[key] = self._clock()
+        while len(self._seen) > self.max_size:
+            del self._seen[next(iter(self._seen))]
+        return new
+
+
+_recent_clients = RecentClients()
+
+
+def _count_modern_client(client: Any) -> None:
+    try:
+        caller = _caller_ip()
+        if caller and _recent_clients.is_new(caller, stats.clean_app_name(client.name)):
+            stats.usage.record_app(client.name)
+    except Exception:
+        logger.exception("Usage stats: couldn't count an app")
+
+
+mcp = Server(
     name="pcbparts",
-    version=__version__,  # serverInfo.version: this server's, not fastmcp's
+    version=__version__,
     instructions="PCB design assistant. Start with jlc_search (fast, daily in-stock snapshot); jlc_get_parts for BOMs, jlc_stock_check for live stock. Mouser/DigiKey share small daily limits across all users: use for parts JLCPCB does not carry or a requested distributor; batch Mouser. part_lifecycle for lifecycle. Design workflow: get_design_rules / board_search → board_get(focus=IC) → jlc_search → jlc_get_part → jlc_find_alternatives → jlc_get_pinout. Full tool reference (arguments, defaults, limits, replies): https://pcbparts.dev/llms.txt.",
     lifespan=lifespan,
-    # Don't leak raw exception text (SQL, file paths, internals) to anonymous clients.
-    # Intentional user-facing errors are returned as dicts, not raised, so masking is UX-free.
-    mask_error_details=True,
+    on_connect=_count_connect,
+    on_modern_client=_count_modern_client,
 )
 
 
-def _exception_outcome(error: Exception) -> str:
+def _exception_outcome(error: BaseException) -> str:
     """For the usage counts, how a tool call that raised went: bad arguments or an unknown tool are
     the caller's mistake; anything else broke here."""
+    if isinstance(error, asyncio.CancelledError):
+        return "client_left"
     return "bad_request" if isinstance(error, (ValidationError, NotFoundError)) else "failed"
+
+
+_ARG_LABELS = {"missing": "missing_argument", "extra_forbidden": "unexpected_keyword_argument"}
 
 
 def _bad_request_reason(tool: str, content: dict, error: Exception | None) -> str:
@@ -509,7 +554,6 @@ def _bad_request_reason(tool: str, content: dict, error: Exception | None) -> st
     if isinstance(error, NotFoundError):
         return "unknown_tool"
     if isinstance(error, ValidationError):
-        # FastMCP 3.4 wraps argument validation; body errors stay bare Pydantic errors.
         cause = error.__cause__
         if isinstance(cause, PydanticValidationError):
             errors = cause.errors(include_url=False, include_input=False)
@@ -518,7 +562,8 @@ def _bad_request_reason(tool: str, content: dict, error: Exception | None) -> st
                 location = first.get("loc") or ()
                 name = location[0] if location else None
                 name = name if name in stats.usage.tool_params.get(tool, set()) else "unknown_argument"
-                kind = first["type"] if first["type"] in stats.ARG_ERROR_TYPES else "other"
+                kind = _ARG_LABELS.get(first["type"], first["type"])
+                kind = kind if kind in stats.ARG_ERROR_TYPES else "other"
                 return f"arg:{name}:{kind}"
         return "other"
     if content.get("error"):
@@ -533,7 +578,7 @@ class AppsByAddress:
     """The app each caller address last connected with (the clientInfo name it sent with
     initialize, as stats.clean_app_name shows it), so the usage counts can say which apps call the
     Mouser and DigiKey tools (stats distributor_apps): this server is stateless, so a tools/call
-    request carries no clientInfo and its session has none. Keyed by _address_key() (an IPv6
+    request carries no clientInfo before MCP 2026-07-28 (newer clients: RecentClients). Keyed by _address_key() (an IPv6
     address by its /64). An entry lasts `lifetime` seconds (stats.APP_LINK_MINUTES) from its
     address's last initialize or tool call (each of those, and the minute task, drops the expired
     ones), and at most max_size are kept, the least recently used dropped first. In memory only:
@@ -596,19 +641,17 @@ _apps_by_address = AppsByAddress()
 
 
 def _call_app(context, caller: str | None) -> str | None:
-    """The app behind a tool call: its session's clientInfo name where the session has one (stdio,
-    or a stateful session), else the app its address last connected with; None when neither says
+    """The app behind a tool call: the clientInfo name it carries (MCP 2026-07-28, stdio), else the
+    app its address last connected with; None when neither says
     (or the lookup fails: the call is still counted, under unknown)."""
     return _call_client(context, caller)[0]
 
 
 def _call_client(context, caller: str | None) -> tuple[str | None, str | None]:
     """(app, version) behind a tool call, found as _call_app finds the app; (None, None) when unknown."""
-    try:
-        client_info = context.fastmcp_context.session.client_params.clientInfo
-    except (AttributeError, RuntimeError):  # stateless HTTP: client_params is None
-        client_info = None
+    client_info = context.client_info
     if client_info is not None:
+        _count_modern_client(client_info)
         return client_info.name, getattr(client_info, "version", None)
     try:
         return _apps_by_address.client_for(caller) or (None, None)
@@ -648,32 +691,21 @@ def _counted_tool(name: Any) -> str:
     return name
 
 
-class UsageStatsMiddleware(FastMCPMiddleware):
+class UsageStatsMiddleware(CallMiddleware):
     """Counts tool calls and connecting apps for /mcp/stats (stats.py). Counting never breaks a call."""
 
     def __init__(self, server: str = "full"):
         self.server = server
 
-    async def on_initialize(self, context, call_next):
-        try:
-            client_info = context.message.params.clientInfo
-            name = client_info.name if client_info else None
-            stats.usage.record_app(name)
-            # for distributor_apps and daily users: calls carry no app
-            _apps_by_address.remember(_caller_ip(), name, client_info.version if client_info else None)
-        except Exception:
-            logger.exception("Usage stats: couldn't count an app")
-        return await call_next(context)
-
     async def on_call_tool(self, context, call_next):
         start = time.monotonic()
         token = _observe("start notes", stats.call_notes.set, {})
         # For db_jobs: the database jobs this call starts count under its tool
-        tool_token = _observe("start tool", stats.current_tool.set, _counted_tool(context.message.name))
+        tool_token = _observe("start tool", stats.current_tool.set, _counted_tool(context.name))
         try:
             try:
                 result = await call_next(context)
-            except Exception as e:
+            except (Exception, asyncio.CancelledError) as e:
                 self._record(context, start, error=e, server=self.server)
                 raise
             self._record(context, start, result=result, server=self.server)
@@ -696,15 +728,15 @@ class UsageStatsMiddleware(FastMCPMiddleware):
             if (outcome == "not_found" and error is None and isinstance(notes.get("reason"), str)
                     and _NOTE_REASON_PREDECESSORS.get(notes["reason"]) == reason):
                 reason = notes["reason"]
-            bad_reason = (_bad_request_reason(context.message.name, content, error)
+            bad_reason = (_bad_request_reason(context.name, content, error)
                           if outcome == "bad_request" else None)
             caller = _caller_ip()
             app, app_version = _call_client(context, caller)
             ms = (time.monotonic() - start) * 1000
-            tool = _counted_tool(context.message.name)
+            tool = _counted_tool(context.name)
             if reason is not None and reason not in stats.REASONS:
                 reason = "other"
-            args = getattr(context.message, "arguments", None) or {}
+            args = context.arguments or {}
             platform = False
             try:
                 addresses = get_http_request().scope.get("pcbparts.platform_ranges")
@@ -935,7 +967,7 @@ def _unknown_argument_error(tool: str, arguments: Any, error: ValidationError, p
         return None
     problems = cause.errors(include_url=False, include_input=False)
     unknown = [str(item["loc"][0]) for item in problems
-               if item.get("type") == "unexpected_keyword_argument" and item.get("loc")]
+               if item.get("type") == "extra_forbidden" and item.get("loc")]
     if not unknown or not params:
         return None
     shown = unknown[:_ERROR_ITEMS_SHOWN]  # a request can hold thousands: bounded work and reply
@@ -954,7 +986,7 @@ def _unknown_argument_error(tool: str, arguments: Any, error: ValidationError, p
             lines.append(_LIST_ADVICE.format(tool=tool))
         elif close := difflib.get_close_matches(name.lower(), candidates, n=1, cutoff=0.6):
             lines.append(f"Did you mean {close[0]!r} instead of {name!r}?")
-    others = [item for item in problems if item.get("type") != "unexpected_keyword_argument"]
+    others = [item for item in problems if item.get("type") != "extra_forbidden"]
     for item in others[:_ERROR_ITEMS_SHOWN]:  # the other problems, briefly (no input values or links)
         where = ".".join(str(part) for part in item.get("loc") or ()) or "arguments"
         lines.append(f"{where}: {item.get('msg')}")
@@ -969,27 +1001,30 @@ def _without_surrogates(value: Any) -> Any:
     return without_surrogates(value, max_depth=4)
 
 
-class ArgumentAliasMiddleware(FastMCPMiddleware):
+class ArgumentAliasMiddleware(CallMiddleware):
     """Accepts ARGUMENT_ALIASES in tool calls. Never breaks a call: on any surprise the call goes on as sent."""
 
-    def __init__(self, server: FastMCP | None = None):
+    def __init__(self, server: Server | None = None):
         self.server = server
 
     async def on_call_tool(self, context, call_next):
+        start = time.monotonic()
         try:
-            message = context.message
-            arguments = _with_argument_aliases(message.name, _without_surrogates(message.arguments))
-            if message.name == "cse_get_kicad":
+            arguments = _with_argument_aliases(context.name, _without_surrogates(context.arguments))
+            if context.name == "cse_get_kicad":
                 # Before UsageStatsMiddleware (inside this one) names the call: its catalog read
                 # counts under the tool in db_jobs, not as background work
-                tool_token = _observe("start tool", stats.current_tool.set, _counted_tool(message.name))
+                tool_token = _observe("start tool", stats.current_tool.set, _counted_tool(context.name))
                 try:
                     arguments = await _cse_lcsc(arguments)
                 finally:
                     if tool_token is not None:
                         _observe("reset tool", stats.current_tool.reset, tool_token)
-            if arguments is not message.arguments:
-                context = context.copy(message=message.model_copy(update={"arguments": arguments}))
+            if arguments is not context.arguments:
+                context = context.with_(arguments=arguments)
+        except asyncio.CancelledError as error:
+            UsageStatsMiddleware._record(context, start, error=error)
+            raise
         except Exception:
             logger.exception("Argument aliases: couldn't read a tool call")
         try:
@@ -997,13 +1032,11 @@ class ArgumentAliasMiddleware(FastMCPMiddleware):
         except ValidationError as error:
             # Counted by UsageStatsMiddleware (inside this one) with its usual label first.
             try:
-                tool = context.message.name
+                tool = context.name
                 declared = None if self.server else stats.usage.tool_params.get(tool)
-                params = declared or next(
-                    (set(t.parameters.get("properties", {}))
-                     for t in await (self.server or mcp).list_tools(run_middleware=False)
-                     if t.name == tool), set())
-                clearer = _unknown_argument_error(tool, context.message.arguments, error, params)
+                known = (self.server or mcp).tools.get(tool)
+                params = declared or set(known.parameters.get("properties", {}) if known else ())
+                clearer = _unknown_argument_error(tool, context.arguments, error, params)
             except Exception:
                 logger.exception("Argument aliases: couldn't explain an argument error")
                 clearer = None
@@ -1641,8 +1674,8 @@ async def jlc_stock_check(
                 task.cancel()
                 raise
     except JLCPCBUnavailable as e:
-        # JLCPCB didn't answer (rate limited / WAF / timeout ...): its message, as a dict so it survives
-        # mask_error_details=True. One LCSC code: the database's row for it, if it has one, marked live_failed.
+        # JLCPCB didn't answer (rate limited / WAF / timeout ...): its message, as a dict: a raised
+        # error's text never reaches the caller. One LCSC code: the database's row for it, if it has one, marked live_failed.
         if not lcsc_code:
             return {"error": str(e), "hint": _LIVE_SEARCH_DOWN_HINT}
         if (reply := await _stock_check_from_database(lcsc_code, str(e), effective_page, effective_limit,
@@ -1656,7 +1689,7 @@ async def jlc_stock_check(
         if lcsc_code:
             stats.count_lcsc_lookup("jlc_stock_check", "live_failed")
         return {"error": str(e)}
-    except Exception:  # raised as before (FastMCP logs it); still one lookup counted
+    except Exception:
         if lcsc_code:
             stats.count_lcsc_lookup("jlc_stock_check", "live_failed")
         raise
@@ -3042,7 +3075,7 @@ async def jlc_get_part(lcsc: str | None = None, mpn: str | None = None, live: bo
         logger.exception(f"jlc_get_part({code}): JLCPCB's reply couldn't be read")
         stats.count_lcsc_lookup("jlc_get_part", "live_failed")
         return {"error": str(e)}
-    except Exception:  # raised as before (FastMCP logs it); still one lookup counted
+    except Exception:
         stats.count_lcsc_lookup("jlc_get_part", "live_failed")
         raise
     stats.count_lcsc_lookup("jlc_get_part", "live")
@@ -3541,7 +3574,7 @@ def jlc_get_parts(parts: list[PartsItem] | dict[str, Any] | str) -> dict:
 
 def _datasheet_link_base() -> str | None:
     """This server's public address inside a tool call, for short datasheet links: https for the
-    allowlisted public hosts (TLS ends at the proxy, as ALLOWED_ORIGINS assumes), unless configured
+    allowlisted public hosts (TLS ends at the proxy), unless configured
     explicitly. None in direct mode, outside an HTTP request, or with a malformed Host."""
     try:
         request = get_http_request()
@@ -4604,27 +4637,7 @@ class BodySizeLimitMiddleware:
 # Create ASGI app
 def create_app():
     """Create the ASGI application."""
-    # Body-size guard runs first (outermost), then rate limiting.
-    # FastMCP handles CORS for MCP endpoints.
-    middleware = [
-        Middleware(BodySizeLimitMiddleware, max_bytes=MAX_REQUEST_BODY_BYTES),
-        Middleware(RateLimitMiddleware, requests_per_minute=RATE_LIMIT_REQUESTS,
-                   platform_per_minute=PLATFORM_RATE_LIMIT),
-    ]
-
-    # stateless_http=True required because Claude Code doesn't forward session cookies.
-    # allowed_hosts: fastmcp 3.x rejects any Host header not in a localhost-only default with a
-    # 421, so the public domain must be allowlisted or all proxied traffic breaks (see config).
-    app = mcp.http_app(
-        path="/mcp",
-        middleware=middleware,
-        transport="streamable-http",
-        stateless_http=True,
-        allowed_hosts=ALLOWED_HOSTS,
-        # Browser clients send Origin; behind the TLS-terminating proxy the app sees http://,
-        # so the https public origin must be allowlisted or those requests 403 (see config).
-        allowed_origins=ALLOWED_ORIGINS,
-    )
+    app = mcp.http_app("/mcp")
 
     # Add health check route
     app.routes.append(Route("/health", health))
@@ -4645,10 +4658,18 @@ def create_app():
         sensor_db=get_sensor_db,
         boards_db=get_boards_db,
         middleware=lambda server: (ArgumentAliasMiddleware(server), UsageStatsMiddleware("design")),
+        on_connect=_count_connect,
+        on_modern_client=_count_modern_client,
     )
-    directory_server.add_to_app(app, directory, DIRECTORY_MCP_PATH,
-                                allowed_hosts=ALLOWED_HOSTS, allowed_origins=ALLOWED_ORIGINS)
-
+    directory_server.add_to_app(app, directory, DIRECTORY_MCP_PATH)
+    open_paths = ("/mcp", DIRECTORY_MCP_PATH, "/health")
+    app.add_middleware(LoneSurrogates, paths=("/mcp", DIRECTORY_MCP_PATH))
+    app.add_middleware(RateLimitMiddleware, requests_per_minute=RATE_LIMIT_REQUESTS,
+                       platform_per_minute=PLATFORM_RATE_LIMIT)
+    app.add_middleware(BodySizeLimitMiddleware, max_bytes=MAX_REQUEST_BODY_BYTES)
+    app.add_middleware(SameOrigin, open_paths=open_paths)
+    app.add_middleware(HostGuard, allowed_hosts=ALLOWED_HOSTS)
+    app.add_middleware(Cors, paths=open_paths)
     return app
 
 
@@ -4668,9 +4689,6 @@ def main():
     import uvicorn
 
     # Our startup lines (DB sizes, footprint store) at INFO; everything else stays at WARNING.
-    # Without this the root logger had no handler until mcp's first module-level logging call
-    # (mcp/shared/session.py) set one up at WARNING, so INFO never printed. uvicorn's and
-    # fastmcp's loggers keep their own handlers and don't propagate here.
     logging.basicConfig(level=logging.WARNING)
     logging.getLogger("pcbparts_mcp").setLevel(logging.INFO)
 
@@ -4687,9 +4705,6 @@ def main():
 
     # Suppress /health access log spam (Docker healthchecks every 10-30s)
     logging.getLogger("uvicorn.access").addFilter(_HealthFilterLog())
-    # One line instead of a traceback for the SDK's client-disconnect and unknown-method records
-    from . import sdk_logs
-    sdk_logs.install()
 
     uvicorn.run(
         "pcbparts_mcp.server:app",

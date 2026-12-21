@@ -22,7 +22,7 @@ def logs(monkeypatch):
     monkeypatch.setattr(file_logging, "_retention", {})
     loggers = [logging.getLogger(), logging.getLogger("pcbparts_mcp"),
                logging.getLogger("uvicorn"), logging.getLogger("uvicorn.error"),
-               logging.getLogger("uvicorn.access"), logging.getLogger("fastmcp"),
+               logging.getLogger("uvicorn.access"), logging.getLogger("mcp.server.streamable_http"),
                logging.getLogger("thirdparty")]
     saved = [(item, list(item.handlers), item.level, item.propagate, item.disabled) for item in loggers]
     for item in loggers:
@@ -35,7 +35,7 @@ def logs(monkeypatch):
     output = io.StringIO()
     console = logging.StreamHandler(output)
     logging.getLogger().addHandler(console)
-    for name in ("uvicorn", "uvicorn.access", "fastmcp"):
+    for name in ("uvicorn", "uvicorn.access"):
         item = logging.getLogger(name)
         item.propagate = False
         item.setLevel(logging.INFO)
@@ -89,12 +89,12 @@ def test_file_covers_propagation_boundaries_and_keeps_console(logs, tmp_path):
     logging.getLogger("thirdparty").info("unwanted info")
     logging.getLogger("uvicorn.error").warning("uvicorn warning")
     logging.getLogger("uvicorn.error").info("uvicorn startup")
-    logging.getLogger("fastmcp.server").warning("framework warning")
+    logging.getLogger("mcp.server.streamable_http").warning("framework warning")
     logging.getLogger("uvicorn.access").warning("request path")
     try:
         raise ValueError("query broke")
     except ValueError:
-        logging.getLogger("fastmcp.server").exception("framework failed")
+        logging.getLogger("mcp.server.streamable_http").exception("framework failed")
     text = path.read_text(encoding="utf-8")
     assert "2026-11-20T13:05:01Z INFO pcbparts_mcp.server: hourly held back: café" in text
     for message in ("upstream warning", "uvicorn warning", "framework warning", "framework failed"):
@@ -274,17 +274,13 @@ def test_main_installs_after_uvicorn_configuration_and_preserves_console(tmp_pat
 import logging
 import sys
 import uvicorn
-from fastmcp.utilities.logging import configure_logging
-import fastmcp
 from pcbparts_mcp import server
-fastmcp.settings.enable_rich_logging = False
-configure_logging()
 server.LOG_PATH = sys.argv[1]
 def run(app, **options):
     uvicorn.Config(app, **options)
     logging.getLogger("pcbparts_mcp.server").info("application info")
     logging.getLogger("uvicorn.error").warning("uvicorn warning")
-    logging.getLogger("fastmcp").warning("framework warning")
+    logging.getLogger("mcp.server.streamable_http").warning("framework warning")
     logging.getLogger("uvicorn.access").info('%s - "%s %s HTTP/%s" %d', 'proxy', 'GET', '/mcp', '1.1', 200)
 uvicorn.run = run
 server.main()
@@ -323,7 +319,7 @@ def test_message_truncation_is_file_only(logs, tmp_path):
     path = tmp_path / "application.log"
     assert configure(path)
     message = "Invalid arguments for tool: " + "Ω" * 6000 + "PRIVATE-TAIL"
-    logging.getLogger("fastmcp.server").warning("%s", message)
+    logging.getLogger("mcp.server.streamable_http").warning("%s", message)
     text = path.read_text(encoding="utf-8")
     assert len(text) < 2200 and "PRIVATE-TAIL" not in text
     assert message in output.getvalue()
@@ -347,7 +343,7 @@ def test_file_budget_counts_bytes_restart_and_rollover(logs, tmp_path, monkeypat
     os.utime(path, (clock[0],) * 2)
     handler = configure(path)
     for _ in range(4):
-        logging.getLogger("fastmcp.server").warning("%s", "Ω" * 100)
+        logging.getLogger("mcp.server.streamable_http").warning("%s", "Ω" * 100)
     assert path.stat().st_size <= 500
     assert handler.dropped_lines == 4
     assert output.getvalue().count("daily byte budget reached") == 1

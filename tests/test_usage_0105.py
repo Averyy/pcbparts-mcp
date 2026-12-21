@@ -7,9 +7,8 @@ from types import SimpleNamespace
 
 import httpx
 import pytest
-from fastmcp import Client, FastMCP
-from fastmcp.exceptions import ValidationError
-from fastmcp.server.middleware import Middleware
+from _client import Client
+from mcp_types import ToolAnnotations
 from pydantic import ValidationError as PydanticValidationError, validate_call
 from wafer import (ChallengeDetected, ConnectionFailed, EmptyResponse, RateLimited, RequestBlocked,
                    ResponseTooLarge, WaferHTTPError, WaferResponse, WaferTimeout)
@@ -17,6 +16,7 @@ from wafer import (ChallengeDetected, ConnectionFailed, EmptyResponse, RateLimit
 from pcbparts_mcp import server, stats
 from pcbparts_mcp.client import _sent
 from pcbparts_mcp.db_worker import COMPONENT_POOL, offload
+from pcbparts_mcp.mcpkit import Call, Middleware, Server, ValidationError
 from pcbparts_mcp.mouser import MouserClient
 from test_usage_stats import Clock, ERROR_REPLIES, _render
 
@@ -101,9 +101,9 @@ def test_apps_outcomes_cap_and_totals():
     usage.record_call("jlc_get_part", "ok", 1, app="app29")
     apps = usage.summary()["days"][0]["tool_apps"]["jlc_search"]
     assert len(apps) == 31
-    assert apps["backplane"] == {"calls": 6, **dict.fromkeys(stats.OUTCOMES, 1)}
+    assert apps["backplane"] == {"calls": len(stats.OUTCOMES), **dict.fromkeys(stats.OUTCOMES, 1)}
     assert "other" not in apps
-    assert sum(row["calls"] for row in apps.values()) == 36
+    assert sum(row["calls"] for row in apps.values()) == 30 + len(stats.OUTCOMES)
     assert usage.summary()["days"][0]["distributor_apps"] == {}
     clock.advance(86400)
     usage.record_call("jlc_search", "not_found", 100, app="backplane", reason="no_results")
@@ -149,8 +149,8 @@ def test_busy_app_survives_day_compaction(tmp_path, finish):
             usage.record_call("jlc_search", outcome, 1, app=f"late{i}")
     apps = {name: row.copy() for name, row in usage.summary()["days"][0]["tool_apps"]["jlc_search"].items()}
     assert len(apps) == stats.MAX_APPS + 1
-    assert apps["busy"] == {"calls": 60, **dict.fromkeys(stats.OUTCOMES, 10)}
-    assert apps["other"]["calls"] == 36
+    assert apps["busy"] == {"calls": 10 * len(stats.OUTCOMES), **dict.fromkeys(stats.OUTCOMES, 10)}
+    assert apps["other"]["calls"] == 6 * len(stats.OUTCOMES)
     totals = {key: sum(row[key] for row in apps.values()) for key in ("calls", *stats.OUTCOMES)}
     usage.save()
     again = stats.UsageStats(clock=clock)
@@ -237,15 +237,15 @@ def test_retention_only_clears_high_cardinality_fields(tmp_path):
 
 async def test_argument_validation_and_alias_order(monkeypatch):
     errors, arguments = [], []
-    mcp = FastMCP("validation")
+    mcp = Server(name="validation", version="1", instructions="")
 
-    @mcp.tool
+    @mcp.tool(annotations=ToolAnnotations(title="DigiKey"))
     async def digikey_get_part(part_number: str) -> dict:
         return {"number": part_number}
 
     class Observe(Middleware):
         async def on_call_tool(self, context, call_next):
-            arguments.append(context.message.arguments)
+            arguments.append(context.arguments)
             try:
                 return await call_next(context)
             except Exception as exc:
@@ -268,9 +268,9 @@ async def test_argument_validation_and_alias_order(monkeypatch):
     assert arguments[-2:] == [{"part_number": []}, {"part_number": "P1"}]
     assert all(isinstance(exc, ValidationError) and isinstance(exc.__cause__, PydanticValidationError)
                for exc in errors)
-    # Function-call validation preserves its bounded Pydantic types.
+    # The SDK's argument model gives bounded Pydantic types; _bad_request_reason maps two to the old labels.
     assert [exc.__cause__.errors()[0]["type"] for exc in errors] == [
-        "missing_argument", "string_type", "unexpected_keyword_argument", "string_type"]
+        "missing", "string_type", "extra_forbidden", "string_type"]
     assert day()["bad_request_reasons"] == {"digikey_get_part": {
         "arg:part_number:missing_argument": 1, "arg:part_number:string_type": 2,
         "arg:unknown_argument:unexpected_keyword_argument": 1}}
@@ -278,15 +278,15 @@ async def test_argument_validation_and_alias_order(monkeypatch):
 
 
 async def test_notes_cross_offload_and_reset():
-    mcp = FastMCP("notes")
+    mcp = Server(name="notes", version="1", instructions="")
 
-    @mcp.tool
+    @mcp.tool(annotations=ToolAnnotations(title="Miss"))
     @offload(COMPONENT_POOL)
     def miss() -> dict:
         stats.note(reason="no_results_words")
         return {"results": [], "total": 0}
 
-    @mcp.tool
+    @mcp.tool(annotations=ToolAnnotations(title="Fail"))
     async def fail() -> dict:
         stats.note(reason="part_number_unknown")
         raise RuntimeError("test failure")
@@ -314,7 +314,7 @@ async def test_notes_only_split_their_predecessor(split, predecessor):
     elif predecessor == "blocked_by_min_stock":
         content["why_empty"] = {"blocking": [{"constraint": "min_stock"}]}
     assert server._empty_reason(content) == predecessor
-    context = SimpleNamespace(message=SimpleNamespace(name="miss"))
+    context = Call("miss", {})
 
     async def next_call(context):
         stats.note(reason=split)
@@ -394,7 +394,7 @@ def test_invalid_batches_are_separate_from_reasons(content):
 
 
 async def test_unknown_tool_is_bounded():
-    mcp = FastMCP("unknown")
+    mcp = Server(name="unknown", version="1", instructions="")
     mcp.add_middleware(server.UsageStatsMiddleware())
     stats.usage.tools = set()
     async with Client(mcp) as client:
@@ -539,7 +539,7 @@ async def test_stock_empty_split_leaves_reply_unchanged(monkeypatch, args, reaso
     monkeypatch.setattr(server, "_client", Live())
     monkeypatch.setattr(server, "get_db", lambda: SimpleNamespace(
         mpns_containing=lambda fragment: [], upstream_packages=lambda wanted: wanted))
-    context = SimpleNamespace(message=SimpleNamespace(name="jlc_stock_check"))
+    context = Call("jlc_stock_check", {})
 
     async def next_call(context):
         return SimpleNamespace(structured_content=await server.jlc_stock_check(**args))
@@ -678,8 +678,8 @@ async def test_cse_status_search_and_model(monkeypatch, error, label):
 
 async def test_real_server_registers_parameters_and_bad_arguments():
     async with Client(server.mcp) as client:
-        tools = await server.mcp.list_tools(run_middleware=False)
-        assert stats.usage.tool_params == {tool.name: set(tool.parameters["properties"]) for tool in tools}
+        tools = await server.mcp.list_tools()
+        assert stats.usage.tool_params == {tool.name: set(tool.input_schema["properties"]) for tool in tools}
         for args in ({}, {"part_number": []}, {"part_number": "P1", "SECRET": 1}):
             result = await client.call_tool("digikey_get_part", args, raise_on_error=False)
             assert result.is_error

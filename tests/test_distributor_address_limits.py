@@ -9,7 +9,7 @@ from types import SimpleNamespace
 
 import httpx
 import pytest
-from fastmcp import Client
+from _client import Client
 
 from pcbparts_mcp import digikey, platform_ranges, server, stats
 from pcbparts_mcp.cache import AddressDailyQuota, DailyQuota, MouserKeyPool, Pacer, QuotaPool, QuotaStore

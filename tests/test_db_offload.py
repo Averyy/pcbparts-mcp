@@ -131,16 +131,16 @@ async def test_busy_component_workers_do_not_starve_other_catalogs(monkeypatch, 
 
 
 async def test_offloaded_tools_preserve_schemas():
-    from fastmcp.tools import Tool
+    from pcbparts_mcp.mcpkit import make_tool
 
     tools = await server.mcp.list_tools()
     by_name = {tool.name: tool for tool in tools}
     for handler in (server.jlc_search, server.jlc_search_help, server.sensor_recommend,
                     server.get_design_rules, server.board_search, server.board_get,
                     server.jlc_stock_history, server.jlc_get_parts):
-        original = Tool.from_function(handler.__wrapped__)
+        original = make_tool(handler.__wrapped__)
         published = by_name[handler.__name__]
-        assert published.parameters == original.parameters
+        assert published.input_schema == original.parameters
         assert published.description == original.description
 
 

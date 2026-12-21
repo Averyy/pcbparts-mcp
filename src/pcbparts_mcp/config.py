@@ -153,18 +153,8 @@ ANTHROPIC_IP_RANGES = [r.strip() for r in os.getenv("ANTHROPIC_IP_RANGES", "160.
 OPENAI_IP_RANGES_FILE = os.getenv("OPENAI_IP_RANGES_FILE", str(
     Path(__file__).resolve().parents[2] / "data" / "platform_ranges" / "openai-chatgpt-connectors.json")).strip()
 
-# Hostnames allowed in the Host header. fastmcp 3.x DNS-rebinding protection defaults to
-# localhost-only and 421s everything else — so a request arriving as Host: pcbparts.dev (passed
-# through by the reverse proxy) is rejected while the localhost healthcheck still passes. Add the
-# public domain here. (127.0.0.1/localhost/::1 and the bind host are always allowed by fastmcp.)
 ALLOWED_HOSTS = [h.strip() for h in os.getenv("MCP_ALLOWED_HOSTS", "pcbparts.dev").split(",") if h.strip()] \
     or ["pcbparts.dev"]  # an explicitly-empty env var must not collapse to localhost-only (breaks prod)
-
-# Origins allowed for browser-based clients. TLS terminates at the reverse proxy, so the app
-# sees scheme http:// — a browser's `Origin: https://pcbparts.dev` then fails fastmcp's
-# same-origin fallback (scheme mismatch → 403). Allowlist the public https origins explicitly.
-# Server-side clients (Claude Code, claude.ai) send no Origin header and are unaffected.
-ALLOWED_ORIGINS = [f"https://{h}" for h in ALLOWED_HOSTS]
 
 DIRECTORY_MCP_PATH = "/mcp-design"
 

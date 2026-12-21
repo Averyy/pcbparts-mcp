@@ -1,4 +1,4 @@
-FROM python:3.12-slim
+FROM python:3.14-slim
 
 WORKDIR /app
 
@@ -7,19 +7,11 @@ RUN apt-get update && apt-get install -y \
     curl \
     && rm -rf /var/lib/apt/lists/*
 
-# Install dependencies only (not the package itself).
-# Pinned exact so a rebuild (this layer is GHA-cached; a cache miss re-resolves) can't pull a new
-# fastmcp/wafer/starlette that silently changes behavior. Keep in sync with pyproject.toml.
-RUN pip install --no-cache-dir \
-    "mcp==1.30.0" \
-    "fastmcp==3.4.3" \
-    "wafer-py==0.7.21" \
-    "wreq==0.13.0" \
-    "httpx==0.28.1" \
-    "uvicorn[standard]==0.40.0" \
-    "starlette==1.3.1" \
-    "pydantic==2.12.5" \
-    "pyyaml==6.0.3"
+COPY pyproject.toml uv.lock ./
+RUN --mount=from=ghcr.io/astral-sh/uv:0.14.0,source=/uv,target=/bin/uv \
+    UV_PROJECT_ENVIRONMENT=/usr/local UV_PYTHON_DOWNLOADS=never UV_LINK_MODE=copy \
+    UV_COMPILE_BYTECODE=1 UV_NO_CACHE=1 \
+    uv sync --frozen --no-dev --no-install-project --inexact
 
 # Non-root runtime user, created before anything is put in /app so every file gets its owner in the
 # layer that creates it. Never `chown -R /app` after the DB builds: that rewrites every file into a
@@ -33,9 +25,6 @@ RUN adduser --disabled-password --gecos "" appuser \
 # Copy application code (preserve src/ structure for path resolution)
 COPY --chown=appuser:appuser src/ /app/src/
 
-# Copy pyproject.toml for version info
-COPY --chown=appuser:appuser pyproject.toml /app/
-
 # Copy component metadata; raw catalog data is mounted only during the build.
 COPY --chown=appuser:appuser data/manifest.json /app/data/
 COPY --chown=appuser:appuser data/subcategories.json /app/data/
@@ -43,6 +32,7 @@ COPY --chown=appuser:appuser data/subcategories.json /app/data/
 # Copy database build script and parsers module
 COPY --chown=appuser:appuser scripts/build_database.py /app/scripts/
 COPY --chown=appuser:appuser scripts/usage_report.py /app/scripts/
+COPY --chown=appuser:appuser scripts/check_server.py /app/scripts/
 
 # Build the SQLite databases at image build time. The catalog (data/catalog/, ~350 MB uncompressed,
 # plus price_tiers.tsv.gz when docker-build.yml could download it: it isn't in git, and without it

@@ -12,9 +12,10 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-from fastmcp import Client
+from _client import Client
 
 from pcbparts_mcp import call_log, config, file_logging, server, stats
+from pcbparts_mcp.mcpkit import Call
 from test_call_log import DATE, catalog, failed, read_rows, record
 from test_usage_stats import Clock
 
@@ -297,7 +298,7 @@ async def test_rejected_huge_batch_bounded_recording(tmp_path, monkeypatch, tool
     monkeypatch.setattr(call_log, "_part", part)
     reply = SimpleNamespace(structured_content={"error": "Too many parts (max 50, got 100000)", "results": [], "total": 0})
     args = {"parts": ["C1"] * 100000}
-    context = SimpleNamespace(message=SimpleNamespace(name=tool, arguments=args))
+    context = Call(tool, args)
     server.UsageStatsMiddleware()._record(context, 10, result=reply)
     assert len(visited) <= 50
     assert log._rows[-1]["shape"]["batch"] == 100000

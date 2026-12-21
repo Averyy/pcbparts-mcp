@@ -28,7 +28,7 @@ FAILURE_REASONS = frozenset({
     "cse_download_network", "cse_download_too_large", "cse_invalid_zip",
     "cse_download_refused", "lifecycle_lookup_failed", "exception", "unexpected_error",
 })
-OUTCOMES = ("ok", "similar_only", "not_found", "bad_request", "rate_limited", "failed")
+OUTCOMES = ("ok", "similar_only", "not_found", "bad_request", "rate_limited", "failed", "client_left")
 # Lookups by path inside distributors.<d>.sent (from server 0.10.11: DigiKey's ext_sent; the API's
 # are sent - ext_sent). A record without it counted its lookups unsplit, so a window that takes sent
 # lookups from such a record keeps no split at all rather than one covering only part of its sent.
@@ -391,6 +391,11 @@ def _rescale(record, paths, target, fallback=None) -> bool:
     return True
 
 
+def _counts_known(tool):
+    """client_left is missing from days before server 0.12.0."""
+    return all(_number(tool.get(key)) for key in ("calls", *OUTCOMES) if key != "client_left")
+
+
 def _apportion(record, paths, target):
     """Largest remainder, with stable path order breaking equal remainders."""
     paths = [p for p in paths if _number(_get(record, p))]
@@ -423,7 +428,7 @@ def _finish(record):
     if fixed_failures:
         _apportion(record, failures, sum(_get(record, p) or 0 for p in failures))
     complete_tools = tools and all(
-        isinstance(tool, dict) and all(_number(tool.get(key)) for key in ("calls", *OUTCOMES))
+        isinstance(tool, dict) and _counts_known(tool)
         for tool in tools.values()
     )
     if complete_tools and _number(record.get("calls")):
@@ -440,7 +445,7 @@ def _finish(record):
     for name, tool in (record.get("tools") or {}).items():
         if not isinstance(tool, dict):
             continue
-        if all(_number(tool.get(key)) for key in ("calls", *OUTCOMES)):
+        if _counts_known(tool):
             # Failure placement comes from failed_hours; balance other outcomes around it.
             tool["calls"] = round(tool["calls"])
             keys = [key for key in OUTCOMES if not fixed_failures or key != "failed"]

@@ -1,19 +1,21 @@
 """0.8.17: tool docstrings hold only what MCP clients receive.
 
-fastmcp sends a docstring's first text section and its Args text (fastmcp/utilities/docstring_parsing.py);
-a Returns or Examples section, or text after Args, is dropped. 0.8.15's Mouser lifecycle note sat
-under Returns and never reached clients, and 14 tools had about 9,000 such characters.
+mcpkit.parse_docstring sends a docstring's first text section and its Args text; a Returns or
+Examples section, or text after Args, is dropped. 0.8.15's Mouser lifecycle note sat under Returns
+and never reached clients, and 14 tools had about 9,000 such characters.
 """
 
 import asyncio
 import inspect
+import re
 from pathlib import Path
 
 import pytest
-from fastmcp.utilities.docstring_parsing import parse_docstring
-from griffe import Docstring, DocstringSectionKind
 
 import pcbparts_mcp.server as server
+from pcbparts_mcp.mcpkit import parse_docstring
+
+SECTION_HEADER = re.compile(r"^[A-Z][A-Za-z ]*:\s*$", re.M)
 
 
 def _tools():
@@ -24,14 +26,12 @@ def _tools():
 def test_every_section_is_sent(name):
     fn = getattr(server, name)
     doc = inspect.getdoc(fn)
-    sections = Docstring(doc, lineno=1, parser="google").parse()
-    kinds = [section.kind for section in sections]
-    assert kinds in ([DocstringSectionKind.text], [DocstringSectionKind.text, DocstringSectionKind.parameters]), (
-        f"{name}: only a first text section and Args reach clients, not {[k.value for k in kinds]}")
-    sent = parse_docstring(fn)
+    headers = [header.strip() for header in SECTION_HEADER.findall(doc)]
+    assert headers in ([], ["Args:"]), f"{name}: only a first text section and Args reach clients, not {headers}"
+    description, parameters = parse_docstring(fn)
     # Every word of the docstring reaches the client, in the description or a parameter's text
-    sent_words = set(" ".join([sent.description or "", *sent.parameters.values()]).split())
-    doc_words = set(doc.split()) - {"Args:"} - {f"{p}:" for p in sent.parameters}
+    sent_words = set(" ".join([description or "", *parameters.values()]).split())
+    doc_words = set(doc.split()) - {"Args:"} - {f"{p}:" for p in parameters}
     assert doc_words <= sent_words, f"{name}: not sent: {sorted(doc_words - sent_words)[:10]}"
 
 
@@ -62,8 +62,8 @@ def test_every_section_is_sent(name):
         "dropout", "mpn", "batch", "alternatives", "pads", "coordinates", "electrical",
         "mouser", "co2", "imu", "protocol", "rules", "boards", "lookup"])
 def test_calling_guidance_is_sent(name, phrase):
-    sent = parse_docstring(getattr(server, name))
-    assert phrase in " ".join(" ".join([sent.description, *sent.parameters.values()]).split())
+    description, parameters = parse_docstring(getattr(server, name))
+    assert phrase in " ".join(" ".join([description, *parameters.values()]).split())
 
 
 @pytest.mark.parametrize("phrase", [
@@ -98,4 +98,4 @@ def test_every_array_types_its_items():
     """Some clients (Gemini's function declarations) reject an array whose items have no type, and
     one rejected declaration fails the whole request, every server's tools with it."""
     tools = asyncio.run(server.mcp.list_tools())
-    assert {t.name: _untyped_arrays(t.parameters) for t in tools if _untyped_arrays(t.parameters)} == {}
+    assert {t.name: _untyped_arrays(t.input_schema) for t in tools if _untyped_arrays(t.input_schema)} == {}

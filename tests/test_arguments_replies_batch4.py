@@ -6,7 +6,7 @@ import sqlite3
 from pathlib import Path
 import sys
 
-from fastmcp import Client
+from _client import Client
 import pytest
 
 import pcbparts_mcp.server as server

@@ -155,10 +155,8 @@ async def test_single_part_reads_answer_while_every_search_worker_is_busy():
 async def test_cse_get_kicad_code_lookup_counts_under_its_tool(monkeypatch):
     """cse_get_kicad(lcsc=...) reads the catalog in ArgumentAliasMiddleware, before UsageStatsMiddleware
     names the call: the read still counts under cse_get_kicad, and the name is gone afterwards."""
-    import mcp.types as types
-    from fastmcp.server.middleware import MiddlewareContext
-
     import pcbparts_mcp.server as server
+    from pcbparts_mcp.mcpkit import Call
 
     class Db:
         def get_by_lcsc(self, code):
@@ -171,11 +169,11 @@ async def test_cse_get_kicad_code_lookup_counts_under_its_tool(monkeypatch):
         return fn(*args)
 
     async def call_next(context):
-        return context.message.arguments
+        return context.arguments
 
     monkeypatch.setattr(server, "get_db", lambda: Db())
     monkeypatch.setattr(server, "run_db", run)
-    context = MiddlewareContext(message=types.CallToolRequestParams(name="cse_get_kicad", arguments={"lcsc": "C7950"}))
+    context = Call("cse_get_kicad", {"lcsc": "C7950"})
     assert await server.ArgumentAliasMiddleware().on_call_tool(context, call_next) == {"query": "LM358DR2G"}
     assert seen == [(db_worker.LOOKUP_POOL, "cse_get_kicad")]
     assert stats.current_tool.get() is None

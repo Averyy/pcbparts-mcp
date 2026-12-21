@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 import re
 
-from fastmcp import Client
+from _client import Client
 import pytest
 
 import pcbparts_mcp.server as server

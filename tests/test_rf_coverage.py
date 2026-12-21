@@ -27,7 +27,10 @@ class TestParseFreqBands:
         ("2.4GHz", [(2.4 * GHZ, 2.4 * GHZ)]),
     ])
     def test_bands(self, value, bands):
-        assert parse_freq_bands(value) == pytest.approx(bands)
+        parsed = parse_freq_bands(value)
+        assert len(parsed) == len(bands)
+        for found, expected in zip(parsed, bands):
+            assert list(found) == pytest.approx(list(expected))
 
     @pytest.mark.parametrize("value", ["-", "", "2GHz~1GHz", "1.5GHz~2GHz、wideband"])
     def test_unreadable(self, value):

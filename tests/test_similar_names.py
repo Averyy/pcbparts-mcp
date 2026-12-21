@@ -2,7 +2,7 @@
 jlc_search, jlc_stock_check and jlc_search_help (0.10.6)."""
 
 import pytest
-from fastmcp import Client
+from _client import Client
 
 from pcbparts_mcp import server
 from pcbparts_mcp.subcategory_aliases import (

@@ -9,7 +9,7 @@ from types import SimpleNamespace
 
 import httpx
 import pytest
-from fastmcp import Client
+from _client import Client
 
 from pcbparts_mcp import config, server, stats
 from pcbparts_mcp.cache import SELF_HOSTING_URL, DailyQuota, MouserKeyPool, QuotaStore, _utc_text

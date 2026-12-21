@@ -672,7 +672,7 @@ class TestServerWiring:
     async def test_stats_shows_counts_kept_in_the_file(self, tmp_path, monkeypatch, stats_headers):
         import json as json_module
         from types import SimpleNamespace
-        from fastmcp import Client
+        from _client import Client
         from pcbparts_mcp import server
         path = tmp_path / "quota.json"
         monkeypatch.setattr(server, "DISTRIBUTOR_QUOTA_PATH", str(path))
@@ -691,7 +691,7 @@ class TestServerWiring:
     async def test_health_without_distributors(self, stats_headers):
         import json as json_module
         from types import SimpleNamespace
-        from fastmcp import Client
+        from _client import Client
         from pcbparts_mcp import server
         async with Client(server.mcp):
             # tests have no Mouser/DigiKey credentials, and conftest blanks DISTRIBUTOR_QUOTA_PATH
@@ -907,7 +907,7 @@ class TestCallerIp:
         assert seen == {"M1": "203.0.113.7", "D1": "203.0.113.7"}
 
     async def test_shutdown_logs_the_hour_so_far(self, tmp_path, monkeypatch, caplog):
-        from fastmcp import Client
+        from _client import Client
         from pcbparts_mcp import server
         monkeypatch.setattr(server, "DISTRIBUTOR_QUOTA_PATH", str(tmp_path / "quota.json"))
         monkeypatch.setattr(server, "DIGIKEY_CLIENT_ID", "test-id")

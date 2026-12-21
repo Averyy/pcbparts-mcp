@@ -6,9 +6,9 @@ The jlc_get_pinout `unverified` reference test is in test_easyeda_store.py (Test
 from pathlib import Path
 
 import pytest
-from fastmcp.utilities.docstring_parsing import parse_docstring
 
 import pcbparts_mcp.server as server
+from pcbparts_mcp.mcpkit import parse_docstring
 from pcbparts_mcp.parsers import parse_current
 from pcbparts_mcp.search.spec_filter import ATTRIBUTE_ALIASES
 
@@ -41,7 +41,7 @@ async def test_help_still_labels_quiescent_current():
 
 
 def test_iq_example_and_short_names_reference():
-    spec_filters = " ".join(parse_docstring(server.jlc_search).parameters["spec_filters"].split())
+    spec_filters = " ".join(parse_docstring(server.jlc_search)[1]["spec_filters"].split())
     assert '"name":"Iq"' in spec_filters and "jlc_search_help" in spec_filters
     reference = (Path(__file__).parents[1] / "landing" / "llms.txt").read_text(encoding="utf-8")
     assert "`Iout`, `Iq`, `Supply Voltage`" in reference
@@ -50,5 +50,5 @@ def test_iq_example_and_short_names_reference():
 @pytest.mark.parametrize("name", ["cse_search", "cse_get_kicad"])
 def test_cse_descriptions_promise_no_cap(name):
     # Timeouts are per request phase (httpx) and cse_get_kicad searches, then downloads: no 45 s cap
-    sent = " ".join(parse_docstring(getattr(server, name)).description.split())
+    sent = " ".join(parse_docstring(getattr(server, name))[0].split())
     assert "45 s" not in sent and "about 15 s" in sent

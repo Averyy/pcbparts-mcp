@@ -4,7 +4,7 @@ import json
 import sys
 from pathlib import Path
 
-from fastmcp import Client
+from _client import Client
 import pytest
 
 from conftest import write_catalog_category

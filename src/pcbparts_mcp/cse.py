@@ -28,6 +28,7 @@ from .cse_archive import MAX_ZIP_SIZE as _MAX_ZIP_SIZE, extract_kicad
 from .cse_store import CSEStore, query_key
 from .lifecycle import makers_match
 from .search.mpn import mpn_key
+from .shielded import Shielded
 from .text import without_surrogates
 from .config import (
     CSE_CONCURRENT_LIMIT,
@@ -309,6 +310,7 @@ class CSEClient:
         # and the task writing it
         self._outage_dirty = False
         self._outage_saver: asyncio.Task | None = None
+        self._requests = Shielded()
         # Downloads stay on one login until SamacSys refuses it, then move to the next one that
         # isn't paused (_login_to_use). The state is per login, in _logins() order.
         self._login_states: list[_Login] = []
@@ -363,7 +365,9 @@ class CSEClient:
         cached = await self._cached_search(query, offset)
         if cached is not None:
             return cached
+        return await self._requests.run(self._search(query, offset))
 
+    async def _search(self, query: str, offset: int) -> dict[str, Any]:
         params = {
             "searchString": query,
             "country": "US",
@@ -541,6 +545,9 @@ class CSEClient:
                 "kicad_footprint": cached.get("kicad_footprint"),
             }
 
+        return await self._requests.run(self._download_when_allowed(resolved_part_id, part_info))
+
+    async def _download_when_allowed(self, resolved_part_id: int | str, part_info: dict[str, Any]) -> dict[str, Any]:
         # Only one probe goes out after a quota pause; other callers still get stored files above.
         if self._refused_since is not None:
             if self._downloads_paused():
@@ -935,7 +942,8 @@ class CSEClient:
         return self._store.counts() if self._store is not None and self._store.enabled else None
 
     async def close(self) -> None:
-        """Close the HTTP client and the store, after a pause write still going."""
+        """Cancel requests still in flight, then close the HTTP client and the store, after a pause write still going."""
+        await self._requests.close()
         if self._http:
             await self._http.aclose()
             self._http = None

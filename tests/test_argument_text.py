@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 
 import pytest
-from fastmcp import Client
+from _client import Client
 
 import pcbparts_mcp.server as server
 

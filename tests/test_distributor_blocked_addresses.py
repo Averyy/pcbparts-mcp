@@ -15,6 +15,7 @@ from pcbparts_mcp.digikey import DigiKeyClient
 from pcbparts_mcp.distributor_store import DistributorStore
 from pcbparts_mcp.file_logging import _DailyFileHandler
 from pcbparts_mcp.lifecycle import Entry, LifecycleLookup, Reading
+from pcbparts_mcp.mcpkit import Call
 
 from digikey_ext import FakeExt
 from test_distributor_address_limits import clients, clock  # noqa: F401, F811 (fixtures)
@@ -177,7 +178,7 @@ async def test_a_call_the_block_list_turns_away_counts_as_blocked(clients, clock
     tool = f"{name.lower()}_get_part"
 
     async def call(number, caller):
-        context = SimpleNamespace(message=SimpleNamespace(name=tool, arguments={"part_number": number}))
+        context = Call(tool, {"part_number": number})
 
         async def next_call(context):
             return SimpleNamespace(structured_content=await client.get_part(number, caller=caller))
@@ -334,7 +335,7 @@ class TestCapLogLine:
 
 
 async def test_server_wires_the_block_list_and_logs_only_its_size(clock, monkeypatch, caplog):
-    from fastmcp import Client
+    from _client import Client
     from pcbparts_mcp.cache import DailyQuota
     monkeypatch.setattr(server, "MOUSER_API_KEY", "test-key")
     monkeypatch.setattr(server, "DIGIKEY_CLIENT_ID", "test-id")
