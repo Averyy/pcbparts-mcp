@@ -37,11 +37,15 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
-          python-version: '3.12'
+          python-version: '3.14'
+          check-latest: true
+
+      - name: Require Python 3.14.5 or newer
+        run: python -c "import sys; assert sys.version_info[:2] == (3, 14) and sys.version_info >= (3, 14, 5), sys.version"
 
       - name: Install dependencies
         run: |
-          pip install "wafer-py==0.7.21" "wreq==0.13.0"
+          pip install "wafer-py==0.8.2" "wreq==0.13.1"
 
       - name: Run sensor scrapers
         env:

@@ -11,7 +11,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-from fastmcp import Client
+from _client import Client
 from jsonschema import ValidationError, validate
 
 from conftest import write_catalog_category
@@ -423,18 +423,18 @@ class TestReviewFixes:
         async def lifespan(app):
             yield {}
 
-        monkeypatch.setattr(server.mcp, "_lifespan", lifespan)
+        monkeypatch.setattr(server.mcp._lowlevel_server, "lifespan", lifespan)
         monkeypatch.setattr(server, "_mouser_client", None)
         monkeypatch.setattr(server, "_digikey_client", None)
         async with Client(server.mcp) as client:
             for name in ("jlc_get_parts", "part_lifecycle"):
                 tool = next(tool for tool in await client.list_tools() if tool.name == name)
                 for value in (["C7950", {"mpn": "LM358", "manufacturer": "TI"}], {"mpn": "LM358"}, "LM358", '["C7950"]'):
-                    validate({"parts": value}, tool.inputSchema)
+                    validate({"parts": value}, tool.input_schema)
                 # Published items are strings or objects (typed for strict clients); the server still
                 # accepts any row and answers a bad one with its own error
                 with pytest.raises(ValidationError):
-                    validate({"parts": [7]}, tool.inputSchema)
+                    validate({"parts": [7]}, tool.input_schema)
             mixed = (await client.call_tool("jlc_get_parts", {"parts": [None, 7, ["x"], "C7950"]})).structured_content
             assert [row.get("error", "")[:13] for row in mixed["results"]] == ["Invalid part:"] * 3 + [""]
             assert mixed["counts"] == {"found": 1, "gone": 0, "not_found": 0, "error": 3}
@@ -533,12 +533,12 @@ class TestUsageCounts:
         async def lifespan(app):
             yield {}
 
-        monkeypatch.setattr(server.mcp, "_lifespan", lifespan)
+        monkeypatch.setattr(server.mcp._lowlevel_server, "lifespan", lifespan)
         async with Client(server.mcp) as client:
             tool = next(tool for tool in await client.list_tools() if tool.name == "jlc_get_parts")
-            assert tool.annotations.readOnlyHint is True and tool.annotations.openWorldHint is False
+            assert tool.annotations.read_only_hint is True and tool.annotations.open_world_hint is False
             for value in ("C7950", ["C7950", {"mpn": "LM358", "manufacturer": "TI"}], '["C7950"]'):
-                validate({"parts": value}, tool.inputSchema)
+                validate({"parts": value}, tool.input_schema)
             assert "BOM checks" in tool.description and "Economic" in tool.description and "use jlc_get_part" in tool.description
             for value in (["C7950", "ZZQ9981XK"], ["ZZQ9981XK"], ["DNP"]):
                 await client.call_tool("jlc_get_parts", {"parts": value})

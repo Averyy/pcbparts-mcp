@@ -7,10 +7,11 @@ import sys
 from pathlib import Path
 from types import SimpleNamespace
 
-from fastmcp import Client
+from _client import Client
 import pytest
 
 import pcbparts_mcp.server as server
+from pcbparts_mcp.mcpkit import Call
 from pcbparts_mcp import stats
 from pcbparts_mcp.stats import REASONS, WHY_EMPTY_RESULTS, UsageStats
 from test_usage_stats import ERROR_REPLIES, EXCEPTION_MESSAGES, _render
@@ -185,7 +186,7 @@ def test_address_daily_refusal_is_rate_limited_without_a_failure_reason():
                "the count resets at 00:00 UTC. Answers pcbparts already has stored still work.")
     assert server._error_kind(message) == "rate_limited"
     # Reasons label only not_found and failed calls, as for the shared daily quota refusal.
-    context = SimpleNamespace(message=SimpleNamespace(name="digikey_get_part"))
+    context = Call("digikey_get_part", {})
     server.UsageStatsMiddleware._record(context, 0.0, result=SimpleNamespace(structured_content={"error": message}))
     day = stats.usage.summary()["days"][0]
     assert day["tools"]["digikey_get_part"]["rate_limited"] == 1
@@ -294,7 +295,7 @@ async def test_counting_never_breaks_a_call(local_client, monkeypatch):
 
 
 def test_middleware_records_an_exception_reason():
-    context = SimpleNamespace(message=SimpleNamespace(name="jlc_search"))
+    context = Call("jlc_search", {})
     server.UsageStatsMiddleware._record(context, 0.0, error=RuntimeError("boom"))
     assert recorded()[0] == {"exception": 1}
 

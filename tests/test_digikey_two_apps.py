@@ -8,7 +8,7 @@ import time
 from types import SimpleNamespace
 from urllib.parse import parse_qs
 
-from fastmcp import Client
+from _client import Client
 import httpx
 import pytest
 

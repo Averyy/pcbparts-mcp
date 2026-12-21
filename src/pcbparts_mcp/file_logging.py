@@ -219,7 +219,7 @@ def configure_file_logging(path: str, keep_days: int) -> _DailyFileHandler | Non
 
     retention.handler = handler
     logging.getLogger().addHandler(handler)
-    # uvicorn.error reaches uvicorn, which doesn't propagate; fastmcp also owns its handlers.
+    # uvicorn.error reaches uvicorn, which doesn't propagate.
     # Attach at each propagation boundary, so every record is written once, including tracebacks.
     for item in list(logging.root.manager.loggerDict.values()):
         if isinstance(item, logging.Logger) and not item.propagate and item.name != "uvicorn.access":

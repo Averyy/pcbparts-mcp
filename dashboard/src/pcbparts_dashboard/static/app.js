@@ -1794,6 +1794,7 @@ function toolDetail(view, t) {
     v.similar_only ? ["Only similar parts", `${full(v.similar_only)} (${percent(v.similar_only / answered)})`] : [null],
     ["Found nothing", v.not_found ? `${full(v.not_found)} (${percent(v.not_found / answered)})` : "0"],
     v.blocked ? ["From blocked addresses, not sent", full(v.blocked)] : [null],
+    v.client_left ? ["Client left before the answer", full(v.client_left)] : [null],
     v.unsorted ? ["Unsorted (error replies from before 0.6.4)", full(v.unsorted)] : [null],
     ["Average time", a.avg_ms?.[t] == null ? "–" : ms(Math.round(a.avg_ms[t]))],
   ]));

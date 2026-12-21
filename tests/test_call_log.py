@@ -14,14 +14,22 @@ from types import SimpleNamespace
 
 import httpx
 import pytest
-from fastmcp import Client, FastMCP
-from starlette.middleware import Middleware
+from _client import Client
+from mcp_types import ToolAnnotations
 
 from pcbparts_mcp import call_log, config, server, stats
+from pcbparts_mcp.mcpkit import Call, Server
 from pcbparts_mcp.platform_ranges import PlatformRanges
 from test_usage_stats import Clock
 
 DATE = "2026-10-17"
+
+
+def message_of(response):
+    for line in response.text.splitlines():
+        if line.startswith("data: "):
+            return json.loads(line[len("data: "):])
+    return response.json()
 
 
 def record(log, tool="jlc_search", outcome="not_found", reason="no_results", args=None, content=None, **kwargs):
@@ -479,31 +487,31 @@ async def test_http_platform_ranges_aliases_final_reason_and_terms(tmp_path, mon
     monkeypatch.setattr(call_log, "recorder", log)
     monkeypatch.setattr(stats, "usage", stats.UsageStats(clock=clock))
     monkeypatch.setattr(server, "time", SimpleNamespace(monotonic=lambda: 10, time=clock))
-    mcp = FastMCP("logging")
+    mcp = Server(name="logging", version="1", instructions="", on_connect=server._count_connect)
     reply = {"results": [], "total": 0}
 
-    @mcp.tool
-    async def jlc_search(query: str):
+    @mcp.tool(annotations=ToolAnnotations(title="Search"))
+    async def jlc_search(query: str) -> dict:
         stats.note(reason="no_results_words")
         return reply
 
-    @mcp.tool
-    async def digikey_get_part(part_number: str):
+    @mcp.tool(annotations=ToolAnnotations(title="DigiKey"))
+    async def digikey_get_part(part_number: str) -> dict:
         return {"number": part_number}
 
-    @mcp.tool
-    async def part_lifecycle(parts: list[str]):
+    @mcp.tool(annotations=ToolAnnotations(title="Lifecycle"))
+    async def part_lifecycle(parts: list[str]) -> dict:
         raise AssertionError("invalid arguments reached the tool")
 
-    tools = await mcp.list_tools(run_middleware=False)
+    tools = await mcp.list_tools()
     stats.usage.tools = {t.name for t in tools}
-    stats.usage.tool_params = {t.name: set(t.parameters["properties"]) for t in tools}
+    stats.usage.tool_params = {t.name: set(t.input_schema["properties"]) for t in tools}
     mcp.add_middleware(server.ArgumentAliasMiddleware())
     mcp.add_middleware(server.UsageStatsMiddleware())
     ranges = PlatformRanges({"test": [ipaddress.ip_network("198.51.100.0/24")]})
-    app = mcp.http_app(stateless_http=True, json_response=True, middleware=[
-        Middleware(server.RateLimitMiddleware, requests_per_minute=100, platform_per_minute=200,
-                   platform_addresses=ranges, clock=clock, wall_clock=clock)])
+    app = mcp.http_app("/mcp")
+    app.add_middleware(server.RateLimitMiddleware, requests_per_minute=100, platform_per_minute=200,
+                       platform_addresses=ranges, clock=clock, wall_clock=clock)
 
     async def rpc(client, method, params, ip):
         return await client.post("/mcp", json={"jsonrpc": "2.0", "id": 1, "method": method, "params": params},
@@ -517,13 +525,13 @@ async def test_http_platform_ranges_aliases_final_reason_and_terms(tmp_path, mon
                        *(f"203.0.113.{i}" for i in range(1, 9))]:
                 response = await rpc(client, "tools/call", {"name": "jlc_search", "arguments": {"query": "capacitor"}}, ip)
                 assert response.status_code == 200
-                assert response.json()["result"]["structuredContent"] == reply
+                assert message_of(response)["result"]["structuredContent"] == reply
             response = await rpc(client, "tools/call", {"name": "digikey_get_part", "arguments": {"mpn": "SECRET"}}, "203.0.113.1")
-            assert response.json()["result"]["structuredContent"] == {"number": "SECRET"}
+            assert message_of(response)["result"]["structuredContent"] == {"number": "SECRET"}
             for tool, args in (("jlc_search", {"query": "SECRET", "Part_Numbers": ["LM358P"]}),
                                ("part_lifecycle", {"Part_Numbers": ["LM358P"]})):
                 response = await rpc(client, "tools/call", {"name": tool, "arguments": args}, "203.0.113.1")
-                assert response.json()["result"]["isError"]
+                assert message_of(response)["result"]["isError"]
             await rpc(client, "tools/call", {"name": "jlc_search", "arguments": {"query": []}}, "203.0.113.1")
             await rpc(client, "tools/call", {"name": "SECRET", "arguments": {"Part_Numbers": "SECRET", "lm358p": "SECRET"}}, "203.0.113.1")
     await log.flush()
@@ -584,7 +592,7 @@ async def test_http_refusal_rows_no_tool_parse(tmp_path, full, monkeypatch):
 
 
 async def test_recording_failure_keeps_reply_and_recovers(monkeypatch, caplog):
-    context = SimpleNamespace(message=SimpleNamespace(name="jlc_search", arguments={"query": "secret"}))
+    context = Call("jlc_search", {"query": "secret"})
     reply = SimpleNamespace(structured_content={"results": [], "total": 0})
 
     async def next_call(context):
@@ -688,7 +696,7 @@ async def test_stock_check_note_resolves_names_without_changing_reply(tmp_path, 
     monkeypatch.setattr(server, "_categories", [{"id": 1}])
     stats.usage.tool_params = {"jlc_stock_check": {"query", "subcategory_name"}}
     args = {"query": "words", "subcategory_name": "fuzzy catalog alias"}
-    context = SimpleNamespace(message=SimpleNamespace(name="jlc_stock_check", arguments=args))
+    context = Call("jlc_stock_check", args)
 
     async def next_call(context):
         return SimpleNamespace(structured_content=await server.jlc_stock_check(**args))

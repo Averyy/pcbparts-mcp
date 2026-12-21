@@ -11,7 +11,7 @@ from contextlib import asynccontextmanager
 
 import httpx
 import pytest
-from fastmcp import Client
+from _client import Client
 
 import pcbparts_mcp.server as server
 from pcbparts_mcp import cse as cse_module, stats
@@ -204,20 +204,24 @@ async def test_calls_during_probe(make):
     assert "error" not in await f.client.get_kicad(part_id=7)
 
 
-async def test_cancelled_probe(make):
+async def test_a_probe_whose_caller_left_still_ends_the_outage(make):
     f = make()
     started = await f.trip()
     f.now = started + 300
-    f.replies.append(Hold(ok()))
+    held = Hold(ok())
+    f.replies.append(held)
     probe = asyncio.create_task(f.client.search("P1"))
     while len(f.requests) < 4:
         await asyncio.sleep(0)
     probe.cancel()
     with pytest.raises(asyncio.CancelledError):
         await probe
-    f.replies.append(ok())  # the next call is the probe
+    held.event.set()
+    await asyncio.gather(*f.client._requests._tasks)
     assert (await f.client.search("P1"))["total"] == 1
-    assert len(f.requests) == 5
+    assert len(f.requests) == 4  # the probe's own answer
+    f.replies.append(ok())
+    assert (await f.client.search("P2"))["total"] == 1
 
 
 @pytest.mark.parametrize("stored", ["memory", "store"])
@@ -293,7 +297,7 @@ async def test_tool_replies(make, monkeypatch, caplog):
     async def lifespan(app):
         yield {}
 
-    monkeypatch.setattr(server.mcp, "_lifespan", lifespan)
+    monkeypatch.setattr(server.mcp._lowlevel_server, "lifespan", lifespan)
     monkeypatch.setattr(server, "_cse_client", f.client)
     with caplog.at_level(logging.INFO):
         async with Client(server.mcp) as mcp:
@@ -323,7 +327,7 @@ async def test_tool_replies_down(make, monkeypatch, caplog, failure, cause):
     async def lifespan(app):
         yield {}
 
-    monkeypatch.setattr(server.mcp, "_lifespan", lifespan)
+    monkeypatch.setattr(server.mcp._lowlevel_server, "lifespan", lifespan)
     monkeypatch.setattr(server, "_cse_client", f.client)
     with caplog.at_level(logging.INFO, logger="pcbparts_mcp.server"):
         async with Client(server.mcp) as mcp:

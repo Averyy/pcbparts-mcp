@@ -5,7 +5,7 @@ from contextlib import ExitStack
 from copy import deepcopy
 from pathlib import Path
 
-from fastmcp import Client
+from _client import Client
 import pytest
 
 from conftest import require_stocked

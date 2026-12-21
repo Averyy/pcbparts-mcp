@@ -5,15 +5,11 @@ from contextlib import asynccontextmanager
 from functools import wraps
 from typing import Any
 
-from fastmcp import FastMCP
-from fastmcp.exceptions import NotFoundError, ToolError, ValidationError
-from fastmcp.server.middleware import Middleware
-from fastmcp.tools import Tool
-from fastmcp.tools.base import ToolResult
-from mcp.types import ToolAnnotations
+from mcp_types import ToolAnnotations
 
 from . import stats
 from .db_worker import BOARD_POOL, SENSOR_POOL, run_db
+from .mcpkit import Middleware, NotFoundError, Server, ToolError, ValidationError, make_tool, reply
 from .search.mpn import LCSC_CODE
 
 logger = logging.getLogger(__name__)
@@ -133,28 +129,23 @@ def clean_reply(value: Any) -> Any:
     return cleaned
 
 
-class RenamedTools(Middleware):
-    async def on_list_tools(self, context, call_next):
-        tools = await call_next(context)
-        return [tool.model_copy(update={"name": RENAMED.get(tool.name, tool.name)}) for tool in tools]
+class DesignServer(Server):
+    async def list_tools(self):
+        return [tool.model_copy(update={"name": RENAMED.get(tool.name, tool.name)}) for tool in await super().list_tools()]
 
-    async def on_call_tool(self, context, call_next):
-        name = context.message.name
-        original = ORIGINALS.get(name, "unknown")
-        context = context.copy(message=context.message.model_copy(update={"name": original}))
+
+class RenamedTools(Middleware):
+    async def on_call_tool(self, call, call_next):
         try:
-            result = await call_next(context)
+            result = await call_next(call.with_(name=ORIGINALS.get(call.name, "unknown")))
         except NotFoundError:
-            raise NotFoundError(f"Unknown tool: {name!r}") from None
+            raise NotFoundError(f"Unknown tool: {call.name!r}") from None
         except (ValidationError, ToolError) as error:
             raise type(error)(clean_text(str(error))) from error.__cause__
         content = result.structured_content
-        if not isinstance(content, dict):
+        if not isinstance(content, dict) or (cleaned := clean_reply(content)) == content:
             return result
-        cleaned = clean_reply(content)
-        if cleaned == content:
-            return result
-        return ToolResult(structured_content=cleaned, meta=result.meta, is_error=result.is_error)
+        return reply(cleaned, like=result)
 
 
 def _component_search(search: Callable[..., Awaitable[dict]], sensor_db: Callable[[], Any],
@@ -212,9 +203,12 @@ def create_directory_server(
     *, version: str, search: Callable[..., Awaitable[dict]], get_part: Callable[..., Awaitable[dict]],
     part_from_database: Callable[..., Awaitable[dict | None]], get_parts: Callable[..., Awaitable[dict]],
     design_tools: Sequence[Callable[..., Awaitable[dict]]], sensor_db: Callable[[], Any],
-    boards_db: Callable[[], Any], middleware: Callable[[FastMCP], Sequence[Middleware]],
-) -> FastMCP:
-    server = FastMCP(name="pcbparts", version=version, instructions=INSTRUCTIONS, mask_error_details=True)
+    boards_db: Callable[[], Any], middleware: Callable[[Server], Sequence[Middleware]],
+    on_connect: Callable[[Any], None] | None = None,
+    on_modern_client: Callable[[Any], None] | None = None,
+) -> Server:
+    server = DesignServer(name="pcbparts", version=version, instructions=INSTRUCTIONS, on_connect=on_connect,
+                          on_modern_client=on_modern_client)
     handlers = {
         "jlc_search": _component_search(search, sensor_db, boards_db),
         "jlc_get_part": _component_details(part_from_database, get_part),
@@ -222,21 +216,18 @@ def create_directory_server(
         **{tool.__name__: tool for tool in design_tools},
     }
     for name, handler in handlers.items():
-        tool = Tool.from_function(
-            handler, name=name, title=TITLES[name], description=DESCRIPTIONS[name],
+        server.tools[name] = make_tool(
+            handler, name=name, description=DESCRIPTIONS[name], argument_text=ARGUMENT_TEXT.get(name),
             annotations=ToolAnnotations(title=TITLES[name], readOnlyHint=True, destructiveHint=False,
                                         idempotentHint=True, openWorldHint=False))
-        for argument, text in ARGUMENT_TEXT.get(name, {}).items():
-            tool.parameters["properties"][argument]["description"] = text
-        server.add_tool(tool)
     server.add_middleware(RenamedTools())
     for item in middleware(server):
         server.add_middleware(item)
     return server
 
 
-def add_to_app(app: Any, server: FastMCP, path: str, **options: Any) -> None:
-    directory = server.http_app(path=path, transport="streamable-http", stateless_http=True, **options)
+def add_to_app(app: Any, server: Server, path: str) -> None:
+    directory = server.http_app(path)
     app.router.routes.extend(directory.router.routes)
     main_lifespan, directory_lifespan = app.router.lifespan_context, directory.router.lifespan_context
 

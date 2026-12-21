@@ -202,7 +202,7 @@ class TestUsageStats:
         day = usage.summary()["days"][0]
         assert day["date"] == "2026-10-17" and day["calls"] == 6
         assert day["tools"]["jlc_search"] == {"calls": 5, "ok": 1, "similar_only": 0, "not_found": 1, "bad_request": 1,
-                                              "rate_limited": 1, "failed": 1, "avg_ms": 30}
+                                              "rate_limited": 1, "failed": 1, "client_left": 0, "avg_ms": 30}
         assert day["tools"]["board_get"]["failed"] == 1
         assert list(day["tools"]) == ["jlc_search", "board_get"]  # busiest first
         for counts in day["tools"].values():  # the outcomes add up to the calls
@@ -222,7 +222,7 @@ class TestUsageStats:
         usage.record_call("jlc_search", "ok", 100)
         day = usage.summary()["days"][0]
         assert day["tools"]["jlc_search"] == {"calls": 10, "ok": 5, "similar_only": 0, "not_found": 4, "bad_request": 0,
-                                              "rate_limited": 0, "failed": 0, "unsorted": 1, "avg_ms": 100}
+                                              "rate_limited": 0, "failed": 0, "client_left": 0, "unsorted": 1, "avg_ms": 100}
         assert day["tools"]["board_get"]["bad_request"] == 2 and "unsorted" not in day["tools"]["board_get"]
         assert "plus unsorted where shown" in usage.summary()["about"]
         assert day["distributors"]["mouser"] == {"sent": 1, "cached": 0, "rate_limited": 2}
@@ -246,7 +246,7 @@ class TestUsageStats:
         assert (totals["from"], totals["to"], totals["days"]) == ("2026-10-17", "2026-10-19", 3)
         assert totals["calls"] == 12 == sum(d["calls"] for d in summary["days"])
         assert totals["tools"]["jlc_search"] == {"calls": 9, "ok": 9, "similar_only": 0, "not_found": 0, "bad_request": 0,
-                                                 "rate_limited": 0, "failed": 0, "avg_ms": 22}  # (20+60+120)/9
+                                                 "rate_limited": 0, "failed": 0, "client_left": 0, "avg_ms": 22}  # (20+60+120)/9
         assert totals["tools"]["board_get"]["not_found"] == 3
         assert totals["apps"] == {"cursor": 2, "claude-code": 1}
         assert totals["distributors"] == {"mouser": {"sent": 3, "cached": 0, "rate_limited": 0}}
@@ -588,8 +588,8 @@ class TestDistributorEvents:
 
 class TestServerWiring:
     async def test_tool_calls_and_apps_are_counted(self):
-        from fastmcp import Client
-        from fastmcp.exceptions import ToolError
+        from _client import Client
+        from pcbparts_mcp.mcpkit import ToolError
         from pcbparts_mcp import server
         async with Client(server.mcp) as client:
             await client.call_tool("get_design_rules", {"topic": "ldo"})
@@ -607,8 +607,8 @@ class TestServerWiring:
         assert sum(day["apps"].values()) == 1
 
     async def test_outcomes_through_the_server(self, monkeypatch):
-        from fastmcp import Client
-        from fastmcp.exceptions import ToolError
+        from _client import Client
+        from pcbparts_mcp.mcpkit import ToolError
         from pcbparts_mcp import server
         async with Client(server.mcp) as client:
             await client.call_tool("sensor_recommend", {"query": "zzzzqqqq nonexistent"})  # nothing found
@@ -639,10 +639,10 @@ class TestServerWiring:
           "error": "Board retrieval failed"}, "failed"),
     ])
     def test_alternatives_outcomes(self, content, outcome):
-        from fastmcp.tools.tool import ToolResult
+        from mcp_types import CallToolResult
         from pcbparts_mcp.server import _call_outcome
 
-        assert _call_outcome(ToolResult(structured_content=content)) == outcome
+        assert _call_outcome(CallToolResult(content=[], structured_content=content)) == outcome
 
     def test_similar_only_counts_survive_restart_without_reclassifying_history(self, tmp_path):
         path = tmp_path / "usage.json"
@@ -738,7 +738,7 @@ class TestServerWiring:
         assert KEEP_DAYS == 365
 
     async def test_shutdown_saves_the_counts(self, tmp_path, monkeypatch):
-        from fastmcp import Client
+        from _client import Client
         from pcbparts_mcp import server
         path = tmp_path / "usage.json"
         monkeypatch.setattr(server, "USAGE_STATS_PATH", str(path))
@@ -829,7 +829,7 @@ class TestStatsAuth:
 
     @pytest.mark.parametrize("token", ["", "test-stats-token"], ids=["unset", "set"])
     async def test_startup_warns_once_when_unset(self, monkeypatch, caplog, token):
-        from fastmcp import Client
+        from _client import Client
         from pcbparts_mcp import server
         monkeypatch.setattr(server, "STATS_TOKEN", token)
         async with Client(server.mcp):
@@ -1058,7 +1058,7 @@ class TestErrorSorting:
         assert _error_kind("Something nobody expected") == "failed"
 
     def test_exceptions(self):
-        from fastmcp.exceptions import NotFoundError, ToolError, ValidationError
+        from pcbparts_mcp.mcpkit import NotFoundError, ToolError, ValidationError
         from pcbparts_mcp.server import _exception_outcome
         assert _exception_outcome(ValidationError("bad args")) == "bad_request"
         assert _exception_outcome(NotFoundError("Unknown tool")) == "bad_request"

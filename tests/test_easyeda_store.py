@@ -1,6 +1,7 @@
 """Persistent EasyEDA footprint answers (0.6.0): the store, the seed, the client lookup order and the
 pinout self-heal. See docs/ref-easyeda-api.md. No network: fake clocks and sessions."""
 
+import asyncio
 import json
 import re
 import sys
@@ -419,6 +420,28 @@ class TestClientStore:
         assert len(session2.urls) == 1
         await second.close()
 
+    async def test_a_check_whose_caller_left_is_kept(self, clock):
+        client, session = make_client(clock, lambda url: FakeResponse(200, FOUND))
+        requests: list[str] = []
+        sent, answer, get = asyncio.Event(), asyncio.Event(), session.get
+
+        async def slow(url):
+            requests.append(url)
+            sent.set()
+            await answer.wait()
+            return await get(url)
+
+        session.get = slow
+        left = asyncio.create_task(client.check_easyeda_footprint("C1"))
+        await sent.wait()
+        left.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await left
+        answer.set()
+        await asyncio.gather(*client._requests._tasks)
+        assert (await client.check_easyeda_footprint("C1"))["has_easyeda_footprint"] is True
+        assert len(requests) == 1
+
     @pytest.mark.parametrize("response", [FakeResponse(403), FakeResponse(500), RuntimeError("timeout")])
     async def test_unknowns_arent_stored(self, clock, tmp_path, response):
         path = tmp_path / "easyeda.db"
@@ -575,14 +598,14 @@ async def health_counts(server):
 class TestServerWiring:
     async def test_lifespan_wires_the_seed_and_no_store_in_tests(self):
         """Without set_easyeda_seed() every footprint check would go to EasyEDA."""
-        from fastmcp import Client
+        from _client import Client
         from pcbparts_mcp import server
         async with Client(server.mcp):
             assert server._client._easyeda_seed is not None
             assert server._client._easyeda_store is None  # tests/conftest.py blanks EASYEDA_STORE_PATH
 
     async def test_lifespan_opens_and_closes_the_store(self, tmp_path, monkeypatch):
-        from fastmcp import Client
+        from _client import Client
         from pcbparts_mcp import server
         monkeypatch.setattr(server, "EASYEDA_STORE_PATH", str(tmp_path / "easyeda.db"))
         async with Client(server.mcp):
@@ -593,7 +616,7 @@ class TestServerWiring:
     async def test_health_shows_seed_and_store_counts(self, tmp_path, monkeypatch):
         """/health is how a deploy gets checked without the server's logs: the seed loaded, and the
         store opened and is filling up."""
-        from fastmcp import Client
+        from _client import Client
         from pcbparts_mcp import server
         monkeypatch.setattr(server, "EASYEDA_STORE_PATH", str(tmp_path / "easyeda.db"))
         async with Client(server.mcp):
@@ -605,7 +628,7 @@ class TestServerWiring:
             assert await health_counts(server) == {"seeded": seeded, "stored": 1}
 
     async def test_health_without_a_store(self, monkeypatch):
-        from fastmcp import Client
+        from _client import Client
         from pcbparts_mcp import server
         async with Client(server.mcp):
             assert (await health_counts(server))["stored"] is None  # memory only

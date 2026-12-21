@@ -9,7 +9,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-from fastmcp import Client
+from _client import Client
 from jsonschema import validate
 
 from pcbparts_mcp import server, stats
@@ -167,12 +167,12 @@ async def test_input_schema_and_client_stats(history_db, monkeypatch):
     async def lifespan(app):
         yield {}
 
-    monkeypatch.setattr(server.mcp, "_lifespan", lifespan)
+    monkeypatch.setattr(server.mcp._lowlevel_server, "lifespan", lifespan)
     async with Client(server.mcp) as client:
         tool = next(tool for tool in await client.list_tools() if tool.name == "jlc_stock_history")
         for value in ("C1", ["C1", "C2"], '["C1"]'):
-            validate({"lcsc": value}, tool.inputSchema)
-        assert {item["type"] for item in tool.inputSchema["properties"]["lcsc"]["anyOf"]} == {"string", "array"}
+            validate({"lcsc": value}, tool.input_schema)
+        assert {item["type"] for item in tool.input_schema["properties"]["lcsc"]["anyOf"]} == {"string", "array"}
         assert "newest 100 events, a list 10 each" in tool.description
         for value, outcome in (("C999", "ok"), (["C999", "bad"], "ok"), (["bad"], "bad_request")):
             reply = await client.call_tool("jlc_stock_history", {"lcsc": value})

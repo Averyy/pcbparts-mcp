@@ -6,7 +6,7 @@ from contextlib import asynccontextmanager
 import json
 
 import pytest
-from fastmcp import Client
+from _client import Client
 
 from pcbparts_mcp import cse, server
 
@@ -179,13 +179,13 @@ async def test_mcp_maker_argument_and_error_envelope(client, monkeypatch):
     async def lifespan(app):
         yield {}
 
-    monkeypatch.setattr(server.mcp, "_lifespan", lifespan)
+    monkeypatch.setattr(server.mcp._lowlevel_server, "lifespan", lifespan)
     monkeypatch.setattr(server, "_cse_client", client)
     monkeypatch.setattr(server, "get_db", lambda: SimpleNamespace(
         get_by_lcsc=lambda code: {"model": "ABS10", "manufacturer": "MDD"}))
     async with Client(server.mcp) as mcp:
         tool = next(tool for tool in await mcp.list_tools() if tool.name == "cse_get_kicad")
-        assert "manufacturer" in tool.inputSchema["properties"]
+        assert "manufacturer" in tool.input_schema["properties"]
         reply = await mcp.call_tool("cse_get_kicad", {"lcsc": "C65028"})
         assert reply.is_error is False
         assert "MDD" in json.loads(reply.content[0].text)["error"]

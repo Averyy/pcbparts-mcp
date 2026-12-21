@@ -1682,12 +1682,12 @@ class TestBatch2B:
             assert any(p["model"] == model for p in result["results"])
 
     async def test_library_schema_allows_alias_normalization(self):
-        from fastmcp import Client
+        from _client import Client
 
         require_stocked(BASIC_10K_0603)
         async with Client(server.mcp) as client:
             tools = await client.list_tools()
-            schema = next(t.inputSchema for t in tools if t.name == "jlc_search")
+            schema = next(t.input_schema for t in tools if t.name == "jlc_search")
             choices = schema["properties"]["library_type"]["anyOf"][0]["enum"]
             assert choices == ["basic", "preferred", "no_fee", "extended", "all"]
             for alias, allowed in [("Basic", {"basic"}), ("no-fee", {"basic", "preferred"})]:

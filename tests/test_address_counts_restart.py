@@ -8,7 +8,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-from fastmcp import Client
+from _client import Client
 
 from pcbparts_mcp import cache, server
 from pcbparts_mcp.cache import AddressDailyQuota, CARRY_MIN, DailyQuota

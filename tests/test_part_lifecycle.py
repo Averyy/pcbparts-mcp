@@ -9,7 +9,7 @@ import re
 
 import httpx
 import pytest
-from fastmcp import Client
+from _client import Client
 
 import pcbparts_mcp.distributor_store as distributor_store
 import pcbparts_mcp.mouser as mouser_module
@@ -728,7 +728,7 @@ class TestServer:
         setup(mouser=FakeMouser(), mouser_limit=0)
         async with Client(server.mcp) as client:
             tools = {tool.name: tool for tool in await client.list_tools()}
-            assert tools["part_lifecycle"].annotations.readOnlyHint is True
+            assert tools["part_lifecycle"].annotations.read_only_hint is True
             result = await client.call_tool("part_lifecycle", {"parts": ["LM358P"]})
             assert result.structured_content["results"][0]["retry_after"] > 0
         assert stats.usage.summary()["days"][0]["tools"]["part_lifecycle"]["rate_limited"] == 1

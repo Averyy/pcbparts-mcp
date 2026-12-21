@@ -3,7 +3,7 @@
 from pathlib import Path
 import sys
 
-from fastmcp import Client
+from _client import Client
 import pytest
 
 from pcbparts_mcp import db, server

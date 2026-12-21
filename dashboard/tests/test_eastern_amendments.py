@@ -127,7 +127,8 @@ def test_round_once_after_subtraction_and_across_days_with_largest_remainders(st
     window = records.window(dt("2026-11-20T23:00:00Z"), dt("2026-11-21T01:00:00Z"))
     assert window["calls"] == window["other_count"] == 1
     tool = window["tools"]["search"]
-    assert sum(tool[key] for key in OUTCOMES) == tool["calls"] == 1
+    assert "client_left" not in tool
+    assert sum(tool.get(key, 0) for key in OUTCOMES) == tool["calls"] == 1
     assert tool["ok"] == 1 and tool["avg_ms"] == pytest.approx(100)
     assert sum(window["reasons"]["search"].values()) == tool["not_found"] + tool["failed"]
     assert window["per_ip_refusals"] == {"total": 1, "everyone_else": 0, "platform_ranges": 0, "server_busy": 1}
@@ -142,13 +143,13 @@ def test_fractional_bins_round_once_and_totals_match_the_rounded_chart(store):
     assert window["approx"] and not window["exact_calls"]
 
 
-def test_without_failure_hours_largest_remainder_rounds_all_six_outcomes_together(store):
-    record = {"date": "2026-11-20", "calls": 6,
-              "tools": {"search": {"calls": 6, **dict.fromkeys(OUTCOMES, 1)}}}
+def test_without_failure_hours_largest_remainder_rounds_all_outcomes_together(store):
+    record = {"date": "2026-11-20", "calls": 7,
+              "tools": {"search": {"calls": 7, **dict.fromkeys(OUTCOMES, 1)}}}
     window = records_for(store, record).window(dt("2026-11-20T00:00:00Z"), dt("2026-11-20T14:00:00Z"))
     tool = window["tools"]["search"]
     assert tool["calls"] == 4
-    assert [tool[key] for key in OUTCOMES] == [1, 1, 1, 1, 0, 0]
+    assert [tool[key] for key in OUTCOMES] == [1, 1, 1, 1, 0, 0, 0]
 
 
 def test_recorded_failures_constrain_tool_call_and_outcome_apportionment(store):
@@ -445,3 +446,12 @@ def test_digikey_split_after_a_problems_baseline_then_a_rollback_is_dropped(stor
     # lo is the baseline record (ext_sent 5), hi the final record (none): subtracted, that read as 0
     problems = records.window(start, end, baseline=baseline)
     assert problems["distributors"]["digikey"] == {"sent": 30, "cached": 0, "rate_limited": 0}
+
+
+def test_calls_whose_client_left_keep_the_outcomes_adding_up_to_the_calls(store):
+    record = rare_events()
+    record["tools"]["search"].update(ok=180, client_left=20)
+    window = records_for(store, record).window(dt("2026-11-20T00:00:00Z"), dt("2026-11-20T12:00:00Z"))
+    tool = window["tools"]["search"]
+    assert tool["client_left"] == 10 and tool["failed"] == 8
+    assert sum(tool[key] for key in OUTCOMES) == tool["calls"] == 120

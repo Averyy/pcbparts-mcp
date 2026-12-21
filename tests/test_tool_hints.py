@@ -2,7 +2,7 @@
 marked open-world and the rest read local data only; the server reports its own version; the
 distributor tools clarify their shared limits and retain JLCPCB-first guidance. No network."""
 
-from fastmcp import Client
+from _client import Client
 
 from pcbparts_mcp import __version__, server
 
@@ -11,7 +11,7 @@ OPEN_WORLD = {"jlc_stock_check", "jlc_get_part", "jlc_find_alternatives", "jlc_g
 
 
 async def tools():
-    return {tool.name: tool for tool in await server.mcp.list_tools(run_middleware=False)}
+    return {tool.name: tool for tool in await server.mcp.list_tools()}
 
 
 def flat(text: str | None) -> str:
@@ -21,13 +21,13 @@ def flat(text: str | None) -> str:
 
 async def test_open_world_hints():
     found = await tools()
-    assert {name for name, tool in found.items() if tool.annotations.openWorldHint} == OPEN_WORLD
-    assert all(tool.annotations.readOnlyHint and not tool.annotations.destructiveHint for tool in found.values())
+    assert {name for name, tool in found.items() if tool.annotations.open_world_hint} == OPEN_WORLD
+    assert all(tool.annotations.read_only_hint and not tool.annotations.destructive_hint for tool in found.values())
 
 
 async def test_server_reports_its_own_version():
     async with Client(server.mcp) as client:
-        assert client.initialize_result.serverInfo.version == __version__
+        assert client.server_info.version == __version__
 
 
 async def test_distributor_wording_is_about_shared_limits():

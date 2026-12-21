@@ -37,24 +37,31 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
-          python-version: '3.12'
+          python-version: '3.14'
+          check-latest: true
+
+      - name: Require Python 3.14.5 or newer
+        run: python -c "import sys; assert sys.version_info[:2] == (3, 14) and sys.version_info >= (3, 14, 5), sys.version"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
       - name: Install dependencies
-        run: pip install -e ".[dev]"
+        run: uv sync --frozen --extra dev --python 3.14 --no-managed-python
 
       - name: Build databases
         run: |
-          python scripts/build_database.py --quiet
-          python scripts/build_sensor_db.py --quiet
-          python scripts/build_boards_db.py --quiet
-          python scripts/build_history_db.py --quiet
+          uv run --no-sync python scripts/build_database.py --quiet
+          uv run --no-sync python scripts/build_sensor_db.py --quiet
+          uv run --no-sync python scripts/build_boards_db.py --quiet
+          uv run --no-sync python scripts/build_history_db.py --quiet
 
       # Integration tests hit live APIs and stay local-only (pytest -m integration).
       - name: Unit tests
-        run: python -m pytest tests/ -q -p no:cacheprovider
+        run: uv run --no-sync python -m pytest tests/ -q -p no:cacheprovider
 
       - name: Board search quality gate
-        run: python -m pytest tests/ -m quality -q -p no:cacheprovider
+        run: uv run --no-sync python -m pytest tests/ -m quality -q -p no:cacheprovider
 
   # The private usage dashboard (dashboard/) is its own uv project; it only runs on the Linux VPS.
   dashboard:
@@ -69,10 +76,12 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
       - name: Install dependencies
-        run: uv sync --frozen --extra dev
+        run: uv sync --frozen --extra dev --python 3.14 --managed-python
 
       - name: Tests
-        run: uv run pytest -q -p no:cacheprovider
+        run: |
+          uv run --no-sync python -c "import sys; assert sys.version_info[:2] == (3, 14) and sys.version_info >= (3, 14, 5), sys.version"
+          uv run --no-sync pytest -q -p no:cacheprovider

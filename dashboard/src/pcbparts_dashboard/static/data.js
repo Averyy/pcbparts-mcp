@@ -8,7 +8,7 @@ export function mouserDayStartHour(health) {
   return reset && Number.isFinite(reset.getTime()) ? reset.getUTCHours() : 6;
 }
 
-export const OUTCOMES = ["ok", "similar_only", "not_found", "bad_request", "rate_limited", "failed", "unsorted"];
+export const OUTCOMES = ["ok", "similar_only", "not_found", "bad_request", "rate_limited", "failed", "client_left", "unsorted"];
 // the outcomes that are problems
 export const PROBLEM_OUTCOMES = ["bad_request", "rate_limited", "failed"];
 export const NOT_NAMED_APPS = new Set(["other", "unknown"]);

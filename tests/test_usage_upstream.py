@@ -752,7 +752,7 @@ class TestRefusals:
         assert middleware._refusal_group("203.0.113.7") == "everyone_else"
 
     async def test_shutdown_logs_the_hour_so_far(self, refused, caplog):
-        from fastmcp import Client
+        from _client import Client
         clock, tally = refused
         tally.record("203.0.113.7")
         clock.advance(600)

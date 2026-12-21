@@ -1,7 +1,7 @@
 import json
 import re
 
-from fastmcp import Client
+from _client import Client
 
 from pcbparts_mcp.directory_server import clean_text, create_directory_server
 
@@ -61,10 +61,10 @@ async def test_lists_only_its_own_tools():
     async with Client(make_server()) as client:
         tools = await client.list_tools()
     assert {tool.name for tool in tools} == TOOLS
-    assert all(tool.annotations.readOnlyHint and not tool.annotations.openWorldHint for tool in tools)
-    assert not HIDDEN.search(json.dumps([tool.model_dump(mode="json") for tool in tools]))
+    assert all(tool.annotations.read_only_hint and not tool.annotations.open_world_hint for tool in tools)
+    assert not HIDDEN.search(json.dumps([tool.model_dump(mode="json", by_alias=True) for tool in tools]))
     for tool in tools:
-        text = tool.description + json.dumps(tool.inputSchema)
+        text = tool.description + json.dumps(tool.input_schema)
         assert not [other for other in TOOLS - {tool.name} if other in text], tool.name
 
 

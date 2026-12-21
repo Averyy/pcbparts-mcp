@@ -15,7 +15,7 @@ with real users, so the bar is: working code, tests, and no silent behavior chan
 
 ## Development setup
 
-Requirements: Python 3.12+ and [uv](https://docs.astral.sh/uv/) (never pip directly).
+Requirements: Python 3.12+ (the image and CI use 3.14) and [uv](https://docs.astral.sh/uv/) (never pip directly).
 
 ```bash
 git clone https://github.com/Averyy/pcbparts-mcp.git  # full history, about 160 MB
@@ -153,7 +153,7 @@ don't check live API pagination or completeness; the daily scrape in GitHub Acti
   A test checks every key against `data/subcategories.json`.
 
 **Dependencies**
-- All dependencies are pinned to exact versions (pyproject.toml, Dockerfile, and the
+- All dependencies are pinned to exact versions (pyproject.toml, uv.lock, and the
   scrape workflows must stay in sync). Don't loosen pins. Bumping a pin requires the
   full test suite plus a Docker build, and a note in the PR about what changed.
 

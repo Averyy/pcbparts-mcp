@@ -2,7 +2,7 @@
 
 from contextlib import asynccontextmanager
 
-from fastmcp import Client
+from _client import Client
 
 from pcbparts_mcp.server import mcp
 
@@ -45,12 +45,12 @@ async def test_client_visible_text_budget(monkeypatch):
     async def schema_only(app):
         yield {}
 
-    monkeypatch.setattr(mcp, "_lifespan", schema_only)
+    monkeypatch.setattr(mcp._lowlevel_server, "lifespan", schema_only)
     async with Client(mcp) as client:
         tools = await client.list_tools()
 
     counts = {
-        tool.name: len(tool.description or "") + _argument_text_chars(tool.inputSchema)
+        tool.name: len(tool.description or "") + _argument_text_chars(tool.input_schema)
         for tool in tools
     }
     assert counts.keys() == TEXT_CAPS.keys(), "Set an explicit text budget for each tool"

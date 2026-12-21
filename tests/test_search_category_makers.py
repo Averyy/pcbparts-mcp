@@ -2,7 +2,7 @@
 Catalog-backed: assertions hold for whatever is in stock, and skip when nothing matches."""
 
 import pytest
-from fastmcp import Client
+from _client import Client
 
 from pcbparts_mcp import server
 from pcbparts_mcp.search.query_builder import build_manufacturers_clause
@@ -71,8 +71,8 @@ async def test_an_unknown_category_is_a_category_not_found_error():
 
 async def test_the_tool_list_shows_the_same_names_as_jlc_stock_check():
     tools = {tool.name: tool for tool in await server.mcp.list_tools()}
-    search = set(tools["jlc_search"].parameters["properties"])
-    stock = set(tools["jlc_stock_check"].parameters["properties"])
+    search = set(tools["jlc_search"].input_schema["properties"])
+    stock = set(tools["jlc_stock_check"].input_schema["properties"])
     assert {"category_id", "category_name", "manufacturers"} <= search & stock
 
 

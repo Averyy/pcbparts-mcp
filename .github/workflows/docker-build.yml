@@ -183,18 +183,22 @@ jobs:
 
       - name: Deploy to VPS
         if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
-        uses: appleboy/ssh-action@v1.0.3
+        uses: appleboy/ssh-action@v1.2.5
+        env:
+          DEPLOY_REVISION: ${{ github.sha }}
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USERNAME }}
           key: ${{ secrets.VPS_SSH_KEY }}
+          command_timeout: 20m
+          envs: DEPLOY_REVISION
           script: |
             cd /root/pcbparts-mcp || git clone git@github.com:Averyy/pcbparts-mcp.git /root/pcbparts-mcp && cd /root/pcbparts-mcp
 
             # Pull latest files from repo
-            git fetch origin main
-            git checkout origin/main -- docker-compose.yml
-            git checkout origin/main -- landing/
+            git fetch origin main || exit 1
+            git checkout origin/main -- docker-compose.yml || exit 1
+            git checkout origin/main -- landing/ || exit 1
 
             mkdir -p /var/www/pcbparts
 
@@ -244,6 +248,28 @@ jobs:
 
             # Cleanup
             docker image prune -f
+
+            revision=$(docker inspect -f '{{index .Config.Labels "org.opencontainers.image.revision"}}' pcbparts-mcp)
+            if [ "$revision" != "$DEPLOY_REVISION" ]; then
+              echo "The server runs revision $revision, not $DEPLOY_REVISION; deployment failed."
+              exit 1
+            fi
+            tries=0
+            until docker exec pcbparts-mcp python /app/scripts/check_server.py; do
+              tries=$((tries + 1))
+              if [ "$tries" -ge 30 ]; then
+                echo "The server doesn't answer; deployment failed."
+                exit 1
+              fi
+              sleep 3
+            done
+            before=$(docker inspect -f '{{.RestartCount}} {{.State.Running}}' pcbparts-mcp)
+            sleep 20
+            after=$(docker inspect -f '{{.RestartCount}} {{.State.Running}}' pcbparts-mcp)
+            if [ "$before" != "$after" ]; then
+              echo "The server restarted after it answered ($before, then $after); deployment failed."
+              exit 1
+            fi
 
             echo "Deployed successfully!"
 

@@ -251,7 +251,7 @@ class TestServerWiring:
         real_call_client = server._call_client
 
         def spy(context, caller):
-            sessions.append(context.fastmcp_context.session.client_params)
+            sessions.append(context.client_info)
             return real_call_client(context, caller)
 
         monkeypatch.setattr(server, "_call_client", spy)
@@ -283,7 +283,7 @@ class TestServerWiring:
                 await call(c, "digikey_get_part", {"part_number": "LM358P"}, "192.0.2.1")  # no initialize
                 await call(c, "get_design_rules", {"topic": "usb"}, "203.0.113.9")  # not a distributor tool
                 response = await c.get("/mcp/stats", headers=stats_headers)
-        assert sessions and all(params is None for params in sessions)  # FastMCP gives no app at call time
+        assert sessions and all(params is None for params in sessions)  # a stateless call carries no app
         body = response.json()
         [users] = body["daily_users"]  # one user per address + app + version; 192.0.2.1 sent no initialize
         assert (users["users"], users["direct"], users["in_apps"]) == (3, 1, 1)
@@ -303,7 +303,7 @@ class TestServerWiring:
 
     async def test_a_session_with_client_info_names_its_own_app(self):
         """Over stdio or another stateful session the session's own clientInfo names the app."""
-        from fastmcp import Client
+        from _client import Client
         async with Client(server.mcp) as client:
             await client.call_tool("digikey_get_part", {"part_number": "LM358P"})  # not configured: failed
         day = stats.usage.summary()["days"][0]

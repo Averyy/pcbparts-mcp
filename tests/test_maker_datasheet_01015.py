@@ -95,12 +95,12 @@ class TestWhatIsKept:
         assert listed_link("https://a.example/x" + run * 200) == "https://a.example/x"
 
     def test_the_scraper_loads_without_the_servers_packages(self):
-        """The scrape workflow installs wafer alone: an import of client.py (or httpx, fastmcp) there
+        """The scrape workflow installs wafer alone: an import of client.py (or httpx, mcp) there
         would fail every scrape. A new interpreter, with those imports refused."""
         code = ("import sys\n"
                 "class Refuse:\n"
                 "    def find_spec(self, name, path=None, target=None):\n"
-                "        if name.split('.')[0] in ('fastmcp', 'mcp', 'httpx', 'pydantic', 'starlette', 'uvicorn') "
+                "        if name.split('.')[0] in ('mcp', 'httpx', 'pydantic', 'starlette', 'uvicorn') "
                 "or name in ('pcbparts_mcp.client', 'pcbparts_mcp.server'):\n"
                 "            raise ImportError('refused: ' + name)\n"
                 "sys.meta_path.insert(0, Refuse())\n"

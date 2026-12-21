@@ -31,11 +31,11 @@ from search_baseline import offline  # noqa: E402
 
 
 def _sent(tool, param=None):
-    """The description fastmcp sends for a tool (its first text section) or a parameter: a docstring's
+    """The description clients get for a tool (its first text section) or a parameter: a docstring's
     Returns section never reaches clients (the 0.8.15 Mouser lifecycle note was there at first)."""
-    from fastmcp.utilities.docstring_parsing import parse_docstring
-    parsed = parse_docstring(tool)
-    return " ".join((parsed.parameters[param] if param else parsed.description).split())
+    from pcbparts_mcp.mcpkit import parse_docstring
+    description, parameters = parse_docstring(tool)
+    return " ".join((parameters[param] if param else description).split())
 
 
 @pytest.fixture

@@ -1,14 +1,14 @@
 """Tests for #9: internal errors must not leak to anonymous clients.
 
-Uses fastmcp's in-memory Client against the real server object, so the whole
-server-side error path (including mask_error_details=True) is exercised.
+Uses the in-process Client against the real server object, so the whole
+server-side error path (the masking in mcpkit.Server.call_tool) is exercised.
 Intentional user-facing errors are *returned* as dicts and must pass through
 unmasked; *raised* internal exceptions must be masked.
 """
 
 import pytest
-from fastmcp import Client
-from fastmcp.exceptions import ToolError
+from _client import Client
+from pcbparts_mcp.mcpkit import ToolError
 
 import pcbparts_mcp.server as server
 
@@ -36,6 +36,7 @@ async def test_internal_exception_is_masked(monkeypatch):
             await client.call_tool("jlc_get_part", {"lcsc": "C123"})
         assert "SECRET-INTERNAL" not in str(exc_info.value)
         assert "components.db" not in str(exc_info.value)
+        assert str(exc_info.value) == "Error calling tool 'jlc_get_part'"
 
 
 async def test_returned_error_dict_passes_through(monkeypatch):

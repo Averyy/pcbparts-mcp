@@ -7,11 +7,12 @@ from types import SimpleNamespace
 
 import httpx
 import pytest
-from fastmcp import Client, FastMCP
-from mcp.types import Implementation
+from _client import Client
+from mcp_types import Implementation, ToolAnnotations
 
 from pcbparts_mcp import call_log, file_logging, server, stats
-from test_call_log import DATE, read_rows
+from pcbparts_mcp.mcpkit import Server
+from test_call_log import DATE, message_of, read_rows
 from test_file_logging import logs
 from test_usage_stats import Clock
 
@@ -67,21 +68,21 @@ async def test_cleaned_app_agrees_over_http_and_session(tmp_path, monkeypatch, n
     monkeypatch.setattr(stats, "usage", stats.UsageStats(clock=clock))
     monkeypatch.setattr(server, "_apps_by_address", server.AppsByAddress(clock=clock))
     monkeypatch.setattr(server, "time", SimpleNamespace(monotonic=lambda: 10))
-    mcp = FastMCP("app-gate")
+    mcp = Server(name="app-gate", version="1", instructions="", on_connect=server._count_connect)
     reply = {"results": [], "total": 0}
 
-    @mcp.tool
-    async def jlc_search(query: str):
+    @mcp.tool(annotations=ToolAnnotations(title="Search"))
+    async def jlc_search(query: str) -> dict:
         return reply
 
     mcp.add_middleware(server.UsageStatsMiddleware())
-    app = mcp.http_app(stateless_http=True, json_response=True)
+    app = mcp.http_app("/mcp")
 
     async def rpc(client, method, params):
         response = await client.post("/mcp", json={"jsonrpc": "2.0", "id": 1, "method": method, "params": params},
                                      headers={"Accept": "application/json, text/event-stream"})
         assert response.status_code == 200
-        return response.json()["result"]
+        return message_of(response)["result"]
 
     async with app.router.lifespan_context(app):
         async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://localhost") as client:

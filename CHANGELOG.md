@@ -4,6 +4,28 @@ Notable changes to PCB Parts MCP, newest first.
 
 Versions follow semver. While the project is in beta (0.x), a minor release such as 0.7.0 can change replies; its **Breaking** section lists what to check. Patch releases don't change tool names, arguments or reply fields, except where noted. Entries before 0.6.0 are brief; the commit history has the details. Each version is tagged `vX.Y.Z`; from 0.10.5 only minor and major versions are GitHub releases, with every entry since the last one as the notes (0.8.21 to 0.10.4: every version).
 
+## 0.12.0 (2026-12-21)
+
+### Added
+
+- **MCP 2026-07-28**: both servers (`/mcp` and `/mcp-design`) serve the current protocol revision next to 2024-11-05 through 2025-11-25.
+- **Browser clients**: MCP clients running in a web page on another site can connect to `/mcp`, `/mcp-design` and `/health` (CORS). `/mcp/stats` stays same-origin.
+- **Usage stats**: `client_left` counts calls whose client disconnected before the answer; they counted as `ok` before.
+
+### Changed
+
+- **Errors**: a rejected argument's error no longer repeats the value sent, and a missing argument reads "Field required".
+- **Protocol replies**: unknown methods and `logging/setLevel` get `-32601`, malformed requests get shorter errors with `id: null`, and `Accept: */*` is accepted.
+- **Stricter requests**: a null or fractional `id`, a byte-order mark, or `initialize` with a 2026-07-28 or unknown `MCP-Protocol-Version` header now gets 400.
+- **Disconnects**: a tool stops when its caller disconnects.
+- **Dependencies**: the official `mcp` SDK (2.4.0) replaces fastmcp, Python is 3.14 in the image and CI, and every other runtime dependency is at its newest stable version. The image installs from `uv.lock`.
+- **EasyEDA footprint checks**: the committed seed answers 4,575 more parts (561,834 in all), so prod asks EasyEDA less.
+
+### Fixed
+
+- **`POST /mcp` 400s**: clients that start with `server/discover` got a 400 before falling back to an older one.
+- **Deploys**: a deploy fails when the new server isn't the one running, doesn't answer or restarts.
+
 ## 0.11.5 (2026-12-20)
 
 ### Changed

@@ -125,8 +125,9 @@ _NOT_IN_APP_NAME = re.compile(r"[^A-Za-z0-9 ._()/+-]")  # app names are self-rep
 # Each tool call counts under exactly one outcome, so a tool's outcomes add up to its calls:
 # ok (found something), similar_only (manual comparison candidates, no verified alternatives),
 # not_found (worked, found nothing), bad_request (the request was invalid),
-# rate_limited (a limit turned it away) and failed (something broke here or in a service we call)
-OUTCOMES = ("ok", "similar_only", "not_found", "bad_request", "rate_limited", "failed")
+# rate_limited (a limit turned it away), failed (something broke here or in a service we call) and
+# client_left (from 0.12.0: the caller disconnected, or a restart cut the call off)
+OUTCOMES = ("ok", "similar_only", "not_found", "bad_request", "rate_limited", "failed", "client_left")
 TOOL_COUNTS = ("calls", *OUTCOMES, "ms")
 DISTRIBUTOR_EVENTS = ("sent", "cached", "rate_limited")
 # From 0.10.0, on days that had any: part numbers not sent because no distributor can list them (a
@@ -1356,7 +1357,7 @@ class UsageStats:
                       "something; for alternatives, verified replacements) + similar_only (only similar parts for manual "
                       "comparison, no verified replacements) + not_found (worked, found nothing) + bad_request (the request was invalid) + "
                       "rate_limited (a limit turned it away) + failed (something broke on this server or a service "
-                      "it calls), plus unsorted where shown (error replies from before 0.6.4, which weren't "
+                      "it calls) + client_left (from 0.12.0: the caller disconnected, or a restart cut the call off), plus unsorted where shown (error replies from before 0.6.4, which weren't "
                       "sorted). callers counts distinct IPs, which isn't the number of people: hosted apps such "
                       "as claude.ai call from their own servers' IPs, and a caller seen before and after a restart "
                       "counts twice. apps are the names MCP apps send when they connect. The stats keep no IPs, "
