@@ -123,7 +123,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install "wafer-py==0.8.3" "wreq==0.13.1"
+          pip install "wafer-py==0.8.4" "wreq==0.13.1"
 
       - name: Run scraper
         env:
