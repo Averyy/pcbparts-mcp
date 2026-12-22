@@ -2650,6 +2650,12 @@ class TestAudioJacks:
                 return {"lcsc": lcsc, "subcategory": "Audio Connectors", "has_easyeda_footprint": True,
                         "easyeda_symbol_uuid": "u"}
 
+            def footprint_seed(self, lcsc):
+                return None
+
+            async def known_footprint(self, lcsc, seed):
+                return {"has_easyeda_footprint": True, "easyeda_symbol_uuid": "u"}
+
             async def get_easyeda_component(self, uuid):
                 pin = "P~show~0~{n}~0~0~180~g{n}~0^^0~0^^M0,0h10~#000^^1~0~0~0~{n}~start~~~#000^^1~0~0~0~{n}~end~~~#000"
                 return {"dataStr": {"shape": [pin.format(n=n) for n in (1, 2, 3)]}}
