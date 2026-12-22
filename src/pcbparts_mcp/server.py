@@ -3196,7 +3196,7 @@ async def _part_from_database(code: str, live_error: str | None = None, gone: bo
     instead of the hint, and a part kept after it left the snapshot (gone) answers too. None when
     the database has neither, or can't be read; without live_error also when the database has no
     price tiers (price_tiers_as_of None), so the live reply gives every tier, as before 0.10.2;
-    need_tiers=False answers anyway, for the directory server, which makes no live request."""
+    need_tiers=False answers anyway, for callers that show no prices or make no live request."""
     db, client = get_db(), _client
 
     def read() -> tuple[Any, ...]:
@@ -3211,7 +3211,7 @@ async def _part_from_database(code: str, live_error: str | None = None, gone: bo
     try:
         part, seed, maker, data_as_of, prices_as_of, tiers_as_of = await run_db(LOOKUP_POOL, read)
     except (OSError, sqlite3.Error):
-        logger.exception("jlc_get_part: snapshot lookup failed")
+        logger.exception("JLCPCB snapshot lookup failed")
         return None
     if part is None:
         return None
@@ -3762,11 +3762,15 @@ async def jlc_get_pinout(lcsc: str | None = None, uuid: str | None = None, footp
         # Normalize LCSC code
         lcsc = lcsc.strip().upper()
 
-        # Get UUID and part details from LCSC code
-        try:
-            part = await _client.get_part(lcsc)
-        except ValueError as e:  # actionable JLCPCB messages (rate limited / WAF / timeout)
-            return {"error": str(e)}
+        if LCSC_CODE.fullmatch(lcsc):
+            part = await _part_from_database(lcsc, need_tiers=False)
+        if part is None:
+            try:
+                part = await _client.get_part(lcsc)
+            except ValueError as e:  # actionable JLCPCB messages (rate limited / WAF / timeout)
+                return {"error": str(e)}
+        elif part.get("has_easyeda_footprint") is None:
+            part.update(await _client.check_easyeda_footprint(lcsc))
         if not part:
             return {"error": f"Part not found: {lcsc}"}
 
@@ -3797,6 +3801,7 @@ async def jlc_get_pinout(lcsc: str | None = None, uuid: str | None = None, footp
             return {"error": f"No EasyEDA symbol available for {lcsc}"}
         if new_uuid == symbol_uuid:
             return {"error": str(e)}
+        part = {**part, **info}
         symbol_uuid = new_uuid
         try:
             easyeda_data = await _client.get_easyeda_component(symbol_uuid)

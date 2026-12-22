@@ -20,7 +20,7 @@ from conftest import write_catalog_category
 import pcbparts_mcp.server as server
 from pcbparts_mcp import stats
 from pcbparts_mcp.catalog_files import PRICE_TIERS_FILE, write_price_tiers, write_sold_out
-from pcbparts_mcp.client import JLCPCBClient, JLCPCBUnavailable
+from pcbparts_mcp.client import EasyEDAComponentNotFound, JLCPCBClient, JLCPCBUnavailable
 from pcbparts_mcp.db import ComponentDatabase
 from pcbparts_mcp.easyeda_store import FootprintAnswer
 from pcbparts_mcp.config import LIFECYCLE_TTL
@@ -655,3 +655,55 @@ class TestStats:
         assert day["lcsc_lookups"]["jlc_get_part"] == counted(snapshot=1, fallback=2, live_failed=1)
         tools = day["tools"]["jlc_get_part"]
         assert (tools["calls"], tools["ok"], tools["rate_limited"]) == (4, 3, 1)
+
+
+PIN = "P~show~0~1~100~100~180~gge1~0^^100~100^^M100,100h10~#880000^^1~110~105~0~OUT~start~~~#880000^^1~100~100~0~1~end~~~#0000FF"
+
+
+async def test_pinout_of_a_snapshot_part_doesnt_need_jlcpcb(env, monkeypatch):
+    """12 pinout calls failed on 2026-12-22 because JLCPCB timed out, for parts the server had everything for."""
+    env.answer(lambda body: WaferTimeout("https://jlcpcb.com", 30))
+
+    async def component(uuid):
+        assert uuid == SYMBOL
+        return {"dataStr": {"head": {}, "shape": [PIN]}, "verify": True}
+
+    monkeypatch.setattr(env.client, "get_easyeda_component", component)
+    reply = await server.jlc_get_pinout(lcsc="C7950")
+    assert "error" not in reply, reply
+    assert (reply["model"], reply["manufacturer"], reply["package"]) == ("LM358DR2G", "onsemi", "SOIC-8")
+    assert [p["name"] for p in reply["pins"]] == ["OUT"] and reply["easyeda_symbol_uuid"] == SYMBOL
+
+
+def easyeda_names(symbol, footprint):
+    return Session(lambda body: Reply({"success": True, "result": {"uuid": symbol, "packageDetail": {"uuid": footprint}}}))
+
+
+async def test_pinout_of_a_snapshot_part_without_a_stored_symbol_asks_easyeda_once(env, monkeypatch):
+    env.client._easyeda_products_session = easyeda = easyeda_names(SYMBOL, FOOTPRINT)
+
+    async def component(uuid):
+        assert uuid == SYMBOL
+        return {"dataStr": {"head": {}, "shape": [PIN]}, "verify": True}
+
+    monkeypatch.setattr(env.client, "get_easyeda_component", component)
+    reply = await server.jlc_get_pinout(lcsc="C5252902")
+    assert reply.get("easyeda_symbol_uuid") == SYMBOL and reply["model"] == "LM358", reply
+    assert easyeda.sent == 1
+
+
+async def test_pinout_of_a_relinked_part_gives_the_new_footprint(env, monkeypatch):
+    """The reply had the new symbol's pins with the pads of the footprint EasyEDA replaced."""
+    new_symbol, new_footprint = "c" * 32, "d" * 32
+    env.client._easyeda_products_session = easyeda_names(new_symbol, new_footprint)
+    pads = {FOOTPRINT: "PAD~RECT~100~100~2~2~1~~1~0~~0~gge1~0", new_footprint: "PAD~RECT~100~100~6~6~1~~1~0~~0~gge1~0"}
+
+    async def component(uuid):
+        if uuid == SYMBOL:
+            raise EasyEDAComponentNotFound(f"EasyEDA has no symbol {uuid}")
+        return {"dataStr": {"head": {"x": 100, "y": 100}, "shape": [pads.get(uuid, PIN)]}, "verify": True}
+
+    monkeypatch.setattr(env.client, "get_easyeda_component", component)
+    reply = await server.jlc_get_pinout(lcsc="C7950", footprint=True)
+    assert reply.get("easyeda_symbol_uuid") == new_symbol, reply
+    assert [pad["size"] for pad in reply["footprint"]["pads"]] == [[1.524, 1.524]], reply["footprint"]

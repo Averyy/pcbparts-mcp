@@ -280,9 +280,14 @@ class TestFootprintPads:
             return {"lcsc": lcsc, "model": "SK13D07VG4", "has_easyeda_footprint": True,
                     "easyeda_symbol_uuid": "a" * 32, "easyeda_footprint_uuid": "b" * 32, "subcategory": "Slide Switches"}
 
+        async def known_footprint(lcsc, seed):
+            return {"has_easyeda_footprint": True, "easyeda_symbol_uuid": "a" * 32, "easyeda_footprint_uuid": "b" * 32}
+
         async def get_easyeda_component(uuid):
             return components[uuid]
-        monkeypatch.setattr(server, "_client", SimpleNamespace(get_part=get_part, get_easyeda_component=get_easyeda_component))
+        monkeypatch.setattr(server, "_client", SimpleNamespace(
+            get_part=get_part, footprint_seed=lambda lcsc: None, known_footprint=known_footprint,
+            get_easyeda_component=get_easyeda_component))
 
     async def test_pinout_footprint(self, pinout_client):
         result = await server.jlc_get_pinout(lcsc="C2681581", footprint=True)

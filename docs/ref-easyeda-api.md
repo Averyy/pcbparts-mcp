@@ -4,7 +4,7 @@
 
 | Endpoint | Called from | Returns |
 | --- | --- | --- |
-| `GET https://easyeda.com/api/products/{lcsc}/components` | `_check_easyeda_footprint()` (behind `check_easyeda_footprint()`): every live `get_part()`, and up to 15 times per `find_alternatives(has_easyeda_footprint=...)` call | Whether EasyEDA has a symbol/footprint, plus their UUIDs |
+| `GET https://easyeda.com/api/products/{lcsc}/components` | `_check_easyeda_footprint()` (behind `check_easyeda_footprint()`): every live `get_part()`, `jlc_get_pinout` for a snapshot part with no stored answer, and up to 15 times per `find_alternatives(has_easyeda_footprint=...)` call | Whether EasyEDA has a symbol/footprint, plus their UUIDs |
 | `GET https://easyeda.com/api/components/{uuid}` | `get_easyeda_component()` (`jlc_get_pinout`); `footprint_pads()` for `find_alternatives(land_compatible=true)`, up to 30 candidates plus the original per call | Symbol data and pins, or a footprint's pads. A missing UUID is HTTP 200 with `{"success": false, "code": 404}` (`EasyEDAComponentNotFound`) |
 | `POST https://easyeda.com/api/components/search` | `scripts/build_easyeda_seed.py` only, never the server | Up to thousands of LCSC-library parts per request, each with its symbol and footprint UUIDs |
 
@@ -67,6 +67,10 @@ isn't `null`, it goes up within a minute of a live check on a part neither one h
 doesn't drop on the next deploy (the volume kept it).
 
 Symbol data is cached 1 hour (`EASYEDA_CACHE_TTL`).
+
+**Pinouts:** `jlc_get_pinout(lcsc)` takes a snapshot part's name, maker and package from the database and
+its symbol UUID from the stored answers, and asks `/api/products` when neither the store nor the seed has
+one. It asks JLCPCB only for a part the snapshot doesn't list.
 
 **Self-heal:** when `jlc_get_pinout` gets "not found" for a stored symbol UUID, it calls
 `invalidate_easyeda_footprint()` (a re-check marker that overrides the store and seed, also

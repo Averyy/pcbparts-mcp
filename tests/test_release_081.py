@@ -120,6 +120,12 @@ class TestMultiUnitPinout:
                 return {"lcsc": lcsc, "model": "MIMXRT1052CVL5B", "subcategory": "Microcontrollers (MCU/MPU/SOC)",
                         "has_easyeda_footprint": True, "easyeda_symbol_uuid": "u"}
 
+            def footprint_seed(self, lcsc):
+                return None
+
+            async def known_footprint(self, lcsc, seed):
+                return {"has_easyeda_footprint": True, "easyeda_symbol_uuid": "u"}
+
             async def get_easyeda_component(self, uuid):
                 return {"dataStr": {"shape": []}, "subparts": [test.unit(("A1", "VSS")), test.unit(("B1", "GPIO"))]}
         monkeypatch.setattr(server, "_client", Fake())

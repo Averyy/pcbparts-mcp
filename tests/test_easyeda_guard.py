@@ -582,6 +582,15 @@ class TestPinoutUnknownSymbol:
         class Fake:
             async def get_part(self, lcsc, answered=None):
                 return {"lcsc": lcsc, "has_easyeda_footprint": has_footprint, "easyeda_symbol_uuid": None}
+
+            def footprint_seed(self, lcsc):
+                return None
+
+            async def known_footprint(self, lcsc, seed):
+                return {"has_easyeda_footprint": has_footprint, "easyeda_symbol_uuid": None}
+
+            async def check_easyeda_footprint(self, lcsc):
+                return {"has_easyeda_footprint": has_footprint, "easyeda_symbol_uuid": None}
         return Fake()
 
     async def test_unknown_says_try_again(self, monkeypatch):
