@@ -72,7 +72,6 @@
 {"l":"C17609709","m":"HCRTP-MINI-B","f":"Littelfuse","p":"SMD","t":"e","c":2958,"d":"150℃ 16V 228℃ 500A SMD Thermal Fuses (TCO) ROHS","a":[["Series","-"],["Maximum Temperature Limit","150℃"],["Operating Temperature","-"],["Type","-"],["Length","-"],["Voltage Rating","16V"],["Diameter (φD)","-"],["Pitch","-"],["Current Rating","500A"],["Holding Temperature","-"],["Height","-"],["Rated Functioning Temperature","228℃"],["Width","-"]],"x":0}
 {"l":"C17675980","m":"MHP-TAM6-9-72","f":"Littelfuse","p":"-","t":"e","c":2958,"d":"12A 72℃ - Thermal Fuses (TCO) ROHS","a":[["Series","-"],["Maximum Temperature Limit","-"],["Operating Temperature","-"],["Type","-"],["Length","-"],["Voltage Rating","9V"],["Diameter (φD)","-"],["Pitch","-"],["Current Rating","12A"],["Holding Temperature","-"],["Height","-"],["Rated Functioning Temperature","72℃"],["Width","-"]],"x":0}
 {"l":"C19947497","m":"SD55WBB","f":"BOURNS","p":"SMD","t":"e","c":2958,"d":"SMD Thermal Fuses (TCO) ROHS","a":[],"x":0}
-{"l":"C20110627","m":"3-134-804","f":"SCHURTER","p":"-","t":"e","c":2958,"d":"- Thermal Fuses (TCO) ROHS","a":[["Series","-"],["Maximum Temperature Limit","-"],["Operating Temperature","-"],["Type","-"],["Length","-"],["Voltage Rating","60V"],["Diameter (φD)","-"],["Pitch","-"],["Current Rating","-"],["Holding Temperature","-"],["Height","-"],["Rated Functioning Temperature","-"],["Width","-"]],"x":0}
 {"l":"C20448209","m":"T115","f":"SETsafe  |  SETfuse","p":"Plugin,P=5.2mm","t":"e","c":2958,"d":"111℃ 115℃ 15A、16A 200℃ 250V 3.4mm 5.2mm 7.5mm 8.3mm 85℃ T Through-Hole Plugin,P=5.2mm Thermal Fuses (TCO)","a":[["Series","T"],["Maximum Temperature Limit","200℃"],["Operating Temperature","111℃"],["Type","Through-Hole"],["Length","8.3mm"],["Diameter (φD)","-"],["Voltage Rating","250V"],["Pitch","5.2mm"],["Current Rating","15A、16A"],["Holding Temperature","85℃"],["Height","7.5mm"],["Rated Functioning Temperature","115℃"],["Width","3.4mm"]],"x":0}
 {"l":"C20475025","m":"KG1","f":"SETsafe  |  SETfuse","p":"-","t":"e","c":2958,"d":"- Thermal Fuses (TCO)","a":[["Series","-"],["Maximum Temperature Limit","-"],["Operating Temperature","-"],["Type","-"],["Length","10mm"],["Diameter (φD)","-"],["Voltage Rating","-"],["Pitch","3.7mm"],["Current Rating","2A"],["Holding Temperature","-"],["Height","2.3mm"],["Rated Functioning Temperature","-"],["Width","5.8mm"]],"x":0,"n":1}
 {"l":"C20496385","m":"T136","f":"SETsafe  |  SETfuse","p":"Plugin,P=5.2mm","t":"e","c":2958,"d":"106℃ 131℃ 136℃ 15A、16A 200℃ 250V T 插件,P=5.2mm Thermal Fuses (TCO)","a":[["Series","T"],["Maximum Temperature Limit","200℃"],["Operating Temperature","131℃"],["Type","Through-Hole"],["Length","8.3mm"],["Diameter (φD)","-"],["Voltage Rating","250V"],["Pitch","5.2mm"],["Current Rating","15A、16A"],["Holding Temperature","106℃"],["Height","7.2mm"],["Rated Functioning Temperature","136℃"],["Width","3.4mm"]],"x":0}
@@ -200,12 +199,28 @@
 {"l":"C56611368","m":"RY10A-184","f":"Shenzhen JDT Fuse","p":"插件,D4.1xL11.2mm","t":"e","c":2958,"d":"插件,D4.1xL11.2mm Thermal Fuses (TCO) ROHS","a":[],"x":0,"n":1}
 {"l":"C56611369","m":"RY10A-172","f":"Shenzhen JDT Fuse","p":"插件,D4.1xL11.2mm","t":"e","c":2958,"d":"插件,D4.1xL11.2mm Thermal Fuses (TCO) ROHS","a":[],"x":0,"n":1}
 {"l":"C56611370","m":"RY10A-169","f":"Shenzhen JDT Fuse","p":"插件,D4.1xL11.2mm","t":"e","c":2958,"d":"插件,D4.1xL11.2mm Thermal Fuses (TCO) ROHS","a":[],"x":0,"n":1}
-{"l":"C56738155","m":"RT134","f":"SETsafe  |  SETfuse","p":"Plugin","t":"e","c":2958,"d":"Plugin Thermal Fuses (TCO) ROHS","a":[],"x":0,"n":1}
-{"l":"C56738162","m":"RT216","f":"SETsafe  |  SETfuse","p":"Plugin","t":"e","c":2958,"d":"Plugin Thermal Fuses (TCO) ROHS","a":[],"x":0,"n":1}
-{"l":"C56738172","m":"RS104","f":"SETsafe  |  SETfuse","p":"Plugin","t":"e","c":2958,"d":"Plugin Thermal Fuses (TCO) ROHS","a":[],"x":0,"n":1}
-{"l":"C56738176","m":"RS128","f":"SETsafe  |  SETfuse","p":"Plugin","t":"e","c":2958,"d":"Plugin Thermal Fuses (TCO) ROHS","a":[],"x":0,"n":1}
-{"l":"C56738177","m":"RS134","f":"SETsafe  |  SETfuse","p":"Plugin","t":"e","c":2958,"d":"Plugin Thermal Fuses (TCO) ROHS","a":[],"x":0,"n":1}
-{"l":"C56738182","m":"RS184","f":"SETsafe  |  SETfuse","p":"Plugin","t":"e","c":2958,"d":"Plugin Thermal Fuses (TCO) ROHS","a":[],"x":0,"n":1}
-{"l":"C56738185","m":"RS229","f":"SETsafe  |  SETfuse","p":"Plugin","t":"e","c":2958,"d":"Plugin Thermal Fuses (TCO) ROHS","a":[],"x":0,"n":1}
-{"l":"C56738186","m":"RS240","f":"SETsafe  |  SETfuse","p":"Plugin","t":"e","c":2958,"d":"Plugin Thermal Fuses (TCO) ROHS","a":[],"x":0,"n":1}
-{"l":"C56738188","m":"RS263","f":"SETsafe  |  SETfuse","p":"Plugin","t":"e","c":2958,"d":"Plugin Thermal Fuses (TCO) ROHS","a":[],"x":0,"n":1}
+{"l":"C56737009","m":"RS275","f":"SETsafe  |  SETfuse","p":"Plugin","t":"e","c":2958,"d":"Plugin Thermal Fuses (TCO) ROHS","a":[],"x":0,"n":1}
+{"l":"C56738147","m":"RT84","f":"SETsafe  |  SETfuse","p":"Plugin","t":"e","c":2958,"d":"Plugin Thermal Fuses (TCO) ROHS","a":[],"x":0}
+{"l":"C56738150","m":"RT104","f":"SETsafe  |  SETfuse","p":"Plugin","t":"e","c":2958,"d":"Plugin Thermal Fuses (TCO) ROHS","a":[],"x":0}
+{"l":"C56738151","m":"RT110","f":"SETsafe  |  SETfuse","p":"Plugin","t":"e","c":2958,"d":"Plugin Thermal Fuses (TCO) ROHS","a":[],"x":0}
+{"l":"C56738155","m":"RT134","f":"SETsafe  |  SETfuse","p":"Plugin","t":"e","c":2958,"d":"Plugin Thermal Fuses (TCO) ROHS","a":[],"x":0}
+{"l":"C56738156","m":"RT144","f":"SETsafe  |  SETfuse","p":"Plugin","t":"e","c":2958,"d":"Plugin Thermal Fuses (TCO) ROHS","a":[],"x":0}
+{"l":"C56738157","m":"RT152","f":"SETsafe  |  SETfuse","p":"Plugin","t":"e","c":2958,"d":"Plugin Thermal Fuses (TCO) ROHS","a":[],"x":0}
+{"l":"C56738162","m":"RT216","f":"SETsafe  |  SETfuse","p":"Plugin","t":"e","c":2958,"d":"Plugin Thermal Fuses (TCO) ROHS","a":[],"x":0}
+{"l":"C56738164","m":"RT240","f":"SETsafe  |  SETfuse","p":"Plugin","t":"e","c":2958,"d":"Plugin Thermal Fuses (TCO) ROHS","a":[],"x":0}
+{"l":"C56738165","m":"RT257","f":"SETsafe  |  SETfuse","p":"Plugin","t":"e","c":2958,"d":"Plugin Thermal Fuses (TCO) ROHS","a":[],"x":0,"n":1}
+{"l":"C56738172","m":"RS104","f":"SETsafe  |  SETfuse","p":"Plugin","t":"e","c":2958,"d":"Plugin Thermal Fuses (TCO) ROHS","a":[],"x":0}
+{"l":"C56738174","m":"RS117","f":"SETsafe  |  SETfuse","p":"Plugin","t":"e","c":2958,"d":"Plugin Thermal Fuses (TCO) ROHS","a":[],"x":0}
+{"l":"C56738175","m":"RS121","f":"SETsafe  |  SETfuse","p":"Plugin","t":"e","c":2958,"d":"Plugin Thermal Fuses (TCO) ROHS","a":[],"x":0}
+{"l":"C56738176","m":"RS128","f":"SETsafe  |  SETfuse","p":"Plugin","t":"e","c":2958,"d":"Plugin Thermal Fuses (TCO) ROHS","a":[],"x":0}
+{"l":"C56738177","m":"RS134","f":"SETsafe  |  SETfuse","p":"Plugin","t":"e","c":2958,"d":"Plugin Thermal Fuses (TCO) ROHS","a":[],"x":0}
+{"l":"C56738178","m":"RS144","f":"SETsafe  |  SETfuse","p":"Plugin","t":"e","c":2958,"d":"Plugin Thermal Fuses (TCO) ROHS","a":[],"x":0}
+{"l":"C56738179","m":"RS152","f":"SETsafe  |  SETfuse","p":"Plugin","t":"e","c":2958,"d":"Plugin Thermal Fuses (TCO) ROHS","a":[],"x":0}
+{"l":"C56738180","m":"RS167","f":"SETsafe  |  SETfuse","p":"Plugin","t":"e","c":2958,"d":"Plugin Thermal Fuses (TCO) ROHS","a":[],"x":0}
+{"l":"C56738182","m":"RS184","f":"SETsafe  |  SETfuse","p":"Plugin","t":"e","c":2958,"d":"Plugin Thermal Fuses (TCO) ROHS","a":[],"x":0}
+{"l":"C56738183","m":"RS192","f":"SETsafe  |  SETfuse","p":"Plugin","t":"e","c":2958,"d":"Plugin Thermal Fuses (TCO) ROHS","a":[],"x":0}
+{"l":"C56738184","m":"RS216","f":"SETsafe  |  SETfuse","p":"Plugin","t":"e","c":2958,"d":"Plugin Thermal Fuses (TCO) ROHS","a":[],"x":0}
+{"l":"C56738185","m":"RS229","f":"SETsafe  |  SETfuse","p":"Plugin","t":"e","c":2958,"d":"Plugin Thermal Fuses (TCO) ROHS","a":[],"x":0}
+{"l":"C56738186","m":"RS240","f":"SETsafe  |  SETfuse","p":"Plugin","t":"e","c":2958,"d":"Plugin Thermal Fuses (TCO) ROHS","a":[],"x":0}
+{"l":"C56738187","m":"RS257","f":"SETsafe  |  SETfuse","p":"Plugin","t":"e","c":2958,"d":"Plugin Thermal Fuses (TCO) ROHS","a":[],"x":0}
+{"l":"C56738188","m":"RS263","f":"SETsafe  |  SETfuse","p":"Plugin","t":"e","c":2958,"d":"Plugin Thermal Fuses (TCO) ROHS","a":[],"x":0}
