@@ -7,3 +7,4 @@
 {"l":"C51315089","m":"BAP51-02","f":"CBI","p":"SOD-523","t":"e","c":1645,"d":"SOD-523 PIN Diodes ROHS","a":[],"x":0}
 {"l":"C51912162","m":"BAR63-02T","f":"YONGYUTAI","p":"SOD-523","t":"e","c":1645,"d":"SOD-523 PIN Diodes ROHS","a":[["Power Dissipation","200mW"],["Current - Reverse Leakage(Ir)","20nA@35V"],["Voltage - Forward (Vf)@ If","1.2V@100mA"],["Voltage - DC Reverse(Vr)","-"],["Capacitance @ Vr, F","0.5pF@5V,1MHz"],["Diode Configuration","-"]],"x":0}
 {"l":"C55073233","m":"BAP50-03","f":"YFW","p":"SOD-323","t":"e","c":1645,"d":"SOD-323 PIN Diodes ROHS","a":[],"x":0,"n":1}
+{"l":"C56799267","m":"CRN771V","f":"ALJ","p":"SOD-323","t":"e","c":1645,"d":"SOD-323 PIN Diodes ROHS","a":[],"x":0,"n":1}

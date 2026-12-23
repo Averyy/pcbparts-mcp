@@ -5,6 +5,7 @@
 {"l":"C2803351","m":"WT8623","f":"WT(Guangzhou Wei Chuang Elec)","p":"-","t":"e","c":3222,"d":"- Modules ROHS","a":[],"x":0}
 {"l":"C5165062","m":"TMS-SCE-1K-1/8-2.0-9","f":"TE Connectivity","p":"-","t":"e","c":3222,"d":"- Modules ROHS","a":[["Operating Temperature","-55℃~+135℃"],["Features","-"]],"x":0}
 {"l":"C5166784","m":"PD-CAP-1/8-0","f":"TE Connectivity","p":"-","t":"e","c":3222,"d":"- Modules ROHS","a":[["Features","-"]],"x":0}
+{"l":"C5168727","m":"5205980-3","f":"TE Connectivity","p":"-","t":"e","c":3222,"d":"- Modules ROHS","a":[["Features","-"]],"x":0,"n":1}
 {"l":"C5356671","m":"4881","f":"Keystone","p":"SMD","t":"e","c":3222,"d":"Overcurrent Protection、Undervoltage Protection、Short-Circuit  Protection SMD Modules ROHS","a":[["Operating Temperature","-"],["Type","-"],["Voltage - Supply","-"],["Features","Overcurrent Protection、Undervoltage Protection、Short-Circuit  Protection"],["Interface","-"]],"x":0}
 {"l":"C5366085","m":"24882","f":"Keystone","p":"SMT","t":"e","c":3222,"d":"SMT Modules ROHS","a":[["Features","Overcurrent Protection、Thermal Protection、Undervoltage Protection、Short-Circuit  Protection"]],"x":2}
 {"l":"C7429170","m":"BMI-S-205-F","f":"Laird","p":"-","t":"e","c":3222,"d":"- Modules ROHS","a":[["Operating Temperature","-"],["Type","-"],["Voltage - Supply","-"],["Features","-"],["Interface","-"]],"x":0,"o":"https://www.laird.com/sites/default/files/bmi-s-205-sales.pdf"}
