@@ -46,6 +46,7 @@
 {"l":"C3683133","m":"172043-0402","f":"MOLEX","p":"Plugin","t":"e","c":2944,"d":"Plugin Power connector / plug connector ROHS","a":[],"x":0}
 {"l":"C3683641","m":"1720430201","f":"MOLEX","p":"Plugin","t":"e","c":2944,"d":"-40℃~+125℃ Copper Silver Plugin Power connector / plug connector ROHS","a":[["Operating Temperature","-40℃~+125℃"],["Contact Plating","Silver"],["Contact Material","Copper"]],"x":0}
 {"l":"C3683868","m":"1720420602","f":"MOLEX","p":"Plugin","t":"e","c":2944,"d":"-40℃~+125℃ Copper Silver Plugin Power connector / plug connector ROHS","a":[["Operating Temperature","-40℃~+125℃"],["Contact Plating","Silver"],["Contact Material","Copper"]],"x":0}
+{"l":"C3684054","m":"1720430202","f":"MOLEX","p":"Plugin","t":"e","c":2944,"d":"-40℃~+125℃ Copper Silver Plugin Power connector / plug connector ROHS","a":[["Operating Temperature","-40℃~+125℃"],["Contact Plating","Silver"],["Contact Material","Copper"]],"x":0}
 {"l":"C5204847","m":"AS150-M RD","f":"Changzhou Amass Elec","p":"-","t":"e","c":2944,"d":"0.2mΩ 500VDC 6AWG 70A Model aircraft plug Red - Power connector / plug connector ROHS","a":[["Rated current","70A"],["colour","Red"],["contact resistance","0.2mΩ"],["Rated voltage","500VDC"],["Wire gauge","6AWG"],["Connector type","Model aircraft plug"]],"x":0}
 {"l":"C5334533","m":"XT60H-M","f":"Changzhou Amass Elec","p":"-","t":"e","c":2944,"d":"Model aircraft plug Yellow - Power connector / plug connector ROHS","a":[["colour","Yellow"],["Connector type","Model aircraft plug"]],"x":0}
 {"l":"C5340344","m":"LCB30PW-M","f":"Changzhou Amass Elec","p":"-","t":"e","c":2944,"d":"- Power connector / plug connector ROHS","a":[],"x":0}
@@ -58,7 +59,6 @@
 {"l":"C7437303","m":"LCC30-M","f":"Changzhou Amass Elec","p":"-","t":"e","c":2944,"d":"- Power connector / plug connector","a":[],"x":0}
 {"l":"C7437304","m":"LCC30PB-M","f":"Changzhou Amass Elec","p":"-","t":"e","c":2944,"d":"- Power connector / plug connector ROHS","a":[],"x":0}
 {"l":"C7437305","m":"LCC30-F","f":"Changzhou Amass Elec","p":"-","t":"e","c":2944,"d":"- Power connector / plug connector ROHS","a":[],"x":0}
-{"l":"C7437307","m":"LCB40PW-M","f":"Changzhou Amass Elec","p":"-","t":"e","c":2944,"d":"- Power connector / plug connector ROHS","a":[],"x":0}
 {"l":"C7437308","m":"LCB40-F","f":"Changzhou Amass Elec","p":"-","t":"e","c":2944,"d":"- Power connector / plug connector ROHS","a":[],"x":0}
 {"l":"C7437309","m":"LCC40-M","f":"Changzhou Amass Elec","p":"-","t":"e","c":2944,"d":"- Power connector / plug connector ROHS","a":[],"x":0}
 {"l":"C7437310","m":"LCC40PW-M","f":"Changzhou Amass Elec","p":"-","t":"e","c":2944,"d":"- Power connector / plug connector ROHS","a":[],"x":0}

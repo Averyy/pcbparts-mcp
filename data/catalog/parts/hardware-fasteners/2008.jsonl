@@ -69,7 +69,7 @@
 {"l":"C42404558","m":"BTC-3106-BT01","f":"BZXC","p":"-","t":"e","c":2008,"d":"- Metal Products SMT Copper Sheet ROHS","a":[],"x":0}
 {"l":"C42404559","m":"BTC-33212-BN01","f":"BZXC","p":"SMD","t":"e","c":2008,"d":"1.2mm 33*2*1.2mm Brass Nickel Plated SMD Metal Products SMT Copper Sheet ROHS","a":[["Thickness","1.2mm"],["MaterialQuality","Brass"],["Specifications","33*2*1.2mm"],["SurfaceTreatment","Nickel Plated"]],"x":0}
 {"l":"C42404560","m":"BTC-1532-BN01","f":"BZXC","p":"-","t":"e","c":2008,"d":"- Metal Products SMT Copper Sheet ROHS","a":[],"x":0}
-{"l":"C42404561","m":"BTC-1533-ZN01","f":"BZXC","p":"-","t":"e","c":2008,"d":"- Metal Products SMT Copper Sheet ROHS","a":[],"x":0}
+{"l":"C42404561","m":"BTC-1533-ZN01","f":"BZXC","p":"-","t":"e","c":2008,"d":"15*3*3mm 3mm Nickel Plated Pure Copper - Metal Products SMT Copper Sheet ROHS","a":[],"x":0}
 {"l":"C42404562","m":"BTC-1033-ZN01","f":"BZXC","p":"-","t":"e","c":2008,"d":"- Metal Products SMT Copper Sheet ROHS","a":[],"x":0}
 {"l":"C42404563","m":"BTC-533-ZN01","f":"BZXC","p":"-","t":"e","c":2008,"d":"3mm 5*3*3mm Nickel Plated Pure Copper - Metal Products SMT Copper Sheet ROHS","a":[["Thickness","3mm"],["MaterialQuality","Pure Copper"],["Specifications","5*3*3mm"],["SurfaceTreatment","Nickel Plated"]],"x":0}
 {"l":"C42404564","m":"BTC-542-BN01","f":"BZXC","p":"-","t":"e","c":2008,"d":"- Metal Products SMT Copper Sheet ROHS","a":[],"x":0}
@@ -227,6 +227,7 @@
 {"l":"C52753477","m":"BTC-25151-BT02","f":"BZXC","p":"-","t":"e","c":2008,"d":"- Metal Products SMT Copper Sheet","a":[],"x":0}
 {"l":"C52753478","m":"BTC-651-BN02","f":"BZXC","p":"-","t":"e","c":2008,"d":"- Metal Products SMT Copper Sheet","a":[],"x":0}
 {"l":"C52753480","m":"BTC-6551-BT02","f":"BZXC","p":"-","t":"e","c":2008,"d":"- Metal Products SMT Copper Sheet","a":[],"x":0,"n":1}
+{"l":"C52753481","m":"BTC-2541-BN02","f":"BZXC","p":"-","t":"e","c":2008,"d":"- Metal Products SMT Copper Sheet","a":[],"x":0}
 {"l":"C52753482","m":"BTC-3531-BN02","f":"BZXC","p":"-","t":"e","c":2008,"d":"- Metal Products SMT Copper Sheet","a":[],"x":0,"n":1}
 {"l":"C52753483","m":"BTC-3581-ZT02","f":"BZXC","p":"-","t":"e","c":2008,"d":"- Metal Products SMT Copper Sheet","a":[],"x":0}
 {"l":"C53109698","m":"BTC-181310-ZN02","f":"BZXC","p":"-","t":"e","c":2008,"d":"- Metal Products SMT Copper Sheet","a":[],"x":0}
@@ -453,6 +454,7 @@
 {"l":"C56124882","m":"HoT-2-3-6-I-AL-W-D","f":"Milliohm","p":"SMD,6x3mm","t":"e","c":2008,"d":"SMD,6x3mm Metal Products SMT Copper Sheet ROHS","a":[],"x":0,"n":1}
 {"l":"C56124883","m":"HoT-2-3-6-I-H-N-D","f":"Milliohm","p":"SMD,6x3mm","t":"e","c":2008,"d":"SMD,6x3mm Metal Products SMT Copper Sheet ROHS","a":[],"x":0,"n":1}
 {"l":"C56124884","m":"HoT-2-3-6-I-N-D","f":"Milliohm","p":"SMD,6x3mm","t":"e","c":2008,"d":"SMD,6x3mm Metal Products SMT Copper Sheet ROHS","a":[],"x":0,"n":1}
+{"l":"C56124885","m":"HoT-2-3-8-I-W-D","f":"Milliohm","p":"SMD,8x3mm","t":"e","c":2008,"d":"SMD,8x3mm Metal Products SMT Copper Sheet ROHS","a":[],"x":0,"n":1}
 {"l":"C56124886","m":"HoT-2-4.5-7-I-W-D","f":"Milliohm","p":"SMD,7x4.5mm","t":"e","c":2008,"d":"SMD,7x4.5mm Metal Products SMT Copper Sheet ROHS","a":[],"x":0,"n":1}
 {"l":"C56124887","m":"HoT-2-4-10-I-H-N-D","f":"Milliohm","p":"SMD,10x4mm","t":"e","c":2008,"d":"SMD,10x4mm Metal Products SMT Copper Sheet ROHS","a":[],"x":0,"n":1}
 {"l":"C56124888","m":"HoT-2-4-10-I-H-W-D","f":"Milliohm","p":"SMD,10x4mm","t":"e","c":2008,"d":"SMD,10x4mm Metal Products SMT Copper Sheet ROHS","a":[],"x":0,"n":1}
@@ -503,4 +505,5 @@
 {"l":"C56404314","m":"13*3*2","f":"QNSTH","p":"-","t":"e","c":2008,"d":"- Metal Products SMT Copper Sheet","a":[],"x":0}
 {"l":"C56404324","m":"20*3*2","f":"QNSTH","p":"-","t":"e","c":2008,"d":"- Metal Products SMT Copper Sheet","a":[],"x":0}
 {"l":"C56597250","m":"BTC-391708-BG02","f":"BZXC","p":"3.9x1.7x0.8","t":"e","c":2008,"d":"3.9x1.7x0.8 Metal Products SMT Copper Sheet","a":[],"x":0}
+{"l":"C56676849","m":"STHW4-DU-TS080420","f":"STEIPU","p":"-","t":"e","c":2008,"d":"- Metal Products SMT Copper Sheet","a":[],"x":0,"n":1}
 {"l":"C56743566","m":"BTC-7603-MN02","f":"BZXC","p":"-","t":"e","c":2008,"d":"- Metal Products SMT Copper Sheet","a":[],"x":0,"n":1}

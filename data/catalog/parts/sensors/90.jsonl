@@ -4,5 +4,5 @@
 {"l":"C5669018","m":"MAX86174AENE+T","f":"Analog Devices Inc./Maxim Integrated","p":"WLP-16(1.7x1.8)","t":"e","c":90,"d":"-40℃~+85℃ 1.7V~2V 20bit 4 650uA SPI、I2C WLP-16(1.7x1.8) Heart Rate Sensors ROHS","a":[["Operating Temperature","-40℃~+85℃"],["Number of LED Drivers","4"],["Voltage - Supply","1.7V~2V"],["Resolution(Bits)","20bit"],["Features","Integrated ambient light cancellation (ALC)、With proximity detection function"],["Current - Supply","650uA"],["Interface","SPI、I2C"]],"x":2}
 {"l":"C53452854","m":"ZSPD4000QN","f":"Zettasensing","p":"QFN-20(1.6x1.6)","t":"e","c":90,"d":"QFN-20(1.6x1.6) Heart Rate Sensors ROHS","a":[],"x":0}
 {"l":"C53452855","m":"ZSPD4018LG","f":"Zettasensing","p":"OLGA-15(2.2x2.2)","t":"e","c":90,"d":"OLGA-15(2.2x2.2) Heart Rate Sensors ROHS","a":[],"x":0}
-{"l":"C53452856","m":"ZSPD4003LG","f":"Zettasensing","p":"OLGA-13(3.5x7)","t":"e","c":90,"d":"OLGA-13(3.5x7) Heart Rate Sensors ROHS","a":[],"x":0}
+{"l":"C53452856","m":"ZSPD4003LG","f":"Zettasensing","p":"OLGA-13","t":"e","c":90,"d":"OLGA-13(3.5x7) Heart Rate Sensors ROHS","a":[],"x":2}
 {"l":"C53452860","m":"ZSBM8000QN","f":"Zettasensing","p":"QFN-32(4x4)","t":"e","c":90,"d":"QFN-32(4x4) Heart Rate Sensors ROHS","a":[],"x":0}

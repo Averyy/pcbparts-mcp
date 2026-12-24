@@ -65,7 +65,6 @@
 {"l":"C2831497","m":"434MHz-SMA Flexible antenna","f":"HJ Tech","p":"-","t":"e","c":2586,"d":"17.35cm 434MHz 50Ω - RF Cables ROHS","a":[["IPEX Algebra","-"],["Operating Temperature","-"],["Voltage Rating","-"],["Frequency","434MHz"],["Impedance","50Ω"],["Input/Output","-"],["Line Length","17.35cm"],["SWR","-"]],"x":0}
 {"l":"C2831498","m":"1.13-SMA-MHF-1 PLUG-L=750mm","f":"HJ Tech","p":"-","t":"e","c":2586,"d":"50Ω 6GHz 75cm IPEX to SMA - RF Cables ROHS","a":[["IPEX Algebra","-"],["Operating Temperature","-"],["Voltage Rating","-"],["Frequency","6GHz"],["Impedance","50Ω"],["Input/Output","IPEX to SMA"],["SWR","-"],["Line Length","75cm"]],"x":0}
 {"l":"C2831499","m":"1.13-SMA-L=300mm","f":"HJ Tech","p":"-","t":"e","c":2586,"d":"1.5 30cm 50Ω 6GHz Gen 1 IPEX to SMA - RF Cables ROHS","a":[["IPEX Algebra","Gen 1"],["Operating Temperature","-"],["Voltage Rating","-"],["Frequency","6GHz"],["Impedance","50Ω"],["Input/Output","IPEX to SMA"],["SWR","1.5"],["Line Length","30cm"]],"x":0}
-{"l":"C2832000","m":"KHB65-37(11)-28-A/3","f":"Shenzhen Kinghelm Elec","p":"-","t":"e","c":2586,"d":"300V 6.5cm Gen 1 IPEX to SMA - RF Cables ROHS","a":[["IPEX Algebra","Gen 1"],["Operating Temperature","-"],["Voltage Rating","300V"],["Frequency","-"],["Impedance","-"],["Input/Output","IPEX to SMA"],["SWR","-"],["Line Length","6.5cm"]],"x":0}
 {"l":"C2838057","m":"HJ-316-SMA-L500mm","f":"HJ Tech","p":"-","t":"e","c":2586,"d":"2 50cm 50Ω 6GHz SMA-J to SMA-J - RF Cables ROHS","a":[["IPEX Algebra","-"],["Operating Temperature","-"],["Voltage Rating","-"],["Frequency","6GHz"],["Impedance","50Ω"],["Input/Output","SMA-J to SMA-J"],["SWR","2"],["Line Length","50cm"]],"x":0}
 {"l":"C2838058","m":"HJ-316-SMA-L150mm","f":"HJ Tech","p":"-","t":"e","c":2586,"d":"15cm 2 50Ω 6GHz SMA to SMA - RF Cables ROHS","a":[["IPEX Algebra","-"],["Operating Temperature","-"],["Voltage Rating","-"],["Frequency","6GHz"],["Impedance","50Ω"],["Input/Output","SMA to SMA"],["SWR","2"],["Line Length","15cm"]],"x":0}
 {"l":"C2838064","m":"HJ-1.37-SMA-IPEX1-L593mm","f":"HJ Tech","p":"-","t":"e","c":2586,"d":"300V 50Ω 59.3cm 6GHz - RF Cables ROHS","a":[["IPEX Algebra","Gen 1"],["Operating Temperature","-"],["Voltage Rating","300V"],["Frequency","6GHz"],["Impedance","50Ω"],["Input/Output","SMA to IPEX1"],["SWR","-"],["Line Length","59.3cm"]],"x":0}
@@ -78,6 +77,7 @@
 {"l":"C2942344","m":"YF0003CA","f":"Quectel","p":"-","t":"e","c":2586,"d":"-20℃~+80℃ 10.1cm 2.69GHz 5 50Ω - RF Cables ROHS","a":[["IPEX Algebra","-"],["Operating Temperature","-20℃~+80℃"],["Voltage Rating","-"],["Frequency","2.69GHz"],["Impedance","50Ω"],["Input/Output","-"],["SWR","5"],["Line Length","10.1cm"]],"x":0}
 {"l":"C2987427","m":"DOSIN-811-1005","f":"dosinconn","p":"-","t":"e","c":2586,"d":"-40℃~+105℃ 1.5 15cm 300V 50Ω 6GHz Gen 1 SMA to IPEX - RF Cables ROHS","a":[["IPEX Algebra","Gen 1"],["Operating Temperature","-40℃~+105℃"],["Voltage Rating","300V"],["Frequency","6GHz"],["Impedance","50Ω"],["Input/Output","SMA to IPEX"],["SWR","1.5"],["Line Length","15cm"]],"x":0}
 {"l":"C2987430","m":"DOSIN-811-0366","f":"dosinconn","p":"-","t":"e","c":2586,"d":"-40℃~+105℃ 1.5 12cm、23cm、30cm 500V 50Ω 6GHz UHF to MCX - RF Cables ROHS","a":[["IPEX Algebra","-"],["Operating Temperature","-40℃~+105℃"],["Voltage Rating","500V"],["Frequency","6GHz"],["Impedance","50Ω"],["Input/Output","UHF to MCX"],["SWR","1.5"],["Line Length","12cm、23cm、30cm"]],"x":0}
+{"l":"C3018934","m":"DOSIN-811-0211A","f":"dosinconn","p":"-","t":"e","c":2586,"d":"-40℃~+90℃ 1.4 20cm 500V 50Ω 6GHz SMA to SMA - RF Cables ROHS","a":[["IPEX Algebra","-"],["Operating Temperature","-40℃~+90℃"],["Voltage Rating","500V"],["Frequency","6GHz"],["Impedance","50Ω"],["Input/Output","SMA to SMA"],["SWR","1.4"],["Line Length","20cm"]],"x":0}
 {"l":"C3018986","m":"DOSIN-811-3266A","f":"dosinconn","p":"-","t":"e","c":2586,"d":"-40℃~+125℃ 1.5 20cm 500V 50Ω 6GHz MMCX转MCX - RF Cables ROHS","a":[["IPEX Algebra","-"],["Operating Temperature","-40℃~+125℃"],["Voltage Rating","500V"],["Frequency","6GHz"],["Impedance","50Ω"],["Input/Output","MMCX转MCX"],["SWR","1.5"],["Line Length","20cm"]],"x":0}
 {"l":"C3018988","m":"DOSIN-811-3203A","f":"dosinconn","p":"-","t":"e","c":2586,"d":"-40℃~+125℃ 1.5 18cm 500V 50Ω 6GHz SMB female to SMB female - RF Cables ROHS","a":[["IPEX Algebra","-"],["Operating Temperature","-40℃~+125℃"],["Voltage Rating","500V"],["Frequency","6GHz"],["Impedance","50Ω"],["Input/Output","SMB female to SMB female"],["SWR","1.5"],["Line Length","18cm"]],"x":0}
 {"l":"C3340366","m":"132169","f":"Amphenol ICC","p":"-","t":"e","c":2586,"d":"SMA to SMA - RF Cables ROHS","a":[["IPEX Algebra","-"],["Operating Temperature","-"],["Voltage Rating","-"],["Frequency","-"],["Impedance","-"],["Input/Output","SMA to SMA"],["SWR","-"],["Line Length","-"]],"x":0}
@@ -193,7 +193,6 @@
 {"l":"C18186615","m":"KH-FL2SMAK-IPEX4-RG1.37-B140","f":"Shenzhen Kinghelm Elec","p":"-","t":"e","c":2586,"d":"14cm 300V Gen 4 SMA to IPEX - RF Cables ROHS","a":[["IPEX Algebra","Gen 4"],["Operating Temperature","-"],["Voltage Rating","300V"],["Frequency","-"],["Impedance","-"],["Input/Output","SMA to IPEX"],["SWR","-"],["Line Length","14cm"]],"x":0}
 {"l":"C18186617","m":"KH-FL2SMAK-IPEX4-RG1.37-B180","f":"Shenzhen Kinghelm Elec","p":"-","t":"e","c":2586,"d":"18cm 300V Gen 4 SMA to IPEX - RF Cables ROHS","a":[["IPEX Algebra","Gen 4"],["Operating Temperature","-"],["Voltage Rating","300V"],["Frequency","-"],["Impedance","50Ω"],["Input/Output","SMA to IPEX"],["SWR","-"],["Line Length","18cm"]],"x":0}
 {"l":"C18186619","m":"KH-FL2SMAK-IPEX4-RG1.37-B250","f":"Shenzhen Kinghelm Elec","p":"-","t":"e","c":2586,"d":"25cm 300V Gen 4 SMA to IPEX - RF Cables ROHS","a":[["IPEX Algebra","Gen 4"],["Operating Temperature","-"],["Voltage Rating","300V"],["Frequency","-"],["Impedance","-"],["Input/Output","SMA to IPEX"],["SWR","-"],["Line Length","25cm"]],"x":0}
-{"l":"C18186636","m":"KH-SMAJ-221-RG1.13-B70","f":"Shenzhen Kinghelm Elec","p":"-","t":"e","c":2586,"d":"300V 7cm SMA-J to SMA-K - RF Cables ROHS","a":[["IPEX Algebra","-"],["Operating Temperature","-"],["Voltage Rating","300V"],["Frequency","-"],["Impedance","-"],["Input/Output","SMA-J to SMA-K"],["SWR","-"],["Line Length","7cm"]],"x":0}
 {"l":"C18186637","m":"KH-SMAJ-221-RG1.13-B80","f":"Shenzhen Kinghelm Elec","p":"-","t":"e","c":2586,"d":"300V 8cm SMA-J to OPEN - RF Cables ROHS","a":[["IPEX Algebra","-"],["Operating Temperature","-"],["Voltage Rating","300V"],["Frequency","-"],["Impedance","-"],["Input/Output","SMA-J to OPEN"],["SWR","-"],["Line Length","8cm"]],"x":0}
 {"l":"C18186639","m":"KH-SMAJ-221-RG1.13-B100","f":"Shenzhen Kinghelm Elec","p":"-","t":"e","c":2586,"d":"10cm 300V SMA-J to OPEN - RF Cables ROHS","a":[["IPEX Algebra","-"],["Operating Temperature","-"],["Voltage Rating","300V"],["Frequency","-"],["Impedance","-"],["Input/Output","SMA-J to OPEN"],["SWR","-"],["Line Length","10cm"]],"x":0}
 {"l":"C18186659","m":"KH-SMAJ-221-RG1.37-B300","f":"Shenzhen Kinghelm Elec","p":"-","t":"e","c":2586,"d":"300V 30cm SMA-J to OPEN - RF Cables ROHS","a":[["IPEX Algebra","-"],["Operating Temperature","-"],["Voltage Rating","300V"],["Frequency","-"],["Impedance","-"],["Input/Output","SMA-J to OPEN"],["SWR","-"],["Line Length","30cm"]],"x":0}
@@ -552,7 +551,6 @@
 {"l":"C56055835","m":"KH-RPSMAK-IPEX-RG1.37-B240MM","f":"Shenzhen Kinghelm Elec","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[["IPEX Algebra","Gen 1"],["Operating Temperature","-"],["Voltage Rating","300V"],["Frequency","-"],["Impedance","-"],["Input/Output","RP-SMA-J to IPEX1"],["SWR","-"],["Line Length","-"]],"x":0,"n":1}
 {"l":"C56055836","m":"KH-RPSMAK-IPEX-RG1.37-B250MM","f":"Shenzhen Kinghelm Elec","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[["IPEX Algebra","Gen 1"],["Operating Temperature","-"],["Voltage Rating","300V"],["Frequency","-"],["Impedance","-"],["Input/Output","-"],["SWR","-"],["Line Length","25cm"]],"x":0,"n":1}
 {"l":"C56055837","m":"KH-RPSMAK-IPEX-RG1.37-B280MM","f":"Shenzhen Kinghelm Elec","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[["IPEX Algebra","Gen 1"],["Operating Temperature","-"],["Voltage Rating","300V"],["Frequency","-"],["Impedance","-"],["Input/Output","RP-SMA-J to IPEX1"],["Line Length","28cm"],["SWR","-"]],"x":0,"n":1}
-{"l":"C56055839","m":"KH-RPSMAK-IPEX-RG1.13-B50MM","f":"Shenzhen Kinghelm Elec","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[["IPEX Algebra","Gen 1"],["Operating Temperature","-"],["Voltage Rating","-"],["Frequency","-"],["Impedance","-"],["Input/Output","-"],["SWR","-"],["Line Length","-"]],"x":0,"n":1}
 {"l":"C56055840","m":"KH-RPSMAK-IPEX-RG1.13-B60MM","f":"Shenzhen Kinghelm Elec","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
 {"l":"C56055842","m":"KH-RPSMAK-IPEX-RG1.13-B80MM","f":"Shenzhen Kinghelm Elec","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[["IPEX Algebra","Gen 1"],["Operating Temperature","-"],["Voltage Rating","-"],["Frequency","-"],["Impedance","-"],["Input/Output","-"],["SWR","-"],["Line Length","8cm"]],"x":0,"n":1}
 {"l":"C56055843","m":"KH-RPSMAK-IPEX-RG1.13-B90MM","f":"Shenzhen Kinghelm Elec","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[["IPEX Algebra","Gen 1"],["Operating Temperature","-"],["Voltage Rating","300V"],["Frequency","-"],["Impedance","-"],["Input/Output","-"],["SWR","-"],["Line Length","9cm"]],"x":0,"n":1}
@@ -680,3 +678,52 @@
 {"l":"C56647854","m":"KH-72SMAKWE14-IPEX-RG1.37-100MM","f":"Shenzhen Kinghelm Elec","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
 {"l":"C56647857","m":"KH-IPEX-SMA11-RG1.13-100MM","f":"Shenzhen Kinghelm Elec","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
 {"l":"C56647858","m":"KH-IPEX4-SMA11-RG1.13-100MM","f":"Shenzhen Kinghelm Elec","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732550","m":"ZKC8025960","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732821","m":"ZKC802081","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732822","m":"ZKC802628","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732823","m":"ZKC802145","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732824","m":"ZKC8026552","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732825","m":"ZKC8026284","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732826","m":"ZKC8026798","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732828","m":"ZKC802327","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732829","m":"ZKC802244","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732830","m":"ZKC8027061","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732832","m":"ZKC802304","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732833","m":"ZKC802275","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732834","m":"ZKC802287","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732835","m":"ZKC802291","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732844","m":"ZKC8026613","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732845","m":"ZKC8027070","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732846","m":"ZKC8027071","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732847","m":"ZKC8027072","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732848","m":"ZKC8026695","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732849","m":"ZKC8026379","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732850","m":"ZKC8027073","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732851","m":"ZKC8027074","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732852","m":"ZKC8027075","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732853","m":"ZKC8027076","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732854","m":"ZKC8027077","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732855","m":"ZKC8027078","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732856","m":"ZKC8027079","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732857","m":"ZKC8026455","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732858","m":"ZKC8027080","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732859","m":"ZKC8027081","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732860","m":"ZKC8027082","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732861","m":"ZKC8027083","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732862","m":"ZKC8027084","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732863","m":"ZKC8027085","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732864","m":"ZKC8027086","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732865","m":"ZKC8027087","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732866","m":"ZKC8027088","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732867","m":"ZKC8027089","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732872","m":"ZKC803723","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732873","m":"ZKC803724","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732874","m":"ZKC803725","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732876","m":"ZKC803727","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732877","m":"ZKC803084","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732878","m":"ZKC803518","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732879","m":"ZKC803728","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732880","m":"ZKC803729","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732881","m":"ZKC803730","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732882","m":"ZKC803731","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}
+{"l":"C56732883","m":"ZKC803732","f":"Zhongke Wireless","p":"-","t":"e","c":2586,"d":"- RF Cables ROHS","a":[],"x":0,"n":1}

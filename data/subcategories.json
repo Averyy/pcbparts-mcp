@@ -3229,6 +3229,11 @@
     "category_id": 58,
     "category_name": "Industrial reagents/lubrication/rust removal"
   },
+  "3690": {
+    "name": "ADC Evaluation Kit",
+    "category_id": 26,
+    "category_name": "Instrumentation and meters"
+  },
   "3510": {
     "name": "Body Worn Camera",
     "category_id": 26,
@@ -3674,6 +3679,11 @@
     "category_id": 69,
     "category_name": "Motor Driver ICs"
   },
+  "584": {
+    "name": "Computer",
+    "category_id": 49,
+    "category_name": "Office Daily Use"
+  },
   "201": {
     "name": "Crystal head",
     "category_id": 49,
@@ -4003,11 +4013,6 @@
     "name": "Isolated Power Modules",
     "category_id": 68,
     "category_name": "Power Modules"
-  },
-  "500": {
-    "name": "Safety warning labels",
-    "category_id": 56,
-    "category_name": "Safety/fire protection"
   },
   "2029": {
     "name": "SiC Diodes",
