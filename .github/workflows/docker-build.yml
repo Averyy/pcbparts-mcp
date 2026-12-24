@@ -248,6 +248,7 @@ jobs:
 
             # Cleanup
             docker image prune -f
+            docker builder prune -af --max-used-space 10GB
 
             revision=$(docker inspect -f '{{index .Config.Labels "org.opencontainers.image.revision"}}' pcbparts-mcp)
             if [ "$revision" != "$DEPLOY_REVISION" ]; then

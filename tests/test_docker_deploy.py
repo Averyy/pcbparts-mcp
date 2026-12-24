@@ -51,7 +51,7 @@ def test_deploy_keeps_the_dashboard_best_effort(tmp_path, failed):
     result, calls = _deploy(tmp_path, failed)
     assert result.returncode == 0, result.stderr
     assert "Deployed successfully!" in result.stdout
-    assert calls.index("image prune -f") < calls.index(CHECK)
+    assert calls.index("image prune -f") < calls.index("builder prune -af --max-used-space 10GB") < calls.index(CHECK)
 
 
 @posix_only
