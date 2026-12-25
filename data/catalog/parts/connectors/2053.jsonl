@@ -418,7 +418,6 @@
 {"l":"C56203070","m":"SATA-033F-22PS1BY","f":"Hanbo Electronic","p":"SMD","t":"e","c":2053,"d":"SMD Hard Disk Connector (SAS/SATA/M.2) ROHS","a":[],"x":0,"n":1}
 {"l":"C56205362","m":"HYCW152-SATA13-540B","f":"HOAUC","p":"SMD","t":"e","c":2053,"d":"SMD Hard Disk Connector (SAS/SATA/M.2) ROHS","a":[],"x":0,"n":1}
 {"l":"C56209324","m":"LCK-STA-021M22P-LG0","f":"LCKELEC","p":"SMD","t":"e","c":2053,"d":"-40℃~+85℃ 22P Male Recessed SATA SMD Hard Disk Connector (SAS/SATA/M.2) ROHS","a":[["Operating Temperature","-40℃~+85℃"],["Connector Type","Male"],["Number of Pins","22P"],["Mounting Type","Recessed"],["Interface Form","SATA"]],"x":0,"n":1}
-{"l":"C56209325","m":"LCK-STA-022F22P-LG0","f":"LCKELEC","p":"SMD","t":"e","c":2053,"d":"22P Female SATA 侧插 SMD Hard Disk Connector (SAS/SATA/M.2) ROHS","a":[["Connector Type","Female"],["Number of Pins","22P"],["Mounting Type","Side Entry"],["Interface Form","SATA"]],"x":0,"n":1}
 {"l":"C56209339","m":"LCK-STA-01M07P-BG0","f":"LCKELEC","p":"Plugin","t":"e","c":2053,"d":"Plugin Hard Disk Connector (SAS/SATA/M.2) ROHS","a":[["Operating Temperature","-25℃~+85℃"],["Number of Pins","7P"],["Connector Type","Male"],["Supplementary Features","Metal Harpoon Pin (Metal)"],["Mounting Type","Side Entry"],["Interface Form","SATA"]],"x":0,"n":1}
 {"l":"C56209340","m":"LCK-STA-02M07P-BG0","f":"LCKELEC","p":"DIP","t":"e","c":2053,"d":"7P Male SATA 侧插 鱼叉脚(金属)(金属) DIP Hard Disk Connector (SAS/SATA/M.2) ROHS","a":[["Number of Pins","7P"],["Connector Type","Male"],["Supplementary Features","Metal Harpoon Pin (Metal)"],["Mounting Type","Side Entry"],["Interface Form","SATA"]],"x":0,"n":1}
 {"l":"C56209341","m":"LCK-STA-03M07P-BG0","f":"LCKELEC","p":"SMD","t":"e","c":2053,"d":"7P Male SATA 侧插 SMD Hard Disk Connector (SAS/SATA/M.2) ROHS","a":[["Number of Pins","7P"],["Connector Type","Male"],["Mounting Type","Side Entry"],["Interface Form","SATA"]],"x":0,"n":1}
@@ -473,6 +472,7 @@
 {"l":"C56242087","m":"XY-SATA-22AWT-04M","f":"XYECONN","p":"SMD","t":"e","c":2053,"d":"SMD Hard Disk Connector (SAS/SATA/M.2) ROHS","a":[],"x":0,"n":1}
 {"l":"C56242088","m":"XY-SATA-22BWC-05M","f":"XYECONN","p":"Plugin","t":"e","c":2053,"d":"Plugin Hard Disk Connector (SAS/SATA/M.2) ROHS","a":[],"x":0,"n":1}
 {"l":"C56242089","m":"XY-SATA-22AWC-06M","f":"XYECONN","p":"SMD","t":"e","c":2053,"d":"SMD Hard Disk Connector (SAS/SATA/M.2) ROHS","a":[],"x":0,"n":1}
+{"l":"C56242090","m":"XY-SATA-22BCC-07G","f":"XYECONN","p":"-","t":"e","c":2053,"d":"- Hard Disk Connector (SAS/SATA/M.2) ROHS","a":[],"x":0,"n":1}
 {"l":"C56242091","m":"XY-SATA-22BWT-08M","f":"XYECONN","p":"SMD","t":"e","c":2053,"d":"SMD Hard Disk Connector (SAS/SATA/M.2) ROHS","a":[],"x":0,"n":1}
 {"l":"C56242092","m":"XY-SATA-22BWT-09M","f":"XYECONN","p":"SMD","t":"e","c":2053,"d":"SMD Hard Disk Connector (SAS/SATA/M.2) ROHS","a":[],"x":0,"n":1}
 {"l":"C56242093","m":"XY-SATA-22AWT-10M","f":"XYECONN","p":"SMD","t":"e","c":2053,"d":"SMD Hard Disk Connector (SAS/SATA/M.2) ROHS","a":[],"x":0,"n":1}

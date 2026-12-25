@@ -28,7 +28,6 @@
 {"l":"C5744476","m":"KAT-10+","f":"Mini-Circuits","p":"TDFN-6-EP","t":"e","c":3278,"d":"TDFN-6-EP RF Attenuators ROHS","a":[],"x":0,"n":1}
 {"l":"C5744478","m":"KAT-5+","f":"Mini-Circuits","p":"TDFN-6-EP","t":"e","c":3278,"d":"TDFN-6-EP RF Attenuators ROHS","a":[],"x":0,"n":1}
 {"l":"C5839318","m":"YAT-10A+","f":"Mini-Circuits","p":"VDFN-6-EP","t":"e","c":3278,"d":"-40℃~+85℃ 0Hz~18GHz 1.7W 50Ω Electrostatic protection VDFN-6-EP RF Attenuators ROHS","a":[["Power(Watts)","1.7W"],["Insertion Loss","-"],["Frequency Range","0Hz~18GHz"],["Operating Temperature","-40℃~+85℃"],["Attenuation Value","10dB"],["Step Size","-"],["Features","Electrostatic protection"],["Impedance","50Ω"]],"x":0}
-{"l":"C5839322","m":"YAT-12A+","f":"Mini-Circuits","p":"VDFN-6-EP","t":"e","c":3278,"d":"VDFN-6-EP RF Attenuators ROHS","a":[],"x":0,"n":1}
 {"l":"C5958850","m":"C3A50Z4","f":"TTM Technologies, Inc.","p":"-","t":"e","c":3278,"d":"-55℃~+150℃ 0Hz~6GHz 3W 50Ω - RF Attenuators ROHS","a":[["Power(Watts)","3W"],["Insertion Loss","-"],["Operating Temperature","-55℃~+150℃"],["Frequency Range","0Hz~6GHz"],["Attenuation Value","-"],["Step Size","-"],["Features","-"],["Impedance","50Ω"]],"x":0}
 {"l":"C6223704","m":"MAAVSS0001TR-3000","f":"MACOM","p":"SC-74A,SOT-753","t":"e","c":3278,"d":"Voltage-controlled variable attenuation SC-74A,SOT-753 RF Attenuators ROHS","a":[["Features","Voltage-controlled variable attenuation"]],"x":0}
 {"l":"C6338030","m":"YAT-4A+","f":"Mini-Circuits","p":"VDFN-6-EP","t":"e","c":3278,"d":"VDFN-6-EP RF Attenuators ROHS","a":[],"x":0,"n":1}
