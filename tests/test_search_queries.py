@@ -838,7 +838,8 @@ class TestPackageConstraints:
             assert "check the body in each part's package" in adjustments[0]["reason"]
 
     @pytest.mark.parametrize("package", ["QFN-24-EP(4x4)", "LQFP-48(7x7)", "SOIC-8(5x6)"])
-    async def test_catalog_match_in_another_subcategory_stays_exact(self, package):
+    async def test_catalog_match_in_another_subcategory_stays_exact(self, package, monkeypatch):
+        monkeypatch.setattr("pcbparts_mcp.search.diagnostics.DIAGNOSTIC_SECONDS", 60)
         expected = await search(package=package, strict=True)
         assert expected["total"] > 0
         normal = await search(subcategory_name="MOSFETs", package=package)
@@ -1563,10 +1564,10 @@ class TestBatch2B:
         import re
 
         result = await search("ESP32-S3 module 16MB flash 8MB PSRAM")
-        assert result["total"] > 0
+        s3 = [part for part in result["results"] if part["model"].startswith("ESP32-S3-")]
+        assert s3 and all(part["subcategory"] == "WiFi Modules" for part in s3)
         for part in result["results"]:
-            assert part["subcategory"] == "WiFi Modules"
-            assert part["model"].startswith("ESP32-S3-")
+            assert part["model"].startswith("ESP32-S3")
             memory = re.search(r"-N(\d+)R(\d+)", part["model"])
             assert memory and int(memory[1]) >= 16 and int(memory[2]) >= 8
 

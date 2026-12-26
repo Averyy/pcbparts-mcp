@@ -3,6 +3,7 @@
 import json
 import re
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 import sys
 
@@ -180,10 +181,17 @@ async def test_strict_reports_explicit_unsupported_filters(client):
 
 
 async def test_strict_keeps_applied_sparse_filter_results(client):
-    # 37 of 5,200 op amps list this (Supply Voltage was the example before op amps' "Single supply"
-    # joined it in 0.8.0)
+    """8 of 5,354 op amps list this field on 2026-12-25, so the value comes from one that is stocked."""
+    field = "Maximum Power Supply Range (Vdd-Vss)"
+    with closing(sqlite3.connect(db.DEFAULT_DB_PATH)) as conn:
+        listed = conn.execute(
+            "SELECT json_extract(a.value, '$[1]') FROM components c JOIN subcategories s ON s.id = c.subcategory_id, "
+            "json_each(c.attributes) a WHERE s.name = 'Operational Amplifier' AND c.stock >= 10 "
+            "AND json_extract(a.value, '$[0]') = ? LIMIT 1", (field,)).fetchone()
+    if listed is None:
+        pytest.skip(f"no stocked op amp lists {field}: pick another rare field")
     args = {"subcategory_name": "Operational Amplifier", "limit": 3,
-            "spec_filters": [{"name": "Maximum Power Supply Range (Vdd-Vss)", "op": "=", "value": "5.5V"}]}
+            "spec_filters": [{"name": field, "op": "=", "value": listed[0]}]}
     normal = await call(client, **args)
     strict = await call(client, **args, strict=True)
     assert normal["results"] and strict["results"] == normal["results"]

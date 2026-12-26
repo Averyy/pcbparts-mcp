@@ -306,6 +306,8 @@ def _counters(record, path=()):
         return None
     if len(path) == 4 and path[0] == "db_jobs" and path[-1] == "longest_ms":
         return None
+    if len(path) == 3 and path[0] == "cse_requests" and path[-1] == "longest_ms":
+        return None
     if not isinstance(record, dict):
         return deepcopy(record)
     if len(path) == 2 and path[0] == "latency":

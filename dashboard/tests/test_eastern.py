@@ -189,6 +189,21 @@ def test_db_jobs_by_eastern_hour(store):
     assert jobs["slow"]["jlc_search"]["jobs"] == 4 and jobs["slow"]["jlc_search"]["longest_ms"] is None
 
 
+def test_cse_requests_by_eastern_hour(store):
+    """Server 0.12.4's SamacSys timings add up across the UTC midnight; the longest is unknown once split."""
+    def timings(requests, total_ms, longest_ms, asked_again):
+        return {"cse_requests": {"searches": {"requests": requests, "total_ms": total_ms, "longest_ms": longest_ms},
+                                 "asked_again": asked_again}}
+    store.merge_day(save_day(store, "2026-11-20", snapshots=(23,)) | timings(24, 240000, 30000, 24),
+                    "2026-11-21T00:00:30Z")
+    store.merge_day(save_day(store, "2026-11-21", snapshots=(2,)) | timings(48, 480000, 40000, 48),
+                    "2026-11-22T00:00:30Z")
+    result = EasternRecords(store, dt("2026-11-22T01:00:00Z")).window(
+        dt("2026-11-20T00:00:00Z"), dt("2026-11-22T00:00:00Z"))["cse_requests"]
+    assert result["searches"]["requests"] == 72 and result["searches"]["total_ms"] == 720000
+    assert result["asked_again"] == 72 and result["searches"]["longest_ms"] is None
+
+
 def test_missing_utc_day_marks_approx_and_preserves_known_fields(store):
     save_day(store, "2026-11-21", snapshots=(5,))
     records = EasternRecords(store, dt("2026-11-22T00:00:00Z"))

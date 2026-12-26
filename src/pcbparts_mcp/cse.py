@@ -8,6 +8,7 @@ rs.componentsearchengine.com/ga/model.php — requires CSEARCH_USER/CSEARCH_PASS
 """
 
 import asyncio
+import contextlib
 import html
 import io
 import logging
@@ -333,6 +334,30 @@ class CSEClient:
             self._semaphore = asyncio.Semaphore(CSE_CONCURRENT_LIMIT)
         return self._semaphore
 
+    @contextlib.asynccontextmanager
+    async def _slot(self):
+        """One of the CSE_CONCURRENT_LIMIT request slots; the wait for it goes to /mcp/stats."""
+        semaphore = self._get_semaphore()
+        waiting_since = self._monotonic()
+        try:
+            await semaphore.acquire()
+        finally:
+            stats.count_cse_time("slot_waits", self._monotonic() - waiting_since)
+        try:
+            yield
+        finally:
+            semaphore.release()
+
+    async def _timed(self, kind: str, request: Awaitable[httpx.Response]) -> tuple[httpx.Response, float]:
+        """The request's reply and its run time in seconds, counted in /mcp/stats by kind, whatever its outcome."""
+        started = self._monotonic()
+        try:
+            response = await _sent("cse", request)
+        finally:
+            elapsed = self._monotonic() - started
+            stats.count_cse_time(kind, elapsed)
+        return response, elapsed
+
     def _get_http(self) -> httpx.AsyncClient:
         if self._http is None:
             self._http = httpx.AsyncClient(timeout=CSE_REQUEST_TIMEOUT)
@@ -421,14 +446,15 @@ class CSEClient:
             last = attempt == 1
             try:
                 self._outage_gate()  # before waiting for the semaphore
-                async with self._get_semaphore():
+                async with self._slot():
                     self._outage_gate(call)
                     if retrying:
                         stats.count_upstream("cse", "retries")
                         retrying = False
-                    started = self._monotonic()
-                    response = await _sent("cse", self._get_http().get(_CSE_API_URL, params=params))
-                    elapsed = self._monotonic() - started
+                    if statuses:
+                        stats.count_cse_asked_again()
+                    response, elapsed = await self._timed(
+                        "searches", self._get_http().get(_CSE_API_URL, params=params))
                     await asyncio.sleep(CSE_RATE_LIMIT)
             except httpx.HTTPError as exc:
                 transient = _transient_error(exc)
@@ -830,7 +856,7 @@ class CSEClient:
             # failed and paused requests.
             try:
                 self._outage_gate()  # before waiting for the semaphore
-                async with self._get_semaphore():
+                async with self._slot():
                     index = self._login_to_use(refused)
                     if index is None:
                         return await self._quota_error(resolved_part_id, part_info)
@@ -838,14 +864,13 @@ class CSEClient:
                     if retrying:
                         stats.count_upstream("cse", "retries")
                         retrying = False
-                    sent_at, started = self._clock(), self._monotonic()
-                    response = await _sent("cse", self._get_http().get(
+                    sent_at = self._clock()
+                    response, elapsed = await self._timed("downloads", self._get_http().get(
                         _CSE_MODEL_URL,
                         params={"partID": str(resolved_part_id)},
                         auth=_logins()[index],
                         timeout=30,
                     ))
-                    elapsed = self._monotonic() - started
                     await asyncio.sleep(CSE_RATE_LIMIT)
             except httpx.HTTPError as exc:
                 transient = _transient_error(exc)
