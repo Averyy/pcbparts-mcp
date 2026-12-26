@@ -578,6 +578,7 @@
 {"l":"C55129960","m":"DB2.54-1P-FF-W-2-200-22A-UL1007","f":"HanElectricity","p":"P=2.54mm","t":"e","c":2999,"d":"P=2.54mm Dupont wire / terminal block wire / electronic wire ROHS","a":[],"x":0,"n":1}
 {"l":"C55129961","m":"DB2.54-1P-FF-B-2-200-22A-UL1007","f":"HanElectricity","p":"P=2.54mm","t":"e","c":2999,"d":"P=2.54mm Dupont wire / terminal block wire / electronic wire ROHS","a":[],"x":0,"n":1}
 {"l":"C55130583","m":"BX-S-1571-28-04","f":"BXCONN","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire ROHS","a":[],"x":0}
+{"l":"C55130584","m":"BX-S-1571-28-06","f":"BXCONN","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire ROHS","a":[],"x":0,"n":1}
 {"l":"C55160347","m":"KH-2.54FC-2X3P-100MM","f":"Shenzhen Kinghelm Elec","p":"P=2.54mm","t":"e","c":2999,"d":"P=2.54mm Dupont wire / terminal block wire / electronic wire ROHS","a":[],"x":0,"n":1}
 {"l":"C55160348","m":"KH-2.54FC-2X4P-100MM","f":"Shenzhen Kinghelm Elec","p":"P=2.54mm","t":"e","c":2999,"d":"P=2.54mm Dupont wire / terminal block wire / electronic wire ROHS","a":[],"x":0,"n":1}
 {"l":"C55160349","m":"KH-2.54FC-2X5P-100MM","f":"Shenzhen Kinghelm Elec","p":"P=2.54mm","t":"e","c":2999,"d":"P=2.54mm Dupont wire / terminal block wire / electronic wire ROHS","a":[],"x":0,"n":1}
@@ -881,9 +882,20 @@
 {"l":"C56834374","m":"XF7540","f":"XFCN","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire","a":[],"x":0,"n":1}
 {"l":"C56834375","m":"XF7544","f":"XFCN","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire","a":[],"x":0,"n":1}
 {"l":"C56834376","m":"XF7527","f":"XFCN","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire","a":[],"x":0,"n":1}
+{"l":"C56834377","m":"XF7538","f":"XFCN","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire","a":[],"x":0,"n":1}
+{"l":"C56834378","m":"XF7543","f":"XFCN","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire","a":[],"x":0,"n":1}
+{"l":"C56834379","m":"XF7541","f":"XFCN","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire","a":[],"x":0,"n":1}
+{"l":"C56834381","m":"XF7547","f":"XFCN","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire","a":[],"x":0,"n":1}
 {"l":"C56834382","m":"XF7530","f":"XFCN","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire","a":[],"x":0,"n":1}
+{"l":"C56834383","m":"XF7537","f":"XFCN","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire","a":[],"x":0,"n":1}
+{"l":"C56834684","m":"XF7532","f":"XFCN","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire","a":[],"x":0,"n":1}
 {"l":"C56834685","m":"XF7535","f":"XFCN","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire","a":[],"x":0,"n":1}
+{"l":"C56834686","m":"XF7548","f":"XFCN","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire","a":[],"x":0,"n":1}
+{"l":"C56834687","m":"XF7546","f":"XFCN","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire","a":[],"x":0,"n":1}
 {"l":"C56834688","m":"XF7582","f":"XFCN","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire","a":[],"x":0,"n":1}
 {"l":"C56834689","m":"XF7529","f":"XFCN","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire","a":[],"x":0,"n":1}
 {"l":"C56834690","m":"XF7539","f":"XFCN","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire","a":[],"x":0,"n":1}
+{"l":"C56834691","m":"XF7542","f":"XFCN","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire","a":[],"x":0,"n":1}
 {"l":"C56834692","m":"XF7528","f":"XFCN","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire","a":[],"x":0,"n":1}
+{"l":"C56834693","m":"XF7545","f":"XFCN","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire","a":[],"x":0,"n":1}
+{"l":"C56834694","m":"XF7531","f":"XFCN","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire","a":[],"x":0,"n":1}

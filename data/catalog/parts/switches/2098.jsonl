@@ -32,5 +32,5 @@
 {"l":"C55315133","m":"HYCW-K6-01X01","f":"HOAUC","p":"SMD","t":"e","c":2098,"d":"SMD Rotary Wheel Switches ROHS","a":[],"x":0,"n":1}
 {"l":"C55315134","m":"HYCW-K2-02X02","f":"HOAUC","p":"SMD","t":"e","c":2098,"d":"SMD Rotary Wheel Switches ROHS","a":[],"x":0,"n":1}
 {"l":"C55315135","m":"HYCW-K2-01X01","f":"HOAUC","p":"SMD","t":"e","c":2098,"d":"SMD Rotary Wheel Switches ROHS","a":[],"x":0,"n":1}
-{"l":"C56143707","m":"GT-TC003A-H113-L1","f":"G-Switch","p":"SMD","t":"e","c":2098,"d":"-40℃~+85℃ 12V 3档 50mA Self-reset Support Surface Mount SMD Rotary Wheel Switches ROHS","a":[["Operating Temperature","-40℃~+85℃"],["Switch Gear","3档"],["Voltage Rating","12V"],["Current Rating","50mA"],["Mounting Type","Surface Mount"],["Toggle reset","Self-reset"],["Whether to Press Down","Support"]],"x":0,"n":1}
+{"l":"C56143707","m":"GT-TC003A-H113-L1","f":"G-Switch","p":"SMD","t":"e","c":2098,"d":"-40℃~+85℃ 12V 3档 50mA Self-reset Support Surface Mount SMD Rotary Wheel Switches ROHS","a":[["Operating Temperature","-40℃~+85℃"],["Switch Gear","3-speed"],["Voltage Rating","12V"],["Current Rating","50mA"],["Mounting Type","Surface Mount"],["Toggle reset","Self-reset"],["Whether to Press Down","Support"]],"x":0,"n":1}
 {"l":"C56332885","m":"MDS-1302B","f":"SOFNG","p":"SMD","t":"e","c":2098,"d":"SMD Rotary Wheel Switches ROHS","a":[],"x":0,"n":1}

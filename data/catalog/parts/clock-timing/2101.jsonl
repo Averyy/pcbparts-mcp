@@ -150,3 +150,5 @@
 {"l":"C56379489","m":"TLC555DQ3/TR-HG","f":"HGSEMI","p":"DFN-8(3x3)","t":"e","c":2101,"d":"DFN-8(3x3) 555 Timers / Counters ROHS","a":[],"x":0,"n":1}
 {"l":"C56379490","m":"LMC555DQ3/TR-HG","f":"HGSEMI","p":"DFN-8(3x3)","t":"e","c":2101,"d":"DFN-8(3x3) 555 Timers / Counters ROHS","a":[],"x":0,"n":1}
 {"l":"C56432871","m":"NE556NCD(GMIC)","f":"GREENMICRO","p":"DIP-14","t":"e","c":2101,"d":"DIP-14 555 Timers / Counters ROHS","a":[["Operating Temperature","-20℃~+85℃"],["Timer Number","2"],["Voltage - Supply","4.5V~14.5V"],["Output Current","150mA"],["Supply Current","3mA"]],"x":0,"n":1}
+{"l":"C56835805","m":"NE556LQ/TR-HG","f":"HGSEMI","p":"QFN-16-EP(3x3)","t":"e","c":2101,"d":"QFN-16-EP(3x3) 555 Timers / Counters ROHS","a":[],"x":0,"n":1}
+{"l":"C56835806","m":"SA555DQ2/TR-HG","f":"HGSEMI","p":"DFN-8(2x2)","t":"e","c":2101,"d":"DFN-8(2x2) 555 Timers / Counters ROHS","a":[],"x":0,"n":1}

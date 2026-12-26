@@ -12,6 +12,7 @@
 {"l":"C428488","m":"2041119-1","f":"TE Connectivity","p":"SMD,P=0.8mm,Surface Mount，Right Angle","t":"e","c":2053,"d":"4mm Female Surface Mount, Right Angle With post mSATA SMD,P=0.8mm,卧贴 Hard Disk Connector (SAS/SATA/M.2) ROHS","a":[["Operating Temperature","-"],["Number of Pins","52P"],["Connector Type","Female"],["Supplementary Features","With column"],["Height Above Board","4mm"],["Mounting Type","Surface Mount, Right Angle"],["Interface Form","mSATA"]],"x":0}
 {"l":"C585904","m":"471554001","f":"MOLEX","p":"-","t":"e","c":2053,"d":"- Hard Disk Connector (SAS/SATA/M.2) ROHS","a":[],"x":0,"n":1}
 {"l":"C586573","m":"15921430","f":"MOLEX","p":"Plugin","t":"e","c":2053,"d":"插件 Hard Disk Connector (SAS/SATA/M.2) ROHS","a":[],"x":0,"n":1}
+{"l":"C587821","m":"470804001","f":"MOLEX","p":"-","t":"e","c":2053,"d":"-35℃~+85℃ 7P Clamping plate - Hard Disk Connector (SAS/SATA/M.2) ROHS","a":[["Operating Temperature","-35℃~+85℃"],["Number of Pins","7P"],["Connector Type","Female"],["Mounting Type","Clamping plate"],["Interface Form","SATA"]],"x":0}
 {"l":"C587823","m":"470804005","f":"MOLEX","p":"-","t":"e","c":2053,"d":"- Hard Disk Connector (SAS/SATA/M.2) ROHS","a":[],"x":0,"n":1}
 {"l":"C590854","m":"1-2199230-5","f":"TE Connectivity","p":"SMD,P=0.5mm,Surface Mount，Right Angle","t":"e","c":2053,"d":"4.2mm 67P Female M.2-M Key Surface Mount, Right Angle With post SMD,P=0.5mm,卧贴 Hard Disk Connector (SAS/SATA/M.2) ROHS","a":[["Operating Temperature","-"],["Number of Pins","67P"],["Connector Type","Female"],["Supplementary Features","With column"],["Height Above Board","4.2mm"],["Mounting Type","Surface Mount, Right Angle"],["Interface Form","M.2-M Key"]],"x":0}
 {"l":"C590859","m":"2199230-3","f":"TE Connectivity","p":"SMD,P=0.5mm,Surface Mount，Right Angle","t":"e","c":2053,"d":"4.2mm 67P Female M.2-B Key Surface Mount, Right Angle With post SMD,P=0.5mm,卧贴 Hard Disk Connector (SAS/SATA/M.2) ROHS","a":[["Operating Temperature","-"],["Number of Pins","67P"],["Connector Type","Female"],["Supplementary Features","With column"],["Height Above Board","4.2mm"],["Mounting Type","Surface Mount, Right Angle"],["Interface Form","M.2-B Key"]],"x":0}
@@ -486,8 +487,10 @@
 {"l":"C56274241","m":"106001-321222","f":"xsua","p":"SMD","t":"e","c":2053,"d":"SMD Hard Disk Connector (SAS/SATA/M.2) ROHS","a":[],"x":0,"n":1}
 {"l":"C56274242","m":"106001-321223","f":"xsua","p":"SMD","t":"e","c":2053,"d":"SMD Hard Disk Connector (SAS/SATA/M.2) ROHS","a":[],"x":0,"n":1}
 {"l":"C56274243","m":"106001-321224","f":"xsua","p":"SMD","t":"e","c":2053,"d":"SMD Hard Disk Connector (SAS/SATA/M.2) ROHS","a":[],"x":0,"n":1}
+{"l":"C56274244","m":"106002-221221","f":"xsua","p":"SMD","t":"e","c":2053,"d":"SMD Hard Disk Connector (SAS/SATA/M.2) ROHS","a":[],"x":0,"n":1}
 {"l":"C56274245","m":"106003-221221","f":"xsua","p":"SMD","t":"e","c":2053,"d":"SMD Hard Disk Connector (SAS/SATA/M.2) ROHS","a":[],"x":0,"n":1}
 {"l":"C56274246","m":"106004-121221","f":"xsua","p":"Plugin,P=1.27mm","t":"e","c":2053,"d":"Plugin,P=1.27mm Hard Disk Connector (SAS/SATA/M.2) ROHS","a":[],"x":0,"n":1}
+{"l":"C56274247","m":"106005-221221","f":"xsua","p":"SMD","t":"e","c":2053,"d":"SMD Hard Disk Connector (SAS/SATA/M.2) ROHS","a":[],"x":0,"n":1}
 {"l":"C56274248","m":"106006-321221","f":"xsua","p":"SMD","t":"e","c":2053,"d":"SMD Hard Disk Connector (SAS/SATA/M.2) ROHS","a":[],"x":0,"n":1}
 {"l":"C56274249","m":"106007-211221","f":"xsua","p":"SMD","t":"e","c":2053,"d":"SMD Hard Disk Connector (SAS/SATA/M.2) ROHS","a":[],"x":0,"n":1}
 {"l":"C56274250","m":"106008-121221","f":"xsua","p":"Plugin","t":"e","c":2053,"d":"Plugin Hard Disk Connector (SAS/SATA/M.2) ROHS","a":[],"x":0,"n":1}
@@ -497,6 +500,7 @@
 {"l":"C56274256","m":"106012-221071","f":"xsua","p":"SMD","t":"e","c":2053,"d":"SMD Hard Disk Connector (SAS/SATA/M.2) ROHS","a":[],"x":0,"n":1}
 {"l":"C56274257","m":"106013-121071","f":"xsua","p":"Plugin","t":"e","c":2053,"d":"Plugin Hard Disk Connector (SAS/SATA/M.2) ROHS","a":[],"x":0,"n":1}
 {"l":"C56274258","m":"106015-126071","f":"xsua","p":"Plugin","t":"e","c":2053,"d":"Plugin Hard Disk Connector (SAS/SATA/M.2) ROHS","a":[],"x":0,"n":1}
+{"l":"C56274259","m":"106016-126071","f":"xsua","p":"Plugin","t":"e","c":2053,"d":"Plugin Hard Disk Connector (SAS/SATA/M.2) ROHS","a":[],"x":0,"n":1}
 {"l":"C56274260","m":"106017-121072","f":"xsua","p":"Plugin","t":"e","c":2053,"d":"Plugin Hard Disk Connector (SAS/SATA/M.2) ROHS","a":[],"x":0,"n":1}
 {"l":"C56274261","m":"106018-121072","f":"xsua","p":"Plugin","t":"e","c":2053,"d":"Plugin Hard Disk Connector (SAS/SATA/M.2) ROHS","a":[],"x":0,"n":1}
 {"l":"C56274262","m":"106019-211071","f":"xsua","p":"SMD","t":"e","c":2053,"d":"SMD Hard Disk Connector (SAS/SATA/M.2) ROHS","a":[],"x":0,"n":1}
