@@ -15,6 +15,7 @@ from pathlib import Path
 import pytest
 
 from conftest import write_catalog_category
+from pcbparts_mcp.db import ComponentDatabase
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
 from build_database import build_database, MAX_IGNORED_ROWS  # noqa: E402
@@ -55,6 +56,35 @@ class TestBuildDatabase:
         stats = build_database(tmp_path, tmp_path / "components.db", verbose=False)
         assert stats["total_parts"] == 2
         assert _row_count(tmp_path / "components.db") == 2
+
+    def test_part_number_fragments_best_stocked_first(self, tmp_path):
+        """mpns_containing reads mpns_by_stock, and answers the same from a database built without it."""
+        db_path = tmp_path / "components.db"
+        _write_category(tmp_path, "leds", [
+            _part("C1", m="XL-5050RGBC-2812B", s=500), _part("C2", m="ws2812b", s=9000),
+            _part("C3", m="SK6812", s=20000), _part("C4", m="WS2812B-V5", s=500), _part("C5", m="A2812", s=9)])
+        build_database(tmp_path, db_path, verbose=False)
+        expected = ["ws2812b", "WS2812B-V5", "XL-5050RGBC-2812B"]
+        database = ComponentDatabase(db_path, tmp_path)
+        try:
+            assert database.mpns_containing("2812") == expected and database.mpns_containing("2812", limit=1) == expected[:1]
+            assert database.mpns_containing("nosuchpart1") == []
+        finally:
+            database.close()
+        with closing(sqlite3.connect(db_path)) as conn, conn:
+            conn.execute("DELETE FROM mpns_by_stock WHERE mpn = 'ws2812b'")
+        database = ComponentDatabase(db_path, tmp_path)
+        try:
+            assert database.mpns_containing("2812") == expected[1:]
+        finally:
+            database.close()
+        with closing(sqlite3.connect(db_path)) as conn, conn:
+            conn.execute("DROP TABLE mpns_by_stock")
+        database = ComponentDatabase(db_path, tmp_path)
+        try:
+            assert database.mpns_containing("2812") == expected
+        finally:
+            database.close()
 
     def test_empty_categories_come_from_manifest(self, tmp_path):
         _write_category(tmp_path, "resistors", [_part("C1")])

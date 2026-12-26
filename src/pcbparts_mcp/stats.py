@@ -196,6 +196,7 @@ UPSTREAM_STATUS_SOURCES = (*UPSTREAM_SOURCES, "mouser")
 # sent because this server's own budget or pause for that source said no; waited (from 0.10.4): sent
 # after waiting for a free slot under this server's cap on requests in flight
 UPSTREAM_EVENTS = ("sent", "retries", "cached", "rate_limited", "waited")
+CSE_TIMINGS = ("searches", "downloads", "slot_waits")
 # Part numbers looked up with each distributor (from its stored answers or with a request): all of
 # them, and the different ones (by mpn_key), counted through salted hashes kept in memory for the day
 PARTS_ASKED = ("mouser", "digikey")
@@ -392,6 +393,31 @@ def _add_db_jobs(total: dict[str, Any], counts: dict[str, Any]) -> None:
         total["pools"][pool] = total["pools"].get(pool, 0) + count
 
 
+def _new_cse_requests() -> dict[str, Any]:
+    """cse_requests (from 0.12.4): SamacSys search and model download requests with their run times,
+    waits for one of the client's CSE_CONCURRENT_LIMIT slots, given up or not (slot_waits), and the
+    searches asked again because the first answer's status wasn't Success (asked_again)."""
+    return {**{kind: {"requests": 0, "total_ms": 0, "longest_ms": 0} for kind in CSE_TIMINGS}, "asked_again": 0}
+
+
+def _clean_cse_requests(value: Any) -> dict[str, Any] | None:
+    if not isinstance(value, dict):
+        return None
+    clean = _new_cse_requests()
+    for kind in CSE_TIMINGS:
+        clean[kind] = {key: max(0, _int(_dict(value.get(kind)).get(key))) for key in clean[kind]}
+    clean["asked_again"] = max(0, _int(value.get("asked_again")))
+    return clean
+
+
+def _add_cse_requests(total: dict[str, Any], counts: dict[str, Any]) -> None:
+    for kind in CSE_TIMINGS:
+        total[kind]["requests"] += counts[kind]["requests"]
+        total[kind]["total_ms"] += counts[kind]["total_ms"]
+        total[kind]["longest_ms"] = max(total[kind]["longest_ms"], counts[kind]["longest_ms"])
+    total["asked_again"] += counts["asked_again"]
+
+
 def _count_job(counts: dict[str, dict[str, int]], tool: str | None, milliseconds: int) -> None:
     label = "background" if tool is None else tool if _DB_JOB_LABEL.fullmatch(tool) else "unknown"
     job = counts.setdefault(label, {"jobs": 0, "longest_ms": 0})
@@ -406,7 +432,8 @@ def _new_day() -> dict[str, Any]:
             "distributor_limits": {}, "datasheet_links": dict.fromkeys(DATASHEET_LINK_EVENTS, 0),
             "website": dict.fromkeys(WEBSITE_EVENTS, 0), "server_calls": dict.fromkeys(SERVERS, 0), "db_waits": _new_db_waits(), "lifecycle_inputs": dict.fromkeys(LIFECYCLE_INPUT_FORMS, 0),
             **{field: {} for field in SINCE_0_10_5}, "starts": [], "addresses": _new_addresses(),
-            "jlcpcb_slot_waits": _new_db_waits(components=False), "db_jobs": _new_db_jobs()}
+            "jlcpcb_slot_waits": _new_db_waits(components=False), "db_jobs": _new_db_jobs(),
+            "cse_requests": _new_cse_requests()}
 
 
 # The fields of a day this version writes; any other field in the file is a newer version's, kept as is
@@ -555,6 +582,7 @@ def _clean_day(day: dict) -> dict[str, Any]:
     clean["db_waits"] = _clean_db_waits(day.get("db_waits"))
     clean["jlcpcb_slot_waits"] = _clean_db_waits(day.get("jlcpcb_slot_waits"), components=False)
     clean["db_jobs"] = _clean_db_jobs(day.get("db_jobs"))  # from 0.10.22; None: a day saved before
+    clean["cse_requests"] = _clean_cse_requests(day.get("cse_requests"))
     forms = day.get("lifecycle_inputs")
     clean["lifecycle_inputs"] = ({form: max(0, _int(forms.get(form))) for form in LIFECYCLE_INPUT_FORMS}
                                   if isinstance(forms, dict) else None)
@@ -805,6 +833,8 @@ class UsageStats:
             day["jlcpcb_slot_waits"] = _new_db_waits(components=False)
         if day["db_jobs"] is None:  # a day saved before 0.10.22: count from now on
             day["db_jobs"] = _new_db_jobs()
+        if day["cse_requests"] is None:
+            day["cse_requests"] = _new_cse_requests()
         if day["lifecycle_inputs"] is None:
             day["lifecycle_inputs"] = dict.fromkeys(LIFECYCLE_INPUT_FORMS, 0)
         if day["starts"] is None:  # a day saved before 0.10.12: starts and addresses count from now on
@@ -1110,6 +1140,22 @@ class UsageStats:
             target["waited_hours"][now.hour] += 1
             self.record_upstream("jlcpcb", "waited")
 
+    def record_cse_time(self, kind: str, seconds: float) -> None:
+        """One SamacSys request's run time (searches, downloads) or its wait for a slot (slot_waits;
+        at least DB_WAIT_COUNTED_SECONDS also counts in upstream.cse.waited)."""
+        if kind not in CSE_TIMINGS:
+            return
+        counts = self._day()["cse_requests"][kind]
+        milliseconds = max(0, round(seconds * 1000))
+        counts["requests"] += 1
+        counts["total_ms"] += milliseconds
+        counts["longest_ms"] = max(counts["longest_ms"], milliseconds)
+        if kind == "slot_waits" and seconds >= DB_WAIT_COUNTED_SECONDS:
+            self.record_upstream("cse", "waited")
+
+    def record_cse_asked_again(self) -> None:
+        self._day()["cse_requests"]["asked_again"] += 1
+
     def record_why_empty(self, result: str) -> None:
         """How the checks behind a why_empty reply went: one of WHY_EMPTY_RESULTS."""
         if result in WHY_EMPTY_RESULTS:
@@ -1212,6 +1258,7 @@ class UsageStats:
         total_db_waits = _new_db_waits()
         total_slot_waits = _new_db_waits(components=False)
         total_db_jobs = None  # None until a listed day has db_jobs (0.10.22)
+        total_cse_requests = None
         total_lifecycle_inputs = dict.fromkeys(LIFECYCLE_INPUT_FORMS, 0)
         total_hours = [0] * 24
         new_totals: dict[str, Any] = dict.fromkeys(SINCE_0_10_5)
@@ -1232,6 +1279,10 @@ class UsageStats:
                 if total_db_jobs is None:
                     total_db_jobs = _new_db_jobs()
                 _add_db_jobs(total_db_jobs, day["db_jobs"])
+            if day["cse_requests"] is not None:
+                if total_cse_requests is None:
+                    total_cse_requests = _new_cse_requests()
+                _add_cse_requests(total_cse_requests, day["cse_requests"])
             for event, count in (day["datasheet_links"] or {}).items():
                 total_datasheet_links[event] += count
             for server, count in (day["server_calls"] or {}).items():
@@ -1318,6 +1369,7 @@ class UsageStats:
                 "db_waits": day["db_waits"],
                 "jlcpcb_slot_waits": day["jlcpcb_slot_waits"],
                 "db_jobs": day["db_jobs"],
+                "cse_requests": day["cse_requests"],
                 "lifecycle_inputs": day["lifecycle_inputs"],
                 **{field: _recent_view(field, day[field])
                    for field in SINCE_0_10_5},
@@ -1472,6 +1524,11 @@ class UsageStats:
                       "jobs started per pool (pools: components for searches and other component reads, lookups "
                       "for single-part and BOM reads, boards, sensors, rules); db_waits.components counts both "
                       "components and lookups. "
+                      "cse_requests (from 0.12.4; null before): SamacSys requests by kind (searches, model "
+                      "downloads): how many, their run times added up (total_ms) and the longest (longest_ms); "
+                      "slot_waits: the same for waits for one of the client's shared slots, waits given up included ("
+                      f"those of at least {DB_WAIT_COUNTED_SECONDS:g} s also count in upstream.cse.waited); asked_again: "
+                      "searches sent a second time because the first answer's status wasn't Success. "
                       "lifecycle_inputs (from 0.10.4; null before): part_lifecycle entries by input form, "
                       "before catalog resolution: bare_number, with_manufacturer or lcsc_code; invalid inputs "
                       "aren't counted. Counts only, no part numbers or maker names. "
@@ -1532,6 +1589,7 @@ class UsageStats:
                 "db_waits": total_db_waits,
                 "jlcpcb_slot_waits": total_slot_waits,
                 "db_jobs": total_db_jobs,
+                "cse_requests": total_cse_requests,
                 "lifecycle_inputs": total_lifecycle_inputs,
                 **{field: _recent_view(field, value)
                    for field, value in new_totals.items()},
@@ -1655,6 +1713,20 @@ def count_jlcpcb_slot_wait(seconds: float) -> None:
         usage.record_jlcpcb_slot_wait(seconds)
     except Exception:
         logger.exception("Usage stats: couldn't count a JLCPCB slot wait")
+
+
+def count_cse_time(kind: str, seconds: float) -> None:
+    try:
+        usage.record_cse_time(kind, seconds)
+    except Exception:
+        logger.exception("Usage stats: couldn't count a SamacSys request's time")
+
+
+def count_cse_asked_again() -> None:
+    try:
+        usage.record_cse_asked_again()
+    except Exception:
+        logger.exception("Usage stats: couldn't count a repeated SamacSys search")
 
 
 def count_db_wait(seconds: float, components: bool, started_at: datetime.datetime,

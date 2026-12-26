@@ -54,7 +54,7 @@ async def paced(monkeypatch):
     monkeypatch.setattr(wreq.Client, "request", transport)
     # Advancing the injected clock also exercises wafer's total timeout: the 75s wait
     # must happen before that timeout starts, not turn successful checks into unknowns.
-    monkeypatch.setattr(wafer_async, "time", SimpleNamespace(monotonic=clock))
+    monkeypatch.setattr(wafer_async, "time", SimpleNamespace(monotonic=clock, time=clock))
     env.pacer = EasyEDAIntegrationPacer(clock, clock.sleep)
     env.pacer.install(monkeypatch)
 

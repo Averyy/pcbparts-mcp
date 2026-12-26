@@ -4,6 +4,21 @@ Notable changes to PCB Parts MCP, newest first.
 
 Versions follow semver. While the project is in beta (0.x), a minor release such as 0.7.0 can change replies; its **Breaking** section lists what to check. Patch releases don't change tool names, arguments or reply fields, except where noted. Entries before 0.6.0 are brief; the commit history has the details. Each version is tagged `vX.Y.Z`; from 0.10.5 only minor and major versions are GitHub releases, with every entry since the last one as the notes (0.8.21 to 0.10.4: every version).
 
+## 0.12.4 (2026-12-26)
+
+### Added
+
+- **`/mcp/stats`**: `cse_requests`, the run times of SamacSys searches and downloads, and how long they waited for one of our request slots.
+
+### Changed
+
+- **Dependencies**: mcp 2.4.1 and wafer 0.8.6.
+- **EasyEDA footprint checks**: the committed seed answers 21,850 more parts (591,309 in all), so prod asks EasyEDA less.
+
+### Fixed
+
+- **`jlc_stock_check`**: the hint for a part number that isn't found no longer reads the whole catalog, which could take several seconds and hold up other searches.
+
 ## 0.12.3 (2026-12-22)
 
 ### Changed

@@ -129,6 +129,7 @@ class ComponentDatabase:
         self._price_tiers_parts = 0
         self._english_packages = False
         self._has_sold_out = False  # built since 0.10.0: parts kept after they left the snapshot
+        self._has_mpns_by_stock = False
 
     def _ensure_db(self) -> None:
         """Initialize once, building a missing database first; a no-op after. Thread-safe."""
@@ -196,6 +197,10 @@ class ComponentDatabase:
                 "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'sold_out'").fetchone() is not None
             if not has_sold_out:
                 limitations.append("parts that left the snapshot aren't kept, so lookups miss them")
+            has_mpns_by_stock = conn.execute(
+                "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'mpns_by_stock'").fetchone() is not None
+            if not has_mpns_by_stock:
+                limitations.append("part-number fragment hints are slow")
             if limitations:
                 logger.warning(
                     "Component database %s predates this version: %s. "
@@ -236,6 +241,7 @@ class ComponentDatabase:
 
         self._english_packages = english_packages
         self._has_sold_out = has_sold_out
+        self._has_mpns_by_stock = has_mpns_by_stock
         self._scraped_at = _iso_utc(meta["scraped_at"]) if "scraped_at" in meta else None
         # Weekly since 0.9.0, or the price breaks' time since 0.10.15; earlier data scraped both together
         self._prices_as_of = _iso_utc(meta["prices_as_of"]) if "prices_as_of" in meta else self._scraped_at
@@ -403,14 +409,16 @@ class ComponentDatabase:
     @_reads
     def mpns_containing(self, fragment: str, limit: int = 6) -> list[str]:
         """In-stock part numbers with the text anywhere in them, best-stocked first ("2812" is in
-        WS2812B and XL-5050RGBC-2812B). Walks the stock order, so a few take milliseconds."""
+        WS2812B and XL-5050RGBC-2812B). A fragment found nowhere reads every part number, so they
+        have a small table of their own, mpns_by_stock (from 0.12.4)."""
         self._ensure_db()
         if not self._conn or not fragment:
             return []
+        table, order = ("mpns_by_stock", "position") if self._has_mpns_by_stock else ("components", "stock DESC")
         try:
             rows = self._conn.execute(
-                "SELECT mpn FROM components WHERE stock >= ? AND instr(upper(mpn), ?) > 0 "
-                "ORDER BY stock DESC LIMIT ?", (DEFAULT_MIN_STOCK, fragment.upper(), limit)).fetchall()
+                f"SELECT mpn FROM {table} WHERE stock >= ? AND instr(upper(mpn), ?) > 0 "
+                f"ORDER BY {order} LIMIT ?", (DEFAULT_MIN_STOCK, fragment.upper(), limit)).fetchall()
         except sqlite3.Error:
             logger.warning("Part-number fragment lookup failed", exc_info=True)
             return []

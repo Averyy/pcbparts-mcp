@@ -634,6 +634,14 @@ def load_sold_out(conn: sqlite3.Connection, catalog_dir: Path) -> int:
     return count + len(batch)
 
 
+def create_mpns_by_stock(conn: sqlite3.Connection) -> None:
+    """Every part number, best-stocked first by position, for ComponentDatabase.mpns_containing: about
+    16 MB to read for a fragment that matches nothing, instead of the components table's 900 MB."""
+    conn.execute("CREATE TABLE mpns_by_stock (position INTEGER PRIMARY KEY, stock INTEGER, mpn TEXT)")
+    conn.execute("INSERT INTO mpns_by_stock (stock, mpn) SELECT stock, mpn FROM components "
+                 "WHERE mpn IS NOT NULL ORDER BY stock DESC, rowid DESC")
+
+
 def index_sold_out(conn: sqlite3.Connection) -> int:
     """After the components load: drop sold-out rows the catalog lists (a part back in stock is a
     catalog part; the scrape drops them too), then index part numbers as components are. Returns the
@@ -883,6 +891,7 @@ def _fill_tmp_and_swap(conn: sqlite3.Connection, data_dir: Path, db_path: Path, 
     # Create indexes for common queries
     conn.execute("CREATE INDEX idx_subcategory ON components(subcategory_id)")
     conn.execute("CREATE INDEX idx_stock ON components(stock)")
+    create_mpns_by_stock(conn)
     conn.execute("CREATE INDEX idx_library_type ON components(library_type)")
     conn.execute("CREATE INDEX idx_package ON components(package)")
     conn.execute("CREATE INDEX idx_manufacturer ON components(manufacturer)")
