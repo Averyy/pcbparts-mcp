@@ -277,3 +277,12 @@
 {"l":"C56622913","m":"HAL-HW101A-4T-F","f":"Hallwee","p":"SOT-4","t":"e","c":2150,"d":"SOT-4 Linear Hall Sensors ROHS","a":[["Operating Temperature","-40℃~+125℃"],["Sensitivity","320mV/Gs"],["Sensitivity Temperature Bleaching","±1.8%/℃"]],"x":0,"n":1}
 {"l":"C56740618","m":"SC4102SO-TR","f":"Semiment","p":"SOT-23-3L","t":"e","c":2150,"d":"SOT-23-3L Linear Hall Sensors ROHS","a":[],"x":0,"n":1}
 {"l":"C56740619","m":"SC4103SO-TR","f":"Semiment","p":"SOT-23-3L","t":"e","c":2150,"d":"SOT-23-3L Linear Hall Sensors ROHS","a":[],"x":0,"n":1}
+{"l":"C56825251","m":"DRV5055Z4QDBZR-HXY","f":"HXY MOSFET","p":"SOT-23-3L","t":"e","c":2150,"d":"SOT-23-3L Linear Hall Sensors ROHS","a":[],"x":0,"n":1}
+{"l":"C56825412","m":"DRV5055A3EDBZRQ1-HXY","f":"HXY MOSFET","p":"SOT-23-3L","t":"e","c":2150,"d":"SOT-23-3L Linear Hall Sensors ROHS","a":[],"x":0,"n":1}
+{"l":"C56825413","m":"DRV5055A3QDBZR-HXY","f":"HXY MOSFET","p":"SOT-23-3L","t":"e","c":2150,"d":"SOT-23-3L Linear Hall Sensors ROHS","a":[],"x":0,"n":1}
+{"l":"C56825416","m":"DRV5055A4QDBZR-HXY","f":"HXY MOSFET","p":"SOT-23-3L","t":"e","c":2150,"d":"SOT-23-3L Linear Hall Sensors ROHS","a":[],"x":0,"n":1}
+{"l":"C56825419","m":"A1304ELHLX-T-HXY","f":"HXY MOSFET","p":"SOT-23-3L","t":"e","c":2150,"d":"SOT-23-3L Linear Hall Sensors ROHS","a":[],"x":0,"n":1}
+{"l":"C56825420","m":"A1324LLHLT-T-HXY","f":"HXY MOSFET","p":"SOT-23-3L","t":"e","c":2150,"d":"SOT-23-3L Linear Hall Sensors ROHS","a":[],"x":0,"n":1}
+{"l":"C56825421","m":"A1324LLHLX-T-HXY","f":"HXY MOSFET","p":"SOT-23-3L","t":"e","c":2150,"d":"SOT-23-3L Linear Hall Sensors ROHS","a":[],"x":0,"n":1}
+{"l":"C56825422","m":"A1326LLHLT-T-HXY","f":"HXY MOSFET","p":"SOT-23-3L","t":"e","c":2150,"d":"SOT-23-3L Linear Hall Sensors ROHS","a":[],"x":0,"n":1}
+{"l":"C56825425","m":"DRV5055A2QDBZR-HXY","f":"HXY MOSFET","p":"SOT-23-3L","t":"e","c":2150,"d":"SOT-23-3L Linear Hall Sensors ROHS","a":[],"x":0,"n":1}

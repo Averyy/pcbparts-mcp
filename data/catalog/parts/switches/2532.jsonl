@@ -234,3 +234,19 @@
 {"l":"C56132242","m":"CAX-MTS103C3-YB-10.8JL","f":"CAX","p":"弯插-5P,12.8x6.7mm","t":"e","c":2532,"d":"弯插-5P,12.8x6.7mm Toggle Switches ROHS","a":[["Operating Temperature","-25℃~+85℃"],["Length","12.8mm"],["Termination Style","PC Pin"],["Actuator Type","Cylinder Lever"],["Life","50,000 cycles"],["Current Rating","5A"],["Switch Height","27.2mm"],["Circuit","SPDT"],["Mounting Type","Right Angle"],["Width","6.7mm"],["Voltage Rating (AC)","125V"]],"x":0,"n":1}
 {"l":"C56132243","m":"CAX-MTS223B1-BB-11.7JL","f":"CAX","p":"插件-6P,12.8x11.5mm","t":"e","c":2532,"d":"插件-6P,12.8x11.5mm Toggle Switches ROHS","a":[["Operating Temperature","-25℃~+85℃"],["Length","12.8mm"],["Termination Style","PC Pin"],["Actuator Type","Flat Lever Actuator"],["Life","50,000 cycles"],["Current Rating","5A"],["Switch Height","29.6mm"],["Circuit","DPDT"],["Mounting Type","Through Hole"],["Width","11.5mm"],["Voltage Rating (AC)","125V"]],"x":0,"n":1}
 {"l":"C56132244","m":"CAX-MTS223-YB-10.6JL","f":"CAX","p":"插件-6P,12.8x11.5mm","t":"e","c":2532,"d":"插件-6P,12.8x11.5mm Toggle Switches ROHS","a":[["Operating Temperature","-25℃~+85℃"],["Length","12.8mm"],["Termination Style","PC Pin"],["Actuator Type","Cylinder Lever"],["Life","50,000 cycles"],["Current Rating","5A"],["Switch Height","28.4mm"],["Circuit","DPDT"],["Mounting Type","Through Hole"],["Width","11.5mm"],["Voltage Rating (AC)","125V"]],"x":0,"n":1}
+{"l":"C56835729","m":"CAX-KL-S103C4AD2-13.3","f":"CAX","p":"Plugin","t":"e","c":2532,"d":"Plugin Toggle Switches ROHS","a":[],"x":0,"n":1}
+{"l":"C56835730","m":"CAX-KL-S103C4-B2-5.5","f":"CAX","p":"Plugin","t":"e","c":2532,"d":"Plugin Toggle Switches ROHS","a":[],"x":0,"n":1}
+{"l":"C56835731","m":"CAX-KL-S102C4AD2-13.3","f":"CAX","p":"Plugin","t":"e","c":2532,"d":"Plugin Toggle Switches ROHS","a":[],"x":0,"n":1}
+{"l":"C56835732","m":"CAX-KL-S102C3-D2-12.3","f":"CAX","p":"Plugin","t":"e","c":2532,"d":"Plugin Toggle Switches ROHS","a":[],"x":0,"n":1}
+{"l":"C56835733","m":"CAX-KL-S103C3-D2-12.3","f":"CAX","p":"Plugin","t":"e","c":2532,"d":"Plugin Toggle Switches ROHS","a":[],"x":0,"n":1}
+{"l":"C56835734","m":"CAX-KL-S202C3-D2","f":"CAX","p":"Plugin","t":"e","c":2532,"d":"Plugin Toggle Switches ROHS","a":[],"x":0,"n":1}
+{"l":"C56835735","m":"CAX-KL-S203C3-D2","f":"CAX","p":"Plugin","t":"e","c":2532,"d":"Plugin Toggle Switches ROHS","a":[],"x":0,"n":1}
+{"l":"C56835736","m":"CAX-KL-S202C4-B2","f":"CAX","p":"Plugin","t":"e","c":2532,"d":"Plugin Toggle Switches ROHS","a":[],"x":0,"n":1}
+{"l":"C56835737","m":"CAX-KL-S203C4-B2","f":"CAX","p":"Plugin","t":"e","c":2532,"d":"Plugin Toggle Switches ROHS","a":[],"x":0,"n":1}
+{"l":"C56835740","m":"CAX-KL-S102C4-B2","f":"CAX","p":"Plugin","t":"e","c":2532,"d":"Plugin Toggle Switches ROHS","a":[],"x":0,"n":1}
+{"l":"C56835745","m":"CAX-MTS102-D1BK","f":"CAX","p":"Plugin","t":"e","c":2532,"d":"Plugin Toggle Switches ROHS","a":[],"x":0,"n":1}
+{"l":"C56835746","m":"CAX-MTS103-D1BK","f":"CAX","p":"Plugin","t":"e","c":2532,"d":"Plugin Toggle Switches ROHS","a":[],"x":0,"n":1}
+{"l":"C56835747","m":"CAX-MTS123-D1BK","f":"CAX","p":"Plugin","t":"e","c":2532,"d":"Plugin Toggle Switches ROHS","a":[],"x":0,"n":1}
+{"l":"C56835748","m":"CAX-MTS202-D1BK","f":"CAX","p":"Plugin","t":"e","c":2532,"d":"Plugin Toggle Switches ROHS","a":[],"x":0,"n":1}
+{"l":"C56835749","m":"CAX-MTS203-D1BK","f":"CAX","p":"Plugin","t":"e","c":2532,"d":"Plugin Toggle Switches ROHS","a":[],"x":0,"n":1}
+{"l":"C56835750","m":"CAX-MTS223-D1BK","f":"CAX","p":"Plugin","t":"e","c":2532,"d":"Plugin Toggle Switches ROHS","a":[],"x":0,"n":1}
