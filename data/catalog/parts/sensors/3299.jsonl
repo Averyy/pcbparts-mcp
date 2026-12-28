@@ -108,6 +108,5 @@
 {"l":"C56647416","m":"MWFD-MCP1081-D3.5","f":"Mysentech","p":"-","t":"e","c":3299,"d":"- Sensor Modules ROHS","a":[],"x":0,"n":1}
 {"l":"C56647417","m":"MWFD-MCP1081-D10.5","f":"Mysentech","p":"-","t":"e","c":3299,"d":"- Sensor Modules ROHS","a":[],"x":0,"n":1}
 {"l":"C56647418","m":"MWFD-MCP1081-D12.5","f":"Mysentech","p":"-","t":"e","c":3299,"d":"- Sensor Modules ROHS","a":[],"x":0,"n":1}
-{"l":"C56740803","m":"MRS261L","f":"Possumic","p":"SMD,12x8mm","t":"e","c":3299,"d":"SMD,12x8mm Sensor Modules ROHS","a":[],"x":0,"n":1}
-{"l":"C56740804","m":"MRS6130-P1806","f":"Possumic","p":"SMD,18.5x6.5mm","t":"e","c":3299,"d":"SMD,18.5x6.5mm Sensor Modules ROHS","a":[],"x":0}
-{"l":"C56740805","m":"MRS6240-P2512","f":"Possumic","p":"SMD,25x12mm","t":"e","c":3299,"d":"SMD,25x12mm Sensor Modules ROHS","a":[],"x":0}
+{"l":"C56740804","m":"MRS6130-P1806","f":"Possumic","p":"SMD,18.5x6.5mm","t":"e","c":3299,"d":"60GHz 1T3R AiP FMCW mmWave Radar Module, Ultra-Low Power Presence/Vital Signs/Gesture/Micro-Motion Sensor/Motion Sensor","a":[],"x":0}
+{"l":"C56740805","m":"MRS6240-P2512","f":"Possumic","p":"SMD,25x12mm","t":"e","c":3299,"d":"60GHz 2T4R AiP 4D FMCW mmWave Radar Module, Point Cloud, Presence/Tracking/Counting/Fall Detection/Micro-Motion Sensor/Motion Sensor","a":[],"x":0}

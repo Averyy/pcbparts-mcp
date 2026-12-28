@@ -103,4 +103,4 @@
 {"l":"C54300550","m":"RS29617XM","f":"Jiangsu RUNIC Tech","p":"MSOP-8","t":"e","c":2177,"d":"MSOP-8 Signal Buffers, Repeaters, Splitters ROHS","a":[["Operating Temperature","-40℃~+125℃"],["Type","Repeater"],["Data Rate","1Mbps"],["Number of Channels","1"],["Voltage - Supply","800mV~5.5V、2.2V~5.5V"],["Current - Supply","2mA"],["Input Capacitance","9pF"]],"x":0,"n":1}
 {"l":"C56445411","m":"FCA9511S","f":"Nyfea","p":"SOP-8","t":"e","c":2177,"d":"SOP-8 Signal Buffers, Repeaters, Splitters ROHS","a":[],"x":0,"n":1}
 {"l":"C56445412","m":"FCA9511M","f":"Nyfea","p":"MSOP-8","t":"e","c":2177,"d":"MSOP-8 Signal Buffers, Repeaters, Splitters ROHS","a":[],"x":0,"n":1}
-{"l":"C56445413","m":"FCA9617M","f":"Nyfea","p":"MSOP-8","t":"e","c":2177,"d":"MSOP-8 Signal Buffers, Repeaters, Splitters ROHS","a":[["Operating Temperature","-40℃~+125℃"]],"x":0}
+{"l":"C56445413","m":"FCA9617M","f":"Nyfea","p":"MSOP-8","t":"e","c":2177,"d":"MSOP-8 Signal Buffers, Repeaters, Splitters ROHS","a":[["Operating Temperature","-40℃~+125℃"],["Type","Buffer"],["Number of Channels","1"],["Voltage - Supply","2.2V~5.5V"],["Input Capacitance","10pF"]],"x":0}

@@ -2749,6 +2749,11 @@
     "category_id": 46,
     "category_name": "Industrial control electrical"
   },
+  "1037": {
+    "name": "Current sensor/Magnetic sensor",
+    "category_id": 46,
+    "category_name": "Industrial control electrical"
+  },
   "174": {
     "name": "Cylindrical battery",
     "category_id": 46,
@@ -3289,6 +3294,11 @@
     "category_id": 26,
     "category_name": "Instrumentation and meters"
   },
+  "2334": {
+    "name": "Pressure gauge / pressure gauge seat",
+    "category_id": 26,
+    "category_name": "Instrumentation and meters"
+  },
   "3624": {
     "name": "Refrigerant Gauge Set",
     "category_id": 26,
@@ -3316,11 +3326,6 @@
   },
   "3623": {
     "name": "USB tester",
-    "category_id": 26,
-    "category_name": "Instrumentation and meters"
-  },
-  "3417": {
-    "name": "Vibration-proof Pressure Gauge",
     "category_id": 26,
     "category_name": "Instrumentation and meters"
   },
@@ -3696,6 +3701,11 @@
   },
   "3790": {
     "name": "Memory Module",
+    "category_id": 49,
+    "category_name": "Office Daily Use"
+  },
+  "3531": {
+    "name": "Network Switch",
     "category_id": 49,
     "category_name": "Office Daily Use"
   },

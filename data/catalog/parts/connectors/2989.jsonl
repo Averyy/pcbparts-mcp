@@ -135,7 +135,6 @@
 {"l":"C22374554","m":"BS-170C02","f":"Hanbo Electronic","p":"SMD","t":"e","c":2989,"d":"-55℃~+105℃ Battery base Phosphor bronze Tin SMD Button And Strip Battery Connector ROHS","a":[["Operating Temperature","-55℃~+105℃"],["Contact Plating","Tin"],["Contact Material","Phosphor bronze"],["Connector Type","Battery base"]],"x":0}
 {"l":"C22374555","m":"BS-170A02","f":"Hanbo Electronic","p":"SMD","t":"e","c":2989,"d":"-55℃~+105℃ Battery base Gold Phosphor bronze SMD Button And Strip Battery Connector ROHS","a":[["Operating Temperature","-55℃~+105℃"],["Contact Plating","Gold"],["Contact Material","Phosphor bronze"],["Connector Type","Battery base"]],"x":0}
 {"l":"C22417572","m":"BAT-HLD-001-THM","f":"TE Connectivity","p":"Plugin","t":"e","c":2989,"d":"插件 Button And Strip Battery Connector ROHS","a":[["Contact Material","Phosphor Bronze"],["Connector Type","Battery buckle"]],"x":0}
-{"l":"C22417734","m":"BAT-HLD-012-SMT-TR","f":"TE Connectivity","p":"-","t":"e","c":2989,"d":"- Button And Strip Battery Connector ROHS","a":[],"x":0,"n":1}
 {"l":"C22427402","m":"S1741-46R","f":"Harwin","p":"SMD","t":"e","c":2989,"d":"SMD Button And Strip Battery Connector ROHS","a":[["Operating Temperature","-55℃~+125℃"],["Contact Material","Phosphor Bronze"],["Connector Type","Battery buckle"]],"x":0}
 {"l":"C22445132","m":"S7221-45R","f":"Harwin","p":"SMD","t":"e","c":2989,"d":"SMD Button And Strip Battery Connector ROHS","a":[["Operating Temperature","-40℃~+85℃"],["Contact Plating","Gold"],["Contact Material","Copper Alloy"],["Connector Type","Battery buckle"]],"x":0}
 {"l":"C25366634","m":"UMPT-10-07.5-S-V-S-W-TR","f":"Samtec","p":"-","t":"e","c":2989,"d":"- Button And Strip Battery Connector ROHS","a":[],"x":0,"n":1}
@@ -209,6 +208,7 @@
 {"l":"C56302263","m":"BS-24-A1AJ004-Z","f":"MYOUNG","p":"Plugin","t":"e","c":2989,"d":"Plugin Button And Strip Battery Connector ROHS","a":[],"x":0,"n":1}
 {"l":"C56302296","m":"BS-24-B6AK014","f":"MYOUNG","p":"SMD","t":"e","c":2989,"d":"SMD Button And Strip Battery Connector ROHS","a":[],"x":0,"n":1}
 {"l":"C56302298","m":"BH-21700-A1CJ005","f":"MYOUNG","p":"Plugin","t":"e","c":2989,"d":"Plugin Button And Strip Battery Connector ROHS","a":[],"x":0,"n":1}
+{"l":"C56302300","m":"MY-FJ-134-J","f":"MYOUNG","p":"Plugin","t":"e","c":2989,"d":"Plugin Button And Strip Battery Connector ROHS","a":[],"x":0,"n":1}
 {"l":"C56302343","m":"BH-18650-A6AA003","f":"MYOUNG","p":"Plugin","t":"e","c":2989,"d":"Plugin Button And Strip Battery Connector ROHS","a":[],"x":0,"n":1}
 {"l":"C56525296","m":"C1130-1102-312","f":"SYNWIN","p":"Plugin","t":"e","c":2989,"d":"Plugin Button And Strip Battery Connector ROHS","a":[],"x":0,"n":1}
 {"l":"C56629734","m":"BS-M-SI-R-CR3034A","f":"Antenk","p":"SMD","t":"e","c":2989,"d":"SMD Button And Strip Battery Connector ROHS","a":[],"x":0,"n":1}
