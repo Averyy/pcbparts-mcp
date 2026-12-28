@@ -55,7 +55,7 @@ def test_settings(monkeypatch):
     for name in ("CALL_LOG_DIR", "CALL_LOG_DAYS", "FAILED_QUERY_DAYS", "FAILED_QUERY_CAP"):
         monkeypatch.delenv(name, raising=False)
     values = runpy.run_path(config.__file__)
-    assert [values[key] for key in ("CALL_LOG_DIR", "CALL_LOG_DAYS", "FAILED_QUERY_DAYS", "FAILED_QUERY_CAP")] == ["", 30, 7, 5000]
+    assert [values[key] for key in ("CALL_LOG_DIR", "CALL_LOG_DAYS", "FAILED_QUERY_DAYS", "FAILED_QUERY_CAP")] == ["", 30, 7, 50_000]
     monkeypatch.setenv("CALL_LOG_DIR", "/tmp/example")
     monkeypatch.setenv("CALL_LOG_DAYS", "0")
     monkeypatch.setenv("FAILED_QUERY_DAYS", "bad")
@@ -121,7 +121,7 @@ def test_excluded_not_found_but_all_failed(reason):
 
 @pytest.mark.parametrize("tool,args,text", [
     ("jlc_search", {"query": "a"}, "a"), ("jlc_stock_check", {"query": "b"}, "b"),
-    ("cse_search", {"query": "c"}, "c"), ("board_search", {"query": "d"}, "d"),
+    ("cse_search", {"query": "c"}, "c"), ("board_search", {"query": "d"}, "d"), ("board_search", {"component": "RTL8152B"}, "RTL8152B"),
     ("sensor_recommend", {"query": "e"}, "e"),
     ("jlc_get_part", {"lcsc": "C1", "mpn": "p"}, "C1"), ("jlc_get_part", {"mpn": "p"}, "p"),
     ("jlc_find_alternatives", {"lcsc": "C2"}, "C2"),
@@ -129,7 +129,7 @@ def test_excluded_not_found_but_all_failed(reason):
     ("digikey_get_part", {"part_number": "x"}, "x"),
     ("get_design_rules", {"topic": "usb"}, "usb"), ("board_get", {"slug": "board"}, "board"),
     ("jlc_stock_history", {"lcsc": "C4"}, None), ("jlc_search_help", {"subcategory": "x"}, None),
-], ids=[f"p{i}" for i in range(15)])
+], ids=[f"p{i}" for i in range(16)])
 def test_primary_text(tool, args, text):
     result = list(call_log.failed_texts(tool, "failed", "exception", args, {}))
     assert result == ([] if text is None else [("exception", text)])
@@ -735,3 +735,27 @@ def test_usage_report(tmp_path, capsys):
     assert "board_search" in capsys.readouterr().out
     with pytest.raises(SystemExit):
         usage_report.main(["--days", "0"])
+
+
+async def test_busy_tools_leave_room_for_the_others_in_the_failed_searches(tmp_path):
+    log = call_log.CallLog(clock=Clock(), failed_cap=50)
+    await log.open(tmp_path)
+    for number in range(60):
+        record(log, args={"query": f"part {number}"})
+    for number in range(3):
+        record(log, tool="board_search", args={"query": f"board {number}"})
+    await log.flush()
+    kept = failed(tmp_path)
+    assert [row["text"] for row in kept["queries"] if row["tool"] == "board_search"] == ["board 0", "board 1"]
+    assert len(kept["queries"]) == 52 and kept["dropped"] == 11
+
+
+async def test_partial_board_matches_stay_in_the_failed_searches_after_a_restart(tmp_path):
+    for _ in range(2):
+        log = call_log.CallLog(clock=Clock())
+        await log.open(tmp_path)
+        record(log, tool="board_search", outcome="similar_only", reason=None,
+               args={"query": "stm32 ethernet rmii"}, content={"partial_match": True, "results": [{}]})
+        await log.flush()
+    assert failed(tmp_path)["queries"] == [
+        {"tool": "board_search", "reason": "partial_match", "text": "stm32 ethernet rmii", "count": 2}]

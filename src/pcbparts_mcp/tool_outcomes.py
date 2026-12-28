@@ -76,6 +76,7 @@ _FAILED_REASONS = [(reason, re.compile(pattern, re.S)) for reason, pattern in (
 
 # What an empty reply's hint opens with: its most specific cause comes first
 _EMPTY_HINT_REASONS = [(reason, re.compile(pattern, re.S)) for reason, pattern in (
+    ("placeholder_mpn", r"'.*' is a BOM placeholder"),
     ("part_number_filtered_out", r"\d+ in-stock parts? match "),
     ("part_number_not_in_stock", r"No in-stock part matches "),
     ("words_unmatched", r"No part's description has all of the words "),
@@ -113,6 +114,8 @@ def _call_outcome(result: Any) -> str:
         return "similar_only" if (content.get("similar_parts") or content.get("unverified_alternatives")) else "not_found"
     if content.get("not_checked") and not content.get("results"):  # Mouser: a limit held the rest back
         return "rate_limited"
+    if content.get("partial_match"):
+        return "similar_only"
     if any(key in content and not content[key] for key in ("results", "matched_files")):
         return "not_found"
     return "ok"

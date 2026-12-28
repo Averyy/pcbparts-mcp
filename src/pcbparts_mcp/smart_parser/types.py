@@ -12,7 +12,8 @@ _SUBCATEGORY_KEYWORDS_BY_LENGTH = sorted([*SUBCATEGORY_ALIASES, *UNAVAILABLE_SUB
 # Compiled once: extract_component_type tries every keyword on every query, and compiling them
 # per call (more than Python's regex cache holds) cost about a tenth of a search, under the GIL.
 # Word boundaries, so "sram" doesn't match inside "PSRAM".
-_KEYWORD_PATTERNS = {keyword: re.compile(r'\b' + re.escape(keyword) + r'\b', re.IGNORECASE)
+_KEYWORD_PATTERNS = {keyword: re.compile(r'(?<![\w-])mov(?![\w-])' if keyword == "mov" else
+                                         r'\b' + re.escape(keyword) + r'\b', re.IGNORECASE)
                      for keyword in _SUBCATEGORY_KEYWORDS_BY_LENGTH}
 
 PD_ROLE_PATTERN = re.compile(r'\b(?:controllers?|sinks?|sources?|triggers?|receivers?|negotiat\w*)\b', re.IGNORECASE)
@@ -57,6 +58,28 @@ SCHMITT_KEYWORDS = {
     "schmitt inverter": "inverters",
     "schmitt buffer": "buffers, drivers, receivers, transceivers",
 }
+
+
+_FEATURE_KEYWORDS = frozenset({
+    "voltage reference", "voltage references", "heat sink", "heat sinks", "heatsink", "heatsinks", "magnetometer",
+    "magnetometers", "battery protection", "low noise amplifier", "lna", "rf switch", "rf switches", "balun", "baluns",
+    "varistor", "varistors", "metal oxide varistor", "mov", "gas discharge tube", "gas discharge tubes", "gdt", "vcxo", "vcxos",
+})
+_FEATURE_OF = re.compile(r"\w.*(?:\bwith|\bw/|\bincluding|\bintegrated|\binternal|\bbuilt[\s-]in|\bonboard)\b", re.IGNORECASE)
+
+
+def _names_another_part(keyword: str, query: str) -> bool:
+    pattern, target = _KEYWORD_PATTERNS[keyword], SUBCATEGORY_ALIASES[keyword]
+    query = re.sub(r"\bfor\b.*", "", query) if pattern.search(query.split(" for ")[0]) else query
+    if _FEATURE_OF.search(query[:pattern.search(query).start()]):
+        return True
+    if target.startswith("low noise amplifiers") and re.search(r"\baudio\b", query):
+        return True
+    rest = pattern.sub(" ", query)
+    if target == "varistors":
+        rest = re.sub(r"\besd(?: protection)?\b", " ", rest)
+    return any(subcategory != target and other not in _FEATURE_KEYWORDS and _KEYWORD_PATTERNS[other].search(rest)
+               for other, subcategory in SUBCATEGORY_ALIASES.items())
 
 
 def extract_component_type(
@@ -124,6 +147,8 @@ def extract_component_type(
         if SUBCATEGORY_ALIASES.get(keyword) == "fields" and (can_bus_query(query) if can_bus is None else can_bus):
             continue
         pattern = _KEYWORD_PATTERNS[keyword]
+        if keyword in _FEATURE_KEYWORDS and pattern.search(query_lower) and _names_another_part(keyword, query_lower):
+            continue
         if pattern.search(query_lower):
             # "addressable RGB LED": the modifier can be separated from "led" by "RGB",
             # which would pick plain RGB LEDs (no controller) and drop the word.
@@ -167,7 +192,7 @@ def extract_component_type(
 # Mounting type patterns: PTH/THT -> Through Hole, SMD/SMT -> SMD
 _MOUNTING_TYPE_PATTERNS = [
     (re.compile(r'\b(PTH|THT|through[- ]?hole|leaded)\b', re.IGNORECASE), "Through Hole"),
-    (re.compile(r'\b(SMD|SMT|surface[- ]?mount)\b', re.IGNORECASE), "SMD"),
+    (re.compile(r'(?!(?<=\w-)SM[DT]-\w)\b(SMD|SMT|surface[- ]?mount)\b', re.IGNORECASE), "SMD"),
 ]
 
 

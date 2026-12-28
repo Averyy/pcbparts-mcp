@@ -25,6 +25,12 @@ _SYNONYM_GROUPS: list[tuple[str, list[re.Pattern[str]]]] = [
 ]
 
 
+def _inside_word(match: re.Match) -> bool:
+    before, after = match.string[:match.start()], match.string[match.end():]
+    return bool(re.search(r"[^\W_]$", before) or re.match(r"[A-Za-z]", after)
+                or re.search(r"\w-$", before) and re.match(r"-\w", after))
+
+
 def expand_query_synonyms(query: str) -> str:
     """Expand query with synonyms for better search results.
 
@@ -34,8 +40,7 @@ def expand_query_synonyms(query: str) -> str:
     for primary_term, patterns in _SYNONYM_GROUPS:
         for pattern in patterns:
             if pattern.search(query):
-                # Found a match - replace with primary term
-                query = pattern.sub(primary_term, query)
+                query = pattern.sub(lambda m: m[0] if _inside_word(m) else primary_term, query)
                 break  # Only replace first match per group
 
     return query

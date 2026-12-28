@@ -1,5 +1,7 @@
 """Category-aware attribute mapping for smart query parsing."""
 
+import re
+
 from .values import ExtractedValue
 from ..search.spec_filter import FUSE_ATTRIBUTE_MAP, FuseFilter, SpecFilter
 from ..subcategory_aliases import POWER_MODULE_WORDS
@@ -97,6 +99,19 @@ CATEGORY_ATTRIBUTE_MAP: dict[str, dict[str, str | tuple[str, str]]] = {
     "esd and surge protection (tvs/esd)": {
         "voltage": "Reverse Stand-Off Voltage (Vrwm)",
         "capacitance": ("Junction Capacitance", "<="),
+    },
+
+    "safety capacitors": {
+        "voltage": ("Voltage(AC)", ">="),
+    },
+    "varistors": {
+        "voltage": ("Varistor Rating", "="),
+    },
+    "gas discharge tube arresters (gdt)": {
+        "voltage": ("Voltage - DC Spark Over (Nom)", "="),
+    },
+    "voltage reference": {
+        "voltage": ("Output Voltage", "="),
     },
 
     # Inductors
@@ -418,13 +433,22 @@ def map_value_to_spec(
     return value.unit_type.title(), "="
 
 
-def infer_subcategory_from_values(values: list[ExtractedValue]) -> str | None:
+_CAPACITOR_TEXT = re.compile(r"\b(?:ceramic|c0g|cog|np0|npo|x[5678][rst]|y5v|esr|decoupling|bypass|matching|antenna|high[- ]?q)\b",
+                             re.IGNORECASE)
+_CHIP_SIZES = frozenset({"01005", "0201", "0402", "0603", "0805", "1206", "1210", "1808", "1812", "2220"})
+_THERMISTOR_WORDS = re.compile(
+    r"(?<![\w.])(?:B\s?=?\s?[2-4]\d{3}K?|(?:3380|3435|3450|3950|3977|3990|4050|4250)K?|MF5[1258]\w*)(?![\w.])", re.IGNORECASE)
+
+
+def infer_subcategory_from_values(values: list[ExtractedValue], package: str | None = None, text: str = "") -> str | None:
     """Infer likely subcategory from extracted values.
 
     Used when no explicit component type is specified.
 
     Args:
         values: List of ExtractedValue objects
+        package: The query's package
+        text: The query's words that are no value
 
     Returns:
         Inferred subcategory name or None
@@ -433,7 +457,14 @@ def infer_subcategory_from_values(values: list[ExtractedValue]) -> str | None:
 
     # Strong indicators
     if "resistance" in value_types and "inductance" not in value_types and "capacitance" not in value_types:
+        if _THERMISTOR_WORDS.search(text):
+            return "ntc thermistors"
         return "chip resistor - surface mount"
+    if (value_types & {"voltage", "resistance", "inductance"} == set() and {"capacitance", "frequency"} <= value_types
+            and package not in _CHIP_SIZES and not _CAPACITOR_TEXT.search(text)
+            and all(3e-12 <= v.value <= 22.5e-12 for v in values if v.unit_type == "capacitance")
+            and all(v.value == 32768 or 3e6 <= v.value <= 100e6 and v.value != 13.56e6 for v in values if v.unit_type == "frequency")):
+        return "crystals"
     if "capacitance" in value_types:
         return "multilayer ceramic capacitors mlcc - smd/smt"
     # NOTE: Inductance does NOT infer a subcategory because inductors are split

@@ -40,7 +40,7 @@ _FREQ = re.compile(r'\b(\d+(?:\.\d+)?)\s*([kKmMgG])?[hH][zZ]\b')
 _TOL = re.compile(r'\b(\d+(?:\.\d+)?)\s*%')
 
 # Power: 1W, 0.25W, 100mW, 1/4W
-_POWER_FRAC = re.compile(r'\b(\d+)/(\d+)\s*[wW]\b')
+_POWER_FRAC = re.compile(r'(?<![\d./])(\d+)/(\d+)\s*[wW]\b')
 _POWER = re.compile(r'\b(\d+(?:\.\d+)?)\s*([mM])?[wW]\b')
 
 # Temperature: 85C, -40C, 125C

@@ -22,12 +22,28 @@ LCSC_CODE = re.compile(r"C[0-9]+", re.IGNORECASE)  # ASCII digits: \d also match
 _PLACEHOLDER_MPNS = frozenset({
     "", "na", "nc", "nf", "np", "dnp", "dnf", "dni", "dnl", "dns", "nofit", "notfitted",
     "nopop", "notpopulated", "donotpopulate", "donotfit", "notused", "tbd", "tba", "none", "null",
+    "npth", "pcbpad", "pcbpads", "barepad", "barepads", "copperpad", "pcbfeature", "pcbhole", "pcbcopper", "nopart",
 })
+_FEATURE_SIZE = r"m?\d+(?:[.p]\d+)?(?:mm)?"
+_NO_PART = re.compile(
+    r"\s*(?:none|n/?a|tbd|tba|dnp|dnf|dni|not[ _-]?fitted|not[ _-]?populated|do[ _-]not[ _-](?:populate|fit)|no[ _-]?part)\s*[(,;:].*"
+    r"|\s*(?:none|n/a)\s+(?:-|bare|pcb|cable|hole|pads?|copper|contact|feature|fitted|needed|required).*|.*[(,;]\s*no part\s*\)?\s*"
+    r"|\s*(?:bare|pcb)[ -](?:pcb[ -])?(?:pads?|feature|hole|copper)\s*[(,;].*"
+    r"|\s*tbd[ _].*|.*[ _]tbd\s*"
+    rf"|\s*(?:pcb[ _-])?(?:{_FEATURE_SIZE}[ _-])?(?:mount(?:ing)?[ _-]?holes?|tooling[ _-]?holes?|solder[ _-]?jumpers?|fiducials?|npth)"
+    rf"(?:[ _-]{_FEATURE_SIZE})*\s*(?:\(.*)?"
+    r"|\s*tp[ _-]\d+(?:\.\d+)?[ _-]?mm\s*",
+    re.IGNORECASE | re.DOTALL)
+
+
+_NAMED_PART = re.compile(r"(?!tbd|tba|dnp|dnf|dni|npth)[A-Z]{1,6}\d{2,}[A-Z0-9/-]*", re.IGNORECASE)
 
 
 def is_placeholder_mpn(mpn: str) -> bool:
-    """True for BOM placeholders such as N/A, DNP or TBD, which name no part."""
-    return re.sub(r"[^0-9a-z]", "", mpn.casefold()) in _PLACEHOLDER_MPNS
+    """True for BOM placeholders such as N/A, DNP or TBD, and board features ("none (bare pad)"), which name no part."""
+    if re.sub(r"[\W_]", "", mpn.casefold()) in _PLACEHOLDER_MPNS:
+        return True
+    return bool(_NO_PART.fullmatch(mpn)) and not any(_NAMED_PART.fullmatch(word) for word in re.split(r"[\s,;:()]+", mpn))
 
 
 # Why a number isn't sent to Mouser or DigiKey (not_sent on mouser_get_part, digikey_get_part and
@@ -326,7 +342,7 @@ def annotated_mpn_candidates(query: str) -> list[str]:
     # A parenthetical may explicitly supply a usable alternative even when the
     # parts outside it are absent. Keep that candidate after the primary choices.
     extra = re.findall(r'\bcan (?:also )?use\s+([^()]+)', query, re.I)
-    cleaned = re.sub(r'\([^()]*\s[^()]*\)', '', query)
+    cleaned = re.sub(r'\([^()]*\s[^()]*\)|(?<=\s)\([^()]*\)', '', query)
     cleaned = re.sub(r'\bor (?:similar|equivalent)\b.*', '', cleaned, flags=re.I)
     cleaned = re.sub(r'\s+if\b.*', '', cleaned, flags=re.I)
     pieces = re.split(r'\s+or\s+|;|,(?!\d{1,3}(?:\b|$))(?![^()]*\))', cleaned, flags=re.I)
@@ -354,6 +370,19 @@ def annotated_mpn_candidates(query: str) -> list[str]:
             if orderable and candidate != query and candidate not in candidates:
                 candidates.append(candidate)
     return candidates
+
+
+def part_number_before_note(query: str) -> str | None:
+    """The part number a BOM line starts with, when a note follows: "1N5822 (Schottky 3 A 40 V)"."""
+    first = re.match(r"\s*([^\s(,;]\S*)\s+\(", query)
+    if not first or _PACKAGE_NAME.fullmatch(first[1]) or not_sent_reason(first[1]):
+        return None
+    return first[1] if first[1] in annotated_mpn_candidates(query) else None
+
+
+_PACKAGE_NAME = re.compile(
+    r"\d+(?:[.x]\d+)*(?:mm)?|(?:SOT|SOD|SOIC|SOP|SO|SSOP|TSSOP|MSOP|TSOP|QFN|DFN|WQFN|VQFN|QFP|LQFP|TQFP|BGA|DIP|PDIP|SIP|TO|DO|SC|LGA|PLCC)"
+    r"-?\d+(?:-\d+)*[A-Z]?", re.IGNORECASE)
 
 
 # =============================================================================

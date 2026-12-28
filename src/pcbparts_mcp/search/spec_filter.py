@@ -143,7 +143,16 @@ RANGE_SPECS: frozenset[str] = frozenset({
     "Number of Cells",  # programmable chargers: "1~4"
     "Threshold Voltage",  # dual supervisors list two: "2.63V、2.93V"
     "Frequency - Center",  # multi-band filters list each centre: "1.5611GHz、1.57542GHz、1.602GHz"
+    "Frequency Range", "Frequency range",
+    "Voltage(AC)",
 })
+
+LISTED_AS_TEXT: frozenset[str] = frozenset({
+    "Frequency Range", "Frequency range", "Voltage(AC)", "Varistor Voltage", "Varistor Rating"})
+
+PART_NUMBER_SPECS: frozenset[str] = frozenset({"Module Flash", "Module PSRAM", "Disc Diameter"})
+
+NOMINAL_RANGE_SPECS: frozenset[str] = frozenset({"Varistor Rating", "Varistor Voltage"})
 
 # Names of a part's rated operating temperature range, all parsed into temp_min_c/temp_max_c
 TEMPERATURE_RANGE_ATTRIBUTES: tuple[str, ...] = (
@@ -409,6 +418,10 @@ def dropout_at_load_json(attributes: str | None, load_a: float) -> float | None:
 # Attribute name aliases - maps user-friendly names to actual DB attribute names
 # This allows users to use short names like "Vgs(th)" instead of "Gate Threshold Voltage (Vgs(th))"
 ATTRIBUTE_ALIASES: dict[str, list[str]] = {
+    "Safety Class": ["Ratings"],
+    "Varistor Rating": ["Varistor Voltage", "Maximum AC Volts"],
+    "Varistor Voltage": ["Varistor Voltage"],
+    "Maximum AC Volts": ["Maximum AC Volts"],
     # MOSFETs
     "Vgs(th)": ["Gate Threshold Voltage (Vgs(th))", "Gate Threshold Voltage"],
     "Gate Threshold": ["Gate Threshold Voltage (Vgs(th))", "Gate Threshold Voltage"],
@@ -441,6 +454,7 @@ ATTRIBUTE_ALIASES: dict[str, list[str]] = {
 
     # Timing
     "Frequency": ["Frequency"],
+    "Frequency Range": ["Frequency Range", "Frequency range", "frequency range"],
 
     # BJTs
     "Vceo": ["Collector - Emitter Voltage VCEO"],

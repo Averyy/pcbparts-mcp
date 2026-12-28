@@ -73,9 +73,10 @@ from .history_db import get_history_db, close_history_db
 from .sensor_db import get_sensor_db, close_sensor_db
 from .boards_db import get_boards_db, close_boards_db
 from .search import SpecFilter, get_attribute_names
-from .search.mpn import LCSC_CODE, PACKING_RULES, is_placeholder_mpn, looks_like_mpn, mpn_key, normalize_mpn, not_sent_reason
+from .search.mpn import LCSC_CODE, PACKING_RULES, is_placeholder_mpn, looks_like_mpn, mpn_key, normalize_mpn, not_sent_reason, part_number_before_note
 from .subcategory_aliases import (
-    CATEGORY_ID_NOT_FOUND_HINT, CATEGORY_NOT_FOUND_HINT, SUBCATEGORY_ID_NOT_FOUND_HINT, SUBCATEGORY_NOT_FOUND_HINT,
+    CATEGORY_ID_NOT_FOUND_HINT, CATEGORY_NOT_FOUND_HINT, OTHER_CAPACITORS, SUBCATEGORY_ID_NOT_FOUND_HINT,
+    SUBCATEGORY_NOT_FOUND_HINT,
 )
 from .search.query_builder import package_family_adjustments
 from .search.spec_sort import SORTABLE_LABELS, SortSpecError, SpecSort
@@ -83,7 +84,7 @@ from .smart_parser import ParsedQuery, parse_smart_query, merge_spec_filters
 from .smart_parser.mapping import DEFAULT_SPECS
 from .smart_parser.types import extract_mounting_type
 from .alternatives import SPEC_PARSERS
-from .search.spec_filter import ATTRIBUTE_ALIASES, SPEC_TO_COLUMN, BatterySizeFilter, ConnectorFilter, FuseFilter, ScopedTextFilter
+from .search.spec_filter import ATTRIBUTE_ALIASES, PART_NUMBER_SPECS, SPEC_TO_COLUMN, BatterySizeFilter, ConnectorFilter, FuseFilter, ScopedTextFilter
 from .parsers import parse_resistance
 from .pinout import parse_easyeda_footprint, parse_easyeda_pins
 from .text import nested_too_deeply, without_surrogates
@@ -228,7 +229,7 @@ async def lifespan(app):
         carried = address_daily.load(Path(DISTRIBUTOR_QUOTA_PATH).with_name("distributor_address_counts.json"))
         if carried:
             logger.info("Per-address counts: %s addresses carried over from before the restart", carried)
-    # Their answers (Mouser 3 days; DigiKey a day, not found 3 days) and lifecycle readings (60 days; nrnd and last-time-buy
+    # Their answers (Mouser 3 days, not found 30; DigiKey a day, not found 3) and lifecycle readings (60 days; nrnd and last-time-buy
     # 30, obsolete a year), kept across restarts when DISTRIBUTOR_STORE_PATH is set
     _distributor_store = DistributorStore(DISTRIBUTOR_STORE_PATH or None)
     _distributor_stored = (float("-inf"), None)
@@ -756,10 +757,15 @@ class UsageStatsMiddleware(CallMiddleware):
 # (clients with that name built in keep working); the two batch tools name their list differently,
 # and jlc_get_parts was also sent lcsc_codes and identifiers (2026-11-21, 5 calls in a morning).
 # Renamed before the arguments are validated, so the tool list shows one name.
+_PART_LISTS = ("lcsc", "lcscs", "lcsc_codes", "lcsc_ids", "lcsc_list", "mpn", "mpns", "part", "part_number", "part_numbers",
+               "identifiers", "codes", "items")
 ARGUMENT_ALIASES: dict[str, dict[str, tuple[str, ...]]] = {
-    "mouser_get_part": {"part_number": ("product_number", "mpn", "query")},
-    "digikey_get_part": {"part_number": ("product_number", "mpn", "query")},
-    "jlc_get_parts": {"parts": ("lcsc", "lcsc_codes", "identifiers", "codes")},
+    "mouser_get_part": {"part_number": ("product_number", "mpn", "query", "part", "keyword")},
+    "digikey_get_part": {"part_number": ("product_number", "mpn", "query", "part", "keyword")},
+    "jlc_get_parts": {"parts": _PART_LISTS},
+    "part_lifecycle": {"parts": _PART_LISTS},
+    "jlc_search": {"query": ("keyword", "keywords")},
+    "jlc_get_pinout": {"lcsc": ("lcsc_code", "lcsc_id"), "footprint": ("include_footprint",)},
     "jlc_stock_history": {"lcsc": ("parts",)},
     # the search tools' names, the other way round from VALUE_ALIASES' category/subcategory
     "jlc_search_help": {"category": ("category_name", "category_id"),
@@ -782,6 +788,15 @@ def _one_lcsc_code(value: Any, arguments: dict) -> tuple[str, Any] | None:
     points to jlc_get_parts)."""
     if isinstance(value, str) and _LCSC_CODE_ARG.fullmatch(value.strip()):
         return "query", value.strip().upper()
+    return None
+
+
+def _one_part(value: Any, arguments: dict) -> tuple[str, Any] | None:
+    """jlc_stock_check's lcsc_codes, parts, mpns: a list of one (more stays an error that points to jlc_get_parts)."""
+    if isinstance(value, list) and len(value) == 1:
+        value = value[0]
+    if isinstance(value, str) and value.strip() and not re.search(r"^\s*\[|[,;|\n]", value):
+        return "query", value.strip()
     return None
 
 
@@ -814,6 +829,28 @@ def _id_or_name(prefix: str) -> Callable[[Any, dict], tuple[str, Any] | None]:
             return f"{prefix}_name", value
         return None
     return resolve
+
+
+def _as_mpns(value: Any) -> Any:
+    """mpn/mpns as parts: {"mpn": "C1815"} is the transistor, where "C1815" alone is an LCSC code."""
+    if isinstance(value, str) and value.lstrip().startswith("["):
+        try:
+            value = _parse_list_param(value)
+        except ValueError:
+            return value
+    if isinstance(value, str):
+        return [{"mpn": value}]
+    if isinstance(value, list):
+        return [{"mpn": item} if isinstance(item, str) else item for item in value]
+    return value
+
+
+def _category_or_subcategory(value: Any, arguments: dict) -> tuple[str, Any] | None:
+    """jlc_search_help's query: a category's name is category, other words a subcategory ("capacitor")."""
+    if not isinstance(value, str) or not value.strip():
+        return None
+    name = value.strip()
+    return ("category" if any(c["name"].lower() == name.lower() for c in _categories) else "subcategory"), name
 
 
 def _category_conflict(subcategory: str, home: str, category: str) -> dict:
@@ -869,7 +906,8 @@ def _offset_to_page(value: Any, arguments: dict) -> tuple[str, Any] | None:
 # offset, jlc_stock_check by page; jlc_get_part was sent identifier (2026-11-21).
 VALUE_ALIASES: dict[str, dict[str, tuple[tuple[str, ...], Callable[[Any, dict], tuple[str, Any] | None]]]] = {
     "jlc_get_part": {**{name: (("lcsc", "mpn"), _lcsc_or_mpn)
-                        for name in ("identifier", "part_number", "part_id", "model")},  # model: our replies' MPN field
+                        for name in ("identifier", "part_number", "part_id", "model", "part", "lcsc_code", "lcsc_id",
+                                     "lcsc_part")},  # model: our replies' MPN field
                      "query": (("lcsc", "mpn"), _lcsc_only)},
     "jlc_search": {"subcategory": (("subcategory_id", "subcategory_name"), _id_or_name("subcategory")),
                    "category": (("category_id", "category_name"), _id_or_name("category")),
@@ -877,8 +915,11 @@ VALUE_ALIASES: dict[str, dict[str, tuple[tuple[str, ...], Callable[[Any, dict], 
     "jlc_stock_check": {"subcategory": (("subcategory_id", "subcategory_name"), _id_or_name("subcategory")),
                         "category": (("category_id", "category_name"), _id_or_name("category")),
                         "offset": (("page",), _offset_to_page),
-                        "lcsc": (("query",), _one_lcsc_code)},
-    "mouser_get_part": {"parts": (("part_number",), _joined_part_numbers)},
+                        "lcsc": (("query",), _one_lcsc_code),
+                        **{name: (("query",), _one_part) for name in (
+                            "lcsc_codes", "lcscs", "lcsc_ids", "lcsc_list", "parts", "part_numbers", "mpns")}},
+    "jlc_search_help": {"query": (("category", "subcategory"), _category_or_subcategory)},
+    "mouser_get_part": {name: (("part_number",), _joined_part_numbers) for name in ("parts", "part_numbers", "mpns")},
 }
 
 
@@ -887,6 +928,14 @@ def _with_argument_aliases(tool: str, arguments: Any) -> Any:
     given and exactly one of its aliases is (anything else is left for validation to refuse)."""
     if not isinstance(arguments, dict):
         return arguments
+    if tool == "part_lifecycle" and {"mpn", "manufacturer"} == set(arguments) and all(
+            isinstance(value, str) for value in arguments.values()):
+        return {"parts": [dict(arguments)]}
+    if tool in ("jlc_get_parts", "part_lifecycle") and "parts" not in arguments:
+        named = [name for name in ("mpn", "mpns") if name in arguments]
+        if len(named) == 1 and not any(name in arguments for name in _PART_LISTS if name not in named):
+            arguments = {"parts" if key == named[0] else key: _as_mpns(value) if key == named[0] else value
+                         for key, value in arguments.items()}
     for name, others in (ARGUMENT_ALIASES.get(tool) or {}).items():
         given = [other for other in others if other in arguments]
         if name not in arguments and len(given) == 1:
@@ -897,6 +946,11 @@ def _with_argument_aliases(tool: str, arguments: Any) -> Any:
                 target, value = mapped
                 arguments = {(target if key == alias else key): (value if key == alias else given)
                              for key, given in arguments.items()}
+    if tool == "mouser_get_part" and isinstance(arguments.get("part_number"), list) and (
+            joined := _joined_part_numbers(arguments["part_number"], arguments)):
+        arguments = {**arguments, "part_number": joined[1]}
+    if tool == "jlc_search" and arguments.get("in_stock") in (True, "true", "True"):
+        arguments = {key: value for key, value in arguments.items() if key != "in_stock"}
     # jlc_search reads mounting from the query ("SMD", "through hole"): mounting_type="smd" joins it
     if tool == "jlc_search" and isinstance(arguments.get("mounting_type"), str):
         mounting, rest = extract_mounting_type(arguments["mounting_type"])
@@ -1592,14 +1646,16 @@ async def jlc_stock_check(
     lcsc_code = (query or "").strip().upper()
     if not LCSC_CODE.fullmatch(lcsc_code):
         lcsc_code = None
+    if query and is_placeholder_mpn(query) and not stock_filters_given:
+        return {"results": [], "page": effective_page, "per_page": effective_limit, "total": 0, "total_pages": 0,
+                "has_more": False, "hint": _placeholder_hint(query)}
     # A snapshot row has stock >= 10 (a gone one's is unknown, as its note says): only a higher
     # min_stock could have left it out
     filtered = bool(library_type not in (None, "all") or package or parsed_packages or manufacturer or parsed_manufacturers
                     or resolved_category_id or resolved_subcategory_id or effective_min_stock > DEFAULT_MIN_STOCK)
 
     try:
-        search = _client.search(
-            query=query,
+        search_args = dict(
             category_id=resolved_category_id,
             subcategory_id=resolved_subcategory_id,
             min_stock=effective_min_stock,
@@ -1617,8 +1673,15 @@ async def jlc_stock_check(
             # A BOM line's stock and its price at the order quantity, from one reply
             with_prices=bool(lcsc_code),
         )
+        search = _client.search(query=query, **search_args)
         if not lcsc_code:
             result = await search
+            if (query and not result.get("error") and not result.get("results") and effective_page == 1
+                    and (named := part_number_before_note(query))):
+                with contextlib.suppress(JLCPCBUnavailable):
+                    retry = await _client.search(query=named, **search_args)
+                    if retry.get("results"):
+                        result = {**retry, "note": f"Searched as {named!r}: nothing matched with the text after it."}
         else:
             task = asyncio.ensure_future(search)
             try:
@@ -1685,6 +1748,11 @@ async def jlc_stock_check(
     return result
 
 
+def _placeholder_hint(text: str) -> str:
+    return (f"'{text.strip()}' is a BOM placeholder (part not fitted or not chosen, or a board feature), not a "
+            "part number. Leave the line out, or search by value and package with jlc_search.")
+
+
 # On jlc_stock_check's error when JLCPCB's search doesn't answer (any query but one LCSC code the
 # database has a row for)
 _LIVE_SEARCH_DOWN_HINT = ("JLCPCB's live search didn't answer: meanwhile jlc_search searches the daily snapshot "
@@ -1744,7 +1812,7 @@ def _parse_spec_filters(filters: list[dict[str, Any]] | str | None) -> list[Spec
             raise ValueError("valid operators: =, >=, <=, >, < (=> also accepted)")
         # Attribute names are case-insensitive; retain the catalog/alias spelling for parsers.
         known_names = [*ATTRIBUTE_ALIASES, *(n for names in ATTRIBUTE_ALIASES.values() for n in names),
-                       *SPEC_PARSERS, "Module Flash", "Module PSRAM"]
+                       *SPEC_PARSERS, *PART_NUMBER_SPECS]
         name = next((n for n in known_names if n.casefold() == name.strip().casefold()), name.strip())
         if name.casefold() == "impedance @ frequency" and "@" in str(value):
             from .parsers import parse_impedance_at_freq
@@ -1772,6 +1840,7 @@ _FOOTPRINT_NAME = re.compile(
 )
 
 
+_VALUE_OR_SIZE = re.compile(r"\d+(?:\.\d+)?(?:[x×*]\d+(?:\.\d+)?)*[A-Za-zµμΩ]{0,3}|\d*[A-Za-z]\d+")
 # Fuse currents a query gives as a nominal rating (smart_parser's fuse families)
 _NOMINAL_FUSE_CURRENTS = ("Hold Current", "Current Rating")
 
@@ -1800,6 +1869,16 @@ def _keep_part_number_matches(retry: dict, part_number_text: str, limit: int, of
     if not complete:
         retry["counts_complete"] = False
     return retry
+
+
+def _misread_part_number(query: str, searched: str | None) -> bool:
+    """A one-word query the parser took values out of ("TQ2-5V" searched as TQ2 with 5V), unless it is
+    only values and sizes: "1.25-3P" is a real part number, but also how people ask for any such connector."""
+    word = query.strip()
+    return (" " not in word and len(mpn_key(word)) >= 5 and mpn_key(searched or "") != mpn_key(word)
+            and any(c.isdigit() for c in word)
+            and any(re.search(r"[A-Za-z]", part) and not _VALUE_OR_SIZE.fullmatch(part)
+                    for part in re.split(r"[-/_]", word)))
 
 
 def _protected_mpn_tokens(query: str, parsed: ParsedQuery, *, remaining_text: str | None = None) -> list[str]:
@@ -2290,6 +2369,10 @@ def jlc_search(
             "reason": "many USB PD parts don't list this attribute; ranking keeps unlisted parts"
                       + ("; this is the negotiated output, not the supply voltage" if f.name == "Output Voltage" else ""),
         } for f in pd_specs)
+    fixed_output = [f for f in parsed_filters or [] if f.name == "Output Voltage" and f.operator == "="]
+    if (parsed and fixed_output and searched_ids
+            and all(db.get_subcategory_name(i).lower() == "voltage reference" for i in searched_ids)):
+        search_args["preferred_specs"] = fixed_output
     if orientation:
         search_args["preferred_specs"] = [*(search_args.get("preferred_specs") or []), *orientation]
     # Perform search - db.search() handles name resolution internally
@@ -2361,6 +2444,35 @@ def jlc_search(
                 retry["relaxed"]["reason"] += "; unsupported constraints left out: " + ", ".join(unsupported)
             result = retry
 
+    guessed_chip = parsed and (parsed.detected.get("subcategory_inferred") or (
+        parsed.detected.get("component_type") or "").lower() in ("capacitor", "capacitors"))
+    if (not strict and result.get("total") == 0 and not result.get("error") and guessed_chip and not part_number_text
+            and (parsed.subcategory or "").lower() == _CERAMIC_CHIPS and not type_left_out
+            and not (subcategory_id or subcategory_name or category_id or category_name)
+            and any(f.name == "Capacitance" for f in parsed_filters or [])
+            and not any(f.name == "Temperature Coefficient" for f in parsed_filters or [])):
+        others = {"subcategory_name": None,
+                  "subcategory_ids": [i for i in map(db.resolve_subcategory_name, OTHER_CAPACITORS) if i]}
+        words = effective_query
+        if words and re.search(r"\bradial\b", words, re.IGNORECASE):
+            others["mounting_type"] = "Through Hole"
+            words = re.sub(r"\s+", " ", re.sub(r"\bradial\b", " ", words, flags=re.IGNORECASE)).strip() or None
+        for text in dict.fromkeys((words, None)):
+            retry = db.search(query=text, **{**search_args, **others})
+            if retry.get("total"):
+                search_args.update(others)
+                effective_subcategory_name, effective_subcategory_ids = None, others["subcategory_ids"]
+                parsed_query_info["subcategories"] = list(OTHER_CAPACITORS)
+                retry["relaxed"] = {
+                    "dropped_part_type": _CERAMIC_CHIPS,
+                    **({"dropped_text": words} if words and not text else {}),
+                    "reason": "no ceramic chip capacitor has these values, so the other kinds of capacitor were searched",
+                }
+                if dropped_library:
+                    retry["relaxed"]["reason"] += "; the library preference was left out"
+                result, effective_query = retry, text
+                break
+
     # A model can be listed under a different part type than the query's alias suggests.
     if (not strict and result.get("total") == 0 and not result.get("error") and parsed
             and part_number_text and parsed.subcategory
@@ -2415,6 +2527,36 @@ def jlc_search(
                 retry["relaxed"]["dropped_text"] = dropped_library
                 retry["relaxed"]["reason"] += "; the library preference was left out"
             result = retry
+
+    def listed(key: str) -> bool:
+        every = result
+        if result["total"] > len(result.get("results") or []):
+            every = db.search(query=effective_query, **{**search_args, "limit": MAX_PAGE_SIZE, "offset": 0,
+                                                        "count_unlisted": False})
+        return any(mpn_key(part["model"]) == key for part in every.get("results") or [])
+
+    if (not strict and query and not result.get("error") and not search_args["lcsc_codes"]
+            and (result.get("total") == 0 or (not (result.get("mpn_matches") or {}).get("full")
+                                              and _misread_part_number(query, effective_query)))
+            and (named := db.get_by_mpn(query, full_text=False))
+            and (result.get("total") == 0 or (mpn_key(named[0]["model"]) == mpn_key(query.strip())
+                                              and not listed(mpn_key(query.strip()))))):
+        dropped_filters = [f.to_dict() for f in (search_args["spec_filters"] or []) if f not in explicit_filters]
+        search_args = {name: value for name, value in search_args.items() if name not in (
+            "connector_manufacturer", "connector_series", "gate_drive_v", "preferred_specs")}
+        search_args.update(
+            spec_filters=explicit_filters or None, subcategory_name=subcategory_name, subcategory_ids=None,
+            mounting_type=None, part_number=named[0]["model"])
+        if not (package or packages):
+            search_args.update(package=None, packages=None)
+        effective_query = part_number_text = named[0]["model"]
+        effective_subcategory_name, effective_subcategory_ids = subcategory_name, None
+        result = db.search(query=effective_query, **search_args)
+        if result.get("total"):
+            result["relaxed"] = {
+                **({"dropped_filters": dropped_filters} if dropped_filters else {}),
+                "reason": f"the query was looked up as a part number ({effective_query}), with no values read from it",
+            }
 
     searched_ids = effective_subcategory_ids or (
         [i for i in [subcategory_id or db.resolve_subcategory_name(effective_subcategory_name)] if i]
@@ -2596,6 +2738,8 @@ def jlc_search(
     return result
 
 
+_CERAMIC_CHIPS = "multilayer ceramic capacitors mlcc - smd/smt"
+
 # A filter the parser made from a value, but whose spec the part type doesn't list: what to try
 # instead, in order. A "3.3V level shifter" runs at 3.3V; a "4A high side switch" carries 4A.
 _PARSED_FILTER_FALLBACKS: dict[str, list[tuple[str, str]]] = {
@@ -2606,7 +2750,8 @@ _PARSED_FILTER_FALLBACKS: dict[str, list[tuple[str, str]]] = {
     "Resistance": [("Resistance Value (Ohms)", "="), ("Impedance @ Frequency", "="), ("RDS(on)", "<="),
                    ("DC Resistance(DCR)", "<=")],
     "Pin Structure": [("Holes Structure", "=")],  # female headers: 1x8P
-    "Frequency": [("Frequency - Center", "=")],  # SAW/ceramic filters, IR receivers: "SAW filter 162MHz"
+    # SAW/ceramic filters, IR receivers: "SAW filter 162MHz"; "RF switch 6GHz" covers 6GHz
+    "Frequency": [("Frequency - Center", "="), ("Frequency Range", "=")],
 }
 # Only for a value written with an ohm unit: in an inductor query "1m" may be 1mH and "1R0" 1.0uH
 _OHM_UNIT_FALLBACKS = {"RDS(on)", "DC Resistance(DCR)"}
@@ -2693,7 +2838,7 @@ def _fit_parsed_filters(
                               "the value was left out and is unverified",
                 })
             continue
-        if spec_filter.name in ("Module Flash", "Module PSRAM") or listed(spec_filter.name):
+        if spec_filter.name in PART_NUMBER_SPECS or listed(spec_filter.name):
             kept.append(spec_filter)
             continue
         label = f"{spec_filter.name} {spec_filter.operator} {spec_filter.value}"
@@ -2735,7 +2880,7 @@ def _explicit_filter_issues(
     issues = []
     available = None
     for f in filters:
-        if f.name in ("Module Flash", "Module PSRAM"):
+        if f.name in PART_NUMBER_SPECS:
             continue
         names = get_attribute_names(f.name)
         column = next((SPEC_TO_COLUMN[n][0] for n in [f.name, *names] if n in SPEC_TO_COLUMN), None)
@@ -2971,8 +3116,7 @@ async def jlc_get_part(lcsc: str | None = None, mpn: str | None = None, live: bo
             return reply
         if not results:
             if is_placeholder_mpn(mpn):
-                hint = (f"'{mpn.strip()}' is a BOM placeholder (part not fitted or not chosen), not a "
-                        "part number. Search by value and package with jlc_search instead.")
+                hint = _placeholder_hint(mpn)
             else:
                 hint = ("The local catalog only lists in-stock parts (stock >= 10). "
                         f"Try jlc_stock_check(query={json.dumps(mpn)}) for low or zero stock"
@@ -3009,7 +3153,7 @@ async def jlc_get_part(lcsc: str | None = None, mpn: str | None = None, live: bo
         raise RuntimeError("Client not initialized")
     code = lcsc.strip().upper()
     if not LCSC_CODE.fullmatch(code):  # no request, as get_part() makes none for it
-        return {"error": f"Part {lcsc} not found"}
+        return {"error": f"Part {lcsc} not found", **({"hint": _placeholder_hint(lcsc)} if is_placeholder_mpn(lcsc) else {})}
     if not live and (reply := await _part_from_database(code)) is not None:
         stats.count_lcsc_lookup("jlc_get_part", "snapshot")
         return _with_stored_lifecycle([reply])[0]
@@ -3851,7 +3995,7 @@ def _redact(message: str, *secrets: str) -> str:
 async def mouser_get_part(part_number: str) -> dict:
     """Mouser stock/prices/datasheets: for parts JLCPCB doesn't carry or when the user asks for Mouser.
     Lookups share a small daily limit across all users: batch up to 10 full part numbers; don't retry
-    a quota error. Answers cached up to 3 days. Check manufacturer on loose matches.
+    a quota error. Answers cached up to 3 days, misses 30. Check manufacturer on loose matches.
     For lifecycle use part_lifecycle; Mouser's unstated status doesn't establish absence of NRND.
 
     Args:

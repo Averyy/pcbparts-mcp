@@ -30,7 +30,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 from pcbparts_mcp.catalog_files import (
     PRICE_TIERS_FILE, pack_tiers, price_tiers_scraped_at, read_catalog, read_price_tiers, read_sold_out, unpack_tiers,
 )
-from pcbparts_mcp.mounting import english_package  # noqa: E402
+from pcbparts_mcp.mounting import catalog_mounting, english_package  # noqa: E402
 from pcbparts_mcp.parsers import (
     output_noise_vrms,
     parse_capacitance,
@@ -722,6 +722,7 @@ def _fill_tmp_and_swap(conn: sqlite3.Connection, data_dir: Path, db_path: Path, 
             attributes TEXT,
             pcba_type TEXT CHECK(pcba_type IN ('e', 's')),
             no_datasheet INTEGER,
+            mounting TEXT,
             {numeric_cols_sql}
         )
     """)
@@ -774,6 +775,8 @@ def _fill_tmp_and_swap(conn: sqlite3.Connection, data_dir: Path, db_path: Path, 
         if verbose:
             print(f"Loaded {len(subcats)} subcategories")
 
+    part_types = {row[0]: (row[1], row[2]) for row in conn.execute("SELECT id, name, category_name FROM subcategories")}
+
     # Load manifest for category slugs
     manifest_file = data_dir / "manifest.json"
     if manifest_file.exists():
@@ -806,7 +809,7 @@ def _fill_tmp_and_swap(conn: sqlite3.Connection, data_dir: Path, db_path: Path, 
 
         # Build column names for INSERT
         base_cols = ["lcsc", "mpn", "manufacturer", "package", "stock", "library_type",
-                     "subcategory_id", "price", "description", "attributes", "pcba_type", "no_datasheet"]
+                     "subcategory_id", "price", "description", "attributes", "pcba_type", "no_datasheet", "mounting"]
         all_cols = base_cols + ATTRIBUTE_COLUMN_NAMES
         placeholders = ", ".join(["?"] * len(all_cols))
         # OR IGNORE: a cross-category duplicate LCSC (same part under two categories) would
@@ -825,6 +828,8 @@ def _fill_tmp_and_swap(conn: sqlite3.Connection, data_dir: Path, db_path: Path, 
             if package != part.get("p"):
                 package_spellings.add((package, part["p"]))
 
+            subcategory, category = part_types.get(part.get("c"), (None, None))
+
             # Build row tuple
             row = [
                 part["l"],
@@ -838,6 +843,7 @@ def _fill_tmp_and_swap(conn: sqlite3.Connection, data_dir: Path, db_path: Path, 
                 part.get("d"),
                 json.dumps(attrs),
                 *pcba_columns(part),
+                catalog_mounting(package, category, subcategory, part.get("d")),
             ]
             # Add precomputed attribute values (None if not parsed)
             for col_name in ATTRIBUTE_COLUMN_NAMES:

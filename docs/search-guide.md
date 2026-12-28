@@ -95,10 +95,11 @@ Short names:
 
 | Category | Names |
 |----------|-------|
-| Capacitors | `mlcc`, `ceramic capacitor`, `electrolytic`, `tantalum`, `polymer capacitor` |
+| Capacitors | `mlcc`, `ceramic capacitor`, `leaded ceramic capacitor`, `electrolytic`, `tantalum`, `polymer capacitor`; values alone (`470uF 25V`) search ceramic chips first, then the other kinds; `X2 capacitor 275VAC 100nF` searches safety capacitors by class and AC voltage |
 | Resistors | `resistor`, `current sense resistor`, `resistor network`, `respack` |
 | Inductors | `inductor`, `ferrite bead` |
 | Diodes | `diode`, `schottky`, `zener`, `tvs`, `esd diode`, `rectifier` |
+| Surge protection | `varistor`, `mov` (`varistor 14mm 275VAC`: disc size, and AC rating or varistor voltage), `gas discharge tube` |
 | MOSFETs | `mosfet`, `n-channel mosfet`, `p-channel mosfet`, `nmos`, `pmos` |
 | Regulators | `ldo`, `buck`, `boost`, `buck-boost`, `dc-dc` |
 | Crystals | `crystal`, `oscillator`, `tcxo` |

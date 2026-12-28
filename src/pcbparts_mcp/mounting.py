@@ -1,6 +1,7 @@
 """Mounting type detection for electronic component packages."""
 
 import re
+from functools import lru_cache
 
 # Categories that are NOT PCB-mountable components - return "not_applicable" for these
 NON_PCB_CATEGORIES = frozenset({
@@ -42,7 +43,7 @@ SMD_PATTERNS = frozenset({
     "DO-214", "DO-218", "SMA", "SMB", "SMC",  # Diode SMD
     "SC-70", "SC-74", "SC-88", "SC-89",  # Small chip
     "LL-34", "LL-41", "MINIMELF", "MELF",  # Leadless cylindrical (MiniMELF)
-    "MC-306", "MC-146", "MC-156", "DT-26", "DT-38",  # SMD crystal packages
+    "MC-306", "MC-146", "MC-156",  # SMD crystal packages
     "CASE-",  # Tantalum capacitor SMD packages (CASE-A, CASE-B, CASE-C, etc.)
     "EIA-",  # EIA standard SMD packages (EIA-3216, etc.)
     "MBS", "MBF", "DBS",  # SMD bridge rectifiers (MBS = TO-269AA; also SMBF, TMBF, LMBS-1)
@@ -51,6 +52,7 @@ SMD_PATTERNS = frozenset({
     "TOLL", "HSOF", "POWERPAK", "POWERDI", "POWER-DI", "PRPAK",  # Power SMD (TOLL-8, PowerPAK1212-8)
     "SC70", "SC-59",  # Small chip without the SC- hyphen, and SC-59 (SOT-346)
     "WLP",  # Wafer-level packages (WLP-16)
+    "LFPAK", "SC-73", "SC-79", "SC-90", "TO-236", "DO-219",
     "DO-221",  # SMD power diodes (DO-221AC)
     "UMSB", "ABS",  # SMD bridge rectifiers
 })
@@ -67,14 +69,14 @@ SMD_FIRST_PATTERNS = (
 THROUGH_HOLE_PATTERNS = frozenset({
     "DIP", "PDIP", "CDIP", "CERDIP",  # Dual in-line
     "SIP",  # Single in-line
-    "TO-92", "TO-126", "TO-220", "TO-247", "TO-264", "TO-3",  # Power through-hole
+    "TO-92", "TO-126", "TO-220", "TO-251", "TO-247", "TO-264", "TO-3",  # Power through-hole
     "DO-41", "DO-35", "DO-201", "DO-15", "DO-27",  # Diode through-hole (axial)
     "DO-247", "P600",  # Through-hole power diodes (DO-247-2, axial P600)
     "TO-18", "TO-39", "TO-46", "TO-56",  # Metal-can photodiodes and laser diodes
     "PIN", "THT", "AXIAL", "RADIAL",  # Generic through-hole
     "PLUGIN",  # JLCPCB uses "Plugin" for through-hole parts
     "P=",  # Pitch specification (e.g., "P=2.54mm") indicates through-hole connectors
-    "HC-49", "HC-50", "HC-51", "HC-52",  # Crystal packages (through-hole)
+    "HC-49", "HC-50", "HC-51", "HC-52", "DT-26", "DT-38",  # Crystal packages (through-hole)
     "THROUGH HOLE", "THROUGH-HOLE",  # Explicit through-hole designation
     "PUSH-PULL",  # Push-pull headers are typically through-hole
     # Bridge rectifier packages (through-hole). MBS, MBF and DBS are SMD: see SMD_PATTERNS.
@@ -172,6 +174,24 @@ def detect_mounting_type(
 
     # No pattern matched - return unknown instead of guessing
     return "not_sure"
+
+
+@lru_cache(maxsize=None)
+def _mounting_from_package(package: str | None, category: str | None, subcategory: str | None) -> str:
+    return detect_mounting_type(package, category=category, subcategory=subcategory)
+
+
+def catalog_mounting(package: str | None, category: str | None, subcategory: str | None,
+                     description: str | None) -> str | None:
+    """The database's mounting column, which "SMD" and "through hole" in a query filter on: the package's
+    mounting, else what the description says (SMT standoffs are filed as hardware); None when neither does."""
+    mounting = _mounting_from_package(package, category, subcategory)
+    if mounting in ("not_sure", "not_applicable") and description:
+        if re.search(r"through[ -]hole|plugin", description, re.IGNORECASE):
+            return "through_hole"
+        if re.search(r"surface mount|\bsm[dt]\b", description, re.IGNORECASE):
+            return "smd"
+    return mounting if mounting in ("smd", "through_hole") else None
 
 
 # JLCPCB's English package field keeps some Chinese words and full-width characters: 2,975 parts

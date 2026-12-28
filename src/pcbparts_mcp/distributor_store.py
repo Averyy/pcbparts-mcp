@@ -4,7 +4,7 @@ Docker volume next to the EasyEDA and CSE stores).
 Two tables in one SQLite file:
 - answers: each part number's full answer (stock, prices, lifecycle), so asking again within
   MOUSER_CACHE_TTL / DIGIKEY_CACHE_TTL (3 days / a day) costs no request; a "not found" is kept
-  MOUSER_NOT_FOUND_TTL / DIGIKEY_NOT_FOUND_TTL (3 days). mouser_get_part, digikey_get_part and
+  MOUSER_NOT_FOUND_TTL / DIGIKEY_NOT_FOUND_TTL (30 and 3 days). mouser_get_part, digikey_get_part and
   part_lifecycle share these rows, so a part one of them fetched is free for the others.
 - lifecycle: each part's lifecycle as Mouser or DigiKey stated it, by maker and MPN (lifecycle.py),
   kept LIFECYCLE_TTL (60 days) when active; nrnd and last_time_buy LIFECYCLE_WINDING_DOWN_TTL (30

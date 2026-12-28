@@ -188,7 +188,7 @@ async def test_an_unknown_argument_names_the_tools_arguments_and_the_likely_one(
 
 
 async def test_common_mix_ups_get_advice():
-    assert "jlc_search only lists parts in stock" in await _error("jlc_search", {"query": "x", "in_stock": True})
+    assert "jlc_search only lists parts in stock" in await _error("jlc_search", {"query": "x", "in_stock": False})
     assert "use jlc_get_parts(parts=[...])" in await _error("jlc_stock_check", {"lcsc_codes": ["C1", "C2"]})
 
 
@@ -279,3 +279,18 @@ async def test_the_remaining_cases_get_advice():
     assert "use jlc_search(query=...)" in await _error("jlc_get_part", {"query": "10k resistor 0603"})
     assert "add SMD or through hole to query" in await _error("jlc_search", {"query": "x", "mounting_type": "vertical"})
     assert "use jlc_get_parts(parts=[...])" in await _error("jlc_stock_check", {"parts": '["C49242260","C5441768"]'})
+
+
+@pytest.mark.parametrize("tool, sent, read", [
+    ("jlc_get_parts", {"mpns": ["C1815"]}, {"parts": [{"mpn": "C1815"}]}),
+    ("part_lifecycle", {"mpn": "LM358P"}, {"parts": [{"mpn": "LM358P"}]}),
+    ("part_lifecycle", {"mpn": "LM358P", "manufacturer": "TI"}, {"parts": [{"mpn": "LM358P", "manufacturer": "TI"}]}),
+    ("jlc_search", {"keyword": "10uF", "in_stock": True}, {"query": "10uF"}),
+    ("jlc_get_part", {"lcsc_code": "C1525"}, {"lcsc": "C1525"}),
+    ("jlc_get_pinout", {"lcsc_id": "C8304"}, {"lcsc": "C8304"}),
+    ("jlc_stock_check", {"lcsc_codes": ["C1525"]}, {"query": "C1525"}),
+    ("jlc_search_help", {"query": "capacitor"}, {"subcategory": "capacitor"}),
+    ("mouser_get_part", {"part_number": ["LM358P", "NE555P"]}, {"part_number": "LM358P|NE555P"}),
+], ids=["parts", "lifecycle", "maker", "search", "get", "pinout", "stock", "help", "mouser"])
+def test_names_callers_send_are_read_as_the_tools_own(tool, sent, read):
+    assert server._with_argument_aliases(tool, sent) == read

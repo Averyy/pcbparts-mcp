@@ -1392,7 +1392,7 @@ class UsageStats:
                       "the requests counted in per_ip_refusals, in each UTC hour; both null on days before 0.10.1 "
                       "and, on the day it started, for the hours before that; not in totals. Each tool's calls = ok (found "
                       "something; for alternatives, verified replacements) + similar_only (only similar parts for manual "
-                      "comparison, no verified replacements) + not_found (worked, found nothing) + bad_request (the request was invalid) + "
+                      "comparison, no verified replacements; for board_search, only partial matches) + not_found (worked, found nothing) + bad_request (the request was invalid) + "
                       "rate_limited (a limit turned it away) + failed (something broke on this server or a service "
                       "it calls) + client_left (from 0.12.0: the caller disconnected, or a restart cut the call off), plus unsorted where shown (error replies from before 0.6.4, which weren't "
                       "sorted). callers counts distinct IPs, which isn't the number of people: hosted apps such "
