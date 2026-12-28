@@ -84,8 +84,7 @@ RELATED_LIMIT = 3
 
 _RENAMED = re.compile(r"\b(" + "|".join(sorted(RENAMED, key=len, reverse=True)) + r")\b")
 _UNAVAILABLE = re.compile(
-    r"\b(?:jlc_(?!search\b|get_parts?\b)\w+|mouser_get_part|digikey_get_part|part_lifecycle|"
-    r"cse_search|cse_get_kicad)\b|(?<!['\w])live(?!['\w])")
+    r"\b(?:jlc_(?!search\b|get_parts?\b)\w+|mouser_get_part|digikey_get_part|part_lifecycle)\b|(?<!['\w])live(?!['\w])")
 _ASIDE = re.compile(r"\s*\([^()]*\)")
 _PIECE = re.compile(r"(?<=[.;:!?])\s+")
 

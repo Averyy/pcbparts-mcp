@@ -601,7 +601,6 @@ class TestServerWiring:
         monkeypatch.setattr(server, "_distributor_quotas", {})
         monkeypatch.setattr(server, "_digikey_client", None)
         monkeypatch.setattr(server, "_client", None)
-        monkeypatch.setattr(server, "_cse_client", None)
         monkeypatch.setattr(server, "_distributor_store", None)
         async with httpx.AsyncClient(transport=httpx.ASGITransport(app=server.create_app()),
                                      base_url="http://localhost") as client:

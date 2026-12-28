@@ -174,8 +174,6 @@ def failed_texts(tool: str, outcome: str, reason: str | None, args: dict, conten
         text = args.get("lcsc") or args.get("mpn")
     elif tool == "jlc_get_pinout":
         text = args.get("lcsc") or args.get("uuid")
-    elif tool == "cse_get_kicad":
-        text = None if args.get("part_id") is not None else args.get("query")
     else:
         text = args.get(_PRIMARY.get(tool))
     if text is not None:

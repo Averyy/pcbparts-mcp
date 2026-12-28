@@ -216,7 +216,7 @@
         <main>
             <div class="zone">Legal</div>
             <h1>Privacy Policy</h1>
-            <p class="updated">Effective December 21, 2026</p>
+            <p class="updated">Effective December 28, 2026</p>
 
             <div class="summary">
                 <ul>
@@ -224,7 +224,7 @@
                     <li>We use what your AI assistant sends a tool (search text, part numbers, filters) to answer that call. We keep text from searches and lookups that found nothing or failed for 7 days to fix search.</li>
                     <li>We count popular search words once enough different callers use them. Usage counts and diagnostic records are private, except three totals our homepage shows: tool calls, estimated daily users and median response time.</li>
                     <li>Your IP address is used for rate limiting and abuse prevention. When you use us through a hosted AI app such as ChatGPT or claude.ai, the address we see is that company's server, not yours. Our logs keep it only in hourly summaries of Mouser and DigiKey lookups and of requests turned away by our rate limit, and it is never stored in our usage statistics.</li>
-                    <li>To answer some calls our server sends part numbers or search text, never your IP address, to JLCPCB, LCSC, EasyEDA, Mouser, DigiKey or SamacSys. Links in our answers open providers' sites; short datasheet links pass through this server and redirect there. Tool calls to the smaller PCB design server send nothing to these companies.</li>
+                    <li>To answer some calls our server sends part numbers or search text, never your IP address, to JLCPCB, LCSC, EasyEDA, Mouser or DigiKey. Links in our answers open providers' sites; short datasheet links pass through this server and redirect there. Tool calls to the smaller PCB design server send nothing to these companies.</li>
                     <li>We don't sell or share data for advertising, and we don't use it to train AI models.</li>
                 </ul>
             </div>
@@ -242,7 +242,7 @@
                 <li>JLCPCB, LCSC and EasyEDA answers are reused for up to 24 hours. They are held in memory only, so a server restart clears them.</li>
                 <li>Mouser and DigiKey answers (stock, prices and lifecycle) are stored on our server's disk by part number and reused for up to 3 days, whether or not the part was found. They hold only the part numbers asked and the distributors' answers.</li>
                 <li>Lifecycle statuses that Mouser and DigiKey state (for example active, not recommended for new designs, or obsolete) are stored on disk by manufacturer and part number for up to 90 days (a year when the status is obsolete), as are their answers that they don't list a part or give no usable status for it, and used to answer anyone who asks about that part. Each holds the part number, the manufacturer, the status, the distributor's wording and when it was checked.</li>
-                <li>SamacSys ComponentSearchEngine search text and results, and KiCad files, are stored on our server's disk: searches for up to one year (a week where some parts had no model), KiCad files with no end date. We also keep the part IDs and part numbers of models known from a stored search that couldn't be downloaded, until their files are stored. Arbitrary IDs aren't added to this list, and completed downloads aren't added again. None of it holds addresses.</li>
+                <li>SamacSys ComponentSearchEngine search results and KiCad files stored before we removed those lookups stay on our server's disk, with no fixed end date. Nothing new is added. None of it holds addresses.</li>
                 <li>EasyEDA answers about whether a part has a footprint are stored on disk with no fixed end date, since they rarely change. Each holds the part number, the answer, EasyEDA's symbol and footprint IDs, and when it was checked.</li>
                 <li>EasyEDA footprint pad positions, used to compare a replacement part's footprint with the original's, are stored on disk by footprint ID with no fixed end date, since footprints rarely change.</li>
             </ul>
@@ -282,9 +282,8 @@
                 <li><strong>JLCPCB and EasyEDA</strong> for live stock, pricing, part details and footprints</li>
                 <li><strong>LCSC</strong> for specifications and datasheets when JLCPCB lists none</li>
                 <li><strong>Mouser Electronics</strong> and <strong>DigiKey</strong> for part lookups</li>
-                <li><strong>SamacSys ComponentSearchEngine</strong> for ECAD models and KiCad files</li>
             </ul>
-            <p>The PCB design server at <code>https://pcbparts.dev/mcp-design</code> answers every tool call from our own databases, so it sends nothing to these providers and uses no Mouser, DigiKey or SamacSys lookups. The one exception isn't a tool call: opening a short datasheet link from its answers makes our server ask JLCPCB or LCSC for that file, as described below.</p>
+            <p>The PCB design server at <code>https://pcbparts.dev/mcp-design</code> answers every tool call from our own databases, so it sends nothing to these providers and uses no Mouser or DigiKey lookups. The one exception isn't a tool call: opening a short datasheet link from its answers makes our server ask JLCPCB or LCSC for that file, as described below.</p>
             <p>Our answers also contain links, such as datasheets, LCSC product pages, manufacturers' datasheets and reference-board sources on GitHub. Our short datasheet links (<code>pcbparts.dev/mcp/datasheet/…</code>) redirect to the PDF on JLCPCB's servers or, when JLCPCB has none, to the manufacturer's datasheet or LCSC's PDF. Opening any of these links connects your browser or AI assistant directly to that site, which then sees the address of whatever opened it: your own, or your AI app's server.</p>
             <p>Each provider handles the requests it receives under its own privacy policy. Our server runs on a rented virtual server whose hosting provider can technically access the machine. We may also disclose information if the law requires it.</p>
             <p>Your AI assistant (for example Claude, ChatGPT or Grok Build) is run by a separate company, and its own privacy policy covers your conversations with it.</p>
@@ -313,7 +312,7 @@
                         <tr><td>Application logs (request time, path and result; hourly lines with the top IP addresses for Mouser and DigiKey lookups and for rate-limit refusals; error details, which can include a rejected call's arguments, such as a part number)</td><td>Capped at about 30 MB, oldest entries overwritten first; cleared with each new release</td></tr>
                         <tr><td>Log file with the hourly lines, warnings and errors from those logs (no per-request lines; 50 MB per UTC day, messages limited to 2,000 characters)</td><td>Due for deletion 30 days after its UTC day ends; checked at startup and hourly, with retries after file errors even if logging to the file has stopped</td></tr>
                         <tr><td>In-memory answer caches</td><td>Reused for up to 24 hours; cleared on restart</td></tr>
-                        <tr><td>On-disk ECAD searches, KiCad files and the list of models known from a stored search that couldn't be downloaded (no user identifiers)</td><td>Searches up to one year (a week where some parts had no model), deleted at the next restart once expired; KiCad files have no fixed end date; a listed model until its files are stored</td></tr>
+                        <tr><td>On-disk ECAD searches and KiCad files from before we removed those lookups (no user identifiers)</td><td>No fixed end date; nothing new is added</td></tr>
                         <tr><td>On-disk EasyEDA footprint answers (part numbers, the answer, EasyEDA IDs, when checked; no user identifiers)</td><td>No fixed end date</td></tr>
                         <tr><td>On-disk EasyEDA footprint pads (footprint IDs and pad positions; no user identifiers)</td><td>No fixed end date</td></tr>
                         <tr><td>On-disk Mouser and DigiKey answers (part numbers and the distributors' answers; no user identifiers)</td><td>Reused for up to 3 days, whether or not the part was found; expired entries deleted within an hour</td></tr>

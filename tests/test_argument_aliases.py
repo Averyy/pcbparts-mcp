@@ -168,26 +168,6 @@ def test_jlc_stock_check_takes_an_offset_that_starts_a_page(given, expected):
     assert rename("jlc_stock_check", given) == expected
 
 
-@pytest.mark.parametrize("tool", ["cse_search", "cse_get_kicad"])
-@pytest.mark.parametrize("name", ["mpn", "part_number"])
-def test_cse_tools_take_the_part_number_names(tool, name):
-    assert rename(tool, {name: "LM358P"}) == {"query": "LM358P"}
-
-
-async def test_cse_get_kicad_takes_an_lcsc_code_by_its_mpn(monkeypatch):
-    class Db:
-        def get_by_lcsc(self, code):
-            return {"model": "LM358DR2G"} if code == "C7950" else None
-
-    async def run(pool, fn, *args):
-        return fn(*args)
-    monkeypatch.setattr(server, "get_db", lambda: Db())
-    monkeypatch.setattr(server, "run_db", run)
-    assert await server._cse_lcsc({"lcsc": "c7950"}) == {"query": "LM358DR2G"}
-    assert await server._cse_lcsc({"lcsc": "C99999999"}) == {"lcsc": "C99999999"}  # unknown: refused as before
-    assert await server._cse_lcsc({"lcsc": "C7950", "query": "X"}) == {"lcsc": "C7950", "query": "X"}
-
-
 def test_each_search_tool_takes_the_others_sort_word():
     assert server._sort_word("stock", "quantity")(" Quantity ") == "stock"
     assert server._sort_word("quantity", "stock")("STOCK") == "quantity"
@@ -251,11 +231,6 @@ def test_jlc_search_help_takes_the_search_tools_names():
     assert rename("jlc_search_help", {"category": "x", "category_name": "y"}) == {"category": "x", "category_name": "y"}
 
 
-async def test_cse_get_kicad_lcsc_outside_the_snapshot_says_what_to_send():
-    text = await _error("cse_get_kicad", {"lcsc": "C999999999999"})
-    assert "cse_get_kicad takes lcsc only for a part in the catalog snapshot" in text
-
-
 def test_unpaired_surrogates_become_replacement_characters():
     assert server._without_surrogates({"query": "a\ud800b", "parts": ["\udfff"], "n": 1}) == {
         "query": "a�b", "parts": ["�"], "n": 1}
@@ -273,7 +248,6 @@ async def test_a_surrogate_in_any_text_argument_is_an_ordinary_reply_not_a_faile
 
 # 0.10.7: names prod still refused under 0.10.6 (the log's "Invalid arguments" lines, 2026-11-22)
 @pytest.mark.parametrize(("tool", "given", "expected"), [
-    ("cse_get_kicad", {"cse_part_id": 1706540}, {"part_id": 1706540}),  # cse_search's own field name
     ("jlc_get_part", {"model": "NCEP039N10MD"}, {"mpn": "NCEP039N10MD"}),  # our replies' MPN field
     ("jlc_get_part", {"part_id": "C168076"}, {"lcsc": "C168076"}),
     ("jlc_get_part", {"query": "C129363"}, {"lcsc": "C129363"}),

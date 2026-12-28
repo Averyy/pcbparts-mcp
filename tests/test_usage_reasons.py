@@ -112,8 +112,6 @@ EMPTY = {"results": [], "total": 0}
 
 
 @pytest.mark.parametrize("content,reason", [
-    ({"error": "No ECAD model available for 'ABS10' by 'MDD' matching that part number. "
-               "Pass a candidate's cse_part_id as part_id to choose it explicitly.", "candidates": []}, "no_ecad_model"),
     ({"results": [], "total": 9}, "offset_past_end"),
     ({**EMPTY, **BLOCK}, "blocked_by_package"),
     ({**EMPTY, **TWO}, "blocked_by_several"),
@@ -147,28 +145,13 @@ EMPTY = {"results": [], "total": 0}
       "hint": "'C5' looks like an LCSC code: jlc"}, "lcsc_code_as_mpn"),
     ({"error": "Part C5 not found"}, "lcsc_not_found"),
     ({"error": "Part not found: 209"}, "part_not_found"),
-    ({"error": "No ECAD model available for 'X'"}, "no_ecad_model"),
-    ({"error": "No ECAD model available for part 999999999"}, "no_ecad_model"),
-    ({"error": "No KiCad files found in model archive for part 7"}, "no_kicad_in_archive"),
-])
+    ])
 def test_empty_reasons(content, reason):
     assert server._empty_reason(content) == reason
     assert reason in REASONS
 
 
 @pytest.mark.parametrize("message,reason", [
-    ("CSE model download failed (HTTP 404)", "cse_download_http_4xx"),
-    ("CSE model download failed (HTTP 503)", "cse_download_http_5xx"),
-    ("CSE model download failed (HTTP 302)", "cse_download_http"),
-    ("CSE model download failed (network/connection error)", "cse_download_network"),
-    ("CSE get_kicad failed. Check server logs for details.", "cse_lookup_failed"),
-    pytest.param("CSE is down, sorry: SamacSys isn't answering, so this server has paused its requests to it. "
-                 "Try again in 30 min.", "cse_down", id="cse_paused"),
-    pytest.param("CSE is down, sorry: SamacSys's search returned HTTP 503. Try again in a few minutes.", "cse_down",
-                 id="cse_search_5xx"),
-    pytest.param("CSE is down, sorry: SamacSys's model download couldn't be reached (connection failed). "
-                 "Try again in a few minutes.", "cse_down", id="cse_download_conn"),
-    ("CSE refused the model download for part 7: Error: access denied", "cse_download_refused"),
     ("JLCPCB blocked request with WAF challenge — try again later", "jlcpcb_waf"),
     ("JLCPCB returned an unreadable response — try again later", "jlcpcb_unavailable"),
     ("Something nobody expected", "unexpected_error"),

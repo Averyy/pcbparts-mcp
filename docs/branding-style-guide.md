@@ -8,7 +8,7 @@
 **MCP server name:** `pcbparts`
 **Tagline:** Electronic component search for AI coding tools
 
-We are an independent tool for hardware engineers, makers, and hobbyists. Not affiliated with JLCPCB, Mouser, DigiKey, or SamacSys — we provide a unified search layer on top of publicly available parts data.
+We are an independent tool for hardware engineers, makers, and hobbyists. Not affiliated with JLCPCB, Mouser, or DigiKey — we provide a unified search layer on top of publicly available parts data.
 
 ## Design Philosophy
 

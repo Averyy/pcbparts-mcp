@@ -186,20 +186,6 @@ async def test_a_call_cancelled_while_the_tool_runs_counts_once(monkeypatch):
         "calls": 1, "client_left": 1}
 
 
-async def test_a_call_cancelled_during_the_catalog_lookup_counts_once(monkeypatch):
-    entered = asyncio.Event()
-
-    async def looking(arguments):
-        entered.set()
-        await asyncio.Event().wait()
-
-    monkeypatch.setattr(server.mcp._lowlevel_server, "lifespan", no_startup)
-    monkeypatch.setattr(server, "_cse_lcsc", looking)
-    counts = await leaves_during("cse_get_kicad", {"lcsc": "C65028"}, entered)
-    assert {key: value for key, value in counts.items() if value and not key.endswith("ms")} == {
-        "calls": 1, "client_left": 1}
-
-
 def test_two_2026_apps_behind_one_address_are_both_counted(monkeypatch):
     async def board_get(slug: str) -> dict:
         return {}
@@ -277,3 +263,14 @@ def test_the_deploy_check_reports_a_failing_tool_call(monkeypatch):
         monkeypatch.setattr(check, "request", request)
         problem = check.main()
     assert problem is not None and problem.startswith("tools/call on /mcp answered")
+
+
+@pytest.mark.parametrize("tool", ["cse_search", "cse_get_kicad"])
+def test_a_removed_tool_says_why_and_what_to_use(tool):
+    with web() as client:
+        body, headers = request_2026("tools/list")
+        assert tool not in {listed["name"] for listed in message(client.post("/mcp", json=body, headers=headers))["result"]["tools"]}
+        for build in (request_2026, legacy):
+            body, headers = build("tools/call", {"name": tool, "arguments": {"query": "LM358P"}})
+            reply = json.dumps(message(client.post("/mcp", json=body, headers=headers)))
+            assert "It was removed" in reply and "datasheet_pdf" in reply and "componentsearchengine.com/library/kicad" in reply

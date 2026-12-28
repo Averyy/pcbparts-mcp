@@ -463,35 +463,6 @@ async def test_status_counting_failure_does_not_change_request(monkeypatch):
     assert await _sent("cse", request()) == "reply"
 
 
-@pytest.mark.parametrize("method", ["search", "model"])
-async def test_cse_sent_cancellation(monkeypatch, method):
-    from pcbparts_mcp import cse
-
-    clock = Clock()
-    monkeypatch.setattr(stats, "usage", stats.UsageStats(clock=clock))
-    monkeypatch.setattr(cse, "CSE_USER", "user")
-    monkeypatch.setattr(cse, "CSE_PASS", "pass")
-    started = asyncio.Event()
-
-    async def pending(request):
-        started.set()
-        await asyncio.Event().wait()
-
-    client = cse.CSEClient(clock=clock)
-    client._http = httpx.AsyncClient(transport=httpx.MockTransport(pending))
-    task = asyncio.create_task(client.search("TEST1") if method == "search" else client.get_kicad(part_id=1))
-    try:
-        await started.wait()
-    finally:
-        task.cancel()
-        with pytest.raises(asyncio.CancelledError):
-            await task
-        await client.close()
-    counts = day()
-    assert counts["upstream_status"] == {"cse": {"cancelled": 1}}
-    assert sum(counts["upstream_status"]["cse"].values()) == counts["upstream"]["cse"]["sent"] == 1
-
-
 def test_failed_minutes_fake_clock(caplog):
     clock = Clock()
     usage = stats.UsageStats(clock=clock)
@@ -637,43 +608,6 @@ async def test_shutdown_flushes_failed_minute(monkeypatch, caplog):
         async with Client(server.mcp):
             usage.record_call("jlc_get_part", "failed", 1, reason="jlcpcb_unavailable")
     assert "Failed tool calls 2026-10-17 21:15 UTC: jlc_get_part jlcpcb_unavailable 1" in caplog.messages
-
-
-@pytest.mark.parametrize("error,label", [(httpx.ReadTimeout("url"), "timeout"),
-                                         (httpx.ConnectError("url"), "connection"),
-                                         (None, "5xx")], ids=["timeout", "conn", "http5"])
-async def test_cse_status_search_and_model(monkeypatch, error, label):
-    from pcbparts_mcp import cse
-
-    monkeypatch.setattr(cse, "CSE_RATE_LIMIT", 0)
-    monkeypatch.setattr(cse, "CSE_USER", "user")
-    monkeypatch.setattr(cse, "CSE_PASS", "pass")
-
-    def reply(request):
-        if error:
-            raise error
-        return httpx.Response(503)
-
-    async def no_wait(seconds):
-        pass
-
-    client = cse.CSEClient(sleep=no_wait, monotonic=lambda: 0.0)
-    client._http = httpx.AsyncClient(transport=httpx.MockTransport(reply))
-    try:
-        with pytest.raises(ValueError):
-            await client.search("ZZQ9981XK")
-        result = await client.get_kicad(part_id=1)
-        # 0.10.16: a dropped connection or a 5xx says SamacSys is down; a timeout proves nothing
-        assert result["error"].startswith("CSE model download failed" if label == "timeout" else "CSE is down, sorry: ")
-        paused = client._outage_since is not None
-    finally:
-        await client.close()
-    # A dropped connection or a 5xx is sent once more, a timeout isn't. The download, a second call, is
-    # sent once (two failures in a row: no retry); its outage then pauses requests (0.10.15: outages on
-    # two calls), a timeout doesn't
-    sent = 2 if label == "timeout" else 3
-    assert day()["upstream_status"] == {"cse": {label: sent}}
-    assert day()["upstream"]["cse"]["sent"] == sent and paused is (label != "timeout")
 
 
 async def test_real_server_registers_parameters_and_bad_arguments():

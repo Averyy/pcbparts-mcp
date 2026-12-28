@@ -599,7 +599,7 @@ class TestServerWiring:
                 await client.call_tool("board_get", {"slug": 5, "nope": True})
             with pytest.raises(ToolError):
                 await client.call_tool("not_a_tool", {})
-            assert len(stats.usage.tools) == 17
+            assert len(stats.usage.tools) == 15
         day = stats.usage.summary()["days"][0]
         assert day["tools"]["get_design_rules"]["ok"] == 1
         assert day["tools"]["digikey_get_part"]["failed"] == 1  # not configured: this server can't do it
@@ -877,22 +877,7 @@ ERROR_REPLIES = {
     "Design rules are not available.": "failed",
     "Categories not loaded": "failed",
     "Categories not loaded. Server may still be starting up.": "failed",
-    "CSE client not initialized": "failed",
-    "CSE credentials not configured. Set CSEARCH_USER and CSEARCH_PASS in environment.": "failed",
-    "CSE authentication failed. Check CSEARCH_USER and CSEARCH_PASS.": "failed",
-    "CSE model download failed (HTTP {})": "failed",
-    "CSE model download failed (network/connection error)": "failed",
-    "CSE model download too large ({} bytes, max {})": "failed",
-    "CSE returned invalid zip file": "failed",
-    "CSE refused the model download for part {}: {}": "failed",
-    "SamacSys's daily model download limit for this shared server is used up; the KiCad model couldn't be downloaded. {} KiCad files pcbparts already has stored still work.": "rate_limited",
-    "CSE search failed. Check server logs for details.": "failed",
-    "CSE get_kicad failed. Check server logs for details.": "failed",
     # 0.10.16: SamacSys down (reason cse_down); before, "CSE search failed: SamacSys isn't answering, ..."
-    "CSE is down, sorry: SamacSys isn't answering, so this server has paused its requests to it. Try again in {}.": "failed",
-    "CSE is down, sorry: {} Try again in {}.": "failed",
-    "CSE is down, sorry: SamacSys's model download couldn't be reached (connection failed). Try again in {}.": "failed",
-    "CSE is down, sorry: SamacSys's model download returned HTTP {}. Try again in {}.": "failed",
     "Mouser API key not configured. Set MOUSER_API_KEY in environment.": "failed",
     "DigiKey API credentials not configured. Set DIGIKEY_CLIENT_ID and DIGIKEY_CLIENT_SECRET in environment.": "failed",
     "Mouser part lookup failed: {}": "failed",
@@ -924,7 +909,6 @@ ERROR_REPLIES = {
     "Category ID {} not found": "bad_request",
     "Invalid subcategory: '{}' is in {}, not {}; give a subcategory of that category, or only one of them": "bad_request",
     "Must provide subcategory_id or subcategory_name": "bad_request",
-    "Must provide either query or part_id": "bad_request",
     "Must provide either lcsc or mpn": "bad_request",
     "Must provide either lcsc or uuid": "bad_request",
     "Query too long (max 500 characters)": "bad_request",
@@ -957,11 +941,6 @@ ERROR_REPLIES = {
     "Part {} not found": "not_found",
     "Board '{}' not found": "not_found",
     "No part found in the local snapshot for MPN '{}'": "not_found",
-    "No parts found for '{}'": "not_found",
-    "No ECAD model available for '{}'": "not_found",
-    "No ECAD model available for '{}'{} matching that part number. Pass a candidate's cse_part_id as part_id to choose it explicitly.": "not_found",
-    "No ECAD model available for part {}": "not_found",
-    "No KiCad files found in model archive for part {}": "not_found",
     "No EasyEDA symbol available for {}": "not_found",
     "No EasyEDA symbol UUID for {}": "not_found",
 }

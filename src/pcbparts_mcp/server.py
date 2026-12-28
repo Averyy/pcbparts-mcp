@@ -45,12 +45,12 @@ from .config import (
     DB_STUCK_WAIT_SECONDS, CONFIG_WARNINGS, LIVE_FALLBACK_SECONDS,
     HTTP_HOST, HTTP_PORT, DATASHEET_LINK_BASE, LOG_PATH, LOG_KEEP_DAYS, DEFAULT_MIN_STOCK, MAX_PAGE_SIZE, MAX_SEARCH_OFFSET,
     MOUSER_API_KEY, MOUSER_DAY_START_HOUR, DIGIKEY_CLIENT_ID, DIGIKEY_CLIENT_SECRET,
-    DIGIKEY_CLIENT_ID_2, DIGIKEY_CLIENT_SECRET_2, MOUSER_EXTRA_API_KEYS, MOUSER_KEY_WARNINGS, CSE_LOGIN_WARNINGS,
+    DIGIKEY_CLIENT_ID_2, DIGIKEY_CLIENT_SECRET_2, MOUSER_EXTRA_API_KEYS, MOUSER_KEY_WARNINGS,
     DISTRIBUTOR_DAILY_LIMIT, DISTRIBUTOR_DAILY_PER_ADDRESS, DISTRIBUTOR_BLOCKED_ADDRESSES, DIGIKEY_PER_MINUTE,
     MOUSER_PER_MINUTE, MAX_ALTERNATIVES,
     clamp_limit, MAX_LIST_PARAM_ITEMS, MAX_MEASURE_ITEMS, MAX_REQUEST_BODY_BYTES,
     ALLOWED_HOSTS, DIRECTORY_MCP_PATH, EASYEDA_STORE_PATH, DISTRIBUTOR_QUOTA_PATH, USAGE_STATS_PATH,
-    CSE_STORE_PATH, DISTRIBUTOR_STORE_PATH, LIFECYCLE_MAX_PARTS, GET_PARTS_MAX_ITEMS, GET_PARTS_MAX_MATCHES,
+    DISTRIBUTOR_STORE_PATH, LIFECYCLE_MAX_PARTS, GET_PARTS_MAX_ITEMS, GET_PARTS_MAX_MATCHES,
     CALL_LOG_DIR, STATS_TOKEN,
 )
 from .mcpkit import (
@@ -64,7 +64,6 @@ from .extensions import ExtensionContext, extension_failed, load_digikey_ext
 from .digikey import DigiKeyClient, DigiKeyError
 from .distributor_store import DistributorStore
 from .lifecycle import Entry, LifecycleLookup, Reading, STATUSES, makers_match, utc_text
-from .cse import CSEClient, CSEDown, CSEUnavailable
 from .mounting import english_package
 from .db_worker import (BOARD_POOL, COMPONENT_POOL, LOOKUP_POOL, RULES_POOL, SENSOR_POOL, database_pressure, offload,
                         run_db)
@@ -96,7 +95,6 @@ logger = logging.getLogger(__name__)
 _client: JLCPCBClient | None = None
 _mouser_client: MouserClient | None = None
 _digikey_client: DigiKeyClient | None = None
-_cse_client: CSEClient | None = None
 # Mouser/DigiKey answers and lifecycle readings, shared by both clients and part_lifecycle
 _distributor_store: DistributorStore | None = None
 _distributor_stored: tuple[float, dict[str, Any] | None] = (float("-inf"), None)  # (time.monotonic(), counts)
@@ -120,7 +118,6 @@ def _caller_tallies() -> list:
     return tallies
 _easyeda_seeded = 0  # rows in the seed table, counted at startup (components.db doesn't change)
 _easyeda_stored: tuple[float, int | None] = (float("-inf"), None)  # (time.monotonic(), store size)
-_cse_stored: tuple[float, dict[str, int] | None] = (float("-inf"), None)  # (time.monotonic(), store counts)
 # Requests the per-IP rate limit turned away, per IP, logged as one line for each hour that had any
 # with the five most-refused IPs (the only place refused IPs appear; /mcp/stats counts them without
 # IPs; the privacy page describes the line)
@@ -148,7 +145,7 @@ _health_clock: Callable[[], float] = time.time  # epoch seconds; replaced in tes
 @asynccontextmanager
 async def lifespan(app):
     """Manage client lifecycle, build DB, and load categories on startup."""
-    global _client, _mouser_client, _digikey_client, _cse_client, _categories, _easyeda_seeded, _easyeda_stored
+    global _client, _mouser_client, _digikey_client, _categories, _easyeda_seeded, _easyeda_stored
     global _distributor_store, _distributor_stored, _price_tiers_info, _snapshot_as_of, _address_daily
     _client = JLCPCBClient(easyeda_store_path=EASYEDA_STORE_PATH or None)
     for warning in CONFIG_WARNINGS:  # settings that weren't usable, and the value used instead
@@ -320,16 +317,6 @@ async def lifespan(app):
     logger.info(f"Usage stats: {f'kept in {USAGE_STATS_PATH}' if USAGE_STATS_PATH else 'memory only'}")
     minute_task = asyncio.create_task(_every_minute())
 
-    # CSE client always available (no API key needed); model downloads need a SamacSys login.
-    # The warnings name ignored login variables, never a user or password.
-    for warning in CSE_LOGIN_WARNINGS:
-        logger.warning(warning)
-    _cse_client = CSEClient(store_path=CSE_STORE_PATH or None)
-    cse_counts = await asyncio.to_thread(_cse_client.store_counts)
-    logger.info("CSE client initialized: " + (
-        f"{cse_counts['searches']:,} searches and {cse_counts['kicad']:,} KiCad parts stored in {CSE_STORE_PATH}"
-        if cse_counts is not None else "no store (memory only)") + f"; {_cse_client.login_count()} download login(s)")
-
     yield
 
     minute_task.cancel()
@@ -353,8 +340,6 @@ async def lifespan(app):
         logger.exception("Usage stats: couldn't flush failed calls")
     await stats.usage.save_async()
     await call_log.recorder.flush(shutdown=True)
-    if _cse_client:
-        await _cse_client.close()
     if _distributor_store:
         _distributor_store.close()
         _distributor_store = None
@@ -536,6 +521,11 @@ mcp = Server(
     on_connect=_count_connect,
     on_modern_client=_count_modern_client,
 )
+mcp.removed_tools = dict.fromkeys(
+    ("cse_search", "cse_get_kicad"),
+    "It was removed: SamacSys lookups were very slow, often failed, and often found no part or KiCad model after the "
+    "wait. Datasheets: jlc_get_part's datasheet_pdf. KiCad models: register free with SamacSys and download them there: "
+    "https://componentsearchengine.com/library/kicad")
 
 
 def _exception_outcome(error: BaseException) -> str:
@@ -765,16 +755,12 @@ class UsageStatsMiddleware(CallMiddleware):
 # distributor tools take the same thing, and digikey_get_part's was product_number until 0.10.3
 # (clients with that name built in keep working); the two batch tools name their list differently,
 # and jlc_get_parts was also sent lcsc_codes and identifiers (2026-11-21, 5 calls in a morning).
-# Renamed before the arguments are validated, so the tool list shows one name. 0.10.6: the CSE
-# tools take the part number as query, which callers send as the other tools' names.
+# Renamed before the arguments are validated, so the tool list shows one name.
 ARGUMENT_ALIASES: dict[str, dict[str, tuple[str, ...]]] = {
     "mouser_get_part": {"part_number": ("product_number", "mpn", "query")},
     "digikey_get_part": {"part_number": ("product_number", "mpn", "query")},
     "jlc_get_parts": {"parts": ("lcsc", "lcsc_codes", "identifiers", "codes")},
     "jlc_stock_history": {"lcsc": ("parts",)},
-    "cse_search": {"query": ("mpn", "part_number")},
-    # 0.10.7: cse_search's rows name the ID cse_part_id, and callers pass it back by that name
-    "cse_get_kicad": {"query": ("mpn", "part_number"), "part_id": ("cse_part_id",)},
     # the search tools' names, the other way round from VALUE_ALIASES' category/subcategory
     "jlc_search_help": {"category": ("category_name", "category_id"),
                         "subcategory": ("subcategory_name", "subcategory_id")},
@@ -922,25 +908,6 @@ def _with_argument_aliases(tool: str, arguments: Any) -> Any:
     return arguments
 
 
-async def _cse_lcsc(arguments: Any) -> Any:
-    """cse_get_kicad(lcsc=...): every other part tool takes lcsc, so it's looked up in the catalog
-    snapshot and searched by its MPN and maker. A code the snapshot lacks is left for validation to refuse."""
-    if not isinstance(arguments, dict) or "lcsc" not in arguments or arguments.get("query") or arguments.get("part_id"):
-        return arguments
-    code = arguments["lcsc"]
-    if not (isinstance(code, str) and _LCSC_CODE_ARG.fullmatch(code.strip())):
-        return arguments
-    part = await run_db(LOOKUP_POOL, get_db().get_by_lcsc, code.strip().upper())
-    model = (part or {}).get("model")
-    if not model:
-        return arguments
-    resolved = {("query" if key == "lcsc" else key): (model if key == "lcsc" else value)
-                for key, value in arguments.items()}
-    if not resolved.get("manufacturer") and part.get("manufacturer"):
-        resolved["manufacturer"] = part["manufacturer"]
-    return resolved
-
-
 _ARG_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]{0,39}")
 _ERROR_ITEMS_SHOWN = 5  # unknown names (and other problems) an argument error lists
 
@@ -951,9 +918,6 @@ _UNKNOWN_ARGUMENT_ADVICE = {
     ("jlc_search", "mounting_type"): "jlc_search reads mounting from the query: add SMD or through hole to query.",
     ("jlc_get_part", "query"): "jlc_get_part looks up one part by lcsc (an LCSC code) or mpn; to search by words or "
                                "values use jlc_search(query=...).",
-    # _cse_lcsc took every lcsc it could: this one is malformed or not in the catalog snapshot
-    ("cse_get_kicad", "lcsc"): "cse_get_kicad takes lcsc only for a part in the catalog snapshot (searched by its "
-                               "MPN); for any other part give its MPN as query.",
 }
 _LIST_ADVICE = ("{tool} runs one search (query); for many parts at once use jlc_get_parts(parts=[...]), "
                 "up to 50 LCSC codes or MPNs.")
@@ -1011,15 +975,6 @@ class ArgumentAliasMiddleware(CallMiddleware):
         start = time.monotonic()
         try:
             arguments = _with_argument_aliases(context.name, _without_surrogates(context.arguments))
-            if context.name == "cse_get_kicad":
-                # Before UsageStatsMiddleware (inside this one) names the call: its catalog read
-                # counts under the tool in db_jobs, not as background work
-                tool_token = _observe("start tool", stats.current_tool.set, _counted_tool(context.name))
-                try:
-                    arguments = await _cse_lcsc(arguments)
-                finally:
-                    if tool_token is not None:
-                        _observe("reset tool", stats.current_tool.reset, tool_token)
             if arguments is not context.arguments:
                 context = context.with_(arguments=arguments)
         except asyncio.CancelledError as error:
@@ -2995,9 +2950,13 @@ async def jlc_get_part(lcsc: str | None = None, mpn: str | None = None, live: bo
             return dict(_CONTROL_CHARACTERS)
         db = get_db()
         match_info: dict[str, Any] = {}
-        results = await run_db(COMPONENT_POOL, db.get_by_mpn, mpn, match_info=match_info, with_prices=True)
         gone_info: dict[str, Any] = {}
-        gone = await run_db(COMPONENT_POOL, db.get_sold_out_by_mpn, mpn, match_info=gone_info, with_prices=True)
+
+        def look_up() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+            return (db.get_by_mpn(mpn, match_info=match_info, with_prices=True),
+                    db.get_sold_out_by_mpn(mpn, match_info=gone_info, with_prices=True))
+
+        results, gone = await run_db(COMPONENT_POOL, look_up)
         kind, listed, info, matched = _mpn_answer(mpn, results, match_info, gone, gone_info)
         if kind == "gone":
             listed = _with_stored_lifecycle(listed)
@@ -4121,93 +4080,6 @@ async def part_lifecycle(parts: list[PartsItem] | dict[str, Any] | str) -> dict:
 
 @mcp.tool(
     annotations=ToolAnnotations(
-        title="CSE Search (ECAD Models)",
-        readOnlyHint=True,
-        destructiveHint=False,
-        idempotentHint=True,
-        openWorldHint=True,
-    )
-)
-async def cse_search(
-    query: str,
-    limit: int = 5,
-) -> dict:
-    """Find SamacSys ECAD/3D models; formats unconfirmed. Use cse_get_kicad for KiCad files.
-    Slow (about 15 s, longer when busy; cached). Datasheets: jlc_get_part's datasheet_pdf;
-    part search: jlc_search; EasyEDA availability: jlc_get_part (live=true if unknown).
-
-    Args:
-        query: MPN/keyword, e.g. "LM358P"; max 500 characters.
-        limit: Results; default 5, range 1-10.
-    """
-    if not _cse_client:
-        return {"error": "CSE client not initialized"}
-    if query and len(query) > 500:
-        return {"error": "Query too long (max 500 characters)"}
-
-    limit = clamp_limit(limit, 10)
-
-    try:
-        result = await _cse_client.search(query)
-        # Return a new dict to avoid mutating the cached result
-        return {
-            "results": result["results"][:limit],
-            "total": result["total"],
-        }
-    except CSEUnavailable as e:  # paused after failures in a row: logged once by the client, not per call
-        return e.error
-    except CSEDown as e:  # SamacSys's outage, which the reply says: not an error of this server's
-        logger.warning(f"CSE search failed: {type(e).__name__}: {e}")
-        return e.error
-    except Exception as e:
-        logger.error(f"CSE search failed: {type(e).__name__}: {e}")
-        return {"error": "CSE search failed. Check server logs for details."}
-
-
-@mcp.tool(
-    annotations=ToolAnnotations(
-        title="Get KiCad Symbol & Footprint",
-        readOnlyHint=True,
-        destructiveHint=False,
-        idempotentHint=True,
-        openWorldHint=True,
-    )
-)
-async def cse_get_kicad(
-    query: str | None = None,
-    part_id: int | None = None,
-    manufacturer: str | None = None,
-) -> dict:
-    """Get SamacSys KiCad symbol/footprint text. Slow (search about 15 s, then download; cached).
-    Uses the server's own SamacSys account; shared daily download limits apply.
-    Datasheets: jlc_get_part's datasheet_pdf; EasyEDA availability: jlc_get_part (live=true if unknown).
-
-    Args:
-        query: MPN, e.g. "LM358P"; max 500 characters; default null; provide query or part_id.
-        part_id: cse_part_id from cse_search; default null; nonzero ID wins, skips search.
-        manufacturer: Maker filter for query; default null (any).
-    """
-    if not _cse_client:
-        return {"error": "CSE client not initialized"}
-
-    if not query and not part_id:
-        return {"error": "Must provide either query or part_id"}
-    if query and len(query) > 500:
-        return {"error": "Query too long (max 500 characters)"}
-
-    try:
-        return await _cse_client.get_kicad(query=query, part_id=part_id, manufacturer=manufacturer)
-    except CSEDown as e:  # SamacSys's outage, which the reply says: not an error of this server's
-        logger.warning(f"CSE get_kicad failed: {type(e).__name__}: {e}")
-        return e.error
-    except Exception as e:
-        logger.error(f"CSE get_kicad failed: {type(e).__name__}: {e}")
-        return {"error": "CSE get_kicad failed. Check server logs for details."}
-
-
-
-@mcp.tool(
-    annotations=ToolAnnotations(
         title="Sensor Recommend",
         readOnlyHint=True,
         destructiveHint=False,
@@ -4439,20 +4311,6 @@ def _easyeda_footprint_counts() -> dict[str, int | None] | None:
     return {"seeded": _easyeda_seeded, "stored": stored}
 
 
-async def _cse_store_counts() -> dict[str, int] | None:
-    """Stored CSE searches and KiCad parts, refreshed at most every HEALTH_STORE_COUNT_TTL. None
-    with no usable store (memory only) or before startup."""
-    global _cse_stored
-    if _cse_client is None:
-        return None
-    counted_at, counts = _cse_stored
-    now = time.monotonic()
-    if now - counted_at >= HEALTH_STORE_COUNT_TTL:
-        counts = await asyncio.to_thread(_cse_client.store_counts)
-        _cse_stored = (now, counts)
-    return counts
-
-
 def _distributor_store_counts() -> dict[str, Any] | None:
     """Stored Mouser/DigiKey answers and lifecycle readings, refreshed at most every
     HEALTH_STORE_COUNT_TTL. None before startup."""
@@ -4514,7 +4372,6 @@ async def health(request):
         "service": "pcbparts-mcp",
         "version": __version__,
         "easyeda_footprints": _easyeda_footprint_counts(),
-        "cse_stored": await _cse_store_counts(),
         "distributor_stored": _distributor_store_counts(),
         "database_pressure": pressure,
         "platform_ranges": _platform_ranges_info,

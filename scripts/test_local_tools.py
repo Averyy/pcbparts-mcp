@@ -399,31 +399,6 @@ async def main():
             print("  skipped: authenticated stats did not confirm DigiKey API credentials")
 
         # ============================================================
-        # 9. cse_search (ComponentSearchEngine)
-        # ============================================================
-        print("\n--- cse_search ---")
-
-        await test_tool(session, "CSE search", "cse_search", {
-            "query": "LM358",
-            "limit": 3,
-        }, [no_error(), results_not_empty()])
-
-        # ============================================================
-        # 10. cse_get_kicad
-        # ============================================================
-        print("\n--- cse_get_kicad ---")
-
-        r = await test_tool(session, "CSE get KiCad by query", "cse_get_kicad", {
-            "query": "LM358P",
-        }, [
-            lambda r: None if r.get("kicad_symbol") or "error" in r else "missing kicad_symbol",
-        ])
-        if r.get("kicad_symbol"):
-            print(f"    (got {len(r['kicad_symbol'])} chars of .kicad_sym)")
-        elif r.get("error"):
-            print(f"    ({r['error'][:80]})")
-
-        # ============================================================
         # Edge cases & validation
         # ============================================================
         print("\n--- Edge cases ---")

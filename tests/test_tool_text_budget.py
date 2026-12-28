@@ -20,8 +20,6 @@ TEXT_CAPS = {
     "mouser_get_part": 475,
     "digikey_get_part": 375,
     "part_lifecycle": 425,
-    "cse_search": 350,
-    "cse_get_kicad": 500,
     "sensor_recommend": 675,
     "get_design_rules": 275,
     "board_search": 600,

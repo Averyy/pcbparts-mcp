@@ -23,12 +23,11 @@ from pcbparts_mcp import client as client_module
 from pcbparts_mcp import server, stats
 from pcbparts_mcp.cache import CallerTally, Cooldown, Pacer, SlidingWindowBudget
 from pcbparts_mcp.client import DatasheetLinkBusy, JLCPCBClient
-from pcbparts_mcp.cse import CSEClient
 from pcbparts_mcp.digikey import DigiKeyClient
 from pcbparts_mcp.easyeda_store import FootprintAnswer
 from pcbparts_mcp.mouser import MouserClient, MouserError
 from pcbparts_mcp.stats import (
-    EXTENSION_UPSTREAM_SOURCES, PARTS_ASKED, REFUSAL_GROUPS, UPSTREAM_EVENTS, UPSTREAM_SOURCES, UPSTREAM_STATUS_SOURCES,
+    EXTENSION_UPSTREAM_SOURCES, PARTS_ASKED, REFUSAL_GROUPS, RETIRED_UPSTREAM_SOURCES, UPSTREAM_EVENTS, UPSTREAM_SOURCES, UPSTREAM_STATUS_SOURCES,
     UsageStats,
 )
 
@@ -367,59 +366,6 @@ class TestEasyEDA:
         assert await client.footprint_pads("d" * 32) == (None, "cooldown")
         assert land.sent == 1
         assert upstream() == {"easyeda_pads": counts(sent=1, cached=1, rate_limited=2)}
-
-
-class TestCSE:
-    async def test_searches_and_downloads(self, monkeypatch):
-        import io
-        import zipfile
-
-        from pcbparts_mcp import cse as cse_module
-
-        monkeypatch.setattr(cse_module, "CSE_RATE_LIMIT", 0)
-        monkeypatch.setattr(cse_module, "CSE_STATUS_RETRY_DELAY", 0)
-        monkeypatch.setattr(cse_module, "CSE_USER", "user")
-        monkeypatch.setattr(cse_module, "CSE_PASS", "pass")
-        archive = io.BytesIO()
-        with zipfile.ZipFile(archive, "w") as zf:
-            zf.writestr("P1/KiCad/P1.kicad_sym", "(kicad_symbol_lib)")
-        part = {"PartNo": "P1", "Manuf": "TI", "PartID": 1, "ECAD_M": "https://componentsearchengine.com/m?partID=1",
-                "Has3D": "N", "Quality": 3, "PinCount": 8}
-        statuses = ["F0R0", "Success"]  # CSE's first answer for a new query isn't always "Success"
-
-        def answer(request: httpx.Request) -> httpx.Response:
-            if "partID" in str(request.url):
-                return httpx.Response(200, content=archive.getvalue())
-            return httpx.Response(200, json={"status": statuses.pop(0), "parts": [part]})
-
-        client = CSEClient()
-        client._http = httpx.AsyncClient(transport=httpx.MockTransport(answer))
-        await client.search("LM358P")  # asked twice: two requests
-        await client.search("lm358p")
-        await client.get_kicad(part_id=1)
-        await client.get_kicad(part_id=1)
-        await client.close()
-        assert upstream() == {"cse": counts(sent=3, cached=2)}
-
-    async def test_a_counter_raising_doesnt_break_a_search(self, monkeypatch):
-        """Review 2026-11-18: cse.py called the counter unguarded, so a counter fault failed the lookup."""
-        from pcbparts_mcp import cse as cse_module
-
-        class Broken(stats.UsageStats):
-            def _day(self, date=None):
-                raise RuntimeError("counter broke")
-
-        monkeypatch.setattr(stats, "usage", Broken())
-        monkeypatch.setattr(cse_module, "CSE_RATE_LIMIT", 0)
-        part = {"PartNo": "P1", "Manuf": "TI", "PartID": 1, "Has3D": "N", "Quality": 3, "PinCount": 8}
-        client = CSEClient()
-        client._http = httpx.AsyncClient(transport=httpx.MockTransport(
-            lambda request: httpx.Response(200, json={"status": "Success", "parts": [part]})))
-        try:
-            assert (await client.search("LM358P"))["total"] == 1
-            assert (await client.search("LM358P"))["total"] == 1  # cached: counted too
-        finally:
-            await client.close()
 
 
 class TestMouserHTTP:
@@ -808,7 +754,7 @@ class TestWiring:
                 bad.append(f"{file}: {ast.unparse(node)}")
         assert bad == []
         # and every source is counted somewhere, except the ones only an optional extension sends
-        assert used == set(UPSTREAM_SOURCES) - set(EXTENSION_UPSTREAM_SOURCES)
+        assert used == set(UPSTREAM_SOURCES) - {*EXTENSION_UPSTREAM_SOURCES, *RETIRED_UPSTREAM_SOURCES}
 
     def test_parts_asked_names_a_distributor(self):
         found = {node.args[0].value for _, _, node in self._calls({"record_parts_asked", "count_parts_asked"})
@@ -823,4 +769,4 @@ class TestWiring:
                 continue
             assert isinstance(source, ast.Constant) and source.value in UPSTREAM_STATUS_SOURCES
             used.add(source.value)
-        assert used == set(UPSTREAM_STATUS_SOURCES) - set(EXTENSION_UPSTREAM_SOURCES)
+        assert used == set(UPSTREAM_STATUS_SOURCES) - {*EXTENSION_UPSTREAM_SOURCES, *RETIRED_UPSTREAM_SOURCES}

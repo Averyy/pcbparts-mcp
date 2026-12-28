@@ -127,10 +127,9 @@ def test_excluded_not_found_but_all_failed(reason):
     ("jlc_find_alternatives", {"lcsc": "C2"}, "C2"),
     ("jlc_get_pinout", {"uuid": "uuid"}, "uuid"), ("jlc_get_pinout", {"lcsc": "C3", "uuid": "uuid"}, "C3"),
     ("digikey_get_part", {"part_number": "x"}, "x"),
-    ("cse_get_kicad", {"query": "q"}, "q"), ("cse_get_kicad", {"query": "q", "part_id": 1}, None),
     ("get_design_rules", {"topic": "usb"}, "usb"), ("board_get", {"slug": "board"}, "board"),
     ("jlc_stock_history", {"lcsc": "C4"}, None), ("jlc_search_help", {"subcategory": "x"}, None),
-], ids=[f"p{i}" for i in range(17)])
+], ids=[f"p{i}" for i in range(15)])
 def test_primary_text(tool, args, text):
     result = list(call_log.failed_texts(tool, "failed", "exception", args, {}))
     assert result == ([] if text is None else [("exception", text)])
