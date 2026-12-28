@@ -7,7 +7,7 @@ from typing import Any
 
 from ..alternatives import DIMENSION_SPEC_FIELDS, SPEC_PARSERS
 from ..parsers import (
-    RESISTANCE_MATCH_TOLERANCE, parse_current, parse_memory_size, parse_resistance, parse_temp_range,
+    RESISTANCE_MATCH_TOLERANCE, parse_current, parse_frequency, parse_length_mm, parse_memory_size, parse_resistance, parse_temp_range,
     parse_temperature, parse_voltage,
 )
 from .mpn import LCSC_CODE
@@ -17,7 +17,7 @@ from .spec_filter import (
     COLOR_SHADES,
     CONNECTOR_FILTER_COLUMNS,
     LIST_SPECS,
-    RANGE_SPECS,
+    LISTED_AS_TEXT, NOMINAL_RANGE_SPECS, RANGE_SPECS,
     TEMPERATURE_RANGE_ATTRIBUTES,
     ConnectorFilter,
     BatterySizeFilter,
@@ -411,30 +411,17 @@ def build_manufacturers_clause(manufacturers: list[str]) -> tuple[str, list[str]
     return f"AND LOWER(manufacturer) IN ({', '.join('LOWER(?)' for _ in names)})", names
 
 
-def build_mounting_type_clause(mounting_type: str | None) -> tuple[str, list[str]]:
-    """Build mounting type filter clause.
-
-    Filters based on description text containing mounting type keywords.
-    JLCPCB descriptions use "Through Hole" or "Surface Mount" terminology.
-
-    Args:
-        mounting_type: "Through Hole", "SMD", or None
-
-    Returns:
-        Tuple of (sql_clause, params)
-    """
-    if not mounting_type:
+def build_mounting_type_clause(mounting_type: str | None, column: bool = True) -> tuple[str, list[str]]:
+    """Mounting filter clause ("Through Hole" or "SMD"), on the mounting column (mounting.catalog_mounting).
+    column=False: a database built before 0.13.1, where only the description's words can tell."""
+    kind = {"through hole": "through_hole", "tht": "through_hole", "through-hole": "through_hole",
+            "smd": "smd", "surface mount": "smd", "smt": "smd"}.get((mounting_type or "").lower())
+    if not kind:
         return "", []
-
-    mounting_lower = mounting_type.lower()
-    if mounting_lower in ("through hole", "tht", "through-hole"):
-        # Match "Through Hole" or "Plugin" (JLCPCB's term for THT)
-        return "AND (description LIKE ? OR description LIKE ?)", ["%Through Hole%", "%Plugin%"]
-    elif mounting_lower in ("smd", "surface mount", "smt"):
-        # Match "Surface Mount" or "SMD" in description
-        return "AND (description LIKE ? OR description LIKE ?)", ["%Surface Mount%", "%SMD%"]
-
-    return "", []
+    if column:
+        return "AND mounting = ?", [kind]
+    words = ["%Through Hole%", "%Plugin%"] if kind == "through_hole" else ["%Surface Mount%", "%SMD%"]
+    return "AND (description LIKE ? OR description LIKE ?)", words
 
 
 _SUPPLY_RANGE_NAMES = frozenset({"supply voltage", "voltage - supply", "voltage - supply(vcca)",
@@ -591,6 +578,8 @@ def _numeric_parser(spec_name: str, attr_names: list[str]) -> Any:
     """The parser for a spec's values, or None. "Impedance @ Frequency" is registered as "special"."""
     if spec_name.lower() == "impedance @ frequency":
         return _parse_impedance_ohms
+    if spec_name.lower() == "frequency range":
+        return parse_frequency
     for name in attr_names:
         parser = SPEC_PARSERS.get(name)
         if callable(parser):
@@ -600,7 +589,7 @@ def _numeric_parser(spec_name: str, attr_names: list[str]) -> Any:
 
 def _is_range_spec(spec_name: str, attr_names: list[str]) -> bool:
     """Compared range by range. A short name with its own column (Vout) keeps the column: exact."""
-    if spec_name in RANGE_SPECS:
+    if spec_name in RANGE_SPECS or spec_name in NOMINAL_RANGE_SPECS:
         return True
     return spec_name not in SPEC_TO_COLUMN and any(name in RANGE_SPECS for name in attr_names)
 
@@ -841,6 +830,24 @@ def build_spec_filter_clauses(
                 ignored.append({"filter": f"{spec_filter.name} {spec_filter.operator} {spec_filter.value}",
                                 "reason": "memory size could not be parsed"})
             continue
+        if spec_filter.name == "Disc Diameter":
+            target = _filter_value(parse_length_mm, spec_filter.value)
+            if target is not None:
+                sql_clauses.append("AND subcategory_id IN (SELECT id FROM subcategories WHERE lower(name) = 'varistors')")
+                post_filter_metadata.append((spec_filter, {spec_filter.name}, parse_length_mm, target))
+            else:
+                ignored.append({"filter": f"{spec_filter.name} {spec_filter.operator} {spec_filter.value}",
+                                "reason": 'use a size in mm ("14mm")'})
+            continue
+        if spec_filter.name == "Safety Class" and spec_filter.operator == "=":
+            for safety_class in re.findall(r"[XY]\d", spec_filter.value.upper()) or [spec_filter.value]:
+                sql_clauses.append("AND EXISTS (SELECT 1 FROM json_each(components.attributes) j "
+                                   "WHERE json_extract(j.value, '$[0]') = 'Ratings' AND "
+                                   "instr(',' || replace(json_extract(j.value, '$[1]'), '、', ',') || ',', ?) > 0) "
+                                   "AND subcategory_id IN (SELECT id FROM subcategories WHERE lower(name) IN "
+                                   "('safety capacitors', 'film capacitors', 'polypropylene film capacitors (cbb)'))")
+                params.append(f",{safety_class},")
+            continue
         # An explicit count or pitch ("Number of Pins = 6P") reads listings as parsed ones do: "6" and
         # "6P" alike; a composite ("2P (3P Missing 1P)") stays unmatched, a value it can't read is text
         if (type(spec_filter) is SpecFilter and spec_filter.operator == "="
@@ -940,6 +947,8 @@ def build_spec_filter_clauses(
         # Fall back to LIKE patterns for specs without pre-computed columns (or a value the column's
         # parser can't read: "Noise <= 50uVpp" is reported as unreadable, not as a text spec)
         parser = _numeric_parser(spec_filter.name, attr_names) or (column_info[1] if column_info else None)
+        if spec_filter.operator == "=" and spec_filter.name in LISTED_AS_TEXT and re.search(r"[~、]", spec_filter.value):
+            parser = None
         is_impedance_at_freq = spec_filter.name.lower() == "impedance @ frequency"
 
         parsed_value = None

@@ -12,10 +12,12 @@ import pytest
 import pcbparts_mcp.server as server
 from pcbparts_mcp.db import get_db
 from pcbparts_mcp.parsers import (
+    parse_freq_bands,
     parse_capacitance_max, parse_current, parse_isolation_voltage, parse_frequency, parse_inductance, parse_length_mm, parse_memory_size,
-    parse_power, parse_q_factor, parse_resistance, parse_voltage,
+    parse_numeric_range, parse_power, parse_q_factor, parse_resistance, parse_varistor_disc_mm, parse_voltage,
 )
 from pcbparts_mcp.search.engine import _range_passes
+from pcbparts_mcp.search.mpn import is_placeholder_mpn
 from pcbparts_mcp.subcategory_aliases import SUBCATEGORY_ALIASES, SUBCATEGORY_GROUPS
 
 from conftest import require_stocked
@@ -2798,3 +2800,170 @@ class TestPaging:
         kept = server._keep_part_number_matches(retry, "ABC123", limit=2, offset=1)
         assert [p["model"] for p in kept["results"]] == ["ABC123-B", "ABC123-C"]
         assert kept["total"] == 3 and kept["page_info"]["offset"] == 1
+
+
+@pytest.mark.parametrize("mpn", ["KT-0603R", "B3U-1000P", "ICM-42688-P", "TQ2-5V", "35ZLH680MHFC10X23", "XC-IPX-SMA-10"])
+async def test_a_part_number_that_looks_like_a_value_is_found(mpn):
+    require_stocked(mpns=(mpn,))
+    result = await server.jlc_search(query=mpn, limit=10)
+    assert mpn in [part["model"] for part in result["results"]]
+
+
+async def test_a_part_number_that_looks_like_a_value_keeps_the_callers_filters():
+    require_stocked(mpns=("KT-0603R",))
+    result = await server.jlc_search(query="KT-0603R", spec_filters=[{"name": "Emitted Color", "op": "=", "value": "Blue"}])
+    assert "KT-0603R" not in [part["model"] for part in result["results"]]
+
+
+async def test_sizes_and_values_that_are_also_a_part_number_stay_a_normal_search():
+    require_stocked(mpns=("1.25-3P",))
+    result = await server.jlc_search(query="1.25-3P", limit=5)
+    assert result["total"] > 100 and "part number" not in str(result.get("relaxed"))
+
+
+@pytest.mark.parametrize("query, subcategory", [
+    ("25mhz 12pf 3225", "Crystals"),
+    ("32.768khz 12.5pf", "Crystals"),
+    ("27pf 13.56mhz 0603", "Multilayer Ceramic Capacitors MLCC - SMD/SMT"),
+    ("fuse holder 5x20", "Fuseholders"),
+    ("5x20 fuse", "Disposable fuses"),
+    ("mf52 10k 3950", "NTC Thermistors"),
+    ("10k b3950 0402", "NTC Thermistors"),
+    ("10k 0603 1%", "Chip Resistor - Surface Mount"),
+    ("spdt rf switch 6ghz", "RF Switches"),
+    ("mov 275vac", "Varistors"),
+    ("10uf 25v x2", "Multilayer Ceramic Capacitors MLCC - SMD/SMT"),
+    ("gas discharge tube 90v", "Gas Discharge Tube Arresters (GDT)"),
+    ("heatsink", "Heat sink / cooling fin"),
+    ("magnetometer", "3D Magnetic Sensors"),
+    ("2s battery protection ic", "Battery Management"),
+])
+async def test_values_and_words_pick_the_part_type(query, subcategory):
+    result = await server.jlc_search(query=query, limit=10)
+    assert result["results"] and {part["subcategory"] for part in result["results"]} == {subcategory}
+
+
+@pytest.mark.parametrize("query, word", [
+    ("10pf 2.4ghz", "Capacitors"),
+    ("100nf 1mhz", "Capacitors"),
+    ("22pf 16mhz ceramic", "Capacitors"),
+    ("100nf 50v 0603 x2 capacitors", "Capacitors"),
+    ("x1 capacitor 18pf 0402", "Capacitors"),
+    ("10uf 25v x2 caps", "Capacitors"),
+    ("adc with internal voltage reference", "ADC"),
+    ("comparator with voltage reference", "Comparators"),
+    ("mosfet with heatsink", "MOSFETs"),
+    ("smd switch", "Switch"),
+])
+async def test_the_ordinary_meaning_of_a_search_wins(query, word):
+    result = await server.jlc_search(query=query, limit=20)
+    assert result["results"]
+    for part in result["results"]:
+        assert word in part["subcategory"] and part["subcategory"] != "Safety Capacitors", part
+
+
+async def test_a_series_named_after_a_part_number_is_not_the_reference_type():
+    result = await server.jlc_search(query="tl431 series voltage reference", limit=20)
+    assert result["total"] > 20 and all("431" in part["model"] for part in result["results"])
+
+
+async def test_a_whole_listed_range_finds_the_parts_that_list_it():
+    result = await server.jlc_search(
+        subcategory_name="Varistors", spec_filters=[{"name": "Varistor Voltage", "op": "=", "value": "423V~517V"}], limit=50)
+    assert result["total"] > 20 and {part["specs"]["Varistor Voltage"] for part in result["results"]} == {"423V~517V"}
+
+
+async def test_cylinder_crystals_are_through_hole():
+    result = await server.jlc_search(query="32.768khz through hole crystal", limit=50)
+    assert {"DT-26", "DT-38"} & {part["package"] for part in result["results"]}
+
+
+async def test_rf_switches_cover_the_frequency_asked_for():
+    result = await server.jlc_search(query="spdt rf switch 6ghz", limit=20)
+    for part in result["results"]:
+        low, high = parse_freq_bands(part["specs"]["Frequency range"])[0]
+        assert low <= 6e9 * 1.01 and high >= 6e9 * 0.99
+
+
+@pytest.mark.parametrize("query, farads, volts", [("470uf 25v", 470e-6, 25), ("22uf 250v", 22e-6, 250)])
+async def test_values_no_ceramic_chip_has_find_other_capacitors(query, farads, volts):
+    result = await server.jlc_search(query=query, limit=20)
+    assert result["results"] and "other kinds of capacitor" in result["relaxed"]["reason"]
+    for part in result["results"]:
+        assert parse_capacitance_max(part["specs"]["Capacitance"]) == pytest.approx(farads, rel=0.02)
+        assert parse_voltage(part["specs"]["Voltage Rating"]) >= volts
+
+
+async def test_a_varistor_is_matched_by_its_nominal_or_ac_voltage():
+    result = await server.jlc_search(query="varistor 430v", limit=50)
+    assert result["results"]
+    for part in result["results"]:
+        low, high = parse_numeric_range(part["specs"]["Varistor Voltage"], parse_voltage)
+        assert (low + high) / 2 == pytest.approx(430, rel=0.011) or parse_voltage(part["specs"]["Maximum AC Volts"]) == 430
+
+
+async def test_a_varistor_has_the_disc_size_asked_for():
+    result = await server.jlc_search(query="varistor 14mm 275vac", limit=50)
+    assert result["results"]
+    for part in result["results"]:
+        size = parse_varistor_disc_mm(part["model"]) or parse_length_mm(part["specs"]["Diameter (φD)"])
+        assert size == pytest.approx(14, rel=0.01) and "275V" in part["specs"]["Maximum AC Volts"]
+
+
+@pytest.mark.parametrize("query", ["x2 capacitor 275vac 100nf", "100nf x2 275v capacitor"])
+async def test_a_safety_capacitor_has_the_class_voltage_and_value_asked_for(query):
+    result = await server.jlc_search(query=query, limit=50)
+    assert result["results"]
+    for part in result["results"]:
+        assert "X2" in part["specs"]["Ratings"] and _range_passes(part["specs"]["Voltage(AC)"], parse_voltage, ">=", 275)
+        assert parse_capacitance_max(part["specs"]["Capacitance"]) == pytest.approx(100e-9, rel=0.02)
+
+
+async def test_a_voltage_reference_has_the_output_asked_for():
+    result = await server.jlc_search(query="5v series voltage reference", limit=20)
+    assert result["results"]
+    assert all(_range_passes(part["specs"]["Output Voltage"], parse_voltage, "=", 5) for part in result["results"])
+    assert parse_voltage(result["results"][0]["specs"]["Output Voltage"]) == 5
+
+
+@pytest.mark.parametrize("query, mounting", [
+    ("100nf leaded ceramic capacitor", "through_hole"), ("1n4148 through hole", "through_hole"), ("bc547 through hole", "through_hole"), ("ao3400 smd", "smd")])
+async def test_mounting_comes_from_the_package(query, mounting):
+    result = await server.jlc_search(query=query, limit=20)
+    assert result["results"] and {part["mounting_type"] for part in result["results"]} == {mounting}
+
+
+@pytest.mark.parametrize("text", ["-", "DNP", "none (bare pad)", "N/A (plated mounting hole)", "PCB pad, no part",
+                                  "TBD (drawing)", "M2_mount_hole", "TP_1mm", "JST_XH_generic_TBD"])
+async def test_a_bom_row_without_a_part_is_answered_without_asking_jlcpcb(monkeypatch, text):
+    class NoRequests:
+        def __getattr__(self, name):
+            raise AssertionError(f"asked JLCPCB: {name}")
+    monkeypatch.setattr(server, "_client", NoRequests())
+    result = await server.jlc_stock_check(query=text)
+    assert result["results"] == [] and "BOM placeholder" in result["hint"]
+
+
+@pytest.mark.parametrize("text", ["NC7SZ04", "NA555", "N/A-55", "PAD-100", "TBD62083AFG", "TP1.25", "电容",
+                                  "DNP, LM358DR2G", "None LED driver"])
+def test_part_numbers_and_words_are_not_bom_placeholders(text):
+    assert not is_placeholder_mpn(text)
+
+
+async def test_a_note_after_the_part_number_is_left_out_when_nothing_matches_with_it(monkeypatch):
+    asked = []
+
+    class Live:
+        async def search(self, query, **filters):
+            asked.append(query)
+            found = [{"lcsc": "C1", "model": query, "stock": 5}] if query == "1N5822" else []
+            return {"results": found, "total": len(found), "page": 1, "per_page": 20, "total_pages": 1, "has_more": False}
+    monkeypatch.setattr(server, "_client", Live())
+    result = await server.jlc_stock_check(query="1N5822 (Schottky 3 A 40 V)")
+    assert result["results"][0]["model"] == "1N5822" and "1N5822" in result["note"]
+    asked.clear()
+    assert (await server.jlc_stock_check(query="BM13B-GHS-TBT(LF)(SN)"))["results"] == []
+    assert asked == ["BM13B-GHS-TBT(LF)(SN)"]
+    asked.clear()
+    assert (await server.jlc_stock_check(query="SOT-23-5, 3.3V LDO"))["results"] == []
+    assert asked == ["SOT-23-5, 3.3V LDO"]

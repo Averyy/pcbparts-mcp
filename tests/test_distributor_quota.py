@@ -1048,11 +1048,19 @@ class TestMouserBatches:
         sent, handler = self.recording()
         client = MouserClient(api_key="k", quota=q)
         client._client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
-        for bad in ("AB", "LM358P|AB", "X" * 41):
+        for bad in ("AB", "AB|C1", "X" * 41):
             assert "must be 3-40 characters" in (await client.get_part(bad))["error"]
         for empty in ("", " | "):
             assert (await client.get_part(empty))["error"] == "Give at least one Mouser or manufacturer part number."
         assert sent == [] and q.status()["used_today"] == 0
+
+    async def test_a_batch_leaves_out_numbers_of_a_bad_length(self, clock):
+        sent, handler = self.recording()
+        client = MouserClient(api_key="k", quota=quota(clock, name="Mouser"))
+        client._client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
+        reply = await client.get_part("LM358P|AB")
+        assert reply["not_sent"] == {"AB": "length"} and "AB" in reply["not_found"]
+        assert len(sent) == 1 and "error" not in reply
 
     async def test_spaces_are_trimmed_and_identical_batches_cached(self, clock):
         q = quota(clock, name="Mouser")

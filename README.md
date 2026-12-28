@@ -207,7 +207,7 @@ A Mouser API key is free from Mouser's API hub, and DigiKey client credentials f
 | `CALL_LOG_DIR` | `/app/cache/call-log` in Docker; else empty | Private call records and failed-search text; empty disables both |
 | `CALL_LOG_DAYS` | `30` | UTC days of call records to keep, including today (minimum 1) |
 | `FAILED_QUERY_DAYS` | `7` | UTC days of failed-search text to keep, including today (minimum 1) |
-| `FAILED_QUERY_CAP` | `5000` | Distinct failed-search entries per UTC day (minimum 1) |
+| `FAILED_QUERY_CAP` | `50000` | Distinct failed-search entries per UTC day (minimum 1); past it, each tool can still add up to 1/25 of it |
 | `CALL_LOG_MAX_ROWS` | `1000000` | Call-log rows admitted per UTC day, including refusal summaries (minimum 1) |
 | `EASYEDA_STORE_PATH` | `/app/cache/easyeda.db` in Docker | EasyEDA footprint answers |
 | `DISTRIBUTOR_STORE_PATH` | `/app/cache/distributor.db` in Docker | Mouser/DigiKey answers and lifecycle readings |

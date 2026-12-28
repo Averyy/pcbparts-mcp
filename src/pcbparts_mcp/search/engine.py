@@ -15,7 +15,7 @@ from ..mosfet import rds_gate_min_json, rds_on_at_drive
 from ..alternatives import SPEC_PARSERS, DIMENSION_SPEC_FIELDS
 from ..parsers import (
     RESISTANCE_MATCH_TOLERANCE, parse_dimensions_from_package, parse_esp32_module_memory, parse_frequency,
-    parse_numeric_range, parse_resistance, parse_voltage, parse_impedance_at_freq,
+    parse_numeric_range, parse_resistance, parse_varistor_disc_mm, parse_voltage, parse_impedance_at_freq,
 )
 from ..subcategory_aliases import (
     CATEGORY_NOT_FOUND_HINT, SUBCATEGORY_NOT_FOUND_HINT,
@@ -24,7 +24,7 @@ from ..subcategory_aliases import (
     find_similar_subcategories as _find_similar_subcategories,
 )
 from .spec_filter import (
-    CONNECTOR_COLUMN_NAMES, FUSE_ATTRIBUTE_MAP, RANGE_SPECS, FuseFilter, PostFilterGroup, PostFilterMetadata, SpecFilter,
+    CONNECTOR_COLUMN_NAMES, FUSE_ATTRIBUTE_MAP, NOMINAL_RANGE_SPECS, RANGE_SPECS, FuseFilter, PostFilterGroup, PostFilterMetadata, SpecFilter,
     connector_orientation, connector_value, dropout_at_load, dropout_at_load_json, dropout_loads,
     get_attribute_names, switch_circuit,
 )
@@ -176,6 +176,13 @@ def _passes_post_filters(
                 return False
             continue
 
+        if spec_filter.name in NOMINAL_RANGE_SPECS:
+            listed = [parse_numeric_range(value, parser) for name, value in part_specs.items() if name in attr_names_set]
+            if not any(_range_passes(f"{(low + high) / 2}V", parser, spec_filter.operator, target_value)
+                       for low, high in listed if low is not None and high is not None):
+                return False
+            continue
+
         part_value = None
         for attr_name, attr_value in part_specs.items():
             if attr_name in attr_names_set:
@@ -288,6 +295,7 @@ class PostFilterPredicate:
                 for entry in ([item] if not isinstance(item, PostFilterGroup)
                               else [entry for _, _, branch in item.alternatives for entry in branch])]
         self.module_memory = any(f.name in ("Module Flash", "Module PSRAM") for f, *_ in flat)
+        self.disc = any(f.name == "Disc Diameter" for f, *_ in flat)
 
     def passes(self, attributes, package, mpn, subcategory, eligibility) -> bool:
         try:
@@ -300,6 +308,9 @@ class PostFilterPredicate:
                 specs["Module Flash"] = f"{flash}MB"
             if psram is not None:
                 specs["Module PSRAM"] = f"{psram}MB"
+        if self.disc:
+            size = parse_varistor_disc_mm(mpn)
+            specs["Disc Diameter"] = f"{size:g}mm" if size else specs.get("Diameter (φD)", "-")
         eligible = iter(eligibility)
         metadata = [PostFilterGroup([branch for branch in item.alternatives if next(eligible)])
                     if isinstance(item, PostFilterGroup) else item for item in self.metadata]
@@ -382,6 +393,7 @@ class SearchEngine:
         }
         self._connector_columns = CONNECTOR_COLUMN_NAMES <= columns
         self._mosfet_gate_column = "rds_gate_min_v" in columns
+        self._mounting_column = "mounting" in columns
         self._temperature_columns = {"temp_min_c", "temp_max_c"} <= columns
         self._sort_spec_subcategories: dict[str, tuple[dict[str, Any], ...]] = {}
         self._subcategories = subcategories
@@ -604,7 +616,7 @@ class SearchEngine:
 
         # Mounting type filter
         if mounting_type:
-            mount_sql, mount_params = build_mounting_type_clause(mounting_type)
+            mount_sql, mount_params = build_mounting_type_clause(mounting_type, self._mounting_column)
             if mount_sql:
                 sql_parts.append(mount_sql)
                 count_parts.append(mount_sql)

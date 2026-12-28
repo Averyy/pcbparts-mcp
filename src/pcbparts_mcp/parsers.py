@@ -656,6 +656,18 @@ def impedance_at_freq_match(orig: str, cand: str) -> bool:
     return imp_ok and freq_ok
 
 
+_DISC = r"(05|07|10|14|20|25|32|34|40|53)"
+_VARISTOR_DISC = re.compile(
+    rf"(?<!\d)(5|7|{_DISC[1:-1]})D(?=[-\d]|$)|(?<=[KLM])D{_DISC}(?!\d)|^(?:TVR|FNR-?|TND|TMOV|VDR[SH]|ERZ-?[EV]|B722){_DISC}"
+    rf"|^S{_DISC}K\d|^V{_DISC}[EHPSX]\d", re.IGNORECASE)
+
+
+def parse_varistor_disc_mm(mpn: str | None) -> float | None:
+    """Disc size in a leaded varistor's part number: 14 in 14D431K, 431KD14, FNR-14K431 and S14K275."""
+    match = _VARISTOR_DISC.search(mpn or "")
+    return float(next(size for size in match.groups() if size)) if match else None
+
+
 _ESP32_MEMORY_PATTERN = re.compile(
     r"^ESP32(?:-[A-Z0-9]+)*-N(\d+)(?:R(\d+))?(?:[A-Z0-9]*)(?:$|-)", re.IGNORECASE
 )

@@ -1,5 +1,6 @@
 """Main parser for smart natural language queries."""
 
+import itertools
 import re
 from dataclasses import dataclass, field, replace
 from typing import Any
@@ -7,7 +8,7 @@ from typing import Any
 from ..search.spec_filter import BatterySizeFilter, ConnectorFilter, ScopedTextFilter, SpecFilter, switch_circuit
 from ..search.spec_sort import SpecSort, extract_sort_phrase
 from ..subcategory_aliases import (
-    BATTERY_HOLDER_SUBCATEGORIES, _BATTERY_HOLDER_WORDS, _POWER_MUX_WORDS, SUBCATEGORY_GROUPS, can_bus_query,
+    BATTERY_HOLDER_SUBCATEGORIES, _BATTERY_HOLDER_WORDS, _POWER_MUX_WORDS, LEADED_CERAMICS, SUBCATEGORY_GROUPS, can_bus_query,
 )
 from .packages import extract_package, extract_package_choices
 from .values import ExtractedValue, extract_values, normalize_value_notation, value_digits
@@ -148,6 +149,9 @@ def parse_smart_query(query: str, *, strict: bool = False, subcategory_hint: str
         detected["unsupported_negation"] = negated.group(0)
 
     # Step 1: Extract model number (if present, it becomes the primary search term)
+    if (subcategory_hint or "").lower() == "varistors" or re.search(r"\b(?:varistors?|mov)\b", remaining, re.IGNORECASE):
+        remaining = _AC_VOLTS.sub(r"\1V", remaining)
+    remaining = _safety_capacitor(remaining, subcategory_hint, result, detected)
     model, remaining = extract_model_number(remaining)
     if model:
         result.model_number = model
@@ -230,6 +234,10 @@ def parse_smart_query(query: str, *, strict: bool = False, subcategory_hint: str
         result.package = detected["package"] = "QFN"
         detected.setdefault("semantic", []).append(f"{chip.group(0)} (-> QFN package: the chip, not a module)")
         remaining = re.sub(r"\s+", " ", _ESP32_CHIP_WORDS.sub(" ", remaining)).strip()
+    if (not subcategory and not subcategory_hint and not result.subcategory and not model
+            and (plain := re.fullmatch(r"(?:(micro|push|reset|momentary)[\s-]*)?switch(?:es)?", remaining.strip(), re.IGNORECASE))):
+        matched_keyword = {None: "switch", "micro": "micro switch"}.get(plain[1] and plain[1].lower(), "push switch")
+        subcategory, remaining = SUBCATEGORY_GROUPS[matched_keyword][0], ""
     if subcategory:
         result.subcategory = subcategory
         detected["component_type"] = matched_keyword
@@ -294,6 +302,13 @@ def parse_smart_query(query: str, *, strict: bool = False, subcategory_hint: str
             result.subcategory = through_hole
             detected["subcategory"] = through_hole
 
+    if ((result.subcategory or "").lower() == "multilayer ceramic capacitors mlcc - smd/smt"
+            and (matched_keyword or "").lower() not in ("capacitor", "capacitors")
+            and (mounting_type == "Through Hole" or re.search(r"\bradial\b", remaining, re.IGNORECASE))):
+        result.subcategory, result.subcategories = LEADED_CERAMICS[0], list(LEADED_CERAMICS)
+        detected["subcategory"], detected["subcategories"] = result.subcategory, result.subcategories
+        remaining = re.sub(r"\s+", " ", re.sub(r"\bradial\b", " ", remaining, flags=re.IGNORECASE)).strip()
+
     # "SMA edge mount connector": the words around the series name a coax connector
     if coax_series and not result.subcategory and not subcategory_hint:
         result.subcategory = _COAX
@@ -344,6 +359,15 @@ def parse_smart_query(query: str, *, strict: bool = False, subcategory_hint: str
             r"\b(?:chargers?|charging\s+ic|charge\s+controller)\b", query, re.IGNORECASE):
         result.spec_filters.append(SpecFilter("The Chip Type", "=", "Charging IC"))
         detected.setdefault("semantic", []).append("charger (-> The Chip Type=Charging IC)")
+    if (matched_keyword or "").lower().startswith("battery protection"):
+        result.spec_filters.append(SpecFilter("The Chip Type", "=", "Protection IC"))
+        detected.setdefault("semantic", []).append("battery protection (-> The Chip Type=Protection IC)")
+    if subcat_now == "voltage reference" and re.search(r"\b[A-Z]{2,}\d{2,}\w*\s+series\b", query, re.IGNORECASE):
+        remaining = re.sub(r"\s+", " ", re.sub(r"\bseries\b", " ", remaining, flags=re.IGNORECASE)).strip()
+    if subcat_now == "voltage reference" and (kind := re.search(r"\b(series|shunt)\b", remaining, re.IGNORECASE)):
+        result.spec_filters.append(SpecFilter("Reference Type", "=", "Series" if kind[1].lower() == "series" else "Parallel"))
+        detected.setdefault("semantic", []).append(f"{kind[1]} (-> Reference Type={result.spec_filters[-1].value})")
+        remaining = re.sub(r"\s+", " ", remaining[:kind.start()] + remaining[kind.end():]).strip()
     if subcat_now in ("wifi modules", "microcontrollers (mcu/mpu/soc)", "nor flash", "nand flash"):
         remaining = _add_memory_sizes(remaining, subcat_now, result, detected)
     if subcat_now == "usb connectors":
@@ -356,6 +380,9 @@ def parse_smart_query(query: str, *, strict: bool = False, subcategory_hint: str
         remaining = _add_rf_series(query, remaining, result, detected)
     if (header := next((s for s in (subcat_now, (subcategory_hint or "").lower()) if s in _HEADERS), None)):
         remaining = _add_header_lengths(remaining, header, result, detected)
+
+    if "varistors" in (subcat_now, (subcategory_hint or "").lower()):
+        remaining = _add_disc_size(remaining, result, detected)
 
     # Named comparisons must be consumed before a bare current/voltage gets its default
     # quantity and >= operator (Iq is not load current; Vf is not reverse voltage).
@@ -413,6 +440,14 @@ def parse_smart_query(query: str, *, strict: bool = False, subcategory_hint: str
         if values:
             detected["values"] = [{"raw": v.raw, "type": v.unit_type, "normalized": v.normalized} for v in values]
 
+    fuse_length = {"disposable fuses": "Length", "fuseholders": "Fuse Length"}.get(
+        (subcategory_hint or result.subcategory or "").lower())
+    for value in [v for v in values if v.unit_type == "dimensions" and fuse_length]:
+        if size := re.match(r"(5(?:\.2)?|6(?:\.3\d?)?)x(\d{2}(?:\.\d+)?)(?!\d|x)", value.normalized.replace("mm", "")):
+            values.remove(value)
+            result.spec_filters.append(SpecFilter(fuse_length, "=", f"{size.group(2)}mm"))
+            detected.setdefault("semantic", []).append(f"{value.raw} (-> {fuse_length}={size.group(2)}mm)")
+
     # Step 4a: Post-process standalone numbers as pin counts for connector types
     # This handles cases like "8 pin header" where "pin header" was extracted first,
     # leaving "8" alone which doesn't match the "N pin" pattern
@@ -454,10 +489,15 @@ def parse_smart_query(query: str, *, strict: bool = False, subcategory_hint: str
 
     # Step 4b: Infer subcategory from values if not already set
     if not result.subcategory and values:
-        inferred = infer_subcategory_from_values(values)
+        inferred = infer_subcategory_from_values(values, result.package, f"{model or ''} {remaining}")
         if inferred:
             result.subcategory = inferred
+            if inferred in ("crystals", "ntc thermistors"):
+                subcategory = inferred
             detected["subcategory_inferred"] = inferred
+
+    if (subcategory_hint or result.subcategory or "").lower() == "ntc thermistors":
+        remaining = re.sub(r"(?<![\w.])B\s?=?\s?([2-4]\d{3})K?(?![\w.])", r"\1", remaining, flags=re.IGNORECASE)
 
     # Step 4c: Override subcategory based on keywords in remaining text
     # This handles cases like "10K trimmer" where value was detected first
@@ -1097,10 +1137,84 @@ def _add_rf_series(query: str, remaining: str, result: ParsedQuery, detected: di
     return remaining
 
 
+_AC_VOLTS = re.compile(r"(?<![^\s(,/])(\d+(?:\.\d+)?)\s?V\s?(?:AC|rms)(?=[\s,;/)]|$)", re.IGNORECASE)
+_SAFETY_CLASS = re.compile(
+    r"(?<![\w-])(?:class[\s-]+)?((?:X[12]|Y[1-4])(?:\s*[,/]?\s*(?:X[12]|Y[1-4]))*)(?![\w-])(?:[\s-]+(?:class|rated)\b)?", re.IGNORECASE)
+_SAFETY_WORDS = re.compile(
+    r"\bsafety\b(?=.*\bcap)|\b(?:emi|rfi|interference)\s+suppression\b|\bclass[\s-]+[XY]\d|\b[XY]\d[\s-]+(?:class|rated)\b", re.IGNORECASE)
+_CAPACITOR_WORDS = re.compile(
+    r"\b(?:film|ceramic|safety|(?:emi|rfi|interference)\s+suppression|suppression|rated|capacitors?|caps?)\b", re.IGNORECASE)
+_CAPACITANCE_VALUE = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)\s?([pnuµμ])f\b", re.IGNORECASE)
+_PLAIN_VOLTS = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)\s?V\b", re.IGNORECASE)
+_AC_RATINGS = frozenset({250, 275, 300, 305, 310, 330, 350, 380, 400, 440, 480, 500, 760})
+_X_CLASS = re.compile(r"^\W*(?i:x)[12]\s+(?i:(?:film\s+)?cap(?:acitor)?)\b|\bX[12]\s+(?i:(?:film\s+)?cap(?:acitor)?)\b|\b(?i:capacitor)\s+(?i:x)[12]\b")
+_CHIP_CAPACITOR = re.compile(r"\b(?:0201|0402|0603|0805|1206|1210|x[5678][rst]|c0g|cog|np0|npo|y5v)\b", re.IGNORECASE)
+
+
+def _is_safety_capacitor(text: str, classes: list[str]) -> bool:
+    if _SAFETY_WORDS.search(text):
+        return True
+    values = [float(n) * {"p": 1e-12, "n": 1e-9}.get(unit.lower(), 1e-6) for n, unit in _CAPACITANCE_VALUE.findall(text)]
+    capacitor = bool(values) or bool(re.search(r"\bcap(?:acitor)?s?\b", text, re.IGNORECASE))
+    rest = re.sub(r"[\s,;/]+", "", _CAPACITANCE_VALUE.sub("", _CAPACITOR_WORDS.sub("", _AC_VOLTS.sub("", _SAFETY_CLASS.sub("", text)))))
+    if _AC_VOLTS.search(text):
+        return capacitor and bool(classes or values and not rest) or bool(classes) and not rest
+    if not classes or not capacitor or _CHIP_CAPACITOR.search(text):
+        return False
+    volts = [float(v) for v in _PLAIN_VOLTS.findall(text)]
+    named = {c[0].upper() for match in classes for c in re.findall(r"[XY]\d", match, re.IGNORECASE)}
+    if named == {"X", "Y"}:
+        return True
+    if named == {"X"} and not _X_CLASS.search(text) and not (volts and set(volts) <= {275, 305, 310}):
+        return False
+    if volts:
+        return all(v in _AC_RATINGS for v in volts) and all(v <= (1e-5 if "X" in named else 1e-7) for v in values)
+    if re.search(r"\bcap(?:acitor)?s\b", text, re.IGNORECASE):
+        return False
+    return all(1e-9 <= v <= 1e-5 if "X" in named else 4.7e-10 <= v <= 1e-7 for v in values)
+
+
+def _safety_capacitor(text: str, hint: str | None, result: ParsedQuery, detected: dict[str, Any]) -> str:
+    """"X2 capacitor 275VAC 100nF": the class and the AC voltage are what safety capacitors list. "x2" is more
+    often a quantity ("100nF 50V 0603 x2"), so a class needs an AC voltage or a value safety capacitors have."""
+    if (hint or "safety capacitors").lower() != "safety capacitors":
+        return text
+    classes = [match[1] for match in _SAFETY_CLASS.finditer(text)]
+    if not hint and not _is_safety_capacitor(text, classes):
+        return text
+    text = _AC_VOLTS.sub(r"\1V", text)
+    if classes:
+        listed = dict.fromkeys(c.upper() for match in classes for c in re.findall(r"[XY]\d", match, re.IGNORECASE))
+        x, y = ([c for c in listed if c[0] == letter] or [None] for letter in "XY")
+        for wanted in (",".join(filter(None, pair)) for pair in itertools.product(x, y)):
+            result.spec_filters.append(SpecFilter("Safety Class", "=", wanted))
+            detected.setdefault("semantic", []).append(f"{wanted} (-> Safety Class={wanted})")
+        text = _SAFETY_CLASS.sub(" ", text)
+    if hint:
+        return re.sub(r"\s+", " ", text).strip()
+    return f"safety capacitor {re.sub(r'\s+', ' ', _CAPACITOR_WORDS.sub(' ', text)).strip()}".strip()
+
+
+_DISC_SIZE = re.compile(
+    r"(?<![\w.=/-])(0?5|0?7|10|14|20|25|32|34|40|53)\s?(?:mm|D)\b(?!\s*(?:pitch|spacing))(?:\s+(?:disc|disk|diameter)\b)?",
+    re.IGNORECASE)
+
+
+def _add_disc_size(remaining: str, result: ParsedQuery, detected: dict[str, Any]) -> str:
+    """"varistor 14mm" and "varistor 14D": the disc's diameter, not a pin spacing."""
+    match = _DISC_SIZE.search(remaining)
+    if not match or re.search(r"(?:pitch|spacing)\s*(?:of|:|=)?\s*$", remaining[:match.start()], re.IGNORECASE):
+        return remaining
+    size = f"{int(match[1])}mm"
+    result.spec_filters.append(SpecFilter("Disc Diameter", "=", size))
+    detected.setdefault("semantic", []).append(f"{match.group(0)} (-> Disc Diameter={size})")
+    return re.sub(r"\s+", " ", remaining[:match.start()] + remaining[match.end():]).strip()
+
+
 _COAX = "coaxial connectors (rf)"
 
 # Explicit subcategories whose CATEGORY_ATTRIBUTE_MAP entry reads a bare value in the query
-_VALUES_BY_HINT = frozenset({"esd and surge protection (tvs/esd)"})
+_VALUES_BY_HINT = frozenset({"esd and surge protection (tvs/esd)", "safety capacitors", "varistors", "voltage reference"})
 _SM_SERIES = re.compile(r"\bsm[abc]\b", re.IGNORECASE)
 _CONNECTOR_WORDS = re.compile(
     r"\b(?:connectors?|jacks?|plugs?|receptacles?|female|male|coax(?:ial)?|antennas?|edge[- ]?mount|bulkhead"

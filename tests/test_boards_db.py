@@ -915,6 +915,28 @@ class TestEmptyReplies:
         assert 'board_search(query="ESP32") finds 1' in result["hint"]
         assert 'board_search(query="motor") finds' in result["hint"]
 
+    def test_closest_boards_when_none_has_every_word(self, boards_db):
+        result = boards_db.search(query="ESP32 battery charging xyzzy")
+        assert result["partial_match"] is True and "closest" in result["note"] and "xyzzy" in result["hint"]
+        assert result["results"][0]["slug"] == "test-esp32-board"
+        assert result["results"][0]["missing_words"] == ["xyzzy"]
+        assert result["results"][0]["matched_by"][0] == "3 of 4 words"
+        assert result["total"] == len(result["results"])
+
+    def test_closest_boards_keep_the_other_filters(self, boards_db):
+        result = boards_db.search(query="ESP32 battery charging xyzzy", org="Adafruit")
+        assert result["results"] == [] and "partial_match" not in result
+
+    def test_full_matches_are_not_mixed_with_partial_ones(self, boards_db):
+        result = boards_db.search(query="ESP32 battery charging")
+        assert [board["slug"] for board in result["results"]] == ["test-esp32-board"]
+        assert "partial_match" not in result and "missing_words" not in result["results"][0]
+
+    def test_one_word_only_in_a_parts_list_is_found_as_a_component(self, boards_db):
+        result = boards_db.search(query="1ohm")
+        assert [board["slug"] for board in result["results"]] == ["minimal-led-driver"]
+        assert "as a component" in result["note"] and "partial_match" not in result
+
     def test_nothing_matches(self, boards_db):
         assert "No board mentions" in boards_db.search(query="xyzzy")["hint"]
 

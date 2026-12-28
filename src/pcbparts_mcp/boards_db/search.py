@@ -385,6 +385,10 @@ def search_boards(
                 f"and pcb, and single characters, are ignored; quotes and OR are not operators), so this lists {scope}.")
 
     if not rows:
+        if explain_empty and query and fts_query:
+            closest = _closest(conn, query, component, tag, org, layers, limit)
+            if closest:
+                return closest
         result: dict[str, Any] = {"total": total, "results": []}
         hint = _empty_hint(conn, query if fts_query else None, component, tag, org, layers) if explain_empty else None
         if hint:
@@ -476,6 +480,54 @@ def search_boards(
     return {"total": total, "results": results, **({"note": note} if note else {})}
 
 
+def _search_words(query: str) -> list[str]:
+    return [w for w in query.replace('"', "").split()
+            if len(w) >= 2 and w.lower() not in _FTS_STOP_WORDS and _sanitize_fts_query(w)]
+
+
+def _closest(conn: sqlite3.Connection, query: str, component: str | None, tag: Any, org: str | None,
+             layers: int | None, limit: int) -> dict[str, Any] | None:
+    """What to show when no board matches every word: for one word, the boards whose BOM lists it; for
+    three or more, the boards within a word of the best match (at least two words and half of them), under
+    the same filters."""
+    filters = {"component": component, "tag": tag, "org": org, "layers": layers}
+    words = list({w.lower(): w for w in _search_words(query)}.values())
+    if len(words) == 1 and not component:
+        listed = search_boards(conn, **{**filters, "component": words[0]}, limit=limit, explain_empty=False)
+        if not listed.get("results"):
+            return None
+        return {**listed, "note": f'No board\'s text mentions "{words[0]}"; these boards list it as a component.'}
+    if len(words) < 3:
+        return None
+    boards = {board["slug"]: board for board in
+              search_boards(conn, **filters, limit=100_000, explain_empty=False)["results"]}
+    found: dict[str, list[str]] = {}
+    for word in words:
+        like = f"%{_escape_like(word)}%"
+        for (slug,) in conn.execute(
+                "SELECT slug FROM boards_fts WHERE boards_fts MATCH ? UNION SELECT slug FROM boards "
+                "WHERE key_ics_text LIKE ? ESCAPE '\\' OR all_ics_text LIKE ? ESCAPE '\\'",
+                (_sanitize_fts_query(word), like, like)):
+            if slug in boards:
+                found.setdefault(slug, []).append(word)
+    needed = max(2, (len(words) + 1) // 2, max(map(len, found.values()), default=0) - 1)
+    found = {slug: matched for slug, matched in found.items() if len(matched) >= needed}
+    if not found:
+        return None
+    relevance = dict(conn.execute(
+        f"SELECT slug, bm25(boards_fts, {_BM25_WEIGHTS}) FROM boards_fts WHERE boards_fts MATCH ?",
+        (" OR ".join(f"({_sanitize_fts_query(word)})" for word in words),)))
+    order = sorted(found, key=lambda slug: (-len(found[slug]), relevance.get(slug, 0), slug))
+    results = [{**boards[slug],
+                "matched_by": [f"{len(found[slug])} of {len(words)} words", *boards[slug].get("matched_by", [])],
+                "missing_words": [word for word in words if word not in found[slug]]} for slug in order[:limit]]
+    reply = {"total": len(found), "results": results, "partial_match": True,
+             "note": f"No board matches every word. These are the closest, with at least {needed} of the {len(words)} "
+                     "words; missing_words says what each one lacks, so check it does what you need."}
+    hint = _empty_hint(conn, query, component, tag, org, layers)
+    return {**reply, "hint": hint} if hint else reply
+
+
 def _empty_hint(conn: sqlite3.Connection, query: str | None, component: str | None,
                 tag: Any, org: str | None, layers: int | None) -> str | None:
     """Why an empty search found nothing: which query words match no board, and what would match.
@@ -495,8 +547,7 @@ def _empty_hint(conn: sqlite3.Connection, query: str | None, component: str | No
 
     filtered = " with the other filters" if (tag or org or layers or (component and query)) else ""
     if query:
-        words = [w for w in query.replace('"', "").split()
-                 if len(w) >= 2 and w.lower() not in _FTS_STOP_WORDS and _sanitize_fts_query(w)]
+        words = _search_words(query)
         if len(words) >= 2:
             counts = {w: count(query=w) for w in words}
             kept = [w for w in words if counts[w]]

@@ -1,7 +1,7 @@
 """Mouser Search API v2 client.
 
 Answers are kept per part number in distributor_store.py for MOUSER_CACHE_TTL, a miss for
-MOUSER_NOT_FOUND_TTL (3 days each), so a batch reuses parts other calls fetched and sends only the
+MOUSER_NOT_FOUND_TTL (3 and 30 days), so a batch reuses parts other calls fetched and sends only the
 rest. Mouser matches loosely and doesn't say which part number each result is for, so results are
 matched back to the numbers asked (_attribute): a number whose results can't all be put down to it
 alone isn't kept on its own, and the whole batch is kept under its joined numbers instead. Every
@@ -42,6 +42,7 @@ from .cache import DailyQuota, MouserKeyPool, QuotaPool, RetryGuard, _header_int
 from .config import (
     MOUSER_API_KEY,
     MOUSER_BASE_URL,
+    MOUSER_CACHE_TTL,
     MOUSER_NOT_FOUND_TTL,
 )
 from .distributor_store import DistributorStore
@@ -629,7 +630,7 @@ class MouserClient:
             return {"error": f"Mouser takes up to {MOUSER_MAX_BATCH} part numbers per call, separated by |; "
                              f"got {len(numbers)}. Split the batch."}
         bad = [n for n in numbers if not 3 <= len(n) <= 40]
-        if bad:
+        if len(bad) == len(numbers):
             return {"error": "Each Mouser part number must be 3-40 characters: "
                              + ", ".join(repr(n[:50]) for n in bad[:3])}
         distinct: dict[str, str] = {}
@@ -733,8 +734,9 @@ class MouserClient:
         missing = []
         for number in numbers:
             stored = self._store.get_answer("mouser", _cache_key(number))
-            if stored is not None:
-                answers[_cache_key(number)] = PartAnswer.from_json(*stored)
+            answer = PartAnswer.from_json(*stored) if stored is not None else None
+            if answer is not None and not (answer.results and self._store.now() - answer.fetched_at >= MOUSER_CACHE_TTL):
+                answers[_cache_key(number)] = answer
             else:
                 missing.append(number)
         extras: list[dict[str, Any]] = []
@@ -749,7 +751,9 @@ class MouserClient:
             except (KeyError, TypeError, AttributeError):  # not expected: ask Mouser again
                 continue
             # The batch lives as long as a found answer; a part it didn't find, as long as a miss
-            if self._store.now() - fetched_at >= MOUSER_NOT_FOUND_TTL and any(not a.matched for a in kept.values()):
+            age = self._store.now() - fetched_at
+            if (age >= MOUSER_NOT_FOUND_TTL and any(not a.matched for a in kept.values())
+                    or age >= MOUSER_CACHE_TTL and (batch.get("extras") or any(a.results for a in kept.values()))):
                 continue
             answers.update(kept)
             extras = list(batch.get("extras") or [])

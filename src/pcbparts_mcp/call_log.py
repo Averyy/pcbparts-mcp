@@ -18,7 +18,7 @@ import shutil
 import sys
 import time
 import unicodedata
-from collections import defaultdict
+from collections import Counter, defaultdict
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from itertools import islice
@@ -168,12 +168,17 @@ def failed_texts(tool: str, outcome: str, reason: str | None, args: dict, conten
             for item in items[:50]:
                 yield reason, _part(item)[1]
         return
+    if tool == "board_search" and content.get("partial_match"):
+        yield "partial_match", args.get("query")
+        return
     if outcome != "failed" and (outcome != "not_found" or reason in _EXCLUDED):
         return
     if tool == "jlc_get_part":
         text = args.get("lcsc") or args.get("mpn")
     elif tool == "jlc_get_pinout":
         text = args.get("lcsc") or args.get("uuid")
+    elif tool == "board_search":
+        text = args.get("query") or args.get("component")
     else:
         text = args.get(_PRIMARY.get(tool))
     if text is not None:
@@ -310,6 +315,7 @@ class CallLog:
         self._app_days: dict[str, tuple[bytes, dict[str, set[bytes]]]] = {}
         self._failed: dict[str, dict[tuple[str, str, str], int]] = {}
         self._dropped: dict[str, int] = {}
+        self._failed_sizes: dict[str, Counter] = {}
         self._changed: dict[str, int] = {}
         self._loaded_dates: set[str] = set()
         self._rotated_date = ""
@@ -442,10 +448,8 @@ class CallLog:
         if not text:
             return
         entries = self._failed.setdefault(date, {})
-        key = tool, reason, text
-        if key in entries or len(entries) < self.failed_cap:
-            entries[key] = entries.get(key, 0) + count
-        else:
+        sizes = self._failed_sizes.setdefault(date, Counter())
+        if not _keep_failed(entries, sizes, (tool, reason, text), count, self.failed_cap):
             self._dropped[date] = self._dropped.get(date, 0) + count
         self._changed[date] = self._changed.get(date, 0) + 1
 
@@ -488,30 +492,14 @@ class CallLog:
             if loading <= cutoff:
                 continue
             try:
-                data = await asyncio.to_thread(_load_failed, self.path, loading)
-                # Merge disk first, so a restart preserves the entries that already used the cap.
-                entries = {}
-                dropped = max(0, stats._int(data.get("dropped"))) + self._dropped.get(loading, 0)
-                for row in data.get("queries", []):
-                    if (isinstance(row, dict) and isinstance(row.get("tool"), str)
-                            and isinstance(row.get("reason"), str)
-                            and row.get("reason") in stats.REASONS | {"row_not_found", "row_lookup_failed", "row_failed"}
-                            and type(row.get("count")) is int and row["count"] > 0):
-                        text = normalize_text(row.get("text"))
-                        if not text:
-                            continue
-                        key = row["tool"], row["reason"], text
-                        if key in entries or len(entries) < self.failed_cap:
-                            entries[key] = entries.get(key, 0) + row["count"]
-                        else:
-                            dropped += row["count"]
+                entries, sizes, dropped = await asyncio.to_thread(_load_failed, self.path, loading, self.failed_cap)
+                dropped += self._dropped.get(loading, 0)
                 for key, count in self._failed.get(loading, {}).items():
-                    if key in entries or len(entries) < self.failed_cap:
-                        entries[key] = entries.get(key, 0) + count
-                    else:
+                    if not _keep_failed(entries, sizes, key, count, self.failed_cap):
                         dropped += count
                 if entries:
                     self._failed[loading] = entries
+                    self._failed_sizes[loading] = sizes
                 if dropped:
                     self._dropped[loading] = dropped
                 self._loaded_dates.add(loading)
@@ -525,13 +513,11 @@ class CallLog:
         for old in set(self._failed) | set(self._changed) | set(self._dropped):
             if old <= cutoff:
                 self._failed.pop(old, None)
+                self._failed_sizes.pop(old, None)
                 self._dropped.pop(old, None)
                 self._changed.pop(old, None)
         revisions = {d: revision for d, revision in self._changed.items() if d in self._loaded_dates}
-        snapshots = {d: {"date": d, "dropped": self._dropped.get(d, 0),
-                         "queries": [{"tool": t, "reason": r, "text": text, "count": n}
-                                     for (t, r, text), n in self._failed.get(d, {}).items()]}
-                     for d in revisions}
+        snapshots = {d: (self._dropped.get(d, 0), dict(self._failed.get(d, {}))) for d in revisions}
         rows, pending = [], []
         minute = self._timestamp()[:16]
         for row in self._rows:
@@ -618,14 +604,36 @@ def _repair_tail(source: Path) -> None:
         logger.warning("Call log: removed incomplete tail (%d bytes)", end - keep)
 
 
-def _load_failed(path: Path, date: str) -> dict:
+def _keep_failed(entries: dict, sizes: Counter, key: tuple[str, str, str], count: int, cap: int) -> bool:
+    """Count a failed search. Past the day's cap a new one is kept only while its tool has under 1/25 of
+    the cap, so the busiest tools can't crowd the others out."""
+    if key not in entries:
+        if len(entries) >= cap and sizes[key[0]] >= cap // 25:
+            return False
+        sizes[key[0]] += 1
+    entries[key] = entries.get(key, 0) + count
+    return True
+
+
+def _load_failed(path: Path, date: str, cap: int) -> tuple[dict, Counter, int]:
+    """Worker-only: a day's stored entries, how many each tool has, and the dropped count."""
+    entries: dict[tuple[str, str, str], int] = {}
+    sizes: Counter = Counter()
     try:
         data = json.loads((path / f"failed-{date}.json").read_text(encoding="utf-8"))
     except FileNotFoundError:
-        return {}
+        return entries, sizes, 0
     if not isinstance(data, dict) or data.get("date") != date or not isinstance(data.get("queries"), list):
         raise ValueError("invalid failed-query file")
-    return data
+    dropped = max(0, stats._int(data.get("dropped")))
+    known = stats.REASONS | {"row_not_found", "row_lookup_failed", "row_failed", "partial_match"}
+    for row in data["queries"]:
+        if (isinstance(row, dict) and isinstance(row.get("tool"), str) and isinstance(row.get("reason"), str)
+                and row["reason"] in known and type(row.get("count")) is int and row["count"] > 0
+                and (text := normalize_text(row.get("text")))
+                and not _keep_failed(entries, sizes, (row["tool"], row["reason"], text), row["count"], cap)):
+            dropped += row["count"]
+    return entries, sizes, dropped
 
 
 @contextmanager
@@ -683,8 +691,10 @@ def _persist(path: Path, rows: list[dict], snapshots: dict, today: dt.date,
         except Exception as exc:
             remaining.extend(batch)
             errors["append"] = type(exc).__name__
-    for date, data in snapshots.items():
+    for date, (dropped, entries) in snapshots.items():
         try:
+            data = {"date": date, "dropped": dropped,
+                    "queries": [{"tool": t, "reason": r, "text": text, "count": n} for (t, r, text), n in entries.items()]}
             data["queries"].sort(key=lambda row: (-row["count"], row["tool"], row["reason"], row["text"]))
             dest = path / f"failed-{date}.json"
             with _temporary(dest) as tmp:

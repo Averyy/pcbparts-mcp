@@ -320,9 +320,9 @@ MOUSER_BASE_URL = "https://api.mouser.com/api/v2"
 # A found part: 3 days, so clients that re-read a BOM about daily get about 2 in 3 answers without
 # a request, while stock and prices stay recent (Mouser's day is the scarcer one).
 MOUSER_CACHE_TTL = 3 * 86400
-# "Part not found": 3 days. A number the distributor doesn't list seldom gets listed within
-# days, and asking again sooner spends the shared daily limit for the same miss.
-MOUSER_NOT_FOUND_TTL = 3 * 86400
+# "Part not found": 30 days. Half the numbers Mouser doesn't list are asked for again within a week,
+# and each repeat spent the shared daily limit for the same miss.
+MOUSER_NOT_FOUND_TTL = 30 * 86400
 
 # DigiKey API
 DIGIKEY_CLIENT_ID = os.getenv("DIGIKEY_CLIENT_ID", "")
@@ -332,7 +332,7 @@ DIGIKEY_CLIENT_SECRET_2 = os.getenv("DIGIKEY_CLIENT_SECRET_2", "")
 DIGIKEY_BASE_URL = "https://api.digikey.com/products/v4"
 DIGIKEY_TOKEN_URL = "https://api.digikey.com/v1/oauth2/token"
 DIGIKEY_CACHE_TTL = 86400  # a found part: a day, so stock and prices stay recent
-DIGIKEY_NOT_FOUND_TTL = 3 * 86400  # as MOUSER_NOT_FOUND_TTL
+DIGIKEY_NOT_FOUND_TTL = 3 * 86400
 
 # Lifecycle store (distributor_store.py, part_lifecycle): every lifecycle status Mouser or DigiKey
 # states, by maker and MPN. Each kind of reading has its own lifetime (distributor_store._ttl).
@@ -389,4 +389,4 @@ CALL_LOG_DIR = os.getenv("CALL_LOG_DIR", "")
 CALL_LOG_DAYS = number_setting("CALL_LOG_DAYS", 30, 1)
 CALL_LOG_MAX_ROWS = number_setting("CALL_LOG_MAX_ROWS", 1_000_000, 1)
 FAILED_QUERY_DAYS = number_setting("FAILED_QUERY_DAYS", 7, 1)
-FAILED_QUERY_CAP = number_setting("FAILED_QUERY_CAP", 5000, 1)
+FAILED_QUERY_CAP = number_setting("FAILED_QUERY_CAP", 50_000, 1)

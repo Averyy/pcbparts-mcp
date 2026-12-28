@@ -255,9 +255,10 @@ class TestMouserPerPart:
         assert [(r.found, r.source) for r in store.readings("NOPE1")] == [(False, "mouser")]
 
     @NOT_FOUND_TTLS
-    async def test_unrelated_results_dont_make_a_miss_live_as_a_find(self, setup, clock, monkeypatch, not_found_ttl):
+    async def test_a_miss_with_unrelated_results_is_asked_again_once_their_stock_is_old(
+            self, setup, clock, monkeypatch, not_found_ttl):
         """A lone number owns whatever Mouser returns for it; when none of it matches, the reply's
-        not_found names it and it's kept as a miss (MOUSER_NOT_FOUND_TTL), not as a found part."""
+        not_found names it, and it's kept as a miss but no longer than a found part's stock."""
         use_not_found_ttl(monkeypatch, not_found_ttl)
         odd = mouser_part("XYZ-1", mouser_pn="123-XYZ1")
         fake = FakeMouser(responses=[httpx.Response(200, json={"Errors": [], "SearchResults": {
@@ -266,7 +267,7 @@ class TestMouserPerPart:
         reply = await m.get_part("OLDNAME1")
         assert reply["not_found"] == ["OLDNAME1"] and [r["mfr_part_number"] for r in reply["results"]] == ["XYZ-1"]
         assert store._conn.execute("SELECT key, found FROM answers").fetchall() == [("OLDNAME1", 0)]
-        clock.advance(not_found_ttl - 1)
+        clock.advance(min(not_found_ttl, MOUSER_CACHE_TTL) - 1)
         assert await m.get_part("OLDNAME1") == reply and len(fake.sent) == 1
         clock.advance(1)
         await m.get_part("OLDNAME1")

@@ -62,11 +62,11 @@ READING_IDS = ["active", "nrnd", "ltb", "obsolete", "unknown", "not_listed"]
 
 def test_lifetimes_as_decided():
     """Decided 2026-11-20: a found answer 3 days at Mouser (its day is the scarcer one) and a day at
-    DigiKey, a miss 3 days; an active reading 60 days, nrnd and last-time-buy 30 (the ones that move
+    DigiKey, a miss 30 days at Mouser (2026-12-28) and 3 at DigiKey; an active reading 60 days, nrnd and last-time-buy 30 (the ones that move
     on), an obsolete one a year (a part doesn't come back from obsolete); unknown and not listed 90
     days as decided 2026-11-19."""
     assert (MOUSER_CACHE_TTL, DIGIKEY_CACHE_TTL) == (3 * DAY, DAY)
-    assert (MOUSER_NOT_FOUND_TTL, DIGIKEY_NOT_FOUND_TTL) == (3 * DAY, 3 * DAY)
+    assert (MOUSER_NOT_FOUND_TTL, DIGIKEY_NOT_FOUND_TTL) == (30 * DAY, 3 * DAY)
     assert (LIFECYCLE_TTL, LIFECYCLE_WINDING_DOWN_TTL, LIFECYCLE_OBSOLETE_TTL) == (60 * DAY, 30 * DAY, 365 * DAY)
     assert (LIFECYCLE_UNKNOWN_TTL, LIFECYCLE_NOT_LISTED_TTL) == (90 * DAY, 90 * DAY)
 

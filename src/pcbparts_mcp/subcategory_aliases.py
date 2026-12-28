@@ -88,6 +88,7 @@ SUBCATEGORY_ALIASES: dict[str, str] = {
     "ceramic capacitor": "multilayer ceramic capacitors mlcc - smd/smt",
     "multilayer ceramic capacitor": "multilayer ceramic capacitors mlcc - smd/smt",
     "smd ceramic capacitor": "multilayer ceramic capacitors mlcc - smd/smt",
+    **dict.fromkeys(("safety capacitor", "safety capacitors"), "safety capacitors"),
     "electrolytic": "aluminum electrolytic capacitors - smd",
     "electrolytic capacitor": "aluminum electrolytic capacitors - smd",
     "smd electrolytic": "aluminum electrolytic capacitors - smd",
@@ -557,6 +558,19 @@ SUBCATEGORY_ALIASES: dict[str, str] = {
     "lora module": "lora modules",
     "gps module": "gnss modules",
     "rf module": "rf modules",
+    "rf switch": "rf switches",
+    "rf switches": "rf switches",
+    "lna": "low noise amplifiers (lna) - rf",
+    "low noise amplifier": "low noise amplifiers (lna) - rf",
+    "balun": "balun",
+    **dict.fromkeys(("varistor", "varistors", "metal oxide varistor", "mov"), "varistors"),
+    **dict.fromkeys(("gas discharge tube", "gas discharge tubes", "gdt"), "gas discharge tube arresters (gdt)"),
+    **dict.fromkeys(("heat sink", "heat sinks", "heatsink", "heatsinks"), "heat sink / cooling fin"),
+    **dict.fromkeys(("vcxo", "vcxos"), "voltage-controlled crystal oscillators (vcxos)"),
+    **dict.fromkeys(("magnetometer", "magnetometers"), "3d magnetic sensors"),
+    **dict.fromkeys(("voltage reference", "voltage references"), "voltage reference"),
+    **dict.fromkeys(("battery protection", "battery protection ic"), "battery management"),
+    "baluns": "balun",
     # ==========================================================================
     # BATTERY MANAGEMENT
     # ==========================================================================
@@ -586,6 +600,8 @@ SUBCATEGORY_ALIASES: dict[str, str] = {
     # ==========================================================================
     # FUSES
     # ==========================================================================
+    **dict.fromkeys(("fuse holder", "fuse holders", "fuseholder", "fuseholders", "fuse clip", "fuse clips",
+                     "fuse socket", "fuse sockets"), "fuseholders"),
     "fuse": "disposable fuses",
     "fuses": "disposable fuses",
     "resettable fuse": "resettable fuses",
@@ -923,6 +939,13 @@ UNAVAILABLE_SUBCATEGORY_ALIASES: dict[str, str] = {
 # explicit subcategory_name still resolves through SUBCATEGORY_ALIASES. "inductor" alone used to
 # search only Inductors (SMD): 8.4k of 41k inductors ("22uH inductor 3A": 5 results, 255 in Power
 # Inductors). "relay" missed the 1.3k power relays (the SRD-05VDC), "diode" the rectifiers.
+LEADED_CERAMICS = ("through hole ceramic capacitors", "multilayer ceramic capacitors mlcc - leaded", "disc capacitors")
+OTHER_CAPACITORS = (
+    "aluminum electrolytic capacitors - smd", "aluminum electrolytic capacitors - leaded", "polymer aluminum capacitors",
+    "tantalum capacitors", "hybrid aluminum electrolytic capacitors", "horn-type electrolytic capacitors",
+    "aluminum electrolytic capacitors (can - screw terminals)", "film capacitors", "polypropylene film capacitors (cbb)",
+    "safety capacitors", *LEADED_CERAMICS,
+)
 SUBCATEGORY_GROUPS: dict[str, tuple[str, ...]] = {
     **dict.fromkeys(_BATTERY_HOLDER_WORDS, (*BATTERY_HOLDER_SUBCATEGORIES, "battery accessories")),
     "motor driver": ("motor driver ics", "brushed dc motor drivers", "stepper motor driver", "brushless dc (bldc) motor driver"),
@@ -930,6 +953,12 @@ SUBCATEGORY_GROUPS: dict[str, tuple[str, ...]] = {
         "inductors (smd)", "power inductors", "molding power inductors",
         "color ring inductors / through hole inductors",
     )),
+    **dict.fromkeys(("switch", "switches"), (
+        "tactile switches", "slide switches", "dip switches", "limit switches", "pushbutton switches", "toggle switches",
+        "rocker switches", "rotary switches",
+    )),
+    "micro switch": ("limit switches", "tactile switches"),
+    "push switch": ("tactile switches", "pushbutton switches"),
     **dict.fromkeys(("relay", "relays"), (
         "signal relays", "power relays", "automotive relays", "reed relays", "magnetic latching relays",
     )),

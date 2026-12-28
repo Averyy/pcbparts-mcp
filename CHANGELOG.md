@@ -4,6 +4,30 @@ Notable changes to PCB Parts MCP, newest first.
 
 Versions follow semver. While the project is in beta (0.x), a minor release such as 0.7.0 can change replies; its **Breaking** section lists what to check. Patch releases don't change tool names, arguments or reply fields, except where noted. Entries before 0.6.0 are brief; the commit history has the details. Each version is tagged `vX.Y.Z`; from 0.10.5 only minor and major versions are GitHub releases, with every entry since the last one as the notes (0.8.21 to 0.10.4: every version).
 
+## 0.13.1 (2026-12-28)
+
+### Added
+
+- **More argument names are accepted**: `mpns`, `lcscs`, `part_numbers` and similar for `parts`, `keyword` for `query`, `lcsc_code` for `lcsc`, `in_stock=true` in `jlc_search`, and a list as `mouser_get_part`'s `part_number` (all in [llms.txt](https://pcbparts.dev/llms.txt)).
+
+### Changed
+
+- **`mouser_get_part`**: a part number Mouser doesn't list is remembered for 30 days instead of 3 (still 3 when Mouser suggests similar parts).
+- **EasyEDA footprint checks**: the committed seed answers 375 more parts (603,484 in all).
+- **`board_search`**: when no board has every word of the query, the closest boards are listed instead of nothing (`partial_match`, with each board's `missing_words`). A one-word query that no board's text mentions is also tried as a component.
+- **Failed-search log**: keeps up to 50,000 searches a day instead of 5,000, with room for every tool, and `board_search` component searches.
+
+### Fixed
+
+- **`jlc_search`**: a part number that contains something like a value (`KT-0805W`, `B3U-1000P`, `ICM-42688-P`) is found again; about 3% of catalog part numbers returned nothing.
+- **`jlc_search`**: "through hole" and "SMD" in a query go by the part's package; more than half of through-hole parts were missed before (`1N4148 through hole` found nothing).
+- **`jlc_search`**: `25MHz 12pF 3225` searches crystals, `10k B3950` thermistors, `fuse holder` and `5x20 fuse` the right fuse parts, and `RF switch 6GHz`, `LNA 2.4GHz` and `balun 868MHz` parts that cover the frequency.
+- **`jlc_search`**: `470uF 25V` and other values no ceramic chip capacitor has find electrolytic, polymer, tantalum and film capacitors, and "leaded ceramic capacitor" the leaded ones.
+- **`jlc_search`**: `varistor 275V`, `gas discharge tube 90V`, `VCXO`, `heatsink`, `magnetometer`, `switch` and `battery protection IC` search the right parts, and `5V voltage reference` only lists parts that give 5 V.
+- **`jlc_search`**: `X2 capacitor 275VAC 100nF` finds safety capacitors by class, AC voltage and value, and `varistor 14mm` or `14D` goes by the disc size.
+- **`mouser_get_part`**: one part number that is too short or too long no longer refuses the whole batch; it is named in `not_sent` and the others are looked up.
+- **`jlc_stock_check`**: a BOM row that names no part (`DNP`, `none (bare pad)`, `TBD (drawing)`, `M2_mount_hole`) is answered as one, without asking JLCPCB, and a note after the part number (`1N5822 (Schottky 3 A 40 V)`) is left out when nothing matches with it.
+
 ## 0.13.0 (2026-12-28)
 
 ### Breaking
@@ -19,10 +43,6 @@ Versions follow semver. While the project is in beta (0.x), a minor release such
 - **`jlc_get_part`**: a part-number lookup makes one trip to the database instead of two.
 
 ## 0.12.4 (2026-12-26)
-
-### Added
-
-- **`/mcp/stats`**: `cse_requests`, the run times of SamacSys searches and downloads, and how long they waited for one of our request slots.
 
 ### Changed
 
