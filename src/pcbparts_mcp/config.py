@@ -358,9 +358,6 @@ DIGIKEY_LOCALE_CURRENCY = os.getenv("DIGIKEY_LOCALE_CURRENCY", "USD")
 # Results a DigiKey reply lists, most stock first (the API's keyword search asks for this many)
 DIGIKEY_MAX_RESULTS = 10
 
-# ComponentSearchEngine (SamacSys)
-# Search: rs.componentsearchengine.com alligator JSON API (no auth required)
-# Downloads: rs.componentsearchengine.com/ga/model.php (requires CSEARCH_USER/CSEARCH_PASS)
 # Requests a day for each Mouser key and DigiKey app. 0 sends none: only kept answers are given, and
 # a lookup that needs a request is refused as over the daily quota.
 DISTRIBUTOR_DAILY_LIMIT = number_setting("DISTRIBUTOR_DAILY_LIMIT", 1000, 0)
@@ -393,66 +390,3 @@ CALL_LOG_DAYS = number_setting("CALL_LOG_DAYS", 30, 1)
 CALL_LOG_MAX_ROWS = number_setting("CALL_LOG_MAX_ROWS", 1_000_000, 1)
 FAILED_QUERY_DAYS = number_setting("FAILED_QUERY_DAYS", 7, 1)
 FAILED_QUERY_CAP = number_setting("FAILED_QUERY_CAP", 5000, 1)
-
-CSE_CONCURRENT_LIMIT = 3
-CSE_RATE_LIMIT = 0.15
-CSE_STATUS_RETRY_DELAY = 3.0  # seconds before asking again after a status other than "Success"
-CSE_QUOTA_RETRY_SECONDS = 1800  # retry model downloads after SamacSys's daily quota refusal
-CSE_REQUEST_TIMEOUT = float(os.getenv("CSE_REQUEST_TIMEOUT", "45"))
-CSE_CACHE_TTL = 3600
-CSE_KICAD_CACHE_TTL = 60 * 60 * 24  # Cache extracted KiCad files for 24 hours
-# SQLite file of CSE searches and KiCad files (cse_store.py), kept across restarts; empty = memory only.
-# A search where every part has a model is kept a year; a search with a part that has no model yet
-# (CSE builds them on request), or with no parts, a week. KiCad files are kept for good.
-CSE_STORE_PATH = os.getenv("CSE_STORE_PATH", "")
-CSE_FOUND_TTL = 365 * 86400
-CSE_NOT_FOUND_TTL = 7 * 86400
-CSE_KICAD_CACHE_MAX_SIZE = 2000  # Max cached parts (each is a few KB of text)
-CSE_USER = os.getenv("CSEARCH_USER", "")
-CSE_PASS = os.getenv("CSEARCH_PASS", "")
-
-
-def cse_extra_logins(environ: Mapping[str, str], first: tuple[str, str] = ("", "")
-                     ) -> tuple[list[tuple[str, str]], list[str]]:
-    """Optional extra SamacSys logins for model downloads, each used once SamacSys refuses the
-    previous one's daily quota (CSEClient): CSEARCH_USER_2 with CSEARCH_PASS_2, then _3, ... read in
-    order until a pair is unset or blank. Returns the (user, password) pairs and a warning for each
-    variable that's set but not used: half a pair (which also ends the list), one after the end, or
-    an earlier login's user again; also when there are extras but no first login. The warnings
-    name variables only, never a user or password."""
-    logins: list[tuple[str, str]] = []
-    seen = {first[0].strip().lower()} if first[0].strip() else set()
-    warnings: list[str] = []
-    used: set[str] = set()
-    number = 2
-    while True:
-        user_name, pass_name = f"CSEARCH_USER_{number}", f"CSEARCH_PASS_{number}"
-        user = (environ.get(user_name) or "").strip()
-        password = environ.get(pass_name) or ""
-        if not user or not password.strip():
-            stop = user_name
-            if user or password.strip():
-                given, stop = (user_name, pass_name) if user else (pass_name, user_name)
-                used.add(given)
-                warnings.append(f"{given} is ignored: {stop} is missing")
-            break
-        used.update((user_name, pass_name))
-        if user.lower() in seen:
-            warnings.append(f"{user_name} is ignored: it's the same user as an earlier SamacSys login")
-        else:
-            seen.add(user.lower())
-            logins.append((user, password))
-        number += 1
-    pattern = re.compile(r"CSEARCH_(?:USER|PASS)_(\d+)")
-    for name in sorted((n for n, value in environ.items()
-                        if pattern.fullmatch(n) and n not in used and (value or "").strip()),
-                       key=lambda n: (int(n.rsplit("_", 1)[1]), n)):
-        warnings.append(f"{name} is ignored: extra SamacSys logins are read from CSEARCH_USER_2 and CSEARCH_PASS_2 "
-                        f"up, in order, until one is missing ({stop} is)")
-    if logins and not (first[0] and first[1]):
-        warnings.append("Extra SamacSys logins are set without CSEARCH_USER and CSEARCH_PASS: "
-                        "KiCad model downloads are off")
-    return logins, warnings
-
-
-CSE_EXTRA_LOGINS, CSE_LOGIN_WARNINGS = cse_extra_logins(os.environ, (CSE_USER, CSE_PASS))

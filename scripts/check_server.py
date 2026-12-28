@@ -9,7 +9,7 @@ VERSION = "2026-07-28"
 META = {"io.modelcontextprotocol/protocolVersion": VERSION, "io.modelcontextprotocol/clientCapabilities": {}}
 CHECKS = (
     ("/mcp", "server/discover", {}, lambda result: result["instructions"]),
-    ("/mcp", "tools/list", {}, lambda result: len(result["tools"]) >= 17),
+    ("/mcp", "tools/list", {}, lambda result: len(result["tools"]) >= 15),
     ("/mcp", "tools/call", {"name": "get_design_rules", "arguments": {"topic": "usb"}},
      lambda result: not result.get("isError") and result["structuredContent"]["content"]),
     ("/mcp-design", "server/discover", {}, lambda result: result["instructions"]),

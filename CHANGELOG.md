@@ -4,6 +4,20 @@ Notable changes to PCB Parts MCP, newest first.
 
 Versions follow semver. While the project is in beta (0.x), a minor release such as 0.7.0 can change replies; its **Breaking** section lists what to check. Patch releases don't change tool names, arguments or reply fields, except where noted. Entries before 0.6.0 are brief; the commit history has the details. Each version is tagged `vX.Y.Z`; from 0.10.5 only minor and major versions are GitHub releases, with every entry since the last one as the notes (0.8.21 to 0.10.4: every version).
 
+## 0.13.0 (2026-12-28)
+
+### Breaking
+
+- **`cse_search` and `cse_get_kicad` are removed**: SamacSys lookups were very slow (about 15 s a search), often failed, and often found no part or KiCad model after the wait. For datasheets, use `jlc_get_part`'s `datasheet_pdf`.
+- **Using KiCad?** [Register free with SamacSys](https://componentsearchengine.com/register) and get its models directly: download them from its site or use its [Library Loader](https://componentsearchengine.com/library/kicad) app. In KiCad 9 or newer, the community plugin [Import-LIB-KiCad-Plugin](https://github.com/Steffen-W/Import-LIB-KiCad-Plugin) (in KiCad's Plugin and Content Manager) imports the downloaded ZIPs.
+- **Self-hosting**: `CSEARCH_USER`, `CSEARCH_PASS` and `CSE_STORE_PATH` are no longer read.
+- **`/health`**: `cse_stored` is gone.
+
+### Changed
+
+- **EasyEDA footprint checks**: the committed seed answers 11,800 more parts (603,109 in all), so prod asks EasyEDA less.
+- **`jlc_get_part`**: a part-number lookup makes one trip to the database instead of two.
+
 ## 0.12.4 (2026-12-26)
 
 ### Added

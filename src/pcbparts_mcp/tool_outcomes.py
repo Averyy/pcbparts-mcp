@@ -10,9 +10,7 @@ _NOT_FOUND_ERRORS = (
     ("part_not_found", r"Part not found: "),
     ("lcsc_not_found", r"Part .* not found$"),
     ("board_not_found", r"Board '.*' not found$"),
-    ("no_parts_for_query", r"No (JLCPCB parts|parts) found for "),
-    ("no_ecad_model", r"No ECAD model available for "),
-    ("no_kicad_in_archive", r"No KiCad files found in model archive "),
+    ("no_parts_for_query", r"No JLCPCB parts found for "),
     ("no_easyeda_symbol", r"No EasyEDA symbol (available|UUID) for "),
     ("no_easyeda_symbol", r"EasyEDA has no symbol "),
 )
@@ -52,7 +50,6 @@ _ERROR_KINDS = [(kind, re.compile(pattern, re.S)) for kind, pattern in (
     ("rate_limited", r"\w+ refused this server's requests"),
     ("rate_limited", r"DigiKey lookups are (paused|busy) on this shared server"),
     ("rate_limited", r"JLCPCB rate limited"),
-    ("rate_limited", r"SamacSys's daily model download limit for this shared server is used up;"),
     ("rate_limited", r"Couldn't check EasyEDA for .* right now"),
     ("failed", r"Stock history is not available on this server"),
     *(("bad_request", pattern.pattern) for _, pattern in _BAD_REQUEST_ERRORS),
@@ -65,8 +62,8 @@ _NOT_FOUND_REASONS = [(reason, re.compile(pattern, re.S)) for reason, pattern in
 # Why a call failed, for the usage counts. Anchored, like _ERROR_KINDS; no match is "unexpected_error".
 _FAILED_REASONS = [(reason, re.compile(pattern, re.S)) for reason, pattern in (
     ("service_not_ready", r"(Boards database|Sensor database|Database) not available|Design rules are not available"
-                          r"|Categories not loaded|CSE client not initialized|Stock history is not available on this server"),
-    ("not_configured", r"(CSE credentials|Mouser API key|DigiKey API credentials) not configured"),
+                          r"|Categories not loaded|Stock history is not available on this server"),
+    ("not_configured", r"(Mouser API key|DigiKey API credentials) not configured"),
     ("no_pcba_types", r"This catalog doesn't have PCBA types yet"),
     ("query_too_complex", r"Search failed: query too complex"),
     ("board_db_failed", r"Board (search|retrieval) failed"),
@@ -75,16 +72,6 @@ _FAILED_REASONS = [(reason, re.compile(pattern, re.S)) for reason, pattern in (
     ("easyeda_failed", r"Failed to fetch (EasyEDA data|component data from EasyEDA)|Invalid EasyEDA response"),
     ("mouser_failed", r"Mouser part lookup failed"),
     ("digikey_failed", r"DigiKey part lookup failed"),
-    ("cse_auth_failed", r"CSE authentication failed"),
-    ("cse_down", r"CSE is down"),
-    ("cse_lookup_failed", r"CSE (search|get_kicad) failed"),
-    ("cse_download_http_4xx", r"CSE model download failed \(HTTP 4"),
-    ("cse_download_http_5xx", r"CSE model download failed \(HTTP 5"),
-    ("cse_download_http", r"CSE model download failed \(HTTP"),
-    ("cse_download_network", r"CSE model download failed \(network"),
-    ("cse_download_too_large", r"CSE model download too large"),
-    ("cse_invalid_zip", r"CSE returned invalid zip file"),
-    ("cse_download_refused", r"CSE refused the model download for part "),
 )]
 
 # What an empty reply's hint opens with: its most specific cause comes first

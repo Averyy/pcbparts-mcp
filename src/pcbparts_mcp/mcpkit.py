@@ -130,6 +130,7 @@ class Server(MCPServer):
         super().__init__(name=name, version=version, instructions=instructions, lifespan=lifespan,
                          log_level=None, subscriptions=False, middleware=[self._each_request])
         self.tools: dict[str, Tool] = {}
+        self.removed_tools: dict[str, str] = {}
         self._on_connect = on_connect
         self._on_modern_client = on_modern_client
         self._call_middleware: list[Middleware] = []
@@ -165,7 +166,8 @@ class Server(MCPServer):
         async def run(call: Call) -> Any:
             tool = self.tools.get(call.name)
             if tool is None:
-                raise NotFoundError(f"Unknown tool: {call.name!r}")
+                reason = self.removed_tools.get(call.name)
+                raise NotFoundError(f"Unknown tool: {call.name!r}" + (f". {reason}" if reason else ""))
             try:
                 return await tool.run(call.arguments, context, convert_result=True)
             except UnexpectedToolError as error:

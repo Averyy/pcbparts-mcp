@@ -114,8 +114,6 @@ The plugin package for Antigravity's Marketplace is in [`antigravity-plugin/`](a
 | `mouser_get_part` | Mouser price, stock and datasheet, up to 10 parts per call |
 | `digikey_get_part` | DigiKey price, stock and datasheet for one part |
 | `part_lifecycle` | Lifecycle status (active, NRND, last time buy, obsolete) for up to 50 parts, from Mouser and DigiKey |
-| `cse_search` | SamacSys search for ECAD models; datasheets: `jlc_get_part`'s `datasheet_pdf` |
-| `cse_get_kicad` | KiCad symbol and footprint download |
 | `board_search` | Find reference boards by IC, tag, org or text; consensus shows how boards use an IC |
 | `board_get` | A board's BOM, design rules and dimensions; `focus` gives one part's pin-by-pin neighborhood |
 | `sensor_recommend` | Sensors by measurement, protocol or platform |
@@ -178,14 +176,13 @@ done
 
 Build recorded stock history with `uv run python scripts/build_history_db.py`. `JLCPCB_DATA_DIR` sets the data directory; `JLCPCB_HISTORY_DB_PATH` can override the history DB path. Only changes leaving stock at 1,000 or below are recorded; [llms.txt](https://pcbparts.dev/llms.txt) has the tool's limits.
 
-A Mouser API key is free from Mouser's API hub, and DigiKey client credentials from DigiKey's developer portal. `cse_get_kicad` downloads need a SamacSys ComponentSearchEngine account; `cse_search` works without one.
+A Mouser API key is free from Mouser's API hub, and DigiKey client credentials from DigiKey's developer portal.
 
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `MOUSER_API_KEY` | — | Enables `mouser_get_part` and `part_lifecycle` |
 | `MOUSER_DAY_START_HOUR` | `6` | UTC hour when Mouser's daily count resets (`0`–`23`; invalid values warn and use `6`) |
 | `DIGIKEY_CLIENT_ID`, `DIGIKEY_CLIENT_SECRET` | — | Enable `digikey_get_part` and `part_lifecycle` |
-| `CSEARCH_USER`, `CSEARCH_PASS` | — | SamacSys login for `cse_get_kicad` |
 | `HTTP_HOST` | `0.0.0.0` | Bind address (`127.0.0.1` or `::1`: localhost only; `::`: all IPv6); keep `0.0.0.0` in Docker, whose compose file already publishes on 127.0.0.1 |
 | `HTTP_PORT` | `8080` | Server port |
 | `DATASHEET_LINK_BASE` | unset | Public http(s) base URL for `/mcp/datasheet/<lcsc>` links; unset uses a valid request host. `direct` omits snapshot `datasheet_pdf`; live replies keep provider links (signed links expire at `datasheet_pdf_expires`). Invalid settings warn at startup and act as unset. |
@@ -213,7 +210,6 @@ A Mouser API key is free from Mouser's API hub, and DigiKey client credentials f
 | `FAILED_QUERY_CAP` | `5000` | Distinct failed-search entries per UTC day (minimum 1) |
 | `CALL_LOG_MAX_ROWS` | `1000000` | Call-log rows admitted per UTC day, including refusal summaries (minimum 1) |
 | `EASYEDA_STORE_PATH` | `/app/cache/easyeda.db` in Docker | EasyEDA footprint answers |
-| `CSE_STORE_PATH` | `/app/cache/cse.db` in Docker | SamacSys searches and KiCad files |
 | `DISTRIBUTOR_STORE_PATH` | `/app/cache/distributor.db` in Docker | Mouser/DigiKey answers and lifecycle readings |
 
 The `_PATH` settings keep that data across restarts; outside Docker they're unset, data stays in memory and logs go only to the console. `CALL_LOG_DIR` enables the separate private files and is also unset outside Docker. The compose files mount a named volume at `/app/cache`. An unusable or out-of-range number falls back to its default or nearest allowed value, with a warning at startup.

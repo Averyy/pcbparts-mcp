@@ -45,10 +45,3 @@ def test_iq_example_and_short_names_reference():
     assert '"name":"Iq"' in spec_filters and "jlc_search_help" in spec_filters
     reference = (Path(__file__).parents[1] / "landing" / "llms.txt").read_text(encoding="utf-8")
     assert "`Iout`, `Iq`, `Supply Voltage`" in reference
-
-
-@pytest.mark.parametrize("name", ["cse_search", "cse_get_kicad"])
-def test_cse_descriptions_promise_no_cap(name):
-    # Timeouts are per request phase (httpx) and cse_get_kicad searches, then downloads: no 45 s cap
-    sent = " ".join(parse_docstring(getattr(server, name))[0].split())
-    assert "45 s" not in sent and "about 15 s" in sent

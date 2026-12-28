@@ -124,7 +124,7 @@ async def snapshot(db_path):
             stack.enter_context(patch.object(module, "DEFAULT_DB_PATH", sources[name]))
         # Ignore shell credentials and persistent service stores.
         for name in (
-            "EASYEDA_STORE_PATH", "CSE_STORE_PATH", "DISTRIBUTOR_QUOTA_PATH",
+            "EASYEDA_STORE_PATH", "DISTRIBUTOR_QUOTA_PATH",
             "USAGE_STATS_PATH", "MOUSER_API_KEY", "DIGIKEY_CLIENT_ID", "DIGIKEY_CLIENT_SECRET",
         ):
             stack.enter_context(patch.object(server, name, ""))

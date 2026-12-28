@@ -15,7 +15,7 @@ import pytest
 from _client import Client
 
 import pcbparts_mcp.server as server
-from pcbparts_mcp import cse, digikey
+from pcbparts_mcp import digikey
 from pcbparts_mcp.catalog_files import read_catalog
 from pcbparts_mcp.client import JLCPCBClient
 from pcbparts_mcp.digikey import DigiKeyClient
@@ -178,12 +178,12 @@ def http(payload):
 
 
 class TestDistributors:
-    @pytest.mark.parametrize("module", [digikey, cse], ids=["digikey", "cse"])
+    @pytest.mark.parametrize("module", [digikey], ids=["digikey"])
     def test_reply_object(self, module):
         assert sendable(module._json_object(http({"Products": [{"Description": BAD}]}))) == {
             "Products": [{"Description": READ}]}
 
-    @pytest.mark.parametrize("module", [digikey, cse], ids=["digikey", "cse"])
+    @pytest.mark.parametrize("module", [digikey], ids=["digikey"])
     @pytest.mark.parametrize("body", [b"", b"[1]", b"<html>", b'"x"'], ids=["empty", "list", "html", "text"])
     def test_not_an_object_as_before(self, module, body):
         assert module._json_object(httpx.Response(200, content=body)) is None
@@ -226,27 +226,6 @@ class TestDistributors:
 class TestStoredBeforeTheUpgrade:
     """The stores write with json.dumps (ASCII escapes), so a broken character was stored without an error
     before 0.10.15 cleaned replies; read back, it failed the call (SamacSys searches are kept a year)."""
-
-    def test_cse_search_and_kicad(self, tmp_path):
-        from pcbparts_mcp.cse_store import CSEStore
-        store = CSEStore(tmp_path / "cse.db")
-        try:
-            store.put_search("LM358", 0, {"results": [{"manufacturer": BAD}], "total": 1})
-            store.put_kicad(1, {"kicad_symbol": BAD, "kicad_footprint": ""})
-            assert sendable(store.get_search("LM358", 0))["results"][0]["manufacturer"] == READ
-            assert sendable(store.get_kicad(1))["kicad_symbol"] == READ
-        finally:
-            store.close()
-
-    def test_cse_part_info(self, tmp_path):
-        """Read for a quota reply's part details: mark_wanted then failed to encode the broken text."""
-        from pcbparts_mcp.cse_store import CSEStore
-        store = CSEStore(tmp_path / "cse.db")
-        try:
-            store.put_search("LM358", 0, {"results": [{"cse_part_id": 7, "manufacturer": BAD}], "total": 1})
-            assert sendable(store.part_info(7))["manufacturer"] == READ
-        finally:
-            store.close()
 
     def test_distributor_answer(self, tmp_path):
         from pcbparts_mcp.distributor_store import DistributorStore

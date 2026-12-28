@@ -182,6 +182,7 @@ WHY_EMPTY_RESULTS = ("complete", "incomplete", "budget_exhausted_or_busy", "diag
 # DigiKey lookups (extensions.DigiKeyExt), counted by the extension itself with client._sent() and
 # client._count_upstream(). Nothing in this repository sends them: without one the source is absent.
 EXTENSION_UPSTREAM_SOURCES = ("digikey_ext",)
+RETIRED_UPSTREAM_SOURCES = ("cse",)
 UPSTREAM_SOURCES = ("jlcpcb", "lcsc", "easyeda_products", "easyeda_components", "easyeda_pads", "cse", "digikey",
                     *EXTENSION_UPSTREAM_SOURCES)
 # Mouser's sends are counted in distributors; adding it to UPSTREAM_SOURCES would double-count them.
@@ -1140,22 +1141,6 @@ class UsageStats:
             target["waited_hours"][now.hour] += 1
             self.record_upstream("jlcpcb", "waited")
 
-    def record_cse_time(self, kind: str, seconds: float) -> None:
-        """One SamacSys request's run time (searches, downloads) or its wait for a slot (slot_waits;
-        at least DB_WAIT_COUNTED_SECONDS also counts in upstream.cse.waited)."""
-        if kind not in CSE_TIMINGS:
-            return
-        counts = self._day()["cse_requests"][kind]
-        milliseconds = max(0, round(seconds * 1000))
-        counts["requests"] += 1
-        counts["total_ms"] += milliseconds
-        counts["longest_ms"] = max(counts["longest_ms"], milliseconds)
-        if kind == "slot_waits" and seconds >= DB_WAIT_COUNTED_SECONDS:
-            self.record_upstream("cse", "waited")
-
-    def record_cse_asked_again(self) -> None:
-        self._day()["cse_requests"]["asked_again"] += 1
-
     def record_why_empty(self, result: str) -> None:
         """How the checks behind a why_empty reply went: one of WHY_EMPTY_RESULTS."""
         if result in WHY_EMPTY_RESULTS:
@@ -1713,20 +1698,6 @@ def count_jlcpcb_slot_wait(seconds: float) -> None:
         usage.record_jlcpcb_slot_wait(seconds)
     except Exception:
         logger.exception("Usage stats: couldn't count a JLCPCB slot wait")
-
-
-def count_cse_time(kind: str, seconds: float) -> None:
-    try:
-        usage.record_cse_time(kind, seconds)
-    except Exception:
-        logger.exception("Usage stats: couldn't count a SamacSys request's time")
-
-
-def count_cse_asked_again() -> None:
-    try:
-        usage.record_cse_asked_again()
-    except Exception:
-        logger.exception("Usage stats: couldn't count a repeated SamacSys search")
 
 
 def count_db_wait(seconds: float, components: bool, started_at: datetime.datetime,
