@@ -2749,11 +2749,6 @@
     "category_id": 46,
     "category_name": "Industrial control electrical"
   },
-  "1037": {
-    "name": "Current sensor/Magnetic sensor",
-    "category_id": 46,
-    "category_name": "Industrial control electrical"
-  },
   "174": {
     "name": "Cylindrical battery",
     "category_id": 46,
@@ -2906,6 +2901,11 @@
   },
   "3767": {
     "name": "Lithium manganese oxide cylindrical battery",
+    "category_id": 46,
+    "category_name": "Industrial control electrical"
+  },
+  "3764": {
+    "name": "Lithium sub-prismatic battery",
     "category_id": 46,
     "category_name": "Industrial control electrical"
   },
@@ -3344,6 +3344,11 @@
     "category_id": 26,
     "category_name": "Instrumentation and meters"
   },
+  "223": {
+    "name": "Safety shoes",
+    "category_id": 42,
+    "category_name": "Labor protection supplies"
+  },
   "3688": {
     "name": "Block",
     "category_id": 54,
@@ -3701,11 +3706,6 @@
   },
   "3790": {
     "name": "Memory Module",
-    "category_id": 49,
-    "category_name": "Office Daily Use"
-  },
-  "3531": {
-    "name": "Network Switch",
     "category_id": 49,
     "category_name": "Office Daily Use"
   },
@@ -4236,6 +4236,11 @@
   },
   "3727": {
     "name": "Electric Soldering Iron",
+    "category_id": 50,
+    "category_name": "Tool Equipment"
+  },
+  "156": {
+    "name": "Flat head screwdriver",
     "category_id": 50,
     "category_name": "Tool Equipment"
   },

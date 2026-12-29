@@ -31,7 +31,7 @@
 {"l":"C42394979","m":"CRD015D","f":"YFW","p":"SOD-123FL","t":"e","c":2328,"d":"SOD-123FL Current Source / Constant Current Source ROHS","a":[["Type","Constant Current Diode"],["Features","-"],["Pd - Power Dissipation","1.2W"]],"x":0,"n":1}
 {"l":"C42429539","m":"CRD020D","f":"YFW","p":"SOD-123FL","t":"e","c":2328,"d":"1.2W 24mA 3.5V~190V Constant Current Diode SOD-123FL Current Source / Constant Current Source ROHS","a":[["Type","Constant Current Diode"],["Voltage - Supply","3.5V~190V"],["Output Current","24mA"],["Features","-"],["Pd - Power Dissipation","1.2W"]],"x":0}
 {"l":"C50326943","m":"CRD020B","f":"YFW","p":"SMB","t":"e","c":2328,"d":"SMB Current Source / Constant Current Source ROHS","a":[["Features","-"]],"x":0}
-{"l":"C52091642","m":"XTR200DQCR","f":"Texas Instruments","p":"WSON-10(2x3)","t":"e","c":2328,"d":"WSON-10(2x3) Current Source / Constant Current Source ROHS","a":[],"x":0,"n":1}
+{"l":"C52091642","m":"XTR200DQCR","f":"Texas Instruments","p":"WSON-10(2x3)","t":"e","c":2328,"d":"WSON-10(2x3) Current Source / Constant Current Source ROHS","a":[],"x":0,"o":"https://www.ti.com/lit/gpn/xtr200"}
 {"l":"C55073030","m":"CRD040B","f":"YFW","p":"SMB","t":"e","c":2328,"d":"SMB Current Source / Constant Current Source ROHS","a":[],"x":0,"n":1}
 {"l":"C55073031","m":"CRD030B","f":"YFW","p":"SMB","t":"e","c":2328,"d":"SMB Current Source / Constant Current Source ROHS","a":[],"x":0,"n":1}
 {"l":"C55073032","m":"CRD060A","f":"YFW","p":"SMA","t":"e","c":2328,"d":"SMA Current Source / Constant Current Source ROHS","a":[],"x":0,"n":1}

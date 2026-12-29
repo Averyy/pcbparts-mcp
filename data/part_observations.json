@@ -6,8 +6,8 @@
     "package": "SMD,25.5x18mm",
     "library_type": "e",
     "pcba_type": "s",
-    "stock": 26459,
-    "price": 5.4384,
+    "stock": 25601,
+    "price": 5.4376,
     "days": [
       {
         "date": "2026-11-12",
@@ -290,6 +290,12 @@
         "stock": 26459,
         "price": 5.4384,
         "prices_as_of": "2026-12-28"
+      },
+      {
+        "date": "2026-12-29",
+        "stock": 25601,
+        "price": 5.4376,
+        "prices_as_of": "2026-12-29"
       }
     ]
   },
@@ -300,8 +306,8 @@
     "package": "LQFN-56(7x7)",
     "library_type": "e",
     "pcba_type": "e",
-    "stock": 87469,
-    "price": 1.0851,
+    "stock": 62867,
+    "price": 1.0849,
     "days": [
       {
         "date": "2026-11-12",
@@ -584,6 +590,12 @@
         "stock": 87469,
         "price": 1.0851,
         "prices_as_of": "2026-12-28"
+      },
+      {
+        "date": "2026-12-29",
+        "stock": 62867,
+        "price": 1.0849,
+        "prices_as_of": "2026-12-29"
       }
     ]
   },
@@ -594,8 +606,8 @@
     "package": "LGA-8(2.5x2.5)",
     "library_type": "e",
     "pcba_type": "s",
-    "stock": 9610,
-    "price": 11.679,
+    "stock": 7519,
+    "price": 11.6805,
     "days": [
       {
         "date": "2026-11-12",
@@ -878,6 +890,12 @@
         "stock": 9610,
         "price": 11.679,
         "prices_as_of": "2026-12-28"
+      },
+      {
+        "date": "2026-12-29",
+        "stock": 7519,
+        "price": 11.6805,
+        "prices_as_of": "2026-12-29"
       }
     ]
   },
@@ -889,7 +907,7 @@
     "library_type": "e",
     "pcba_type": "e",
     "stock": 688,
-    "price": 5.1197,
+    "price": 5.1189,
     "days": [
       {
         "date": "2026-11-12",
@@ -1172,6 +1190,12 @@
         "stock": 688,
         "price": 5.1197,
         "prices_as_of": "2026-12-28"
+      },
+      {
+        "date": "2026-12-29",
+        "stock": 688,
+        "price": 5.1189,
+        "prices_as_of": "2026-12-29"
       }
     ]
   },
@@ -1182,8 +1206,8 @@
     "package": "-",
     "library_type": "e",
     "pcba_type": "e",
-    "stock": 308,
-    "price": 5.0445,
+    "stock": 314,
+    "price": 5.0438,
     "days": [
       {
         "date": "2026-11-12",
@@ -1466,6 +1490,12 @@
         "stock": 308,
         "price": 5.0445,
         "prices_as_of": "2026-12-28"
+      },
+      {
+        "date": "2026-12-29",
+        "stock": 314,
+        "price": 5.0438,
+        "prices_as_of": "2026-12-29"
       }
     ]
   },
@@ -1476,8 +1506,8 @@
     "package": "TO-92",
     "library_type": "e",
     "pcba_type": "e",
-    "stock": 64872,
-    "price": 1.1456,
+    "stock": 63919,
+    "price": 1.1454,
     "days": [
       {
         "date": "2026-11-12",
@@ -1760,6 +1790,12 @@
         "stock": 64872,
         "price": 1.1456,
         "prices_as_of": "2026-12-28"
+      },
+      {
+        "date": "2026-12-29",
+        "stock": 63919,
+        "price": 1.1454,
+        "prices_as_of": "2026-12-29"
       }
     ]
   },
@@ -1771,7 +1807,7 @@
     "library_type": "e",
     "pcba_type": "s",
     "stock": 1892,
-    "price": 15.8771,
+    "price": 15.8747,
     "days": [
       {
         "date": "2026-11-12",
@@ -2054,6 +2090,12 @@
         "stock": 1892,
         "price": 15.8771,
         "prices_as_of": "2026-12-28"
+      },
+      {
+        "date": "2026-12-29",
+        "stock": 1892,
+        "price": 15.8747,
+        "prices_as_of": "2026-12-29"
       }
     ]
   },
@@ -2348,6 +2390,12 @@
         "stock": 0,
         "price": null,
         "prices_as_of": null
+      },
+      {
+        "date": "2026-12-29",
+        "stock": 0,
+        "price": null,
+        "prices_as_of": null
       }
     ]
   },
@@ -2358,8 +2406,8 @@
     "package": "WSOF-6",
     "library_type": "e",
     "pcba_type": "e",
-    "stock": 19209,
-    "price": 0.9233,
+    "stock": 19135,
+    "price": 0.9232,
     "days": [
       {
         "date": "2026-11-12",
@@ -2642,6 +2690,12 @@
         "stock": 19209,
         "price": 0.9233,
         "prices_as_of": "2026-12-28"
+      },
+      {
+        "date": "2026-12-29",
+        "stock": 19135,
+        "price": 0.9232,
+        "prices_as_of": "2026-12-29"
       }
     ]
   },
@@ -2652,8 +2706,8 @@
     "package": "SMD,25.5x18mm",
     "library_type": "e",
     "pcba_type": "s",
-    "stock": 15257,
-    "price": 5.1295,
+    "stock": 15103,
+    "price": 5.1288,
     "days": [
       {
         "date": "2026-11-12",
@@ -2936,6 +2990,12 @@
         "stock": 15257,
         "price": 5.1295,
         "prices_as_of": "2026-12-28"
+      },
+      {
+        "date": "2026-12-29",
+        "stock": 15103,
+        "price": 5.1288,
+        "prices_as_of": "2026-12-29"
       }
     ]
   },
@@ -2946,8 +3006,8 @@
     "package": "LQFP-100(14x14)",
     "library_type": "e",
     "pcba_type": "e",
-    "stock": 1054,
-    "price": 5.0968,
+    "stock": 4630,
+    "price": 5.0961,
     "days": [
       {
         "date": "2026-11-12",
@@ -3230,6 +3290,12 @@
         "stock": 1054,
         "price": 5.0968,
         "prices_as_of": "2026-12-28"
+      },
+      {
+        "date": "2026-12-29",
+        "stock": 4630,
+        "price": 5.0961,
+        "prices_as_of": "2026-12-29"
       }
     ]
   },
@@ -3240,8 +3306,8 @@
     "package": "UFQFPN-48(7x7)",
     "library_type": "e",
     "pcba_type": "e",
-    "stock": 5033,
-    "price": 5.0789,
+    "stock": 4948,
+    "price": 5.0781,
     "days": [
       {
         "date": "2026-11-12",
@@ -3524,6 +3590,12 @@
         "stock": 5033,
         "price": 5.0789,
         "prices_as_of": "2026-12-28"
+      },
+      {
+        "date": "2026-12-29",
+        "stock": 4948,
+        "price": 5.0781,
+        "prices_as_of": "2026-12-29"
       }
     ]
   },
@@ -3534,8 +3606,8 @@
     "package": "TSSOP-16-EP",
     "library_type": "e",
     "pcba_type": "e",
-    "stock": 27708,
-    "price": 1.577,
+    "stock": 28151,
+    "price": 1.5767,
     "days": [
       {
         "date": "2026-11-12",
@@ -3818,6 +3890,12 @@
         "stock": 27708,
         "price": 1.577,
         "prices_as_of": "2026-12-28"
+      },
+      {
+        "date": "2026-12-29",
+        "stock": 28151,
+        "price": 1.5767,
+        "prices_as_of": "2026-12-29"
       }
     ]
   },
@@ -3828,7 +3906,7 @@
     "package": "TO-92",
     "library_type": "e",
     "pcba_type": "e",
-    "stock": 22688,
+    "stock": 22588,
     "price": 0.0116,
     "days": [
       {
@@ -4112,6 +4190,12 @@
         "stock": 22688,
         "price": 0.0116,
         "prices_as_of": "2026-12-28"
+      },
+      {
+        "date": "2026-12-29",
+        "stock": 22588,
+        "price": 0.0116,
+        "prices_as_of": "2026-12-29"
       }
     ]
   },
@@ -4122,7 +4206,7 @@
     "package": "TO-92",
     "library_type": "e",
     "pcba_type": "e",
-    "stock": 29508,
+    "stock": 29450,
     "price": 0.1004,
     "days": [
       {
@@ -4406,6 +4490,12 @@
         "stock": 29508,
         "price": 0.1004,
         "prices_as_of": "2026-12-28"
+      },
+      {
+        "date": "2026-12-29",
+        "stock": 29450,
+        "price": 0.1004,
+        "prices_as_of": "2026-12-29"
       }
     ]
   },
@@ -4700,6 +4790,12 @@
         "stock": 2040,
         "price": 0.1015,
         "prices_as_of": "2026-12-28"
+      },
+      {
+        "date": "2026-12-29",
+        "stock": 2040,
+        "price": 0.1015,
+        "prices_as_of": "2026-12-29"
       }
     ]
   },
@@ -4994,6 +5090,12 @@
         "stock": 1990,
         "price": 0.1347,
         "prices_as_of": "2026-12-28"
+      },
+      {
+        "date": "2026-12-29",
+        "stock": 1990,
+        "price": 0.1347,
+        "prices_as_of": "2026-12-29"
       }
     ]
   },
@@ -5005,7 +5107,7 @@
     "library_type": "e",
     "pcba_type": "e",
     "stock": 19,
-    "price": 0.3223,
+    "price": 0.3222,
     "days": [
       {
         "date": "2026-11-12",
@@ -5288,6 +5390,12 @@
         "stock": 19,
         "price": 0.3223,
         "prices_as_of": "2026-12-28"
+      },
+      {
+        "date": "2026-12-29",
+        "stock": 19,
+        "price": 0.3222,
+        "prices_as_of": "2026-12-29"
       }
     ]
   },
@@ -5297,7 +5405,7 @@
     "manufacturer": "Arduino",
     "package": "-",
     "stock": 36,
-    "price": 37.3525,
+    "price": 37.3469,
     "library_type": "e",
     "pcba_type": "e",
     "days": [
@@ -5582,6 +5690,12 @@
         "stock": 36,
         "price": 37.3525,
         "prices_as_of": "2026-12-28"
+      },
+      {
+        "date": "2026-12-29",
+        "stock": 36,
+        "price": 37.3469,
+        "prices_as_of": "2026-12-29"
       }
     ]
   },
@@ -5590,8 +5704,8 @@
     "mpn": "ESP32-DEVKITC-32UE",
     "manufacturer": "Espressif Systems",
     "package": "-",
-    "stock": 33,
-    "price": 13.7789,
+    "stock": 32,
+    "price": 13.7768,
     "library_type": "e",
     "pcba_type": "e",
     "days": [
@@ -5876,6 +5990,12 @@
         "stock": 33,
         "price": 13.7789,
         "prices_as_of": "2026-12-28"
+      },
+      {
+        "date": "2026-12-29",
+        "stock": 32,
+        "price": 13.7768,
+        "prices_as_of": "2026-12-29"
       }
     ]
   },
@@ -6170,6 +6290,12 @@
         "stock": 6460,
         "price": 0.0219,
         "prices_as_of": "2026-12-28"
+      },
+      {
+        "date": "2026-12-29",
+        "stock": 6460,
+        "price": 0.0219,
+        "prices_as_of": "2026-12-29"
       }
     ]
   },
@@ -6178,8 +6304,8 @@
     "mpn": "DHT11",
     "manufacturer": "Aosong (Guangzhou) Elec",
     "package": "SIP-4",
-    "stock": 13405,
-    "price": 1.3417,
+    "stock": 13194,
+    "price": 1.3415,
     "library_type": "e",
     "pcba_type": "e",
     "days": [
@@ -6464,6 +6590,12 @@
         "stock": 13405,
         "price": 1.3417,
         "prices_as_of": "2026-12-28"
+      },
+      {
+        "date": "2026-12-29",
+        "stock": 13194,
+        "price": 1.3415,
+        "prices_as_of": "2026-12-29"
       }
     ]
   },
@@ -6472,8 +6604,8 @@
     "mpn": "ULN2003AN",
     "manufacturer": "Texas Instruments",
     "package": "PDIP-16",
-    "stock": 26,
-    "price": 0.8808,
+    "stock": 24,
+    "price": 0.9706,
     "library_type": "e",
     "pcba_type": "e",
     "days": [
@@ -6758,6 +6890,12 @@
         "stock": 26,
         "price": 0.8808,
         "prices_as_of": "2026-12-28"
+      },
+      {
+        "date": "2026-12-29",
+        "stock": 24,
+        "price": 0.9706,
+        "prices_as_of": "2026-12-29"
       }
     ]
   }
