@@ -1704,3 +1704,21 @@ test("website card before server 0.11.0 says when counting starts", () => {
   app.render();
   assert.match(app.el("website").textContent, /counts website requests from version 0\.11\.0/);
 });
+
+test("Mouser's API and ext traffic are shown apart, and ext shows under its budget", () => {
+  const status = { mouser: { "2xx": 18 }, mouser_ext: { "2xx": 11, "5xx": 3 } };
+  const p = payload({ edays: [day("2026-11-23", { complete: false, partial_end: true,
+    distributors: { mouser: { sent: 30, cached: 4, rate_limited: 0, ext_sent: 12 } },
+    upstream: { mouser_ext: { sent: 14 } }, upstream_status: status })] });
+  p.health.distributor_quota.mouser = { used_today: 1000, limit: 1000, paused_until: "2026-11-24 06:00 UTC",
+    ext: { active: true, active_since: "2026-11-23 15:00 UTC", paused_until: null } };
+  const app = setup(p);
+  app.render();
+  const text = app.el("upstreams").textContent;
+  assert.match(text, /Mouser ext/);
+  assert.match(text, /Through the API18/);
+  assert.match(text, /Through ext, one a part number12/);
+  assert.match(text, /3 of 14: 5xx answer; no lookup failed/);
+  assert.match(app.el("tiles").textContent + app.el("hero").textContent, /12 of ∞in use/);
+  assert.doesNotMatch(app.el("board-status").textContent, /Mouser paused/);
+});

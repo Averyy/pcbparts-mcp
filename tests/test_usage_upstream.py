@@ -425,7 +425,7 @@ class TestMouserHTTP:
         view = reloaded.summary()
         assert view == usage.summary()
         assert view["totals"]["upstream_status"]["mouser"] == {"5xx": 2, "2xx": 2}
-        assert view["totals"]["distributors"]["mouser"] == {"sent": 4, "cached": 0, "rate_limited": 0, "retries": 2}
+        assert view["totals"]["distributors"]["mouser"] == {"sent": 4, "cached": 0, "rate_limited": 0, "ext_sent": 0, "retries": 2}
         assert "mouser retries (from 0.10.9" in view["about"]
         assert "From 0.10.9 also mouser" in view["about"]
 
@@ -463,7 +463,7 @@ class TestDigiKeyExtCounts:
             usage.record_distributor("digikey", "sent", path="ext_sent")  # through ext
             usage.record_distributor("digikey", "cached")
             usage.record_distributor("digikey", "ext_sent")  # a path alone counts nothing
-            usage.record_distributor("mouser", "sent", path="ext_sent")  # not one of Mouser's paths
+            usage.record_distributor("mouser", "sent", path="ext_sent")
             usage.record_upstream("digikey_ext", "sent")
             clock.advance(86400)
         usage.record_distributor("digikey", "cached")  # a day without ext lookups still says so
@@ -475,7 +475,7 @@ class TestDigiKeyExtCounts:
         assert [d["distributors"]["digikey"] for d in view["days"]] == [
             {"sent": 0, "cached": 1, "rate_limited": 0, "ext_sent": 0},
             *[{"sent": 2, "cached": 1, "rate_limited": 0, "ext_sent": 1}] * 2]
-        assert view["days"][1]["distributors"]["mouser"] == {"sent": 1, "cached": 0, "rate_limited": 0}
+        assert view["days"][1]["distributors"]["mouser"] == {"sent": 1, "cached": 0, "rate_limited": 0, "ext_sent": 1}
         assert view["totals"]["distributors"]["digikey"] == {"sent": 4, "cached": 3, "rate_limited": 0, "ext_sent": 2}
         assert view["totals"]["upstream"]["digikey_ext"] == counts(sent=2)
         about = view["about"]
@@ -597,7 +597,7 @@ class TestPartsAsked:
         await client.close()
         day = stats.usage.summary()["days"][0]
         assert day["parts_asked"] == {"mouser": {"total": 4, "distinct": 2}}
-        assert day["distributors"]["mouser"] == {"sent": 2, "cached": 1, "rate_limited": 0}  # unchanged
+        assert day["distributors"]["mouser"] == {"sent": 2, "cached": 1, "rate_limited": 0, "ext_sent": 0}  # unchanged
 
     async def test_digikey(self):
         clock = Clock()

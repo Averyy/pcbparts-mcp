@@ -60,7 +60,7 @@ from .mcpkit import (
 from .client import (DATASHEET_SIGNINGS_PER_MINUTE, DatasheetLinkBusy, EasyEDAComponentNotFound, JLCPCBClient,
                      JLCPCBUnavailable)
 from .mouser import MouserAPIError, MouserClient, MouserError
-from .extensions import ExtensionContext, extension_failed, load_digikey_ext
+from .extensions import ExtensionContext, extension_failed, load_digikey_ext, load_mouser_ext
 from .digikey import DigiKeyClient, DigiKeyError
 from .distributor_store import DistributorStore
 from .lifecycle import Entry, LifecycleLookup, Reading, STATUSES, makers_match, utc_text
@@ -111,8 +111,11 @@ def _save_address_counts() -> None:
 
 def _caller_tallies() -> list:
     """The hourly per-IP lines of Mouser/DigiKey requests sent and held back: the quota pools', and
-    the DigiKey client's ext lookups, including when an API pool is also configured."""
+    both clients' ext lookups, including when an API pool is also configured."""
     tallies = [tally for quota in _distributor_quotas.values() for tally in (quota.callers, quota.held_back)]
+    if _mouser_client is not None:
+        tallies += [tally for tally in (getattr(_mouser_client, "callers", None),
+                                        getattr(_mouser_client, "held_back_ext", None)) if tally is not None]
     if _digikey_client is not None:
         tallies += [tally for tally in (getattr(_digikey_client, "callers", None),
                                         getattr(_digikey_client, "held_back", None)) if tally is not None]
@@ -238,6 +241,23 @@ async def lifespan(app):
     logger.info(f"Distributor store: {stored['answers']:,} answers and {stored['lifecycle']:,} lifecycle readings "
                 + (f"kept in {DISTRIBUTOR_STORE_PATH}" if stored["kept_across_restarts"] else "(memory only)"))
 
+    async def started(ext):
+        if ext is None:
+            return None
+        try:
+            await ext.start()
+        except Exception as exc:  # a broken extension never takes the server down: API only
+            extension_failed(exc)
+            try:
+                await ext.close()
+            except Exception:
+                pass
+            return None
+        return ext
+
+    extension_context = ExtensionContext(address_daily, _distributor_store, DISTRIBUTOR_STORE_PATH)
+    ext = await started(load_digikey_ext(extension_context))
+
     # Initialize Mouser client if API key is configured. Optional extra keys (MOUSER_API_KEY_2,
     # _3, ...) are each used once Mouser refuses the previous key (MouserKeyPool); the
     # warnings name ignored variables, never a key.
@@ -251,7 +271,8 @@ async def lifespan(app):
         mouser_quota = MouserKeyPool(key_quotas, per_minute=MOUSER_PER_MINUTE, address_daily=address_daily)
         _distributor_quotas["mouser"] = mouser_quota
         _mouser_client = MouserClient(MOUSER_API_KEY, quota=mouser_quota, store=_distributor_store,
-                                      extra_keys=MOUSER_EXTRA_API_KEYS)
+                                      extra_keys=MOUSER_EXTRA_API_KEYS,
+                                      ext=await started(load_mouser_ext(extension_context)))
         counts = ", ".join(str(q.status()["used_today"]) for q in key_quotas)
         logger.info(f"Mouser client initialized: {len(key_quotas)} key(s) (requests today: {counts})")
         for index, quota in enumerate(key_quotas):
@@ -265,17 +286,6 @@ async def lifespan(app):
         logger.warning("Extra Mouser keys are set without MOUSER_API_KEY: Mouser lookups are off")
 
     # The DigiKey client: with credentials, the API and its daily quota per app
-    ext = load_digikey_ext(ExtensionContext(address_daily, _distributor_store, DISTRIBUTOR_STORE_PATH))
-    if ext is not None:
-        try:
-            await ext.start()
-        except Exception as exc:  # a broken extension never takes the server down: API only
-            extension_failed(exc)
-            try:
-                await ext.close()
-            except Exception:
-                pass
-            ext = None
     second_app = None
     if bool(DIGIKEY_CLIENT_ID_2) != bool(DIGIKEY_CLIENT_SECRET_2):
         missing = "DIGIKEY_CLIENT_SECRET_2" if DIGIKEY_CLIENT_ID_2 else "DIGIKEY_CLIENT_ID_2"
@@ -328,7 +338,7 @@ async def lifespan(app):
     # Distributor lookups still in flight are cancelled first, so what they sent is in the hourly
     # lines and the stats saved below
     if _mouser_client:
-        await _mouser_client.close()
+        await _mouser_client.stop()
     if _digikey_client:
         await _digikey_client.stop()
     _save_address_counts()
@@ -350,6 +360,8 @@ async def lifespan(app):
     await run_db(COMPONENT_POOL, close_history_db)
     await run_db(SENSOR_POOL, close_sensor_db)
     await run_db(BOARD_POOL, close_boards_db)
+    if _mouser_client:
+        await _mouser_client.close()
     if _digikey_client:
         await _digikey_client.close()
 
@@ -4488,6 +4500,8 @@ def _distributor_quota_status() -> dict[str, Any]:
         reply["digikey"] = {**ext, "resets_at": _utc_text(_next_utc_midnight(_health_clock()))}
     if "digikey" in reply and _digikey_client is not None and (ext_pause := _digikey_client.ext_pause()):
         reply["digikey"] = {**reply["digikey"], "ext": ext_pause}
+    if "mouser" in reply and _mouser_client is not None and (ext_pause := _mouser_client.ext_pause()):
+        reply["mouser"] = {**reply["mouser"], "ext": ext_pause}
     return reply
 
 

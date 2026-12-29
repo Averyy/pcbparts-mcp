@@ -225,7 +225,7 @@ async def test_minute_cap_holds_the_retry(make, clock):
     assert quota.quotas[0]._count == len(requests) == 1
     assert quota.last_refusal_cause == "minute_cap"
     counts = stats.usage.summary()["days"][0]
-    assert counts["distributors"]["mouser"] == {"sent": 1, "cached": 0, "rate_limited": 1}
+    assert counts["distributors"]["mouser"] == {"sent": 1, "cached": 0, "rate_limited": 1, "ext_sent": 0}
     assert counts["distributor_limits"]["mouser"]["held_back"]["minute_cap"] == 1
 
 

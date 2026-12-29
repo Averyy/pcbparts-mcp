@@ -386,18 +386,19 @@ function lookupsFailed(a, src) {
 }
 
 /**
- * The failed lookups a service's error answers may have cost, and whether that's a share. DigiKey's
- * aren't counted by path: while both its API and ext got error answers, they're shared in proportion
- * to each path's error answers, so neither claims failures the other's answers account for.
+ * The failed lookups a service's error answers may have cost, and whether that's a share. Mouser's and
+ * DigiKey's aren't counted by path: while both the API and ext got error answers, they're shared in
+ * proportion to each path's error answers, so neither claims failures the other's answers account for.
  */
 function lookupsLost(a, src) {
   const lost = lookupsFailed(a, src);
-  if (!lost || (src !== "digikey" && src !== "digikey_ext")) return { lost, shared: false };
-  const errs = (s) => errorGroups(own(a?.upstream_status, s)).reduce((x, [, v]) => x + v, 0);
-  const api = errs("digikey"), ext = errs("digikey_ext");
+  const base = src.replace(/_ext$/, "");
+  if (!lost || (base !== "digikey" && base !== "mouser")) return { lost, shared: false };
+  const errs = (s) => errorGroups(own(a?.upstream_status, s), { skipMouser429: true, src: s }).reduce((x, [, v]) => x + v, 0);
+  const api = errs(base), ext = errs(`${base}_ext`);
   if (!api || !ext) return { lost, shared: false };
   const extShare = Math.round((lost * ext) / (api + ext));
-  return { lost: src === "digikey_ext" ? extShare : lost - extShare, shared: true };
+  return { lost: src !== base ? extShare : lost - extShare, shared: true };
 }
 
 /** A service's error answers by status class; Mouser's limit replies (429) have their own notices. */
@@ -424,12 +425,12 @@ function healthSample(view, startHourUTC = 0) {
   };
 }
 
-// DigiKey's paused_until describes its API pool; an installed extension (ext) still answers while that is
+// A distributor's paused_until describes its API pool; an installed extension (ext) still answers while that is
 // paused, but only when lookups are routed to it (ext.active) and it isn't paused itself. A pause whose
 // time has passed is over, however old the sample that reported it.
 function cannotAnswer(name, q, now = Date.now()) {
   if (!pausedNow(q?.paused_until, now)) return false;
-  return name !== "digikey" || !(q.ext?.active === true && !pausedNow(q.ext.paused_until, now));
+  return !(q.ext?.active === true && !pausedNow(q.ext.paused_until, now));
 }
 
 /** "DigiKey API paused" when ext's status is unknown: true whether or not an extension exists. */
@@ -536,7 +537,7 @@ function refusalWhat(name, cause, n, split = true) {
     const parts = [n.api ? `${full(n.api)} from the API (403, each pausing lookups for 10 minutes)` : "", `${full(n.ext)} through ext`].filter(Boolean);
     return `DigiKey refused ${req}: ${parts.join(", ")}.`;
   }
-  if (cause === "refused") return `${who} refused ${req} with no reason given.`;
+  if (cause === "refused") return `${who} refused ${req}${n.ext ? `, ${n.api ? `${full(n.ext)} of them` : "all"} through ext` : " with no reason given"}.`;
   return `${who} refused ${req}: ${refusedLabel(cause, name)}.`;
 }
 
@@ -556,7 +557,7 @@ function reasonChannel(reason) {
   }
   return reason === "no_pcba_types" ? "jlcpcb" : "server";
 }
-const sourceChannel = (src) => (src === "digikey_ext" ? "digikey" : src.startsWith("easyeda_") ? "easyeda" : src);
+const sourceChannel = (src) => (src.endsWith("_ext") ? src.replace(/_ext$/, "") : src.startsWith("easyeda_") ? "easyeda" : src);
 // a reason that only says "the service failed": its row already names the service
 const SERVICE_ONLY_REASONS = new Set(["digikey_failed", "mouser_failed", "easyeda_failed", "jlcpcb_unavailable"]);
 // error answers by status class, as a count of things: "5 timeouts"
@@ -1155,7 +1156,7 @@ function budgetList(pool, now, q) {
 }
 
 /**
- * DigiKey's ext under its budgets: today's lookups through it, with a full bar; highlighted while ext
+ * A distributor's ext under its budgets: today's lookups through it, with a full bar; highlighted while ext
  * answers, dim like an idle budget otherwise.
  */
 function extBudgetRow(lookups, ext, now) {
@@ -1176,11 +1177,16 @@ function mouserTile(view, now) {
   if (view.key === "today" && q?.limit && sample.currentDay) {
     const day = serverDay(sample.at || view.now, start);
     const pool = budgetPool(q);
+    let budgets = budgetList(pool, now, q);
+    if (typeof q.ext?.active === "boolean") {
+      budgets ||= h("ol", { class: "budgets", "aria-label": "Daily budgets" });
+      budgets.append(extBudgetRow(own(view.agg.distributors, "mouser")?.ext_sent || 0, q.ext, now));
+    }
     const which = pool?.list?.length > 1 && pool.inUse >= 0 ? ` (budget ${pool.inUse + 1} of ${pool.list.length})` : "";
     return {
       label: "Mouser daily budget", value: full(q.used_today ?? 0), small: `of ${full(q.limit)}`,
       note: `Key in use${which}. ${sample.retained ? "Retained value" : "Checked"} ${sample.label}; used since ${dayHourET(day.start)}; resets ${dayHourET(day.end)}`,
-      more: [budgetList(pool, now, q)],
+      more: [budgets],
     };
   }
   const d = own(view.agg.distributors, "mouser") || {};
@@ -2050,7 +2056,7 @@ function renderUpstreams(view) {
     // our own resends: the HTTP client's (upstream retries) and, for Mouser and DigiKey's API, the lookup's
     const resent = (u.retries || 0) + (src === "mouser" || src === "digikey" ? own(a.distributors, src)?.retries || 0 : 0);
     return { src, u, tot, errs, resent, nErr: errs.reduce((x, [, v]) => x + v, 0), ...lookupsLost(a, src), held: u.rate_limited || 0, served: (u.sent || 0) + (u.cached || 0) };
-  }).filter((r) => r.src !== "digikey_ext" || sumObj(r.u) + r.tot + r.held > 0); // ext only has a row when it was used
+  }).filter((r) => !r.src.endsWith("_ext") || sumObj(r.u) + r.tot + r.held > 0); // ext only has a row when it was used
   const sources = info.map((r) => r.src);
   // columns with nothing in them for this range stay out; a sentence under the table says so instead
   const hasHeld = info.some((r) => r.held), hasErr = info.some((r) => r.nErr), hasResent = info.some((r) => r.resent);
@@ -2080,7 +2086,7 @@ function renderUpstreams(view) {
   if (rows.length) {
     // A service whose own counting began later is named with its date. Ext is used only at times,
     // so its first request says nothing about when counting began: the note below covers it.
-    const later = sources.filter((src) => src !== "digikey_ext").map((src) => [src, countedFrom(view, AMOUNT.upstreamOf(src))]).filter(([, c]) => c.start && c.start > cov.start && c.text);
+    const later = sources.filter((src) => !src.endsWith("_ext")).map((src) => [src, countedFrom(view, AMOUNT.upstreamOf(src))]).filter(([, c]) => c.start && c.start > cov.start && c.text);
     if (cov.text || later.length) notes.append(h("span", { text: `Requests are counted ${cov.text || "throughout this range"}${later.map(([src, c]) => `; ${label(src)} ${c.text}`).join("")}.` }));
     // dated from the ext row's own first day, so the note never contradicts the rows' numbers
     const apartFrom = dk.unsplit && sources.includes("digikey") && sources.includes("digikey_ext")
@@ -2090,7 +2096,7 @@ function renderUpstreams(view) {
     if (apart) notes.append(h("span", { text: `DigiKey's API and ext requests are counted apart ${apart}.` }));
     if (hasResent) notes.append(h("span", { class: "opt-sm", text: "Resent: further tries after a timeout, dropped connection, server error or redirect; included in requests sent." }));
     if (info.some((r) => r.nErr && r.lost === 0 && !r.shared)) notes.append(h("span", { text: "Error answers in grey cost no lookup: a resend or another path answered." }));
-    if (info.some((r) => r.nErr && r.shared)) notes.append(h("span", { text: "DigiKey's failed lookups aren't counted by path: while both paths got error answers, they're shared by each path's error answers." }));
+    if (info.some((r) => r.nErr && r.shared)) notes.append(h("span", { text: "Mouser's and DigiKey's failed lookups aren't counted by path: while both paths got error answers, they're shared by each path's error answers." }));
     const none = [!hasErr && "no error answers", !hasHeld && "nothing turned away by our own limits"].filter(Boolean);
     if (none.length) notes.append(h("span", { text: `${cap1(none.join(" and "))} in this range.` }));
   }
@@ -2122,6 +2128,8 @@ function renderUpstreams(view) {
       const share = d.cached && d.cached + settled > 0 ? d.cached / (d.cached + settled) : null;
       box.append(kv([
         ["Requests sent to Mouser", full(d.sent)],
+        d.ext_sent > 0 ? ["Through the API", full(Math.max(0, (d.sent || 0) - d.ext_sent))] : [null],
+        d.ext_sent > 0 ? ["Through ext, one a part number", full(d.ext_sent)] : [null],
         typeof asked === "number" ? ["Part numbers asked", full(asked)] : [null],
         ["Lookups answered wholly from saved answers", `${full(d.cached)}${share != null ? ` (at least ${percent(share)} of lookups)` : ""}`],
         ["Not real part numbers, so not sent", d.skipped ? full(d.skipped) : null],

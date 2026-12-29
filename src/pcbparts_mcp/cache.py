@@ -1023,6 +1023,11 @@ class MouserKeyPool(QuotaPool):
         return any(index in self._checks and q._pause_reason == "checking" and q.now() < q._paused_until
                    for index, q in enumerate(self.quotas))
 
+    def nearly_spent(self) -> bool:
+        """Whether at most one key can still send today, with half its day or less left."""
+        usable = [q for q in self.quotas if q._limit and q.now() >= self._daily_reset_at(q)]
+        return not usable or (len(usable) == 1 and usable[0].remaining <= usable[0]._limit // 2)
+
     def pause_cause(self) -> str | None:
         cause = super().pause_cause()
         if (cause not in ("distributor_minute", "distributor_refused") and self._active_index() is None

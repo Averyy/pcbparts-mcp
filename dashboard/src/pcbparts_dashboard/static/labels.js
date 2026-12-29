@@ -164,7 +164,7 @@ export const refusalGroupLabel = (g) => ({
 export const UPSTREAM_LABEL = table({
   jlcpcb: "JLCPCB parts search", lcsc: "LCSC product data", easyeda_products: "EasyEDA footprint checks",
   easyeda_components: "EasyEDA symbols and footprints", easyeda_pads: "EasyEDA footprint pads",
-  cse: "SamacSys (CSE)", mouser: "Mouser", digikey: "DigiKey API", digikey_ext: "DigiKey ext",
+  cse: "SamacSys (CSE)", mouser: "Mouser", mouser_ext: "Mouser ext", digikey: "DigiKey API", digikey_ext: "DigiKey ext",
 });
 export const upstreamLabel = (src) => UPSTREAM_LABEL[src] || fallback(src);
 
@@ -195,7 +195,7 @@ export const HARD_ERRORS = ["5xx", "timeout", "connection", "challenge", "other_
  */
 export function linkedFailure(src, reason) {
   if (src === "digikey" || src === "digikey_ext") return reason === "digikey_failed" || reason === "lifecycle_lookup_failed";
-  if (src === "mouser") return reason === "mouser_failed";
+  if (src === "mouser" || src === "mouser_ext") return reason === "mouser_failed";
   if (src === "jlcpcb") return reason === "jlcpcb_unavailable" || reason === "jlcpcb_waf";
   if (src.startsWith("easyeda_")) return reason === "easyeda_failed";
   if (src === "cse") return reason.startsWith("cse_");

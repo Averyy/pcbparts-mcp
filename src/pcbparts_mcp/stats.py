@@ -18,7 +18,8 @@ bucket-bound percentiles (excluding bad_request and rate_limited), versions (sta
 upstream_status (one HTTP/transport class per sent request), and popular_terms (query tokens seen
 from at least 10 distinct callers that UTC day, top 200); all null on days saved before. From 0.10.11
 also DigiKey's lookups through ext (distributors.digikey.ext_sent, DISTRIBUTOR_PATH_EVENTS)
-and ext's requests (the digikey_ext upstream source, EXTENSION_UPSTREAM_SOURCES).
+and ext's requests (the digikey_ext upstream source, EXTENSION_UPSTREAM_SOURCES). From 0.13.2
+the same for Mouser (ext_sent, one a part number, and mouser_ext).
 tool_apps, latency and popular_terms keep only the last RECENT_DAYS days; older days are cleared on rollover, load,
 save and summary. Today's tool_apps keeps MAX_APPS names; past days keep the busiest MAX_TOOL_APPS - 1
 plus other, summing all outcomes from the remaining apps.
@@ -148,7 +149,7 @@ DISTRIBUTOR_RETRY_EVENTS = ("retry_found", "retry_missed")
 # USAGE_STATS_PATH before rolling back below 0.10.11 or every day loses its split and ext's requests.
 # Versions before 0.10.12 likewise drop distributor_limits.digikey.ext_held_back and ext_refusals
 # (DISTRIBUTOR_LIMIT_PATHS) from every stored day; they keep starts and addresses as unknown day fields.
-DISTRIBUTOR_PATH_EVENTS = {"digikey": ("ext_sent",)}
+DISTRIBUTOR_PATH_EVENTS = {"digikey": ("ext_sent",), "mouser": ("ext_sent",)}
 # Why a call counted as not_found or failed: one label a call, so a tool's labels add up to its not_found +
 # failed. Only these can be stored, which keeps what users typed out of the counts and bounds the file.
 REASONS = frozenset({
@@ -181,7 +182,7 @@ WHY_EMPTY_RESULTS = ("complete", "incomplete", "budget_exhausted_or_busy", "diag
 # EXTENSION_UPSTREAM_SOURCES: digikey_ext, the requests an optional deployment extension sends for
 # DigiKey lookups (extensions.DigiKeyExt), counted by the extension itself with client._sent() and
 # client._count_upstream(). Nothing in this repository sends them: without one the source is absent.
-EXTENSION_UPSTREAM_SOURCES = ("digikey_ext",)
+EXTENSION_UPSTREAM_SOURCES = ("digikey_ext", "mouser_ext")
 RETIRED_UPSTREAM_SOURCES = ("cse",)
 UPSTREAM_SOURCES = ("jlcpcb", "lcsc", "easyeda_products", "easyeda_components", "easyeda_pads", "cse", "digikey",
                     *EXTENSION_UPSTREAM_SOURCES)
@@ -245,7 +246,8 @@ DISTRIBUTOR_LIMIT_REFUSALS = ("daily", "minute", "refused")
 # for that distributor, like DISTRIBUTOR_PATH_EVENTS: a day whose counts it found already there
 # without them (days before 0.10.12, the deploy day) keeps its holds and refusals unsplit. Versions
 # before 0.10.12 drop both from every stored day when they load and save the file.
-DISTRIBUTOR_LIMIT_PATHS = {"digikey": {"ext_held_back": DISTRIBUTOR_LIMIT_CAUSES, "ext_refusals": ("refused",)}}
+_EXT_LIMITS = {"ext_held_back": DISTRIBUTOR_LIMIT_CAUSES, "ext_refusals": ("refused",)}
+DISTRIBUTOR_LIMIT_PATHS = {"digikey": _EXT_LIMITS, "mouser": _EXT_LIMITS}
 # From 0.10.12, per day: distinct addresses, counted through salted hashes held in memory for the
 # day (never written; a restart starts a new set, so an address can count twice on such a day):
 # rate_limited (refused by the per-IP limiter at least once; IPv6 by /64, except AI-platform
@@ -1420,6 +1422,8 @@ class UsageStats:
                       "start); a rollback below 0.10.11 drops it, and the digikey_ext request counts, from every stored day (copy the file "
                       "first). Totals omit it when any "
                       "listed day that sent DigiKey lookups lacks it. "
+                      "mouser ext_sent, ext_held_back, ext_refusals and the mouser_ext upstream source are "
+                      "the same for Mouser, from 0.13.2 (ext_sent counts part numbers). "
                       "From 0.10.0 (earlier days have none): upstream, for each service this server calls: jlcpcb "
                       "(parts search), lcsc (product data), easyeda_products (footprint checks), easyeda_components "
                       "(symbols and footprints for pinouts), easyeda_pads (footprint pads for land checks), cse "

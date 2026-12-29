@@ -400,14 +400,14 @@ class TestHoldsByPath:
         try:
             stats.count_distributor_limit("digikey", "held_back", "minute_cap")
             stats.count_distributor_limit("digikey", "refusals", "daily")  # ext reports refused only
-            stats.count_distributor_limit("mouser", "held_back", "minute_cap")  # no paths for Mouser
+            stats.count_distributor_limit("mouser", "held_back", "minute_cap")
         finally:
             stats.distributor_path.reset(token)
         stats.count_distributor_limit("digikey", "refusals", "refused")
         limits = stats.usage.summary()["totals"]["distributor_limits"]
         assert limits["digikey"]["ext_held_back"]["other"] == 1 and limits["digikey"]["ext_held_back"]["minute_cap"] == 1
         assert limits["digikey"]["ext_refusals"] == {"refused": 0} and limits["digikey"]["refusals"]["refused"] == 1
-        assert "ext_held_back" not in limits["mouser"] and "ext_refusals" not in limits["mouser"]
+        assert limits["mouser"]["ext_held_back"]["minute_cap"] == 1 and limits["mouser"]["ext_refusals"] == {"refused": 0}
 
 
 class TestLimitsFile:

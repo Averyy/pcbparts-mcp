@@ -49,7 +49,8 @@ Other Mouser refusals and all DigiKey refusals remain warnings. From server 0.10
 the services table includes Mouser HTTP outcomes, and its error notice includes
 recorded retries over the same problems window. Older days need neither field.
 From server 0.10.11, DigiKey's lookups and requests are shown split between its API
-and ext (`distributors.digikey.ext_sent` and the `digikey_ext` source).
+and ext (`distributors.digikey.ext_sent` and the `digikey_ext` source); from 0.13.2 Mouser's too
+(`distributors.mouser.ext_sent`, `mouser_ext`).
 Older days keep their single DigiKey figure; the split is never estimated for them.
 From server 0.10.12 the page also reads each day's server starts (`starts`), distinct
 address counts (`addresses`), ext's own holds and refusals (`ext_held_back`,
