@@ -47,6 +47,9 @@ PROVIDER_FORBIDDEN = re.compile(
     # Matched across line breaks: a phrase wrapped onto the next line must not slip through.
     rf"\bDigiKey\b[^.]{{0,80}}\b{_PROVIDER_NEAR}|"
     rf"\b{_PROVIDER_NEAR}[^.]{{0,80}}\bDigiKey\b|"
+    r"\bmouser[_ ]site\b|\bMouserSite\b|\bMOUSER_LOOKUP(?:_\w+)?\b|"
+    r"mouser[-_'’]*s?[-_ ]?(?:backup|site|web)|"
+    r"\bMouser\b[^.\n]{0,40}\b(?:browsers?|headless|Chrome|scrap(?:e|ing|er)|bypass\w*|backups?)\b|"
     r"\bspend(?:s)? no daily limit\b",
     re.IGNORECASE,
 )
@@ -123,14 +126,15 @@ def test_source_and_tests_keep_extension_wording_generic():
     "DigiKey backup", "DigiKey lookups moved to the backup", "the backup for DigiKey lookups",
     "DigiKeyBackup", "load_digikey_backup", "digikey_backup", "DigiKeySite", "digikey-site", "DigiKey's site",
     "DigiKey’s site", "the DigiKey web page", "DigiKey web lookups", "BackupFailed", "BackupUnavailable",
-    "BackupAnswer",
+    "BackupAnswer", "mouser_site", "MOUSER_LOOKUP", "Mouser's website", "scraping Mouser's site", "MouserBackup",
+    "Mouser lookups through a browser",
 ])
 def test_source_guard_catches_provider_disclosures(text):
     assert provider_leaks_in(text)
 
 
 @pytest.mark.parametrize("text", [
-    "DigiKey ext", "digikey_ext", "DigiKeyExt", "ExtUnavailable", "optional extension provider",
+    "Mouser ext", "mouser_ext", "MouserExt", "DigiKey ext", "digikey_ext", "DigiKeyExt", "ExtUnavailable", "optional extension provider",
     "DigiKey API credentials not configured", "DigiKey sets", "the DigiKey API's limits",
     "Cloudflare response from JLCPCB", "Open the dashboard in your browser", "DIGIKEY_LOCALE_SITE",
     "the daily JLCPCB scrape", "DigiKey API credentials (free at https://developer.digikey.com)",

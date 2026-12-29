@@ -491,6 +491,9 @@ class LifecycleLookup:
                     state.limited["mouser"] = self._mouser.retry_after(caller)
                     if self._mouser.day_spent(caller):
                         state.day_spent.add("mouser")
+                elif answer.cut:  # Mouser's API day is spent and ext couldn't settle it: DigiKey may
+                    state.limited["mouser"] = self._mouser.api_retry_after()
+                    state.day_spent.add("mouser")
                 elif not answer.checked:
                     state.failed.add("mouser")
                 else:

@@ -27,7 +27,7 @@ from .config import (
     DIGIKEY_LOCALE_LANGUAGE,
     DIGIKEY_LOCALE_CURRENCY,
 )
-from .extensions import AddressCapReached, ExtFailed, ExtUnavailable, Charge, DigiKeyExt
+from .extensions import AddressCapReached, ExtFailed, ExtUnavailable, Charge, DigiKeyExt, StatusReader
 from .distributor_store import DistributorStore
 from .lifecycle import Reading, digikey_status, last_buy_date, utc_text
 from .search.mpn import NOT_SENT_HINTS, distributor_match, not_sent_reason, same_jst_part
@@ -267,7 +267,7 @@ class DigiKeyClient:
         self._ext = ext
         self._api_enabled = bool(client_id and client_secret)
         self._ext_active = ext is not None and not self._api_enabled
-        self._ext_status_logged = float("-inf")
+        self._ext_status = StatusReader("DigiKey", logger)
         self._closed = False
         self._address_daily = address_daily if ext is not None else None
         self.callers = CallerTally("DigiKey ext") if ext is not None else None
@@ -593,27 +593,9 @@ class DigiKeyClient:
             logger.info("DigiKey lookups moved to %s", "ext (API day spent)" if active else "the API")
         return active
 
-    def _read_ext_status(self) -> dict[str, Any] | None:
-        """The extension's pause for /mcp/stats, `{"paused_until": UTC text or None}`, or None when its
-        status() raises or gives anything else: a broken extension mustn't fail the stats reply.
-        Logged at most once a minute, with the exception type only, as extension_failed does (the
-        message could carry paths or other deployment details)."""
-        try:
-            status = self._ext.status()
-            paused_until = status.get("paused_until") if isinstance(status, dict) else ...
-            if paused_until is None or isinstance(paused_until, str):
-                return {"paused_until": paused_until}
-            raise TypeError("status() didn't give a dict with a text or null paused_until")
-        except Exception as exc:
-            now = self._store.now()
-            if now - self._ext_status_logged >= 60:
-                self._ext_status_logged = now
-                logger.error("Couldn't read the DigiKey extension's status (%s)", type(exc).__name__)
-            return None
-
     def ext_status(self) -> dict[str, Any] | None:
         """The extension's pause status for authenticated /mcp/stats when no API pool is configured."""
-        return self._read_ext_status() if self._ext is not None and not self._api_enabled else None
+        return self._ext_status.read(self._ext, self._store.now()) if self._ext is not None and not self._api_enabled else None
 
     def ext_pause(self) -> dict[str, Any] | None:
         """With an API pool and an installed extension, for /mcp/stats: `{"paused_until": the
@@ -624,7 +606,7 @@ class DigiKeyClient:
         then treats DigiKey as paused while the pool is)."""
         if self._ext is None or not self._api_enabled:
             return None
-        status = self._read_ext_status()
+        status = self._ext_status.read(self._ext, self._store.now())
         if status is None:
             return None
         active = self._using_ext()

@@ -4,6 +4,13 @@ Notable changes to PCB Parts MCP, newest first.
 
 Versions follow semver. While the project is in beta (0.x), a minor release such as 0.7.0 can change replies; its **Breaking** section lists what to check. Patch releases don't change tool names, arguments or reply fields, except where noted. Entries before 0.6.0 are brief; the commit history has the details. Each version is tagged `vX.Y.Z`; from 0.10.5 only minor and major versions are GitHub releases, with every entry since the last one as the notes (0.8.21 to 0.10.4: every version).
 
+## 0.13.2 (2026-12-29)
+
+### Changed
+
+- **`/mcp/stats` and the usage dashboard**: Mouser's counts are shown in more detail.
+- **EasyEDA footprint checks**: the committed seed answers 4,900 more parts (608,384 in all).
+
 ## 0.13.1 (2026-12-28)
 
 ### Added

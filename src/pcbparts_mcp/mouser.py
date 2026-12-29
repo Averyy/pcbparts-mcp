@@ -21,24 +21,31 @@ Numbers neither distributor can list (search/mpn.py's not_sent_reason: a value s
 placeholder, an LCSC code, non-ASCII) aren't sent: get_part lists them in not_found and not_sent.
 When Mouser rejects a request of several numbers, each is asked alone once, so one number it
 can't take doesn't fail the others (_one_by_one).
+
+With an optional extension (extensions.MouserExt), numbers go through it, one lookup each, from
+when every key's day is spent until the Mouser day resets (_using_ext); per-minute pauses never
+switch. Its answers are kept and matched as the API's are (_keep_results).
 """
 
 from __future__ import annotations
 
 import asyncio
+import functools
 import logging
 import math
 import re
 import time
 from collections.abc import Awaitable, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 from typing import Any, Callable
 
 import httpx
 
 from . import stats
-from .cache import DailyQuota, MouserKeyPool, QuotaPool, RetryGuard, _header_int, _utc_text, retry_after_seconds
+from .cache import (
+    CallerTally, DailyQuota, MouserKeyPool, QuotaPool, RetryGuard, _header_int, _utc_text, retry_after_seconds,
+)
 from .config import (
     MOUSER_API_KEY,
     MOUSER_BASE_URL,
@@ -46,6 +53,7 @@ from .config import (
     MOUSER_NOT_FOUND_TTL,
 )
 from .distributor_store import DistributorStore
+from .extensions import AddressCapReached, Charge, ExtFailed, ExtUnavailable, MouserExt, StatusReader
 from .lifecycle import MOUSER_NOT_STATED, Reading, maker_key, mouser_status, utc_text
 from .search.mpn import distributor_match, mpn_key, not_sent_reason, same_jst_part
 from .text import without_surrogates
@@ -278,12 +286,14 @@ class PartAnswer:
     that is the part itself while another number filled the reply), even after a follow-up (_fetch):
     Mouser may list it. Such answers are never kept, so a kept answer is always checked.
     problem: the limit error or exception that prevented a follow-up or one-by-one request from
-    answering this number. Without a problem, unmatched numbers still go in get_part's not_found."""
+    answering this number. Without a problem, unmatched numbers still go in get_part's not_found.
+    cut: ext answered, but from an incomplete list without a match (checked is then False)."""
     results: list[dict[str, Any]]
     matched: bool
     fetched_at: float
     checked: bool = True
     problem: dict[str, Any] | Exception | None = None
+    cut: bool = False
 
     def as_json(self) -> dict[str, Any]:
         return {"results": self.results, "matched": self.matched}
@@ -295,9 +305,12 @@ class PartAnswer:
 
 @dataclass
 class _WaitBudget:
-    """Waiting spent by all requests in one lookup, capped at 30 seconds."""
+    """Waiting spent by all requests in one lookup, capped at 30 seconds, and whether one of them
+    spent the address's allowance or was last refused for the address's own limit."""
 
     waited: float = 0
+    charged: bool = False
+    address_refused: bool = False
 
 
 def _normalize_part(part: dict[str, Any]) -> dict[str, Any]:
@@ -372,11 +385,13 @@ class MouserClient:
     store: the answer and lifecycle store shared with DigiKeyClient and part_lifecycle (the server
     passes one); without one the client keeps its own in memory. extra_keys: more API keys
     (MOUSER_API_KEY_2, ...), each used once Mouser refuses the previous key's day; quota then needs one
-    DailyQuota per key (a MouserKeyPool). One DailyQuota is a pool of one key."""
+    DailyQuota per key (a MouserKeyPool). One DailyQuota is a pool of one key. ext: an optional
+    deployment extension, used while every key's day is spent; it shares the pool's per-address day."""
 
     def __init__(self, api_key: str = MOUSER_API_KEY, quota: DailyQuota | QuotaPool | None = None,
                  store: DistributorStore | None = None, clock: Callable[[], float] = time.time,
-                 extra_keys: Sequence[str] = (), sleep: Callable[[float], Awaitable[None]] = asyncio.sleep):
+                 extra_keys: Sequence[str] = (), sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
+                 ext: MouserExt | None = None):
         self._keys = [api_key, *extra_keys]
         self._clock, self._sleep = clock, sleep
         self._guard = RetryGuard("Mouser", clock, logger)  # retries off during an outage
@@ -391,6 +406,13 @@ class MouserClient:
         self._owns_store = store is None
         self._store = DistributorStore(clock=clock) if store is None else store
         self._tasks: set[asyncio.Task] = set()  # requests in flight (_shielded; kept so they aren't collected)
+        self._ext = ext if self._quota is not None else None
+        self._ext_active = False
+        self._ext_active_since: float | None = None
+        self._ext_status = StatusReader("Mouser", logger)
+        self._ext_inflight: dict[str, asyncio.Task] = {}
+        self.callers = CallerTally("Mouser ext", clock) if ext is not None else None
+        self.held_back_ext = CallerTally("Mouser ext", clock, top=None, what="calls held back") if ext is not None else None
 
     def _get_client(self) -> httpx.AsyncClient:
         if self._closed:  # shutting down: nothing goes out after close()
@@ -709,15 +731,25 @@ class MouserClient:
 
     def retry_after(self, caller: str | None = None) -> int:
         """Seconds until Mouser may be asked again (60 when the limits don't say)."""
+        if self._using_ext() and not self._address_capped(caller):
+            return min(self._ext.retry_after(), self._quota.retry_after() or 60)
         return (self._quota.retry_after(caller) if self._quota else None) or 60
+
+    def api_retry_after(self) -> int:
+        """Seconds until the API may be asked again, for a number ext can't settle."""
+        return (self._quota.retry_after() if self._quota else None) or 60
 
     def held_back(self, caller: str | None = None) -> bool:
         """Whether the limits would hold a request back now (a pause, every key's day, the minute)."""
+        if self._using_ext():
+            return self._address_capped(caller) or not self._ext.can_answer_now()
         return self._quota is not None and self._quota.retry_after(caller) is not None
 
     def day_spent(self, caller: str | None = None) -> bool:
         """Whether the caller's or every key's day is spent: nothing goes out until a reset,
         not just for a minute. False without a quota (no way to tell)."""
+        if self._using_ext():
+            return self._address_capped(caller) or not self._ext.can_answer_now()
         return self._quota is not None and (self._quota.address_error(caller) is not None
                                            or self._quota.active_index() is None)
 
@@ -780,6 +812,8 @@ class MouserClient:
         number is asked alone instead (_one_by_one); a lone number it rejects gets the error as its
         answer's problem, as there, so the caller's kept answers still answer (it raised, and a
         batch with the rest kept failed whole). All requests share one 30-second waiting budget."""
+        if self._using_ext():
+            return await self._fetch_ext(numbers, caller)
         budget = _WaitBudget()
         try:
             data, error = await self._request(numbers, caller, budget=budget)
@@ -792,6 +826,8 @@ class MouserClient:
             logger.warning(f"Mouser rejected a request of {len(numbers)} numbers ({e}); asking each alone")
             return await self._one_by_one(numbers, caller, budget=budget)
         if error is not None:
+            if self._continues_through_ext(budget, caller):
+                return await self._fetch_ext(numbers, caller, charged=budget.charged)
             return {}, [], error
         answers, extras, again = self._keep(numbers, data, keep_batch=True)
         if again:
@@ -804,6 +840,10 @@ class MouserClient:
                 more, more_extras, _ = self._keep(again, data)
                 answers.update(more)
                 extras = extras + more_extras
+            elif isinstance(error, dict) and self._continues_through_ext(budget, caller):
+                more, _, _ = await self._fetch_ext(again, caller, charged=budget.charged)
+                answers.update({key: answer for key, answer in more.items()
+                                if answer.problem is None or not answers[key].matched})
             elif error is not None:
                 # Only numbers with no match move: one with loose matches keeps its first-reply results.
                 for number in again:
@@ -835,6 +875,10 @@ class MouserClient:
                 failures.append(e)
                 answers[_cache_key(number)] = PartAnswer([], False, now, False, e)
                 continue
+            if error is not None and self._continues_through_ext(budget, caller):
+                more, _, _ = await self._fetch_ext(numbers[index:], caller, charged=budget.charged)
+                answers.update(more)
+                break
             if error is not None:  # a limit: the rest aren't asked either
                 for rest in numbers[index:]:
                     answers[_cache_key(rest)] = PartAnswer([], False, now, False, error)
@@ -879,7 +923,11 @@ class MouserClient:
             key_index = 0
             if self._quota:
                 key_index, quota_error = self._quota.acquire(caller, check_address=check_address and attempt == 0)
+                budget.address_refused = bool(quota_error) and (self._quota.last_refusal_cause or "").startswith("address_")
                 if quota_error:
+                    if (self._quota.last_refusal_cause in ("distributor_daily", "daily_count")
+                            and self._continues_through_ext(budget, caller)):
+                        return None, quota_error
                     if (self._quota.last_refusal_cause == "distributor_daily"
                             and isinstance(self._quota, MouserKeyPool) and budget.waited < 30):
                         next_try = self._quota.retry_after()
@@ -899,6 +947,10 @@ class MouserClient:
                     stats.count_distributor_limit("mouser", "held_back", self._quota.last_refusal_cause)
                     self._quota.held_back.record(caller)
                     return None, quota_error
+                if check_address and attempt == 0:
+                    budget.charged = True
+                if self._ext is not None and isinstance(self._quota, MouserKeyPool) and self._quota.nearly_spent():
+                    self._ext.prepare()
             stats.count_distributor("mouser", "sent")
             if retry_pending:
                 stats.count_distributor("mouser", "retries")
@@ -943,11 +995,14 @@ class MouserClient:
         reply keeps no negative (no answer without a match, no batch, no "not listed") and nothing
         for the numbers it crowded out; their answers, and those of numbers it has no results for,
         aren't checked until they're asked again."""
-        fetched_at = self._store.now()
         parts = (data.get("SearchResults") or {}).get("Parts") or []
         parts = [p for p in parts if isinstance(p, dict)]
-        capped = _capped(data, parts)
-        results = [_normalize_part(p) for p in parts]
+        return self._keep_results(numbers, [_normalize_part(p) for p in parts], _capped(data, parts), keep_batch)
+
+    def _keep_results(self, numbers: list[str], results: list[dict[str, Any]], capped: bool, keep_batch: bool = False
+                      ) -> tuple[dict[str, PartAnswer], list[dict[str, Any]], list[str]]:
+        """_keep for results already in the reply's shape."""
+        fetched_at = self._store.now()
         per, owners, extras, clean = _attribute(numbers, results)
         again = _crowded_out(numbers, per) if capped else []
         answers = {}
@@ -983,10 +1038,135 @@ class MouserClient:
                     self._store.put_not_listed(number, "mouser", fetched_at)
         return answers, extras, again
 
-    async def close(self) -> None:
-        """Close the HTTP client (and the store, if this client made its own). Requests still in
-        flight are cancelled, and waited for, so they're done before the server's last save of the
-        stats."""
+    def _address_capped(self, caller: str | None) -> bool:
+        day = self._quota.address_daily if self._quota is not None else None
+        return day is not None and day.capped(caller)
+
+    def _using_ext(self) -> bool:
+        """Lookups go through ext only while every key's day is spent: not for a per-minute pause,
+        nor while a request checks whether the day has reset. Each move is logged once."""
+        pool = self._quota
+        if self._ext is None:
+            return False
+        active = (pool.pause_cause() in ("distributor_daily", "daily_count")
+                  and not (isinstance(pool, MouserKeyPool) and pool.checking()))
+        if active != self._ext_active:
+            self._ext_active = active
+            self._ext_active_since = self._store.now() if active else None
+            logger.info("Mouser lookups moved to %s", "ext (API day spent)" if active else "the API")
+            if active:
+                self._ext.prepare()
+        return active
+
+    def _continues_through_ext(self, budget: _WaitBudget, caller: str | None) -> bool:
+        """Whether a lookup the API's day stopped partway goes on through ext: not when this
+        caller's own day is what stopped it."""
+        return self._using_ext() and not budget.address_refused and (budget.charged or not self._address_capped(caller))
+
+    def ext_pause(self) -> dict[str, Any] | None:
+        """For /mcp/stats, as DigiKeyClient.ext_pause: paused_until, active and active_since. None
+        without an extension or when its status can't be read."""
+        status = self._ext_status.read(self._ext, self._store.now()) if self._ext is not None else None
+        if status is None:
+            return None
+        active = self._using_ext()
+        since = self._ext_active_since
+        return {"paused_until": status["paused_until"], "active": active,
+                "active_since": _utc_text(since) if active and since is not None else None}
+
+    def _hold_back_ext(self, caller: str | None, cause: str) -> None:
+        stats.count_distributor("mouser", "rate_limited")
+        stats.count_distributor_limit("mouser", "held_back", cause, path="ext")
+        self.held_back_ext.record(caller)
+
+    def _charge(self, caller: str | None, charged: bool) -> Charge:
+        """For MouserExt: called just before a number's first request, with no await in between. The
+        call's first request spends one of the address's allowance (charged: the API request before
+        it already did); the call's other numbers don't."""
+        day = self._quota.address_daily
+
+        def charge(number: str, check: bool = False) -> bool:
+            nonlocal charged
+            if not charged and self._address_capped(caller):
+                self._hold_back_ext(caller, day.refusal_cause(caller))
+                return False
+            if check:
+                return True
+            if not charged and day is not None:
+                day.record(caller)
+            charged = True
+            stats.count_distributor("mouser", "sent", path="ext_sent")
+            self.callers.record(caller)
+            return True
+        return charge
+
+    async def _fetch_ext(self, numbers: list[str], caller: str | None, *, charged: bool = False
+                         ) -> tuple[dict[str, PartAnswer], list[dict[str, Any]], dict[str, Any] | None]:
+        """_fetch through ext, each number on its own: one that couldn't be asked or failed has its
+        answer's problem, and the others still answer."""
+        if not charged and self._address_capped(caller):
+            self._hold_back_ext(caller, self._quota.address_daily.refusal_cause(caller))
+            return {}, [], self._quota.address_error(caller)
+        charge = self._charge(caller, charged)
+        found = await asyncio.gather(*(self._ext_number(number, caller, charge) for number in numbers))
+        return {_cache_key(number): answer for number, answer in zip(numbers, found)}, [], None
+
+    async def _ext_number(self, number: str, caller: str | None, charge: Charge) -> PartAnswer:
+        """One number's answer, shared with other calls asking for it meanwhile. A call that joined
+        one refused by its starter's address asks again with its own."""
+        key = _cache_key(number)
+        while True:
+            if self._closed:
+                raise MouserError("Mouser API request failed (network/connection error)")
+            task = self._ext_inflight.get(key)
+            joined = task is not None
+            if not joined:
+                task = asyncio.create_task(self._ext_lookup(number, caller, charge))
+                self._ext_inflight[key] = task
+                task.add_done_callback(functools.partial(self._ext_done, key))
+                self._tasks.add(task)
+                task.add_done_callback(self._tasks.discard)
+                task.add_done_callback(_consume_exception)
+            answer = await asyncio.shield(task)
+            self._ext_done(key, task)  # a finished task's callback may not have run yet: joining it again would spin
+            if answer is not None:
+                if joined:
+                    stats.count_distributor("mouser", "cached")
+                return answer
+            if not joined:
+                return PartAnswer([], False, self._store.now(), False, self._quota.address_error(caller))
+
+    def _ext_done(self, key: str, task: asyncio.Task) -> None:
+        """Forgets a finished lookup even when every call waiting for it has been cancelled."""
+        if self._ext_inflight.get(key) is task:
+            del self._ext_inflight[key]
+
+    async def _ext_lookup(self, number: str, caller: str | None, charge: Charge) -> PartAnswer | None:
+        """One lookup through ext, kept as a one-number API request is. None: the caller's address
+        had used its day by the time the request could go out."""
+        sent: set[str] = set()
+        path = stats.distributor_path.set("ext")
+        try:
+            answer = await self._ext.lookup(number, sent=sent, charge=charge)
+        except AddressCapReached:
+            return None
+        except ExtUnavailable as e:
+            if not sent:
+                self._hold_back_ext(caller, "distributor_refused" if e.paused else "other")
+            return PartAnswer([], False, self._store.now(), False, self._quota.daily_error())
+        except ExtFailed:
+            return PartAnswer([], False, self._store.now(), False,
+                              MouserError("Mouser API request failed (network/connection error)"))
+        finally:
+            stats.distributor_path.reset(path)
+        results = [r for r in without_surrogates(answer.results) if _touches(r, number)]
+        answers, _, _ = self._keep_results([number], results, capped=not answer.complete)
+        answer = answers[_cache_key(number)]
+        return replace(answer, cut=not answer.checked)
+
+    async def stop(self) -> None:
+        """Cancel requests still in flight, and wait for them, so they're done before the server's
+        last save of the stats. ext can close after it."""
         self._closed = True
         while self._tasks:  # one started while waiting is cancelled too
             tasks = list(self._tasks)
@@ -994,11 +1174,17 @@ class MouserClient:
                 task.cancel()
             await asyncio.gather(*tasks, return_exceptions=True)
             self._tasks.difference_update(tasks)
+
+    async def close(self) -> None:
+        """Stop, then close the HTTP client, the store (if this client made its own) and ext."""
+        await self.stop()
         if self._client:
             await self._client.aclose()
             self._client = None
         if self._owns_store:
             self._store.close()
+        if self._ext is not None:
+            await self._ext.close()
 
 
 def _batch_key(numbers: list[str]) -> str:

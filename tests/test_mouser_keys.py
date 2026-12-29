@@ -376,7 +376,7 @@ class TestDailyRefusals:
         assert await m.get_part("PART0A") == error
         assert fake.used == [1, 2, 3]  # once on each key, no more
         assert await m.get_part("PART1A") == error and len(fake.keys) == 3
-        assert mouser_stats() == {"sent": 3, "cached": 0, "rate_limited": 1}
+        assert mouser_stats() == {"sent": 3, "cached": 0, "rate_limited": 1, "ext_sent": 0}
         assert m.retry_after() == 3600  # hourly: our own counts are far below the keys' limits
 
 
@@ -548,7 +548,7 @@ class TestStored:
         assert (await m.get_part("NE555P|LM358P"))["total"] == 2
         assert len(fake.keys) == 1
         assert [q.status()["used_today"] for q in quotas.quotas] == [1, 1, 0]
-        assert mouser_stats() == {"sent": 1, "cached": 2, "rate_limited": 0}
+        assert mouser_stats() == {"sent": 1, "cached": 2, "rate_limited": 0, "ext_sent": 0}
 
 class TestServer:
     async def test_stats_uses_mouser_day_counts_and_reset(self, monkeypatch, clock, stats_headers):

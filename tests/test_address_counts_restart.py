@@ -360,7 +360,7 @@ async def test_lifespan_loads_then_saves_after_lookups_stop(clock, tmp_path, mon
 
                 monkeypatch.setattr(client, method, tracked_stop)
 
-            wrap_stop(server._mouser_client, "mouser", "close")
+            wrap_stop(server._mouser_client, "mouser", "stop")
             wrap_stop(server._digikey_client, "digikey", "stop")
             save = day.save
 

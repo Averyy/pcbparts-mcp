@@ -249,7 +249,7 @@ class TestUsageStats:
                                                  "rate_limited": 0, "failed": 0, "client_left": 0, "avg_ms": 22}  # (20+60+120)/9
         assert totals["tools"]["board_get"]["not_found"] == 3
         assert totals["apps"] == {"cursor": 2, "claude-code": 1}
-        assert totals["distributors"] == {"mouser": {"sent": 3, "cached": 0, "rate_limited": 0}}
+        assert totals["distributors"] == {"mouser": {"sent": 3, "cached": 0, "rate_limited": 0, "ext_sent": 0}}
         assert "callers" not in totals
         assert usage.summary(days=1)["totals"]["calls"] == 5  # only the newest day
         assert totals["hours"][21] == 12 and sum(totals["hours"]) == 12  # all at 21:xx UTC
@@ -584,7 +584,7 @@ class TestDistributorEvents:
         client._client = httpx.AsyncClient(transport=httpx.MockTransport(lambda request: httpx.Response(200, json=body)))
         await client.get_part("LM358P")
         await client.get_part("LM358P")
-        assert stats.usage.summary()["days"][0]["distributors"]["mouser"] == {"sent": 1, "cached": 1, "rate_limited": 0}
+        assert stats.usage.summary()["days"][0]["distributors"]["mouser"] == {"sent": 1, "cached": 1, "rate_limited": 0, "ext_sent": 0}
 
 
 class TestServerWiring:
