@@ -945,6 +945,7 @@ ERROR_REPLIES = {
     "No EasyEDA symbol UUID for {}": "not_found",
 }
 NOT_TOOL_REPLIES = {"Unauthorized", "Rate limit exceeded", "Request body too large",  # HTTP answers
+                    "Malformed Host header",
                     "No log file is kept: LOG_PATH is unset",
                     "Use date=YYYY-MM-DD (UTC), level=info|warning|error|critical and a whole number for lines",
                     "Server is starting; try again in a moment", "No datasheet PDF found for {}",  # /mcp/datasheet

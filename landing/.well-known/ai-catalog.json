@@ -1,0 +1,24 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "identifier": "https://pcbparts.dev",
+    "displayName": "PCB Parts",
+    "documentationUrl": "https://pcbparts.dev/llms.txt"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:pcbparts.dev:mcp:pcbparts",
+      "type": "application/mcp-server-card+json",
+      "url": "https://pcbparts.dev/mcp/server-card",
+      "displayName": "PCB Parts MCP",
+      "description": "Electronic parts for PCB design: search, live stock and prices at JLCPCB, Mouser and DigiKey",
+      "representativeQueries": [
+        "find a 3.3V LDO regulator that is a JLCPCB basic part",
+        "check stock and prices for a PCB bill of materials",
+        "find alternatives to an electronic component",
+        "recommend an I2C CO2 sensor",
+        "get USB-C PCB design rules"
+      ]
+    }
+  ]
+}

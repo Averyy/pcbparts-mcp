@@ -18,7 +18,7 @@ Rules and gotchas only. History goes in `CHANGELOG.md`; how things work goes in 
 - `CHANGELOG.md`: release notes require unique `## X.Y.Z (YYYY-MM-DD)` headings, valid dates, a matching previous-release boundary and nonempty entries. Short bullets of one or two lines under `### Breaking`/`Added`/`Changed`/`Fixed`: no paragraphs, rationale or measurements. Changes that can break an existing client (a removed or renamed argument or field, a changed reply shape, an error for a call that used to work) go under Breaking; new arguments and newly accepted names go under Added.
 - After deploy, `release` tags every version; minor/major versions publish every entry since the last GitHub release (excluded). Reruns restore missing releases on existing tags; API/notes errors fail only this job.
 - Don't create releases or tags by hand.
-- The project is in beta with real external users and contributors: breaking changes must be deliberate (semver bump, changelog note), and dependency pins stay exact.
+- The project has real external users and contributors: from 1.0.0 a breaking change needs a new major version (ask first) and a changelog note, and dependency pins stay exact.
 
 ## Commands
 
