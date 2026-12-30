@@ -14,6 +14,7 @@ docker() {
     printf '%s\\n' "$*" >> "$DEPLOY_TEST_LOG"
     if [ "$*" = "$DEPLOY_TEST_FAILURE" ]; then return 42; fi
     case "$*" in
+        "compose up"*pcbparts-mcp) echo "image layers"; echo "image warnings" >&2 ;;
         inspect*revision*) echo "$DEPLOY_TEST_RUNNING" ;;
         inspect*RestartCount*)
             if [ "$DEPLOY_TEST_RESTARTS" = "yes" ]; then grep -c RestartCount "$DEPLOY_TEST_LOG"; else echo 0; fi ;;
@@ -37,7 +38,7 @@ def _deploy(tmp_path, failed="", running="new", restarts="no"):
     script = script[script.index("export COMPOSE_PROFILES=dashboard"):]
     log = tmp_path / "docker.log"
     result = subprocess.run(["sh", "-c", DEPLOY_STUB + script], capture_output=True, text=True,
-                            encoding="utf-8", timeout=30,
+                            encoding="utf-8", timeout=30, cwd=tmp_path,
                             env={**os.environ, "DEPLOY_TEST_LOG": str(log), "DEPLOY_TEST_FAILURE": failed,
                                  "DEPLOY_TEST_RUNNING": running, "DEPLOY_TEST_RESTARTS": restarts,
                                  "DEPLOY_REVISION": "new"})
@@ -52,6 +53,13 @@ def test_deploy_keeps_the_dashboard_best_effort(tmp_path, failed):
     assert result.returncode == 0, result.stderr
     assert "Deployed successfully!" in result.stdout
     assert calls.index("image prune -f") < calls.index("builder prune -af --max-used-space 10GB") < calls.index(CHECK)
+
+
+@posix_only
+def test_deploy_keeps_the_start_output_on_the_server(tmp_path):
+    result, _ = _deploy(tmp_path)
+    assert "image" not in result.stdout + result.stderr
+    assert "image layers" in (tmp_path / "start.log").read_text(encoding="utf-8")
 
 
 @posix_only

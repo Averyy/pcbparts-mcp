@@ -208,8 +208,9 @@ jobs:
             # the usage dashboard is the compose profile "dashboard" (self-hosters' `up -d` skips it)
             export COMPOSE_PROFILES=dashboard
             docker compose pull pcbparts-mcp
-            if ! docker compose up -d --remove-orphans pcbparts-mcp; then
+            if ! docker compose up -d --remove-orphans pcbparts-mcp > start.log 2>&1; then
               echo "MCP server failed to start; deployment failed."
+              echo "Its output is in /root/pcbparts-mcp/start.log"
               exit 1
             fi
 
