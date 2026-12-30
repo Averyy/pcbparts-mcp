@@ -13,6 +13,7 @@ Versions follow semver. From 1.0.0, a change that can break an existing client o
 ### Changed
 
 - **Stable from here on**: tool names, arguments and reply fields that clients use are only removed or renamed in a new major version.
+- **EasyEDA footprint checks**: the committed seed answers 1,225 more parts (614,784 in all).
 
 ### Fixed
 
