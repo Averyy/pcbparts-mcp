@@ -168,6 +168,31 @@ async def test_errors_are_not_transient(make, clock, status):
     assert len(requests) == 1 and clock.waits == []
 
 
+def mouser_timeout():
+    return httpx.Response(200, json={"Errors": [{
+        "Code": "Timeout", "Message": "We encountered an error processing the request. Please try again."}]})
+
+
+@pytest.mark.parametrize("asked", ["LM358P", "LM358P|NE555P"], ids=["one", "batch"])
+async def test_mouser_timeout_is_asked_again(make, clock, asked):
+    client, requests = make(mouser_timeout(), answer())
+    reply = await client.get_part(asked)
+    assert reply["not_found"] == asked.split("|") and "lookup_failed" not in reply
+    assert len(requests) == 2 and clock.waits == [3]
+    assert stats.usage.summary()["days"][0]["distributors"]["mouser"]["retries"] == 1
+
+
+async def test_second_mouser_timeout_fails_one_number_and_splits_a_batch(make, clock):
+    client, requests = make(mouser_timeout(), mouser_timeout())
+    with pytest.raises(MouserAPIError, match="Timeout"):
+        await client.get_part("LM358P")
+    assert len(requests) == 2 and clock.waits == [3]
+
+    client, requests = make(mouser_timeout(), mouser_timeout(), answer(), answer())
+    assert (await client.get_part("LM358P|NE555P"))["not_found"] == ["LM358P", "NE555P"]
+    assert len(requests) == 4
+
+
 async def test_key_rejection_is_not_transient(make, clock):
     client, requests = make(httpx.Response(200, json={
         "Errors": [{"Code": "InvalidIdentifier", "Message": "Invalid unique identifier.", "PropertyName": "API Key"}]}),

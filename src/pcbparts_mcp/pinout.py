@@ -3,6 +3,7 @@
 import json
 import math
 import re
+from collections import Counter
 from typing import Any
 
 from .text import without_surrogates
@@ -65,6 +66,21 @@ def parse_easyeda_pins(data: dict[str, Any]) -> list[dict[str, Any]]:
                         same.setdefault("electrical", pin["electrical"])
     pins.sort(key=lambda p: _sort_key(p["number"]))
     return pins
+
+
+def describe_symbol(data: dict[str, Any]) -> str:
+    """The shape kinds of a symbol and how many units it has, for the log when no pin is read."""
+    drawing = data.get("dataStr")
+    if isinstance(drawing, str):
+        try:
+            drawing = json.loads(drawing)
+        except ValueError:
+            return "unreadable dataStr"
+    shapes = drawing.get("shape") if isinstance(drawing, dict) else None
+    shapes = shapes if isinstance(shapes, list) else []
+    kinds = Counter(str(shape).split("~", 1)[0][:10] for shape in shapes)
+    return (f"{len(shapes)} shapes: {', '.join(f'{kind} {n}' for kind, n in kinds.most_common(8)) or 'none'}; "
+            f"{len(data.get('subparts') or [])} units")
 
 
 def _parse_unit(data: dict[str, Any]) -> list[dict[str, Any]]:

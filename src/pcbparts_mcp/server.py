@@ -86,7 +86,7 @@ from .smart_parser.types import extract_mounting_type
 from .alternatives import SPEC_PARSERS
 from .search.spec_filter import ATTRIBUTE_ALIASES, PART_NUMBER_SPECS, SPEC_TO_COLUMN, BatterySizeFilter, ConnectorFilter, FuseFilter, ScopedTextFilter
 from .parsers import parse_resistance
-from .pinout import parse_easyeda_footprint, parse_easyeda_pins
+from .pinout import describe_symbol, parse_easyeda_footprint, parse_easyeda_pins
 from .text import nested_too_deeply, without_surrogates
 from .design_rules import get_design_rules as _get_design_rules, _RULES_DIR, _build_index
 
@@ -3936,6 +3936,7 @@ async def jlc_get_pinout(lcsc: str | None = None, uuid: str | None = None, footp
     pins = parse_easyeda_pins(easyeda_data)
 
     if not pins:
+        logger.warning(f"EasyEDA symbol {symbol_uuid}: no pins read ({describe_symbol(easyeda_data)})")
         return {"error": "Invalid EasyEDA response - missing pin data"}
 
     result = {
