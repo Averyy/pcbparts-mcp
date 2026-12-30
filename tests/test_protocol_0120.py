@@ -115,6 +115,22 @@ def test_cors_on_health_and_a_refusal(monkeypatch):
         assert "Retry-After" in refused.headers["access-control-expose-headers"]
 
 
+def test_the_catalog_file_leads_to_a_server_card_for_this_server():
+    catalog = json.loads((Path(__file__).parents[1] / "landing/.well-known/ai-catalog.json").read_text(encoding="utf-8"))
+    entry, = catalog["entries"]
+    assert entry["url"].startswith(f"https://{HOST}/")
+    with web() as client:
+        answer = client.get(entry["url"].removeprefix(f"https://{HOST}"), headers=EVIL)
+        assert answer.status_code == 200 and answer.headers["access-control-allow-origin"] == "*"
+        assert answer.headers["content-type"] == entry["type"]
+        card = answer.json()
+        assert card["version"] == server.__version__ and len(card["description"]) <= 100
+        remote, = card["remotes"]
+        assert remote["url"] == f"https://{HOST}/mcp" and "2026-07-28" in remote["supportedProtocolVersions"]
+    with web("http://localhost:8080") as client:
+        assert client.get("/mcp/server-card").json()["remotes"][0]["url"] == "http://localhost:8080/mcp"
+
+
 def test_stats_and_catalog_refuse_a_foreign_origin(stats_headers):
     with web() as client:
         own = client.get("/mcp/stats", headers={**stats_headers, "Origin": f"https://{HOST}"})

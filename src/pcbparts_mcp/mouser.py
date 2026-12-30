@@ -121,6 +121,10 @@ class MouserAPIError(Exception):
         super().__init__(f"Mouser API error [{code}]: {message}")
 
 
+class MouserTimedOut(MouserAPIError):
+    """Mouser's own "Timeout ... Please try again" error: a second request nearly always works."""
+
+
 class MouserKeyRejected(MouserAPIError):
     """Mouser rejected the only API key as invalid: nothing else can send, so the error is shown as
     Mouser gave it (a self-hoster's typo), and asking each number alone wouldn't help."""
@@ -442,8 +446,8 @@ class MouserClient:
         except _TransientFailure:
             self._record_outcome(transient=True)
             raise
-        except (MouserError, MouserAPIError):
-            self._record_outcome(transient=False)
+        except (MouserError, MouserAPIError) as exc:
+            self._record_outcome(transient=isinstance(exc, MouserTimedOut))
             raise
         else:
             self._record_outcome(transient=False)
@@ -517,7 +521,7 @@ class MouserClient:
             message = self._redact(str(err.get("Message") or "Unknown Mouser API error"))
             if _rejects_key(err) and self._quota is not None:
                 raise self._key_rejected(key_index, code, message)
-            raise MouserAPIError(code, message)
+            raise (MouserTimedOut if code == "Timeout" else MouserAPIError)(code, message)
         # Catch HTTP errors to avoid leaking the API key (embedded in URL) into logs
         if response.status_code >= 400:
             if 500 <= response.status_code < 600:
@@ -915,11 +919,11 @@ class MouserClient:
         if budget is None:
             budget = _WaitBudget()
         retry_pending = False
-        failure: _TransientFailure | None = None
+        failure: MouserError | MouserTimedOut | None = None
         while True:
             self._get_client()  # fail before reserving or counting a send after close()
-            if retry_pending and self._retries_disabled():
-                raise MouserError(str(failure)) from None
+            if retry_pending and failure is not None and self._retries_disabled():
+                raise failure from None
             key_index = 0
             if self._quota:
                 key_index, quota_error = self._quota.acquire(caller, check_address=check_address and attempt == 0)
@@ -963,9 +967,19 @@ class MouserClient:
                 self._log_transient(exc, attempt, key_index, delay)
                 if delay is None:
                     raise MouserError(str(exc)) from None
-                failure = exc
+                failure = MouserError(str(exc))
                 await self._sleep(delay)
                 budget.waited += delay
+                retries += 1
+                retry_pending = True
+                continue
+            except MouserTimedOut as exc:
+                if retries or self._retries_disabled() or budget.waited + 3 > 30:
+                    raise
+                logger.warning(f"Mouser timed out on {len(numbers)} number(s); asking once more in 3 s")
+                failure = exc
+                await self._sleep(3)
+                budget.waited += 3
                 retries += 1
                 retry_pending = True
                 continue

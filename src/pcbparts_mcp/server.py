@@ -24,6 +24,7 @@ from pathlib import Path
 from typing import Annotated, Any, Awaitable, Callable, Literal, NamedTuple
 
 from mcp_types import ToolAnnotations
+from mcp_types.version import SUPPORTED_PROTOCOL_VERSIONS
 from pydantic import BeforeValidator, Field, WithJsonSchema, ValidationError as PydanticValidationError
 from starlette.requests import Request
 from starlette.responses import JSONResponse, RedirectResponse
@@ -86,7 +87,7 @@ from .smart_parser.types import extract_mounting_type
 from .alternatives import SPEC_PARSERS
 from .search.spec_filter import ATTRIBUTE_ALIASES, PART_NUMBER_SPECS, SPEC_TO_COLUMN, BatterySizeFilter, ConnectorFilter, FuseFilter, ScopedTextFilter
 from .parsers import parse_resistance
-from .pinout import parse_easyeda_footprint, parse_easyeda_pins
+from .pinout import describe_symbol, parse_easyeda_footprint, parse_easyeda_pins
 from .text import nested_too_deeply, without_surrogates
 from .design_rules import get_design_rules as _get_design_rules, _RULES_DIR, _build_index
 
@@ -3701,6 +3702,10 @@ def _datasheet_link_base() -> str | None:
         return None
     if DATASHEET_LINK_BASE:
         return DATASHEET_LINK_BASE
+    return _public_address(request)
+
+
+def _public_address(request) -> str | None:
     host = request.headers.get("host")
     if not host:
         return None
@@ -3936,6 +3941,7 @@ async def jlc_get_pinout(lcsc: str | None = None, uuid: str | None = None, footp
     pins = parse_easyeda_pins(easyeda_data)
 
     if not pins:
+        logger.warning(f"EasyEDA symbol {symbol_uuid}: no pins read ({describe_symbol(easyeda_data)})")
         return {"error": "Invalid EasyEDA response - missing pin data"}
 
     result = {
@@ -4603,6 +4609,28 @@ async def usage_stats(request):
     return JSONResponse(reply, headers=_PRIVATE_REPLY)
 
 
+SERVER_CARD_PATH = "/mcp/server-card"
+
+
+async def server_card(request):
+    address = _public_address(request)
+    if address is None:
+        return JSONResponse({"error": "Malformed Host header"}, status_code=400)
+    return JSONResponse({
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "dev.pcbparts/pcbparts",
+        "title": "PCB Parts MCP",
+        "version": __version__,
+        "websiteUrl": "https://pcbparts.dev",
+        "repository": {"url": "https://github.com/Averyy/pcbparts-mcp", "source": "github"},
+        "icons": [{"src": "https://pcbparts.dev/web-app-manifest-512x512.png", "mimeType": "image/png",
+                   "sizes": ["512x512"]}],
+        "remotes": [{"type": "streamable-http", "url": f"{address}/mcp",
+                     "supportedProtocolVersions": SUPPORTED_PROTOCOL_VERSIONS[::-1]}],
+        "description": "Electronic parts for PCB design: search, live stock and prices at JLCPCB, Mouser and DigiKey",
+    }, media_type="application/mcp-server-card+json", headers={"Cache-Control": "public, max-age=3600"})
+
+
 async def application_log(request):
     """Private log lines for one UTC day, IP addresses masked; same token as /mcp/stats.
     ?date=YYYY-MM-DD&match=word (repeatable)&level=warning&lines=1..MAX_LINES"""
@@ -4698,6 +4726,7 @@ def create_app():
     # Under /mcp because the pcbparts.dev proxy forwards only /mcp* and /health to this app
     app.routes.append(Route("/mcp/stats", usage_stats))
     app.routes.append(Route("/mcp/logs", application_log))
+    app.routes.append(Route(SERVER_CARD_PATH, server_card))
     app.routes.append(Route("/mcp/datasheet/{lcsc}", datasheet_redirect))
     app.routes.append(catalog_web.search_route(jlc_search))
     app.routes.append(catalog_web.history_route())
@@ -4717,7 +4746,7 @@ def create_app():
         on_modern_client=_count_modern_client,
     )
     directory_server.add_to_app(app, directory, DIRECTORY_MCP_PATH)
-    open_paths = ("/mcp", DIRECTORY_MCP_PATH, "/health")
+    open_paths = ("/mcp", DIRECTORY_MCP_PATH, "/health", SERVER_CARD_PATH)
     app.add_middleware(LoneSurrogates, paths=("/mcp", DIRECTORY_MCP_PATH))
     app.add_middleware(RateLimitMiddleware, requests_per_minute=RATE_LIMIT_REQUESTS,
                        platform_per_minute=PLATFORM_RATE_LIMIT)

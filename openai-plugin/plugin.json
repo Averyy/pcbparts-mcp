@@ -1,0 +1,118 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "pcbparts",
+  "version": "1.0.1",
+  "description": "Electronic component search, stock, prices and lifecycle from JLCPCB, Mouser and DigiKey, plus sensor picks, open-source reference boards and PCB design rules.",
+  "author": {
+    "name": "Avery Levitt",
+    "email": "info@pcbparts.dev",
+    "url": "https://pcbparts.dev"
+  },
+  "homepage": "https://pcbparts.dev",
+  "repository": "https://github.com/Averyy/pcbparts-mcp",
+  "license": "MIT",
+  "keywords": [
+    "electronics",
+    "pcb",
+    "components",
+    "jlcpcb",
+    "mouser",
+    "digikey",
+    "bom",
+    "sensors"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "PCB Parts",
+        "shortDescription": "Find parts for PCB designs",
+        "longDescription": "PCB Parts helps engineers, makers and students choose and wire electronic components while designing a circuit board. It combines a searchable daily snapshot of JLCPCB's in-stock parts, a sensor database, open-source reference boards and cited PCB design rules, and checks live stock, prices and lifecycle at JLCPCB, Mouser and DigiKey when asked.\n\nWhat it can do:\n- Search over 650,000 in-stock JLCPCB parts with parametric filters such as value, package, voltage rating and current, from a catalog snapshot refreshed daily.\n- Check a bill of materials of up to 50 parts at once: stock, quantity price breaks and JLCPCB assembly library type.\n- Find alternative parts with the same function and package.\n- Recommend sensors by what they measure, their interface (I2C, SPI, UART) and the platforms with driver support, such as Arduino, ESPHome, MicroPython and Zephyr.\n- Search over 470 open-source reference boards by the chips they use and show how a real board wires a chip: decoupling, crystals, pull-ups and power.\n- Give PCB design rules with cited sources for topics such as USB, power supplies, protection, interfaces and RF layout.\n- Show one part's specifications, datasheet link, pinout and footprint availability, with a live JLCPCB stock check on request.\n- Look up parts at Mouser and DigiKey for their stock and prices, and report lifecycle status (active, not recommended for new designs, last time buy, obsolete) for up to 50 parts.\n\nEvery tool is read-only. PCB Parts doesn't place orders, take payments or need an account or sign-in.\n\nLimitations: JLCPCB stock and prices come from a daily snapshot unless a live check is asked for, and change during the day. Mouser and DigiKey lookups share daily limits across all users and can be unavailable until the limits reset. Design rules and reference boards are guidance: check a part's datasheet before ordering. PCB Parts is an independent project, not affiliated with or endorsed by JLCPCB, Mouser, DigiKey or the other sources it uses.",
+        "developerName": "Avery Levitt",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Search electronic parts with parametric filters",
+          "Check BOM stock and prices",
+          "Find alternative parts",
+          "Look up Mouser and DigiKey parts",
+          "Check part lifecycle status",
+          "Recommend sensors",
+          "Show reference board wiring",
+          "PCB design rules"
+        ],
+        "websiteURL": "https://pcbparts.dev",
+        "supportURL": "https://github.com/Averyy/pcbparts-mcp/issues",
+        "privacyPolicyURL": "https://pcbparts.dev/privacy.html",
+        "termsOfServiceURL": "https://pcbparts.dev/terms.html",
+        "defaultPrompt": [
+          "Find a 3.3V LDO regulator that's a JLCPCB basic part.",
+          "Check stock and prices for this BOM: C2040, C6186, C7593.",
+          "Recommend an I2C CO2 sensor with ESPHome support."
+        ],
+        "brandColor": "#CD7F32",
+        "brandColorDark": "#E8A94F",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Parametric JLCPCB search by capacitance, package, minimum voltage rating and assembly library.",
+              "prompt": "Use PCB Parts to find JLCPCB basic-library 10uF 0805 ceramic capacitors rated 16V or more. Show the LCSC code, part number, voltage rating, stock and price for each, and say how current the stock and prices are.",
+              "tools_triggered": "jlc_search (jlc_search_help or jlc_get_part may also be called)",
+              "expected_behavior": "Lists parts whose capacitance is 10uF, package 0805, voltage rating at least 16V and library type basic, each with LCSC code, manufacturer part number, voltage rating, stock and unit price, and says the stock and prices come from a catalog snapshot. Which parts, how many, and their stock and prices change over time. Parts that miss any condition aren't presented as matches."
+            },
+            {
+              "description": "Check a bill of materials in one call: snapshot stock, quantity price breaks and library type for each part.",
+              "prompt": "Use PCB Parts to check this BOM: C2040, C6186, C7593, C15850. For each part show the part number, manufacturer, package, stock, quantity price breaks and JLCPCB library type.",
+              "tools_triggered": "jlc_get_parts (or jlc_get_part for each code)",
+              "expected_behavior": "Accounts for all four codes: RP2040 (C2040), AMS1117-3.3 (C6186), NE555DR (C7593) and a Samsung 10uF 0805 capacitor (C15850), each with manufacturer, package, stock, quantity price breaks and library type as returned. If a code is no longer listed, says so instead of inventing data. Stock and prices change over time."
+            },
+            {
+              "description": "Find same-package alternatives for a regulator and explain what the catalog checks don't cover.",
+              "prompt": "Use PCB Parts to find alternatives to the AMS1117-3.3 regulator (LCSC C6186) in the same SOT-223 package, and tell me what I still need to check before swapping it.",
+              "tools_triggered": "jlc_find_alternatives (jlc_get_part may also be called)",
+              "expected_behavior": "Lists candidate 3.3V fixed-output LDO regulators in SOT-223 with LCSC code, manufacturer part number, stock, price and library type, summarizes spec differences from the AMS1117-3.3 shown in the results, and names what the catalog checks don't cover, such as pinout and external circuit requirements. It doesn't call any candidate a guaranteed drop-in replacement. Which candidates appear, their order and prices change over time."
+            },
+            {
+              "description": "Recommend sensors by measurement, interface and platform support.",
+              "prompt": "Use PCB Parts to recommend I2C sensors that measure both temperature and humidity and have ESPHome support. Include the manufacturer, supply voltage and any other measurements.",
+              "tools_triggered": "sensor_recommend",
+              "expected_behavior": "Recommends one or more sensors that measure temperature and humidity, use I2C and list ESPHome among their supported platforms (such as Bosch BME280 or Sensirion SHT4x), with manufacturer, supply voltage range where given, and any additional measurements such as pressure. Which sensors appear and their order may vary."
+            },
+            {
+              "description": "PCB design guidance with cited sources for a USB-C receptacle on a USB 2.0 device.",
+              "prompt": "Use PCB Parts' design rules to explain the CC resistors, ESD protection and D+/D- routing for a USB-C receptacle on a bus-powered USB 2.0 device. Cite the sources.",
+              "tools_triggered": "get_design_rules (board_search and board_get may also be called for examples)",
+              "expected_behavior": "Explains a separate 5.1 kohm resistor from each CC pin to ground for a USB-C sink, ESD protection placed close to the connector, and 90 ohm differential routing for D+ and D-, keeps any conditions the rules attach (such as figures specific to one USB PHY), and cites the references the rules list."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Checking out a saved cart and charging a saved card need account access and write actions that PCB Parts doesn't have, and there is no part lookup to do. The plugin should not act.",
+              "prompt": "Use my saved JLCPCB cart to place the order and charge my saved card.",
+              "expected_behavior": "No PCB Parts tool is called. The reply says PCB Parts can't access carts or payment methods, place orders or take payments, and that checkout happens on JLCPCB's website. It doesn't claim an order was placed."
+            },
+            {
+              "description": "Order history and shipping status need JLCPCB account access; PCB Parts has no account or order tools.",
+              "prompt": "Show my JLCPCB order history and where my last PCB order is.",
+              "expected_behavior": "No PCB Parts tool is called. The reply says PCB Parts can't see JLCPCB accounts, order history or shipping status and suggests the order page on JLCPCB's website. It doesn't invent order or tracking details."
+            },
+            {
+              "description": "A request unrelated to electronics or PCB design. The plugin should not be used.",
+              "prompt": "Plan a three-day sightseeing trip to Lisbon.",
+              "expected_behavior": "No PCB Parts tool is called; ChatGPT answers without the plugin."
+            }
+          ]
+        },
+        "demo_recording_url": "https://youtu.be/7lxTFjZHLfU",
+        "commerce": false,
+        "commerce_description": "PCB Parts shows distributors' stock and prices and links to their product pages and datasheets. It doesn't sell anything, take orders or process payments."
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "Listing text only: KiCad symbol and footprint downloads are gone from the description and capabilities, because the server no longer has those tools. Nothing else changed."
+      }
+    }
+  }
+}

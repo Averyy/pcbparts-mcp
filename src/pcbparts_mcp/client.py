@@ -1216,6 +1216,7 @@ class JLCPCBClient:
 
                 result = data.get("result", {})
                 if "dataStr" not in result:
+                    logger.warning(f"EasyEDA symbol {uuid}: no dataStr (fields: {', '.join(sorted(result))[:200]})")
                     error = ValueError("Invalid EasyEDA response - missing dataStr")
                     await self._cache_easyeda_component_result(uuid, error, True)
                     raise error

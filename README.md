@@ -1,8 +1,37 @@
-# PCB Parts MCP Server
+<p align="center">
+  <a href="https://pcbparts.dev"><img src="https://raw.githubusercontent.com/Averyy/pcbparts-mcp/main/landing/pcbparts-og.jpg" width="100%" alt="PCB Parts MCP: component search for AI coding tools. A curved tape of electronic parts, with an ESP32-S3 module picked out in the middle"></a>
+</p>
 
-MCP server that gives Claude, ChatGPT, Grok Build and other AI assistants electronic component data from JLCPCB, Mouser and DigiKey: parametric search over 650K+ in-stock JLCPCB parts, live stock and pricing on all three, pinouts, reference boards, sensor picks and design rules. No API key required.
+<h1 align="center">PCB Parts MCP</h1>
 
-**Website:** [pcbparts.dev](https://pcbparts.dev) · **Endpoint:** `https://pcbparts.dev/mcp`
+<p align="center">Electronic parts for your AI assistant: search by spec, check live stock and prices, and see how real boards use a chip.</p>
+
+<p align="center">
+  <a href="https://github.com/Averyy/pcbparts-mcp/blob/main/CHANGELOG.md"><img src="https://img.shields.io/github/v/tag/Averyy/pcbparts-mcp?sort=semver&label=version&labelColor=0c2118&color=bf5505" alt="Latest version"></a>
+  <a href="https://github.com/Averyy/pcbparts-mcp/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/Averyy/pcbparts-mcp/tests.yml?branch=main&label=tests&labelColor=0c2118" alt="Test status"></a>
+  <a href="https://registry.modelcontextprotocol.io/?q=dev.pcbparts"><img src="https://img.shields.io/badge/MCP_Registry-dev.pcbparts%2Fpcbparts-bf5505?labelColor=0c2118" alt="Official MCP Registry: dev.pcbparts/pcbparts"></a>
+  <a href="https://github.com/Averyy/pcbparts-mcp/blob/main/LICENSE"><img src="https://img.shields.io/github/license/Averyy/pcbparts-mcp?labelColor=0c2118&color=bf5505" alt="MIT license"></a>
+</p>
+
+<p align="center">
+  <a href="https://pcbparts.dev"><b>Website</b></a> |
+  <a href="#quick-start"><b>Quick start</b></a> |
+  <a href="#tools"><b>Tools</b></a> |
+  <a href="https://pcbparts.dev/llms.txt"><b>llms.txt</b></a> |
+  <a href="https://github.com/Averyy/pcbparts-mcp/blob/main/CHANGELOG.md"><b>Changelog</b></a>
+</p>
+
+PCB Parts MCP gives Claude, ChatGPT, Codex, Grok Build and other AI assistants the parts data you need to design a circuit board. It searches 650K+ in-stock JLCPCB parts by spec, checks live stock and prices at JLCPCB, Mouser and DigiKey, and adds pinouts, sensor picks, open-source reference boards and design rules.
+
+It's free, and needs no account or API key. Connect to `https://pcbparts.dev/mcp`, then ask things like:
+
+- "Find logic-level MOSFETs with Vgs(th) < 2V and Id >= 5A"
+- "Look up TPS63020 stock and pricing on Mouser"
+- "Find alternatives for C82899 in the basic library"
+- "Which pins on the ESP32-S3-WROOM-1-N16R8 carry USB D− and D+?"
+- "What sensor should I use to measure CO2 on ESPHome?"
+- "How is the RP2040 typically used? What decoupling and crystal do real boards use?"
+- "What are the design rules for USB-C?"
 
 ## Features
 
@@ -16,7 +45,7 @@ MCP server that gives Claude, ChatGPT, Grok Build and other AI assistants electr
 
 ## Quick start
 
-### Claude Code
+**Claude Code**
 
 ```bash
 claude mcp add -s user --transport http pcbparts https://pcbparts.dev/mcp
@@ -32,11 +61,12 @@ To skip the approval prompt on every call, add this to `~/.claude/settings.json`
 }
 ```
 
-### ChatGPT
+**ChatGPT**
 
 Open [PCB Parts in the ChatGPT plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6b141058d5788191a469f941874acc8d), connect it, then type `@PCB Parts` in a new chat.
 
-### Codex
+<details>
+<summary><b>Codex</b></summary>
 
 ```bash
 codex mcp add pcbparts --url https://pcbparts.dev/mcp
@@ -49,11 +79,17 @@ Or add to `~/.codex/config.toml` (shared with the Codex IDE extension and the Ch
 url = "https://pcbparts.dev/mcp"
 ```
 
-### Claude Desktop and claude.ai
+</details>
+
+<details>
+<summary><b>Claude Desktop and claude.ai</b></summary>
 
 Customize → Connectors → "+ Add" → "Add custom connector", with the URL `https://pcbparts.dev/mcp`. Remote servers are added this way; `claude_desktop_config.json` only runs local servers.
 
-### Grok Build (formerly Cursor)
+</details>
+
+<details>
+<summary><b>Grok Build (formerly Cursor)</b></summary>
 
 Edit `~/.cursor/mcp.json`:
 
@@ -68,9 +104,12 @@ Edit `~/.cursor/mcp.json`:
 }
 ```
 
-### VS Code
+</details>
 
-Add to `.vscode/mcp.json`:
+<details>
+<summary><b>VS Code</b></summary>
+
+[Install in VS Code](https://vscode.dev/redirect/mcp/install?name=pcbparts&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fpcbparts.dev%2Fmcp%22%7D), or add to `.vscode/mcp.json`:
 
 ```json
 {
@@ -83,7 +122,10 @@ Add to `.vscode/mcp.json`:
 }
 ```
 
-### Antigravity
+</details>
+
+<details>
+<summary><b>Antigravity</b></summary>
 
 Add to `~/.gemini/config/mcp_config.json` (all projects) or `<workspace>/.agents/mcp_config.json` (one workspace):
 
@@ -99,7 +141,9 @@ Add to `~/.gemini/config/mcp_config.json` (all projects) or `<workspace>/.agents
 
 The plugin package for Antigravity's Marketplace is in [`antigravity-plugin/`](antigravity-plugin/).
 
-## Tools (17)
+</details>
+
+## Tools
 
 | Tool | What it does |
 |------|--------------|
@@ -120,19 +164,6 @@ The plugin package for Antigravity's Marketplace is in [`antigravity-plugin/`](a
 | `get_design_rules` | Design rules and checklists by topic |
 
 A typical session goes `get_design_rules` or `board_search` → `jlc_search` → `jlc_get_part` → `jlc_find_alternatives` → `jlc_get_pinout`.
-
-## Example queries
-
-```
-"Find logic-level MOSFETs with Vgs(th) < 2V and Id >= 5A"
-"100nF 25V capacitors in 0402 or 0603"
-"Find alternatives for C82899 in the basic library"
-"Look up TPS63020 stock and pricing on Mouser"
-"Which pins on the ESP32-S3-WROOM-1-N16R8 carry USB D− and D+?"
-"What sensor should I use to measure CO2 on ESPHome?"
-"How is the RP2040 typically used? What decoupling and crystal do real boards use?"
-"What are the design rules for USB-C?"
-```
 
 ## Good to know
 
@@ -178,6 +209,9 @@ Build recorded stock history with `uv run python scripts/build_history_db.py`. `
 
 A Mouser API key is free from Mouser's API hub, and DigiKey client credentials from DigiKey's developer portal.
 
+<details>
+<summary><b>All settings</b></summary>
+
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `MOUSER_API_KEY` | — | Enables `mouser_get_part` and `part_lifecycle` |
@@ -214,6 +248,8 @@ A Mouser API key is free from Mouser's API hub, and DigiKey client credentials f
 
 The `_PATH` settings keep that data across restarts; outside Docker they're unset, data stays in memory and logs go only to the console. `CALL_LOG_DIR` enables the separate private files and is also unset outside Docker. The compose files mount a named volume at `/app/cache`. An unusable or out-of-range number falls back to its default or nearest allowed value, with a warning at startup.
 
+</details>
+
 ## API
 
 - **Endpoint:** `https://pcbparts.dev/mcp`, Streamable HTTP (stateless), no auth
@@ -229,6 +265,7 @@ The hosted server at pcbparts.dev needs no account and sets no cookies. It uses 
 ## More
 
 - [llms.txt](https://pcbparts.dev/llms.txt): this service described for LLMs, with the defaults and limits they need
-- [CHANGELOG.md](CHANGELOG.md): every version; minor and major versions are also published as [GitHub releases](https://github.com/Averyy/pcbparts-mcp/releases). Minor releases in 0.x can change replies, and each lists what to check under **Breaking**.
+- [CHANGELOG.md](CHANGELOG.md): every version; minor and major versions are also published as [GitHub releases](https://github.com/Averyy/pcbparts-mcp/releases). From 1.0.0, a change that can break an existing client only comes in a new major version, listed under **Breaking**.
+- [Glama](https://glama.ai/mcp/servers/Averyy/pcbparts-mcp): browse the tools and try the server in your browser
 - [CONTRIBUTING.md](CONTRIBUTING.md): development setup, tests and project conventions. Issues and PRs welcome.
 - License: MIT
