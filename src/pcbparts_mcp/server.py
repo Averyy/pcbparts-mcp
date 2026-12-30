@@ -29,7 +29,7 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse, RedirectResponse
 from starlette.routing import Route
 
-from . import __version__, call_log, catalog_web, directory_server, file_logging, platform_ranges, stats
+from . import __version__, call_log, catalog_web, directory_server, file_logging, log_reader, platform_ranges, stats
 # Re-export the classifiers for existing imports and tests.
 from .tool_outcomes import (
     _NOT_FOUND_ERRORS, _BAD_REQUEST_ERRORS, _ERROR_KINDS, _NOT_FOUND_REASONS,
@@ -155,7 +155,7 @@ async def lifespan(app):
     for warning in CONFIG_WARNINGS:  # settings that weren't usable, and the value used instead
         logger.warning(warning)
     if not STATS_TOKEN:
-        logger.warning("STATS_TOKEN unset: /mcp/stats refuses every request")
+        logger.warning("STATS_TOKEN unset: /mcp/stats and /mcp/logs refuse every request")
 
     # Build/load DB on startup (not on first request)
     db = get_db()
@@ -4578,20 +4578,52 @@ async def datasheet_redirect(request):
     return RedirectResponse(url, status_code=302, headers={"Cache-Control": "no-store"})
 
 
+_PRIVATE_REPLY = {"Cache-Control": "private, no-store"}
+
+
+def _without_stats_token(request) -> JSONResponse | None:
+    """The 401 for a request without STATS_TOKEN as its bearer token; None when it has it."""
+    if STATS_TOKEN and hmac.compare_digest(
+            request.headers.get("Authorization", "").encode("utf-8"), f"Bearer {STATS_TOKEN}".encode("utf-8")):
+        return None
+    return JSONResponse({"error": "Unauthorized"}, status_code=401,
+                        headers={**_PRIVATE_REPLY, "WWW-Authenticate": "Bearer"})
+
+
 async def usage_stats(request):
     """Private daily usage and current quotas; bearer auth, ?days=1..KEEP_DAYS (default 30)."""
-    headers = {"Cache-Control": "private, no-store"}
-    if not STATS_TOKEN or not hmac.compare_digest(
-            request.headers.get("Authorization", "").encode("utf-8"), f"Bearer {STATS_TOKEN}".encode("utf-8")):
-        return JSONResponse({"error": "Unauthorized"}, status_code=401,
-                            headers={**headers, "WWW-Authenticate": "Bearer"})
+    if refusal := _without_stats_token(request):
+        return refusal
     try:
         days = int(request.query_params.get("days", "30"))
     except ValueError:
         days = 30
     reply = stats.usage.summary(max(1, min(days, stats.KEEP_DAYS)))
     reply["distributor_quota"] = _distributor_quota_status()
-    return JSONResponse(reply, headers=headers)
+    return JSONResponse(reply, headers=_PRIVATE_REPLY)
+
+
+async def application_log(request):
+    """Private log lines for one UTC day, IP addresses masked; same token as /mcp/stats.
+    ?date=YYYY-MM-DD&match=word (repeatable)&level=warning&lines=1..MAX_LINES"""
+    if refusal := _without_stats_token(request):
+        return refusal
+    if not LOG_PATH:
+        return JSONResponse({"error": "No log file is kept: LOG_PATH is unset"}, status_code=404, headers=_PRIVATE_REPLY)
+    query = request.query_params
+    level = (query.get("level") or "info").upper()
+    try:
+        day = log_reader.utc_day(query.get("date"), datetime.datetime.now(datetime.timezone.utc).date())
+        limit = max(1, min(int(query.get("lines") or log_reader.DEFAULT_LINES), log_reader.MAX_LINES))
+        if level not in log_reader.LEVELS:
+            raise ValueError("unknown level")
+    except ValueError:
+        return JSONResponse({"error": "Use date=YYYY-MM-DD (UTC), level=info|warning|error|critical and a whole number "
+                                      "for lines"}, status_code=400, headers=_PRIVATE_REPLY)
+    reply = await asyncio.to_thread(
+        log_reader.read_log, LOG_PATH, day, query.getlist("match"), level, limit,
+        lambda line: log_reader.mask_addresses(_redact(line, STATS_TOKEN)))
+    return JSONResponse(reply, headers=_PRIVATE_REPLY)
 
 
 class BodySizeLimitMiddleware:
@@ -4665,6 +4697,7 @@ def create_app():
     app.routes.append(Route("/health", health))
     # Under /mcp because the pcbparts.dev proxy forwards only /mcp* and /health to this app
     app.routes.append(Route("/mcp/stats", usage_stats))
+    app.routes.append(Route("/mcp/logs", application_log))
     app.routes.append(Route("/mcp/datasheet/{lcsc}", datasheet_redirect))
     app.routes.append(catalog_web.search_route(jlc_search))
     app.routes.append(catalog_web.history_route())
