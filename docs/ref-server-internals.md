@@ -255,6 +255,8 @@ The image sets `LOG_PATH=/app/cache/logs/application.log` (the cache volume): th
 
 The MCP SDK logs a client's disconnects and malformed requests at DEBUG, so none reach the log. A tool that raises an unexpected exception logs `Tool <name> failed: <type>` with its traceback (`mcpkit.py`); the caller only gets `Error calling tool '<name>'`.
 
+**Reading it over HTTPS (0.13.3):** `GET /mcp/logs` takes the same bearer token as `/mcp/stats` (401 without it, or when `STATS_TOKEN` is unset; 404 when `LOG_PATH` is) and is same-origin like it. `date` is a UTC day (default today), `match` a word (repeat it for any of several; plain text, any case), `level` the lowest level (`info`), `lines` the newest lines to keep (500, at most 2,000). The reply is `{date, more, lines}`, oldest first; `more` says older lines match too. `log_reader.py` reads the file from its end in a worker thread, stops once it has enough lines, and masks IP addresses as `[address]`; our distributor credentials and the token are blanked too, and `match` is checked after that, so it can't be used to guess them. A traceback's lines all carry the logger's name, so `match=mouser` keeps whole tracebacks. The call log and failed-query files stay off HTTP, as the privacy page says. `scripts/server_logs.py` joins the UTC days a time span touches and prints local time; it reads `STATS_TOKEN` or `--token-file`.
+
 `LOG_MAX_BYTES_PER_DAY` uses `number_setting` (default 50,000,000 bytes / 50 MB, minimum 1).
 The handler counts UTF-8 bytes including timestamps, prefixes and newlines, starting from the
 existing file size on restart. A record that would exceed the daily budget is dropped; its lines

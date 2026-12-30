@@ -27,6 +27,7 @@ uv venv && uv pip install -e ".[dev]"
 uv run pytest tests/ -q -p no:cacheprovider     # unit tests (default)
 uv run pytest tests/ -v -m integration          # hits live APIs: see the rules below first
 uv run python scripts/build_database.py         # rebuild data/components.db (about 30 s)
+uv run python scripts/server_logs.py mouser --hours 3   # prod's log, IPs masked (STATS_TOKEN or --token-file)
 cd dashboard && uv run pytest -q -p no:cacheprovider && node --test tests/frontend/   # the usage dashboard: own uv project
 ```
 

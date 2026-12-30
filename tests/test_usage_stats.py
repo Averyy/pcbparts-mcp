@@ -835,7 +835,7 @@ class TestStatsAuth:
         monkeypatch.setattr(server, "STATS_TOKEN", token)
         async with Client(server.mcp):
             pass
-        warnings = [record for record in caplog.records if "/mcp/stats refuses every request" in record.message]
+        warnings = [record for record in caplog.records if "/mcp/stats and /mcp/logs refuse every request" in record.message]
         assert len(warnings) == (0 if token else 1)
         assert all(record.levelname == "WARNING" for record in warnings)
         assert "test-stats-token" not in caplog.text
@@ -945,6 +945,8 @@ ERROR_REPLIES = {
     "No EasyEDA symbol UUID for {}": "not_found",
 }
 NOT_TOOL_REPLIES = {"Unauthorized", "Rate limit exceeded", "Request body too large",  # HTTP answers
+                    "No log file is kept: LOG_PATH is unset",
+                    "Use date=YYYY-MM-DD (UTC), level=info|warning|error|critical and a whole number for lines",
                     "Server is starting; try again in a moment", "No datasheet PDF found for {}",  # /mcp/datasheet
                     "The datasheet source didn't answer; try again later",
                     "Check the search filters and try again.", "Catalog unavailable. Try again later.",

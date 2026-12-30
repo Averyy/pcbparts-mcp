@@ -200,7 +200,7 @@ A Mouser API key is free from Mouser's API hub, and DigiKey client credentials f
 | `DISTRIBUTOR_BLOCKED_ADDRESSES` | empty | Comma-separated IPv4/IPv6 addresses or CIDR ranges that get stored Mouser and DigiKey answers only, never a live lookup. A bare IPv6 address blocks its /64 (`/128` for one address); invalid entries warn at startup and are skipped |
 | `DISTRIBUTOR_QUOTA_PATH` | `/app/cache/distributor_quota.json` in Docker | Mouser/DigiKey daily counts, pauses and recent daily-refusal episodes |
 | `USAGE_STATS_PATH` | `/app/cache/usage_stats.json` in Docker | `/mcp/stats` counts |
-| `STATS_TOKEN` | empty | Bearer token for `/mcp/stats`; blank or unset refuses every stats request |
+| `STATS_TOKEN` | empty | Bearer token for `/mcp/stats` and `/mcp/logs`; blank or unset refuses every request to them |
 | `LOG_PATH` | set in Docker; else empty | Application log file, kept across deploys (empty: none) |
 | `LOG_KEEP_DAYS` | `30` | Full days after a log file’s UTC day ends before deletion is due |
 | `LOG_MAX_BYTES_PER_DAY` | `50000000` | Persistent application-log byte budget per UTC day; excess lines are dropped and counted (messages limited to 2,000 characters) |
@@ -220,6 +220,7 @@ The `_PATH` settings keep that data across restarts; outside Docker they're unse
 - **Rate limit:** 300 requests a minute per IP or IPv6 /64; 1,000 for Anthropic's and OpenAI's published connector ranges
 - **Health:** `https://pcbparts.dev/health`: version, caches and database status as JSON; HTTP 503 when a database call is stuck
 - **Usage stats:** `https://pcbparts.dev/mcp/stats`: private daily counts, current distributor quotas and qualifying popular search words, with no IPs. Requires `Authorization: Bearer <STATS_TOKEN>`; refuses every request when `STATS_TOKEN` is blank or unset. `?days=1..365` (default 30); the endpoint describes every field.
+- **Server log:** `https://pcbparts.dev/mcp/logs`: one UTC day of the application log with IP addresses masked, for whoever runs the server; same token. `uv run python scripts/server_logs.py mouser --hours 3` prints it in local time.
 
 ## Privacy
 
