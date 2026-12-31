@@ -13,7 +13,6 @@
 {"l":"C18548299","m":"STHW4-DU-TS350810","f":"STEIPU","p":"-","t":"e","c":2008,"d":"1.0±0.05mm 35*8*1mm Compliant with ROHS Standards Pure Copper Tin Plating - Metal Products SMT Copper Sheet","a":[["Thickness","1.0±0.05mm"],["EnvironmentalRequirements","Compliant with ROHS Standards"],["MaterialQuality","Pure Copper"],["Specifications","35*8*1mm"],["Characteristic","-"],["SurfaceTreatment","Tin Plating"]],"x":0}
 {"l":"C18548300","m":"STHW4-DU-HN050206","f":"STEIPU","p":"-","t":"e","c":2008,"d":"0.6±0.03mm 5*2*0.6mm Compliant with RoHS environmental requirements H62 brass Nickel Plating - Metal Products SMT Copper Sheet","a":[["Thickness","0.6±0.03mm"],["EnvironmentalRequirements","Compliant with RoHS environmental requirements"],["MaterialQuality","H62 brass"],["Specifications","5*2*0.6mm"],["Characteristic","-"],["SurfaceTreatment","Nickel Plating"]],"x":0}
 {"l":"C18548301","m":"STHW4-DU-TS06X50410","f":"STEIPU","p":"-","t":"e","c":2008,"d":"1.0±0.05mm 6.5*4*1mm Compliant with RoHS Environmental Requirements, Salt Spray 48 Hours Pure Copper Tin Plating - Metal Products SMT Copper Sheet","a":[["Thickness","1.0±0.05mm"],["EnvironmentalRequirements","Compliant with RoHS Environmental Requirements, Salt Spray 48 Hours"],["MaterialQuality","Pure Copper"],["Specifications","6.5*4*1mm"],["Characteristic","-"],["SurfaceTreatment","Tin Plating"]],"x":0}
-{"l":"C18548302","m":"STHW4-DU-TS06X50510","f":"STEIPU","p":"-","t":"e","c":2008,"d":"1.0±0.05mm 6.5*5*1mm Compliant with RoHS Environmental Requirements, Salt Spray 48 Hours Pure Copper Tin Plating - Metal Products SMT Copper Sheet","a":[["Thickness","1.0±0.05mm"],["EnvironmentalRequirements","Compliant with RoHS Environmental Requirements, Salt Spray 48 Hours"],["MaterialQuality","Pure Copper"],["Specifications","6.5*5*1mm"],["Characteristic","-"],["SurfaceTreatment","Tin Plating"]],"x":0}
 {"l":"C18548303","m":"STHW4-DU-TN04X3505X505","f":"STEIPU","p":"-","t":"e","c":2008,"d":"- Metal Products SMT Copper Sheet ROHS","a":[],"x":0,"n":1}
 {"l":"C18548304","m":"STHW4-DU-TN00X805X804","f":"STEIPU","p":"-","t":"e","c":2008,"d":"- Metal Products SMT Copper Sheet ROHS","a":[],"x":0}
 {"l":"C18548305","m":"STHW4-DU-TN093520","f":"STEIPU","p":"-","t":"e","c":2008,"d":"2.0mm±0.02mm 35*9*2mm Complies with RoHS and REACH environmental requirements Nickel Plating Pure Copper - Metal Products SMT Copper Sheet ROHS","a":[["Thickness","2.0mm±0.02mm"],["EnvironmentalRequirements","Complies with RoHS and REACH environmental requirements"],["MaterialQuality","Pure Copper"],["Specifications","35*9*2mm"],["Characteristic","-"],["SurfaceTreatment","Nickel Plating"]],"x":0}
@@ -223,6 +222,7 @@
 {"l":"C52753471","m":"BTC-1842-BN02","f":"BZXC","p":"-","t":"e","c":2008,"d":"- Metal Products SMT Copper Sheet","a":[],"x":0}
 {"l":"C52753472","m":"BTC-2832-BN02","f":"BZXC","p":"-","t":"e","c":2008,"d":"- Metal Products SMT Copper Sheet","a":[],"x":0}
 {"l":"C52753473","m":"BTC-350508-ZT02","f":"BZXC","p":"-","t":"e","c":2008,"d":"- Metal Products SMT Copper Sheet","a":[],"x":0}
+{"l":"C52753474","m":"BTC-33212-BN02","f":"BZXC","p":"-","t":"e","c":2008,"d":"- Metal Products SMT Copper Sheet","a":[],"x":0}
 {"l":"C52753475","m":"BTC-8518-BN02","f":"BZXC","p":"-","t":"e","c":2008,"d":"- Metal Products SMT Copper Sheet","a":[],"x":0}
 {"l":"C52753476","m":"BTC-641-BN02","f":"BZXC","p":"-","t":"e","c":2008,"d":"- Metal Products SMT Copper Sheet","a":[],"x":0}
 {"l":"C52753477","m":"BTC-25151-BT02","f":"BZXC","p":"-","t":"e","c":2008,"d":"- Metal Products SMT Copper Sheet","a":[],"x":0}
@@ -382,7 +382,6 @@
 {"l":"C56124803","m":"HoT-1.8-4-25-I-W-D","f":"Milliohm","p":"SMD,25x4mm","t":"e","c":2008,"d":"SMD,25x4mm Metal Products SMT Copper Sheet ROHS","a":[],"x":0,"n":1}
 {"l":"C56124804","m":"HoT-1-1.5-4-I-H-N-D","f":"Milliohm","p":"SMD,4x1.5mm","t":"e","c":2008,"d":"SMD,4x1.5mm Metal Products SMT Copper Sheet ROHS","a":[],"x":0,"n":1}
 {"l":"C56124805","m":"HoT-1-1.5-6-I-W-D","f":"Milliohm","p":"SMD,6x1.5mm","t":"e","c":2008,"d":"SMD,6x1.5mm Metal Products SMT Copper Sheet ROHS","a":[],"x":0,"n":1}
-{"l":"C56124806","m":"HoT-1-1.8-3.5-I-W-D","f":"Milliohm","p":"SMD,3.5x1.8mm","t":"e","c":2008,"d":"SMD,3.5x1.8mm Metal Products SMT Copper Sheet ROHS","a":[],"x":0,"n":1}
 {"l":"C56124807","m":"HoT-1-10-25-I-W-D","f":"Milliohm","p":"SMD,25x10mm","t":"e","c":2008,"d":"SMD,25x10mm Metal Products SMT Copper Sheet ROHS","a":[],"x":0,"n":1}
 {"l":"C56124808","m":"HoT-1-2-10-I-N-D","f":"Milliohm","p":"SMD,10x2mm","t":"e","c":2008,"d":"SMD,10x2mm Metal Products SMT Copper Sheet ROHS","a":[],"x":0,"n":1}
 {"l":"C56124809","m":"HoT-1-2-11-I-H-W-D","f":"Milliohm","p":"SMD,11x2mm","t":"e","c":2008,"d":"SMD,11x2mm Metal Products SMT Copper Sheet ROHS","a":[],"x":0,"n":1}
@@ -482,6 +481,7 @@
 {"l":"C56124907","m":"HoT-2-6-30-I-N-D","f":"Milliohm","p":"SMD,30x6mm","t":"e","c":2008,"d":"SMD,30x6mm Metal Products SMT Copper Sheet ROHS","a":[],"x":0,"n":1}
 {"l":"C56124908","m":"HoT-2-6-42-I-W-D","f":"Milliohm","p":"SMD,42x6mm","t":"e","c":2008,"d":"SMD,42x6mm Metal Products SMT Copper Sheet ROHS","a":[],"x":0,"n":1}
 {"l":"C56124909","m":"HoT-2-7-20-I-W-D","f":"Milliohm","p":"SMD,20x7mm","t":"e","c":2008,"d":"SMD,20x7mm Metal Products SMT Copper Sheet ROHS","a":[],"x":0,"n":1}
+{"l":"C56124910","m":"HoT-2-7-25-I-W-D","f":"Milliohm","p":"SMD,25x7mm","t":"e","c":2008,"d":"SMD,25x7mm Metal Products SMT Copper Sheet ROHS","a":[],"x":0,"n":1}
 {"l":"C56124911","m":"HoT-2-7-43-I-W-D","f":"Milliohm","p":"SMD,43x7mm","t":"e","c":2008,"d":"SMD,43x7mm Metal Products SMT Copper Sheet ROHS","a":[],"x":0,"n":1}
 {"l":"C56124912","m":"HoT-2-7-7-I-W-D","f":"Milliohm","p":"SMD,7x7mm","t":"e","c":2008,"d":"SMD,7x7mm Metal Products SMT Copper Sheet ROHS","a":[],"x":0,"n":1}
 {"l":"C56124914","m":"HoT-2-8-12-I-W-D","f":"Milliohm","p":"SMD,12x8mm","t":"e","c":2008,"d":"SMD,12x8mm Metal Products SMT Copper Sheet ROHS","a":[],"x":0,"n":1}

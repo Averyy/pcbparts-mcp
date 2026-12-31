@@ -8,7 +8,6 @@
 {"l":"C238061","m":"1025-7","f":"Keystone","p":"-","t":"e","c":1651,"d":"- ROHS","a":[],"x":0}
 {"l":"C238062","m":"1027","f":"Keystone","p":"-","t":"e","c":1651,"d":"- ROHS","a":[],"x":0}
 {"l":"C238063","m":"1028","f":"Keystone","p":"-","t":"e","c":1651,"d":"- ROHS","a":[],"x":0}
-{"l":"C238075","m":"110TR","f":"Keystone","p":"-","t":"e","c":1651,"d":"- ROHS","a":[],"x":0}
 {"l":"C238097","m":"3000","f":"Keystone","p":"-","t":"e","c":1651,"d":"- ROHS","a":[],"x":0}
 {"l":"C238102","m":"3012TR","f":"Keystone","p":"-","t":"e","c":1651,"d":"- ROHS","a":[],"x":0}
 {"l":"C238139","m":"5226","f":"Keystone","p":"-","t":"e","c":1651,"d":"- ROHS","a":[],"x":0}
@@ -142,7 +141,6 @@
 {"l":"C3682998","m":"1747786-1","f":"TE Connectivity","p":"-","t":"e","c":1651,"d":"- ROHS","a":[],"x":0}
 {"l":"C3683210","m":"1717478-1","f":"TE Connectivity","p":"-","t":"e","c":1651,"d":"- ROHS","a":[],"x":0}
 {"l":"C3683414","m":"5787246-1","f":"TE Connectivity","p":"-","t":"e","c":1651,"d":"- ROHS","a":[],"x":0,"n":1}
-{"l":"C3683443","m":"1717445-6","f":"TE Connectivity","p":"-","t":"e","c":1651,"d":"- ROHS","a":[],"x":0}
 {"l":"C3683444","m":"1-1612962-3","f":"TE Connectivity","p":"-","t":"e","c":1651,"d":"- ROHS","a":[],"x":0}
 {"l":"C3683479","m":"5787526-1","f":"TE Connectivity","p":"-","t":"e","c":1651,"d":"- ROHS","a":[],"x":0}
 {"l":"C3683742","m":"9-1612503-1","f":"TE Connectivity","p":"-","t":"e","c":1651,"d":"- ROHS","a":[],"x":0}
@@ -158,7 +156,6 @@
 {"l":"C5272774","m":"628","f":"Keystone","p":"-","t":"e","c":1651,"d":"- ROHS","a":[],"x":0}
 {"l":"C5290170","m":"MY-2032-31","f":"MYOUNG","p":"-","t":"e","c":1651,"d":"Battery buckle CR2032 Nickel plated Phosphor bronze - ROHS","a":[["Type","Battery buckle"],["Contact material","Phosphor Bronze"],["Applicable battery specifications","CR2032"],["Contact coating","Nickel Plated"]],"x":0}
 {"l":"C5290173","m":"BS-08-B2AA032","f":"MYOUNG","p":"-","t":"e","c":1651,"d":"-25~80℃ Battery base CR2032 - ROHS","a":[["Operating Temperature","-25~80℃"],["Type","Battery base"],["Applicable battery specifications","CR2032"]],"x":0}
-{"l":"C5290175","m":"BH-18650-A1AJ006","f":"MYOUNG","p":"-","t":"e","c":1651,"d":"-10~100℃ Battery holder Nickel plated - ROHS","a":[["Operating Temperature","-10~100℃"],["Type","Battery holder"],["Contact coating","Nickel Plated"]],"x":0}
 {"l":"C5290176","m":"BH-18650-A1AJ005","f":"MYOUNG","p":"-","t":"e","c":1651,"d":"-10~100℃ Battery holder Nickel plated - ROHS","a":[["Operating Temperature","-10~100℃"],["Type","Battery holder"],["Contact coating","Nickel Plated"]],"x":0}
 {"l":"C5290177","m":"BH-123A-A1CJ002","f":"MYOUNG","p":"-","t":"e","c":1651,"d":"-25~85℃ Battery holder CR123A Nickel plated Stainless steel - ROHS","a":[["Operating Temperature","-25~85℃"],["Type","Battery holder"],["Contact material","Stainless Steel"],["Applicable battery specifications","CR123A"],["Contact coating","Nickel Plated"]],"x":0}
 {"l":"C5290178","m":"BH-14250-A1AJ001","f":"MYOUNG","p":"-","t":"e","c":1651,"d":"-10~80℃ Battery holder Nickel plated - ROHS","a":[["Operating Temperature","-10~80℃"],["Type","Battery holder"],["Contact coating","Nickel Plated"]],"x":0}

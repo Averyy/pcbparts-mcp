@@ -233,3 +233,13 @@
 {"l":"C55455046","m":"EL968PTC-21","f":"EKINGLUX","p":"插件,L=2.9mm","t":"e","c":2548,"d":"插件,L=2.9mm Phototransistors ROHS","a":[["Operating Temperature","-40℃~+85℃"],["Collector - Emitter Voltage VCEO","30V"],["Dissipation Power(Max)","75mW"],["Current - Dark(Id)","100nA"],["Current - Collector(Ic)","20mA"],["Vce Saturation(VCE(sat))","0.4V"],["type","NPN"],["Peak Wavelength","940nm"]],"x":0,"n":1}
 {"l":"C56791649","m":"DYWH-ST9121B/1T7","f":"TONYU","p":"SMD,2.5x2mm","t":"e","c":2548,"d":"SMD,2.5x2mm Phototransistors ROHS","a":[],"x":0,"n":1}
 {"l":"C56791650","m":"DYWH-ST9121C/1T7","f":"TONYU","p":"SMD,2.5x2mm","t":"e","c":2548,"d":"SMD,2.5x2mm Phototransistors ROHS","a":[],"x":0,"n":1}
+{"l":"C56919196","m":"GL-MPT60363T","f":"Gui guang light","p":"SMD,1.6x0.8mm","t":"e","c":2548,"d":"SMD,1.6x0.8mm Phototransistors ROHS","a":[],"x":0,"n":1}
+{"l":"C56919197","m":"GL-PT15-21C/TR8","f":"Gui guang light","p":"1206","t":"e","c":2548,"d":"1206 Phototransistors ROHS","a":[],"x":0,"n":1}
+{"l":"C56919198","m":"GL-PT42-21B/TR8","f":"Gui guang light","p":"1210","t":"e","c":2548,"d":"1210 Phototransistors ROHS","a":[],"x":0,"n":1}
+{"l":"C56919199","m":"GL-PT26-51B/TR8","f":"Gui guang light","p":"1206","t":"e","c":2548,"d":"1206 Phototransistors ROHS","a":[],"x":0,"n":1}
+{"l":"C56919200","m":"GL-PT26-21B/CT","f":"Gui guang light","p":"1206","t":"e","c":2548,"d":"1206 Phototransistors ROHS","a":[],"x":0,"n":1}
+{"l":"C56919201","m":"GL-PT26-21B/TR8","f":"Gui guang light","p":"1206","t":"e","c":2548,"d":"1206 Phototransistors ROHS","a":[],"x":0,"n":1}
+{"l":"C56919202","m":"GL-PT17-21C/L41/TR8","f":"Gui guang light","p":"0805","t":"e","c":2548,"d":"0805 Phototransistors ROHS","a":[],"x":0,"n":1}
+{"l":"C56919203","m":"GL-PT17-21B/L41/TR8","f":"Gui guang light","p":"0805","t":"e","c":2548,"d":"0805 Phototransistors ROHS","a":[],"x":0,"n":1}
+{"l":"C56919204","m":"GL-PT12-21B/TR8","f":"Gui guang light","p":"SMD,3x1mm","t":"e","c":2548,"d":"SMD,3x1mm Phototransistors ROHS","a":[],"x":0,"n":1}
+{"l":"C56919205","m":"GL-PT12-21C/TR8","f":"Gui guang light","p":"SMD,3x1mm","t":"e","c":2548,"d":"SMD,3x1mm Phototransistors ROHS","a":[],"x":0,"n":1}
