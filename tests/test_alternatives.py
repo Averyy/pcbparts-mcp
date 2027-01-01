@@ -924,6 +924,41 @@ class TestAlternativeCandidates:
         result = await client.find_alternatives("C2557", library_type="preferred", limit=5)
         assert [a["lcsc"] for a in result["alternatives"]] == ["C2003"]
 
+    @pytest.mark.parametrize("snapshot_voltage, searches", [("60V", ["60V"]), ("30V", ["30V", "60V"])],
+                             ids=["same", "changed"])
+    async def test_search_starts_from_the_snapshot_and_follows_the_live_part(
+            self, mosfet_db, monkeypatch, snapshot_voltage, searches):
+        import asyncio
+        from pcbparts_mcp.client import JLCPCBClient
+
+        client = JLCPCBClient()
+        client.set_alternative_candidates(mosfet_db.find_alternative_candidates)
+        snapshot = json.loads(json.dumps(C2557))
+        snapshot["specs"]["Drain to Source Voltage"] = snapshot_voltage
+        client.set_snapshot_part(lambda lcsc: snapshot if lcsc == "C2557" else None)
+        searching, asked = asyncio.Event(), []
+
+        async def get_part(lcsc, answered=None):
+            await asyncio.wait_for(searching.wait(), 5)
+            return json.loads(json.dumps(C2557))
+
+        async def search(**kwargs):
+            asked.append(kwargs["query"])
+            searching.set()
+            return {"results": []}
+
+        async def ensure_categories():
+            return None
+
+        monkeypatch.setattr(client, "get_part", get_part)
+        monkeypatch.setattr(client, "search", search)
+        monkeypatch.setattr(client, "_ensure_categories", ensure_categories)
+        monkeypatch.setattr(client, "get_subcategory_id_by_name", lambda name: 2954)
+
+        result = await client.find_alternatives("c2557", limit=5)
+        assert asked == searches
+        assert [a["lcsc"] for a in result["alternatives"]] == ["C2003", "C2007", "C2005", "C2001"]
+
 
 # =============================================================================
 # INTEGRATION TESTS (require API calls)

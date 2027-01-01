@@ -1,4 +1,4 @@
-"""0.10.0: Mouser answers kept per part (3 days), every Mouser/DigiKey answer feeding the lifecycle
+"""0.10.0: Mouser answers kept per part, every Mouser/DigiKey answer feeding the lifecycle
 store (90 days; obsolete a year, 0.10.2), and part_lifecycle. No network: httpx.MockTransport fakes and
 fake clocks."""
 
@@ -11,14 +11,12 @@ import httpx
 import pytest
 from _client import Client
 
-import pcbparts_mcp.distributor_store as distributor_store
-import pcbparts_mcp.mouser as mouser_module
 import pcbparts_mcp.server as server
 from pcbparts_mcp import stats
 from pcbparts_mcp.cache import DailyQuota, Pacer, QuotaPool
 from pcbparts_mcp.config import (
-    DIGIKEY_CACHE_TTL, DIGIKEY_NOT_FOUND_TTL, LIFECYCLE_OBSOLETE_TTL, LIFECYCLE_TTL, MOUSER_CACHE_TTL,
-    MOUSER_NOT_FOUND_TTL,
+    DISTRIBUTOR_LOW_STOCK_TTL, DISTRIBUTOR_NOT_FOUND_TTL, DISTRIBUTOR_WELL_STOCKED_TTL, LIFECYCLE_OBSOLETE_TTL,
+    LIFECYCLE_TTL,
 )
 from pcbparts_mcp.digikey import DigiKeyClient
 from pcbparts_mcp.distributor_store import DistributorStore
@@ -29,6 +27,10 @@ UTC = datetime.timezone.utc
 NOW = datetime.datetime(2026, 11, 18, 12, tzinfo=UTC).timestamp()
 MIDNIGHT = datetime.datetime(2026, 11, 19, tzinfo=UTC).timestamp()
 DAY = 86400
+
+MOUSER_DAY_SPENT = {"Errors": [{"Code": "TooManyRequests", "Message": "Maximum calls per day exceeded."}],
+                    "SearchResults": None}
+MOUSER_BAD_NUMBER = {"Errors": [{"Code": "InvalidPartNumber", "Message": "bad number"}]}
 
 
 class Clock:
@@ -143,17 +145,6 @@ async def lifecycle(parts):
     return await server.part_lifecycle(parts=parts)
 
 
-# A Mouser "not found" lifetime: the configured one, and one shorter than a found answer's, so the
-# rules that keep a miss for less time than a find stay tested while the two are configured equal
-NOT_FOUND_TTLS = pytest.mark.parametrize("not_found_ttl", [MOUSER_NOT_FOUND_TTL, MOUSER_CACHE_TTL / 2],
-                                         ids=["configured", "shorter"])
-
-
-def use_not_found_ttl(monkeypatch, ttl: float) -> None:
-    monkeypatch.setattr(mouser_module, "MOUSER_NOT_FOUND_TTL", ttl)
-    monkeypatch.setitem(distributor_store.ANSWER_TTLS, "mouser", (MOUSER_CACHE_TTL, ttl))
-
-
 async def settle():
     """Let started lookups reach their requests."""
     for _ in range(5):
@@ -189,22 +180,17 @@ class TestMouserPerPart:
         # Its lifecycle is kept (it's LM358P's own); LM358 was never "not listed" by an unclear batch
         assert [r.mpn for r in store.readings("LM358P")] == ["LM358P"]
 
-    @NOT_FOUND_TTLS
-    async def test_a_kept_batch_forgets_its_not_found_parts_in_time(self, setup, clock, monkeypatch, not_found_ttl):
-        use_not_found_ttl(monkeypatch, not_found_ttl)
+    async def test_a_kept_batch_forgets_its_not_found_parts_in_time(self, setup, clock):
         fake = FakeMouser(mouser_part("LM358P"))
         m, _, _, _, _ = setup(mouser=fake)
         assert (await m.get_part("LM358|LM358P|NOPE1"))["not_found"] == ["NOPE1"]
-        # The batch lives as long as a found answer, a part it didn't find as long as a miss
-        first = min(not_found_ttl, MOUSER_CACHE_TTL)
-        clock.advance(first - 1)
+        clock.advance(DISTRIBUTOR_WELL_STOCKED_TTL - 1)
         await m.get_part("LM358|LM358P|NOPE1")
         assert len(fake.sent) == 1
-        clock.advance(not_found_ttl - first + 1)  # NOPE1's own miss is over too
+        clock.advance(DISTRIBUTOR_NOT_FOUND_TTL - DISTRIBUTOR_WELL_STOCKED_TTL + 1)
         fake.parts.append(mouser_part("NOPE1"))  # listed since
         assert "not_found" not in await m.get_part("LM358|LM358P|NOPE1")
-        # LM358P is kept on its own while a found answer lives
-        assert fake.sent[1:] == (["LM358|NOPE1"] if not_found_ttl < MOUSER_CACHE_TTL else ["LM358|LM358P|NOPE1"])
+        assert fake.sent[1:] == ["LM358|LM358P|NOPE1"]
 
     async def test_result_matching_no_number_keeps_nothing_per_part(self, setup):
         odd = mouser_part("XYZ-1", mouser_pn="123-XYZ1")
@@ -218,11 +204,11 @@ class TestMouserPerPart:
         assert store.readings("XYZ-1") == [] and store.readings("NE555P") == []
         assert await m.get_part("LM358P|NE555P") == reply and len(fake.sent) == 1
 
-    @pytest.mark.parametrize("number, ttl", [("LM358P", MOUSER_CACHE_TTL), ("NOPE1", MOUSER_NOT_FOUND_TTL)],
+    @pytest.mark.parametrize("number, ttl", [("LM358P", DISTRIBUTOR_WELL_STOCKED_TTL), ("NOPE1", DISTRIBUTOR_NOT_FOUND_TTL)],
                              ids=["found", "not_found"])
     async def test_kept_for_their_lifetime(self, setup, clock, number, ttl):
-        """A found part and a miss are each answered from the store until their lifetime ends (3 days
-        both), then asked again."""
+        """A found part and a miss are each answered from the store until their lifetime ends,
+        then asked again."""
         fake = FakeMouser(mouser_part("LM358P"))
         m, _, _, _, _ = setup(mouser=fake)
         first = await m.get_part(number)
@@ -254,12 +240,10 @@ class TestMouserPerPart:
         assert store.readings("LM358P")[0].raw == "not stated by Mouser"
         assert [(r.found, r.source) for r in store.readings("NOPE1")] == [(False, "mouser")]
 
-    @NOT_FOUND_TTLS
     async def test_a_miss_with_unrelated_results_is_asked_again_once_their_stock_is_old(
-            self, setup, clock, monkeypatch, not_found_ttl):
+            self, setup, clock):
         """A lone number owns whatever Mouser returns for it; when none of it matches, the reply's
-        not_found names it, and it's kept as a miss but no longer than a found part's stock."""
-        use_not_found_ttl(monkeypatch, not_found_ttl)
+        not_found names it, and it's kept as a miss but only as long as a found part's stock."""
         odd = mouser_part("XYZ-1", mouser_pn="123-XYZ1")
         fake = FakeMouser(responses=[httpx.Response(200, json={"Errors": [], "SearchResults": {
             "NumberOfResult": 1, "Parts": [odd]}})] * 2)
@@ -267,24 +251,22 @@ class TestMouserPerPart:
         reply = await m.get_part("OLDNAME1")
         assert reply["not_found"] == ["OLDNAME1"] and [r["mfr_part_number"] for r in reply["results"]] == ["XYZ-1"]
         assert store._conn.execute("SELECT key, found FROM answers").fetchall() == [("OLDNAME1", 0)]
-        clock.advance(min(not_found_ttl, MOUSER_CACHE_TTL) - 1)
+        clock.advance(DISTRIBUTOR_WELL_STOCKED_TTL - 1)
         assert await m.get_part("OLDNAME1") == reply and len(fake.sent) == 1
         clock.advance(1)
         await m.get_part("OLDNAME1")
         assert len(fake.sent) == 2
 
-    @NOT_FOUND_TTLS
-    async def test_a_kept_batch_with_an_unmatched_answer_lasts_as_a_miss(self, setup, clock, monkeypatch,
-                                                                         not_found_ttl):
-        """The kept-batch check reads matched too (an answer can hold results and still not match)."""
-        use_not_found_ttl(monkeypatch, not_found_ttl)
+    async def test_a_kept_batch_lasts_as_long_as_its_shortest_answer(self, setup, clock):
+        """Here the number not found, whose similar part has little stock."""
         fake = FakeMouser(mouser_part("LM358P"), mouser_part("NE555P"))
         m, _, store, _, _ = setup(mouser=fake)
-        found, odd = _normalize_part(mouser_part("LM358P")), _normalize_part(mouser_part("XYZ-1", mouser_pn="123-XYZ1"))
+        found = _normalize_part(mouser_part("LM358P"))
+        odd = _normalize_part({**mouser_part("XYZ-1", mouser_pn="123-XYZ1"), "AvailabilityInStock": "99"})
         store.put_answer("mouser", "batch:LM358P|OLDNAME1", {"answers": {
             "LM358P": {"results": [found], "matched": True}, "OLDNAME1": {"results": [odd], "matched": False}},
             "extras": []}, True, clock())
-        clock.advance(min(not_found_ttl, MOUSER_CACHE_TTL) - 1)
+        clock.advance(DISTRIBUTOR_LOW_STOCK_TTL - 1)
         await m.get_part("LM358P|OLDNAME1")
         assert fake.sent == []
         clock.advance(1)
@@ -392,7 +374,7 @@ class TestDigiKeyStore:
         (reading,) = store.readings("TPS1234")
         assert (reading.status, reading.raw, reading.last_buy_date) == ("last_time_buy", "Active (end of life)", "2027-03-31")
 
-    @pytest.mark.parametrize("number, ttl", [("TPS1234", DIGIKEY_CACHE_TTL), ("NOPE1", DIGIKEY_NOT_FOUND_TTL)],
+    @pytest.mark.parametrize("number, ttl", [("TPS1234", DISTRIBUTOR_LOW_STOCK_TTL), ("NOPE1", DISTRIBUTOR_NOT_FOUND_TTL)],
                              ids=["found", "not_found"])
     async def test_kept_for_their_lifetime(self, setup, clock, number, ttl):
         fake = FakeDigiKey(dk_product("TPS1234"))
@@ -411,6 +393,100 @@ class TestDigiKeyStore:
         assert (await d.get_part("NOPE1"))["error"] == "Part not found: NOPE1"  # kept: no request
         assert fake.asked == ["nope1"]
         assert [(r.found, r.source) for r in store.readings("NOPE1")] == [(False, "digikey")]
+
+
+class TestOlderAnswersOnceTheDayIsSpent:
+    @pytest.fixture(params=["mouser", "digikey"])
+    def either(self, request, setup):
+        def create():
+            fakes = {"mouser": FakeMouser(mouser_part("LM358P"), mouser_part("OTHER1")),
+                     "digikey": FakeDigiKey(dk_product("LM358P"), dk_product("OTHER1"))}
+            m, d, *_ = setup(**fakes)
+            fake = fakes[request.param]
+            refusal = (httpx.Response(403, json=MOUSER_DAY_SPENT) if request.param == "mouser" else
+                       httpx.Response(429, headers={"x-ratelimit-remaining": "0"}))
+            return (m, fake, fake.sent, refusal) if request.param == "mouser" else (d, fake, fake.asked, refusal)
+        return create
+
+    async def test_used_until_the_day_resets(self, either, clock):
+        client, fake, asked, refusal = either()
+        first = await client.get_part("LM358P")
+        clock.advance(8 * DAY)
+        fake.responses = [refusal]
+        assert "daily quota" in (await client.get_part("OTHER1"))["error"]
+        assert await client.get_part("LM358P") == first
+        assert "daily quota" in (await client.get_part("NE555P"))["error"]
+        assert asked == ["LM358P", "OTHER1"]
+        clock.advance(DAY)
+        assert (await client.get_part("LM358P"))["observed_at"] > first["observed_at"]
+        assert asked == ["LM358P", "OTHER1", "LM358P"]
+
+    async def test_used_by_the_lookup_that_finds_the_day_spent(self, either, clock):
+        client, fake, asked, refusal = either()
+        first = await client.get_part("LM358P")
+        clock.advance(8 * DAY)
+        fake.responses = [refusal]
+        assert await client.get_part("LM358P") == first
+        assert asked == ["LM358P", "LM358P"]
+
+    async def test_a_mouser_batch_names_only_the_parts_it_has_no_answer_for(self, setup, clock):
+        m, *_ = setup(mouser=(fake := FakeMouser(mouser_part("LM358P"))))
+        await m.get_part("LM358P")
+        clock.advance(8 * DAY)
+        fake.responses = [httpx.Response(403, json=MOUSER_DAY_SPENT)]
+        for _ in range(2):
+            reply = await m.get_part("LM358P|NE555P")
+            assert [r["mfr_part_number"] for r in reply["results"]] == ["LM358P"]
+            assert reply["not_checked"] == ["NE555P"] and "not_found" not in reply
+        assert len(fake.sent) == 2
+
+    @pytest.mark.parametrize("kept, listed", [("XYZ-1", ["NE555DR", "NE555PWR"]), ("NE555", ["NE555"])])
+    async def test_replaces_the_matches_of_a_cut_reply_only_with_the_part_itself(self, setup, clock, kept, listed):
+        cut = [*BROAD[:48], mouser_part("NE555DR"), mouser_part("NE555PWR")]
+        answers = [httpx.Response(200, json={"Errors": [], "SearchResults": {"NumberOfResult": n, "Parts": parts}})
+                   for n, parts in ((1, [mouser_part(kept)]), (300, cut))]
+        m, *_ = setup(mouser=FakeMouser(responses=[*answers, httpx.Response(403, json=MOUSER_DAY_SPENT)]))
+        await m.get_part("NE555")
+        clock.advance(8 * DAY)
+        reply = await m.get_part("LM358|NE555")
+        assert [r["mfr_part_number"] for r in reply["results"] if r["requested"] == "NE555"] == listed
+        assert "not_found" not in reply
+
+    async def test_a_newer_batch_answer_beats_an_older_single_one(self, setup, clock):
+        m, *_ = setup(mouser=(fake := FakeMouser({**mouser_part("LM358P"), "AvailabilityInStock": "500"})))
+        await m.get_part("LM358")
+        clock.advance(18 * DAY)
+        fake.parts = [{**mouser_part("LM358P"), "AvailabilityInStock": "150"}]
+        batch = await m.get_part("LM358|LM358P")
+        for days in (2, 8):
+            clock.advance(days * DAY)
+            fake.responses = [httpx.Response(403, json=MOUSER_DAY_SPENT)]
+            await m.get_part("OTHER1")
+            assert await m.get_part("LM358|LM358P") == batch
+
+    @pytest.mark.parametrize("path", ["whole_batch", "one_by_one", "crowded_out"])
+    async def test_used_by_every_kind_of_mouser_request(self, setup, clock, path):
+        asked, before, replies = {
+            "whole_batch": ("LM358|LM358P|NOPE1", ["LM358|LM358P|NOPE1"], []),
+            "one_by_one": ("LM358P|NE555P", ["LM358P|NE555P"], [httpx.Response(200, json=MOUSER_BAD_NUMBER)]),
+            "crowded_out": ("LM358|TPS54331DR", ["TPS54331DR"], [None]),
+        }[path]
+        fake = CappedMouser(*(BROAD if path == "crowded_out" else [mouser_part("LM358P")]),
+                            mouser_part("NE555P"), mouser_part("TPS54331DR"))
+        replies += [httpx.Response(403, json=MOUSER_DAY_SPENT)]
+        kept = []
+
+        def answer(request):
+            return (replies.pop(0) if len(kept) and replies else None) or fake(request)
+
+        m, *_ = setup(mouser=answer)
+        for numbers in before:
+            kept.append(await m.get_part(numbers))
+        clock.advance(8 * DAY)
+        reply = await m.get_part(asked)
+        assert replies == [] and "error" not in reply and "not_checked" not in reply
+        assert reply["observed_at"] == kept[0]["observed_at"]
+        assert [r for r in reply["results"] if r in kept[0]["results"]] == kept[0]["results"]
 
 
 # --- part_lifecycle ---

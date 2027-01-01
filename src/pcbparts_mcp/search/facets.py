@@ -50,7 +50,7 @@ def collect_facets(db: Any, plan: CompiledSearch | None) -> dict[str, Any]:
         conn.set_progress_handler(interrupted, 1000)
         # Register the same SQL functions and schema capabilities as ordinary search.
         SearchEngine(conn, db._subcategories, db._categories, db._subcategory_name_to_id,
-                     db._category_name_to_id, db._category_to_subcategories)
+                     db._category_name_to_id, db._category_to_subcategories, attribute_subcategories={})
         conn.execute("PRAGMA temp_store=MEMORY")
         check_budget()
         counts = {name: Counter() for name in ("manufacturer", "package", "library_type")}

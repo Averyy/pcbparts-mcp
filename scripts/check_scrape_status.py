@@ -3,8 +3,9 @@
 
 Reads data/sensors/_scrape_status.json (written by scrape_sensors.py) and each
 source's JSON, and exits 1 if any registered scraper failed, left stale data in
-place, produced zero sensors, or logged too many errors. Used in CI to gate the
-deploy. A temporary catalog build also gates publication so incompatible
+place, produced zero sensors, or logged too many errors. A site that refused the
+scraper never fails the run: its last data stays, with a warning. Used in CI to
+gate the deploy. A temporary catalog build also gates publication so incompatible
 scrapes cannot commit data that breaks the Docker build, and a source whose
 count dropped sharply gets its committed file back before the commit (the daily
 catalog deploy ships whatever main has, whatever the deploy gate says).
@@ -12,6 +13,7 @@ catalog deploy ships whatever main has, whatever the deploy gate says).
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 import shutil
@@ -47,14 +49,30 @@ def _parse_iso(value) -> datetime | None:
     return dt
 
 
-def check_status(status: dict, sensors_dir: Path, keys=None, allow_drop: bool = False) -> list[str]:
-    """Return one failure message per problem source. Empty list = all good.
+def kept_after_refusal(key: str, entry: dict, sensors_dir: Path) -> str | None:
+    """The warning for a source whose site refused this scrape: its last data stays in use, however old.
+    None when it wasn't refused or there is no data to keep."""
+    if not entry.get("refused"):
+        return None
+    try:
+        data = json.loads((sensors_dir / f"{key}.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError, UnicodeDecodeError):
+        return None
+    if not isinstance(data, dict) or not data.get("sensors"):
+        return None
+    return f"{key}: {entry.get('error') or 'refused'}; kept its data from {str(data.get('scraped_at'))[:10]}"
+
+
+def check_status(status: dict, sensors_dir: Path, keys=None, allow_drop: bool = False,
+                 warnings: list[str] | None = None) -> list[str]:
+    """Return one failure message per problem source. Empty list = all good. What a refusal kept (the
+    source's last data, or the last records of a few refused pages) goes to `warnings` instead.
 
     Checks, for each scraper key:
     - a status entry exists and reports ok
     - {key}.json exists, parses, and its scraped_at is not older than run_at
       (stale = the scraper silently left last run's data in place)
-    - stats.sensor_count > 0 and stats.errors <= MAX_SOURCE_ERRORS
+    - stats.sensor_count > 0 and stats.errors, less stats.refused, <= MAX_SOURCE_ERRORS
     - stats.sensor_count plus stats.errors no more than MAX_SOURCE_DROP below
       stats.previous_sensor_count
     """
@@ -70,6 +88,10 @@ def check_status(status: dict, sensors_dir: Path, keys=None, allow_drop: bool = 
             failures.append(f"{key}: no status entry (scraper did not run)")
             continue
         if not entry.get("ok"):
+            if kept := kept_after_refusal(key, entry, sensors_dir):
+                if warnings is not None:
+                    warnings.append(kept)
+                continue
             failures.append(f"{key}: scrape failed: {entry.get('error') or 'unknown error'}")
             continue
 
@@ -93,7 +115,10 @@ def check_status(status: dict, sensors_dir: Path, keys=None, allow_drop: bool = 
             )
 
         stats = data.get("stats", {})
-        errors = stats.get("errors", 0)
+        refused = stats.get("refused", 0)
+        errors = stats.get("errors", 0) - refused
+        if refused and warnings is not None:
+            warnings.append(f"{key}: {refused} pages refused; kept the last data from them")
         if stats.get("sensor_count", 0) == 0:
             failures.append(f"{key}: sensor_count is 0")
         elif not allow_drop and (drop := drop_failure(key, stats)):
@@ -220,13 +245,16 @@ def main() -> int:
         print(f"FAIL: cannot read {status_path}: {e}")
         return 1
 
-    failures = check_status(status, args.sensors_dir, allow_drop=args.allow_drop)
+    warnings: list[str] = []
+    failures = check_status(status, args.sensors_dir, allow_drop=args.allow_drop, warnings=warnings)
     failures.extend(check_catalog_build(args.sensors_dir))
+    for warning in warnings:
+        print(f"{'::warning::' if os.getenv('GITHUB_ACTIONS') else 'WARN: '}{warning}")
     if failures:
         for failure in failures:
             print(f"FAIL: {failure}")
         return 1
-    print(f"OK: all {len(SCRAPERS)} sensor sources scraped fresh data")
+    print(f"OK: {len(SCRAPERS)} sensor sources checked, {len(warnings)} with data kept after a refusal")
     return 0
 
 

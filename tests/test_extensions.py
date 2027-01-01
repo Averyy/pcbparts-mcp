@@ -146,6 +146,17 @@ async def test_final_success_is_used_before_next_lookup_falls_back(hybrid):
     assert len(h.api.requests) == 1 and h.day.remaining(CALLER) == 8
 
 
+async def test_ext_is_asked_only_for_parts_without_an_older_answer(hybrid):
+    h = hybrid(ok(), httpx.Response(429, headers={"x-ratelimit-remaining": "0"}), apps=1)
+    first = await h.client.lookup("PART-A", CALLER)
+    h.clock.advance(8 * 86400)
+    for _ in range(2):
+        assert await h.client.lookup("PART-A", CALLER) == first
+    assert h.ext.lookups == []
+    answers = await h.client.lifecycle(["PART-A", "LM358DR"], CALLER)
+    assert answers["PART-A"].fetched_at == first.fetched_at and h.ext.batches == [["LM358DR"]]
+
+
 @pytest.mark.parametrize("cause", ["minute", "403", "minute_cap", "address"])
 async def test_other_holds_do_not_spill(hybrid, cause):
     h = hybrid(address_limit=1, per_minute=1)

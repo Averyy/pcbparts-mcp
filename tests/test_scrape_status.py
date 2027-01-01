@@ -4,6 +4,8 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 # Import from scraper script
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
 from check_scrape_status import check_status
@@ -61,6 +63,20 @@ class TestCheckStatus:
         assert len(failures) == 1
         assert "src_b" in failures[0]
         assert "gh api exploded" in failures[0]
+
+    def test_refused_source_keeps_its_last_data_however_old(self, tmp_path):
+        status = _status(["src_a", "src_b"], src_b={"ok": False, "error": "HTTP 503", "refused": True})
+        _write_source(tmp_path, "src_a")
+        failure, = check_status(status, tmp_path, keys=["src_a", "src_b"])
+        assert "src_b" in failure
+
+        (tmp_path / "src_b.json").write_text(json.dumps({
+            "scraped_at": "2025-01-01T06:05:00+00:00", "stats": {"sensor_count": 0, "errors": 82},
+            "sensors": [{"id": "bme280"}],
+        }), encoding="utf-8")
+        warnings = []
+        assert check_status(status, tmp_path, keys=["src_a", "src_b"], warnings=warnings) == []
+        assert len(warnings) == 1 and "src_b" in warnings[0]
 
     def test_missing_json_file_reported(self, tmp_path):
         keys = ["src_a", "src_b"]
@@ -279,3 +295,78 @@ def test_a_run_by_hand_reports_a_drop_and_puts_nothing_back(tmp_path):
                         "scraper (--allow-drop accepts a drop you have checked)"]
     status = {"run_at": RUN_AT, "sources": {"dropped": {"ok": True, "error": None}}}
     assert checker.check_status(status, tmp_path, keys=["dropped"], allow_drop=True) == []
+
+
+@pytest.mark.parametrize("source", ["atlas_scientific", "hilink", "winsen"])
+@pytest.mark.parametrize("status", [None, 403, 503], ids=["challenge", "403", "503"])
+def test_a_refused_site_is_reported_as_refused_not_as_an_empty_source(tmp_path, monkeypatch, source, status):
+    import importlib
+    import wafer
+    import scrape_sensors
+
+    class Blocked:
+        def get(self, url, **kwargs):
+            if status is None:
+                raise wafer.ChallengeDetected("cloudflare", url, 403)
+            return wafer.WaferResponse(status_code=status, content=b"", headers={}, url=url)
+
+    module = importlib.import_module(f"scrapers.{source}")
+    monkeypatch.setattr(module, "make_session", lambda *a, **k: Blocked())
+    monkeypatch.setattr(scrape_sensors, "SCRAPERS", {source: scrape_sensors.SCRAPERS[source]})
+    monkeypatch.setattr(sys, "argv", ["scrape_sensors.py", "--output", str(tmp_path)])
+    scrape_sensors.main()
+    entry = json.loads((tmp_path / "_scrape_status.json").read_text(encoding="utf-8"))["sources"][source]
+    assert (entry["ok"], entry.get("refused")) == (False, True)
+    assert not (tmp_path / f"{source}.json").exists()
+
+
+def test_refused_github_downloads_keep_what_they_gave(tmp_path, monkeypatch):
+    """DFRobot's library.properties files and ESPHome's docs listing: refused, they cost
+    descriptions and documentation links without a warning."""
+    from types import SimpleNamespace
+    from scrapers import dfrobot, esphome
+
+    answer = {"returncode": 1, "stdout": "", "stderr": "gh: API rate limit exceeded (HTTP 403)"}
+    monkeypatch.setattr(dfrobot, "_run_gh_api", lambda _: [{"name": f"DFRobot_XYZ{n}"} for n in range(101, 109)])
+    monkeypatch.setattr(dfrobot.subprocess, "run", lambda args, **kwargs: SimpleNamespace(
+        **answer if "XYZ101" in args[2] else {"returncode": 1, "stdout": "", "stderr": "gh: Not Found (HTTP 404)"}))
+    record = {"id": "xyz101", "name": "XYZ101", "measures": ["light"], "platforms": ["arduino"],
+              "description": "Light sensor", "urls": ["https://github.com/DFRobot/DFRobot_XYZ101"]}
+    docs = "https://esphome.io/components/sensor/xyz101"
+    for source, kept in (("dfrobot", record), ("esphome", {**record, "urls": [docs]})):
+        (tmp_path / f"{source}.json").write_text(json.dumps({"scraped_at": STALE, "stats": {"sensor_count": 1},
+                                                             "sensors": [kept]}), encoding="utf-8")
+    dfrobot.scrape_dfrobot(tmp_path)
+    data = json.loads((tmp_path / "dfrobot.json").read_text(encoding="utf-8"))
+    assert len(data["sensors"]) == 8 and data["sensors"][0] == record
+
+    monkeypatch.setattr(esphome, "_esphome_docs_pages", lambda branch, tmpdir: set())
+    monkeypatch.setattr(esphome.subprocess, "run", lambda *args, **kwargs: SimpleNamespace(returncode=0))
+    monkeypatch.setattr(esphome, "scan_esphome_components", lambda path: ({"xyz101": {
+        "comp_name": "xyz101", "component_dirs": ["xyz101"], "measures": {"light"}, "protocols": set(),
+        "i2c_addresses": set()}}, 0, 1))
+    esphome.scrape_esphome(tmp_path)
+    assert json.loads((tmp_path / "esphome.json").read_text(encoding="utf-8"))["sensors"][0]["urls"] == [docs]
+
+    warnings: list[str] = []
+    status = {"run_at": STALE, "sources": {key: {"ok": True} for key in ("dfrobot", "esphome")}}
+    assert check_status(status, tmp_path, keys=["dfrobot", "esphome"], warnings=warnings) == []
+    assert len(warnings) == 2
+
+
+def test_a_repository_that_is_gone_is_not_a_refusal(monkeypatch):
+    """A renamed repository would otherwise keep its old data for good with only a warning."""
+    import subprocess
+    from types import SimpleNamespace
+    from scrapers import dfrobot
+    from scrapers.common import is_refusal
+
+    for stderr, refused in (("gh: Not Found (HTTP 404)", False), ("gh: API rate limit exceeded (HTTP 403)", True)):
+        monkeypatch.setattr(dfrobot.subprocess, "run", lambda *args, **kwargs: SimpleNamespace(
+            returncode=1, stdout="", stderr=stderr))
+        with pytest.raises(Exception) as caught:
+            dfrobot._run_gh_api("orgs/DFRobot/repos")
+        assert is_refusal(caught.value) is refused
+    for stderr, refused in ((b"fatal: repository 'https://github.com/a/b' not found", False),
+                            (b"fatal: unable to access: Could not resolve host: github.com", True)):
+        assert is_refusal(subprocess.CalledProcessError(128, "git", stderr=stderr)) is refused

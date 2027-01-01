@@ -68,16 +68,28 @@ def parse_easyeda_pins(data: dict[str, Any]) -> list[dict[str, Any]]:
     return pins
 
 
-def describe_symbol(data: dict[str, Any]) -> str:
-    """The shape kinds of a symbol and how many units it has, for the log when no pin is read."""
-    drawing = data.get("dataStr")
+def _shapes(data: Any) -> list | None:
+    """The shapes one symbol unit draws, or None when its drawing can't be read."""
+    drawing = data.get("dataStr") if isinstance(data, dict) else None
     if isinstance(drawing, str):
         try:
             drawing = json.loads(drawing)
         except ValueError:
-            return "unreadable dataStr"
+            return None
     shapes = drawing.get("shape") if isinstance(drawing, dict) else None
-    shapes = shapes if isinstance(shapes, list) else []
+    return shapes if isinstance(shapes, list) else None
+
+
+def is_blank_symbol(data: dict[str, Any]) -> bool:
+    """Whether EasyEDA's symbol is readable but has nothing drawn, in any unit (XT30U-M C99101)."""
+    return all(_shapes(unit) == [] for unit in [data, *(data.get("subparts") or [])])
+
+
+def describe_symbol(data: dict[str, Any]) -> str:
+    """The shape kinds of a symbol and how many units it has, for the log when no pin is read."""
+    shapes = _shapes(data)
+    if shapes is None:
+        return "unreadable dataStr"
     kinds = Counter(str(shape).split("~", 1)[0][:10] for shape in shapes)
     return (f"{len(shapes)} shapes: {', '.join(f'{kind} {n}' for kind, n in kinds.most_common(8)) or 'none'}; "
             f"{len(data.get('subparts') or [])} units")

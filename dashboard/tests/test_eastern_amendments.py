@@ -1,4 +1,4 @@
-"""Regression cases for docs/eastern-days-spec-amendments.md (rules version 2)."""
+"""Regression cases for the Eastern day rules in docs/reference.md."""
 
 from copy import deepcopy
 from dataclasses import replace

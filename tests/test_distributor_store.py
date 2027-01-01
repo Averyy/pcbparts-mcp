@@ -1,4 +1,4 @@
-"""0.10.0: Mouser/DigiKey answers (3 days; DigiKey's found ones a day from 0.10.4) and lifecycle readings
+"""0.10.0: Mouser/DigiKey answers and lifecycle readings
 (60 days from 0.10.4, nrnd and last-time-buy 30, obsolete a year) in one SQLite store on the cache volume,
 and the lifecycle wording normalised. No network; fake clocks."""
 
@@ -7,8 +7,8 @@ import datetime
 import pytest
 
 from pcbparts_mcp.config import (
-    DIGIKEY_CACHE_TTL, DIGIKEY_NOT_FOUND_TTL, LIFECYCLE_NOT_LISTED_TTL, LIFECYCLE_OBSOLETE_TTL, LIFECYCLE_TTL,
-    LIFECYCLE_UNKNOWN_TTL, LIFECYCLE_WINDING_DOWN_TTL, MOUSER_CACHE_TTL, MOUSER_NOT_FOUND_TTL,
+    DISTRIBUTOR_DAY_SPENT_TTL, LIFECYCLE_NOT_LISTED_TTL, LIFECYCLE_OBSOLETE_TTL, LIFECYCLE_TTL,
+    LIFECYCLE_UNKNOWN_TTL, LIFECYCLE_WINDING_DOWN_TTL,
 )
 from pcbparts_mcp.distributor_store import _PRUNE_LIFECYCLE, DistributorStore
 from pcbparts_mcp.lifecycle import (
@@ -48,10 +48,19 @@ def reading(mpn="LM358P", maker="Texas Instruments", source="mouser", status="ac
     return Reading(mpn, maker, source, status, raw, observed_at, found)
 
 
-# Every kind of kept answer and its lifetime: (source, found, seconds)
-ANSWER_KINDS = [("mouser", True, MOUSER_CACHE_TTL), ("mouser", False, MOUSER_NOT_FOUND_TTL),
-                ("digikey", True, DIGIKEY_CACHE_TTL), ("digikey", False, DIGIKEY_NOT_FOUND_TTL)]
-ANSWER_IDS = ["m_found", "m_miss", "dk_found", "dk_miss"]
+def listing(mpn, stock):
+    return {"mfr_part_number": mpn, "part_number": f"595-{mpn}", "stock": stock}
+
+
+# Every kind of kept answer for LM358P and its lifetime, decided 2027-01-01: (results, found, days)
+ANSWER_KINDS = {
+    "stocked": ([listing("LM358P", 0), listing("LM358P", 100)], True, 7),
+    "low": ([listing("LM358P", 99)], True, 3),
+    "variant_stocked": ([listing("LM358P", 5), listing("LM358PE4", 9000)], True, 3),
+    "loose_match_only": ([listing("LM358PE4", 9000)], True, 7),
+    "miss": ([], False, 30),
+    "miss_with_others": ([listing("XYZ-1", 9000)], False, 7),
+}
 # Every kind of lifecycle reading and its lifetime: (status, found, seconds); found=False is "not listed"
 READING_KINDS = [("active", True, LIFECYCLE_TTL), ("nrnd", True, LIFECYCLE_WINDING_DOWN_TTL),
                  ("last_time_buy", True, LIFECYCLE_WINDING_DOWN_TTL),
@@ -61,12 +70,9 @@ READING_IDS = ["active", "nrnd", "ltb", "obsolete", "unknown", "not_listed"]
 
 
 def test_lifetimes_as_decided():
-    """Decided 2026-11-20: a found answer 3 days at Mouser (its day is the scarcer one) and a day at
-    DigiKey, a miss 30 days at Mouser (2026-12-28) and 3 at DigiKey; an active reading 60 days, nrnd and last-time-buy 30 (the ones that move
+    """Decided 2026-11-20: an active reading 60 days, nrnd and last-time-buy 30 (the ones that move
     on), an obsolete one a year (a part doesn't come back from obsolete); unknown and not listed 90
-    days as decided 2026-11-19."""
-    assert (MOUSER_CACHE_TTL, DIGIKEY_CACHE_TTL) == (3 * DAY, DAY)
-    assert (MOUSER_NOT_FOUND_TTL, DIGIKEY_NOT_FOUND_TTL) == (30 * DAY, 3 * DAY)
+    days as decided 2026-11-19. Answers: ANSWER_KINDS."""
     assert (LIFECYCLE_TTL, LIFECYCLE_WINDING_DOWN_TTL, LIFECYCLE_OBSOLETE_TTL) == (60 * DAY, 30 * DAY, 365 * DAY)
     assert (LIFECYCLE_UNKNOWN_TTL, LIFECYCLE_NOT_LISTED_TTL) == (90 * DAY, 90 * DAY)
 
@@ -89,12 +95,13 @@ class TestSchema:
         assert "lifecycle_age" in plan
 
     def test_prune_keeps_each_kind_for_its_lifetime(self, store, clock):
-        """Each kind of row stays through prune() until its lifetime ends and goes then, as
-        get_answer() and readings() stop using it: an obsolete reading outlives the others."""
+        """Each kind of row stays through prune() until nothing may use it and goes then: an answer
+        30 days (used that long once the day is spent), an obsolete reading longer than the others."""
         lifetimes = {}
-        for source, found, ttl in ANSWER_KINDS:
-            store.put_answer(source, f"A{int(found)}", {}, found)
-            lifetimes[(source, f"A{int(found)}")] = ttl
+        for source in ("mouser", "digikey"):
+            for kind, (results, found, _) in ANSWER_KINDS.items():
+                store.put_answer(source, kind, {"results": results}, found)
+                lifetimes[(source, kind)] = DISTRIBUTOR_DAY_SPENT_TTL
         for i, (status, found, ttl) in enumerate(READING_KINDS):
             store.put_readings([reading(mpn=f"P{i}", maker="TI" if found else "", status=status, raw=None, found=found)])
             lifetimes[f"P{i}"] = ttl
@@ -115,18 +122,24 @@ class TestSchema:
 
 
 class TestAnswers:
-    @pytest.mark.parametrize("source, found, ttl", ANSWER_KINDS, ids=ANSWER_IDS)
-    def test_kept_for_its_lifetime(self, store, clock, source, found, ttl):
-        """A found answer and a "not found" are each used until their lifetime ends (ANSWER_KINDS),
-        with the time they were fetched."""
-        answer = {"results": [1]} if found else {"not_found": True}
+    @pytest.mark.parametrize("source", ["mouser", "digikey"])
+    @pytest.mark.parametrize("kind", ANSWER_KINDS)
+    def test_kept_for_its_lifetime(self, store, clock, source, kind):
+        """Each kind of answer is used until its lifetime ends, the same at both distributors, with the
+        time it was fetched, and up to 30 days while the distributor's day is spent."""
+        results, found, days = ANSWER_KINDS[kind]
+        answer = {"results": results}
         store.put_answer(source, "LM358P", answer, found)
-        clock.advance(ttl - 1)
-        assert store.get_answer(source, "LM358P") == (answer, NOW)
+        clock.advance(days * DAY - 1)
         store.prune()
         assert store.get_answer(source, "LM358P") == (answer, NOW)
         clock.advance(1)
         assert store.get_answer(source, "LM358P") is None
+        clock.now = NOW + 30 * DAY - 1
+        store.prune()
+        assert store.get_answer(source, "LM358P", day_spent=True) == (answer, NOW)
+        clock.advance(1)
+        assert store.get_answer(source, "LM358P", day_spent=True) is None
 
     def test_sources_are_kept_apart(self, store):
         store.put_answer("mouser", "X1", {"m": 1}, True)

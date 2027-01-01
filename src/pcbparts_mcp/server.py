@@ -87,7 +87,7 @@ from .smart_parser.types import extract_mounting_type
 from .alternatives import SPEC_PARSERS
 from .search.spec_filter import ATTRIBUTE_ALIASES, PART_NUMBER_SPECS, SPEC_TO_COLUMN, BatterySizeFilter, ConnectorFilter, FuseFilter, ScopedTextFilter
 from .parsers import parse_resistance
-from .pinout import describe_symbol, parse_easyeda_footprint, parse_easyeda_pins
+from .pinout import describe_symbol, is_blank_symbol, parse_easyeda_footprint, parse_easyeda_pins
 from .text import nested_too_deeply, without_surrogates
 from .design_rules import get_design_rules as _get_design_rules, _RULES_DIR, _build_index
 
@@ -178,6 +178,7 @@ async def lifespan(app):
     _client.set_alternative_candidates(db.find_alternative_candidates)
     # and, for RF parts, at every maker's parts in the subcategory to check against the original's band
     _client.set_subcategory_parts(db.subcategory_parts)
+    _client.set_snapshot_part(db.get_part_snapshot)
     tiers_as_of = db.price_tiers_as_of()
     _client.set_alternative_price_tiers(db.get_price_tiers, tiers_as_of)
     _price_tiers_info = {"as_of": tiers_as_of, "parts": db.price_tiers_parts()}
@@ -233,7 +234,7 @@ async def lifespan(app):
         carried = address_daily.load(Path(DISTRIBUTOR_QUOTA_PATH).with_name("distributor_address_counts.json"))
         if carried:
             logger.info("Per-address counts: %s addresses carried over from before the restart", carried)
-    # Their answers (Mouser 3 days, not found 30; DigiKey a day, not found 3) and lifecycle readings (60 days; nrnd and last-time-buy
+    # Their answers (distributor_store.answer_ttl) and lifecycle readings (60 days; nrnd and last-time-buy
     # 30, obsolete a year), kept across restarts when DISTRIBUTOR_STORE_PATH is set
     _distributor_store = DistributorStore(DISTRIBUTOR_STORE_PATH or None)
     _distributor_stored = (float("-inf"), None)
@@ -260,7 +261,7 @@ async def lifespan(app):
     ext = await started(load_digikey_ext(extension_context))
 
     # Initialize Mouser client if API key is configured. Optional extra keys (MOUSER_API_KEY_2,
-    # _3, ...) are each used once Mouser refuses the previous key (MouserKeyPool); the
+    # _3, ...) are used evenly beside the first (MouserKeyPool); the
     # warnings name ignored variables, never a key.
     for warning in MOUSER_KEY_WARNINGS:
         logger.warning(warning)
@@ -3941,6 +3942,8 @@ async def jlc_get_pinout(lcsc: str | None = None, uuid: str | None = None, footp
     pins = parse_easyeda_pins(easyeda_data)
 
     if not pins:
+        if is_blank_symbol(easyeda_data):
+            return {"error": f"No EasyEDA symbol available for {lcsc or symbol_uuid}"}
         logger.warning(f"EasyEDA symbol {symbol_uuid}: no pins read ({describe_symbol(easyeda_data)})")
         return {"error": "Invalid EasyEDA response - missing pin data"}
 
@@ -4013,8 +4016,8 @@ def _redact(message: str, *secrets: str) -> str:
 async def mouser_get_part(part_number: str) -> dict:
     """Mouser stock/prices/datasheets: for parts JLCPCB doesn't carry or when the user asks for Mouser.
     Lookups share a small daily limit across all users: batch up to 10 full part numbers; don't retry
-    a quota error. Answers cached up to 3 days, misses 30. Check manufacturer on loose matches.
-    For lifecycle use part_lifecycle; Mouser's unstated status doesn't establish absence of NRND.
+    a quota error. Answers can be up to 30 days old: see observed_at. Check manufacturer on loose
+    matches. For lifecycle use part_lifecycle; Mouser's unstated status doesn't establish absence of NRND.
 
     Args:
         part_number: Mouser PN/MPN, 3-40 chars each; up to 10 joined by "|", e.g. "595-LM358P|NE555P".
@@ -4047,7 +4050,8 @@ async def mouser_get_part(part_number: str) -> dict:
 async def digikey_get_part(part_number: str) -> dict:
     """API-based DigiKey stock/prices/datasheets: for parts JLCPCB doesn't carry or when the user asks
     for DigiKey. Lookups share a small daily limit across all users: one part per call; don't retry
-    a quota error. Answers cached up to a day. For lifecycle use part_lifecycle.
+    a quota error. Answers can be up to 30 days old: see observed_at. For lifecycle use
+    part_lifecycle.
 
     Args:
         part_number: Full DigiKey PN/MPN, e.g. "296-1395-5-ND"; partial numbers can waste a request.

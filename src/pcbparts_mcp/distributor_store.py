@@ -2,10 +2,11 @@
 Docker volume next to the EasyEDA and CSE stores).
 
 Two tables in one SQLite file:
-- answers: each part number's full answer (stock, prices, lifecycle), so asking again within
-  MOUSER_CACHE_TTL / DIGIKEY_CACHE_TTL (3 days / a day) costs no request; a "not found" is kept
-  MOUSER_NOT_FOUND_TTL / DIGIKEY_NOT_FOUND_TTL (30 and 3 days). mouser_get_part, digikey_get_part and
-  part_lifecycle share these rows, so a part one of them fetched is free for the others.
+- answers: each part number's full answer (stock, prices, lifecycle), so asking again within its
+  lifetime (answer_ttl, the same for both distributors) costs no request. Once a distributor's API
+  day is spent, answers up to DISTRIBUTOR_DAY_SPENT_TTL (30 days) old are used, so rows stay that
+  long. mouser_get_part, digikey_get_part and part_lifecycle share these rows, so a part one of them
+  fetched is free for the others.
 - lifecycle: each part's lifecycle as Mouser or DigiKey stated it, by maker and MPN (lifecycle.py),
   kept LIFECYCLE_TTL (60 days) when active; nrnd and last_time_buy LIFECYCLE_WINDING_DOWN_TTL (30
   days), an obsolete one LIFECYCLE_OBSOLETE_TTL (a year), an unknown status LIFECYCLE_UNKNOWN_TTL
@@ -33,20 +34,15 @@ from pathlib import Path
 from typing import Any, Callable
 
 from .config import (
-    DIGIKEY_CACHE_TTL, DIGIKEY_NOT_FOUND_TTL, LIFECYCLE_NOT_LISTED_TTL, LIFECYCLE_OBSOLETE_TTL, LIFECYCLE_TTL,
-    LIFECYCLE_UNKNOWN_TTL, LIFECYCLE_WINDING_DOWN_TTL, MOUSER_CACHE_TTL, MOUSER_NOT_FOUND_TTL,
+    DISTRIBUTOR_DAY_SPENT_TTL, DISTRIBUTOR_LOW_STOCK_TTL, DISTRIBUTOR_NOT_FOUND_TTL, DISTRIBUTOR_WELL_STOCKED,
+    DISTRIBUTOR_WELL_STOCKED_TTL, LIFECYCLE_NOT_LISTED_TTL, LIFECYCLE_OBSOLETE_TTL, LIFECYCLE_TTL,
+    LIFECYCLE_UNKNOWN_TTL, LIFECYCLE_WINDING_DOWN_TTL,
 )
 from .lifecycle import Reading, maker_key, not_listed_key
 from .search.mpn import mpn_key
 from .text import without_surrogates
 
 logger = logging.getLogger(__name__)
-
-# (found, not found) lifetimes of each source's answers, in seconds
-ANSWER_TTLS = {
-    "mouser": (MOUSER_CACHE_TTL, MOUSER_NOT_FOUND_TTL),
-    "digikey": (DIGIKEY_CACHE_TTL, DIGIKEY_NOT_FOUND_TTL),
-}
 
 # Small columns first: a scan by source and time (prune) doesn't read a large answer's overflow pages
 _SCHEMA = (
@@ -77,6 +73,27 @@ _SCHEMA = (
     )""",
     "CREATE INDEX IF NOT EXISTS lifecycle_age ON lifecycle (observed_at)",
 )
+
+
+def answer_ttl(key: str, answer: Any, found: bool) -> float:
+    """How long an answer is used while its distributor can be asked: by the stock of the part asked
+    for (its best-stocked listing, or any result's when none has that exact number, as when it's not
+    found but other parts are listed). Nothing listed: DISTRIBUTOR_NOT_FOUND_TTL. A kept batch: the
+    shortest of its parts'."""
+    if not isinstance(answer, dict):
+        return DISTRIBUTOR_LOW_STOCK_TTL
+    if isinstance(batch := answer.get("answers"), dict):
+        ttls = [answer_ttl(number, part, bool(part.get("matched"))) for number, part in batch.items()]
+        if answer.get("extras"):
+            ttls.append(answer_ttl("", {"results": answer["extras"]}, True))
+        return min(ttls, default=DISTRIBUTOR_LOW_STOCK_TTL)
+    results = [r for r in answer.get("results") or [] if isinstance(r, dict)]
+    if not found and not results:
+        return DISTRIBUTOR_NOT_FOUND_TTL
+    asked = mpn_key(key)
+    own = [r for r in results if asked in (mpn_key(r.get("mfr_part_number") or ""), mpn_key(r.get("part_number") or ""))]
+    stock = max((r.get("stock") or 0 for r in own or results), default=0)
+    return DISTRIBUTOR_WELL_STOCKED_TTL if stock >= DISTRIBUTOR_WELL_STOCKED else DISTRIBUTOR_LOW_STOCK_TTL
 
 
 def _ttl(found: bool, status: str) -> float:
@@ -156,9 +173,9 @@ class DistributorStore:
 
     # --- full answers ---
 
-    def get_answer(self, source: str, key: str) -> tuple[Any, float] | None:
+    def get_answer(self, source: str, key: str, day_spent: bool = False) -> tuple[Any, float] | None:
         """A stored answer for this source and key that hasn't outlived its lifetime, and when it
-        was fetched; else None."""
+        was fetched; else None. day_spent: the source can't be asked today, so an older one will do."""
         try:
             with self._lock:
                 if self._conn is None:
@@ -171,14 +188,13 @@ class DistributorStore:
             return None
         if row is None:
             return None
-        answer, found, fetched_at = row
-        found_ttl, not_found_ttl = ANSWER_TTLS[source]
-        if self._clock() - fetched_at >= (found_ttl if found else not_found_ttl):
-            return None
+        text, found, fetched_at = row
         try:
-            return without_surrogates(json.loads(answer)), fetched_at  # stored before 0.10.15 cleaned replies
+            answer = without_surrogates(json.loads(text))  # stored before 0.10.15 cleaned replies
         except (json.JSONDecodeError, TypeError):
             return None
+        lifetime = DISTRIBUTOR_DAY_SPENT_TTL if day_spent else answer_ttl(key, answer, bool(found))
+        return (answer, fetched_at) if self._clock() - fetched_at < lifetime else None
 
     def put_answer(self, source: str, key: str, answer: Any, found: bool, fetched_at: float | None = None) -> bool:
         try:
@@ -269,17 +285,17 @@ class DistributorStore:
     # --- upkeep ---
 
     def prune(self) -> None:
-        """Delete rows past their lifetime (they'd be fetched again anyway), so the file doesn't keep
-        them. Each delete is a range on an index (answers_age, lifecycle_age)."""
+        """Delete rows too old for any use, so the file doesn't keep them. Each delete is a range on
+        an index (answers_age, lifecycle_age)."""
         now = self._clock()
         try:
             with self._lock:
                 if self._conn is None:
                     return
-                for source, (found_ttl, not_found_ttl) in ANSWER_TTLS.items():
-                    for found, ttl in ((1, found_ttl), (0, not_found_ttl)):
+                for source in ("mouser", "digikey"):
+                    for found in (1, 0):
                         self._conn.execute("DELETE FROM answers WHERE source = ? AND found = ? AND fetched_at <= ?",
-                                           (source, found, now - ttl))
+                                           (source, found, now - DISTRIBUTOR_DAY_SPENT_TTL))
                 self._conn.execute(_PRUNE_LIFECYCLE, (now - min(_LIFECYCLE_TTLS), now, *_LIFECYCLE_TTLS))
                 self._conn.commit()
         except sqlite3.Error as e:

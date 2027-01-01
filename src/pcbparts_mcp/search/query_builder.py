@@ -664,6 +664,26 @@ def _connector_clause(f: SpecFilter, connector_columns: bool) -> tuple[str, list
             [f.name, f.name, connector_value(f.name, f.value)])
 
 
+_NOT_BY_LISTED_NAME = frozenset({
+    "interface", "safety class", "disc diameter", "module flash", "module psram", "impedance @ frequency",
+})
+
+
+def listed_attribute_names(spec_filter: SpecFilter) -> list[str] | None:
+    """The attributes a part must list one of to pass the filter, or None when it can pass another way
+    (a precomputed column, its package or part number, a transistor's Number)."""
+    names = get_attribute_names(spec_filter.name)
+    if (type(spec_filter) is not SpecFilter
+            or spec_filter.name.lower() in _NOT_BY_LISTED_NAME
+            or spec_filter.name in DIMENSION_SPEC_FIELDS
+            or spec_filter.name in CONNECTOR_FILTER_COLUMNS
+            or any(name in SPEC_TO_COLUMN for name in (spec_filter.name, *names))
+            or set(names) == set(TEMPERATURE_RANGE_ATTRIBUTES)
+            or (spec_filter.name.lower() == "type" and spec_filter.value.lower() in _POLARITY_VALUES)):
+        return None
+    return names
+
+
 def build_spec_filter_clauses(
     spec_filters: list[SpecFilter],
     *,

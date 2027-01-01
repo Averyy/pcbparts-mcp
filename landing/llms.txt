@@ -3,7 +3,6 @@
 > MCP tools for electronic parts: parametric search of JLCPCB's in-stock catalog (daily snapshot, 650K+ parts), live JLCPCB, Mouser and DigiKey stock and prices, lifecycle status, EasyEDA pinouts and footprints, reference boards, sensors and PCB design rules.
 
 - Endpoint: `https://pcbparts.dev/mcp` (Streamable HTTP, stateless), no auth
-- Rate limit: 300 requests a minute per IP or IPv6 /64 (see Rate limit)
 - Health: `https://pcbparts.dev/health`
 - Source and self-hosting: https://github.com/Averyy/pcbparts-mcp
 
@@ -18,35 +17,32 @@
 
 ## Which tool
 
-- Find parts: `jlc_search`. Live stock before ordering, or stock under 10: `jlc_stock_check`.
-- One part: `jlc_get_part(lcsc=...)` (the snapshot; `live=true` for live stock); an MPN's JLCPCB parts: `jlc_get_part(mpn=...)`.
-- A BOM (up to 50 codes or MPNs) from the snapshot: `jlc_get_parts`; check live with `jlc_get_part(lcsc=..., live=true)` only for a part missing or with stock near the quantity needed.
-- Recorded low-stock events: `jlc_stock_history`.
-- A replacement: `jlc_find_alternatives(lcsc=...)`.
-- Mouser or DigiKey: `mouser_get_part`, `digikey_get_part` share small daily limits across all users: use them for parts JLCPCB doesn't carry or when the user asks for that distributor.
-- Lifecycle (NRND, last time buy, obsolete) of up to 50 parts: `part_lifecycle`.
-- Use `jlc_get_pinout` for pin assignments. Include `footprint=true` for the pads.
-- How real boards wire an IC: `board_search(component=...)`, then `board_get(slug, focus=IC)`.
+- Find parts: `jlc_search`. Live stock, or stock under 10: `jlc_stock_check`.
+- One part or MPN: `jlc_get_part`. A BOM: `jlc_get_parts`, then `jlc_get_part(lcsc=..., live=true)` only for parts missing or with stock near the quantity needed.
+- Replacement: `jlc_find_alternatives`. Low-stock events: `jlc_stock_history`. NRND or obsolete: `part_lifecycle`.
+- `mouser_get_part` and `digikey_get_part` share small daily limits across all users: use them for parts JLCPCB doesn't carry or a requested distributor.
+- Pinout and pads: `jlc_get_pinout`. How real boards wire an IC: `board_search`, then `board_get(slug, focus=IC)`.
 - Sensors: `sensor_recommend`. Design guidance: `get_design_rules`.
 
 ## Conventions
 
-- Optional arguments default to null; integer limits are clamped to range.
-- `library_type`: `basic`, `preferred`, `no_fee` (basic or preferred), `extended`, `all`. Economic assembly charges extended parts a loading fee per unique type.
-- Library and sort names ignore case; `no-fee` = `no_fee`. `sort_order` also accepts ascending/lowest and descending/highest.
-- List arguments (`packages`, `manufacturers`, `tag`, `measure`, `lcsc`, `parts`): an array, a JSON-array string or one plain string; never comma-split; max 50 items unless stated. `packages` replaces `package` and `manufacturers` replaces `manufacturer` when both are given.
-- Other names accepted (not in the tool schemas): `jlc_search` `page` (as `offset`) and `jlc_stock_check` `offset` (a page start); `subcategory`/`category` (ID or name) on both search tools, and `category_name`/`category_id`/`subcategory_name`/`subcategory_id` on `jlc_search_help`; `sort_by` `stock` or `quantity` on both; `jlc_get_part` `identifier`/`part_number`/`part_id`/`model`/`part`/`lcsc_code`/`lcsc_id`/`lcsc_part` (an LCSC code is `lcsc`, else `mpn`) and `query` (an LCSC code only); `jlc_get_parts` and `part_lifecycle` `lcsc`/`lcscs`/`lcsc_codes`/`lcsc_ids`/`lcsc_list`/`mpn`/`mpns`/`part`/`part_number`/`part_numbers`/`identifiers`/`codes`/`items` (as `parts`), and `part_lifecycle` `mpn` with `manufacturer`; `jlc_stock_check` `lcsc` (one code, as `query`) and the list names with one item; `jlc_get_pinout` `lcsc_code`/`lcsc_id`, `include_footprint`; `jlc_search_help` `query`; `jlc_search` `keyword`/`keywords`, `in_stock=true` (it lists nothing else), `mounting_type` (SMD or through hole, added to `query`); `mouser_get_part`/`digikey_get_part` `product_number`/`mpn`/`query`/`part`/`keyword`, and `mouser_get_part` a list as `part_number`/`part_numbers`/`parts`/`mpns` (joined with "|"). Numbers may be sent as text.
-- An unpaired surrogate escape (`\ud800`) in a JSON-string argument is an `Invalid <argument>` error (a row `error` in `jlc_get_parts` and `part_lifecycle`).
-- LCSC code: C and 1-12 digits, case ignored.
-- Snapshot: JLCPCB parts with stock >= 10, scraped daily. `data_as_of`: its stock. `prices_as_of`: the 1-piece `price`, refreshed daily with the tiers and equal to the first one; weekly where the server has no tiers or only ones older than the weekly prices, for a part without them and for a gone part (the last one). `price_tiers_as_of`: the daily scrape's quantity tiers (null when the server has none).
-- `prices`: `[{"qty": "1+", "price"}, {"qty": "1000+", "price"}, ...]`. From the snapshot: trailing tiers repeating the one before are left out; only the 1-piece tier when `price_tiers_as_of` is null or the part has none; absent with no price.
-- Gone part: left the snapshot since 2026-11-12 (stock under 10, or no longer listed); kept until a scrape lists it again. Rows: `stock: null` (unknown, not a confirmed stockout), `gone: true`, `gone_since` (UTC date of the first scrape missing it), `last_stock`, the last 1-piece `price` as the only `prices` tier, `data_source.observed_at: null`, no `specs` or `pcba_type`. Never in `jlc_search`.
-- Part row: `lcsc`, `model`, `manufacturer`, `package`, `stock`, `price`, `library_type`, `preferred`, `category`, `subcategory`, `subcategory_id`, `mounting_type`, `specs` (or `description`), `pcba_type`, `data_source`.
-  - `data_source`: `kind`, `provider`, `observed_at`, `specs_provider` ("LCSC" when LCSC supplied the specs).
+- Optional arguments default to null; `limit` is clamped to its range.
+- `library_type`: `basic`, `preferred`, `no_fee` or `no-fee` (basic or preferred), `extended`, `all`. Economic assembly charges a loading fee per unique extended type.
+- Library and sort names ignore case. `sort_order`: `asc`/`desc`, `ascending`/`descending` or `lowest`/`highest`.
+- List arguments (`packages`, `manufacturers`, `tag`, `measure`, `lcsc`, `parts`): an array, a JSON-array string or one string; never comma-split; max 50 items unless stated. `packages` and `manufacturers` replace `package` and `manufacturer`.
+- LCSC code: `C` and 1-12 digits, any case.
+- Times are UTC, ISO 8601. `next_call` is a suggested `{tool, arguments}`, not executed; `hint` is a next step; `valid_values` lists accepted inputs after an error.
+- Specs are JLCPCB's listings: check datasheets and pinouts before choosing.
+
+### Snapshot and prices
+
+- The snapshot holds JLCPCB parts with stock >= 10, scraped daily.
+- `data_as_of`: its stock. `prices_as_of`: the 1-piece `price`, refreshed daily (weekly for gone parts and parts without current tiers). `price_tiers_as_of`: the quantity tiers (null when the server has none).
+- `prices`: `[{"qty": "1+", "price"}, {"qty": "1000+", "price"}]`. Snapshot lists drop tiers that repeat the one before; 1-piece only without tiers; absent with no price.
+- Part row: `lcsc`, `model`, `manufacturer`, `package`, `stock`, `price`, `library_type`, `preferred`, `category`, `subcategory`, `subcategory_id`, `mounting_type`, `specs` (or `description`), `pcba_type`, `data_source` (`kind`, `provider`, `observed_at`, `specs_provider`).
   - `pcba_type`: "economic", or "standard_only" (one such part moves the whole order to Standard assembly).
   - `no_datasheet: true`: JLCPCB lists none; LCSC or the maker may (`no_datasheet_note`).
-- `observed_at`: UTC, ISO 8601. `next_call`: a suggested call `{tool, arguments}`, not executed. `hint`: a next step. `valid_values`: accepted inputs, on an error.
-- Specs are JLCPCB's listings: check datasheets and pinouts before choosing.
+- Gone part: left the snapshot (stock under 10, or delisted; kept since 2026-11-12). `stock: null` (unknown, not a confirmed stockout), `gone: true`, `gone_since`, `last_stock`, the last 1-piece price as its only `prices` tier, `data_source.observed_at: null`, no `specs` or `pcba_type`. Never in `jlc_search`.
 
 ## Tools
 
@@ -54,199 +50,265 @@
 
 Parametric search of the snapshot.
 
-- Arguments: `query` (max 500 characters, plain words: "100nF 25V X7R 0402"), `subcategory_name`/`subcategory_id`, `category_name`/`category_id` (all its subcategories; their spec names differ), `spec_filters`, `package`/`packages` (OR), `manufacturer`/`manufacturers` (OR), `min_stock` (default 10), `library_type`, `prefer_no_fee` (default true: basic and preferred first), `pcba_type` ("economic" or "standard_only"), `sort_by` ("stock" default, "price", "spec"), `sort_spec`, `sort_order` ("asc"/"desc"; default stock "desc", price/spec "asc", unless the query names a spec order), `limit` (default 20, 1-100), `offset` (default 0, max 10000), `strict` (default false), `match_all_terms` (default true), `facets` (default false).
-- `spec_filters`: up to 50 `{"name", "op", "value"}`: `[{"name": "Vgs(th)", "op": "<", "value": "2V"}]`. `op`: `=`, `>=`, `<=`, `>`, `<`; all but `=` need a numeric spec. Several `=` on one spec match any, except `Supply Voltage` and `Vin` (must cover all). Unitless values are base units (V, A, ohms, F, H, Hz, W, mm, bytes). On ranges (supply/output voltage, operating temperature) `=` means includes, `>=` reaches, `<=` goes down to. A spec listing several values (`Frequency - Center` "1.5611GHz、1.57542GHz") passes when one does, a `>=`/`<=` pair on the same one. `=` allows 5% on `Frequency`, 1% on `Frequency - Center`; for a whole band use `>=` and `<=`. `=` on `Number of Pins`, `Number of Contacts`, `Number of Positions` or `Pitch` reads counts as queries do (`6` = `6P` = `6Pin`, `2.54` = `2.54mm`). `jlc_search_help(subcategory=...)` lists names, which are numeric, which sort.
-- Short names: `Vgs(th)`, `Vds`, `Id`, `Rds(on)`, `Vr`, `If`, `Vf`, `Vceo`, `Ic`, `Vout`, `Iout`, `Iq`, `Supply Voltage`, `Isolation Voltage`, `Capacitance`, `Resistance`, `Inductance`, `Voltage`, `Tolerance`, `Power`, `DCR`, `Isat`, `Frequency`, `Load Capacitance`, `Junction Capacitance`, `Reverse Stand-Off Voltage (Vrwm)`, `Operating Temperature` (°C), `Output Noise` (`Noise`: LDO noise in Vrms, "0.003%Vout" converted at the part's own fixed output voltage; peak-to-peak and nV/√Hz figures unlisted).
-- Spec names ignore case; `spec_filters` also accepts a JSON-array string, values text or numbers, `=>` as `>=`. Missing values ("-") fail numeric comparisons. `Operating Temperature` uses the listed rated range (junction for diodes): `<= -40` reaches down to -40°C, `>= 85` up to 85°C, `= "-40~85"` covers both; query `-40~85℃` does the same.
-- Dropout at a load: `{"name": "Dropout", "op": "<=", "value": "0.3V@500mA"}` uses the figure listed at or above that load, or scales a lower test current's up linearly; parts rated only below it are left out. Rows add `dropout_at_load`.
-- Stock/price sort: `sort_order` overrides only that key's direction, including the default stock sort when `sort_by` is omitted. Stock is most first by default; price is cheapest first, with unpriced parts last within each ranking group in either direction. Library preferences and part-number match rankings keep their precedence; `min_stock` still applies.
-- Spec sort: `sort_spec` ("RDS(on)@4.5V", "Dropout@500mA", "Vf@1A", "Iq"), or a query naming it ("lowest Iq LDO"). `sort_by="spec"` alone is an error. Unlisted parts come last. Rows add `sort_value`; `sort` says what was compared (`sort.note`: figures at different test conditions).
-- Sort names: RDS(on), Iq, Dropout, Vf, Isat, DCR, ESR, Ripple Current, Lifetime, GBW, CMRR, Noise Figure, Load Capacitance, Frequency Stability, Flash, RAM, CPU Speed, Memory Size, Charge Current, Clamping Voltage, Standoff Voltage, Peak Pulse Power, Gate Charge, Voltage Rating, Current Rating, Power, Tolerance, Resistance, Capacitance, Inductance, Vds, Id, Vr, If, Output Current, Hold Current, Noise (`jlc_search_help` marks `sort_spec`). Ranges (supply/output voltage, Vgs(th)) cannot sort. A listed zero counts as unlisted. Without an explicit test condition, use the query's gate drive, Dropout filter load, Output Current or If filter. Spec sort precedes library tier and stock; price sort stays within library tiers with `prefer_no_fee=true`.
-- `sort_value`: the listed figure and test condition, or null; `total` counts all matches before `limit`/`offset`, as do `library_type_counts`. `no_fee_available`: whether basic/preferred matches exist.
-- Reply: `results` (part rows), `total`, `page_info` (`limit`, `offset`, `returned`), `data_as_of`, `prices_as_of`, `library_type_counts`, `no_fee_available`, `filters_applied` (every filter that ran), `parsed` (what the query gave). Where they apply:
-  - `relaxed`: query words, a query-only library preference or a part type left out to get results; `relaxed.dropped_filters`: parsed specs dropped on a part-number retry (results don't meet them); `relaxed.widened_filters`: a fuse rating with no stocked exact match widened to `>=` (Hold Current or Current Rating, lowest first across all pages; `sort` and `sort_value` report the rating).
-  - `parsed.adjusted_filters` (specs moved or left out, package fallbacks), `ignored_filters` (not applied or rarely listed), `unlisted` (parts a range filter left out for listing no value), `counts_complete: false` (partial counts).
-  - `mpn_matches`: part-number match counts. When the number was shortened (`LM1117-3.3` searches `LM1117`), rows' `mpn_match` is `full`, `same_suffix` or `family`, in that order; another maker's copy with its own ending (`MCP73831T-2ACI/OT-HXY`) is never `full`.
-  - `rds_on_at_drive`: in MOSFET queries with a gate drive, the RDS(on) listed at or below it, or null.
-  - Empty replies: `hint`, and `why_empty` (library/package/stock changes tried on the snapshot, counts `exact` or `at_least`, next calls, `diagnostics_complete`; `status` "budget_exhausted_or_busy" or "diagnostic_failed" when unfinished).
-- `facets=true`: manufacturer, package and library_type counts over all matches. `facets.status` "complete" (with `matched_total` and per field up to 15 `buckets` `{value, count}`, `omitted_buckets`, `omitted_count`), "incomplete" or "unavailable".
+Arguments:
+
+- `query`: plain words, max 500 characters ("100nF 25V X7R 0402").
+- `subcategory_name`/`subcategory_id`, `category_name`/`category_id` (all its subcategories; their spec names differ).
+- `spec_filters`: see below.
+- `package`/`packages`, `manufacturer`/`manufacturers` (OR; package arguments override packages in `query`). `SOT-23` includes `SOT-23-3`, `0603` includes `1608`. A bare family (`QFN-32`, QFP, SOIC) matches vendor variants (VQFN, WQFN, UQFN) of any body; `QFN-24-EP(4x4)` keeps body and pad, else falls back to the family (not with `strict=true`).
+- `min_stock` (default 10), `library_type`, `prefer_no_fee` (default true: basic and preferred first), `pcba_type` ("economic" or "standard_only"). For mounting, put `SMD` or `through hole` in `query`.
+- `sort_by` ("stock" default, "price", "spec"), `sort_spec`, `sort_order` (default stock "desc", price and spec "asc", unless the query names a spec order).
+- `limit` (default 20, 1-100), `offset` (default 0, max 10000).
+- `strict` (default false), `match_all_terms` (default true; false matches any term), `facets` (default false).
+
+Reply: `results` (part rows), `total`, `page_info` (`limit`, `offset`, `returned`), `data_as_of`, `prices_as_of`, `library_type_counts`, `no_fee_available`, `filters_applied` (every filter that ran), `parsed` (what the query gave). `total` counts all matches before `limit`/`offset`, as do `library_type_counts`. Where they apply:
+
+- `relaxed`: query words, a library preference or a part type left out to get results. `relaxed.dropped_filters`: parsed specs the results don't meet (part-number retry). `relaxed.widened_filters`: a fuse rating with no stocked exact match, widened to `>=`. `relaxed.dropped_part_type`: no ceramic has that capacitance and voltage, so other capacitor types were searched.
+- `parsed.adjusted_filters` (specs moved or left out, package fallbacks), `ignored_filters`, `unlisted` (parts left out by a range filter for listing no value), `counts_complete: false`.
+- `mpn_matches`: part-number match counts. For a shortened number (`LM1117-3.3` searches `LM1117`), rows' `mpn_match` is `full`, `same_suffix` or `family`, in that order; another maker's copy with its own ending is never `full`.
+- Empty replies: `hint`, and `why_empty` (changes tried to library, package or stock, counts `exact` or `at_least`, next calls, `diagnostics_complete`; `status` "budget_exhausted_or_busy" or "diagnostic_failed" when unfinished).
+- With `facets=true`, `facets.status` is "complete" (`matched_total`, and per manufacturer, package and library_type up to 15 `buckets` `{value, count}`, `omitted_buckets`, `omitted_count`), "incomplete" or "unavailable".
+
+#### Spec filters
+
+- Up to 50 `{"name", "op", "value"}` (array or JSON-array string): `[{"name": "Vgs(th)", "op": "<", "value": "2V"}]`. `jlc_search_help(subcategory=...)` lists names (case ignored), which are numeric and which sort.
+- `op`: `=`, `>=`, `<=`, `>`, `<`; all but `=` need a numeric spec. Unitless values are base units (V, A, ohms, F, H, Hz, W, mm, bytes). Parts listing no value fail numeric comparisons.
+- Several `=` on one spec match any, except `Supply Voltage` and `Vin` (must cover all).
+- On ranges `=` means includes, `>=` reaches, `<=` goes down to. `Operating Temperature` is the rated range (junction for diodes): `<= -40`, `>= 85`, or `= "-40~85"` for both.
+- A spec listing several values passes when one does. `=` allows 5% on `Frequency`, 1% on `Frequency - Center`; for a band use `>=` and `<=`.
+- Short names: `Vgs(th)`, `Vds`, `Id`, `Rds(on)`, `Vr`, `If`, `Vf`, `Vceo`, `Ic`, `Vout`, `Iout`, `Iq`, `Supply Voltage`, `Isolation Voltage`, `Capacitance`, `Resistance`, `Inductance`, `Voltage`, `Tolerance`, `Power`, `DCR`, `Isat`, `Frequency`, `Load Capacitance`, `Junction Capacitance`, `Reverse Stand-Off Voltage (Vrwm)`, `Operating Temperature` (°C), `Output Noise`/`Noise` (LDO, Vrms).
+- Dropout at a load: `{"name": "Dropout", "op": "<=", "value": "0.3V@500mA"}` uses the figure listed at or above that load, else scales a lower one linearly; parts rated for less current are left out. Rows add `dropout_at_load`.
+
+#### Sorting
+
+- `sort_order` changes only the sort key's direction: library preference and part-number match rank still come first, and unpriced parts stay last.
+- Spec sort: `sort_spec` ("RDS(on)@4.5V", "Dropout@500mA", "Iq"), or a query naming it ("lowest Iq LDO"); `sort_by="spec"` alone is an error. It ranks ahead of library tier; price sort stays within tiers when `prefer_no_fee=true`.
+- Rows add `sort_value` (listed figure and test condition, or null); `sort` says what was compared (`sort.note`: differing test conditions). Without a condition in `sort_spec`, the query's gate drive or the filter's load or current is used.
+- Sort names: RDS(on), Iq, Dropout, Vf, Isat, DCR, ESR, Ripple Current, Lifetime, GBW, CMRR, Noise Figure, Load Capacitance, Frequency Stability, Flash, RAM, CPU Speed, Memory Size, Charge Current, Clamping Voltage, Standoff Voltage, Peak Pulse Power, Gate Charge, Voltage Rating, Current Rating, Power, Tolerance, Resistance, Capacitance, Inductance, Vds, Id, Vr, If, Output Current, Hold Current, Noise. Ranges (supply/output voltage, Vgs(th)) can't sort; unlisted and zero values come last.
 
 #### Query reading
 
-- Units: `u`/`µ` micro; `4u7` 4.7uF (4.7uH for inductors); `6V3` 6.3V; `10M`/`10Meg` megaohms, `10m` milliohms. At most 4 significant digits before a unit letter (`4R75`); longer runs are part numbers. `1005` is `0402`.
-- A part number (also with 7+ leading digits: `61300211121`) is searched alone; other words go to `parsed.detected.not_searched` (`strict=true` keeps them).
-- A value goes to the spec the part type lists: `5V relay` coil, `3.3V LDO` output, `12V buck` an output range covering it, `3.3V level shifter` a supply range covering it, `24V input 3.3V output` both, `SAW filter 162MHz` the centre frequency. `X2 capacitor 275VAC` is `Safety Class` (X1-Y4, "X1,Y2" both) and AC voltage; `varistor 14mm 275VAC` is `Disc Diameter` (read from the part number) and the AC rating or varistor voltage; a capacitance and voltage no ceramic chip has searches the other capacitor types (`relaxed.dropped_part_type`). Under 1mA in an LDO/DC-DC query is Iq; ohms on MOSFETs, load switches or inductors are maximum RDS(on) or DCR. Specs the type doesn't list are left out (`parsed.adjusted_filters`). Negative Vout keeps its sign; impedance@frequency compares at that frequency; part-number exclusions are unsupported.
-- MOSFET gate drive: a voltage beside `logic level`/`GPIO`/`MCU` (up to 5V) or `gate`/`Vgs` (up to 20V); RDS(on) listed at or below it ranks first.
-- Gate drive is separate from Vds; `rds_on_at_drive` uses the highest listed gate voltage at or below it, null without evidence. Other parts stay eligible; this proves neither load-current nor thermal suitability. LCSC mixes typical and maximum RDS(on)/Vgs(th); compare datasheets' maximum columns.
-- Comparisons keep their operator (`Iq < 10uA`); a sign before a bare value applies to the main rating (`10uF capacitor < 25V`). `-40°C`: rated down to -40°C; `105C`: up to 105°C.
-- Decimal commas: `2,2k`, `3,3V`, `4,7uF`, `2,54mm` are decimals; three-digit groups (`1,000uF`) are thousands.
-- `220p`: 220 pF with a capacitor word, dielectric (C0G, X7R…) or voltage beside it; pins with connector words (`40p header`); alone, pins, with a `parsed` note.
-- Range ratings use the relevant end: maxima the upper end (`4.5V~37V` is 37V), tolerances the largest deviation (`-20%~+80%` is 80%).
-- Fuses: a current is the nominal rating (`2A 1812 fuse`: Hold Current = 2A; ordinary fuses Current Rating = 2A); `at least 2A`/`>=2A` is a minimum; voltage is a minimum. `PPTC`, `PTC fuse`, `polyfuse`, `polyswitch`: resettable fuses.
-- Chargers: `4.2V LiPo charger` requires a charging IC with Charging Saturation Voltage = 4.2V. `6A peak` (motor drivers) filters Peak Current.
-- Connectors: pin count and pitch (`JST PH 2 pin`); `qwiic`/`STEMMA QT` = 4-pin 1.0mm JST SH, `Grove` = 4-pin 2.0mm. One pitch per query (a second mm length goes to `not_searched` unless named). Header lengths: `insulation height` (or body/plastic height), `mating pin length`, `tail length`, with `at least`, `under`, `>`; filters `Insulation Height`, `Length of Mating Pin`, `Length of End Connection Pin`.
-- Packages include other spellings (`SOT-23` includes `SOT-23-3`, `0603` includes `1608`); bare `QFN-32` matches VQFN/WQFN/UQFN of any body; `QFN-24-EP(4x4)` keeps body and pad, else falls back to the family (not with `strict=true`).
-- Bare QFP/SOIC families also include vendor variants of any body size; AxB/BxA, decimal zeros and mm body spellings are equivalent. Explicit package arguments override query packages; `0402 or 0603` is OR. `match_all_terms=true` requires every text term; false allows any.
-- Battery holders: naming a battery, cell, coin or button cell holder searches all holder subcategories; AA (No. 5, 14500), AAA (No. 7, 10440), C (No. 2), D (No. 1) and coin/button become `Battery Size` (two: either); others (18650) are plain words.
-- USB-PD: controller/sink/source/trigger words pick PD controllers over USB-C connectors, ranking the role (and a sink voltage's Output Voltage) first; others stay unless `strict=true`. Strict sink-and-source is unsupported.
-- Sink/trigger/receiver rank listed Receiver controllers first, source ranks Supply; sink voltage ranks within the role. Strict mode requires listed role/voltage matches.
-- `basic`, `preferred`, `no fee` set the library; `cheapest` sorts by price; `lowest Iq`, `highest Isat`, `most flash` by that spec. Arguments win.
-- Words matching nothing with the rest are left out (`relaxed`), but with `subcategory_name` or `spec_filters` the reply is empty and `hint` names them. `strict=true`: no relaxation; unsupported constraints are errors. Query words naming a part type outside `category_name` are dropped and listed in `parsed.adjusted_filters` (with `strict=true`, an error).
+`parsed` shows what was understood.
+
+- Units: `u`/`µ` micro, `4u7`, `6V3`, `10M` megaohms, `10m` milliohms; `1005` is `0402`; `4,7uF` is a decimal. `220p` is picofarads beside a capacitor word, dielectric or voltage, else pins. `0402 or 0603` matches either.
+- A part number is searched alone; other words go to `parsed.detected.not_searched` (`strict=true` keeps them). Part-number exclusions are unsupported.
+- A value goes to the spec the part type lists: `5V relay` coil, `3.3V LDO` output, `24V input 3.3V output buck` both. Under 1mA in a regulator query is Iq; ohms on MOSFETs or inductors are maximum RDS(on) or DCR.
+- `Iq < 10uA` keeps its operator; `-40°C` means rated down to it, `105C` up to it.
+- MOSFET gate drive (`logic level`, `3.3V GPIO`, `4.5V gate`): parts listing RDS(on) at or below that voltage rank first (`rds_on_at_drive`, null without evidence), others stay eligible. It proves nothing about current or heat, and LCSC mixes typical and maximum RDS(on)/Vgs(th).
+- Fuses: `2A` is the nominal rating (hold current for `PPTC`/`polyfuse`), `at least 2A` a minimum; voltage is a minimum.
+- Connectors: pin count and one pitch (`JST PH 2 pin`); `qwiic`/`STEMMA QT` = 4-pin 1.0mm JST SH, `Grove` = 4-pin 2.0mm; header lengths as `insulation height`, `mating pin length`, `tail length`.
+- Battery holder queries search all holder subcategories. USB-PD sink or source words rank PD controllers of that role first (`strict=true` requires it, and can't require both roles).
+- `basic`, `preferred`, `no fee`, `cheapest`, `lowest Iq`, `most flash` set the library or sort. Arguments win.
+- Words matching nothing with the rest are left out (`relaxed`), but with `subcategory_name` or `spec_filters` the reply is empty and `hint` names them. `strict=true`: no relaxation; unsupported constraints are errors.
 
 ### jlc_stock_check
 
 Live JLCPCB search of the whole catalog (7M+ parts). Matches whole part numbers and their starts, not text inside them.
 
-- Arguments: `query` (max 500 characters; one LCSC code returns only that part, with `prices`), `category_name`/`category_id`, `subcategory_name`/`subcategory_id`, `package`/`packages`, `manufacturer`/`manufacturers`, `library_type`, `min_stock` (default 10; 0 includes out of stock), `sort_by` ("quantity" default, "price"), `page` (default 1), `limit` (default 20, 1-100).
-- Reply: `results` (part rows), `page`, `per_page`, `total`, `total_pages`, `has_more`; `hint` when a code matches nothing, or a fragment is inside in-stock part numbers but starts none ("2812": WS2812B).
-- JLCPCB didn't answer: one LCSC code gets its snapshot or gone row (filters not applied) with `live_failed: true`; JLCPCB hasn't answered within 10 s: its snapshot row only (a gone part waits for JLCPCB), `live_error`, `note`, `data_as_of`, `prices_as_of`, `price_tiers_as_of`; otherwise `error` and `hint` (`jlc_search` meanwhile).
-- A `query` that names no part (`DNP`, `N/A`, `none (bare pad)`, `PCB pad, no part`): empty `results` and a `hint`, without asking JLCPCB.
+Arguments: `query` (max 500 characters; one LCSC code returns only that part, with `prices`), `category_name`/`category_id`, `subcategory_name`/`subcategory_id`, `package`/`packages`, `manufacturer`/`manufacturers`, `library_type`, `min_stock` (default 10; 0 includes out of stock), `sort_by` ("quantity" default, most first; "price", least first), `page` (default 1), `limit` (default 20, 1-100).
+
+Reply: `results` (part rows), `page`, `per_page`, `total`, `total_pages`, `has_more`, and `hint` when a code or fragment finds nothing or a `query` names no part (`DNP`).
+
+If JLCPCB doesn't answer, a single LCSC code gets its snapshot or gone row (after 10 s, the snapshot row only) with `live_failed: true`, `live_error`, `note`, `data_as_of`, `prices_as_of`, `price_tiers_as_of`; filters aren't applied. Otherwise `error` and `hint` (use `jlc_search` meanwhile).
 
 ### jlc_stock_history
 
-- Arguments: `lcsc` (one code, or a list of up to 50), `days` (1-366, default 180, ending on the newest recorded date).
-- One code: `lcsc`, `window` (`start`, `end`, `history_start`, `history_end`; ISO dates), `events` (newest first, max 100: `date`, `type` change/new/gone/reappear/type_change, `stock_after`, `note`, `stock_before` where recorded), `more_events`, `what_is_recorded`, `current_stock` (snapshot; null, with `gone_since` for a gone part), `current_stock_as_of`. Unknown codes: `events: []`.
-- List: `window`, `what_is_recorded`, `current_stock_as_of`, `parts` in input order: `lcsc`, `current_stock`, `summary` (`events`, `gone`, `lowest_recorded` non-gone stock, `last_gone`), the newest 10 `events`, `more_events`; an invalid code is `{lcsc, error}`.
-- Recorded only at stock <= 1,000 after a change over 10 (stock 0-100), 25 (101-500) or 100 (501-1,000); `new` needs 0 < stock <= 1,000; `reappear` from zero and `type_change` always. No events doesn't mean stable stock.
-- `gone` (`stock_after: null`): missing from a scrape (delisted, under 10, or a scrape gap), not a confirmed stockout. On gap dates (2026-03-03, 03-16, 03-18, 05-15), and with a return within two days, notes say `suspect_scrape`. 2026-08-07 is missing.
+Recorded low-stock events, not live stock.
+
+Arguments: `lcsc` (one code, or a list of up to 50, deduplicated), `days` (1-366, default 180, ending on the newest recorded date).
+
+Reply:
+
+- One code: `lcsc`, `window` (`start`, `end`, `history_start`, `history_end`), `events` (newest first, max 100: `date`, `type` change/new/gone/reappear/type_change, `stock_after`, `note`, `stock_before` where recorded), `more_events`, `what_is_recorded`, `current_stock` (snapshot; null, with `gone_since`, for a gone part), `current_stock_as_of`. Unknown codes have `events: []`.
+- List: `window`, `what_is_recorded`, `current_stock_as_of`, `parts` in input order: `lcsc`, `current_stock`, `summary` (`events`, `gone`, `lowest_recorded`, `last_gone`), the newest 10 `events`, `more_events`; an invalid code is `{lcsc, error}`.
+
+Recording is selective (see `what_is_recorded`): no events doesn't mean stable stock, and `gone` (missing from a scrape) isn't a confirmed stockout. A `note` starting `suspect_scrape` marks a likely scrape gap.
 
 ### jlc_get_part
 
-- `lcsc` ("C82899"): from the snapshot, no request. Live (cached up to an hour) with `live=true`, when the snapshot doesn't list the code (gone, new), or on a server without price tiers. Wins over `mpn`.
-- `live` (default false): applies to `lcsc`; ignored with `mpn`.
-- `mpn` ("LM358P", max 100 characters): snapshot matches, most stock first, including other dash/space spellings, the maker's packing codes and BOM text ("TL074 OP AMP"), never another grade. Reply `{mpn, results, total, exact, ambiguous, data_as_of, prices_as_of, price_tiers_as_of}`; results are part rows with `prices`. Live stock: `jlc_get_part(lcsc=..., live=true)` on a result.
-  - `exact`: the number itself matched (ignoring case). `ambiguous`: several parts match (pick by `manufacturer`, `package`). Inexact: `match` (`separators`, `packing`, `alias`, `alternative`, `lcsc`, `related`) and `matched_mpn`; `related` (full text) can be other part types, named in `note`.
-  - Gone matches (never full text, most `last_stock` first) answer when no in-stock part matches, only full-text ones do, or the gone part has the number itself and the in-stock ones are another maker's with other separators (Molex's 2081001 gone, TE's 208100-1); in-stock matches follow, as `note` says; `hint` and a live-check `next_call` are added. Otherwise in-stock matches answer and `gone_matches` counts the gone ones.
-  - No match: `error`, `hint`, `availability: unknown_outside_snapshot`, live-check `next_call`.
-- `lcsc` reply: part row plus `prices`, `datasheet_pdf` (normally a stable redirect to JLCPCB's copy, which can be an old revision (TPS54331 C9865: 2008, EN max 5 V; TI's 2023: 6 V), so check limits against `maker_datasheet`; the maker's datasheet or LCSC's PDF when JLCPCB keeps none; none with `no_datasheet` in the snapshot), `specs_note` (what the listing leaves out: Isat definition, MLCC DC-bias loss, RF cable ends, MOSFET typical/maximum mix, multi-diode loading, or no LCSC specs), `spec_evidence` (reviewed maker values, conditions, source), `spec_discrepancies` (catalog/document conflicts; catalog specs still used), `has_easyeda_footprint` (null unknown, false none), `easyeda_symbol_uuid`, `easyeda_footprint_uuid`.
-  - `DATASHEET_LINK_BASE=direct` (or no usable HTTP host/base): snapshot replies omit `datasheet_pdf`; live replies keep provider links, with `datasheet_pdf_expires` on expiring signed links.
-  - Snapshot (`data_source.kind` "snapshot"): `data_as_of`, `prices_as_of`, `price_tiers_as_of`, `hint`; EasyEDA fields only where already known (`live=true` checks a null one).
-  - `maker_datasheet`: the maker's own link, usually the current revision. Snapshot: where JLCPCB lists one beside its copy (mostly TI, some Molex; refreshed weekly). Live: wherever listed.
-  - Live adds `datasheet` (LCSC's viewer page, or null), `datasheet_note`, `lcsc_url`, `min_order`, `reel_qty`, and LCSC's specs when JLCPCB lists none.
-  - `live_failed: true`: JLCPCB didn't answer (the snapshot reply or the gone row instead), or hasn't within 10 s (the snapshot reply only; `note`: "JLCPCB is slow right now", try again in a minute or two), with `live_error` and `note`. Neither: the `error`, or the live answer however long it takes. A live not-found is an `error`.
-- Part rows may add `lifecycle: {status, raw, source, observed_at}`: the best stored Mouser/DigiKey reading for the MPN and maker, no request; `raw` "not stated by Mouser" means listed without a status. Omitted when absent, expired or unknown; `part_lifecycle` looks parts up.
+One part by LCSC code or MPN.
+
+Arguments: `lcsc` ("C82899"; wins over `mpn`), `mpn` ("LM358P", max 100 characters; snapshot only), `live` (default false; `lcsc` only). An `lcsc` lookup is answered from the snapshot, or live (cached up to an hour) with `live=true`, when the snapshot lacks the code (gone, new) or on a server without price tiers.
+
+`lcsc` reply: part row plus `prices`, `has_easyeda_footprint` (null unknown, false none), `easyeda_symbol_uuid`, `easyeda_footprint_uuid`, and:
+
+- `datasheet_pdf`: normally a stable redirect to JLCPCB's copy, which can be an old revision, so check limits against `maker_datasheet` (the maker's own link). Servers without the redirect omit it from snapshot replies and give provider links live (`datasheet_pdf_expires` on expiring ones).
+- `specs_note` (what the listing leaves out), `spec_evidence` (reviewed maker values, conditions, source), `spec_discrepancies` (catalog/document conflicts; catalog specs are still used).
+- Snapshot (`data_source.kind` "snapshot"): `data_as_of`, `prices_as_of`, `price_tiers_as_of`, `hint`; EasyEDA fields only where already known (`live=true` checks a null one).
+- Live: `datasheet` (LCSC's viewer page, or null), `datasheet_note`, `lcsc_url`, `min_order`, `reel_qty`, and LCSC's specs when JLCPCB lists none.
+- `live_failed: true` with `live_error` and `note`: JLCPCB didn't answer (you get the snapshot or gone row), or not within 10 s (snapshot row only; retry in a minute or two). With no such row you get an `error` or a late live answer. A live not-found is an `error`.
+
+`mpn` reply: `{mpn, results, total, exact, ambiguous, data_as_of, prices_as_of, price_tiers_as_of}`; results are part rows with `prices`, most stock first. For live stock, call again with a result's `lcsc` and `live=true`.
+
+- Matches include dash/space spellings, packing codes and BOM text ("TL074 OP AMP"), never another grade.
+- `exact`: the number itself matched. `ambiguous`: pick by `manufacturer`, `package`. Inexact: `match` (`separators`, `packing`, `alias`, `alternative`, `lcsc`, `related`) and `matched_mpn`; `related` can be other part types (`note`).
+- Gone parts answer when they match better than anything in stock (`note` says if in-stock matches follow), with `hint` and a live-check `next_call`. Otherwise `gone_matches` counts them.
+- No match: `error`, `hint`, `availability: unknown_outside_snapshot`, live-check `next_call`.
+
+Part rows may add `lifecycle: {status, raw, source, observed_at}`, a stored Mouser/DigiKey reading (`raw` "not stated by Mouser" means listed without a status). Omitted when no current, known status is stored: use `part_lifecycle`.
 
 ### jlc_get_parts
 
-Up to 50 parts from the snapshot in one tool call, database only; no specs, EasyEDA status or live stock. Part rows may add `lifecycle` as in `jlc_get_part`.
+Up to 50 parts from the snapshot in one call: no specs, EasyEDA status or live stock.
 
-- `parts` (required): each an LCSC code, an MPN (max 100 characters) or `{"mpn", "manufacturer", "lcsc"}` (max 100 characters each). A valid `lcsc` wins; an invalid one ("N/A") is ignored beside `mpn`. `manufacturer` (compared loosely: "Microchip Tech" = "Microchip Technology") narrows every match step: Comchip's 1N4007-G answers `{"mpn": "1N4007G", "manufacturer": "Comchip"}`. A part number shaped like a listed code (2SC1815's "C1815") needs `{"mpn": "C1815"}`; a plain code no part has is tried as a part number (MPN row, `note`).
-- Reply: `data_as_of`, `prices_as_of`, `price_tiers_as_of`, `total`, `counts` (`found`, `gone`, `not_found`, `error`), `results` (one per input, in order), `pcba`, `hint` when any is gone or not found. Each row has `input` (as given; a string over 100 characters, or other input whose JSON is over 200, is cut to 100 characters and "...").
-- LCSC code row: `lcsc`, `model`, `manufacturer`, `package`, `stock`, `price`, `prices`, `library_type`, `preferred`, `pcba_type`, `category`, `subcategory`, `description`, `no_datasheet`; `datasheet_pdf` (short redirect link; none when gone, `no_datasheet`, no usable HTTP host/base or `DATASHEET_LINK_BASE=direct`). Conflicting supplied `mpn`/`manufacturer`: `mismatch` holds those given values, with a `note` to check the BOM row; counts unchanged. Gone parts have the gone fields. Unknown: `not_found: true`.
-- MPN row: matched as `jlc_get_part(mpn=...)` but never by full text, so values ("10k": use `jlc_search`) and numbers only text mentions are not found. `mpn`, `total` (for the maker given), `exact`, `ambiguous`, `results` (first 10 by stock: `lcsc`, `model`, `manufacturer`, `package`, `stock`, `price`, `prices`, `library_type`, `preferred`, `pcba_type`, gone fields), `match`/`matched_mpn`/`note` when inexact. Gone matches answer as in `jlc_get_part(mpn=...)` (counted `gone`), else `gone_matches`. `other_manufacturers` (up to 10): makers with it in stock when the one given has none. No match: `total: 0, results: [], not_found: true`.
-- `pcba`: whether the parts allow Economic assembly, from each part's own JLCPCB flag. `type`: `standard_only` when any line's part is Standard-only (the whole order moves to Standard), else `unknown` when any line is unknown, else `economic`. `counts` (`economic`, `standard_only`, `unknown`) counts lines; `standard_only` and `unknown`, when any, list their 0-based positions in `results`. Unknown: not found, gone, an error, or an MPN whose in-stock matches (all of them, not only the 10 listed) need different assembly. Placeholder lines (DNP) are left out. Parts only: Economic also needs single-sided assembly and the board limits in `get_design_rules(topic="guides/dfm")`. Absent when the catalog has no PCBA types or every line is a placeholder.
-- `error` rows: unusable input (a placeholder such as DNP, empty, wrong type, invalid `lcsc` without `mpn`, over 100 characters, control characters, surrogate escape), or `"Database not available"` for that lookup. Call errors: empty list, over 50 parts, invalid JSON, database unavailable.
+Arguments: `parts` (required): each an LCSC code, an MPN or `{"mpn", "manufacturer", "lcsc"}` (max 100 characters each). A valid `lcsc` wins; an invalid one ("N/A") is ignored beside `mpn`. `manufacturer` is compared loosely. A part number shaped like a listed code ("C1815") needs `{"mpn": "C1815"}`; a plain code no part has is tried as a part number (`note`).
+
+Reply: `data_as_of`, `prices_as_of`, `price_tiers_as_of`, `total`, `counts` (`found`, `gone`, `not_found`, `error`), `results` (one per input, in order, each with `input`), `pcba`, `hint` when any is gone or not found. Rows may add `lifecycle`, as in `jlc_get_part`.
+
+- LCSC code row: `lcsc`, `model`, `manufacturer`, `package`, `stock`, `price`, `prices`, `library_type`, `preferred`, `pcba_type`, `category`, `subcategory`, `description`, `no_datasheet`, `datasheet_pdf` (when available). `mismatch` returns an `mpn` or `manufacturer` you gave that disagrees with the code's part: check the BOM row. Unknown: `not_found: true`.
+- MPN row: matched as `jlc_get_part(mpn=...)` but never by full text, so search values ("10k") with `jlc_search`. `mpn`, `total`, `exact`, `ambiguous`, `results` (first 10 by stock, with the code row's fields up to `pcba_type`, plus gone fields), `match`/`matched_mpn`/`note` when inexact, `gone_matches`, `other_manufacturers` (up to 10 with stock when the one given has none). No match: `total: 0, results: [], not_found: true`.
+- `error` rows: unusable input (a placeholder such as DNP, empty, wrong type, invalid `lcsc` without `mpn`, over 100 characters, control characters) or "Database not available". Call errors: empty list, over 50 parts, invalid JSON, database unavailable.
+- `pcba`: whether the parts allow Economic assembly. `type`: `standard_only` when any line needs Standard (the whole order moves), else `unknown`, else `economic`. `counts` per type; `standard_only` and `unknown`, when any, list 0-based positions in `results`. Not found, gone, error and mixed MPN matches are unknown; placeholder lines are left out (no `pcba` when every line is one). Economic also needs single-sided assembly and the board limits in `get_design_rules(topic="guides/dfm")`.
 
 ### jlc_get_pinout
 
-- Arguments: `lcsc` or `uuid` (EasyEDA symbol; `lcsc` wins), `footprint` (default false; needs `lcsc`).
-- Reply: `lcsc`, `model`, `manufacturer`, `package` (may be null with `uuid`), `pin_count`, `pins`, `easyeda_symbol_uuid`. Pin numbers and names are the symbol's; numbers match the footprint's pads. `electrical` (input/output/bidirectional/power) only where the symbol sets it; absence says nothing. `unverified`: "Symbol not verified by LCSC". `note`: pins named only by number, or a diode/LED-type part whose numbering varies (connect by name).
-- `footprint=true` adds `footprint`: name, `source_link` (drawing source), `pad_count`, `numbered_pads`, `pitch` (most common pad spacing, mm), `pad_sizes`, `non_plated_holes` (locating pegs and other unplated round holes: x, y, diameter in mm; `[]` when there are none; holes drawn as regions aren't listed, and ones drawn as pads are in `pads`), `pads` (number, x, y in mm from the origin, y down, shape, size [w, h] mm, layer top/bottom/through_hole, hole and slot_length mm); on failure the pins still come, with `footprint_error`. Positions distinguish numbered-only pins; name/source may reveal another maker or model.
+EasyEDA symbol pins and, optionally, footprint pads.
+
+Arguments: `lcsc` or `uuid` (EasyEDA symbol; `lcsc` wins), `footprint` (default false; needs `lcsc`).
+
+Reply: `lcsc`, `model`, `manufacturer`, `package` (may be null with `uuid`), `pin_count`, `pins`, `easyeda_symbol_uuid`.
+
+- Pin numbers and names are the symbol's; numbers match the footprint's pads. `electrical` (input/output/bidirectional/power) only where the symbol sets it; absence says nothing.
+- `unverified`: "Symbol not verified by LCSC". `note`: pins named only by number, or a diode or LED whose numbering varies (connect by name).
+- `footprint=true` adds `footprint`: name, `source_link` (drawing source), `pad_count`, `numbered_pads`, `pitch` (most common pad spacing, mm), `pad_sizes`, `non_plated_holes` (round unplated holes such as locating pegs: x, y, diameter), `pads` (number, x, y in mm from the origin, y down, shape, size [w, h] mm, layer top/bottom/through_hole, hole and slot_length mm). On failure the pins still come, with `footprint_error`. The name or source may reveal another maker or model.
 
 ### jlc_find_alternatives
 
-- Arguments: `lcsc` (required), `library_type`, `same_package` (default false), `has_easyeda_footprint` (true/false filter), `min_stock` (default 10), `limit` (per list, default 10, 1-50), `board_quantity`, `placements_per_board` (default 1, max 1,000,000), `land_compatible` (default false).
-- Reply: `original`, `search_criteria`, `summary`; part types with rules add `alternatives`, `unverified_alternatives`, `comparison` (`original`, `recommended`, `savings`), `confidence` (`level` high/medium/low, `reason`, `unchecked_requirements`); others `similar_parts` and `manual_comparison`. Rows: `score`, `score_breakdown`, `specs_verified`, `specs_unparseable`, `unchecked_requirements`, where they apply `verification_status`, `unverified_requirements`, `moq_warning`, `package_warning`.
-- `alternatives` (`summary.found`): primary value and required specs match (connector series and contacts, transistor polarity, regulator output and listed input range; a single input rating checks the maximum only) and readable ratings are equal or better; basic/preferred first. Unreadable ratings are in `specs_unparseable`, not disqualifying. Always check pinout and external circuit; lifecycle isn't checked (`part_lifecycle`).
-- Stock is from the live search or daily snapshot (`data_source` dates each observation); known `has_easyeda_footprint` and `pcba_type` accompany rows without extra requests. `spec_evidence`/`spec_discrepancies` are as in `jlc_get_part`; `no_datasheet`/`no_datasheet_note` refer only to JLCPCB. Same-package passives/crystals rank first within each library tier.
-- Battery management: chip type (charger vs protection) and any stated Charging Saturation Voltage or End-Off Voltage must match exactly; a candidate that doesn't state it is unverified.
-- `unverified_alternatives`: a required match missing or ratings not comparable (inductor Isat, DCR, thermal current, multi-diode current). Compare by hand; not used for `savings`.
-- `similar_parts` (types without rules): RF parts by `frequency_coverage` of the original's range; others with the same package and family first, `likely_drop_in` (pinout unchecked).
-- RF coverage is full, partial (with share), or unknown; non-overlapping parts are omitted (`summary.frequency_check`). Other rule-less types include modules, load switches and addressable LEDs.
-- `has_easyeda_footprint` checks at most `min(2 * limit, 15)` eligible candidates (parts the seed doesn't cover: at most 5 live checks per call, the server's EasyEDA budget being 5 per 75 s), leaving out unknowns (`summary.footprint_filter`: limits/failures); extended fallback examples use only the remaining budget. Omit the filter for no extra requests. `no_fee` with no match: `summary.extended_examples`.
-- `land_compatible=true` (board already made): compares the top 30 candidates' EasyEDA pads with the original's; `land`: `fits` (same pad count and kinds, centres within 0.15 mm), `turn` (0/90/180/270 degrees counter-clockwise, top view; non-zero changes pick-and-place rotation), `max_offset_mm`, `renumbered` (original pad -> candidate pad; check both datasheets). Order: fits as drawn, renumbered, turned, pad 1 moved, not compared (`land: null`), no fit. Pin functions aren't compared. `summary.stages.land` counts outcomes; `summary.land_note` explains. Without it, connectors list `land pattern and pin 1 position` as unchecked.
-- `summary.stages`: counts per stage (retrieval, with `error` "retrieval_failed" per failed source; primary; specs; eligibility; footprints; land; output).
-- `comparison.savings`: `order_total = assembly_fee + unit_price_diff_at_quantity * component_quantity` (`board_quantity * placements_per_board`), from `original_unit_price_at_quantity` and `replacement_unit_price_at_quantity`; `unit_price_diff` is at qty 1. `price_basis` "price breaks at component_quantity" when both parts have tiers and the quantity reaches a break above either's first (each its largest break at or below it, or qty-1 `price` below its second; `price_tiers_as_of` dates the replacement's), else "qty 1". `order_total` null when a price is unknown. Ranking uses qty 1. `assembly_fee` uses a rounded $3 Economic estimate per extended type (`is_estimate`, `assembly_service_assumption`), not a quote; Standard assembly differs.
+Replacements for a part, basic and preferred first.
+
+Arguments: `lcsc` (required), `library_type`, `same_package` (default false), `has_easyeda_footprint` (true/false filter), `min_stock` (default 10), `limit` (per list, default 10, 1-50), `board_quantity` and `placements_per_board` (default 1, max 1,000,000), `land_compatible` (default false).
+
+Reply: `original`, `search_criteria`, `summary`. Part types with rules add `alternatives`, `unverified_alternatives`, `comparison` (`original`, `recommended`, `savings`), `confidence` (`level` high/medium/low, `reason`, `unchecked_requirements`); other types add `similar_parts` and `manual_comparison`. Rows: `score`, `score_breakdown`, `specs_verified`, `specs_unparseable`, `unchecked_requirements`, and where they apply `verification_status`, `unverified_requirements`, `moq_warning`, `package_warning`.
+
+- `alternatives` (counted in `summary.found`): primary value and required specs match and readable ratings are equal or better (`specs_unparseable` ones don't disqualify; a single regulator input rating checks only the maximum). Chargers and protection ICs must match chip type and any stated charge or end-off voltage. Check pinout and external circuit; lifecycle isn't checked (`part_lifecycle`).
+- `unverified_alternatives`: a required match is missing or ratings aren't comparable. Compare by hand; not used for `savings`.
+- `similar_parts` (types without rules, such as RF parts and modules): same package and family first, `likely_drop_in` (pinout unchecked). RF rows have `frequency_coverage` (full, partial with share, or unknown); non-overlapping parts are omitted (`summary.frequency_check`).
+- `has_easyeda_footprint` checks at most `min(2 * limit, 15)` candidates (at most 5 live) and leaves unknowns out (`summary.footprint_filter`). `no_fee` with no match: `summary.extended_examples`.
+- `land_compatible=true` (board already made) compares the top 30 candidates' EasyEDA pads with the original's. Row `land`: `fits` (same pad count and kinds, centres within 0.15 mm), `turn` (0/90/180/270 degrees counter-clockwise, top view; changes pick-and-place rotation), `max_offset_mm`, `renumbered` (original pad -> candidate pad; check both datasheets), or null if not compared. Best fits come first. Pin functions aren't compared. See `summary.stages.land`, `summary.land_note`.
+- `has_easyeda_footprint`, `pcba_type`, `spec_evidence`, `spec_discrepancies`, `no_datasheet` and `data_source` are as in `jlc_get_part`; stock is live or from the snapshot. `summary.stages` counts each stage (`error` "retrieval_failed" for a failed source).
+- `comparison.savings`: `order_total = assembly_fee + unit_price_diff_at_quantity * component_quantity` (`board_quantity * placements_per_board`), from `original_unit_price_at_quantity` and `replacement_unit_price_at_quantity`. `unit_price_diff` and ranking use qty 1; `price_basis` says which prices applied, `price_tiers_as_of` dates the replacement's tiers. `order_total` is null when a price is unknown. `assembly_fee` is a rounded $3 Economic estimate per extended type (`is_estimate`, `assembly_service_assumption`), not a quote.
 
 ### jlc_search_help
 
+Categories, subcategories and specs for `jlc_search`.
+
 - No arguments: `categories` (`id`, `name`, `count`, `subcategory_count`).
-- `category` (name or ID, also as `category_name`/`category_id`; digits are an ID): `category_id`, `category_name`, `subcategories` (`id`, `name`, `count`). A category name, here and as `category_name` in both search tools: the exact name, its singular, `LED`, `ESD`, `ADC`, `BJT`, `FET`, or the name's first 4+ letters.
-- `subcategory` (name or ID, also as `subcategory_name`/`subcategory_id`; wins): `subcategory_id`, `subcategory_name`, `category_name`, `sample_size` (parts read, at most 1,000), `attributes` (`name`, `alias`, `type`, `count`, `example_values`, `values` (max 50), `min`, `max`, `total_unique`, `sort_spec`).
-- Unknown name (here, or as `subcategory_name`/`category_name` in `jlc_search` and `jlc_stock_check`): `error`, `hint`, and the closest names in `similar_subcategories` (`id`, `name`, `category`) or `similar_categories` (`id`, `name`). An unknown ID (here, or `category_id`/`subcategory_id` in `jlc_search` and `jlc_stock_check`): `error` (`Category ID … not found`), `hint`. A subcategory outside the category given: `error` (`Invalid subcategory: …`).
+- `category` (name or ID): `category_id`, `category_name`, `subcategories` (`id`, `name`, `count`). Category names, here and in both search tools: the exact name, its singular, `LED`, `ESD`, `ADC`, `BJT`, `FET`, or the name's first 4+ letters.
+- `subcategory` (name or ID; wins): `subcategory_id`, `subcategory_name`, `category_name`, `sample_size` (parts read, at most 1,000), `attributes` (`name`, `alias`, `type`, `count`, `example_values`, `values` (max 50), `min`, `max`, `total_unique`, `sort_spec`).
+- Errors (here and in both search tools): an unknown name gives `error`, `hint` and `similar_subcategories` (`id`, `name`, `category`) or `similar_categories` (`id`, `name`); an unknown ID gives `error` and `hint`; a subcategory outside the category given gives `error`.
 
 ### mouser_get_part
 
-- `part_number` (required, max 500 characters): a Mouser PN or MPN (3-40 characters), or up to 10 joined by "|" ("595-LM358P|NE555P"): one request for those not kept (see Quotas). A broad number can fill Mouser's 50-result reply: the numbers it crowded out are asked once more without it, and any still missing from that reply are in `not_found` (not kept: asked again next call).
-- Matching is loose: batch full part numbers, match results by `requested`/`matched_by`, check `manufacturer`. JST's `(LF)`/`(SN)` endings are optional; other bracketed endings (`(UMW)`, Hirose `(50)`) must match.
-- Reply: `results` (grouped by number asked), `total`, `observed_at` (oldest answer used), `not_found` (unmatched or not sent), `not_sent` (`{number: reason}`), `lookup_failed` (numbers whose lookups failed). A shared limit holding back some numbers, including a follow-up: kept results, `not_checked` (the rest), `retry_after` (seconds); with none kept, the limit `error`.
-- Result: `source`, `part_number`, `mfr_part_number`, `manufacturer`, `description`, `category`, `stock`, `price`, `price_breaks` (`qty`, `price`, `currency`), `datasheet_url`, `product_url`, `rohs`, `lifecycle`, `lifecycle_status`, `parameters`, `min_qty`, `currency`, `unit_weight_g`, `requested`, `matched_by`; `suggested_replacement` (a Mouser part number) when Mouser names one, usually beside NRND or obsolete.
-  - `lifecycle`: Mouser's status, null for most parts. `lifecycle_status`: Not Recommended for New Designs `nrnd`, End of Life `last_time_buy`, Obsolete `obsolete`; null, New Product, New at Mouser `active`; else (Discontinued) `unknown`.
-  - `requested`: the number (trimmed) the result answers (the first, when two name it: `595-LM358P|LM358P`); null when it can't be put down to one.
-  - `matched_by` (first that applies): `exact` (MPN, ignoring case), `separators` (also ignoring `-`, space, `_`, `/`), `packing` (JST endings), `mouser_pn`: the part asked for. `prefix` (starts with the number: LM358PE4 for LM358P), `other` (Mouser's own match): check them.
+Live Mouser stock, prices and datasheets.
+
+Arguments: `part_number` (required, max 500 characters): a Mouser PN or MPN (3-40 characters), or up to 10 joined by "|" ("595-LM358P|NE555P"), sent as one request for those without a stored answer (see Quotas). Use full part numbers: a broad one can crowd others out of Mouser's 50-result reply (they land in `not_found` and can be asked again).
+
+Matching is loose: match results by `requested`/`matched_by` and check `manufacturer`. JST's `(LF)`/`(SN)` endings are optional; other bracketed endings (`(UMW)`, Hirose `(50)`) must match.
+
+Reply: `results` (grouped by number asked), `total`, `observed_at` (oldest answer used), `not_found` (unmatched or not sent), `not_sent` (`{number: reason}`), `lookup_failed`. When a shared limit holds back some numbers: the kept results, `not_checked` and `retry_after` (seconds); with none kept, the limit `error`.
+
+Result: `source`, `part_number`, `mfr_part_number`, `manufacturer`, `description`, `category`, `stock`, `price`, `price_breaks` (`qty`, `price`, `currency`), `datasheet_url`, `product_url`, `rohs`, `lifecycle`, `lifecycle_status`, `parameters`, `min_qty`, `currency`, `unit_weight_g`, `requested`, `matched_by`, and `suggested_replacement` (a Mouser part number) when Mouser names one.
+
+- `lifecycle`: Mouser's status, null for most parts. `lifecycle_status`: `active` (also when none is stated), `nrnd`, `last_time_buy` (End of Life), `obsolete`, `unknown` (such as Discontinued).
+- `requested`: the number the result answers; null when it can't be put down to one.
+- `matched_by`: `exact` (MPN, any case), `separators` (also ignoring `-`, space, `_`, `/`), `packing` (JST endings), `mouser_pn` are the part asked for; check `prefix` (LM358PE4 for LM358P) and `other` (Mouser's own match).
 
 ### digikey_get_part
 
-API-based DigiKey lookup; use full part numbers, one per call.
+API-based DigiKey lookup, one part per call.
 
-- `part_number` (required, max 500 characters; `product_number` still works): one DigiKey PN or full MPN; one keyword search each (a partial number can find nothing and still uses a request). JST's `(LF)`/`(SN)` endings are optional (`matched_by` then `packing`; `mfr_part_number` is DigiKey's spelling).
-- Reply: `results` (each maker's listing, most stock first), `total`, `observed_at`. Results: Mouser's fields except `unit_weight_g` and `suggested_replacement`; `requested` is the input number; `price_breaks` are `qty`, `price` in `currency`; `matched_by` has `digikey_pn` (the result's `part_number`) for `mouser_pn`, and `other` is a listing DigiKey called exact whose MPN and PN both differ.
-  - `part_number`, `price`, `price_breaks`, `min_qty`: one packaging's (the PN given, else the smallest order), named by `packaging`; `other_packaging` (`part_number`, `packaging`, `min_qty`, `price`) lists the rest; `reel_fee`/`marketplace` where they apply.
-  - `lifecycle`: DigiKey's product status. `lifecycle_status`: Active `active`, Not For New Designs `nrnd`, Last Time Buy (or end of life still marked Active) `last_time_buy`, Obsolete `obsolete`, else (Discontinued at Digi-Key) `unknown`. `last_buy_date`: YYYY-MM-DD.
-- Miss: `{error: "Part not found: ...", hint}` (suggests a DigiKey PN unless the input ends in `-ND`), plus `not_sent`.
+Arguments: `part_number` (required, max 500 characters; `product_number` still works): a DigiKey PN or full MPN. Each is one keyword search, so a partial number can find nothing and still uses a request. JST's `(LF)`/`(SN)` endings are optional (`matched_by` is then `packing`).
+
+Reply: `results` (each maker's listing, most stock first), `total`, `observed_at`. Results have Mouser's fields except `unit_weight_g` and `suggested_replacement`.
+
+- `requested` is the input; `price_breaks` are `qty`, `price` in `currency`.
+- `matched_by` has `digikey_pn` (the result's `part_number`) instead of `mouser_pn`; `other` is a listing DigiKey called exact whose MPN and PN both differ.
+- `part_number`, `price`, `price_breaks` and `min_qty` are one packaging's (the PN given, else the smallest order), named by `packaging`; `other_packaging` (`part_number`, `packaging`, `min_qty`, `price`) lists the rest. `reel_fee` and `marketplace` where they apply.
+- `lifecycle`: DigiKey's product status. `lifecycle_status`: `active`, `nrnd` (Not For New Designs), `last_time_buy`, `obsolete`, `unknown` (Discontinued at Digi-Key). `last_buy_date`: YYYY-MM-DD.
+
+Miss: `{error: "Part not found: ...", hint}`, plus `not_sent` for a number not sent.
 
 ### part_lifecycle
 
-Lifecycle of up to 50 parts, from kept Mouser and DigiKey readings (see Quotas); parts not already known are looked up at Mouser and DigiKey. Shared limits and the per-address daily cap apply.
+Lifecycle of up to 50 parts from kept Mouser and DigiKey readings; unknown parts are looked up at both, within the limits under Quotas.
 
-- `parts` (required): `jlc_get_parts`' forms. An LCSC code fills in a missing or unusable MPN or maker from the snapshot (gone parts included); a usable `mpn` wins. `manufacturer` picks among makers sharing a number (loosely). MPNs never match by full text; they match ignoring case, `-`, space, `_`, `/` and JST endings; "not listed" holds only for the spelling asked ("LM358P" is still asked after "LM358-P").
-- Reply: `results` (input order), `total`, `status_counts`, `retry_after` (the smallest, when any part waited). Result: `input` (as in `jlc_get_parts`), `lcsc`, `mpn`, `status`, and with a reading `manufacturer`, `raw` (the distributor's wording), `source` (`mouser`/`digikey`), `observed_at`, `last_buy_date`.
-- `status`: `active`, `nrnd`, `last_time_buy`, `obsolete`, `unknown`, as `lifecycle_status` in `mouser_get_part`/`digikey_get_part`. Mouser listing no status: `active`, `raw` "not stated by Mouser". With both, a stated status beats Mouser's blank, then the newest wins.
-- `unknown` adds why: `not_found: true` with `observed_at` (neither lists it), `retry_after` (seconds until a limit allows it; not an error), `lookup_failed: true` (a lookup failed, or Mouser's 50-result cap left it out), `not_sent`, or `error` (unusable input as in `jlc_get_parts`, an MPN with "|", a lone code the snapshot lacks, with `hint`; a placeholder also has `not_sent`).
-- `makers`: each maker's reading (`manufacturer`, `status`, `raw`, `source`, `observed_at`, `last_buy_date`) when several makers list the number and none was given (`status`: their common one, else `unknown`), or only other makers do (`manufacturer`: the one given).
+Arguments: `parts` (required): the forms `jlc_get_parts` takes. An LCSC code fills in a missing MPN or maker from the snapshot (gone parts included); a usable `mpn` wins. `manufacturer` picks among makers sharing a number. MPNs never match by full text; they match ignoring case, `-`, space, `_`, `/` and JST endings.
+
+Reply: `results` (input order), `total`, `status_counts`, `retry_after` (the smallest, when any part waited). Result: `input`, `lcsc`, `mpn`, `status`, and with a reading `manufacturer`, `raw` (the distributor's wording), `source` (`mouser`/`digikey`), `observed_at`, `last_buy_date`.
+
+- `status`: `active`, `nrnd`, `last_time_buy`, `obsolete`, `unknown`. Mouser listing no status is `active`, `raw` "not stated by Mouser". With both distributors, a stated status beats Mouser's blank, then the newest wins.
+- `unknown` adds why: `not_found: true` with `observed_at` (neither lists that spelling), `retry_after` (a limit; not an error), `lookup_failed: true`, `not_sent`, or `error` (unusable input, an MPN with "|", a lone code the snapshot lacks).
+- `makers`: each maker's reading (`manufacturer`, `status`, `raw`, `source`, `observed_at`, `last_buy_date`) when several list the number and none was given (`status`: their common one, else `unknown`), or only others than the one given do.
 - Call errors: no distributor credentials, empty list, over 50 parts, invalid JSON.
 
 #### Numbers not sent
 
 `mouser_get_part`, `digikey_get_part` and `part_lifecycle` send nothing (and spend no limit) for these; `not_sent` names the reason:
-- `value`: a component value, alone or with package, tolerance or rating ("100nF 50V 0603"): a number with a unit ("4.7uF"), a resistor code with up to 3 significant digits ("4k7", "15.8k") or a whole number and multiplier with up to 2 ("10k", "2200R"). "1590A", "193M", "158k", "100V" are sent. Use `jlc_search` for values.
+
+- `value`: a component value ("4.7uF", "4k7", "10k", "100nF 50V 0603"): use `jlc_search`.
 - `lcsc_code`: give the MPN, or pass the code to `part_lifecycle` as a plain string.
 - `placeholder`: DNP, N/A, TBD and the like.
-- `length`: not 3-40 characters (an error in `mouser_get_part` when no other number is left).
+- `length`: not 3-40 characters (`mouser_get_part` errors when no other number is left).
 - `not_ascii`.
 
 ### board_search, board_get
 
-- `board_search`: `component` (IC name, max 200 characters; 2+ boards add `consensus`, `pct` of `consensus.board_count`), `query` (max 500 characters; a function: "motor driver"), `tag` (AND, max 10; `usb-c` = `usb`; unknown: `valid_values`), `org` (max 200 characters), `layers`, `limit` (default 10, 1-50).
-- Tags ignore case/whitespace; examples: power-supply, sensors, motor-control, adc-dac, audio, rf-sdr, isolation, battery-charging, can-bus, display, inverter, led-driver, level-shifting, signal-conditioning, usb, usb-pd, ethernet, wifi, bluetooth, lora, gps-gnss, video, drone-uav, esd-protection, fpga, battery-management, current-sensing, energy-harvesting, relay, robotics, rs485, 3d-printer. Organizations include Adafruit, SparkFun, Olimex, Seeed Studio, Espressif (its own DevKits), Raspberry Pi.
-- Order: function phrases in name/description before incidental mentions (also for compound tags), then relevance and component count. A `tag` without `query`: boards whose name or opening phrase names the tag first, then boards with fewer tags. `matched_by`: key IC/component/text/tag; component consensus counts distinct boards per pin choice; `tag_consensus` lists common ICs for one tag alone. No board with every word of a `query` of 3+ words: `partial_match: true`, the boards within one word of the best match (at least half the words), each with `missing_words`, plus `note` and `hint` (which words match nothing, and shorter searches). A one-word `query` no board's text mentions is tried as `component` (`note` says so). Nothing at all: empty `results` with `hint`.
-- Results: `slug`, `name`, `org`, `org_display`, `source`, `source_url`, `format`, `description`, `key_coverage`, `tags`, `key_ics`, `layers`, `width_mm`, `height_mm`, `component_count`, `ic_count`, `matched_by`; plus `total`, `tag_consensus` (one tag alone), `hint` (empty). A `query` with no searchable words (stop words such as board, design, pcb; single characters; quotes and OR aren't operators) browses with the other filters (`note`).
-- `board_get`: `slug` (required, max 200 characters), `focus` (max 200 characters: IC name, ref "J1", or value words "USB-C"; returns its pin-by-pin neighborhood), `include_bom` (default false; plain passives too), `include_nets` (default false; full netlist, can be 100 KB+).
-- Detail: the search fields (no `matched_by`), `min_trace`, `min_clearance`, `min_drill`, `min_via`, `net_count`. No focus: `components` (`ref`, `value`, `footprint`, descriptions, ratings, and the design files' `mpn`, `manufacturer`, `lcsc`, `mouser`, `digikey` where listed), `neighborhoods`, `passives_omitted`. Focus: `focus` (`ref`, `value`, `pins`), `focus_match_type` (ref/exact/partial), `consensus`, `focus_alternatives`, `power_pins`, `pin_nets`, `pins_in_nets` (its pins in nets), `pin_count`, `nc_pins` (`{}`: all connected) where known. Focus miss: `focus_error`, `available_ics`, `available_refs`. `include_nets`: `nets`, `positions`, `copper_pours`. Unknown slug: `did_you_mean`.
-- `focus` matches partial names (`ESP32` finds `ESP32-S3`); value words favor connectors. `power_pins`: ground/supply nets, their parts when few, else `part_count`; `pin_nets`: each pin's net; `nc_pins`: unconnected pins by pad (`{"I/O1": "1"}`), from footprint pins where known. Focused parts also carry design-file part numbers: look up with `jlc_get_part` or `mouser_get_part`. Default components omit plain R/C/L but keep annotated passives.
+Open-source reference boards: how real designs wire a part.
+
+`board_search` arguments: `component` (IC name, max 200 characters; 2+ boards add `consensus`, whose `pct` is of `consensus.board_count`), `query` (max 500 characters; a function: "motor driver"; quotes and OR aren't operators), `tag` (AND, max 10; unknown: `valid_values`), `org` (max 200 characters), `layers`, `limit` (default 10, 1-50).
+
+- Tags: power-supply, sensors, motor-control, adc-dac, audio, rf-sdr, isolation, battery-charging, can-bus, display, inverter, led-driver, level-shifting, signal-conditioning, usb (or usb-c), usb-pd, ethernet, wifi, bluetooth, lora, gps-gnss, video, drone-uav, esd-protection, fpga, battery-management, current-sensing, energy-harvesting, relay, robotics, rs485, 3d-printer.
+- Organizations include Adafruit, SparkFun, Olimex, Seeed Studio, Espressif, Raspberry Pi.
+
+Reply: `results`, `total`, `tag_consensus` (common ICs, for one tag alone), `hint` (when empty). Each result: `slug`, `name`, `org`, `org_display`, `source`, `source_url`, `format`, `description`, `key_coverage`, `tags`, `key_ics`, `layers`, `width_mm`, `height_mm`, `component_count`, `ic_count`, `matched_by`: key IC/component/text/tag. A `query` of 3+ words that no board fully matches gives `partial_match: true`, each board with `missing_words`, plus `note` and `hint`.
+
+`board_get` arguments: `slug` (required, max 200 characters), `focus` (max 200 characters: an IC name, partial allowed; a ref "J1"; or value words "USB-C"), `include_bom` (default false; plain passives too), `include_nets` (default false; full netlist, can be 100 KB+).
+
+Reply: the search fields (no `matched_by`), `min_trace`, `min_clearance`, `min_drill`, `min_via`, `net_count`. Unknown slug: `did_you_mean`.
+
+- No focus: `components` (`ref`, `value`, `footprint`, descriptions, ratings, and `mpn`, `manufacturer`, `lcsc`, `mouser`, `digikey` where listed; look them up with `jlc_get_part` or `mouser_get_part`), `neighborhoods`, `passives_omitted`.
+- Focus: `focus` (`ref`, `value`, `pins`), `focus_match_type` (ref/exact/partial), `consensus`, `focus_alternatives`, `pin_count`, `pins_in_nets`, and where known `power_pins` (ground/supply nets, their parts or `part_count`), `pin_nets` (each pin's net), `nc_pins` (unconnected pins by pad, `{"I/O1": "1"}`; `{}`: all connected). Miss: `focus_error`, `available_ics`, `available_refs`.
+- `include_nets`: `nets`, `positions`, `copper_pours`.
 
 ### sensor_recommend
 
 Sensor ICs and modules by measurement, protocol and platform; not for buying (`jlc_search`).
 
-- Arguments: `query` (max 500 characters), `measure` (up to 20, all must match), `type`, `protocol`, `platform` (arduino, esphome, micropython, circuitpython, tasmota, zephyr, raspberry_pi), `limit` (default 15, 1-100). Unknown measure/protocol/platform: `valid_values`; unknown type: no matches.
-- Measures (catalog-defined): temperature, humidity, pressure, distance, tof, lidar, ultrasonic, radar, co2, eco2, co, gas, voc, formaldehyde, h2s, nh3, ozone, oxygen, particulate, light, color, uv, optical, acceleration, gyroscope, magnetic_field, tilt, vibration, rotation, motion, pir, proximity, gesture, face_recognition, current, voltage, sound, flow, level, force, weight, touch, ph, dissolved_oxygen, conductivity, orp, water_quality, moisture, soil_moisture, rain, wind, weather, ir_temperature, flame, biometric, radiation, gps, speed, material. Type examples: tof, ultrasonic, ndir, electrochemical, mems. ESP-IDF has no support records; generic MCU/platform IDs (RP2040) are excluded.
-- `imu`: acceleration, gyroscope or magnetic_field alone; all three in a longer list. Aliases: heart rate/blood oxygen biometric, barometric pressure, lux light, dust particulate, compass magnetic_field. Protocols: i2c, i3c, spi, uart, analog, pwm, gpio, one_wire (`1-wire`), rs485, rs232, can, i2s, usb, ble, hdq, ssi; `gpio` includes analog/pwm/one_wire, `digital` gpio/pwm/one_wire.
-- Order: exact ID/alias matches, active parts before those with a `lifecycle_status`, `platform_count` descending, name.
-- Where set: `lifecycle_status` (`nrnd`, `last_time_buy`, `obsolete`, as in `part_lifecycle`) and `successor` (the maker's named replacement; one listed here as discontinued gives way to its own).
-- Results: `id`, `name`, `manufacturer`, `type`, `voltage`, `datasheet_url`, `platform_count`, `description`, `source_tier`, `measures`, `protocols`, `platforms`, `urls`, and where present `capability_note` (what the part really outputs; other rails), `compensation_inputs` (not measurements), `voltage_evidence`; plus `total`, and `note` when `query` has no searchable words.
-- `voltage`: supply volts, "min-max" or one value; versions apart ("3.0-3.6 or 4.5-5.5": pick the one ordered); null without its own supply or a maker source.
-- Calculated CO2 (CCS811, ENS160, ENS161, SGP30, iAQ-Core, APC1, SM300D2) is `eco2`, not `co2`; BME680/BME688 IAQ and CO2 equivalent come from Bosch's BSEC library on the host.
+Arguments: `query` (max 500 characters), `measure` (up to 20, all must match), `type`, `protocol`, `platform` (arduino, esphome, micropython, circuitpython, tasmota, zephyr, raspberry_pi), `limit` (default 15, 1-100). Unknown measure, protocol or platform: `valid_values`; unknown type: no matches.
+
+- Measures: temperature, humidity, pressure, distance, tof, lidar, ultrasonic, radar, co2, eco2, co, gas, voc, formaldehyde, h2s, nh3, ozone, oxygen, particulate, light, color, uv, optical, acceleration, gyroscope, magnetic_field, tilt, vibration, rotation, motion, pir, proximity, gesture, face_recognition, current, voltage, sound, flow, level, force, weight, touch, ph, dissolved_oxygen, conductivity, orp, water_quality, moisture, soil_moisture, rain, wind, weather, ir_temperature, flame, biometric, radiation, gps, speed, material.
+- `imu`: acceleration, gyroscope or magnetic_field alone; all three in a longer list. Aliases: heart rate and blood oxygen (biometric), barometric (pressure), lux (light), dust (particulate), compass (magnetic_field).
+- Types include tof, ultrasonic, ndir, electrochemical, mems.
+- Protocols: i2c, i3c, spi, uart, analog, pwm, gpio, one_wire (`1-wire`), rs485, rs232, can, i2s, usb, ble, hdq, ssi; `gpio` includes analog/pwm/one_wire, `digital` gpio/pwm/one_wire.
+- No ESP-IDF support records, and generic MCU names (RP2040) aren't platforms.
+
+Reply: `results`, `total`, `note` when `query` has no searchable words. Order: exact ID/alias matches, active parts before those with a `lifecycle_status`, `platform_count` descending, name.
+
+- Result: `id`, `name`, `manufacturer`, `type`, `voltage`, `datasheet_url`, `platform_count`, `description`, `source_tier`, `measures`, `protocols`, `platforms`, `urls`, and where present `capability_note` (what the part really outputs; other rails), `compensation_inputs` (not measurements), `voltage_evidence`, `lifecycle_status` (`nrnd`, `last_time_buy`, `obsolete`) and `successor` (the maker's named replacement).
+- `voltage`: supply volts, "min-max" or one value; versions apart ("3.0-3.6 or 4.5-5.5": pick the one ordered); may be null.
+- Calculated CO2 (CCS811, ENS160, SGP30 and similar) is `eco2`, not `co2`; BME680/BME688 IAQ and CO2 equivalent come from Bosch's BSEC library on the host.
 
 ### get_design_rules
 
-- `topic` (default ""; truncated at 500 characters): empty or `index` returns `INDEX.md` (every file). Exact keys (`power/ldo`), aliases (`type-c`, `lipo`, `ws2812`), MCU prefixes (`stm32g0`) and category/filename words select files; otherwise the files discussing it most (`note`).
+PCB design rules.
+
+- `topic` (default ""; truncated at 500 characters): empty or `index` returns `INDEX.md` (every file). Exact keys (`power/ldo`), aliases (`type-c`, `lipo`, `ws2812`), MCU prefixes (`stm32g0`) and category or filename words select files; otherwise the files discussing it most (`note`).
 - Reply: `content`, `matched_files`, `topic`. Up to three files in full; more give a key list (narrow the topic). No match: the index, empty `matched_files`.
 
 ## Rate limit
 
 - 300 HTTP requests per rolling minute per IPv4 address or IPv6 /64; 1,000 per address in the AI platforms' published ranges (Anthropic's, used by claude.ai and Claude connectors; OpenAI's ChatGPT connectors list).
 - Each MCP message (`initialize`, `tools/call`, ...) counts: a stateless client's tool call is about three. `/health` isn't counted. Bodies over 1 MB: HTTP 413.
-- Replies (`/health`'s too) carry `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset` (seconds until your oldest counted request leaves the minute; 0 with none).
-- Refused: HTTP 429, `Retry-After` and `{error, retry_after, reason, resets_at, tell_user}` (`resets_at`: when, in UTC; `tell_user`: a sentence for the user). Wait `retry_after` seconds, then resend. `per_ip_rate_limit` and `too_many_clients` refusals aren't counted; a `datasheet_rate_limit` refusal is, so retrying sooner can hit `per_ip_rate_limit`. `reason`:
+- Replies carry `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset` (seconds until your oldest counted request leaves the minute).
+- Refused: HTTP 429, `Retry-After` and `{error, retry_after, reason, resets_at, tell_user}` (`resets_at` in UTC; `tell_user`: a sentence for the user). Wait `retry_after` seconds, then resend. Only `datasheet_rate_limit` refusals count toward your limit. `reason`:
   - `per_ip_rate_limit`: your address used its limit.
   - `too_many_clients`: the server is serving as many addresses as it can.
-  - `datasheet_rate_limit`: from a `datasheet_pdf` link; 20 new links at once, then 60 a minute, for everyone; a visit beyond that waits for its turn if it is within 30 s, else gets the 429 at once. Links a live `jlc_get_part` reply gave in the last 25 minutes open without one.
+  - `datasheet_rate_limit`: from a `datasheet_pdf` link; all users share 20 new links at once, then 60 a minute, and a visit waits up to 30 s for its turn before this refusal (links from a live `jlc_get_part` reply in the last 25 minutes are exempt).
 - Heavy use: self-host (Source above).
 
 ## Quotas
 
-- Mouser and DigiKey daily limits are shared by everyone (Mouser's resets at 06:00 UTC, DigiKey's at 00:00 UTC); at most 25 requests a minute for Mouser, 100 for DigiKey.
-- Each address (IPv6: /64) gets 300 Mouser and DigiKey lookups combined per UTC day; retries don't count. Stored answers are free and the AI platforms' addresses are exempt. Past it: `error` "This address has used its 300 Mouser and DigiKey lookups for today..."; an address the server blocks gets "Live Mouser and DigiKey lookups are turned off for this address..." (stored answers still work); `part_lifecycle` gives `unknown` with `retry_after`.
-- Kept answers are shared and cost no request: Mouser 3 days (misses 30, or 3 when similar parts are listed); DigiKey 1 day (misses 3); lifecycle readings 60 days when active, 30 when `nrnd`/`last_time_buy`, a year when obsolete, 90 otherwise. `observed_at` dates them.
-- Batch Mouser lookups, one DigiKey part at a time, `part_lifecycle` for lifecycle; don't retry a quota error. Self-hosting with your own keys gives your own limits.
+- Mouser and DigiKey daily limits are shared by everyone (Mouser's resets at 06:00 UTC, DigiKey's at 00:00 UTC); each also has a per-minute limit.
+- Each address (IPv6: /64) gets 300 Mouser and DigiKey lookups combined per UTC day; retries don't count. Stored answers are free and the AI platforms' addresses are exempt. Past it: `error` "This address has used its 300 Mouser and DigiKey lookups for today..."; a blocked address gets "Live Mouser and DigiKey lookups are turned off for this address..." (stored answers still work); `part_lifecycle` gives `unknown` with `retry_after`.
+- Kept answers are shared and cost no request. Mouser and DigiKey: 7 days for a part with 100 or more in stock, 3 with less, misses 30 (7 or 3, by their stock, when similar parts are listed); once a distributor's day is spent, any answer up to 30 days old. Lifecycle readings 60 days when active, 30 when `nrnd`/`last_time_buy`, a year when obsolete, 90 otherwise. `observed_at` dates them.
+- Don't retry a quota error. Self-hosting with your own keys gives your own limits.

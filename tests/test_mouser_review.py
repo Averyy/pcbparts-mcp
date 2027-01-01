@@ -404,10 +404,11 @@ async def test_rotation_waits_within_shared_retry_budget(make, clock, offset, su
     responses = ([httpx.Response(503)] if first == "mixed" else []) + [
         httpx.Response(403, json=INVALID if first == "invalid" else DAILY_403), answer()]
     client, pool, sent = make(lambda request, index: responses.pop(0), keys=2,
-                              per_minute=3 if first == "mixed" else 2, address_limit=1)
+                              per_minute=2, address_limit=1)
     started = clock()
     clock.now += offset
-    pool.acquire()
+    for _ in range(2):  # the key it moves on to has used its minute
+        pool._take_minute(1)
     clock.now = started
     reply = await client.get_part("LM358P", caller="203.0.113.1")
     assert ("error" not in reply) is success
@@ -485,6 +486,8 @@ async def test_daily_refusal_uses_send_count_and_day(make, clock, caplog, count,
 
     client, pool, sent = make(handler)
     pool.quotas[0]._count = count - 1
+    for quota in pool.quotas[1:]:
+        quota._count = 1000
     assert (await client.get_part("LM358P"))["total"] == 0
     assert sent == [0, 1]
     quota = pool.quotas[0]
@@ -511,6 +514,41 @@ async def test_low_count_refusal_at_0537_retries_by_0601(make, clock):
         clock.now = MOUSER_RESET + minute * 60
         assert (await client.get_part(f"NE555P{minute}"))["total"] == 0
     assert sent == [0] * 6 and pool.retry_after() is None
+
+
+async def test_an_older_answer_waits_for_the_check_of_a_new_day(make, clock):
+    fake, refuse = CappedMouser(mouser_part("LM358P"), mouser_part("NE555P")), False
+    started, release = asyncio.Event(), asyncio.Event()
+
+    async def handler(request, index):
+        if refuse:
+            return httpx.Response(403, json=DAILY_403)
+        if pool.checking():
+            started.set()
+            await release.wait()
+        return fake(request)
+
+    async def sleep(seconds):
+        release.set()
+        await clock.sleep(seconds)
+        await asyncio.sleep(0)
+
+    client, pool, _ = make(handler, keys=1)
+    client._sleep = sleep
+    first = await client.get_part("LM358P")
+    clock.now = MOUSER_RESET + 8 * 86400 - 3600
+    pool.quotas[0]._count, refuse = 900, True
+    assert "error" in await client.get_part("NE555P")
+    assert await client.get_part("LM358P") == first
+    clock.now, refuse = MOUSER_RESET + 8 * 86400 + 61, False
+    check = asyncio.create_task(client.get_part("NE555P"))
+    await started.wait()
+    try:
+        reply = await client.get_part("LM358P")
+    finally:
+        release.set()
+        await check
+    assert reply["observed_at"] > first["observed_at"]
 
 
 @pytest.mark.parametrize("offset", [35, 45, 55])
@@ -600,7 +638,7 @@ async def test_near_due_check_and_transient_retry_share_wait_budget(make, clock)
     assert not pool.checking() and pool._checks == {}
 
 
-async def test_current_key_stays_until_refused_even_when_earlier_key_is_due(make, clock, tmp_path):
+async def test_refused_key_comes_after_the_others_when_due(make, clock, tmp_path):
     responses = [httpx.Response(403, json=DAILY_403), answer(), answer(),
                  httpx.Response(403, json=DAILY_403), answer()]
     path = tmp_path / "quota.json"
@@ -612,7 +650,7 @@ async def test_current_key_stays_until_refused_even_when_earlier_key_is_due(make
     assert "error" not in await client.get_part("LM324P")
     assert sent == [0, 1, 1, 1, 0]
     assert pool.quotas[0].daily_refusals()[0]["resumed_at"] == clock()
-    # The accepted check is now current, including after a restart.
+    # The accepted key is used again, including after a restart.
     restarted, restored, used = make(lambda request, index: answer(), keys=2, path=path)
     assert "error" not in await restarted.get_part("LM2904P")
     assert used == [0] and restored.quotas[1]._paused_until == clock() + 3600
@@ -716,6 +754,7 @@ async def test_five_in_flight_daily_refusals_wait_for_rotation_checks(make, cloc
         quota._daily_refusals = [{"at": clock() - 86400, "count": 1000, "last_refused_at": clock() - 86400,
                                  "retries": 0, "resumed_at": None}]
         quota._paused_until, quota._pause_reason = clock() - 3600, "daily_unknown"
+        quota._count = 10
     calls = asyncio.gather(*(client.get_part(f"PART{i}AB", caller=f"caller{i}") for i in range(5)))
     try:
         await entered.wait()
@@ -978,6 +1017,7 @@ async def test_reply_sent_before_refusal_cannot_change_schedule(make, clock, cap
         return httpx.Response(403, json=DAILY_403) if index == 0 else answer()
 
     client, pool, sent = make(handler, keys=2)
+    pool.quotas[1]._count = 10  # both lookups start on key 1
     pending = asyncio.create_task(client.get_part("LM358P"))
     try:
         await entered.wait()
@@ -1083,16 +1123,14 @@ async def test_0108_open_episode_under_minute_pause_is_still_a_check(make, clock
     assert pool.retry_after() == 3600
 
 
-async def test_dev_mouser_state_keeps_only_current_key(make, clock, tmp_path):
+async def test_quota_file_with_an_old_key_order_still_loads(make, clock, tmp_path):
     path = tmp_path / "quota.json"
     old = {"current": 1, "retry_at": MOUSER_RESET + 86400, "buckets": [[int(NOW), 8, 7, 1]], "probe": 0}
     path.write_text(json.dumps({("Mouser" if i == 0 else f"Mouser#{i + 1}"): {"date": "2026-11-18", "count": 5, "mouser": old}
                                for i in range(3)}), encoding="utf-8")
     client, pool, sent = make(lambda request, index: answer(), path=path)
-    assert "error" not in await client.get_part("LM358P") and sent == [1]
-    saved = json.loads(path.read_text(encoding="utf-8"))
-    assert saved["Mouser"]["mouser"] == {"current": 1}
-    assert all(set(state.get("mouser", {})) <= {"current"} for state in saved.values())
+    assert "error" not in await client.get_part("LM358P") and sent == [0]
+    assert [q._count for q in pool.quotas] == [6, 5, 5]
 
 
 @pytest.mark.parametrize("status", [401, 403])

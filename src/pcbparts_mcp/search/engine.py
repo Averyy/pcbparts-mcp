@@ -46,6 +46,7 @@ from .query_builder import (
     build_pcba_type_clause,
     build_spec_filter_clauses,
     build_sort_clause,
+    listed_attribute_names,
     unlisted_clause,
 )
 from .result import row_to_dict
@@ -369,6 +370,7 @@ class SearchEngine:
         category_name_to_id: dict[str, int],
         category_to_subcategories: dict[int, list[int]] | None = None,
         connection: Callable[[], sqlite3.Connection] | None = None,
+        attribute_subcategories: dict[str, frozenset[int]] | None = None,
     ):
         """Initialize the search engine.
 
@@ -381,6 +383,7 @@ class SearchEngine:
             category_to_subcategories: Pre-built category_id -> [subcategory_ids] mapping
             connection: Returns the connection the calling thread queries on, each with the
                 search functions (ComponentDatabase: one per thread); default: always conn
+            attribute_subcategories: Another engine's map for the same database; default: read from conn
         """
         register_search_functions(conn)
         self._connection = connection if connection is not None else (lambda: conn)
@@ -395,6 +398,8 @@ class SearchEngine:
         self._mosfet_gate_column = "rds_gate_min_v" in columns
         self._mounting_column = "mounting" in columns
         self._temperature_columns = {"temp_min_c", "temp_max_c"} <= columns
+        self._attribute_subcategories = (attribute_subcategories if attribute_subcategories is not None
+                                         else self._read_attribute_subcategories(conn))
         self._sort_spec_subcategories: dict[str, tuple[dict[str, Any], ...]] = {}
         self._subcategories = subcategories
         self._categories = categories
@@ -406,6 +411,35 @@ class SearchEngine:
     def _conn(self) -> sqlite3.Connection:
         """The connection this thread queries on."""
         return self._connection()
+
+    @staticmethod
+    def _read_attribute_subcategories(conn: sqlite3.Connection) -> dict[str, frozenset[int]]:
+        """Attribute name -> the subcategories with parts that list it; empty for an older database."""
+        found: dict[str, set[int]] = {}
+        try:
+            for name, subcategory_id in conn.execute("SELECT name, subcategory_id FROM attribute_subcategories"):
+                found.setdefault(name, set()).add(subcategory_id)
+        except sqlite3.OperationalError:
+            return {}
+        return {name: frozenset(ids) for name, ids in found.items()}
+
+    def _listing_clause(self, spec_filters: list[SpecFilter], ignored: list[dict[str, str]],
+                        use_index: bool) -> tuple[str, list[int]]:
+        """Keep to the subcategories that list every filtered attribute, so a spec searched without a
+        part type doesn't read every part's attributes. Leaves out no match."""
+        unapplied = {entry["filter"] for entry in ignored}
+        listing: frozenset[int] | None = None
+        for spec_filter in spec_filters:
+            if f"{spec_filter.name} {spec_filter.operator} {spec_filter.value}" in unapplied:
+                continue
+            if (names := listed_attribute_names(spec_filter)) is None:
+                continue
+            ids = frozenset().union(*(self._attribute_subcategories.get(name.lower(), ()) for name in names))
+            listing = ids if listing is None else listing & ids
+        if listing is None:
+            return "", []
+        column = "subcategory_id" if use_index else "+subcategory_id"
+        return f"AND {column} IN ({','.join('?' * len(listing))})", sorted(listing)
 
     def _get_package_names(self) -> dict[str, list[str]]:
         names = self._package_names
@@ -637,6 +671,11 @@ class SearchEngine:
                 spec_filters, connector_columns=self._connector_columns,
                 temperature_columns=self._temperature_columns,
             )
+            if self._attribute_subcategories and not query and not subcat_sql:
+                listing_sql, listing_ids = self._listing_clause(
+                    spec_filters, ignored_filters, use_index=not (pkg_sql or manufacturer))
+                spec_sqls = [listing_sql, *spec_sqls] if listing_sql else spec_sqls
+                spec_params_list = [*listing_ids, *spec_params_list]
             for spec_sql in spec_sqls:
                 sql_parts.append(spec_sql)
                 count_parts.append(spec_sql)

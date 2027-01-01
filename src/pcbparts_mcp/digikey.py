@@ -593,6 +593,21 @@ class DigiKeyClient:
             logger.info("DigiKey lookups moved to %s", "ext (API day spent)" if active else "the API")
         return active
 
+    def _day_spent(self) -> bool:
+        """Every app's day is spent, whether or not ext takes over: kept answers past their lifetime
+        are used instead of a lookup."""
+        return self._api_enabled and self._quota is not None and self._quota.active_index() is None
+
+    def _kept(self, product_number: str, cache_key: str) -> Lookup | None:
+        """The store's answer, or None when it has none that may be used now."""
+        stored = self._store.get_answer("digikey", cache_key, self._day_spent())
+        if stored is None:
+            return None
+        answer, fetched_at = stored
+        if answer.get("not_found"):
+            return Lookup(_not_found_reply(product_number), "not_found", fetched_at)
+        return Lookup(_answering(answer, product_number), "found", fetched_at)
+
     def ext_status(self) -> dict[str, Any] | None:
         """The extension's pause status for authenticated /mcp/stats when no API pool is configured."""
         return self._ext_status.read(self._ext, self._store.now()) if self._ext is not None and not self._api_enabled else None
@@ -633,13 +648,9 @@ class DigiKeyClient:
         stats.count_parts_asked("digikey", [product_number])
         # Kept per number, ignoring case: DigiKey's search ignores it, and so does its match (_same_mpn)
         cache_key = product_number.upper()
-        stored = self._store.get_answer("digikey", cache_key)
-        if stored is not None:
+        if kept := self._kept(product_number, cache_key):
             stats.count_distributor("digikey", "cached")
-            answer, fetched_at = stored
-            if answer.get("not_found"):
-                return Lookup(_not_found_reply(product_number), "not_found", fetched_at)
-            return Lookup(_answering(answer, product_number), "found", fetched_at)
+            return kept
         if self._using_ext():
             return await self._lookup_ext(product_number, cache_key, caller)
         # Its own task: a caller giving up mid-request doesn't waste it, the answer is still kept
@@ -650,14 +661,24 @@ class DigiKeyClient:
         return await asyncio.shield(task)
 
     async def _fetch(self, product_number: str, caller: str | None, cache_key: str) -> Lookup:
-        """An API refusal can spend the last app's day while this lookup is running. Continue
-        through ext only for that cause, carrying its first send's address charge with it."""
+        """An API refusal can spend the last app's day while this lookup is running. Use an older kept
+        answer then (counted here when _fetch_api counted nothing, as for a lookup ext takes over), or
+        continue through ext only for that cause, carrying its first send's address charge with it."""
         if self._using_ext():  # the day may have ended while this task was queued
+            if kept := self._kept(product_number, cache_key):
+                stats.count_distributor("digikey", "cached")
+                return kept
             return await self._lookup_ext(product_number, cache_key, caller)
         charged: set[str] = set()
         result = await self._fetch_api(product_number, caller, cache_key, charged)
-        if (result.kind == "limited" and self._using_ext()
-                and (charged or not self._address_capped(caller))):
+        if result.kind != "limited":
+            return result
+        continues = self._using_ext() and bool(charged or not self._address_capped(caller))
+        if kept := self._kept(product_number, cache_key):
+            if continues and not charged:
+                stats.count_distributor("digikey", "cached")
+            return kept
+        if continues:
             return await self._lookup_ext(product_number, cache_key, caller, address_charged=bool(charged))
         return result
 
@@ -770,7 +791,7 @@ class DigiKeyClient:
         products.sort(key=lambda p: p.get("QuantityAvailable") or 0, reverse=True)
 
         if not products:
-            # Kept too (DIGIKEY_NOT_FOUND_TTL): asking again for a wrong or partial number costs no request
+            # Kept too (DISTRIBUTOR_NOT_FOUND_TTL): asking again for a wrong or partial number costs no request
             self._store.put_answer("digikey", cache_key, {"not_found": True}, False, fetched_at)
             self._store.put_not_listed(product_number, "digikey", fetched_at)
             return Lookup(_not_found_reply(product_number), "not_found", fetched_at)
@@ -943,7 +964,7 @@ class DigiKeyClient:
         answers: dict[str, LifecycleAnswer] = {}
         wanted = []
         for number in numbers:
-            stored = self._store.get_answer("digikey", number.upper())
+            stored = self._store.get_answer("digikey", number.upper(), self._day_spent())
             if stored is None:
                 wanted.append(number)
                 continue

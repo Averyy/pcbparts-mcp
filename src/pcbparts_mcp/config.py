@@ -284,7 +284,7 @@ MOUSER_DAY_START_HOUR = number_setting("MOUSER_DAY_START_HOUR", 6, 0, maximum=23
 
 
 def mouser_extra_keys(environ: Mapping[str, str], first: str = "") -> tuple[list[str], list[str]]:
-    """Optional extra Mouser API keys, each used once Mouser refuses the previous key
+    """Optional extra Mouser API keys, used evenly beside the first
     (MouserKeyPool): MOUSER_API_KEY_2, MOUSER_API_KEY_3, ... read in order until one is unset or
     blank. Returns the keys and a warning for each MOUSER_API_KEY_<n> that's set but not used:
     after that gap (MOUSER_API_KEY_3 without MOUSER_API_KEY_2), or repeating an earlier key. The
@@ -317,12 +317,11 @@ MOUSER_BASE_URL = "https://api.mouser.com/api/v2"
 # Mouser/DigiKey answers (stock, prices, lifecycle) are kept per part number in distributor_store.py
 # (on the cache volume when DISTRIBUTOR_STORE_PATH is set), and one fetched answer serves every
 # caller. Replies carry observed_at, so callers see the age.
-# A found part: 3 days, so clients that re-read a BOM about daily get about 2 in 3 answers without
-# a request, while stock and prices stay recent (Mouser's day is the scarcer one).
-MOUSER_CACHE_TTL = 3 * 86400
-# "Part not found": 30 days. Half the numbers Mouser doesn't list are asked for again within a week,
-# and each repeat spent the shared daily limit for the same miss.
-MOUSER_NOT_FOUND_TTL = 30 * 86400
+DISTRIBUTOR_WELL_STOCKED = 100
+DISTRIBUTOR_WELL_STOCKED_TTL = 7 * 86400
+DISTRIBUTOR_LOW_STOCK_TTL = 3 * 86400
+DISTRIBUTOR_NOT_FOUND_TTL = 30 * 86400
+DISTRIBUTOR_DAY_SPENT_TTL = 30 * 86400
 
 # DigiKey API
 DIGIKEY_CLIENT_ID = os.getenv("DIGIKEY_CLIENT_ID", "")
@@ -331,8 +330,6 @@ DIGIKEY_CLIENT_ID_2 = os.getenv("DIGIKEY_CLIENT_ID_2", "")
 DIGIKEY_CLIENT_SECRET_2 = os.getenv("DIGIKEY_CLIENT_SECRET_2", "")
 DIGIKEY_BASE_URL = "https://api.digikey.com/products/v4"
 DIGIKEY_TOKEN_URL = "https://api.digikey.com/v1/oauth2/token"
-DIGIKEY_CACHE_TTL = 86400  # a found part: a day, so stock and prices stay recent
-DIGIKEY_NOT_FOUND_TTL = 3 * 86400
 
 # Lifecycle store (distributor_store.py, part_lifecycle): every lifecycle status Mouser or DigiKey
 # states, by maker and MPN. Each kind of reading has its own lifetime (distributor_store._ttl).

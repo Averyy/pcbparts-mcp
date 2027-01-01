@@ -409,7 +409,7 @@ def test_zephyr_scraper_trims_before_writing_json(tmp_path, monkeypatch):
     ("sht3x", "Sht3x series T/H sensor"),
     ("temt6000", "Get a near-human-eye perspective with the TEMT6000 sensor, offering a simple analog output with a peak spectral sensitivity of 570nm"),
     ("bme688", "temperature, humidity, pressure and gas sensor"),
-    ("bmi323", "BMI323 6-axis IMU sensor"),
+    ("bmi323", "BMI323 motion tracking device"),
     ("hdc1080", "Texas Instruments HDC1080 humidity and temperature sensor"),
     ("hscdtd008a", "HSCDTD008A geomagnetic sensor"),
     ("ina219", "High-side DC current and voltage sensor"),

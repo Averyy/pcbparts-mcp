@@ -1382,7 +1382,7 @@ class UsageStats:
                       "deployment extension's own pause (paused_until), whether lookups are routed to it now (active) and "
                       "since when (active_since, null when not active; after a restart, from its first check), "
                       "when DigiKey has an API pool and an extension is installed and its status can be read. "
-                      "budgets (from 0.10.12): one entry per daily budget in the order they are used, each with its "
+                      "budgets (from 0.10.12): one entry per daily budget, always in the same order, each with its "
                       "own used_today, limit, api_remaining and paused_until (that budget's own pause only, such as a "
                       "daily refusal or a 403 or 429 it received; null when none), and in_use: true for exactly one, the "
                       "budget the pool uses next (when every day is spent, the one whose day or pause ends first), "

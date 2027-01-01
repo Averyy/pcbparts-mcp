@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 import pytest
+import wafer
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
 from scrapers import common
@@ -150,6 +151,27 @@ def test_scrape_keeps_last_record_for_a_page_incomplete_twice(tmp_path, monkeypa
     assert kept["zm01"]["voltage"] == "2.4-2.6" and kept["zm01"]["protocol"] == ["i2c"]
     assert data["missed_scrapes"] == {"zm01": 1}
     assert kept["zm03"]["voltage"] == "2.4-2.6"
+
+
+def test_scrape_keeps_last_records_whose_pages_are_refused(tmp_path, monkeypatch):
+    """One page of MQ131's two, and the second copy of a page that came cut short."""
+    high, low = f"{BASE_URL}/product/zm01-h.html", f"{BASE_URL}/product/zm01-l.html"
+    cut_url = f"{BASE_URL}/product/zm02.html"
+    others = [f"{BASE_URL}/product/zm1{n}.html" for n in range(12)]
+    previous = [
+        {"id": "zm01", "name": "ZM01", "measures": ["gas"], "platforms": [], "urls": [high, low]},
+        {"id": "zm02", "name": "ZM02", "measures": ["gas"], "platforms": [], "urls": [cut_url], "voltage": "5"},
+    ]
+
+    def refusal(url):
+        return wafer.WaferResponse(status_code=403, content=b"", headers={}, url=url)
+
+    data, _, _ = _run_scrape(
+        tmp_path, monkeypatch, [high, low, cut_url, *others],
+        {high: [refusal(high)], low: [_Resp(COMPLETE)], cut_url: [_Resp(COMPLETE[:900]), refusal(cut_url)],
+         **{url: [_Resp(_page().replace("ZM01", f"ZM1{n}"))] for n, url in enumerate(others)}}, previous)
+    assert [s for s in data["sensors"] if s["id"] in ("zm01", "zm02")] == previous
+    assert data["missed_scrapes"] == {} and data["stats"]["errors"] == data["stats"]["refused"] == 2
 
 
 def test_scrape_refetches_last_scrape_pages_no_listing_links(tmp_path, monkeypatch):

@@ -1,8 +1,7 @@
 """Mouser Search API v2 client.
 
-Answers are kept per part number in distributor_store.py for MOUSER_CACHE_TTL, a miss for
-MOUSER_NOT_FOUND_TTL (3 and 30 days), so a batch reuses parts other calls fetched and sends only the
-rest. Mouser matches loosely and doesn't say which part number each result is for, so results are
+Answers are kept per part number in distributor_store.py (answer_ttl), so a batch reuses parts other
+calls fetched and sends only the rest. Mouser matches loosely and doesn't say which part number each result is for, so results are
 matched back to the numbers asked (_attribute): a number whose results can't all be put down to it
 alone isn't kept on its own, and the whole batch is kept under its joined numbers instead. Every
 answer's lifecycle goes into the lifecycle store.
@@ -12,10 +11,10 @@ can crowd the others out of a batch ("LM358|TPS54331DR" can come back as 50 LM35
 at that cap keeps no "not found" or "not listed" for any number, and the numbers it crowded out are
 asked once more without the number that filled it (_crowded_out).
 
-Each request picks its API key as it goes out (Mouser takes the key in the query string): stay on the
-current key until Mouser refuses its day, then the next in rotation (MouserKeyPool). A daily refusal moves the
-request on to the next key, and so does Mouser rejecting a key as invalid when there are several
-(that key then waits for the next Mouser day, and the log names its number).
+Each request picks its API key as it goes out (Mouser takes the key in the query string): the one with
+the fewest requests today that has room this minute, until Mouser refuses its day (MouserKeyPool). A
+daily refusal moves the request on to another key, and so does Mouser rejecting a key as invalid when
+there are several (that key then waits for the next Mouser day, and the log names its number).
 
 Numbers neither distributor can list (search/mpn.py's not_sent_reason: a value such as "10k", a BOM
 placeholder, an LCSC code, non-ASCII) aren't sent: get_part lists them in not_found and not_sent.
@@ -49,8 +48,6 @@ from .cache import (
 from .config import (
     MOUSER_API_KEY,
     MOUSER_BASE_URL,
-    MOUSER_CACHE_TTL,
-    MOUSER_NOT_FOUND_TTL,
 )
 from .distributor_store import DistributorStore
 from .extensions import AddressCapReached, Charge, ExtFailed, ExtUnavailable, MouserExt, StatusReader
@@ -464,7 +461,7 @@ class MouserClient:
         sent_count = key_quota._count if key_quota is not None else None
         try:
             if self._quota is not None:
-                self._quota.mark_sent()
+                self._quota.mark_sent(key_index)
             response = await client.post(url, json=body)
         except (Exception, asyncio.CancelledError) as exc:
             stats.count_upstream_status("mouser", exc)
@@ -712,7 +709,7 @@ class MouserClient:
             reply["retry_after"] = self.retry_after(caller)
         if failed:
             reply["lookup_failed"] = failed
-        # The oldest answer used: parts fetched by other calls can be up to MOUSER_CACHE_TTL old
+        # The oldest answer used: parts fetched by other calls can be days old
         reply["observed_at"] = utc_text(min((answer.fetched_at for answer in checked.values()), default=self._store.now()))
         return reply
 
@@ -766,59 +763,70 @@ class MouserClient:
         request runs on as its own task (shielded), so its answers are kept even if this caller
         gives up."""
         stats.count_parts_asked("mouser", numbers)
-        answers: dict[str, PartAnswer] = {}
-        missing = []
-        for number in numbers:
-            stored = self._store.get_answer("mouser", _cache_key(number))
-            answer = PartAnswer.from_json(*stored) if stored is not None else None
-            if answer is not None and not (answer.results and self._store.now() - answer.fetched_at >= MOUSER_CACHE_TTL):
-                answers[_cache_key(number)] = answer
-            else:
-                missing.append(number)
-        extras: list[dict[str, Any]] = []
-        # A batch kept whole (its numbers couldn't all be kept one by one): this call's numbers, or
-        # the ones it still needs, sent together before
-        for key in dict.fromkeys((_batch_key(numbers), _batch_key(missing))) if missing and len(numbers) > 1 else ():
-            if (stored := self._store.get_answer("mouser", key)) is None:
-                continue
-            batch, fetched_at = stored
-            try:
-                kept = {_cache_key(n): PartAnswer.from_json(batch["answers"][_cache_key(n)], fetched_at) for n in missing}
-            except (KeyError, TypeError, AttributeError):  # not expected: ask Mouser again
-                continue
-            # The batch lives as long as a found answer; a part it didn't find, as long as a miss
-            age = self._store.now() - fetched_at
-            if (age >= MOUSER_NOT_FOUND_TTL and any(not a.matched for a in kept.values())
-                    or age >= MOUSER_CACHE_TTL and (batch.get("extras") or any(a.results for a in kept.values()))):
-                continue
-            answers.update(kept)
-            extras = list(batch.get("extras") or [])
-            missing = []
-            break
+        answers, extras, missing = self._kept(numbers, numbers)
         if not missing:
             stats.count_distributor("mouser", "cached")
             return answers, extras, None
-        fresh, more, error = await self._shielded(self._fetch(missing, caller))
-        if error is not None:
-            return answers, extras, error
+        fresh, more, error = await self._shielded(self._fetch(missing, numbers, caller))
         answers.update(fresh)
-        return answers, extras + more, None
+        return answers, extras + more, error
 
-    async def _fetch(self, numbers: list[str], caller: str | None
+    def _kept(self, numbers: list[str], asked: list[str]
+              ) -> tuple[dict[str, PartAnswer], list[dict[str, Any]], list[str]]:
+        """The store's answers by cache key that may be used now, the extras of a kept batch, and the
+        numbers it has no answer for. asked: all of the call's numbers, when these are the ones it
+        still needs. Answers past their lifetime only fill in for those without a current one."""
+        answers, extras, missing = self._stored(numbers, asked, day_spent=False)
+        if missing and self._day_spent():
+            older, more, missing = self._stored(missing, asked, day_spent=True)
+            answers.update(older)
+            extras += more
+        return answers, extras, missing
+
+    def _stored(self, numbers: list[str], asked: list[str], day_spent: bool
+                ) -> tuple[dict[str, PartAnswer], list[dict[str, Any]], list[str]]:
+        """Each number's own answer, or a newer one from a batch kept whole (its numbers couldn't all
+        be kept one by one): the call's numbers, or the ones it still needs, sent together before."""
+        answers: dict[str, PartAnswer] = {}
+        for number in numbers:
+            if (stored := self._store.get_answer("mouser", _cache_key(number), day_spent)) is not None:
+                answers[_cache_key(number)] = PartAnswer.from_json(*stored)
+        missing = [n for n in numbers if _cache_key(n) not in answers]
+        extras: list[dict[str, Any]] = []
+        if len(asked) < 2 or not (missing or day_spent):
+            return answers, extras, missing
+        for key in dict.fromkeys(_batch_key(batch) for batch in (asked, numbers, missing) if batch):
+            if (stored := self._store.get_answer("mouser", key, day_spent)) is None:
+                continue
+            batch, fetched_at = stored
+            try:
+                newer = {k: PartAnswer.from_json(batch["answers"][k], fetched_at) for k in map(_cache_key, numbers)
+                         if k in batch["answers"] and (k not in answers or answers[k].fetched_at < fetched_at)}
+            except (KeyError, TypeError, AttributeError):  # not expected: ask Mouser again
+                continue
+            if newer:
+                answers.update(newer)
+                extras = list(batch.get("extras") or [])
+        return answers, extras, [n for n in numbers if _cache_key(n) not in answers]
+
+    async def _fetch(self, numbers: list[str], asked: list[str], caller: str | None
                      ) -> tuple[dict[str, PartAnswer], list[dict[str, Any]], dict[str, Any] | None]:
         """One request for these numbers (distinct by cache key), and when its reply was cut at
         Mouser's cap, one more for the numbers it crowded out (_crowded_out), within the limits:
         their answers then come from that reply. A limit refusal or failure of that second request
         retains the first reply's other answers and gives the crowded-out numbers with no match that
-        limit error or exception as their problem (not_checked or lookup_failed). An answered but still capped
-        follow-up leaves unmatched numbers in get_part's not_found, without keeping misses. When
+        limit error or exception as their problem (not_checked or lookup_failed). Numbers a limit
+        holds back go to _without_api; an older answer from there replaces the first reply's matches
+        only when it lists the part itself. asked: all of the call's numbers (_kept). An answered but
+        still capped follow-up leaves unmatched numbers in get_part's not_found, without keeping
+        misses. When
         Mouser rejects a request of several numbers (an error for the request, not a limit), each
         number is asked alone instead (_one_by_one); a lone number it rejects gets the error as its
         answer's problem, as there, so the caller's kept answers still answer (it raised, and a
         batch with the rest kept failed whole). All requests share one 30-second waiting budget."""
-        if self._using_ext():
-            return await self._fetch_ext(numbers, caller)
         budget = _WaitBudget()
+        if self._using_ext():
+            return await self._without_api(numbers, asked, caller, None, budget)
         try:
             data, error = await self._request(numbers, caller, budget=budget)
         except MouserKeyRejected:
@@ -828,11 +836,9 @@ class MouserClient:
                 logger.warning(f"Mouser lookup of one number failed: {type(e).__name__}: {e}")
                 return {_cache_key(n): PartAnswer([], False, self._store.now(), False, e) for n in numbers}, [], None
             logger.warning(f"Mouser rejected a request of {len(numbers)} numbers ({e}); asking each alone")
-            return await self._one_by_one(numbers, caller, budget=budget)
+            return await self._one_by_one(numbers, asked, caller, budget=budget)
         if error is not None:
-            if self._continues_through_ext(budget, caller):
-                return await self._fetch_ext(numbers, caller, charged=budget.charged)
-            return {}, [], error
+            return await self._without_api(numbers, asked, caller, error, budget)
         answers, extras, again = self._keep(numbers, data, keep_batch=True)
         if again:
             try:
@@ -844,18 +850,40 @@ class MouserClient:
                 more, more_extras, _ = self._keep(again, data)
                 answers.update(more)
                 extras = extras + more_extras
-            elif isinstance(error, dict) and self._continues_through_ext(budget, caller):
-                more, _, _ = await self._fetch_ext(again, caller, charged=budget.charged)
-                answers.update({key: answer for key, answer in more.items()
-                                if answer.problem is None or not answers[key].matched})
             elif error is not None:
+                more = {}
+                if isinstance(error, dict):
+                    more, _, _ = await self._without_api(again, asked, caller, error, budget)
+                    for number in again:
+                        first, answer = answers[_cache_key(number)], more.get(_cache_key(number))
+                        if answer is not None and (not first.matched or answer.problem is None and (
+                                answer.fetched_at >= first.fetched_at
+                                or any(_identifies(r, number) for r in answer.results))):
+                            answers[_cache_key(number)] = answer
                 # Only numbers with no match move: one with loose matches keeps its first-reply results.
                 for number in again:
-                    if not answers[_cache_key(number)].matched:
+                    if _cache_key(number) not in more and not answers[_cache_key(number)].matched:
                         answers[_cache_key(number)].problem = error
         return answers, extras, None
 
-    async def _one_by_one(self, numbers: list[str], caller: str | None, *, budget: _WaitBudget
+    async def _without_api(self, numbers: list[str], asked: list[str], caller: str | None,
+                           error: dict[str, Any] | None, budget: _WaitBudget
+                           ) -> tuple[dict[str, PartAnswer], list[dict[str, Any]], dict[str, Any] | None]:
+        """Answers for numbers a limit held back (error), or that ext already takes over (None): kept
+        ones, older ones too once the day is spent, then ext for the rest if the lookup goes on there.
+        One answered only from the store is counted here when _request counted nothing."""
+        continues = error is None or self._continues_through_ext(budget, caller)
+        kept, extras, missing = self._kept(numbers, asked)
+        if not missing:
+            if continues and not budget.charged:
+                stats.count_distributor("mouser", "cached")
+            return kept, extras, None
+        if not continues:
+            return kept, extras, error
+        fresh, more, error = await self._fetch_ext(missing, caller, charged=budget.charged)
+        return {**kept, **fresh}, extras + more, error
+
+    async def _one_by_one(self, numbers: list[str], asked: list[str], caller: str | None, *, budget: _WaitBudget
                           ) -> tuple[dict[str, PartAnswer], list[dict[str, Any]], dict[str, Any] | None]:
         """Each number asked alone, within the limits, after Mouser rejected the request of all of
         them: the numbers it takes still answer, and an answer's problem says why one wasn't
@@ -879,13 +907,11 @@ class MouserClient:
                 failures.append(e)
                 answers[_cache_key(number)] = PartAnswer([], False, now, False, e)
                 continue
-            if error is not None and self._continues_through_ext(budget, caller):
-                more, _, _ = await self._fetch_ext(numbers[index:], caller, charged=budget.charged)
-                answers.update(more)
-                break
-            if error is not None:  # a limit: the rest aren't asked either
+            if error is not None:  # a limit: the API isn't asked for the rest either
+                more, more_extras, _ = await self._without_api(numbers[index:], asked, caller, error, budget)
                 for rest in numbers[index:]:
-                    answers[_cache_key(rest)] = PartAnswer([], False, now, False, error)
+                    answers[_cache_key(rest)] = more.get(_cache_key(rest)) or PartAnswer([], False, now, False, error)
+                extras += more_extras
                 break
             more, more_extras, _ = self._keep([number], data)
             answers.update(more)
@@ -1051,6 +1077,13 @@ class MouserClient:
                 if not any(_identifies(r, number) for r in per[number]):
                     self._store.put_not_listed(number, "mouser", fetched_at)
         return answers, extras, again
+
+    def _day_spent(self) -> bool:
+        """Every key's day is spent, whether or not ext takes over: kept answers past their lifetime
+        are used instead of a lookup. Not while a request checks whether the day has reset."""
+        pool = self._quota
+        return (pool is not None and pool.active_index() is None
+                and not (isinstance(pool, MouserKeyPool) and pool.checking()))
 
     def _address_capped(self, caller: str | None) -> bool:
         day = self._quota.address_daily if self._quota is not None else None

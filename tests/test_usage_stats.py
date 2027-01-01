@@ -12,7 +12,7 @@ import pytest
 
 from pcbparts_mcp import stats
 from pcbparts_mcp.cache import DailyQuota, Pacer, TTLCache
-from pcbparts_mcp.config import DIGIKEY_CACHE_TTL, DIGIKEY_NOT_FOUND_TTL
+from pcbparts_mcp.config import DISTRIBUTOR_LOW_STOCK_TTL, DISTRIBUTOR_NOT_FOUND_TTL
 from pcbparts_mcp.digikey import DigiKeyClient
 from pcbparts_mcp.mouser import MouserClient
 from pcbparts_mcp.stats import KEEP_DAYS, MAX_APPS, UsageStats
@@ -149,11 +149,11 @@ class TestDigiKeyNotFound:
         assert first["error"] == "Part not found: 209"
         assert "-ND" in first["hint"]
 
-    @pytest.mark.parametrize("number, body, ttl", [("NOPE1", None, DIGIKEY_NOT_FOUND_TTL),
-                                                    ("LM358P", PRODUCT, DIGIKEY_CACHE_TTL)], ids=["not_found", "found"])
+    @pytest.mark.parametrize("number, body, ttl", [("NOPE1", None, DISTRIBUTOR_NOT_FOUND_TTL),
+                                                    ("LM358P", PRODUCT, DISTRIBUTOR_LOW_STOCK_TTL)], ids=["not_found", "found"])
     async def test_kept_for_its_lifetime(self, number, body, ttl):
         """0.10.0 kept these in the store (they were 10 minutes and an hour, in memory); a miss and a
-        found part are each kept their lifetime (3 days both), then asked again."""
+        found part are each kept their lifetime, then asked again."""
         clock = Clock()
         fake = FakeDigiKey(*(httpx.Response(404) if body is None else httpx.Response(200, json=body) for _ in range(2)))
         client = digikey(fake, clock=clock)

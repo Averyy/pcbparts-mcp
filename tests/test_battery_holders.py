@@ -186,7 +186,7 @@ async def test_size_search_matches_catalog_fts_exactly(local_client, query, fts)
     # Compare complete sets, so a future stocked D holder is supported too.
     with closing(sqlite3.connect(f"file:{Path('data/components.db').resolve()}?mode=ro", uri=True)) as conn, conn:
         expected = {row[0] for row in conn.execute(
-            "SELECT lcsc FROM components WHERE (subcategory_id IN (1651, 3742, 2989, 3739) OR (subcategory_id = 1303 "
+            "SELECT lcsc FROM components WHERE stock >= 10 AND (subcategory_id IN (1651, 3742, 2989, 3739) OR (subcategory_id = 1303 "
             "AND lcsc IN (SELECT lcsc FROM components_fts WHERE components_fts MATCH '\"holder\"* OR (\"battery\"* AND \"base\"*)'))) "
             "AND lcsc IN (SELECT lcsc FROM components_fts WHERE components_fts MATCH ?)", (fts,),
         )}

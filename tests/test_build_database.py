@@ -57,6 +57,32 @@ class TestBuildDatabase:
         assert stats["total_parts"] == 2
         assert _row_count(tmp_path / "components.db") == 2
 
+    def test_spec_search_without_a_part_type_covers_every_type_listing_it(self, tmp_path):
+        """Also on a database built before attribute_subcategories."""
+        from pcbparts_mcp.search import SpecFilter
+
+        _write_category(tmp_path, "leds", [_part("C1", c=1, a=[["Emitted Color", "Green"]]),
+                                           _part("C2", c=1, a=[["Emitted Color", "Red"]])])
+        _write_category(tmp_path, "switches", [_part("C3", c=2, a=[["Illumination Color", "Green"]]),
+                                               _part("C4", c=2, a=[["emitted color", "Green"]]),
+                                               _part("C5", c=3, a=[["Circuit", "SPDT"]])])
+        path = tmp_path / "components.db"
+        build_database(tmp_path, path, verbose=False)
+        found = []
+        for older in (False, True):
+            if older:
+                with closing(sqlite3.connect(path)) as conn:
+                    conn.execute("DROP TABLE attribute_subcategories")
+                    conn.commit()
+            db = ComponentDatabase(db_path=path, data_dir=tmp_path)
+            try:
+                result = db.search(spec_filters=[SpecFilter("Emitted Color", "=", "Green")])
+                found.append((sorted(p["lcsc"] for p in result["results"]), result["total"]))
+            finally:
+                db.close()
+        assert found[0] == found[1]
+        assert "C1" in found[0][0] and "C2" not in found[0][0]
+
     def test_part_number_fragments_best_stocked_first(self, tmp_path):
         """mpns_containing reads mpns_by_stock, and answers the same from a database built without it."""
         db_path = tmp_path / "components.db"

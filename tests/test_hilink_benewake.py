@@ -170,6 +170,60 @@ def test_scrape_hilink_failed_page_keeps_band_output(monkeypatch, tmp_path):
     [sensor] = json.loads((tmp_path / "hilink.json").read_text(encoding="utf-8"))["sensors"]
     assert (sensor["id"], sensor["protocol"]) == ("ld6001", ["uart"])
 
+
+def test_refused_pages_keep_the_last_records(monkeypatch, tmp_path):
+    import wafer
+    from check_scrape_status import check_status
+
+    links = {f"ld{n}": f"https://www.hlktech.net/index.php?id={n}" for n in range(6001, 6011)}
+    refused: set[str] = set()
+
+    class Session:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return None
+
+        def get(self, url, **kwargs):
+            if url == hilink.LISTING_URL.format(category="RadarModule", page=1):
+                return _FakeResp("".join(f'<a href="{link}" title="Hi-link 24G radar sensor module {name.upper()}">'
+                                         for name, link in links.items()))
+            if url in refused:
+                return wafer.WaferResponse(status_code=403, content=b"", headers={}, url=url)
+            return _FakeResp(_page(LD2450S_INTRO)) if url in links.values() else _FakeResp("", 404)
+
+    monkeypatch.setattr(hilink, "make_session", lambda *a, **k: Session())
+    monkeypatch.setattr(wafer, "SyncSession", lambda *a, **k: Session())
+    path = tmp_path / "hilink.json"
+
+    def scrape():
+        hilink.scrape_hilink(tmp_path)
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    def month_passes():
+        data = json.loads(path.read_text(encoding="utf-8"))
+        path.write_text(json.dumps({**data, "scraped_at": "2026-01-01T06:00:00+00:00"}), encoding="utf-8")
+
+    first = scrape()["sensors"]
+    assert len(first) == 10
+    refused.add(links["ld6001"])
+    for _ in range(4):
+        month_passes()
+        kept = scrape()
+        assert kept["sensors"] == first
+    status = {"run_at": "2026-01-01T06:00:00+00:00", "sources": {"hilink": {"ok": True, "error": None}}}
+    warnings: list[str] = []
+    assert check_status(status, tmp_path, keys=["hilink"], warnings=warnings) == []
+    assert len(warnings) == 1
+
+    refused.update(links.values())
+    before = path.read_bytes()
+    with pytest.raises(Exception, match="refused"):
+        hilink.scrape_hilink(tmp_path)
+    assert path.read_bytes() == before
+
+
 class TestBenewakeModelRe:
     @pytest.mark.parametrize("text, model", [
         ("NOVA20 is a short-range, lightweight, multi-beam LiDAR", "NOVA20"),

@@ -300,7 +300,7 @@ async def test_cap_applies_across_pool_credentials(clients, name):
     await client.get_part("TEST123", caller=ADDRESS)
     assert "error" in await client.get_part("TEST456", caller=ADDRESS)
     assert "error" not in await client.get_part("TEST456", caller=OTHER)
-    assert len(fake.sent) == 2 and [q._count for q in pool.quotas] == ([2, 0] if name == "Mouser" else [1, 1])
+    assert len(fake.sent) == 2 and [q._count for q in pool.quotas] == [1, 1]
 
 
 async def test_lifecycle_past_both_caps_and_stored_readings(clients, clock):
@@ -373,7 +373,8 @@ async def test_lifecycle_crowded_followup_does_not_use_second_address_allowance(
 async def test_each_cause_logs_one_held_back_line(clients, clock, caplog, name, cause):
     client, pool, fake = clients(name, limit=1, minute=1, extra=True)
     if cause == "minute_cap":
-        pool.acquire()
+        for _ in pool.quotas:
+            pool.acquire()
     elif cause == "daily_count":
         for q in pool.quotas:
             if name == "Mouser":

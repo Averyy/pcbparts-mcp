@@ -795,6 +795,8 @@ def _fill_tmp_and_swap(conn: sqlite3.Connection, data_dir: Path, db_path: Path, 
         if manifest.get("prices_updated_at"):
             conn.execute("INSERT OR REPLACE INTO metadata VALUES ('prices_as_of', ?)", (manifest["prices_updated_at"],))
 
+    listed_attributes: set[tuple[str, int]] = set()
+
     # Load the catalog, including empty categories listed only in the manifest.
     catalog_dir = data_dir / "catalog"
     total_parts = 0
@@ -823,6 +825,8 @@ def _fill_tmp_and_swap(conn: sqlite3.Connection, data_dir: Path, db_path: Path, 
 
             # Extract numeric values from attributes
             numeric_values = extract_numeric_columns(attrs)
+            if (subcategory_id := part.get("c")) is not None:
+                listed_attributes.update((attr[0].lower(), subcategory_id) for attr in attrs)
 
             package = english_package(part.get("p"))
             if package != part.get("p"):
@@ -869,6 +873,10 @@ def _fill_tmp_and_swap(conn: sqlite3.Connection, data_dir: Path, db_path: Path, 
 
         if verbose and count > 0:
             print(f"  {cat_slug}: {count:,} parts")
+
+    conn.execute("CREATE TABLE attribute_subcategories (name TEXT NOT NULL, subcategory_id INTEGER NOT NULL, "
+                 "PRIMARY KEY (name, subcategory_id)) WITHOUT ROWID")
+    conn.executemany("INSERT INTO attribute_subcategories VALUES (?, ?)", sorted(listed_attributes))
 
     # JLCPCB's live search still filters on its own spelling ("插件,12.6x4.4mm" for "Plugin,12.6x4.4mm")
     conn.execute("CREATE TABLE package_spellings (package TEXT NOT NULL, upstream TEXT NOT NULL, "

@@ -455,6 +455,10 @@ class ComponentDatabase:
         self._ensure_db()
         return get_category_for_subcategory(subcategory_id, self._subcategories)
 
+    def attribute_subcategories(self) -> dict[str, frozenset[int]]:
+        """The search engine's map of each attribute to the subcategories that list it."""
+        return self._search_engine._attribute_subcategories if self._search_engine else {}
+
     @_reads
     def resolve_subcategory_name(self, name: str) -> int | None:
         """Resolve subcategory name to ID. Case-insensitive, supports partial match."""
