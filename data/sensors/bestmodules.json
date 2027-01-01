@@ -2,14 +2,14 @@
   "source": "bestmodules",
   "source_url": "https://www.bestmodulescorp.com",
   "scraper_version": "1.0.0",
-  "scraped_at": "2026-12-02T16:39:23.829437+00:00",
+  "scraped_at": "2027-01-01T15:13:59.100244+00:00",
   "stats": {
-    "sensor_count": 81,
-    "total_pages_checked": 91,
+    "sensor_count": 82,
+    "total_pages_checked": 92,
     "skipped": 5,
     "errors": 0,
     "kept_missing": 0,
-    "previous_sensor_count": null
+    "previous_sensor_count": 81
   },
   "missed_scrapes": {},
   "sensors": [
@@ -853,6 +853,25 @@
       "datasheet_url": "https://www.bestmodulescorp.com/en/amfile/file/download/file/315/product/1111/",
       "voltage": "2.5-5",
       "type": "electrochemical"
+    },
+    {
+      "id": "bma92k223",
+      "name": "BMA92K223",
+      "measures": [
+        "biometric"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.bestmodulescorp.com/en/bma92k223.html"
+      ],
+      "description": "Capacitive Fingerprint Sensor Kit (BMCOM) BMA92K223. Low power mode current: 12mA @5V (no finger detected). Number of fingerprints: 450 - Identification time: 6ms (single ID matching) - Enrollment ...",
+      "protocol": [
+        "uart"
+      ],
+      "manufacturer": "Holtek",
+      "datasheet_url": "https://www.bestmodulescorp.com/en/amfile/file/download/file/2763/product/1545/",
+      "voltage": "3.3-5.5",
+      "type": "capacitive"
     },
     {
       "id": "bme21m621",

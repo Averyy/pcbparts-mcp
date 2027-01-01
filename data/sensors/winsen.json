@@ -2,19 +2,16 @@
   "source": "winsen",
   "source_url": "https://www.winsen-sensor.com",
   "scraper_version": "1.0.0",
-  "scraped_at": "2026-12-02T21:40:17.925706+00:00",
+  "scraped_at": "2027-01-01T15:09:32.175820+00:00",
   "stats": {
     "sensor_count": 430,
     "total_product_pages": 444,
     "skipped": 7,
     "errors": 0,
-    "kept_missing": 2,
-    "previous_sensor_count": null
+    "kept_missing": 0,
+    "previous_sensor_count": 430
   },
-  "missed_scrapes": {
-    "zi100zi101": 2,
-    "zi121": 2
-  },
+  "missed_scrapes": {},
   "sensors": [
     {
       "id": "4rpid",
@@ -6127,34 +6124,6 @@
       "voltage": "4.9-5.1",
       "type": "pid",
       "lifecycle_status": "obsolete"
-    },
-    {
-      "id": "zi100zi101",
-      "name": "ZI100/ZI101",
-      "measures": [
-        "gas"
-      ],
-      "platforms": [],
-      "urls": [
-        "https://www.winsen-sensor.com/product/zi100-zi101.html"
-      ],
-      "description": "ZI100 / ZI101 Negative Ion Generator",
-      "manufacturer": "Winsen",
-      "voltage": "9-16"
-    },
-    {
-      "id": "zi121",
-      "name": "ZI121",
-      "measures": [
-        "gas"
-      ],
-      "platforms": [],
-      "urls": [
-        "https://www.winsen-sensor.com/product/zi121.html"
-      ],
-      "description": "ZI121 Nano Water Ion Generator",
-      "manufacturer": "Winsen",
-      "voltage": "9-16"
     },
     {
       "id": "zm01",

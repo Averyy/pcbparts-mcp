@@ -2,21 +2,17 @@
   "source": "zephyr",
   "source_url": "https://github.com/zephyrproject-rtos/zephyr",
   "scraper_version": "1.0.0",
-  "scraped_at": "2026-12-02T16:06:18.877410+00:00",
+  "scraped_at": "2027-01-01T14:44:56.452052+00:00",
   "stats": {
-    "sensor_count": 255,
-    "total_bindings": 519,
+    "sensor_count": 264,
+    "total_bindings": 533,
     "skipped_internal": 55,
-    "skipped_bus_variant": 76,
-    "skipped_no_measures": 32,
-    "kept_missing": 3,
-    "previous_sensor_count": null
+    "skipped_bus_variant": 77,
+    "skipped_no_measures": 33,
+    "kept_missing": 0,
+    "previous_sensor_count": 255
   },
-  "missed_scrapes": {
-    "bcm283xvcthermal": 2,
-    "emu": 2,
-    "tsen": 2
-  },
+  "missed_scrapes": {},
   "sensors": [
     {
       "id": "2smpb",
@@ -463,6 +459,26 @@
       "manufacturer": "Aosong"
     },
     {
+      "id": "ak09940a",
+      "name": "AK09940A",
+      "measures": [
+        "magnetic_field",
+        "temperature"
+      ],
+      "platforms": [
+        "zephyr"
+      ],
+      "urls": [
+        "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/asahi-kasei,ak09940a.html"
+      ],
+      "description": "Ultrahigh precision 3-axis TMR magnetometer with 18-bit output and a temperature sensor. See https://www.akm.com/global/en/products/tri-axis-magnetic-sensor/lineup-tri-axis-magnetic-sensor/ak09940a...",
+      "protocol": [
+        "i2c",
+        "spi"
+      ],
+      "manufacturer": "Asahi Kasei"
+    },
+    {
       "id": "ak8975",
       "name": "AK8975",
       "measures": [
@@ -698,20 +714,6 @@
       "manufacturer": "ams-OSRAM"
     },
     {
-      "id": "bcm283xvcthermal",
-      "name": "BCM283XVCTHERMAL",
-      "measures": [
-        "temperature"
-      ],
-      "platforms": [
-        "zephyr"
-      ],
-      "urls": [
-        "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/raspberrypi,bcm283x-vc-thermal.html"
-      ],
-      "description": "Raspberry Pi BCM283x SoC die-temperature sensor. The SoC temperature is read through the VideoCore firmware GET_TEMPERATURE property tag -- the same source as `vcgencmd measure_temp`. The sensor ow..."
-    },
-    {
       "id": "bh1730",
       "name": "BH1730",
       "measures": [
@@ -814,7 +816,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/bosch,bma4xx.html"
       ],
-      "description": "Bosch BMA4xx 3-axis acceleration sensors.",
+      "description": "Bosch BMA42x 3-axis acceleration sensors.",
       "protocol": [
         "i2c",
         "spi"
@@ -876,7 +878,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/bosch,bme680.html"
       ],
-      "description": "The BME680 is an integrated environmental sensor that measures temperature, pressure, humidity and air quality",
+      "description": "The BME680 is an integrated environmental sensor that measures temperature, pressure, humidity and air quality. The driver also supports the BME688 and BME690, detected at runtime from the variant ...",
       "protocol": [
         "i2c",
         "spi"
@@ -974,6 +976,7 @@
       "urls": [
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/bosch,bmi323.html"
       ],
+      "description": "BMI323 motion tracking device",
       "protocol": [
         "i2c",
         "spi"
@@ -1256,21 +1259,6 @@
       ],
       "description": "Maxim DS3231 I2C temperature sensor",
       "manufacturer": "Maxim"
-    },
-    {
-      "id": "emu",
-      "name": "EMU",
-      "measures": [
-        "temperature"
-      ],
-      "platforms": [
-        "zephyr"
-      ],
-      "urls": [
-        "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/silabs,emu-temp.html"
-      ],
-      "description": "Silicon Labs Series 2 EMU internal die temperature sensor. The Energy Management Unit (EMU) periodically samples the die temperature (every ~250 ms) and stores the result in EMU_TEMP. The value is ...",
-      "manufacturer": "Silicon Labs"
     },
     {
       "id": "ens160",
@@ -3358,6 +3346,25 @@
       "manufacturer": "Winsen"
     },
     {
+      "id": "mis2du12",
+      "name": "MIS2DU12",
+      "measures": [
+        "acceleration"
+      ],
+      "platforms": [
+        "zephyr"
+      ],
+      "urls": [
+        "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/st,mis2du12.html"
+      ],
+      "description": "STMicroelectronics MIS2DU12 3-axis accelerometer",
+      "protocol": [
+        "i2c",
+        "spi"
+      ],
+      "manufacturer": "STMicroelectronics"
+    },
+    {
       "id": "mlx90394",
       "name": "MLX90394",
       "measures": [
@@ -3370,6 +3377,25 @@
         "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/melexis,mlx90394.html"
       ],
       "description": "Melexis MLX90394 Magnetometer.",
+      "protocol": [
+        "i2c"
+      ],
+      "manufacturer": "Melexis"
+    },
+    {
+      "id": "mlx90632",
+      "name": "MLX90632",
+      "measures": [
+        "ir_temperature",
+        "temperature"
+      ],
+      "platforms": [
+        "zephyr"
+      ],
+      "urls": [
+        "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/melexis,mlx90632.html"
+      ],
+      "description": "Melexis MLX90632 Infrared Temperature Sensor.",
       "protocol": [
         "i2c"
       ],
@@ -3560,6 +3586,24 @@
       "manufacturer": "Texas Instruments"
     },
     {
+      "id": "opt4048",
+      "name": "OPT4048",
+      "measures": [
+        "color"
+      ],
+      "platforms": [
+        "zephyr"
+      ],
+      "urls": [
+        "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/ti,opt4048.html"
+      ],
+      "description": "TI OPT4048 high speed, high precision tristimulus XYZ color sensor.",
+      "protocol": [
+        "i2c"
+      ],
+      "manufacturer": "Texas Instruments"
+    },
+    {
       "id": "p3t1755",
       "name": "P3T1755",
       "measures": [
@@ -3594,6 +3638,24 @@
         "spi"
       ],
       "manufacturer": "PixArt"
+    },
+    {
+      "id": "pac193x",
+      "name": "PAC193X",
+      "measures": [
+        "current"
+      ],
+      "platforms": [
+        "zephyr"
+      ],
+      "urls": [
+        "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/microchip,pac193x.html"
+      ],
+      "description": "Microchip PAC1931/PAC1932/PAC1933/PAC1934 Power Monitor",
+      "protocol": [
+        "i2c"
+      ],
+      "manufacturer": "Microchip"
     },
     {
       "id": "pac194x",
@@ -3750,6 +3812,26 @@
       ],
       "description": "Hamamatsu S9706 Digital Color Sensor.",
       "manufacturer": "Hamamatsu"
+    },
+    {
+      "id": "scd30",
+      "name": "SCD30",
+      "measures": [
+        "co2",
+        "humidity",
+        "temperature"
+      ],
+      "platforms": [
+        "zephyr"
+      ],
+      "urls": [
+        "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/sensirion,scd30.html"
+      ],
+      "description": "Sensirion SCD30 NDIR CO2, humidity and temperature sensor module. The I2C address is 0x61. The bus runs at 100 kHz or slower and the controller must support clock stretching. Sensirion recommends 5...",
+      "protocol": [
+        "i2c"
+      ],
+      "manufacturer": "Sensirion"
     },
     {
       "id": "scd40",
@@ -4381,20 +4463,6 @@
       "manufacturer": "Texas Instruments"
     },
     {
-      "id": "tsen",
-      "name": "TSEN",
-      "measures": [
-        "temperature"
-      ],
-      "platforms": [
-        "zephyr"
-      ],
-      "urls": [
-        "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/bflb,tsen.html"
-      ],
-      "description": "TSEN is an internal input of the GPADC. It has no external pins: the analog front-end is shared with the general-purpose ADC and is switched into temperature-sense mode by the BFLB ADC driver when ..."
-    },
-    {
       "id": "tsicxx6",
       "name": "TSICXX6",
       "measures": [
@@ -4611,6 +4679,25 @@
       "manufacturer": "STMicroelectronics"
     },
     {
+      "id": "vl53l4cd",
+      "name": "VL53L4CD",
+      "measures": [
+        "distance",
+        "tof"
+      ],
+      "platforms": [
+        "zephyr"
+      ],
+      "urls": [
+        "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/st,vl53l4cd.html"
+      ],
+      "description": "ST VL53L4CD time-of-flight distance sensor (I2C).",
+      "protocol": [
+        "i2c"
+      ],
+      "manufacturer": "STMicroelectronics"
+    },
+    {
       "id": "vl53l5cx",
       "name": "VL53L5CX",
       "measures": [
@@ -4628,6 +4715,36 @@
         "i2c"
       ],
       "manufacturer": "STMicroelectronics"
+    },
+    {
+      "id": "vtm",
+      "name": "VTM",
+      "measures": [
+        "temperature"
+      ],
+      "platforms": [
+        "zephyr"
+      ],
+      "urls": [
+        "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/ti,vtm.html"
+      ],
+      "description": "TI Voltage and Thermal Management driver The VTM module provides thermal management capabilities including: - Multiple temperature sensors (up to 8), described as child nodes compatible with \"ti,vt...",
+      "manufacturer": "Texas Instruments"
+    },
+    {
+      "id": "vtmmonitor",
+      "name": "VTMMONITOR",
+      "measures": [
+        "temperature"
+      ],
+      "platforms": [
+        "zephyr"
+      ],
+      "urls": [
+        "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/ti,vtm-monitor.html"
+      ],
+      "description": "TI VTM temperature sensor instance Each child node of a \"ti,vtm\" node represents an individual temperature sensor with its own thresholds.",
+      "manufacturer": "Texas Instruments"
     },
     {
       "id": "wsenhids",

@@ -2,11 +2,11 @@
   "source": "micropython",
   "source_url": "https://raw.githubusercontent.com/mcauser/awesome-micropython/master/readme.md",
   "scraper_version": "1.0.0",
-  "scraped_at": "2026-12-02T16:06:16.238636+00:00",
+  "scraped_at": "2027-01-01T14:44:54.969755+00:00",
   "stats": {
     "sensor_count": 164,
     "kept_missing": 0,
-    "previous_sensor_count": null
+    "previous_sensor_count": 164
   },
   "missed_scrapes": {},
   "sensors": [
@@ -286,7 +286,7 @@
         "https://github.com/triplepoint/micropython_bme280_i2c",
         "https://github.com/neliogodoi/MicroPython-BME280"
       ],
-      "description": "BME280 sensor, target platform Pycom devices.",
+      "description": "Bosch BME280 temperature, humidity, and pressure sensor.",
       "description_is_library_title": true
     },
     {

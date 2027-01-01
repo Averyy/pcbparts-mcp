@@ -2,13 +2,13 @@
   "source": "circuitpython",
   "source_url": "https://raw.githubusercontent.com/adafruit/Adafruit_CircuitPython_Bundle/main/docs/drivers.rst",
   "scraper_version": "1.0.0",
-  "scraped_at": "2026-12-02T16:06:16.063507+00:00",
+  "scraped_at": "2027-01-01T14:44:54.828069+00:00",
   "stats": {
     "sensor_count": 129,
-    "total_entries_checked": 412,
+    "total_entries_checked": 416,
     "skipped_no_measures": 1,
     "kept_missing": 0,
-    "previous_sensor_count": null
+    "previous_sensor_count": 129
   },
   "missed_scrapes": {},
   "sensors": [

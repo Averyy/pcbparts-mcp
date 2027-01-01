@@ -2,14 +2,14 @@
   "source": "esphome",
   "source_url": "https://github.com/esphome/esphome",
   "scraper_version": "1.0.0",
-  "scraped_at": "2026-12-02T16:06:15.172280+00:00",
+  "scraped_at": "2027-01-01T14:44:54.531166+00:00",
   "stats": {
-    "sensor_count": 227,
-    "total_components_checked": 360,
+    "sensor_count": 228,
+    "total_components_checked": 368,
     "skipped_non_sensor": 94,
-    "skipped_no_measures": 19,
+    "skipped_no_measures": 26,
     "kept_missing": 0,
-    "previous_sensor_count": null
+    "previous_sensor_count": 227
   },
   "missed_scrapes": {},
   "sensors": [
@@ -748,7 +748,7 @@
         "esphome"
       ],
       "urls": [
-        "https://next.esphome.io/components/bq25820/"
+        "https://esphome.io/components/bq25820/"
       ],
       "protocol": [
         "i2c"
@@ -1414,7 +1414,7 @@
         "esphome"
       ],
       "urls": [
-        "https://next.esphome.io/components/sensor/gy39/"
+        "https://esphome.io/components/sensor/gy39/"
       ],
       "protocol": [
         "i2c"
@@ -1599,6 +1599,20 @@
       ],
       "i2c_address": [
         "0x1e"
+      ]
+    },
+    {
+      "id": "homematicip",
+      "name": "homematicip",
+      "measures": [
+        "current",
+        "voltage"
+      ],
+      "platforms": [
+        "esphome"
+      ],
+      "urls": [
+        "https://next.esphome.io/components/homematicip/"
       ]
     },
     {
@@ -2074,7 +2088,7 @@
         "esphome"
       ],
       "urls": [
-        "https://next.esphome.io/components/sensor/ld2451/"
+        "https://esphome.io/components/sensor/ld2451/"
       ],
       "protocol": [
         "uart"
@@ -4011,7 +4025,7 @@
         "esphome"
       ],
       "urls": [
-        "https://next.esphome.io/components/sensor/vl53l4cx/"
+        "https://esphome.io/components/sensor/vl53l4cx/"
       ],
       "protocol": [
         "i2c"
@@ -4028,7 +4042,7 @@
         "esphome"
       ],
       "urls": [
-        "https://next.esphome.io/components/sensor/vl6180x/"
+        "https://esphome.io/components/sensor/vl6180x/"
       ],
       "protocol": [
         "i2c"

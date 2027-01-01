@@ -2,16 +2,16 @@
   "source": "dfrobot",
   "source_url": "https://github.com/DFRobot",
   "scraper_version": "1.0.0",
-  "scraped_at": "2026-12-02T16:40:14.655581+00:00",
+  "scraped_at": "2027-01-01T15:14:58.125618+00:00",
   "stats": {
-    "sensor_count": 89,
-    "total_repos": 504,
-    "dfrobot_repos": 250,
+    "sensor_count": 90,
+    "total_repos": 510,
+    "dfrobot_repos": 251,
     "skipped_non_sensor": 105,
     "skipped_no_ic": 51,
-    "library_properties_fetched": 80,
+    "library_properties_fetched": 81,
     "kept_missing": 0,
-    "previous_sensor_count": null
+    "previous_sensor_count": 89
   },
   "missed_scrapes": {},
   "sensors": [
@@ -942,6 +942,16 @@
         "https://github.com/DFRobot/DFRobot_PAV3000"
       ],
       "description": "This is a driver library for an air velocity sensor."
+    },
+    {
+      "id": "peristalticpumpv2",
+      "name": "PeristalticPump_V2",
+      "measures": [],
+      "platforms": [],
+      "urls": [
+        "https://github.com/DFRobot/DFRobot_PeristalticPump_V2"
+      ],
+      "description": "DFRobot Peristaltic Pump with Servo and ESP32Servo."
     },
     {
       "id": "pt100",

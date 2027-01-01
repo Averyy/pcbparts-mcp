@@ -2,15 +2,17 @@
   "source": "benewake",
   "source_url": "https://en.benewake.com",
   "scraper_version": "1.0.0",
-  "scraped_at": "2026-12-02T19:58:49.322209+00:00",
+  "scraped_at": "2027-01-01T14:45:54.467387+00:00",
   "stats": {
-    "sensor_count": 21,
+    "sensor_count": 20,
     "total_pages_checked": 20,
-    "errors": 0,
-    "kept_missing": 0,
-    "previous_sensor_count": null
+    "errors": 1,
+    "kept_missing": 1,
+    "previous_sensor_count": 21
   },
-  "missed_scrapes": {},
+  "missed_scrapes": {
+    "hornrt": 1
+  },
   "sensors": [
     {
       "id": "hornrt",

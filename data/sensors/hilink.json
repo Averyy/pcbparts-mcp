@@ -2,14 +2,14 @@
   "source": "hilink",
   "source_url": "https://www.hlktech.net/index.php?id=product",
   "scraper_version": "1.0.0",
-  "scraped_at": "2026-12-02T18:21:29.244036+00:00",
+  "scraped_at": "2027-01-01T14:48:08.810931+00:00",
   "stats": {
-    "sensor_count": 40,
-    "total_products": 77,
+    "sensor_count": 41,
+    "total_products": 78,
     "skipped_non_sensor": 22,
     "errors": 0,
     "kept_missing": 0,
-    "previous_sensor_count": null
+    "previous_sensor_count": 40
   },
   "missed_scrapes": {},
   "sensors": [
@@ -373,6 +373,24 @@
       "description": "24GHz 24G millimeter wave vehicle speed measurement radar sensor module HLK-LD2415H remote speed measurement serial communication",
       "protocol": [
         "rs485",
+        "uart"
+      ],
+      "manufacturer": "Hi-Link",
+      "type": "radar"
+    },
+    {
+      "id": "ld2415l",
+      "name": "LD2415L",
+      "measures": [
+        "motion",
+        "radar"
+      ],
+      "platforms": [],
+      "urls": [
+        "https://www.hlktech.net/index.php?id=1654"
+      ],
+      "description": "24GHz Hi-Link 24G millimeter-wave vehicle speed feedback radar module LD2415L long-range speed measurement sensor serial communication",
+      "protocol": [
         "uart"
       ],
       "manufacturer": "Hi-Link",
