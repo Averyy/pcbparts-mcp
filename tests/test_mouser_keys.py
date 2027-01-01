@@ -283,22 +283,22 @@ class TestConfig:
 
 
 class TestSpillover:
-    async def test_counts_do_not_rotate_or_gate(self, make, clock):
+    async def test_requests_spread_evenly_and_counts_do_not_gate(self, make, clock):
         quotas = pool(clock, limit=2)
         fake = FakeMouser()
         m = make(quotas, fake)
         for i in range(6):
             assert "error" not in await m.get_part(f"PART{i}A", caller="203.0.113.7")
-        assert fake.used == [1] * 6
-        assert [q.status()["used_today"] for q in quotas.quotas] == [6, 0, 0]
+        assert fake.used == [1, 2, 3, 1, 2, 3]
+        assert [q.status()["used_today"] for q in quotas.quotas] == [2, 2, 2]
         assert quotas.callers._counts == {"203.0.113.7": 6}
         assert m._quota.retry_after() is None
         clock.now = MIDNIGHT
         assert "error" not in await m.get_part("PART7A")
-        assert fake.used[-1] == 1 and quotas.status()["used_today"] == 7
+        assert fake.used[-1] == 1 and quotas.quotas[0].status()["used_today"] == 3
         clock.now = MOUSER_RESET
         assert "error" not in await m.get_part("PART8A")
-        assert fake.used[-1] == 1 and quotas.status()["used_today"] == 1
+        assert fake.used[-1] == 1 and [q.status()["used_today"] for q in quotas.quotas] == [1, 0, 0]
 
     async def test_one_key_ignores_our_count(self, make, clock):
         m = make(pool(clock, n=1, limit=1), FakeMouser())
@@ -321,6 +321,7 @@ class TestSpillover:
 
     async def test_concurrent_refusals_advance_once(self, make, clock, caplog):
         quotas = pool(clock)
+        quotas.quotas[1]._count, quotas.quotas[2]._count = 5, 9  # both requests go out on key 1
         keys, both = [], asyncio.Event()
 
         async def handler(request):
@@ -362,8 +363,8 @@ class TestDailyRefusals:
         m = make(quotas, fake)
         assert (await m.get_part("LM358P"))["total"] == 1
         assert "error" not in await m.get_part("NE555P")
-        assert fake.used == [1, 2, 2]
-        assert [q.status()["used_today"] for q in quotas.quotas] == [1, 2, 0]
+        assert fake.used == [1, 2, 3]
+        assert [q.status()["used_today"] for q in quotas.quotas] == [1, 1, 1]
 
     async def test_every_key_refused_gives_the_existing_error(self, make, clock):
         quotas = pool(clock)
@@ -393,21 +394,32 @@ class TestDailyRefusals:
 
 
 class TestPerMinute:
-    async def test_one_budget_for_every_key(self, make, clock):
-        quotas = pool(clock, limit=2, per_minute=5)
+    async def test_each_key_has_its_own_cap(self, make, clock):
         fake = FakeMouser()
-        for key in KEYS[:2]:
-            fake.script(key, httpx.Response(200, json={"SearchResults": {"Parts": []}}),
-                        httpx.Response(403, json=DAILY_403))
-        m = make(quotas, fake)
-        for i in range(3):
+        m = make(pool(clock, per_minute=2), fake)
+        for i in range(6):
             assert "error" not in await m.get_part(f"PART{i}A")
-        assert fake.used == [1, 1, 2, 2, 3]
-        assert await m.get_part("PART5A") == {
-            "error": f"Mouser lookups are limited to 5 a minute on this shared server. Try again in 60 s.{ADVICE}"}
+        assert fake.used == [1, 2, 3, 1, 2, 3]
+        assert await m.get_part("PART6A") == {
+            "error": f"Mouser lookups are limited to 2 a minute on this shared server. Try again in 60 s.{ADVICE}"}
         clock.advance(60)
         assert "error" not in await m.get_part("PART6A")
-        assert fake.used == [1, 1, 2, 2, 3, 3]
+
+    async def test_mousers_minute_refusal_makes_the_keys_share_one_cap(self, make, clock):
+        fake = FakeMouser()
+        fake.script(KEYS[2], httpx.Response(403, json=MINUTE_403))
+        quotas = pool(clock, per_minute=2)
+        m = make(quotas, fake)
+        await m.get_part("PART0A")
+        await m.get_part("PART1A")
+        assert "limiting requests per minute" in (await m.get_part("PART2A"))["error"]
+        clock.advance(60)
+        assert "error" not in await m.get_part("PART3A")
+        assert "error" not in await m.get_part("PART4A")
+        assert "limited to 2 a minute" in (await m.get_part("PART5A"))["error"]
+        clock.now = MOUSER_RESET
+        for i in range(6):
+            assert "error" not in await m.get_part(f"NEXT{i}A")
 
     @pytest.mark.parametrize("refusal,wait", [
         (httpx.Response(403, json=MINUTE_403), 60),
@@ -426,7 +438,8 @@ class TestPerMinute:
         assert fake.used == [1, 2]  # not sent again on key 3
         clock.advance(wait)
         assert "error" not in await m.get_part("PART3A")
-        assert fake.used == [1, 2, 2]  # key 2 again: a minute's pause isn't its day
+        assert fake.used == [1, 2, 3]
+        assert quotas.quotas[1].status()["paused_until"] is None  # a minute's pause isn't key 2's day
 
     @pytest.mark.parametrize("first", ["daily", "minute"])
     @pytest.mark.parametrize("minute,wait", [
@@ -438,6 +451,7 @@ class TestPerMinute:
         order. Key 1's daily pause is the longer, but the minute's refusal still pauses every key:
         the pool mustn't send the next request on key 2 at once."""
         quotas = pool(clock, n=2)
+        quotas.quotas[1]._count = 9  # so both batches go out on key 1
         daily = httpx.Response(403, json=DAILY_403)
         replies = [daily, minute] if first == "daily" else [minute, daily]
         both_in, release = asyncio.Event(), asyncio.Event()
@@ -475,7 +489,7 @@ class TestRestart:
         path = tmp_path / "quota.json"
         before = DailyQuota("Mouser", 2, store=QuotaStore(path), clock=clock, day_start_hour=config.MOUSER_DAY_START_HOUR)
         assert before.check() is None and before.check() is None
-        assert pool(clock, limit=2, path=path).acquire() == (0, None)
+        assert [q.status()["used_today"] for q in pool(clock, path=path).quotas] == [2, 0, 0]
 
 
 class TestRedaction:
@@ -505,7 +519,7 @@ class TestRedaction:
     async def test_client_redacts_mousers_own_text(self, make, clock, monkeypatch, caplog):
         """part_lifecycle logs the client's errors without the tool's _redact."""
         body = {"Errors": [{"Code": "InvalidKey", "Message": f"Key {KEYS[1]} is not valid"}]}
-        quotas = pool(clock, limit=(1, 1000, 1000))
+        quotas = pool(clock, n=2)
         fake = FakeMouser()
         fake.script(KEYS[1], httpx.Response(200, json=body), httpx.Response(200, json=body))
         m = make(quotas, fake)
@@ -625,37 +639,30 @@ class TestServer:
                 assert set(status) == STATUS_KEYS
                 return status
 
-            for _ in range(3):
+            for _ in range(4):
                 quotas.acquire()
-            assert (await quota_status())["used_today"] == 3
             refuse(quotas, 0)
-            quotas.acquire()
             status = await quota_status()
             assert status["used_today"] == 1
-            # Each budget's own count and pause; the one the rotation uses now is in_use
+            # Each budget's own count and pause; the one the pool uses next is in_use
             assert [(b["used_today"], b["paused_until"] is not None, b["in_use"]) for b in status["budgets"]] == [
-                (3, True, False), (1, False, True), (0, False, False)]
+                (2, True, False), (1, False, True), (1, False, False)]
             refuse(quotas, 1)
-            assert (await quota_status())["used_today"] == 0
-            quotas.acquire()
             refuse(quotas, 2)
             status = await quota_status()
-            # All refused at once: the rotation's current key is tried first, and the top level is it
-            assert status["used_today"] == 3 and status["paused_until"] == "2026-11-18 21:00 UTC"
+            # All refused at once: the first is tried first, and the top level is it
+            assert status["used_today"] == 2 and status["paused_until"] == "2026-11-18 21:00 UTC"
             assert [b["in_use"] for b in status["budgets"]] == [True, False, False]
             public = json.dumps([status, quotas.acquire()[1]])
             assert not any(text in public for text in ("Mouser#", "key 2", "key 3", "3000", "2000", *KEYS))
 
-    def test_hourly_line_and_switch_log_name_the_key(self, clock, caplog):
-        clock.now = MIDNIGHT  # the log names the date the Mouser day began
+    def test_hourly_line_names_the_key(self, clock, caplog):
         quotas = pool(clock, limit=1)
         with caplog.at_level(logging.INFO, logger="pcbparts_mcp.cache"):
             for i in range(3):
                 quotas.acquire("203.0.113.7")
                 refuse(quotas, i)
             quotas.callers.flush()
-        assert [m for m in caplog.messages if "moved to" in m] == [
-            "Mouser requests moved to key 2 for the day starting 2026-11-18 06:00 UTC", "Mouser requests moved to key 3 for the day starting 2026-11-18 06:00 UTC"]
         assert caplog.messages[-1].endswith("3 from 1 IPs; top: 203.0.113.7 3 (key 2: 1, key 3: 1)")
 
 
@@ -680,7 +687,7 @@ class TestInvalidKey:
         assert all(q._paused_until == MOUSER_RESET for q in quotas.quotas)
         assert m.retry_after() == 1 and fake.used == [1, 2]
         clock.advance(1)
-        assert "error" not in await m.get_part("PART0A") and fake.used == [1, 2, 2]
+        assert "error" not in await m.get_part("PART0A") and fake.used == [1, 2, 1]
 
     async def test_an_extra_key_rejected_waits_for_the_next_day_and_the_request_moves_on(self, make, clock, caplog):
         quotas = pool(clock, limit=(1, 1000, 1000))
@@ -699,7 +706,7 @@ class TestInvalidKey:
         clock.now = MIDNIGHT
         await m.get_part("PART3A")
         await m.get_part("PART4A")
-        assert fake.used[-2:] == [3, 3]  # midnight does not change the current key
+        assert fake.used[-2:] == [3, 3]  # nor does midnight bring key 1 or 2 back
 
     async def test_the_last_key_rejected_gives_the_shared_daily_error(self, make, clock):
         quotas = pool(clock, n=2)

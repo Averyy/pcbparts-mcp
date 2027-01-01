@@ -7,7 +7,6 @@ import pytest
 
 from pcbparts_mcp import stats
 from pcbparts_mcp.cache import DailyQuota
-from pcbparts_mcp.config import DIGIKEY_CACHE_TTL, DIGIKEY_NOT_FOUND_TTL
 from pcbparts_mcp.digikey import DigiKeyClient, DigiKeyError
 
 
@@ -90,7 +89,6 @@ async def test_products_only_exact_mpn_is_normalized_and_cached(digikey):
     stored = client._store.get_answer("digikey", "209")[0]
     assert stored == {**result, "results": [
         {k: v for k, v in p.items() if k not in ("requested", "matched_by")} for p in result["results"]]}
-    assert DIGIKEY_CACHE_TTL == 86400
 
 
 @pytest.mark.parametrize("pn", ["AO3400A", "LM358DR", "NE555DR", "BSS138", "USBLC6-2SC6", "AMS1117-3.3", "SS34", "209"])
@@ -184,7 +182,6 @@ async def test_miss_has_cached_hint(digikey, keyword, pn):
     assert await client.get_part(pn) == result
     assert_keyword_request(fake, pn)
     assert client._store.get_answer("digikey", pn.upper())[0]["not_found"] is True
-    assert DIGIKEY_NOT_FOUND_TTL == 3 * 86400
 
 
 @pytest.mark.parametrize("pn", ["NOPE-ND", "nope-nd"])

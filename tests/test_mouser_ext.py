@@ -120,6 +120,19 @@ async def test_api_until_every_key_is_spent_then_ext_until_the_mouser_reset(hybr
     assert moves == ["Mouser lookups moved to ext (API day spent)", "Mouser lookups moved to the API"]
 
 
+async def test_ext_is_asked_only_for_parts_without_an_older_answer(hybrid):
+    h = hybrid("LM358P", "NE555P", api=("LM358P",), spent=False)
+    first = await h.client.get_part("LM358P", caller=CALLER)
+    h.clock.advance(8 * 86400)
+    h.api.script(KEYS[0], httpx.Response(403, json=DAILY_403))
+    assert await h.client.get_part("LM358P", caller=CALLER) == first
+    assert await h.client.get_part("LM358P", caller=CALLER) == first and h.ext.lookups == []
+    reply = await h.client.get_part("LM358P|NE555P", caller=CALLER)
+    assert [r["mfr_part_number"] for r in reply["results"]] == ["LM358P", "NE555P"]
+    assert reply["observed_at"] == first["observed_at"] and h.ext.lookups == ["NE555P"]
+    assert totals()["distributors"]["mouser"]["rate_limited"] == 0
+
+
 async def test_a_minute_pause_never_switches(hybrid):
     h = hybrid("LM358P", spent=False)
     h.api.script(KEYS[0], httpx.Response(403, json=MINUTE_403))

@@ -4023,7 +4023,7 @@ _SOFTWARE = re.compile(
     # An application built around the part ("Current monitor using the INA219 and an SSD1306 OLED",
     # "Air Quality monitor using PMS5003 sensor and WiPy") is not the part's own description
     # "control QMC5883L geomagnetic sensor." is what "MicroPython module for" leaves of a driver's line
-    r"SSD1306|OLED|WiPy|monitor\s+using)\b|^reading\b|^control\b|\ballows\s+reading\b", re.IGNORECASE,
+    r"SSD1306|OLED|WiPy|monitor\s+using|without\s+disabling\s+interrupts)\b|^reading\b|^control\b|\ballows\s+reading\b", re.IGNORECASE,
 )
 _BOARD_PROSE = re.compile(
     r"\b(?:boards?|shields?|breakouts?|development\s+kit|platform\s+for|"

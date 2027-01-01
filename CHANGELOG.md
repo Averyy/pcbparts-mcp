@@ -4,6 +4,21 @@ Notable changes to PCB Parts MCP, newest first.
 
 Versions follow semver. From 1.0.0, a change that can break an existing client only comes in a new major version, and its **Breaking** section lists what to check; before that, minor releases could do it too. Patch releases don't change tool names, arguments or reply fields, except where noted. Entries before 0.6.0 are brief; the commit history has the details. Each version is tagged `vX.Y.Z`; from 0.10.5 only minor and major versions are GitHub releases, with every entry since the last one as the notes (0.8.21 to 0.10.4: every version).
 
+## 1.0.1 (2027-01-01)
+
+### Changed
+
+- **`jlc_search`**: words for a spec without a part type (`green`, `bicolor`, `c0g`, `2x20`) are answered several times faster, with the same results.
+- **`jlc_find_alternatives`**: answers sooner, with the same results.
+- **`mouser_get_part`, `digikey_get_part`**: answers are kept equally long for both: 7 days for a part with 100 or more in stock, 3 days with less, 30 days when nothing is listed. `observed_at` gives an answer's age.
+- **`mouser_get_part`, `digikey_get_part`, `part_lifecycle`**: once a distributor's daily limit is used up, a kept answer up to 30 days old is given instead of an error.
+- **EasyEDA footprint checks**: the committed seed answers 11,275 more parts (626,059 in all).
+
+### Fixed
+
+- **`mouser_get_part`, `part_lifecycle`**: fewer Mouser lookups are refused in the busiest minutes of the day.
+- **`jlc_get_pinout`**: a part whose EasyEDA symbol is blank (C99101) is answered as having no symbol, not as an invalid EasyEDA response.
+
 ## 1.0.0 (2026-12-30)
 
 ### Added

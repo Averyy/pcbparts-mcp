@@ -1,6 +1,7 @@
 """Tests for EasyEDA pinout parsing."""
 
 import pytest
+from pcbparts_mcp import server
 from pcbparts_mcp.client import EasyEDAComponentNotFound
 from pcbparts_mcp.pinout import parse_easyeda_pins
 
@@ -151,6 +152,21 @@ class TestParsePins:
         pins = parse_easyeda_pins(data)
         assert [(p["number"], p["name"]) for p in pins] == [
             ("1", "UART1_TXD"), ("35", "VBAT"), ("61", "UART3_TXD"), ("68", "GNSS_ANT")]
+
+    async def test_blank_symbol_is_answered_as_no_symbol(self, monkeypatch):
+        """C99101 (XT30U-M): EasyEDA has a symbol with nothing drawn, reported as an invalid response."""
+        class Fake:
+            async def get_easyeda_component(self, uuid):
+                return {"title": "XT30U-M", "dataStr": {
+                    "canvas": "CA~1000~1000~#FFFFFF~yes~#CCCCCC~5~1000~1000~line~5~pixel~5~400~300",
+                    "shape": [], "BBox": {"x": 0, "y": 0, "width": 0, "height": 0}, "colors": []}}
+
+        async def from_database(lcsc, need_tiers=True):
+            return {"lcsc": lcsc, "model": "XT30U-M", "has_easyeda_footprint": True, "easyeda_symbol_uuid": "u"}
+
+        monkeypatch.setattr(server, "_client", Fake())
+        monkeypatch.setattr(server, "_part_from_database", from_database)
+        assert await server.jlc_get_pinout(lcsc="C99101") == {"error": "No EasyEDA symbol available for C99101"}
 
     def test_hidden_numeric_name(self):
         """PJ-320B (C18594): name text hidden and equal to the number."""

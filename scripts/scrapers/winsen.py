@@ -15,11 +15,14 @@ from urllib.parse import unquote
 import wafer
 
 from .common import (
+    RefusedPages,
     _previous_source,
     infer_measures,
+    is_refusal,
     make_sensor_entry,
     make_session,
     parse_supply_voltage,
+    raise_if_refused,
     write_source_json,
 )
 
@@ -182,6 +185,7 @@ def _discover_product_urls(session: wafer.SyncSession) -> list[str]:
     pending = list(CATEGORY_URLS)
     listings = set(pending)
     menu_found = False
+    refusal: Exception | None = None
     deadline = time.monotonic() + DISCOVERY_SECONDS  # the whole sensor scrape job has 60 minutes
     for attempt in (1, 2):
         failed = []
@@ -191,7 +195,13 @@ def _discover_product_urls(session: wafer.SyncSession) -> list[str]:
                 logger.warning(f"Category discovery passed {DISCOVERY_SECONDS}s; skipping {cat_url}")
                 failed.append(cat_url)
                 continue
-            text = _fetch_category(session, cat_url)
+            try:
+                text = _fetch_category(session, cat_url)
+            except Exception as e:
+                logger.warning(f"Failed to fetch category {cat_url}: {e}")
+                if is_refusal(e):
+                    refusal = e
+                text = None
             if text is None:
                 failed.append(cat_url)
                 continue
@@ -208,6 +218,8 @@ def _discover_product_urls(session: wafer.SyncSession) -> list[str]:
                        + (", retrying" if attempt == 1 else ": " + ", ".join(failed)))
         pending = failed
 
+    if refusal is not None and not seen:
+        raise refusal
     if not menu_found:
         logger.warning("No site menu found on Winsen's listing pages: only the fixed category list was read")
     logger.info(f"Discovered {len(seen)} unique product URLs from {len(listings)} listing pages")
@@ -246,11 +258,8 @@ def _menu_listing_links(text: str) -> list[str]:
 
 
 def _fetch_category(session: wafer.SyncSession, cat_url: str) -> str | None:
-    try:
-        resp = session.get(cat_url, timeout=60, attempt_timeout=20)
-    except Exception as e:
-        logger.warning(f"Failed to fetch category {cat_url}: {e}")
-        return None
+    resp = session.get(cat_url, timeout=60, attempt_timeout=20)
+    raise_if_refused(resp)
     if resp.status_code != 200:
         logger.warning(f"Category page {cat_url} returned {resp.status_code}")
         return None
@@ -857,7 +866,8 @@ def _page_problem(html: str) -> str | None:
 def _checked_page(session: wafer.SyncSession, url: str, html: str, earlier: dict | None) -> str | None:
     """The page to parse: `html`, or a refetched copy when `html` looks incomplete and the last
     scrape's record for it (`earlier`) has a supply or protocols it would lose. None (skip the page
-    and count an error, so write_source_json keeps that record) when the refetch is incomplete too.
+    and count an error, so write_source_json keeps that record) when the refetch is incomplete too;
+    a refused refetch raises.
     A page whose record had neither has nothing to lose and is parsed as it came."""
     problem = _page_problem(html)
     if problem is None:
@@ -867,9 +877,12 @@ def _checked_page(session: wafer.SyncSession, url: str, html: str, earlier: dict
         return html
     try:
         resp = session.get(url, timeout=15)
+        raise_if_refused(resp)
         again = resp.text if resp.status_code == 200 else None
         second = _page_problem(again) if again is not None else f"HTTP {resp.status_code}"
     except Exception as e:
+        if is_refusal(e):
+            raise
         again, second = None, f"fetch error: {e}"
     if again is not None and second is None:
         logger.info(f"Refetched a page that looked incomplete ({problem}): {url}")
@@ -904,6 +917,7 @@ def scrape_winsen(output_dir: Path) -> None:
     sensor_data: dict[str, dict] = {}  # sensor_id -> collected data
     skipped = 0
     errors = 0
+    refused = RefusedPages(len(product_urls))
     gone = []
     dead_links = []
 
@@ -911,6 +925,7 @@ def scrape_winsen(output_dir: Path) -> None:
         if (i + 1) % 50 == 0:
             logger.info(f"  Processing {i + 1}/{len(product_urls)}...")
 
+        page_id = _make_sensor_id(_extract_model_from_url(url))
         try:
             resp = session.get(url, timeout=15)
             # A last scrape's page that is gone isn't an error, nor is a listed one: Winsen's own menu
@@ -919,17 +934,18 @@ def scrape_winsen(output_dir: Path) -> None:
             if resp.status_code in (404, 410):
                 (gone if url in unlisted else dead_links).append(url)
                 continue
+            raise_if_refused(resp)
             if resp.status_code != 200:
                 logger.warning(f"HTTP {resp.status_code}: {url}")
                 errors += 1
                 continue
+            html = _checked_page(session, url, resp.text, earlier_by_url.get(url) or earlier_by_id.get(page_id))
         except Exception as e:
             logger.warning(f"Fetch error {url}: {e}")
             errors += 1
+            refused.add(e, url, page_id)
             continue
 
-        earlier = earlier_by_url.get(url) or earlier_by_id.get(_make_sensor_id(_extract_model_from_url(url)))
-        html = _checked_page(session, url, resp.text, earlier)
         if html is None:
             errors += 1
             continue
@@ -1025,5 +1041,6 @@ def scrape_winsen(output_dir: Path) -> None:
         "total_product_pages": len(product_urls),
         "skipped": skipped,
         "errors": errors,
+        "refused": refused.count,
     }
-    write_source_json("winsen", source_url, sensors, stats, output_dir)
+    write_source_json("winsen", source_url, sensors, stats, output_dir, refused=refused)

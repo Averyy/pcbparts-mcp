@@ -6,7 +6,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
 from check_scrape_status import check_status
-from scrapers.common import REMOVE_AFTER_MISSED_SCRAPES, make_sensor_entry, write_source_json
+from scrapers.common import (
+    REMOVE_AFTER_MISSED_SCRAPES, RefusedPages, SiteRefused, make_sensor_entry, write_source_json,
+)
 
 
 def _sensor(sensor_id: str, **kwargs) -> dict:
@@ -238,3 +240,28 @@ def test_a_scrape_that_found_nothing_keeps_the_baseline(tmp_path):
     assert data["stats"]["previous_sensor_count"] == 20
     assert check_status(status, tmp_path, keys=["src"]) == [
         "src: found 10 sensors, 50% fewer than the last scrape's 20 (max 15%): check the scraper"]
+
+
+def test_a_refused_page_holds_only_its_own_sensors(tmp_path):
+    """b has two pages and one is refused: b keeps its last record, c (gone) is still a miss, and next
+    month's drop check counts b as found."""
+    ids = [f"s{n:02}" for n in range(20)]
+    path = tmp_path / "src.json"
+
+    def month(found, refused=None, **changed):
+        if path.exists():
+            data = json.loads(path.read_text(encoding="utf-8"))
+            path.write_text(json.dumps({**data, "scraped_at": "2026-01-01T06:00:00+00:00"}), encoding="utf-8")
+        sensors = [_sensor(i, urls=[f"https://x/{i}-h", f"https://x/{i}-l"], **changed.get(i, {})) for i in found]
+        write_source_json("src", "https://example.com", sensors, {"sensor_count": len(sensors)}, tmp_path,
+                          links_gone=lambda urls: False, refused=refused)
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    first = month(ids, s01={"description": "High concentration"})
+    pages = RefusedPages(40)
+    for page in ("s01-h", "s02-h", "s02-l"):
+        assert pages.add(SiteRefused("403"), f"https://x/{page}")
+    data = month([i for i in ids if i not in ("s02", "s03")], pages, s01={"description": "Low concentration"})
+    assert data["sensors"] == first["sensors"] and data["missed_scrapes"] == {"s03": 1}
+    assert (data["stats"]["sensor_count"], data["stats"]["refused_sensors"]) == (17, 2)
+    assert month(ids[:17])["stats"]["previous_sensor_count"] == 19

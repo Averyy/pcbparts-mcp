@@ -6,7 +6,7 @@ from pathlib import Path
 
 import wafer
 
-from .common import make_sensor_entry, make_session, write_source_json
+from .common import RefusedPages, is_refusal, make_sensor_entry, make_session, raise_if_refused, write_source_json
 
 logger = logging.getLogger(__name__)
 
@@ -93,6 +93,7 @@ def _discover_products(session: wafer.SyncSession) -> list[tuple[str, str]]:
     for cat_path in CATEGORY_PAGES:
         try:
             resp = session.get(BASE_URL + cat_path, timeout=15)
+            raise_if_refused(resp)
             if resp.status_code != 200:
                 continue
             html = resp.text
@@ -118,6 +119,8 @@ def _discover_products(session: wafer.SyncSession) -> list[tuple[str, str]]:
                     all_products[url] = name
 
         except Exception as e:
+            if is_refusal(e):
+                raise
             logger.warning(f"Atlas Scientific {cat_path}: {e}")
 
     return sorted(all_products.items())
@@ -176,6 +179,7 @@ def scrape_atlas_scientific(output_dir: Path) -> None:
     # Prefer embedded-solutions URLs (have I2C/UART info) over ezo-complete
     sensors = []
     errors = 0
+    refused = RefusedPages(len(sensor_data))
 
     for sensor_id, data in sorted(sensor_data.items()):
         detail_url = data["urls"][0]
@@ -187,6 +191,7 @@ def scrape_atlas_scientific(output_dir: Path) -> None:
 
         try:
             resp = session.get(detail_url, timeout=15)
+            raise_if_refused(resp)
             if resp.status_code == 200:
                 html = resp.text
                 # Get meta description
@@ -199,6 +204,8 @@ def scrape_atlas_scientific(output_dir: Path) -> None:
             logger.warning(f"Atlas Scientific {sensor_id}: {e}")
             desc = None
             errors += 1
+            if refused.add(e, detail_url, sensor_id):
+                continue
 
         if desc and len(desc) > 200:
             desc = desc[:197] + "..."
@@ -222,5 +229,6 @@ def scrape_atlas_scientific(output_dir: Path) -> None:
         "total_products": len(products),
         "skipped": skipped,
         "errors": errors,
+        "refused": refused.count,
     }
-    write_source_json("atlas_scientific", source_url, sensors, stats, output_dir)
+    write_source_json("atlas_scientific", source_url, sensors, stats, output_dir, refused=refused)

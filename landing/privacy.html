@@ -216,7 +216,7 @@
         <main>
             <div class="zone">Legal</div>
             <h1>Privacy Policy</h1>
-            <p class="updated">Effective December 28, 2026</p>
+            <p class="updated">Effective January 1, 2027</p>
 
             <div class="summary">
                 <ul>
@@ -240,7 +240,7 @@
             <p>Parts of some answers are cached to keep the service fast and to stay within our suppliers' rate limits. Caches are keyed by the part number or search text and contain no IP address or other identifier:</p>
             <ul>
                 <li>JLCPCB, LCSC and EasyEDA answers are reused for up to 24 hours. They are held in memory only, so a server restart clears them.</li>
-                <li>Mouser and DigiKey answers (stock, prices and lifecycle) are stored on our server's disk by part number and reused for up to 3 days (up to 30 days when Mouser didn't have the part). They hold only the part numbers asked and the distributors' answers.</li>
+                <li>Mouser and DigiKey answers (stock, prices and lifecycle) are stored on our server's disk by part number and reused for up to 7 days (up to 30 days when they didn't have the part, or when a distributor's daily limit is used up). They hold only the part numbers asked and the distributors' answers.</li>
                 <li>Lifecycle statuses that Mouser and DigiKey state (for example active, not recommended for new designs, or obsolete) are stored on disk by manufacturer and part number for up to 90 days (a year when the status is obsolete), as are their answers that they don't list a part or give no usable status for it, and used to answer anyone who asks about that part. Each holds the part number, the manufacturer, the status, the distributor's wording and when it was checked.</li>
                 <li>EasyEDA answers about whether a part has a footprint are stored on disk with no fixed end date, since they rarely change. Each holds the part number, the answer, EasyEDA's symbol and footprint IDs, and when it was checked.</li>
                 <li>EasyEDA footprint pad positions, used to compare a replacement part's footprint with the original's, are stored on disk by footprint ID with no fixed end date, since footprints rarely change.</li>
@@ -313,7 +313,7 @@
                         <tr><td>In-memory answer caches</td><td>Reused for up to 24 hours; cleared on restart</td></tr>
                         <tr><td>On-disk EasyEDA footprint answers (part numbers, the answer, EasyEDA IDs, when checked; no user identifiers)</td><td>No fixed end date</td></tr>
                         <tr><td>On-disk EasyEDA footprint pads (footprint IDs and pad positions; no user identifiers)</td><td>No fixed end date</td></tr>
-                        <tr><td>On-disk Mouser and DigiKey answers (part numbers and the distributors' answers; no user identifiers)</td><td>Reused for up to 3 days (up to 30 when Mouser didn't have the part); expired entries deleted within an hour</td></tr>
+                        <tr><td>On-disk Mouser and DigiKey answers (part numbers and the distributors' answers; no user identifiers)</td><td>Reused for up to 7 days (up to 30 when they didn't have the part or a daily limit is used up); deleted within an hour of turning 30 days old</td></tr>
                         <tr><td>On-disk lifecycle statuses (part numbers, manufacturers, statuses, when checked; no user identifiers)</td><td>Up to 90 days (a year when the status is obsolete); expired entries deleted within an hour</td></tr>
                         <tr><td>Mouser and DigiKey daily lookup counts, pauses and recent daily-refusal episodes (no user identifiers)</td><td>Mouser's lookup counts reset at 06:00 UTC and DigiKey's at 00:00 UTC; pause state can remain until a later accepted request clears it. Recent refusal history is count-limited and may span multiple days, with no fixed expiry</td></tr>
                         <tr><td>Emails you send us</td><td>As long as needed to handle your request</td></tr>

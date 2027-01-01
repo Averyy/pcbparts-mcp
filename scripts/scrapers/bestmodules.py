@@ -14,7 +14,9 @@ from pathlib import Path
 
 import wafer
 
-from .common import infer_measures, make_sensor_entry, make_session, parse_supply_voltage, write_source_json
+from .common import (
+    RefusedPages, infer_measures, make_sensor_entry, make_session, parse_supply_voltage, raise_if_refused, write_source_json,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -459,6 +461,7 @@ def scrape_bestmodules(output_dir: Path) -> None:
 
     sensors = []
     errors = 0
+    refused = RefusedPages(len(product_urls))
     skipped = 0
 
     for i, url in enumerate(product_urls, 1):
@@ -467,6 +470,7 @@ def scrape_bestmodules(output_dir: Path) -> None:
 
         try:
             resp = session.get(url, timeout=20)
+            raise_if_refused(resp)
             if resp.status_code != 200:
                 logger.warning(f"Best Modules {url}: HTTP {resp.status_code}")
                 errors += 1
@@ -520,6 +524,7 @@ def scrape_bestmodules(output_dir: Path) -> None:
         except Exception as e:
             logger.warning(f"Best Modules {url}: {e}")
             errors += 1
+            refused.add(e, url)
 
     # Deduplicate by sensor_id (keep first seen, which has the canonical URL)
     seen = {}
@@ -540,5 +545,6 @@ def scrape_bestmodules(output_dir: Path) -> None:
         "total_pages_checked": len(product_urls),
         "skipped": skipped,
         "errors": errors,
+        "refused": refused.count,
     }
-    write_source_json("bestmodules", source_url, sensors, stats, output_dir)
+    write_source_json("bestmodules", source_url, sensors, stats, output_dir, refused=refused)

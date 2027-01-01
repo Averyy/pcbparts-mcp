@@ -6,7 +6,7 @@ from pathlib import Path
 
 import wafer
 
-from .common import attempt_cap, make_sensor_entry, make_session, write_source_json
+from .common import RefusedPages, attempt_cap, make_sensor_entry, make_session, raise_if_refused, write_source_json
 
 logger = logging.getLogger(__name__)
 
@@ -142,11 +142,13 @@ def scrape_benewake(output_dir: Path) -> None:
     session = make_session(15)
     sensors = []
     errors = 0
+    refused = RefusedPages(len(product_paths))
 
     for path in product_paths:
         url = BASE_URL + path
         try:
             resp = session.get(url, timeout=15)
+            raise_if_refused(resp)
             if resp.status_code != 200:
                 logger.warning(f"Benewake {path}: HTTP {resp.status_code}")
                 errors += 1
@@ -226,6 +228,7 @@ def scrape_benewake(output_dir: Path) -> None:
         except Exception as e:
             logger.warning(f"Benewake {path}: {e}")
             errors += 1
+            refused.add(e, url)
 
     # Deduplicate by sensor_id (keep first seen)
     seen = {}
@@ -242,5 +245,6 @@ def scrape_benewake(output_dir: Path) -> None:
         "sensor_count": len(sensors),
         "total_pages_checked": len(product_paths),
         "errors": errors,
+        "refused": refused.count,
     }
-    write_source_json("benewake", source_url, sensors, stats, output_dir)
+    write_source_json("benewake", source_url, sensors, stats, output_dir, refused=refused)

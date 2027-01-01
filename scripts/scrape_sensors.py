@@ -12,6 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 from scrapers import SCRAPERS
+from scrapers.common import is_refusal
 
 logger = logging.getLogger(__name__)
 
@@ -47,7 +48,7 @@ def main():
             fn(args.output)
         except Exception as e:
             logger.error(f"FAILED {name}: {e}")
-            statuses[key] = {"ok": False, "error": str(e)}
+            statuses[key] = {"ok": False, "error": str(e), "refused": is_refusal(e)}
             continue
         # A scraper can return without writing its output file (e.g. an empty
         # sitemap or an API call that quietly yields nothing) — the previous

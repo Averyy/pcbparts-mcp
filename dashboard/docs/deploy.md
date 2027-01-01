@@ -1,38 +1,48 @@
 # Running it online (stats.pcbparts.dev)
 
-The dashboard runs on the same VPS as `pcbparts-mcp`, as its own small container behind the existing Caddy, with a password.
+The dashboard runs on the same VPS as `pcbparts-mcp`, as its own small container
+behind the existing Caddy, with a password.
 
 ## How it ships
 
-- CI (`.github/workflows/docker-build.yml`) builds `ghcr.io/averyy/pcbparts-mcp-dashboard` from `dashboard/` next to the server's image, and `.github/workflows/tests.yml` runs its tests.
-- `docker-compose.yml` has a `pcbparts-dashboard` service: no published port (Caddy reaches `pcbparts-dashboard:8050` on the `web` network), a named volume `pcbparts-dashboard-data` for the SQLite store, 256 MB.
-- The deploy updates `pcbparts-mcp` first and the dashboard after it, separately: a failed pull or start of the dashboard never holds up the server.
-- The container refuses to start without `DASHBOARD_PASSWORD` (HTTP Basic auth, user `admin` unless `DASHBOARD_USER` is set).
-- It reads `https://pcbparts.dev/mcp/stats` and `/health` like any caller: one request an hour, far under the per-address limit, and `/mcp/stats` requests aren't tool calls. (Polling `http://pcbparts-mcp:8080` directly would need `pcbparts-mcp` added to the server's `MCP_ALLOWED_HOSTS`: fastmcp's host guard answers 421 to any other `Host` on every route.)
+- CI builds `ghcr.io/averyy/pcbparts-mcp-dashboard` from `dashboard/`
+  (`.github/workflows/docker-build.yml`) and tests it (`tests.yml`).
+- The `pcbparts-dashboard` service in `docker-compose.yml` is in the `dashboard`
+  profile, which the deploy sets; a plain `docker compose up -d` skips it. It has no
+  published port (Caddy reaches `pcbparts-dashboard:8050` on the `web` network) and
+  keeps its store on the `pcbparts-dashboard-data` volume.
+- The deploy updates `pcbparts-mcp` first, so a failed dashboard pull or start never
+  holds up the server.
+- It reads the public `/mcp/stats` and `/health` URLs. Polling
+  `http://pcbparts-mcp:8080` directly would need `pcbparts-mcp` in the server's
+  `MCP_ALLOWED_HOSTS`, or every request gets 421.
 
 ## One-time setup on the VPS
 
-1. DNS: an A (and AAAA, if the site has one) record for `stats.pcbparts.dev` pointing at the VPS.
-2. In `/root/pcbparts-mcp/.env` (already holds `STATS_TOKEN`), add:
-   ```
-   DASHBOARD_PASSWORD=<a long random password>
-   ```
-   Optional: `DASHBOARD_PROBLEMS_SINCE=<ISO time>` and `DASHBOARD_PROBLEMS_VERSION=<version>` to fix where problems start counting. Without them a new store counts problems from its first check, and the dashboard moves that point itself whenever `/health` reports a new version.
-3. Caddy: add a site block and reload Caddy.
+1. Point `stats.pcbparts.dev` at the VPS (an A record, and AAAA if the site has one).
+2. In `/root/pcbparts-mcp/.env`, which already holds `STATS_TOKEN`, add
+   `DASHBOARD_PASSWORD=<a long random password>` (the container won't start without
+   it). Optional: `DASHBOARD_PROBLEMS_SINCE` and `DASHBOARD_PROBLEMS_VERSION` fix where problems
+   start counting. Compose passes neither `DASHBOARD_USER` nor `POLL_MINUTES`
+   through, so the user is `admin` and it polls hourly.
+3. Add a Caddy site block and reload Caddy:
    ```
    stats.pcbparts.dev {
        reverse_proxy pcbparts-dashboard:8050
    }
    ```
-   Caddy gets the certificate on its own. Caddy's own `basic_auth` can be added in front as a second lock.
-4. After the first deploy with the dashboard, check the image is pullable: GitHub may create the new `pcbparts-mcp-dashboard` package as private. If the deploy log says "Usage dashboard image not pulled", make the package public (GitHub, Packages, package settings) or `docker login ghcr.io` on the VPS, then run `docker compose pull pcbparts-dashboard && docker compose up -d pcbparts-dashboard` in `/root/pcbparts-mcp`.
+4. GitHub may create the image package as private. If the deploy log says "Usage
+   dashboard image not pulled", make the package public or `docker login ghcr.io`,
+   then in `/root/pcbparts-mcp` run
+   `docker compose pull pcbparts-dashboard && docker compose up -d pcbparts-dashboard`.
 
-## Keeping the history collected so far (optional)
+## Copying a local history over (optional)
 
-A new store fetches the last 365 server days on its first poll; only the dashboard's own hourly snapshots would be missing. To keep them, copy a local store over once:
+A new store fetches the server's last 365 days on its first poll. Only a local
+store's hourly snapshots would be lost. To keep them:
 
-```
-# locally: a consistent copy of the store
+```sh
+# locally, in dashboard/
 sqlite3 data/dashboard.db ".backup /tmp/dashboard.db"
 scp /tmp/dashboard.db <vps>:/tmp/dashboard.db
 
@@ -40,17 +50,16 @@ scp /tmp/dashboard.db <vps>:/tmp/dashboard.db
 chmod 644 /tmp/dashboard.db
 docker compose stop pcbparts-dashboard
 docker compose run --rm --no-deps -v /tmp/dashboard.db:/import.db:ro --entrypoint sh pcbparts-dashboard \
-  -c 'cp /import.db /app/data/dashboard.db && chmod 600 /app/data/dashboard.db'
+  -c 'rm -f /app/data/dashboard.db-wal /app/data/dashboard.db-shm && cp /import.db /app/data/dashboard.db && chmod 600 /app/data/dashboard.db'
 docker compose up -d pcbparts-dashboard
 rm /tmp/dashboard.db
 ```
 
-Then stop the local copy (`pcbparts-dashboard serve`), so only one poller runs.
-
-## Load
-
-One Python process (about 30-40 MB), a SQLite file growing a few MB a year, and no work between polls except serving the page.
+The `rm -f` matters: stopping the container can leave a WAL file behind, and SQLite
+would replay it over the copied database. Afterwards stop the local `serve`, so only
+one poller runs.
 
 ## Backups
 
-The store keeps days the server has already dropped (the server keeps 365 days, and clears `tool_apps`, `latency` and `popular_terms` after 30). Back up the `pcbparts-dashboard-data` volume like `pcbparts-cache`.
+The store holds days the server has already dropped, so back up the
+`pcbparts-dashboard-data` volume like `pcbparts-cache`.

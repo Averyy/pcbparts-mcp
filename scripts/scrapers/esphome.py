@@ -7,6 +7,8 @@ import tempfile
 from pathlib import Path
 
 from .common import (
+    _previous_source,
+    command_error,
     make_sensor_entry,
     normalize_sensor_id,
     write_source_json,
@@ -320,7 +322,8 @@ def _esphome_docs_pages(branch: str, tmpdir: str) -> set[str]:
     """Return docs page paths on a docs branch, like "components/sensor/bme280".
 
     Lists the tree without downloading file contents. Returns an empty set when
-    the clone fails, so links fall back to the next site or the source tree.
+    the clone fails: scrape_esphome then keeps the last scrape's links, and a new
+    sensor's falls back to the next site or the source tree.
     """
     clone_dir = Path(tmpdir) / f"esphome-docs-{branch}"
     try:
@@ -553,7 +556,7 @@ def scrape_esphome(output_dir: Path) -> None:
             capture_output=True, text=True, timeout=120,
         )
         if result.returncode != 0:
-            raise RuntimeError(f"git clone failed: {result.stderr}")
+            raise command_error("git clone", result.stderr)
 
         components_dir = clone_dir / "esphome" / "components"
         ic_data, skipped, components_checked = scan_esphome_components(components_dir)
@@ -563,6 +566,10 @@ def scrape_esphome(output_dir: Path) -> None:
         }
         logger.info("ESPHome docs pages: " + ", ".join(
             f"{branch} {len(pages)}" for branch, pages in docs_pages.items()))
+
+        docs_refused = sum(not pages for pages in docs_pages.values())
+        last_urls = {s["id"]: s["urls"] for s in _previous_source(output_dir / "esphome.json")[0]
+                     if s.get("urls")} if docs_refused else {}
 
         # Build sensor entries — drop sensors with no measures
         sensors = []
@@ -581,6 +588,7 @@ def scrape_esphome(output_dir: Path) -> None:
                 protocol=sorted(agg["protocols"]),
                 i2c_address=sorted(agg["i2c_addresses"]),
             ))
+            sensors[-1]["urls"] = last_urls.get(sensors[-1]["id"]) or sensors[-1]["urls"]
 
         if skipped_no_measures:
             logger.info(f"Dropped {skipped_no_measures} sensors with no identifiable measures")
@@ -589,5 +597,7 @@ def scrape_esphome(output_dir: Path) -> None:
             "total_components_checked": components_checked,
             "skipped_non_sensor": skipped,
             "skipped_no_measures": skipped_no_measures,
+            "errors": docs_refused,
+            "refused": docs_refused,
         }
         write_source_json("esphome", source_url, sensors, stats, output_dir)

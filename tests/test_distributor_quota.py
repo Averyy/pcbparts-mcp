@@ -643,6 +643,10 @@ class TestServerWiring:
             pool.share_penalty(NOW + 60, "burst")
         monkeypatch.setattr(server, "_distributor_quotas", {name: pool})
         monkeypatch.setattr(server, "_digikey_client", None)
+        in_use = 1 if name == "mouser" and size > 1 else 0  # Mouser's next request goes to a less used key
+        budgets = [{"used_today": 1, "limit": 1000, "api_remaining": 999, "paused_until": None, "in_use": in_use == 0}]
+        budgets += [{"used_today": 0, "limit": 1000, "api_remaining": None, "paused_until": None,
+                     "in_use": in_use == number} for number in range(1, size)]
         expected = {"paused_until": "2026-10-16 21:16 UTC" if paused else None,
                     "resets_at": "2026-10-17 06:00 UTC" if name == "mouser" else "2026-10-17 00:00 UTC"}
         async with httpx.AsyncClient(transport=httpx.ASGITransport(app=server.create_app()),
@@ -658,12 +662,11 @@ class TestServerWiring:
                 assert response.status_code == 200
                 assert response.headers["cache-control"] == "private, no-store"
                 assert response.json()["distributor_quota"] == {name: {
-                    **expected, "used_today": 1, "limit": 1000, "api_remaining": 999,
+                    **expected, "used_today": budgets[in_use]["used_today"], "limit": 1000,
+                    "api_remaining": budgets[in_use]["api_remaining"],
                     "kept_across_restarts": False,
                     # share_penalty pauses the pool (the top level), not any budget's own pause
-                    "budgets": [{"used_today": 1, "limit": 1000, "api_remaining": 999, "paused_until": None,
-                                 "in_use": True}] + [{"used_today": 0, "limit": 1000, "api_remaining": None,
-                                                      "paused_until": None, "in_use": False}] * (size - 1),
+                    "budgets": budgets,
                 }}
                 assert "distributor_quota" in response.json()["about"]
                 assert "distributor_quota" not in response.json()["totals"]

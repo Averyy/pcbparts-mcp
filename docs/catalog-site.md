@@ -1,58 +1,77 @@
 # Catalog pages
 
+The `/parts/` pages: JLCPCB search, the Mouser and DigiKey guide and 16 reference parts.
+
 ## Local review
 
-Run `uv run python scripts/preview_site.py` from the repository root and open [the homepage](http://127.0.0.1:4321/) or [part search](http://127.0.0.1:4321/parts/). The preview binds to loopback. It uses the same database for the generated HTML and the search route. Supply `--db path/to/components.db` to inspect another build, or `--port` to change the port.
+```bash
+uv run python scripts/preview_site.py                  # http://localhost:4321/parts/ (--db, --port)
+uv run python scripts/build_site.py                    # only regenerate output/site/parts (same --db)
+uv run --no-project --offline python scripts/build_catalog_history.py   # local history index
+```
 
-Run `uv run python scripts/build_site.py` to regenerate just the static files in `output/site/parts`. This reads the existing database. Use the same `--db` for both commands. Reopen the preview against a new database after a catalog change.
+The history index needs a checkout with the last month of catalog commits. Without it, search shows only the current observation and guides fall back to their saved ones. `/parts/?q=C92489&history=C92489` opens a part with history.
 
-The catalog includes JLCPCB search, the Mouser and DigiKey guide and 16 reference parts. Open **History** on a result to inspect its observations, choose a 7, 14 or 31-day window or export CSV. A [direct link to BME280 history](http://127.0.0.1:4321/parts/?q=C92489&history=C92489) preserves the query and filters. History and filter URLs use the canonical search URL. Setup lives on [the homepage](https://pcbparts.dev/#setup).
+## Templates and shared files
 
-Run `uv run --no-project --offline python scripts/build_catalog_history.py` from a checkout with the last month of catalog commits to build the local history index. Run it again when those files change. The CI image build does this before building the static pages. With no index, search can show only the active observation. Guides fall back to their saved observations.
+- [layout.html](../catalog_site/layout.html) owns the document and metadata.
+- [header.inc](../catalog_site/header.inc) and [footer.inc](../catalog_site/footer.inc) are used by every page, including the homepage, design server, privacy and terms pages.
+- After editing those two, or `landing/home/home.css`, `home.js`, `chrome.css` or `chrome.js`, run `uv run python scripts/build_site.py --chrome`. It copies header and footer into `landing/` and stamps `?v=` versions so browsers never keep an old copy. `tests/test_catalog_site.py` fails when one is stale.
+- [component-header.inc](../catalog_site/component-header.inc) is the title and introduction; [supply.inc](../catalog_site/supply.inc) is the stock chart and quantity calculator.
+- [pages.toml](../catalog_site/pages.toml) holds URLs, search metadata, names, introductions, order codes and asset lists, used for navigation and search result links too. The lead is trusted editorial HTML. Stock and prices come from the catalog.
+- Each [page fragment](../catalog_site/pages/) places `{{intro}}` beside its own diagram. Page styles handle pin placement, drawings and interaction, so one theme covers everything from a TO-92 to a 41-pad module.
 
-## Component design
+## Theme
 
-All catalog pages inherit the [site palette](branding-style-guide.md#color-palette-and-themes) from [chrome.css](../landing/home/chrome.css). The system scheme applies until the visitor selects light or dark in the header. Keep `color-scheme` on the root so the saved `data-scheme` choice also applies to form controls, dialogs and drawings.
+- Pages use the [site palette](branding-style-guide.md#color-palette-and-themes). Keep `color-scheme` on the root so a saved `data-scheme` also reaches form controls, dialogs and drawings.
+- [shell.css](../catalog_site/assets/shell.css) maps catalog names onto it. Add catalog colours there as `light-dark()` pairs, and update the dark default, system-light and explicit-light fallbacks together.
+- Use CSS variables for labels, traces and grids, including in generated SVG. Keep physical materials (board masks, plated pads) fixed.
+- [stock-chart.js](../catalog_site/assets/stock-chart.js) redraws on a system or `data-scheme` change. Check both with a date selected, also in search history.
+- [component-theme.css](../catalog_site/assets/component-theme.css) loads last on reference pages and sets their type and spacing. Override per page under `.reference[data-page="driver"]`.
 
-[shell.css](../catalog_site/assets/shell.css) maps `--pcb` to the page background, `--paper` and `--surface` to the panel surface, and `--selected` to the green wash. Use `--silk` or `--ink` for primary text, `--soft` for copy, `--muted` for hints, `--bright` for links and stock, `--copper` for prices and focus, and `--rule` for dividers. Keep physical materials such as board masks and plated pads fixed. Use CSS variables for labels, traces and grids, including in generated SVG. Add catalog-specific colors as `light-dark()` pairs in the shell and update its dark default, system-light and explicit-light fallbacks together.
+## Page contracts
 
-[stock-chart.js](../catalog_site/assets/stock-chart.js) redraws the active chart when the system preference or the root `data-scheme` changes. Check both paths with a date selected, including in search history. Other inline drawings inherit the new colors directly.
+- Put board names and aliases that differ from the listing in `search_terms`. Search shows an exact guide match whether or not it is in stock, and never counts it in the results or CSV.
+- In [sensors.toml](../catalog_site/sensors.toml), keep model names, variants and pin headers in the same order, with paired model names separated by ` / `. The diagram picks the pad from the header order in [supermini.html](../catalog_site/pages/supermini.html).
+- Pair each selectable I²C address with its jumper instruction in `pages.toml`; choosing one also updates the copied YAML.
+- Each wiring guide includes its SVG from [drawings](../catalog_site/drawings). The build fails if the drawing's `data-signal` names don't match the wire destinations. A selectable variant uses its LCSC code on the header and the drawing.
+- A link with a non-default order code hides model-dependent sections until the selection matches. Without JavaScript the page names the static default.
 
-[component-theme.css](../catalog_site/assets/component-theme.css) loads last on pages with a `part` entry. It sets `--sans`, `--mono`, `--title-size`, `--max-width`, `--section-space`, `--column-gap` and `--radius` for the reference guides. The long ESP32 module name scales the shared heading size down. A single reference can override variables under `.reference[data-page="driver"]` or its own page key.
+## Data
 
-- [layout.html](../catalog_site/layout.html) owns the document and metadata. [header.inc](../catalog_site/header.inc) and [footer.inc](../catalog_site/footer.inc) are the header and footer of every page, including the homepage, design server, privacy and terms pages: after editing them, or `landing/home/home.css`, `home.js`, `chrome.css` or `chrome.js`, run `uv run python scripts/build_site.py --chrome`. It copies the header and footer into `landing/` and stamps a `?v=` content version on those four files' links there and in `layout.html`, so browsers never keep an old copy. `tests/test_catalog_site.py` fails when a page or a version is out of date. [component-header.inc](../catalog_site/component-header.inc) supplies the title and introduction. [supply.inc](../catalog_site/supply.inc) supplies the stock chart and quantity calculator.
-- [pages.toml](../catalog_site/pages.toml) holds the URLs, search metadata, display names, introductory text, order codes and asset lists. The builder uses the same entries for navigation and links from search results. Keep the lead as trusted editorial HTML. Stock and pricing come from the catalog.
-- Each [page fragment](../catalog_site/pages/) places `{{intro}}` alongside its own diagram. Page-specific styles handle pin placement, circuit drawings, responsive diagrams and interactive states. Keeping these separate lets a single theme cover a TO-92 transistor and a 41-pad module.
+- The scraper records daily stock and 1-piece price for the codes in `data/part_observations.json`. A sold-out day is 0 stock and no price; days before a listing or without a scrape are empty.
+- 90 days are kept and charts show up to 31. A failed recording leaves the last good file, and the next run fills the gap with nulls. If the file changed on `main` while the scrape ran, that day is skipped, so a hand edit can't block the data push.
+- The search route takes GET only, runs a strict search capped at 12 results a page and never calls distributors. Responses carry ETags; its cache is bounded and ends with the database.
+- The homepage keeps preset searches in memory for up to a day, and the server lets browsers cache those answers for a day.
+- The homepage usage figures come from `GET /mcp/usage` (`catalog_web.public_usage`, complete days only, computed once per UTC day). The HTML holds a copy for crawlers and visitors without JavaScript; refresh it now and then.
+- Pin mappings, diagrams and reference circuits are editorial. Check them against their linked sources before changing packages, manufacturers or board revisions.
 
-Use `search_terms` for board names or common aliases that differ from a listing. Search shows an exact guide match independently of inventory. A guide link never adds an item to the result count or CSV.
+## Publishing
 
-In [sensors.toml](../catalog_site/sensors.toml), keep model names, variants and optional pin headers in the same order. Separate paired model names with ` / `. The diagram uses the header order in [supermini.html](../catalog_site/pages/supermini.html) to place the selected pad. Pair each selectable I²C address with its jumper instruction in [pages.toml](../catalog_site/pages.toml). Selecting an address updates the instruction and the YAML that gets copied.
-
-Each wiring guide includes the corresponding SVG from [drawings](../catalog_site/drawings). The builder inserts common definitions from `materials.inc` into the drawing, validates the `data-signal` names against the wire destinations and includes any part-specific controls. A selectable variant uses its LCSC code on both the header and the drawing. The same diagram and event handlers are used in the enlarged view.
-
-Rebuild to see edits. Catalog CSS and script URLs change with their content. Multi-model links with a valid nondefault order code withhold model-dependent sections until the selection matches the URL. With scripting disabled the guide names the static default explicitly.
-
-The homepage's usage figures (total tool calls, daily active users, median response time) come from `GET /mcp/usage` when the page loads (`catalog_web.public_usage`, computed once per UTC day on the first request after midnight and cached by browsers until the next UTC midnight). It counts complete days only: calls on every UTC day the stats file keeps up to yesterday, the average of the newest seven complete Eastern days of estimated users, and the median latency bucket over the last seven complete UTC days. Headlines round down: calls to the 100,000 from a million (2,051,282 shows as 2M+, 2,100,000 as 2.1M+) and users to the 25 (996 shows as 975+). The HTML keeps a recent copy of every figure for crawlers and for visitors without JavaScript; refresh it now and then from the endpoint's reply, but nothing goes stale without it.
-
-The arc and catalog use the same search API. The homepage keeps only preset searches in memory, for up to a day. The server keeps its answers to them until the next database swap and lets browsers cache them for a day (`Cache-Control: private, max-age=86400`). Select the result count to carry the query into full search. The chart shows observed lows and highs. The change uses the first and last days of the selected window and shows a dash if either is missing or the starting value is zero.
-
-## Data and publication
-
-- The scraper records daily stock and single-unit pricing for the watched LCSC codes in `data/part_observations.json`. The initial history comes from published stock and price files. Dates before a listing appeared and days without a scrape have empty values. A day a part was sold out shows 0 stock and no price, in the history index and in this file: the part is in that day's `data/catalog/sold_out/` or, before those files existed (2026-11-19), left the in-stock list after an earlier snapshot listed it.
-- The recorder keeps 90 calendar days. The charts display up to 31. A failed recording step leaves the last good file in place. The next successful run fills any missed dates with nulls. If `data/part_observations.json` changed on `main` while the scrape ran, that day is skipped, so a hand edit can't stop the catalog data from being pushed.
-- Every website step is optional for the MCP server: a failed history index, page build or page copy leaves the server's image, deploy and release unaffected and the previous pages in place.
-- Docker builds the static pages after building `components.db`. The database supplies the latest stock, price, quantity breaks and their individual source dates. Some builds have no quantity breaks. The calculator is then unavailable. Changing a data file changes its asset version.
-- Deployment copies the generated directory from the server image to the static web root under `/parts/`, then copies `landing/`, so the homepage never links to pages that are not there yet. The homepage stays in `landing/index.html`. The reverse proxy serves the static pages and forwards `/mcp/catalog/search` and `/mcp/catalog/history` to the server.
-- The production Caddy block for pcbparts.dev (on the server, not in this repository) compresses every response except `/mcp`, `/mcp/` and `/health` (MCP replies and the health check pass through untouched), sends `Cache-Control: public, max-age=31536000, immutable` for any URL with a `v` query (the content-versioned assets and `pcbparts-og.jpg?v=N`) and `Cache-Control: no-cache` for every other path outside `/mcp*` and `/health`. The deploy copies `landing/` with `cp -rp`, so unchanged files keep their modification time and Caddy's ETag, and returning visitors get 304s. That relies on the `no-cache` rule: without it, browsers would cache old-dated homepage files for days, and the deploy should go back to `cp -r`.
-- The search and history routes read the same catalog. The history index stores daily observations by LCSC code and records the source date of each price. Chart lines break across missing observations. The browser search route accepts GET requests and uses strict catalog search, capped at 12 results per page. It revalidates results with ETags. Its response cache is bounded and expires with the process or a new database instance. It never calls distributors. The distributor page prepares a prompt for an MCP client. The LM358 guide draws the KiCad library pad geometry and TI pin assignments locally. Its copy buttons return library identifiers. It makes no model requests.
-- The pin mappings, diagrams and reference circuits are editorial content. Review them against their linked sources before changing packages, manufacturers or board revisions.
+- Every website step is optional for the MCP server: a failed history index, page build or page copy leaves the image, deploy and release unaffected, and the previous pages stay.
+- The Docker build makes the static pages after `components.db`. Without quantity breaks the calculator is unavailable.
+- Deploy puts the pages in the web root under `/parts/` first, then copies `landing/`, so the homepage never links to missing pages. The reverse proxy serves the static files and forwards `/mcp/catalog/search` and `/mcp/catalog/history` to the server.
+- The pcbparts.dev Caddy block lives on the server, not in this repository:
+  - It compresses everything except `/mcp`, `/mcp/` and `/health`.
+  - URLs with a `v` query get `Cache-Control: public, max-age=31536000, immutable`; other paths outside `/mcp*` and `/health` get `no-cache`.
+  - Deploy copies `landing/` with `cp -rp`, so unchanged files keep their ETag and return 304. This depends on `no-cache`: without it, go back to `cp -r`.
 
 ## Adding a reference
 
-1. Verify the manufacturer, package and drawing. For development boards, identify the exact board revision and distinguish the header pins from the underlying module pads. Use the actual order code for the object being priced.
-2. Add a section in `catalog_site/pages.toml` with a stable slug, descriptive title, hint and navigation group. The order within each group follows the file. Add a matching symbol to [parts.svg](../catalog_site/assets/parts.svg). The header and footer use the registry.
-3. Choose a shared template. [boards.toml](../catalog_site/boards.toml) defines board pins, interfaces and primary sources for the Nano and DevKitC. Both drawings use a top view with USB at the bottom. The SuperMini uses its own USB-at-top drawing and the same controls. [sensors.toml](../catalog_site/sensors.toml) supplies ESPHome projects, wiring, entities, notes and exact catalog variants. Check snippets using ESPHome with a matching ESP32-C3 node. The TO-92 drawing is shared by the two emitter-first transistors. Other references use a matching page fragment and include the shared heading.
-4. For stock and price charts, add real observations and exact part identity to `data/part_observations.json`. Include the order codes and a default supply code in the registry. Projects in the sensor template derive both from their variants. A URL with `?part=` selects a variant. Each page loads only its own history series.
-5. Add the canonical URL to `landing/sitemap.xml`. The search sidebar is a curated selection. Keep filters and pin selections on the same canonical page.
+1. Verify manufacturer, package and drawing. For a development board, identify the exact revision and separate header pins from module pads. Price the actual order code.
+2. Add a section to `pages.toml` with a stable slug, title, hint and navigation group (file order sets the order in a group), and a matching symbol in [parts.svg](../catalog_site/assets/parts.svg).
+3. Choose a template:
+   - [boards.toml](../catalog_site/boards.toml): board pins, interfaces and primary sources (Nano, DevKitC; top view, USB at the bottom). The SuperMini drawing has USB at the top.
+   - [sensors.toml](../catalog_site/sensors.toml): ESPHome projects, wiring, entities, notes and exact variants. Check snippets with ESPHome and a matching ESP32-C3 node.
+   - Otherwise a page fragment with the shared heading. The two emitter-first transistors share one TO-92 drawing.
+4. For charts, add real observations and exact part identity to `data/part_observations.json`, and the order codes and default supply code to the registry. `?part=` selects a variant.
+5. Add the canonical URL to `landing/sitemap.xml`. The search sidebar is a curated selection.
 
-Check the site build and search routes with `uv run python -m pytest tests/test_catalog_site.py tests/test_catalog_web.py -q`. Run `node --test tests/catalog_browser.cjs` with Playwright and WebKit available and a local preview populated with BME280 history. The browser check uses port 4321 or `PREVIEW_URL`. Test link sharing, board diagrams, sensor configurations and price variants in WebKit and Chromium before release.
+## Checks
+
+```bash
+uv run python -m pytest tests/test_catalog_site.py tests/test_catalog_web.py -q
+node --test tests/catalog_browser.cjs     # Playwright with WebKit, preview with BME280 history, port 4321 or PREVIEW_URL
+```
+
+Before a release, test link sharing, board diagrams, sensor configurations and price variants in WebKit and Chromium.

@@ -206,22 +206,21 @@ class TestBudgets:
         quotas[0].pause(NOW + 3600, "daily")  # the first one's day is over
         pool.acquire()
         status = pool.status()
+        after = 1 if cls is QuotaPool else 2  # Mouser's next request goes to the less used key
         assert status["budgets"] == [
             {"used_today": 0, "limit": 2, "api_remaining": 17, "paused_until": "2026-11-27 15:05 UTC", "in_use": False},
-            {"used_today": 1, "limit": 2, "api_remaining": None, "paused_until": None, "in_use": True},
-            {"used_today": 0, "limit": 2, "api_remaining": None, "paused_until": None, "in_use": False}]
-        assert status["used_today"] == 1  # the top level stays the one in use
+            {"used_today": 1, "limit": 2, "api_remaining": None, "paused_until": None, "in_use": after == 1},
+            {"used_today": 0, "limit": 2, "api_remaining": None, "paused_until": None, "in_use": after == 2}]
+        assert status["used_today"] == status["budgets"][after]["used_today"]  # the top level is the one in use
         for quota in quotas[1:]:
             quota.pause(NOW + 3600, "daily")
         status = pool.status()
-        # Every day spent, all ending together: the one the pool tries first then (for Mouser, the
-        # rotation's current key, the one just used)
-        assert [b["in_use"] for b in status["budgets"]] == ([True, False, False] if cls is QuotaPool
-                                                             else [False, True, False])
+        # Every day spent, all ending together: the one the pool tries first then
+        assert [b["in_use"] for b in status["budgets"]] == [True, False, False]
         assert status["paused_until"] == "2026-11-27 15:05 UTC"
-        assert status["used_today"] == (0 if cls is QuotaPool else 1)  # the top level is the same budget
+        assert status["used_today"] == 0  # the top level is the same budget
         clock.now = NOW + 3600
-        assert pool.acquire()[0] == (0 if cls is QuotaPool else 1)
+        assert pool.acquire()[0] == 0
 
 
 def refuse_mouser(pool, index, sent_count=1):

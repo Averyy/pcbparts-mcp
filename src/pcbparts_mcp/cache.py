@@ -543,7 +543,6 @@ class DailyQuota:
         self._shared_paused_until = 0.0
         self._shared_pause_reason = ""
         self._daily_refusals: list[dict[str, Any]] = []  # private history, kept across UTC days
-        self._mouser_state: dict[str, Any] = {}  # private current key index; unused by DigiKey
         self.callers = CallerTally(name, clock)  # who sent them, logged hourly
         if store is not None:
             self._load(store.get(self._store_key))
@@ -564,8 +563,6 @@ class DailyQuota:
 
     def _load(self, state: dict) -> None:
         self._daily_refusals = self._clean_daily_refusals(state.get("daily_refusals"))
-        if isinstance(state.get("mouser"), dict):
-            self._mouser_state = {"current": state["mouser"].get("current", 0)}
         try:
             dates = [self._date.isoformat()]
             # Before the first reset after upgrade, old UTC-day labels can be one day ahead.
@@ -626,7 +623,6 @@ class DailyQuota:
                 "shared_paused_until": self._shared_paused_until,
                 "shared_pause_reason": self._shared_pause_reason,
                 "daily_refusals": self._daily_refusals,
-                **({"mouser": self._mouser_state} if self._mouser_state else {}),
             })
 
     def _maybe_reset(self) -> None:
@@ -888,15 +884,14 @@ class QuotaPool:
 
     def retry_after(self, caller: str | None = None) -> int | None:
         """Whole seconds until acquire() can let a request out (a shared penalty, every app's day,
-        the shared minute or caller's day), or None when one may go now."""
+        the minute cap or caller's day), or None when one may go now."""
         now = self._first.now()
         if self.address_error(caller):
             return math.ceil(_next_utc_midnight(now) - now)
-        waits = [self._penalty()[0] - now]
-        if self._active_index() is None:
+        index = self._active_index()
+        waits = [self._penalty()[0] - now, self._minute_wait(index)]
+        if index is None:
             waits.append(min(self._daily_reset_at(q) for q in self.quotas) - now)
-        if self._minute is not None:
-            waits.append(self._minute.wait_seconds())
         wait = max(waits)
         return math.ceil(wait) if wait > 0 else None
 
@@ -912,26 +907,32 @@ class QuotaPool:
             return None, error
         index = self._active_index()
         assert index is not None
-        if self._minute is not None and not self._minute.try_acquire():
+        if not self._take_minute(index):
             self.last_refusal_cause = "minute_cap"
             return None, {"error": f"{self._first._name} lookups are limited to {self._per_minute} a minute on this shared server. "
-                                   f"Try again in {math.ceil(self._minute.wait_seconds())} s.{self._first._advice()}"}
+                                   f"Try again in {math.ceil(self._minute_wait(index))} s.{self._first._advice()}"}
         quota = self.quotas[index]
         quota._count += 1
         quota._save()
         if check_address and self.address_daily is not None:
             self.address_daily.record(caller)
         self.callers.record(caller, index)
-        if index and self._switched_day.get(index) != quota._date:
-            day = (f"the day starting {quota._date} {quota._day_start_hour:02d}:00 UTC"
-                   if self._unit == "key" else f"{quota._date} UTC")
-            logger.info(f"{quota._name} requests moved to {self._unit} {index + 1} for {day}")
+        if self._unit == "app" and index and self._switched_day.get(index) != quota._date:
+            logger.info(f"{quota._name} requests moved to app {index + 1} for {quota._date} UTC")
             self._switched_day[index] = quota._date
         return index, None
 
-    def mark_sent(self) -> None:
-        """Call right before sending the request acquire() just reserved, with no await between:
-        the rolling minute then counts from the send, after any slow save or log write."""
+    def _minute_wait(self, index: int | None) -> float:
+        """Seconds until the per-minute cap lets a request out on this quota (None: on any)."""
+        return self._minute.wait_seconds() if self._minute is not None else 0.0
+
+    def _take_minute(self, index: int) -> bool:
+        """Count a request on this quota toward the per-minute cap, or return False at the cap."""
+        return self._minute is None or self._minute.try_acquire()
+
+    def mark_sent(self, index: int = 0) -> None:
+        """Call right before sending the request acquire() just reserved on this quota, with no
+        await between: the rolling minute then counts from the send, after any slow save or log write."""
         if self._minute is not None:
             self._minute.restamp_newest()
 
@@ -953,18 +954,13 @@ class QuotaPool:
                 app._shared_paused_until, app._shared_pause_reason = until, reason
                 app._save()
 
-    def _next_order(self) -> list[int]:
-        """The quotas in the order _active_index() tries them."""
-        return list(range(len(self.quotas)))
-
     def _next_index(self) -> tuple[int, bool]:
         """The quota the pool will use next, and whether it may be used now: the active one, else,
-        with every day spent, the one whose day or pause ends first (ties: the order
-        _active_index() tries them in, which then picks it)."""
+        with every day spent, the one whose day or pause ends first (ties: pool order)."""
         index = self._active_index()
         if index is not None:
             return index, True
-        order = self._next_order()
+        order = range(len(self.quotas))
         usable = [i for i in order if self.quotas[i]._limit] or order
         return min(usable, key=lambda i: self._daily_reset_at(self.quotas[i])), False
 
@@ -985,38 +981,72 @@ class QuotaPool:
 
 
 class MouserKeyPool(QuotaPool):
-    """Sticky rotation using each key's pause as its next try; counts are telemetry unless zero."""
+    """Spreads requests evenly over the keys whose day isn't spent, each with its own per-minute cap,
+    so they all still have requests left at the busiest hour. Each key's pause is its next try;
+    counts are telemetry unless zero."""
 
     def __init__(self, quotas: list[DailyQuota], per_minute: int | None = None,
                  address_daily: AddressDailyQuota | None = None):
         super().__init__(quotas, per_minute=per_minute, unit="key", address_daily=address_daily)
-        current = self._first._mouser_state.get("current", 0)
-        self._current = current if type(current) is int and 0 <= current < len(quotas) else 0
+        self._key_minutes = [SlidingWindowBudget(self._per_minute, 60, self._first.now) if self._per_minute else None
+                             for _ in quotas]
+        self._one_minute_until = 0.0
         self._checks: dict[int, tuple[float, float | None, bool]] = {}
-        self._save_rotation()
-
-    def _save_rotation(self) -> None:
-        self._first._mouser_state = {"current": self._current}
-        self._first._save()
 
     def _active_index(self) -> int | None:
-        for offset in range(len(self.quotas)):
-            index = (self._current + offset) % len(self.quotas)
-            quota = self.quotas[index]
+        """The usable key that can send soonest, then the one with the fewest requests today. A
+        doubtful one comes after the others."""
+        usable = []
+        for index, quota in enumerate(self.quotas):
             quota._maybe_reset()
             if quota._limit and quota.now() >= self._daily_reset_at(quota):
-                if index != self._current:
-                    self._current = index
-                    self._save_rotation()
-                return index
-        return None
+                usable.append((self._minute_wait(index), self._doubtful(quota), quota._count, index))
+        return min(usable)[-1] if usable else None
+
+    @staticmethod
+    def _doubtful(quota: DailyQuota) -> bool:
+        """Whether Mouser rejected the key as invalid, or refused it earlier this Mouser day and
+        hasn't accepted it since (another program may be using it). A refusal in the day's first 60
+        seconds belongs to the day before, as in refuse_daily()."""
+        if quota._pause_reason == "invalid_key":
+            return True
+        episode = quota._daily_refusals[-1] if quota._daily_refusals else None
+        return (episode is not None and episode["resumed_at"] is None
+                and quota.next_reset(episode["last_refused_at"] - 60) == quota.next_reset())
+
+    def _minute_wait(self, index: int | None) -> float:
+        if self._minute is None or index is None:
+            return 0.0
+        shared = self._first.now() < self._one_minute_until
+        return (self._minute if shared else self._key_minutes[index]).wait_seconds()
+
+    def _take_minute(self, index: int) -> bool:
+        if self._minute is None:
+            return True
+        if self._minute_wait(index) > 0:
+            return False
+        self._minute.record()
+        self._key_minutes[index].record()
+        return True
+
+    def mark_sent(self, index: int = 0) -> None:
+        super().mark_sent(index)
+        if self._minute is not None:
+            self._key_minutes[index].restamp_newest()
+
+    def share_penalty(self, until: float, reason: str) -> None:
+        """Mouser refusing for its minute while the keys together sent more than one key's cap means
+        it counts them together: they share one cap for the rest of the Mouser day."""
+        super().share_penalty(until, reason)
+        now = self._first.now()
+        if (reason == "burst" and self._minute is not None and now >= self._one_minute_until
+                and self._minute.used > self._per_minute):
+            self._one_minute_until = self._first.next_reset()
+            logger.warning(f"{self._first._name} refused for its per-minute limit: holding to "
+                           f"{self._per_minute} a minute until {_utc_text(self._one_minute_until)}")
 
     def _daily_reset_at(self, quota: DailyQuota) -> float:
         return quota._paused_until if quota._limit else quota.next_reset()
-
-    def _next_order(self) -> list[int]:
-        """Rotation order from the current key, as _active_index() tries them."""
-        return [(self._current + offset) % len(self.quotas) for offset in range(len(self.quotas))]
 
     def checking(self) -> bool:
         """Whether a daily-reset check still holds a key while awaiting its reply."""
@@ -1024,9 +1054,9 @@ class MouserKeyPool(QuotaPool):
                    for index, q in enumerate(self.quotas))
 
     def nearly_spent(self) -> bool:
-        """Whether at most one key can still send today, with half its day or less left."""
-        usable = [q for q in self.quotas if q._limit and q.now() >= self._daily_reset_at(q)]
-        return not usable or (len(usable) == 1 and usable[0].remaining <= usable[0]._limit // 2)
+        """Whether all the keys together have half of one key's day or less left."""
+        left = sum(q.remaining for q in self.quotas if q._limit and q.now() >= self._daily_reset_at(q))
+        return left <= max(q._limit for q in self.quotas) // 2
 
     def pause_cause(self) -> str | None:
         cause = super().pause_cause()
@@ -1070,13 +1100,7 @@ class MouserKeyPool(QuotaPool):
         if quota._pause_reason == "checking" and (accepted or quota._paused_until == token[0] + 60):
             quota._paused_until, quota._pause_reason = quota.now(), "daily_unknown"
             quota._save()
-        if accepted:
-            resumed = quota.clear_expired_pause()
-            if self._current != index:
-                self._current = index
-                self._save_rotation()
-            return resumed
-        return None
+        return quota.clear_expired_pause() if accepted else None
 
     def refuse_daily(self, index: int, token: tuple[float, float | None, bool], sent_count: int) -> bool:
         if self._checks.get(index) == token:
@@ -1090,9 +1114,6 @@ class MouserKeyPool(QuotaPool):
             until = quota.now() + 3600
         quota._paused_until, quota._pause_reason = 0.0, ""
         quota.pause_daily_unknown_reset(until, sent_at=token[0], sent_count=sent_count)
-        if self._current == index:
-            self._current = (index + 1) % len(self.quotas)
-        self._save_rotation()
         return True
 
 
@@ -1122,6 +1143,12 @@ class SlidingWindowBudget:
         self._sent.append(now)
         return True
 
+    def record(self) -> None:
+        """Count one request, even past the limit."""
+        now = self._clock()
+        self._prune(now)
+        self._sent.append(now)
+
     def restamp_newest(self) -> None:
         """Move the newest request's time to now: it goes out later than it was recorded (after a
         synchronous save), and the window must count from when it actually leaves."""
@@ -1139,7 +1166,7 @@ class SlidingWindowBudget:
         self._prune(now)
         if len(self._sent) < self._limit:
             return 0.0
-        return self._sent[0] + self._window - now
+        return self._sent[len(self._sent) - self._limit] + self._window - now
 
     def report_due(self) -> bool:
         """True at most once per window, so running out can be logged without flooding the log."""

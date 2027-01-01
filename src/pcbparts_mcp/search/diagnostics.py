@@ -71,7 +71,8 @@ def diagnose_empty(db: Any, query: str | None, plan: dict, strict: bool = True,
     conn.set_progress_handler(interrupted,1000)
     try:
         engine = SearchEngine(conn, db._subcategories, db._categories, db._subcategory_name_to_id,
-                              db._category_name_to_id, db._category_to_subcategories)
+                              db._category_name_to_id, db._category_to_subcategories,
+                              attribute_subcategories=db.attribute_subcategories())
         engine.diagnostic_deadline = deadline
         engine.count_only = True
         engine.diagnostic_rows_remaining = DIAGNOSTIC_POST_ROWS

@@ -7,6 +7,7 @@ import heapq
 import logging
 import math
 import re
+import sqlite3
 import time
 from datetime import datetime, timezone
 from typing import Any, Awaitable, Callable, Literal
@@ -343,6 +344,7 @@ class JLCPCBClient:
         self._alternative_price_tiers: Callable[[list[str]], dict[str, str]] | None = None
         self._price_tiers_as_of: str | None = None
         self._subcategory_parts: Callable[..., list[dict[str, Any]]] | None = None
+        self._snapshot_part: Callable[[str], dict[str, Any] | None] | None = None
         # lcsc -> answer that replaces an older store or seed answer in this process: a re-check
         # marker once the part's symbol UUID stopped working, then the live answer if the store
         # couldn't take it. Only parts whose UUID stopped working, so it stays small.
@@ -596,6 +598,10 @@ class JLCPCBClient:
     def set_subcategory_parts(self, lookup: Callable[..., list[dict[str, Any]]]) -> None:
         """Use every maker's parts for RF similar parts (ComponentDatabase.subcategory_parts)."""
         self._subcategory_parts = lookup
+
+    def set_snapshot_part(self, lookup: Callable[[str], dict[str, Any] | None]) -> None:
+        """Start find_alternatives' search from the snapshot's part (ComponentDatabase.get_part_snapshot)."""
+        self._snapshot_part = lookup
 
     def set_alternative_price_tiers(
         self, lookup: Callable[[list[str]], dict[str, str]], as_of: str | None,
@@ -1869,6 +1875,58 @@ class JLCPCBClient:
         stage["fetched"] = sum(1 for _, status in fetched.values() if status == "fetched")
         return stage, pin1
 
+    def _alternative_search_params(self, original: dict[str, Any], *, limit: int, min_stock: int,
+                                   same_package: bool, footprint_filter: bool) -> dict[str, Any]:
+        """find_alternatives' live search: the part's subcategory with its primary value, or its maker
+        for a type without rules."""
+        subcategory_name = original.get("subcategory")
+        rules = COMPATIBILITY_RULES.get(subcategory_name) if subcategory_name else None
+        is_supported = rules is not None
+        primary_attr = rules.get("primary") if rules else None
+        primary_value = original.get("specs", {}).get(primary_attr) if primary_attr else None
+
+        # Build search params - fetch extra for filtering
+        # Higher multiplier when same_package=True since we post-filter by package
+        # (need more candidates to find matching package variants)
+        search_multiplier = 5 if is_supported else 3
+        if same_package:
+            search_multiplier = 10  # More candidates for package filtering
+        search_params: dict[str, Any] = {
+            "min_stock": min_stock,
+            "sort_by": "quantity",  # Best availability first
+            "limit": limit * search_multiplier + (20 if footprint_filter else 0),
+            "library_type": "all",  # Don't filter here - let scoring prioritize
+        }
+
+        # Add primary spec as query for more relevant results
+        # Skip generic/unhelpful values that return no results
+        GENERIC_VALUES = {"Others", "Other", "-", "N/A", "None", ""}
+        if primary_value and primary_value not in GENERIC_VALUES:
+            search_params["query"] = primary_value
+        elif not is_supported:
+            # For unsupported categories with generic primary values,
+            # use manufacturer to find similar parts from same vendor
+            # (e.g., find other ESP32 variants from Espressif)
+            manufacturer = original.get("manufacturer")
+            if manufacturer:
+                search_params["manufacturer"] = manufacturer
+
+        subcategory_id = self.get_subcategory_id_by_name(subcategory_name) if subcategory_name else None
+        if subcategory_id:
+            search_params["subcategory_id"] = subcategory_id
+        return search_params
+
+    async def _snapshot_original(self, lcsc: str) -> dict[str, Any] | None:
+        """The snapshot's copy of a part, so find_alternatives can start its search beside the live
+        lookup; None without a database or when the snapshot doesn't list it."""
+        if self._snapshot_part is None:
+            return None
+        try:
+            return await run_db(LOOKUP_POOL, self._snapshot_part, lcsc.strip().upper())
+        except (OSError, sqlite3.Error):
+            logger.warning("Snapshot lookup for alternatives failed", exc_info=True)
+            return None
+
     async def find_alternatives(
         self,
         lcsc: str,
@@ -1921,67 +1979,42 @@ class JLCPCBClient:
         # Ensure categories are loaded for subcategory lookup
         await self._ensure_categories()
 
-        # Get the original part details (includes EasyEDA info)
-        original = await self.get_part(lcsc)
-        if not original:
-            return {"error": f"Part {lcsc.strip().upper()} not found"}
+        def search_params_for(part: dict[str, Any]) -> dict[str, Any]:
+            return self._alternative_search_params(
+                part, limit=effective_limit, min_stock=effective_min_stock, same_package=same_package,
+                footprint_filter=has_easyeda_footprint is not None)
+
+        early: asyncio.Task[dict[str, Any]] | None = None
+        early_params: dict[str, Any] | None = None
+        if (snapshot := await self._snapshot_original(lcsc)) is not None:
+            early_params = search_params_for(snapshot)
+            early = asyncio.create_task(self.search(**early_params))
+        try:
+            # Get the original part details (includes EasyEDA info)
+            original = await self.get_part(lcsc)
+            if not original:
+                return {"error": f"Part {lcsc.strip().upper()} not found"}
+            search_params = search_params_for(original)
+            if early is not None and search_params == early_params:
+                result = await early
+            else:
+                result = await self.search(**search_params)
+        finally:
+            if early is not None:
+                early.cancel()
+                await asyncio.gather(early, return_exceptions=True)
 
         # Check if category is supported for compatibility checking
         subcategory_name = original.get("subcategory")
         rules = COMPATIBILITY_RULES.get(subcategory_name) if subcategory_name else None
         is_supported = rules is not None
-
-        # Get primary spec for search query
-        # For supported: use rules["primary"]
-        # For unsupported: no primary spec (can't verify compatibility anyway)
-        if is_supported and rules:
-            primary_attr = rules.get("primary")
-        else:
-            primary_attr = None
-
-        primary_value = None
-        if primary_attr:
-            primary_value = original.get("specs", {}).get(primary_attr)
-
-        # Find subcategory ID using O(1) lookup
-        subcategory_id = None
-        if subcategory_name:
-            subcategory_id = self.get_subcategory_id_by_name(subcategory_name)
-
-        # Build search params - fetch extra for filtering
-        # Higher multiplier when same_package=True since we post-filter by package
-        # (need more candidates to find matching package variants)
-        search_multiplier = 5 if is_supported else 3
-        if same_package:
-            search_multiplier = 10  # More candidates for package filtering
-        extra_for_footprint = 20 if has_easyeda_footprint is not None else 0
-        search_params: dict[str, Any] = {
-            "min_stock": effective_min_stock,
-            "sort_by": "quantity",  # Best availability first
-            "limit": effective_limit * search_multiplier + extra_for_footprint,
-            "library_type": "all",  # Don't filter here - let scoring prioritize
-        }
-
-        # Add primary spec as query for more relevant results
-        # Skip generic/unhelpful values that return no results
-        GENERIC_VALUES = {"Others", "Other", "-", "N/A", "None", ""}
-        if primary_value and primary_value not in GENERIC_VALUES:
-            search_params["query"] = primary_value
-        elif not is_supported:
-            # For unsupported categories with generic primary values,
-            # use manufacturer to find similar parts from same vendor
-            # (e.g., find other ESP32 variants from Espressif)
-            manufacturer = original.get("manufacturer")
-            if manufacturer:
-                search_params["manufacturer"] = manufacturer
-
-        if subcategory_id:
-            search_params["subcategory_id"] = subcategory_id
+        primary_attr = rules.get("primary") if rules else None
+        primary_value = original.get("specs", {}).get(primary_attr) if primary_attr else None
+        subcategory_id = search_params.get("subcategory_id")
 
         # Note: We don't pass package to search anymore - we do fuzzy post-filtering
         # This allows matching variants like CASE-B-3528-21(mm) vs CASE-B-3528-19(mm)
 
-        result = await self.search(**search_params)
         retrieved = result.get("results", [])
         # search() caps a page at MAX_PAGE_SIZE, so report the limit the request actually ran with
         live_limit = max(1, min(search_params["limit"], MAX_PAGE_SIZE))

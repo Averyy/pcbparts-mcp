@@ -7,7 +7,7 @@ from pathlib import Path
 
 import wafer
 
-from .common import make_sensor_entry, make_session, write_source_json
+from .common import RefusedPages, make_sensor_entry, make_session, raise_if_refused, write_source_json
 
 # Keywords in Hi-Link titles/descriptions that indicate additional measures
 HILINK_EXTRA_MEASURES = {
@@ -94,6 +94,7 @@ def _discover_products(session: wafer.SyncSession, category: str) -> list[tuple[
     for page in range(1, 20):  # safety limit
         url = LISTING_URL.format(category=category, page=page)
         resp = session.get(url, timeout=15)
+        raise_if_refused(resp)
         if resp.status_code != 200:
             break
 
@@ -255,6 +256,7 @@ def scrape_hilink(output_dir: Path) -> None:
     # Second pass: visit detail pages for richer data
     sensors = []
     errors = 0
+    refused = RefusedPages(len(model_data))
 
     for sensor_id, data in sorted(model_data.items()):
         detail_url = data["detail_url"]
@@ -265,6 +267,7 @@ def scrape_hilink(output_dir: Path) -> None:
         freq = _detect_frequency(data["titles"][0]) if data["category"] == "RadarModule" else None
         try:
             resp = session.get(detail_url, timeout=15)
+            raise_if_refused(resp)
             if resp.status_code != 200:
                 errors += 1
                 sensors.append(make_sensor_entry(
@@ -312,6 +315,8 @@ def scrape_hilink(output_dir: Path) -> None:
         except Exception as e:
             logger.warning(f"Hi-Link {sensor_id}: {e}")
             errors += 1
+            if refused.add(e, detail_url, sensor_id):
+                continue
             sensors.append(make_sensor_entry(
                 sensor_id=sensor_id,
                 name=data["model"],
@@ -329,5 +334,6 @@ def scrape_hilink(output_dir: Path) -> None:
         "total_products": len(all_products),
         "skipped_non_sensor": skipped_non_sensor,
         "errors": errors,
+        "refused": refused.count,
     }
-    write_source_json("hilink", source_url, sensors, stats, output_dir)
+    write_source_json("hilink", source_url, sensors, stats, output_dir, refused=refused)

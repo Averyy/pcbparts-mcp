@@ -3,6 +3,7 @@
 import json
 import logging
 import re
+import subprocess
 import time
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
@@ -585,8 +586,8 @@ def _previous_source(path: Path) -> tuple[list[dict], dict[str, int], datetime |
 
 
 def _previous_found(path: Path, rerun: bool) -> int | None:
-    """The last scrape's own found count (stats.sensor_count), for check_scrape_status.py's drop
-    check; a rerun the same day keeps the count the run before it was compared with."""
+    """The last scrape's own found count, with the sensors a refused page held, for
+    check_scrape_status.py's drop check; a rerun the same day keeps the count the run before it was compared with."""
     def count(value) -> int | None:
         return value if isinstance(value, int) and not isinstance(value, bool) and value > 0 else None
 
@@ -596,7 +597,9 @@ def _previous_found(path: Path, rerun: bool) -> int | None:
             return count(stats.get("previous_sensor_count"))
         # A scrape that found nothing (its scraper broke) is no baseline: keep the one it was
         # compared with, so a half-fixed scraper next month is still checked against it
-        return count(stats.get("sensor_count")) or count(stats.get("previous_sensor_count"))
+        if found := count(stats.get("sensor_count")):
+            return found + (count(stats.get("refused_sensors")) or 0)
+        return count(stats.get("previous_sensor_count"))
     except (OSError, ValueError, AttributeError):
         return None
 
@@ -623,8 +626,74 @@ def _links_gone(urls: list[str]) -> bool:
     return True
 
 
+# Past this share of a source's product pages refused, its last scrape is kept whole
+MAX_REFUSED_SHARE = 0.15
+
+
+class SiteRefused(Exception):
+    """The site or repository turned the scraper away, or didn't answer."""
+
+
+def _refused_status(status: int) -> bool:
+    return status in (403, 429) or status >= 500
+
+
+def _not_there(stderr: str | bytes | None) -> bool:
+    text = stderr.decode("utf-8", "replace") if isinstance(stderr, bytes) else stderr or ""
+    return "not found" in text.lower()
+
+
+def command_error(command: str, stderr: str) -> Exception:
+    """A failed gh or git command's error: a refusal, unless the repository or branch isn't there."""
+    message = f"{command} failed: {stderr.strip()[:200]}"
+    return RuntimeError(message) if _not_there(stderr) else SiteRefused(message)
+
+
+def is_refusal(error: BaseException) -> bool:
+    """The site turned the scraper away or didn't answer; anything else is a fault in the scraper."""
+    if isinstance(error, subprocess.CalledProcessError):
+        return not _not_there(error.stderr)
+    if isinstance(error, wafer.WaferHTTPError):
+        return _refused_status(error.status_code)
+    return isinstance(error, (SiteRefused, subprocess.TimeoutExpired,
+                              wafer.ChallengeDetected, wafer.RateLimited, wafer.ConnectionFailed,
+                              wafer.WaferTimeout, wafer.EmptyResponse))
+
+
+def raise_if_refused(response: wafer.WaferResponse) -> None:
+    """Raise for a 403, 429 or 5xx reply, which wafer can return instead of raising."""
+    if _refused_status(response.status_code):
+        response.raise_for_status()
+
+
+class RefusedPages:
+    """A source's refused product pages. Their sensors keep the last scrape's records: a few through
+    write_source_json, and past MAX_REFUSED_SHARE the whole file, by raising."""
+
+    def __init__(self, pages: int):
+        self.pages = pages
+        self.count = 0
+        self.urls: set[str] = set()
+        self.sensor_ids: set[str] = set()
+
+    def add(self, error: Exception, url: str, sensor_id: str | None = None) -> bool:
+        if not is_refusal(error):
+            return False
+        self.count += 1
+        self.urls.add(url)
+        if sensor_id:
+            self.sensor_ids.add(normalize_sensor_id(sensor_id))
+        if self.count > self.pages * MAX_REFUSED_SHARE:
+            raise SiteRefused(f"{self.count} of {self.pages} product pages refused")
+        return True
+
+    def held(self, previous: list[dict]) -> set[str]:
+        """The ids of the last scrape's sensors a refused page belongs to."""
+        return {s["id"] for s in previous if s["id"] in self.sensor_ids or self.urls.intersection(s.get("urls") or [])}
+
+
 def write_source_json(source: str, source_url: str, sensors: list[dict], stats: dict, output_dir: Path,
-                      links_gone=_links_gone) -> None:
+                      links_gone=_links_gone, refused: RefusedPages | None = None) -> None:
     """Write per-source JSON with metadata.
 
     Sensors in the previous file but not in `sensors` are carried over, and
@@ -634,7 +703,9 @@ def write_source_json(source: str, source_url: str, sensors: list[dict], stats: 
     than listed for three more months. A sensor that comes back is written as
     scraped and its count cleared. A rerun within SAME_SCRAPE_HOURS of the last
     scrape doesn't add to a count already started, and a sensor found under the
-    id today's rules give its old one (hlkld2410 is ld2410) isn't a miss. `stats.sensor_count` stays the number this
+    id today's rules give its old one (hlkld2410 is ld2410) isn't a miss. A sensor with
+    a page in `refused` keeps its last record whole, even when its other pages answered, and isn't a
+    miss either (`stats.refused_sensors` counts these). `stats.sensor_count` stays the number this
     scrape found (the deploy gate fails a source on 0, or on a drop of over 15% from
     `stats.previous_sensor_count`, the last scrape's), and `stats.kept_missing`
     counts the carried ones.
@@ -643,10 +714,17 @@ def write_source_json(source: str, source_url: str, sensors: list[dict], stats: 
     previous, previous_missed, previous_at = _previous_source(path)
     rerun = (previous_at is not None
              and datetime.now(timezone.utc) - previous_at < timedelta(hours=SAME_SCRAPE_HOURS))
+    held = refused.held(previous) if refused is not None else set()
+    if refused is not None:
+        answered = [s for s in sensors if s["id"] not in held]
+        stats = {**stats, "sensor_count": stats["sensor_count"] - (len(sensors) - len(answered)),
+                 "refused_sensors": len(held)}
+        sensors = answered
     found = {s["id"] for s in sensors}
     previous_found = _previous_found(path, rerun)
 
     kept: list[dict] = []
+    kept_ids: set[str] = set()
     missed: dict[str, int] = {}
     dropped: list[str] = []
     gone: list[str] = []
@@ -658,30 +736,32 @@ def write_source_json(source: str, source_url: str, sensors: list[dict], stats: 
     deadline = time.monotonic() + LINK_CHECK_SECONDS
     for sensor in previous:
         sensor_id = sensor["id"]
-        if sensor_id in found or sensor_id in missed:
+        if sensor_id in found or sensor_id in kept_ids:
             continue
         # Found under the id today's rules give it (hlkld2410 is now ld2410): not a miss.
         if normalize_sensor_id(sensor_id) in found:
             renamed.append(sensor_id)
             continue
-        count = previous_missed.get(sensor_id, 0) + 1
-        if rerun and sensor_id in previous_missed:
-            count -= 1
+        count = previous_missed.get(sensor_id, 0)
+        if sensor_id not in held and not (rerun and sensor_id in previous_missed):
+            count += 1
         if count >= REMOVE_AFTER_MISSED_SCRAPES:
             dropped.append(sensor_id)
             continue
-        if checks_left and time.monotonic() < deadline and sensor.get("urls"):
+        if sensor_id not in held and checks_left and time.monotonic() < deadline and sensor.get("urls"):
             checks_left -= 1
             if links_gone(sensor["urls"]):
                 gone.append(sensor_id)
                 continue
-        missed[sensor_id] = count
+        if count:
+            missed[sensor_id] = count
+        kept_ids.add(sensor_id)
         kept.append(sensor)
 
     if kept:
         logger.warning(
             f"{source}: kept {len(kept)} sensors this scrape didn't find: "
-            + ", ".join(f"{sensor_id} ({count}/{REMOVE_AFTER_MISSED_SCRAPES})" for sensor_id, count in missed.items())
+            + ", ".join(f"{sensor_id} ({missed.get(sensor_id, 0)}/{REMOVE_AFTER_MISSED_SCRAPES})" for sensor_id in sorted(kept_ids))
         )
     if dropped:
         logger.warning(

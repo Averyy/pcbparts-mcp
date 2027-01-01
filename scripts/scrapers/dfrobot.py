@@ -9,6 +9,9 @@ from pathlib import Path
 from build_sensor_db import strip_software_prefix
 
 from .common import (
+    RefusedPages,
+    SiteRefused,
+    command_error,
     has_ic_pattern,
     infer_measures,
     make_sensor_entry,
@@ -157,7 +160,7 @@ def _run_gh_api(endpoint: str) -> list[dict]:
         capture_output=True, text=True, encoding="utf-8", timeout=120,
     )
     if result.returncode != 0:
-        raise RuntimeError(f"gh api failed: {result.stderr}")
+        raise command_error("gh api", result.stderr)
     # gh --paginate concatenates JSON arrays, need to handle
     text = result.stdout.strip()
     if text.startswith("["):
@@ -216,16 +219,17 @@ def _extract_ic_from_repo(repo_name: str) -> str | None:
 
 
 def _fetch_library_properties(repo_name: str) -> dict | None:
-    """Fetch library.properties from a DFRobot repo for description data."""
-    try:
-        result = subprocess.run(
-            ["gh", "api", f"repos/DFRobot/{repo_name}/contents/library.properties",
-             "-q", ".content"],
-            capture_output=True, text=True, timeout=15,
-        )
-        if result.returncode != 0:
+    """Fetch library.properties from a DFRobot repo for description data. None when it has none."""
+    result = subprocess.run(
+        ["gh", "api", f"repos/DFRobot/{repo_name}/contents/library.properties",
+         "-q", ".content"],
+        capture_output=True, text=True, timeout=15,
+    )
+    if result.returncode != 0:
+        if "HTTP 404" in result.stderr:
             return None
-
+        raise command_error("gh api", result.stderr)
+    try:
         import base64
         content = base64.b64decode(result.stdout.strip()).decode("utf-8", errors="replace")
 
@@ -308,10 +312,16 @@ def scrape_dfrobot(output_dir: Path) -> None:
     # Fetch library.properties for each IC to get better descriptions
     sensors = []
     props_fetched = 0
+    refused = RefusedPages(len(ic_data))
 
     for ic_id, data in sorted(ic_data.items()):
         # Try to get library.properties for description
-        props = _fetch_library_properties(data["repo_name"])
+        try:
+            props = _fetch_library_properties(data["repo_name"])
+        except (SiteRefused, subprocess.TimeoutExpired) as e:
+            logger.warning(f"DFRobot {data['repo_name']}: {e}")
+            refused.add(e, f"https://github.com/DFRobot/{data['repo_name']}", ic_id)
+            props = None
         if props:
             props_fetched += 1
 
@@ -371,5 +381,7 @@ def scrape_dfrobot(output_dir: Path) -> None:
         "skipped_non_sensor": skipped_non_sensor,
         "skipped_no_ic": skipped_no_ic,
         "library_properties_fetched": props_fetched,
+        "errors": refused.count,
+        "refused": refused.count,
     }
-    write_source_json("dfrobot", SOURCE_URL, sensors, stats, output_dir)
+    write_source_json("dfrobot", SOURCE_URL, sensors, stats, output_dir, refused=refused)
