@@ -2,7 +2,7 @@
   "source": "sparkfun",
   "source_url": "https://www.sparkfun.com/graphql",
   "scraper_version": "1.0.0",
-  "scraped_at": "2026-12-02T16:39:29.653799+00:00",
+  "scraped_at": "2027-01-01T15:30:20.038456+00:00",
   "stats": {
     "sensor_count": 140,
     "total_products": 425,
@@ -10,7 +10,7 @@
     "skipped_pattern": 64,
     "skipped_no_ic": 113,
     "kept_missing": 0,
-    "previous_sensor_count": null
+    "previous_sensor_count": 140
   },
   "missed_scrapes": {},
   "sensors": [

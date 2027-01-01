@@ -2,14 +2,14 @@
   "source": "atlas_scientific",
   "source_url": "https://atlas-scientific.com",
   "scraper_version": "1.0.0",
-  "scraped_at": "2026-12-02T16:11:00.701744+00:00",
+  "scraped_at": "2027-01-01T15:31:33.063718+00:00",
   "stats": {
     "sensor_count": 28,
     "total_products": 94,
     "skipped": 23,
     "errors": 0,
     "kept_missing": 0,
-    "previous_sensor_count": null
+    "previous_sensor_count": 28
   },
   "missed_scrapes": {},
   "sensors": [
@@ -71,7 +71,7 @@
       ],
       "platforms": [],
       "urls": [
-        "https://atlas-scientific.com/probes/8cm-k01/",
+        "https://atlas-scientific.com/probes/conductivity-probe-k-0-1-copy/",
         "https://atlas-scientific.com/probes/conductivity-probe-k-0-1/",
         "https://atlas-scientific.com/probes/conductivity-probe-k-1-0/",
         "https://atlas-scientific.com/probes/conductivity-probe-k-10/",
