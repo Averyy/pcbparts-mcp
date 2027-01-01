@@ -3754,11 +3754,6 @@
     "category_id": 49,
     "category_name": "Office Daily Use"
   },
-  "203": {
-    "name": "Transceiver",
-    "category_id": 49,
-    "category_name": "Office Daily Use"
-  },
   "3337": {
     "name": "old batch",
     "category_id": 38,
@@ -4239,6 +4234,11 @@
     "category_id": 50,
     "category_name": "Tool Equipment"
   },
+  "159": {
+    "name": "Crimping pliers",
+    "category_id": 50,
+    "category_name": "Tool Equipment"
+  },
   "3727": {
     "name": "Electric Soldering Iron",
     "category_id": 50,
@@ -4276,6 +4276,11 @@
   },
   "2362": {
     "name": "Tile drill bits",
+    "category_id": 50,
+    "category_name": "Tool Equipment"
+  },
+  "2788": {
+    "name": "Tweezers",
     "category_id": 50,
     "category_name": "Tool Equipment"
   },

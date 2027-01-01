@@ -109,5 +109,4 @@
 {"l":"C55170371","m":"FSHT40-P","f":"Nyfea","p":"DFN-4(1.5x1.5)","t":"e","c":3191,"d":"-40℃~+125℃ 0%RH~100%RH 1.6V~5.5V 400nA Built-in heater I2C ±0.2℃ ±1.8%RH DFN-4(1.5x1.5) Temperature and Humidity Sensor ROHS","a":[["Temperature Tolerance","±0.2℃"],["Voltage - Supply","1.6V~5.5V"],["Humidity","0%RH~100%RH"],["Temperature Range","-40℃~+125℃"],["Features","Built-in heater"],["Current - Supply","400nA"],["Interface","I2C"],["Humidity Tolerance","±1.8%RH"]],"x":0}
 {"l":"C55968252","m":"GXHT31AC-STD","f":"GXCAS","p":"DFN-8(2.5x2.5)","t":"e","c":3191,"d":"DFN-8(2.5x2.5) Temperature and Humidity Sensor ROHS","a":[],"x":0,"n":1}
 {"l":"C56290687","m":"MHT04H","f":"Mysentech","p":"-","t":"e","c":3191,"d":"- Temperature and Humidity Sensor ROHS","a":[],"x":0,"n":1}
-{"l":"C56361878","m":"WHT20","f":"TENSEN","p":"SMD","t":"e","c":3191,"d":"SMD Temperature and Humidity Sensor ROHS","a":[],"x":0,"n":1}
 {"l":"C56389696","m":"GXHT30AC-RARP-T&R","f":"GXCAS","p":"DFN-8(2.5x2.5)","t":"e","c":3191,"d":"DFN-8(2.5x2.5) Temperature and Humidity Sensor ROHS","a":[],"x":0,"n":1}

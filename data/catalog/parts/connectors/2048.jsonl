@@ -13,6 +13,7 @@
 {"l":"C22402249","m":"70AAJ-6-F1G","f":"BOURNS","p":"SMD","t":"e","c":2048,"d":"SMD Blade / Shrapnel Contact Battery Connectors ROHS","a":[],"x":0,"n":1}
 {"l":"C22402489","m":"70AAJ-2-M0G","f":"BOURNS","p":"SMD,P=1.27mm","t":"e","c":2048,"d":"SMD,P=1.27mm Blade / Shrapnel Contact Battery Connectors ROHS","a":[],"x":0}
 {"l":"C22402501","m":"70AAJ-4-M0","f":"BOURNS","p":"-","t":"e","c":2048,"d":"- Blade / Shrapnel Contact Battery Connectors ROHS","a":[],"x":0,"n":1}
+{"l":"C22418779","m":"SIB-104-02-F-S","f":"Samtec","p":"-","t":"e","c":2048,"d":"- Blade / Shrapnel Contact Battery Connectors ROHS","a":[],"x":0,"n":1}
 {"l":"C22419132","m":"SEI-115-02-G-S-AB","f":"Samtec","p":"-","t":"e","c":2048,"d":"- Blade / Shrapnel Contact Battery Connectors ROHS","a":[],"x":0}
 {"l":"C22440813","m":"KH-A01M-A-M5-6P","f":"Shenzhen Kinghelm Elec","p":"Plugin,P=2mm","t":"e","c":2048,"d":"插件,P=2mm Blade / Shrapnel Contact Battery Connectors ROHS","a":[["Operating Temperature","-40℃~+105℃"],["Contact Plating","Gold"],["Contact Material","Phosphor Bronze"],["Current Rating","5A"],["Pitch","2mm"],["Number of Pins","6P"],["Connect Type","Blade Contact (Male)"],["Mounting Type","Straight"]],"x":0}
 {"l":"C22440815","m":"KH-A01M-A-M2-7P","f":"Shenzhen Kinghelm Elec","p":"Push-Pull,P=2mm","t":"e","c":2048,"d":"-40℃~+105℃ 2mm 5A 7P Blade Contact (Male) Phosphor bronze Right Angle Push-Pull,P=2mm Blade / Shrapnel Contact Battery Connectors ROHS","a":[["Operating Temperature","-40℃~+105℃"],["Number of Pins","7P"],["Contact Material","Phosphor Bronze"],["Current Rating","5A"],["Pitch","2mm"],["Connect Type","Blade Contact (Male)"],["Mounting Type","Right Angle"]],"x":0}
@@ -576,6 +577,7 @@
 {"l":"C56282734","m":"EPR360-01C08-01","f":"KRCONN Technology","p":"Plugin","t":"e","c":2048,"d":"Plugin Blade / Shrapnel Contact Battery Connectors ROHS","a":[],"x":0,"n":1}
 {"l":"C56282735","m":"EPR365-01A30-02","f":"KRCONN Technology","p":"Plugin","t":"e","c":2048,"d":"Plugin Blade / Shrapnel Contact Battery Connectors ROHS","a":[],"x":0,"n":1}
 {"l":"C56282736","m":"EPR455-01C12-01","f":"KRCONN Technology","p":"Plugin","t":"e","c":2048,"d":"Plugin Blade / Shrapnel Contact Battery Connectors ROHS","a":[],"x":0,"n":1}
+{"l":"C56282737","m":"EPR465-01C12-01","f":"KRCONN Technology","p":"Plugin","t":"e","c":2048,"d":"Plugin Blade / Shrapnel Contact Battery Connectors ROHS","a":[],"x":0,"n":1}
 {"l":"C56282738","m":"EPR492-01C01-01","f":"KRCONN Technology","p":"Plugin","t":"e","c":2048,"d":"Plugin Blade / Shrapnel Contact Battery Connectors ROHS","a":[],"x":0,"n":1}
 {"l":"C56282739","m":"EPR530-01C12-01","f":"KRCONN Technology","p":"Plugin","t":"e","c":2048,"d":"Plugin Blade / Shrapnel Contact Battery Connectors ROHS","a":[],"x":0,"n":1}
 {"l":"C56302261","m":"MY-SJ-0401-02-J","f":"MYOUNG","p":"SMD","t":"e","c":2048,"d":"SMD Blade / Shrapnel Contact Battery Connectors ROHS","a":[],"x":0,"n":1}

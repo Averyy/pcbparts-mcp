@@ -692,6 +692,7 @@
 {"l":"C498765","m":"1586055-1","f":"TE Connectivity","p":"-","t":"e","c":2134,"d":"16 3.1mm 600V Brass Tin - Housing Contact ROHS","a":[["Rated Voltage (Max)","600V"],["Contact Plating","Tin"],["Contact Material","Brass"],["Wire Gauge - AWG","16"],["Insulation OD","3.1mm"]],"x":0}
 {"l":"C498778","m":"1658670-1","f":"TE Connectivity","p":"-","t":"e","c":2134,"d":"0.76mm~1.02mm 22~28 Brass Gold - Housing Contact ROHS","a":[["Contact Plating","Gold"],["Contact Material","Brass"],["Wire Gauge - AWG","22~28"],["Insulation OD","0.76mm~1.02mm"]],"x":0}
 {"l":"C498780","m":"166053-1","f":"TE Connectivity","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[["Contact Material","Brass"]],"x":0}
+{"l":"C498781","m":"1-66359-4","f":"TE Connectivity","p":"-","t":"e","c":2134,"d":"0.8~2 14~18 2.03mm~2.54mm Tin - Housing Contact ROHS","a":[["Contact Plating","Tin"],["Contact Material","Brass"],["Wire Gauge - mm2","0.8~2"],["Wire Gauge - AWG","14~18"],["Insulation OD","2.03mm~2.54mm"]],"x":0}
 {"l":"C498782","m":"166500-2","f":"TE Connectivity","p":"-","t":"e","c":2134,"d":"1.4mm 20~24 Phosphor bronze - Housing Contact ROHS","a":[["Contact Plating","-"],["Contact Material","Phosphor Bronze"],["Wire Gauge - AWG","20~24"],["Insulation OD","1.4mm"]],"x":0}
 {"l":"C498785","m":"170359-3","f":"TE Connectivity","p":"-","t":"e","c":2134,"d":"1.19mm~1.75mm 22~26 600V Brass Gold - Housing Contact ROHS","a":[["Rated Voltage (Max)","600V"],["Contact Plating","Gold"],["Contact Material","Brass"],["Wire Gauge - AWG","22~26"],["Insulation OD","1.19mm~1.75mm"]],"x":0}
 {"l":"C498786","m":"170359-4","f":"TE Connectivity","p":"-","t":"e","c":2134,"d":"1.19mm~1.75mm 22~26 600V Phosphor bronze Tin - Housing Contact ROHS","a":[["Rated Voltage (Max)","600V"],["Contact Plating","Tin"],["Contact Material","Phosphor Bronze"],["Wire Gauge - AWG","22~26"],["Insulation OD","1.19mm~1.75mm"]],"x":0}
@@ -1856,6 +1857,7 @@
 {"l":"C5143904","m":"1564324-3","f":"TE Connectivity","p":"-","t":"e","c":2134,"d":"1.1mm~1.4mm 22~24 Silver - Housing Contact ROHS","a":[["Contact Plating","Silver"],["Wire Gauge - AWG","22~24"],["Insulation OD","1.1mm~1.4mm"]],"x":0}
 {"l":"C5143936","m":"1-794609-2","f":"TE Connectivity","p":"-","t":"e","c":2134,"d":"0.89mm~1.52mm 250V 26~30 Brass Gold - Housing Contact ROHS","a":[["Rated Voltage (Max)","250V"],["Contact Plating","Gold"],["Contact Material","Brass"],["Wire Gauge - AWG","26~30"],["Insulation OD","0.89mm~1.52mm"]],"x":0}
 {"l":"C5143956","m":"2328653-1","f":"TE Connectivity","p":"-","t":"e","c":2134,"d":"Copper alloy - Housing Contact ROHS","a":[["Contact Material","Copper Alloy"]],"x":0}
+{"l":"C5143969","m":"343445-2","f":"TE Connectivity","p":"-","t":"e","c":2134,"d":"2.2mm~2.7mm - Housing Contact ROHS","a":[["Insulation OD","2.2mm~2.7mm"]],"x":0}
 {"l":"C5144027","m":"963898-2","f":"TE Connectivity","p":"-","t":"e","c":2134,"d":"-40℃~+130℃ Automotive Connector Terminal Tin - Housing Contact ROHS","a":[["Contact Material","Phosphor Bronze"]],"x":0}
 {"l":"C5144028","m":"963904-2","f":"TE Connectivity","p":"-","t":"e","c":2134,"d":"0.5~1 1.4mm~2.1mm 17~20 Copper alloy Tin - Housing Contact ROHS","a":[["Contact Plating","Tin"],["Contact Material","铜铁合金"],["Wire Gauge - mm2","0.5~1"],["Wire Gauge - AWG","17~20"],["Insulation OD","1.4mm~2.1mm"]],"x":0}
 {"l":"C5144035","m":"1326032-9","f":"TE Connectivity","p":"-","t":"e","c":2134,"d":"1.2mm~3.3mm 18 Copper alloy Tin - Housing Contact ROHS","a":[["Contact Plating","Tin"],["Contact Material","Copper Alloy"],["Wire Gauge - AWG","18"],["Insulation OD","1.2mm~3.3mm"]],"x":0}
@@ -2176,6 +2178,7 @@
 {"l":"C6400655","m":"2159530023","f":"MOLEX","p":"-","t":"e","c":2134,"d":"20~24 Copper Alloy Gold - Housing Contact ROHS","a":[["Contact Plating","Gold"],["Contact Material","Copper Alloy"],["Wire Gauge - AWG","20~24"]],"x":0}
 {"l":"C6401012","m":"2008625-3","f":"TE Connectivity","p":"-","t":"e","c":2134,"d":"1.5mm~2.79mm 18~22 Gold Phosphor Bronze - Housing Contact ROHS","a":[["Contact Plating","Gold"],["Contact Material","Phosphor Bronze"],["Wire Gauge - AWG","18~22"],["Insulation OD","1.5mm~2.79mm"]],"x":0}
 {"l":"C6412312","m":"350391-2","f":"TE Connectivity","p":"-","t":"e","c":2134,"d":"10~14 2.54mm~4.57mm 2~6 Copper alloy Tin - Housing Contact ROHS","a":[["Contact Plating","Tin"],["Contact Material","Copper alloy"],["Wire Gauge - mm2","2~6"],["Wire Gauge - AWG","10~14"],["Insulation OD","2.54mm~4.57mm"]],"x":0}
+{"l":"C6423700","m":"2377023-1","f":"TE Connectivity","p":"-","t":"e","c":2134,"d":"0.35 1.2mm~1.4mm 22 Brass Tin - Housing Contact ROHS","a":[["Contact Plating","Tin"],["Contact Material","Brass"],["Wire Gauge - mm2","0.35"],["Wire Gauge - AWG","22"],["Insulation OD","1.2mm~1.4mm"]],"x":0}
 {"l":"C6456525","m":"5600230550","f":"MOLEX","p":"-","t":"e","c":2134,"d":"Gold - Housing Contact ROHS","a":[["Contact Plating","Gold"]],"x":0,"n":1}
 {"l":"C6462030","m":"62000113722DEC","f":"Wurth Elektronik","p":"-","t":"e","c":2134,"d":"24~28 Copper Alloy Tin - Housing Contact ROHS","a":[["Contact Plating","Tin"],["Contact Material","Copper Alloy"],["Wire Gauge - AWG","24~28"]],"x":0}
 {"l":"C6466841","m":"AT60-16-0844","f":"Amphenol ICC","p":"-","t":"e","c":2134,"d":"1.31mm~1.5mm 20~22 Copper Alloy Gold - Housing Contact ROHS","a":[["Contact Plating","Gold"],["Contact Material","Copper Alloy"],["Wire Gauge - AWG","20~22"],["Insulation OD","1.31mm~1.5mm"]],"x":0}
@@ -2713,6 +2716,7 @@
 {"l":"C31798744","m":"8230-5752","f":"SUMITOMO","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[],"x":0}
 {"l":"C31840372","m":"64900513722","f":"Wurth Elektronik","p":"-","t":"e","c":2134,"d":"16 600V Copper alloy Tin - Housing Contact ROHS","a":[["Rated Voltage (Max)","600V"],["Contact Plating","Tin"],["Contact Material","Copper Alloy"],["Wire Gauge - AWG","16"]],"x":0,"n":1}
 {"l":"C31976142","m":"8100-2971","f":"SUMITOMO","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[],"x":0,"n":1}
+{"l":"C32184201","m":"1-2434952-1","f":"TE Connectivity","p":"-","t":"e","c":2134,"d":"0.5~1 1.4mm~2.1mm - Housing Contact ROHS","a":[["Wire Gauge - mm2","0.5~1"],["Insulation OD","1.4mm~2.1mm"]],"x":0}
 {"l":"C32417322","m":"8230-5172","f":"SUMITOMO","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[],"x":0,"n":1}
 {"l":"C32748614","m":"SNAC3-A031T-M0.64","f":"JST","p":"-","t":"e","c":2134,"d":"0.5~0.85 1.8mm~2mm 14V Copper Alloy Tin - Housing Contact ROHS","a":[["Rated Voltage (Max)","14V"],["Contact Plating","Tin"],["Contact Material","Copper Alloy"],["Wire Gauge - mm2","0.5~0.85"],["Insulation OD","1.8mm~2mm"]],"x":0}
 {"l":"C32754843","m":"2387045-2","f":"TE Connectivity","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[],"x":0,"n":1}
@@ -2736,6 +2740,7 @@
 {"l":"C35178243","m":"8100-2920","f":"SUMITOMO","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[],"x":0,"n":1}
 {"l":"C35632502","m":"2-2435149-1","f":"TE Connectivity","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[["Contact Plating","Tin"],["Contact Material","铜铁合金"],["Wire Gauge - mm2","0.5~1"],["Insulation OD","1.4mm~2.7mm"]],"x":0}
 {"l":"C35721894","m":"5-2435200-1","f":"TE Connectivity","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[],"x":0,"n":1}
+{"l":"C36082560","m":"2326889-1","f":"TE Connectivity","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[],"x":0,"n":1}
 {"l":"C36696778","m":"8100-1710","f":"SUMITOMO","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[],"x":0,"n":1}
 {"l":"C37328723","m":"5195-T","f":"DLL","p":"-","t":"e","c":2134,"d":"0.33~0.83 1.7mm~3mm 18~22 250V Phosphor bronze Tin - Housing Contact ROHS","a":[["Rated Voltage (Max)","250V"],["Contact Plating","Tin"],["Contact Material","Phosphor bronze"],["Wire Gauge - mm2","0.33~0.83"],["Wire Gauge - AWG","18~22"],["Insulation OD","1.7mm~3mm"]],"x":0}
 {"l":"C37384311","m":"7116-6317-02","f":"Yazaki (China) Investment","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[],"x":0,"n":1}
@@ -2786,6 +2791,7 @@
 {"l":"C43283784","m":"02-06-5103","f":"MOLEX","p":"-","t":"e","c":2134,"d":"18~24 Brass Gold - Housing Contact ROHS","a":[["Contact Plating","Gold"],["Contact Material","Brass"],["Wire Gauge - AWG","18~24"]],"x":0,"n":1}
 {"l":"C43300003","m":"08-50-0108","f":"MOLEX","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[["Contact Plating","Tin"],["Contact Material","Brass"],["Gender","Female"]],"x":0}
 {"l":"C43303235","m":"HR22-SC1-221","f":"HRS(Hirose)","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[],"x":0,"n":1}
+{"l":"C43415857","m":"2386053-2","f":"TE Connectivity","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[],"x":0,"n":1}
 {"l":"C43429931","m":"2834666-1","f":"TE Connectivity","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[["Contact Plating","Tin"],["Contact Material","Copper Alloy"],["Wire Gauge - mm2","0.13~0.17"],["Insulation OD","0.85mm~1.1mm"]],"x":0}
 {"l":"C43429932","m":"2834666-2","f":"TE Connectivity","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[["Contact Plating","Tin"],["Contact Material","Copper Alloy"],["Wire Gauge - mm2","0.22~0.35"],["Insulation OD","0.95mm~1.3mm"]],"x":0,"n":1}
 {"l":"C43610155","m":"8240-0748","f":"SUMITOMO","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[],"x":0,"n":1}
@@ -2806,6 +2812,7 @@
 {"l":"C45408649","m":"02-09-1119","f":"MOLEX","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[],"x":0,"n":1}
 {"l":"C45408678","m":"02-06-1131","f":"MOLEX","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[],"x":0,"n":1}
 {"l":"C46601960","m":"2-2435153-1","f":"TE Connectivity","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[["Contact Plating","Tin"],["Contact Material","铜铁合金"],["Wire Gauge - mm2","1~2.5"],["Insulation OD","2.2mm~3mm"]],"x":0}
+{"l":"C46607435","m":"7-2435190-1","f":"TE Connectivity","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[],"x":0,"n":1}
 {"l":"C47018244","m":"1-2434957-1","f":"TE Connectivity","p":"-","t":"e","c":2134,"d":"1.5~2.5 2.2mm~3mm 2.2~3 - Housing Contact ROHS","a":[["Wire Gauge - AWG","1.5~2.5"],["Wire Gauge - mm2","2.2~3"],["Insulation OD","2.2mm~3mm"]],"x":0,"n":1}
 {"l":"C47020934","m":"ZHG1.5-DZ","f":"SHOU HAN","p":"-","t":"e","c":2134,"d":"250V 26~32 Phosphor bronze Tin ZHG - Housing Contact ROHS","a":[["Rated Voltage (Max)","250V"],["Current Rating (Max)","2A"],["Reference Series","ZHG"],["Contact Plating","Tin"],["Contact Material","Phosphor bronze"],["Wire Gauge - AWG","26~32"],["Gender","公"]],"x":0}
 {"l":"C47326694","m":"B3001-2DP2","f":"JXTCONN","p":"-","t":"e","c":2134,"d":"20~24 250V Male Micro-Fit(MX 3.0) Phosphor Bronze Tin - Housing Contact ROHS","a":[["Rated Voltage (Max)","250V"],["Reference Series","Micro-Fit(MX 3.0)"],["Contact Plating","Tin"],["Contact Material","Phosphor Bronze"],["Wire Gauge - AWG","20~24"],["Gender","Male"]],"x":0}
@@ -2817,6 +2824,7 @@
 {"l":"C47326816","m":"51006-RT","f":"DLL","p":"-","t":"e","c":2134,"d":"125V 24~28 Phosphor bronze Tin - Housing Contact ROHS","a":[["Rated Voltage (Max)","125V"],["Contact Plating","Tin"],["Contact Material","Phosphor bronze"],["Wire Gauge - AWG","24~28"]],"x":0}
 {"l":"C47326817","m":"ZHC-T-01","f":"DLL","p":"-","t":"e","c":2134,"d":"20~28 250V Phosphor bronze Tin - Housing Contact ROHS","a":[["Rated Voltage (Max)","250V"],["Contact Plating","Tin"],["Contact Material","Phosphor bronze"],["Wire Gauge - AWG","20~28"]],"x":0}
 {"l":"C47355782","m":"T-DS1073-03-PC600","f":"CONNFLY Elec","p":"-","t":"e","c":2134,"d":"Copper alloy Tin - Housing Contact ROHS","a":[["Contact Plating","Tin"],["Contact Material","Copper alloy"]],"x":0}
+{"l":"C47500901","m":"2435084-1","f":"TE Connectivity","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[],"x":0,"n":1}
 {"l":"C47500910","m":"2-2435146-1","f":"TE Connectivity","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[],"x":0,"n":1}
 {"l":"C47501217","m":"HC-63001-PT-05","f":"HCTL","p":"-","t":"e","c":2134,"d":"16~20 300V Phosphor bronze Tin - Housing Contact ROHS","a":[["Rated Voltage (Max)","300V"],["Contact Plating","Tin"],["Contact Material","Phosphor Bronze"],["Wire Gauge - AWG","16~20"]],"x":0}
 {"l":"C47501218","m":"HC-63001-T-05","f":"HCTL","p":"-","t":"e","c":2134,"d":"16~20 300V Phosphor bronze Tin - Housing Contact ROHS","a":[["Rated Voltage (Max)","300V"],["Contact Plating","Tin"],["Contact Material","Phosphor Bronze"],["Wire Gauge - AWG","16~20"]],"x":0}
@@ -2857,6 +2865,7 @@
 {"l":"C50325094","m":"A2008T-03","f":"jkun","p":"-","t":"e","c":2134,"d":"1.5mm 22~28 250V Brass Tin - Housing Contact ROHS","a":[["Rated Voltage (Max)","250V"],["Contact Plating","Tin"],["Contact Material","Brass"],["Wire Gauge - AWG","22~28"],["Insulation OD","1.5mm"]],"x":0}
 {"l":"C50325095","m":"QA2018T-01","f":"jkun","p":"-","t":"e","c":2134,"d":"1.6mm 20~22 250V Phosphor bronze Tin - Housing Contact ROHS","a":[["Rated Voltage (Max)","250V"],["Contact Plating","Tin"],["Contact Material","Phosphor bronze"],["Wire Gauge - AWG","20~22"],["Insulation OD","1.6mm"]],"x":0}
 {"l":"C50327331","m":"2-2435103-1","f":"TE Connectivity","p":"-","t":"e","c":2134,"d":"0.5~1 1.4mm~2.1mm - Housing Contact ROHS","a":[["Wire Gauge - mm2","0.5~1"],["Insulation OD","1.4mm~2.1mm"]],"x":0,"n":1}
+{"l":"C50385891","m":"2434836-1","f":"TE Connectivity","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[],"x":0,"n":1}
 {"l":"C50386450","m":"WB200C0-T003-01","f":"ZGWD","p":"-","t":"e","c":2134,"d":"24~28 250V Phosphor Bronze Tin - Housing Contact ROHS","a":[["Rated Voltage (Max)","250V"],["Current Rating (Max)","3A"],["Contact Plating","Tin"],["Contact Material","Phosphor Bronze"],["Wire Gauge - AWG","24~28"],["Gender","Male"]],"x":0}
 {"l":"C50386451","m":"WT200R0-T003-01","f":"ZGWD","p":"-","t":"e","c":2134,"d":"22~28 250V Phosphor Bronze Tin - Housing Contact ROHS","a":[["Rated Voltage (Max)","250V"],["Current Rating (Max)","3A"],["Contact Plating","Tin"],["Contact Material","Phosphor Bronze"],["Wire Gauge - AWG","22~28"],["Gender","Male"]],"x":0}
 {"l":"C50727042","m":"NSH-T","f":"DLL","p":"-","t":"e","c":2134,"d":"28~32 50V Phosphor bronze Tin - Housing Contact ROHS","a":[["Rated Voltage (Max)","50V"],["Contact Plating","Tin"],["Contact Material","Phosphor bronze"],["Wire Gauge - AWG","28~32"]],"x":0}
@@ -3141,6 +3150,7 @@
 {"l":"C56647905","m":"WB420AM-T003-01","f":"ZGWD","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[["Rated Voltage (Max)","250V"],["Current Rating (Max)","5A"],["Contact Plating","Tin"],["Contact Material","Phosphor Bronze"],["Wire Gauge - AWG","22~28"],["Gender","Male"],["Insulation OD","1.8mm"]],"x":0,"n":1}
 {"l":"C56699933","m":"A1502-TP","f":"CJT(Changjiang Connectors)","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[],"x":0,"n":1}
 {"l":"C56699937","m":"A1002-TP","f":"CJT(Changjiang Connectors)","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[],"x":0,"n":1}
+{"l":"C56700995","m":"B-MX1.2-2DP2","f":"JXTCONN","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[],"x":0,"n":1}
 {"l":"C56704728","m":"WT125H0-T003-01","f":"ZGWD","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[["Rated Voltage (Max)","50V"],["Current Rating (Max)","1A"],["Contact Plating","Tin"],["Contact Material","Phosphor Bronze"],["Wire Gauge - AWG","26~32"],["Gender","Male"]],"x":0,"n":1}
 {"l":"C56715653","m":"5001-GHD125F-04R1-00","f":"JMEconn","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[],"x":0,"n":1}
 {"l":"C56732053","m":"ZX-JC1.5-DZ","f":"Megastar","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[],"x":0,"n":1}
@@ -3173,7 +3183,7 @@
 {"l":"C56745100","m":"LAIL-CP-PH","f":"LAILAN","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[["Reference Series","PH"],["Contact Plating","Tin"],["Contact Material","Phosphor Bronze"],["Wire Gauge - mm2","0.05~0.33"],["Wire Gauge - AWG","30~22"],["Gender","Female"]],"x":0,"n":1}
 {"l":"C56745101","m":"LAIL-CP-PA","f":"LAILAN","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[["Reference Series","PA"],["Contact Plating","Tin"],["Contact Material","Phosphor Bronze"],["Wire Gauge - mm2","0.08~0.33"],["Wire Gauge - AWG","28~22"],["Gender","Female"]],"x":0,"n":1}
 {"l":"C56745102","m":"LAIL-CP-EH","f":"LAILAN","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[["Reference Series","EH"],["Contact Plating","Tin"],["Contact Material","Phosphor Bronze"],["Wire Gauge - AWG","30~22"],["Gender","Female"]],"x":0,"n":1}
-{"l":"C56745103","m":"LAIL-CP-XA","f":"LAILAN","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[],"x":0,"n":1}
+{"l":"C56745103","m":"LAIL-CP-XA","f":"LAILAN","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[["Rated Voltage (Max)","250V"],["Current Rating (Max)","3A"],["Reference Series","XA"],["Contact Plating","Tin"],["Contact Material","Phosphor Bronze"],["Wire Gauge - AWG","28~20"]],"x":0,"n":1}
 {"l":"C56745104","m":"LAIL-CP-XHB","f":"LAILAN","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[["Reference Series","XHB"],["Contact Plating","Tin"],["Contact Material","Phosphor Bronze"],["Wire Gauge - mm2","0.08~0.33"],["Wire Gauge - AWG","28~22"],["Gender","Female"]],"x":0,"n":1}
 {"l":"C56745105","m":"LAIL-CP-XH","f":"LAILAN","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[["Reference Series","XH"],["Contact Plating","Tin"],["Contact Material","Phosphor Bronze"],["Wire Gauge - mm2","0.08~0.33"],["Wire Gauge - AWG","28~22"],["Gender","Female"]],"x":0,"n":1}
 {"l":"C56745106","m":"LAIL-CP-MX3.0","f":"LAILAN","p":"-","t":"e","c":2134,"d":"- Housing Contact ROHS","a":[["Contact Plating","Tin"],["Contact Material","Phosphor Bronze"],["Wire Gauge - AWG","28~20"],["Gender","Female"]],"x":0,"n":1}

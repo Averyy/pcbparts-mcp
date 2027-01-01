@@ -265,6 +265,7 @@
 {"l":"C51018144","m":"XF7280","f":"XFCN","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire ROHS","a":[],"x":0}
 {"l":"C51018145","m":"XF7281","f":"XFCN","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire ROHS","a":[],"x":0}
 {"l":"C51018146","m":"XF7282","f":"XFCN","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire ROHS","a":[],"x":0}
+{"l":"C51898256","m":"1160300050","f":"Liansheng","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire ROHS","a":[],"x":0,"n":1}
 {"l":"C52033239","m":"S121910001","f":"Ckmtw(Shenzhen Cankemeng)","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire ROHS","a":[],"x":0,"n":1}
 {"l":"C52033241","m":"S121910006","f":"Ckmtw(Shenzhen Cankemeng)","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire ROHS","a":[],"x":0,"n":1}
 {"l":"C52033244","m":"S007220200-ZD","f":"Ckmtw(Shenzhen Cankemeng)","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire ROHS","a":[],"x":0,"n":1}
@@ -451,6 +452,7 @@
 {"l":"C53413429","m":"MX6P-28AWG-200-A1T","f":"BXCONN","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire ROHS","a":[],"x":0}
 {"l":"C53413430","m":"MX5P-28AWG-200-A1T","f":"BXCONN","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire ROHS","a":[],"x":0}
 {"l":"C53413431","m":"MX4P-28AWG-200-A1T","f":"BXCONN","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire ROHS","a":[],"x":0}
+{"l":"C53413432","m":"MX2P-28AWG-200-A1T","f":"BXCONN","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire ROHS","a":[],"x":0}
 {"l":"C53413433","m":"HY5P-26AWG-200-A1T","f":"BXCONN","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire ROHS","a":[],"x":0}
 {"l":"C53413434","m":"HY2P-26AWG-200-A1T","f":"BXCONN","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire ROHS","a":[],"x":0}
 {"l":"C53413435","m":"GH6P-28AWG-200-A1T","f":"BXCONN","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire ROHS","a":[],"x":0}
@@ -490,7 +492,6 @@
 {"l":"C54308427","m":"MX1.25--2P-200-28A","f":"BEIXUNZE","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire","a":[],"x":0,"n":1}
 {"l":"C54308428","m":"MX1.25--4P-300-28A","f":"BEIXUNZE","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire","a":[],"x":0,"n":1}
 {"l":"C54308445","m":"GH1.25--2P-300-28A","f":"BEIXUNZE","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire","a":[],"x":0,"n":1}
-{"l":"C54308455","m":"GH1.25--4P-200-28A","f":"BEIXUNZE","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire","a":[],"x":0,"n":1}
 {"l":"C54308458","m":"GH1.25--5P-100-28A","f":"BEIXUNZE","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire","a":[],"x":0,"n":1}
 {"l":"C54308459","m":"GH1.25--2P-100-28A","f":"BEIXUNZE","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire","a":[],"x":0,"n":1}
 {"l":"C54308465","m":"GH1.25--3P-100-28A","f":"BEIXUNZE","p":"-","t":"e","c":2999,"d":"- Dupont wire / terminal block wire / electronic wire","a":[],"x":0,"n":1}
