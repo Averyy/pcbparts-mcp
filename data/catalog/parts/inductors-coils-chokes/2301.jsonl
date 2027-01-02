@@ -1888,3 +1888,6 @@
 {"l":"C56650627","m":"ZBJ0510-822K","f":"DMBJ","p":"Plugin,D5xL12mm","t":"e","c":2301,"d":"Plugin,D5xL12mm Color Ring Inductors / Through Hole Inductors ROHS","a":[["Inductance","8.2mH"],["Type","Color Band Inductor"],["Q @ Frequency","30"],["Frequency - Self Resonant","400kHz"],["Tolerance","±10%"],["Current Rating","30mA"],["Application Grade","Consumer grade"],["DC Resistance(DCR)","95Ω"]],"x":0,"n":1}
 {"l":"C56835780","m":"SLT038125H330MDB","f":"Sunltech Tech","p":"Plugin,D=12.5mm","t":"e","c":2301,"d":"Plugin,D=12.5mm Color Ring Inductors / Through Hole Inductors ROHS","a":[],"x":0,"n":1}
 {"l":"C56835781","m":"SLT050125H220MNB","f":"Sunltech Tech","p":"Plugin,D=19.5mm","t":"e","c":2301,"d":"Plugin,D=19.5mm Color Ring Inductors / Through Hole Inductors ROHS","a":[],"x":0,"n":1}
+{"l":"C56919574","m":"XR201010T281MV1L","f":"XR","p":"Plugin,D=23mm","t":"e","c":2301,"d":"Plugin,D=23mm Color Ring Inductors / Through Hole Inductors ROHS","a":[],"x":0,"n":1}
+{"l":"C56919578","m":"XR1695TS102MV1L","f":"XR","p":"Plugin,D=19mm","t":"e","c":2301,"d":"Plugin,D=19mm Color Ring Inductors / Through Hole Inductors ROHS","a":[],"x":0,"n":1}
+{"l":"C56919579","m":"XR1065T-152MVL8","f":"XR","p":"Plugin,D=12.2mm","t":"e","c":2301,"d":"Plugin,D=12.2mm Color Ring Inductors / Through Hole Inductors ROHS","a":[],"x":0,"n":1}
